@@ -26,13 +26,14 @@ test('a saved exact subset survives catalogue growth, reload, source changes and
   await summary.getByRole('button',{name:/^Finalise test/}).click();
   const dialog=page.getByRole('dialog');
   await dialog.getByRole('button',{name: "Online test", exact: true}).click();
-  await expect(dialog.getByRole('button',{name:'Custom',exact:true})).toHaveAttribute('aria-pressed','true');
-  await expect(dialog.getByRole('spinbutton',{name:'Custom question count'})).toHaveValue('1');
+  await expect(dialog.getByRole('button',{name:'All',exact:true})).toHaveAttribute('aria-pressed','true');
+  await expect(dialog.locator('.compact-setup-footer strong')).toHaveText('1');
   await expect(dialog.getByLabel('Time limit',{exact:true})).toHaveValue('20');
   const response=page.waitForResponse(response=>response.url().endsWith('/api/practice-snapshots')&&response.request().method()==='POST');
   await dialog.getByRole('button',{name:'Start test →',exact:true}).click();
   const result=await(await response).json();
   expect(result.matchingCount).toBe(1);
+  expect(result.recipe.count).toBe('all');
   expect(result.questions.map((q:any)=>q.id)).toEqual([id]);
   expect(result.recipe.frozenScopes[0].id).toBe(`draft:${leaf.id}`);
   await expect(page).toHaveURL(/\/practice\/[^/]+$/);
@@ -61,7 +62,8 @@ test('an older broken preparation draft recovers only the exact frozen target qu
   await expect(cart.getByTestId('matching-count').locator('strong')).toHaveText('1');
   await cart.getByRole('button', { name: /^Finalise test/ }).click();
   const dialog = page.getByRole('dialog', { name: 'Finalise test' });
-  await expect(dialog.getByRole('spinbutton', { name: 'Custom question count' })).toHaveValue('1');
+  await expect(dialog.getByRole('button', { name: 'All', exact:true })).toHaveAttribute('aria-pressed','true');
+  await expect(dialog.locator('.compact-setup-footer strong')).toHaveText('1');
   const created = page.waitForResponse(response => response.url().endsWith('/api/practice-snapshots') && response.request().method() === 'POST');
   await dialog.getByRole('button', { name: /^Start test/ }).click();
   const response = await created;

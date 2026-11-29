@@ -22,11 +22,16 @@ test('compact setup keeps sources explicit, validates timing and starts the sele
  await expect(dialog.getByRole('button',{name:'Start test →',exact:true})).toBeDisabled();
  await cse.click();
  const questions=dialog.getByRole('group',{name:'Questions',exact:true});
- await expect(questions.getByRole('button')).toHaveText(['10','20','Custom']);
+ await expect(questions.getByRole('button')).toHaveText(['10','20','Custom','All']);
  const customCount=questions.getByRole('spinbutton',{name:'Custom question count',exact:true});
  await expect(customCount).toBeHidden();
+ const available=(await dialog.getByText(/available MCQs$/).innerText()).replace(/\D/g,'');
+ await questions.getByRole('button',{name:'All',exact:true}).click();
+ await expect(dialog.locator('.compact-setup-footer strong')).toHaveText(Number(available).toLocaleString('en-IN'));
  await questions.getByRole('button',{name:'Custom',exact:true}).click();
  await expect(customCount).toBeFocused();
+ await expect(customCount).toHaveValue(available);
+ await customCount.clear();
  await customCount.pressSequentially('104');
  await expect(customCount).toHaveValue('104');
  await expect(dialog.locator('.compact-setup-footer')).toContainText('104');
@@ -73,7 +78,7 @@ test.describe('phone setup',()=>{
   const start=dialog.getByRole('button',{name:'Start test →',exact:true});
   await expect(topics.getByRole('button',{name:'Remove Geography',exact:true})).toBeVisible();
   await expect(topics.getByRole('button',{name:'Remove History',exact:true})).toBeVisible();
-  await expect(questions.getByRole('button')).toHaveText(['10','20','Custom']);
+  await expect(questions.getByRole('button')).toHaveText(['10','20','Custom','All']);
   await page.screenshot({path:testInfo.outputPath('compact-setup-320-topics.png')});
   for(const button of await questions.getByRole('button').all()){
    const box=await button.boundingBox();
@@ -96,10 +101,15 @@ test.describe('phone setup',()=>{
   expect(landscapeStart!.y+landscapeStart!.height).toBeLessThanOrEqual(350);
   await page.setViewportSize({width:320,height:568});
 
+  const all=questions.getByRole('button',{name:'All',exact:true});
+  await all.tap();
+  await expect(all).toHaveAttribute('aria-pressed','true');
+  await expect(customCount).toBeHidden();
   await topics.getByRole('button',{name:'Remove Geography',exact:true}).tap();
   await expect(topics.getByRole('button',{name:'Remove Geography',exact:true})).toHaveCount(0);
   await expect(topics.getByRole('button',{name:'Remove History',exact:true})).toBeVisible();
   await expect(dialog.getByText(`${historyCount.toLocaleString('en-IN')} available MCQs`,{exact:true})).toBeVisible();
+  await expect(dialog.locator('.compact-setup-footer strong')).toHaveText(historyCount.toLocaleString('en-IN'));
   await topics.getByRole('button',{name:'Remove History',exact:true}).tap();
   await expect(dialog).toBeVisible();
   await expect(dialog.getByText('0 available MCQs',{exact:true})).toBeVisible();
