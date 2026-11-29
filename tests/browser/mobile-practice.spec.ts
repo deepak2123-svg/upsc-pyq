@@ -172,3 +172,57 @@ test("large text and wide formulas stay reachable in a short landscape practice"
   }));
   expect(geometry.promptTop).toBeGreaterThanOrEqual(geometry.headingBottom);
 });
+
+test("the flattened Barchan question uses the same two lists in practice, review, search and print", async ({ page, request }, testInfo) => {
+  const original = await originalPaper(request, "NDA:II:GAT:2014");
+  const question = original.questions.find(item => item.id === "nda-2014-ii-75")!;
+  expect(question.promptLines.join(" ")).toContain("Barkhan");
+  const snapshot = { ...original, questions: [question] };
+  await page.setViewportSize({ width: 320, height: 568 });
+  await openAttempt(page, snapshot);
+
+  const matching = page.getByRole("table", { name: "Items to match between List I and List II" });
+  await expect(matching.getByRole("columnheader")).toHaveText([/Geographical feature/, /Type of geographic process/]);
+  await expect(matching.locator("td:first-child")).toHaveText([/A\.Cirque/, /B\.Yardang/, /C\.Barchan/, /D\.Drumlin/]);
+  await expect(matching.locator("td:nth-child(2)")).toHaveText([
+    "1.Erosional feature of wind", "2.Depositional feature of glacier",
+    "3.Depositional feature of wind", "4.Erosional feature of glacier",
+  ]);
+  await expect(page.getByText("The original paper spells Barchan as “Barkhan”.")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  expect(await matching.evaluate(table => table.scrollWidth)).toBeLessThanOrEqual(await matching.evaluate(table => table.clientWidth + 1));
+  await page.screenshot({ path: testInfo.outputPath("barchan-practice-320.png"), fullPage: true });
+
+  await page.getByRole("group", { name: "Answer options" }).getByRole("button").first().tap();
+  await page.getByRole("button", { name: "Finish", exact: true }).tap();
+  await page.getByRole("button", { name: "Finish and view results" }).tap();
+  await page.getByRole("button", { name: "Review question 1", exact: true }).tap();
+  await expect(matching).toContainText("Barchan");
+  await expect(matching.getByRole("columnheader")).toHaveCount(2);
+  await expect.poll(() => matching.evaluate(table => getComputedStyle(table.tHead!).position)).toBe("static");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+
+  await page.goto("/?q=Barchan&exam=NDA");
+  const card = page.getByRole("article").filter({ hasText: "NDA 2014 · II · Q75" });
+  await expect(card.getByRole("table")).toContainText("Barchan");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+
+  await page.addInitScript(() => { window.print = () => undefined; });
+  await page.evaluate(value => sessionStorage.setItem(`upsc-pyq-print:${value.id}`, JSON.stringify({ snapshot: value, includeAnswerKey: true })), snapshot);
+  await page.goto(`/practice/${snapshot.id}/print`);
+  await expect(matching).toContainText("Barchan");
+  await expect(page.getByRole("button", { name: "Print / Save as PDF" })).toBeEnabled();
+});
+
+test("search displays the restored CDS map as List II and can enlarge it", async ({ page }) => {
+  await page.goto("/?q=guinea+canaries&exam=CDS");
+  const card = page.getByRole("article").filter({ hasText: "CDS 2015 · 1 · Q10" });
+  const left = card.getByRole("region", { name: /^List I$/ });
+  const right = card.getByRole("region", { name: /^List II$/ });
+  await expect(left.getByRole("listitem")).toHaveCount(4);
+  await expect(right.getByText("Location in Map")).toBeVisible();
+  const image = right.getByRole("img", { name: /Original CDS 2015 world map/ });
+  await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true);
+  await right.getByRole("button", { name: "Enlarge figure" }).tap();
+  await expect(page.getByRole("dialog", { name: "Question figure" })).toBeVisible();
+});

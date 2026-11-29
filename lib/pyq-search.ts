@@ -2,9 +2,11 @@ import { getQuestionPath, historicalPyqQuestions, type PyqQuestion } from './pyq
 import { questionContentRevision, questionEligible } from './question-review';
 import { PYQ_EXAMS, type PyqExam } from './pyq-exams';
 import { geomorphicReviewPlacements } from './geomorphic-review-placements';
+import { questionDisplayPrompt } from './question-display';
 
 export type PyqSearchResult = Pick<PyqQuestion, 'id' | 'exam' | 'year' | 'paper' | 'questionNumber' | 'subject' | 'topic' | 'subtopic' | 'promptLines' | 'options'> & {
   contentRevision: number;
+  figure?: { src: string; alt: string };
   syllabus: { subject: string; head: string; chapter: string; subtopic: string; scopeId: string } | null;
 };
 
@@ -14,12 +16,16 @@ const normalize = (value: string) => value.toLocaleLowerCase('en-IN').normalize(
 function buildSearchIndex() {
   return historicalPyqQuestions
     .filter(question => questionEligible(question.id) && geomorphicReviewPlacements.get(question.id)?.scope !== 'original-paper-only')
-    .map(question => ({
-      question,
-      prompt: normalize(question.promptLines.join(' ')),
-      options: normalize(Object.values(question.options).join(' ')),
-      metadata: normalize(`${question.exam} ${question.year} ${question.paper} question ${question.questionNumber} ${question.subject} ${question.topic} ${question.subtopic}`),
-    }));
+    .map(question => {
+      const { lines } = questionDisplayPrompt(question.id, question.promptLines);
+      const searchablePrompt = lines === question.promptLines ? lines : [...lines, ...question.promptLines];
+      return {
+        question,
+        prompt: normalize(searchablePrompt.join(' ')),
+        options: normalize(Object.values(question.options).join(' ')),
+        metadata: normalize(`${question.exam} ${question.year} ${question.paper} question ${question.questionNumber} ${question.subject} ${question.topic} ${question.subtopic}`),
+      };
+    });
 }
 
 let searchIndex: ReturnType<typeof buildSearchIndex> | undefined;
@@ -62,6 +68,10 @@ export function searchPyqs(rawQuery: string, { exam, page = 1 }: { exam?: PyqExa
     return {
       id, exam, year, paper, questionNumber, subject, topic, subtopic, promptLines, options,
       contentRevision: questionContentRevision(id),
+      figure: question.requiresFigure && question.figureKey ? {
+        src: question.figureKey,
+        alt: question.figureAlt || 'Original figure supplied with this question',
+      } : undefined,
       syllabus: path ? { subject: path.subject, head: path.head, chapter: path.topic, subtopic: path.subtopic, scopeId: path.subtopicId } : null,
     };
   });

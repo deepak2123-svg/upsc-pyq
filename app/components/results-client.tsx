@@ -8,7 +8,7 @@ import type { LocalAttempt, PracticeQuestion, PracticeSnapshot } from "../../lib
 import { createLocalAttempt, getAttempt, putAttempt } from "../../lib/practice-store";
 import { attemptReturnPath, formatPracticeTime, hasCompleteFeedback, practiceDurationMinutes, requestAnswerFeedback } from "../../lib/practice-session";
 import { PYQ_EXAM_COLORS } from "../../lib/pyq-exams";
-import { formatPracticePrompt, formatPracticeText } from "../../lib/practice-prompt";
+import { formatPracticeText } from "../../lib/practice-prompt";
 import { PracticePromptView } from "./practice-prompt-view";
 import {MathText} from './math-text';
 import { questionExclusion, questionCorrectionNotice } from '../../lib/question-review';
@@ -183,7 +183,7 @@ export function ResultsClient({ id }: { id: string }) {
           </tr>
           {expanded && <tr role="row" className="result-answer-detail-row" data-review-filtered={filteredOut || undefined}><td role="cell" colSpan={6} id={detailId}>
             <div className="result-question-detail">
-              <PracticePromptView interactive blocks={formatPracticePrompt(question.promptLines, { options: question.options })} className="result-question-prompt" figure={question.figure} underlined={question.underlined} />
+              <PracticePromptView interactive questionId={question.id} promptLines={question.promptLines} options={question.options} className="result-question-prompt" figure={question.figure} underlined={question.underlined} />
               <dl className="result-question-options">{Object.entries(question.options).map(([key, value]) => <div key={key} className={feedbackAcceptsOption(feedback, key) ? "is-correct" : selected === key ? "is-selected" : ""}>
                 <dt>{key}</dt><dd><MathText value={formatPracticeText(value)}/>{feedbackAcceptsOption(feedback, key) && <small>Correct answer</small>}{selected === key && <small>Your answer</small>}</dd>
               </div>)}</dl>

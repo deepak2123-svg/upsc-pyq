@@ -283,8 +283,8 @@
     border: 0;
   }
 
-  .result-combined-review table,
-  .result-combined-review tbody {
+  .result-combined-review .result-table-scroll > table,
+  .result-combined-review .result-table-scroll > table > tbody {
     display: block;
     width: 100%;
     min-width: 0;
@@ -292,7 +292,7 @@
     background: transparent;
   }
 
-  .result-combined-review thead {
+  .result-combined-review .result-table-scroll > table > thead {
     position: absolute;
     width: 1px;
     height: 1px;

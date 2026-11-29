@@ -409,21 +409,6 @@ html:has(.practice-question-sheet:modal, .practice-figure-dialog:modal, .finish-
     display: inline-block;
   }
 
-  .practice-prompt .matching-list-table,
-  .result-question-prompt .matching-list-table {
-    table-layout: fixed;
-    min-width: 0;
-    font-size: .9em;
-    overflow-wrap: anywhere;
-  }
-
-  .practice-prompt .matching-list-table th,
-  .practice-prompt .matching-list-table td,
-  .result-question-prompt .matching-list-table th,
-  .result-question-prompt .matching-list-table td {
-    padding: 8px;
-  }
-
   .practice-prompt .matching-list-table td > b,
   .result-question-prompt .matching-list-table td > b {
     width: auto;

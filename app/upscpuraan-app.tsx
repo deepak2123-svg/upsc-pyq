@@ -8,6 +8,7 @@ import { signInWithGoogle, signOut } from "../lib/auth/client";
 import { getSupabaseBrowser } from "../lib/supabase/client";
 import { TAXONOMY_VERSION, chapterSubtopicIds, taxonomyGroupsForSubjects, taxonomyIdForQuestion, taxonomyNode, taxonomyNodesForSubjects } from "../lib/taxonomy";
 import { MathText } from "./components/math-text";
+import { PracticePromptView } from "./components/practice-prompt-view";
 
 type Screen = "dashboard" | "builder" | "attempts" | "attempt" | "results" | "admin" | "legal";
 type Mode = "Exam" | "Practice";
@@ -811,9 +812,7 @@ function Attempt({ exam, mode, questions: qs, current, answers, review, revealed
       <div className="test-grid">
         <section className="card question-card">
           <div className="q-meta"><span>Question {current+1} of {qs.length}</span><span className="question-source">{q.subject} · {sourceLabel}</span></div>
-          <div className="prompt-lines">
-            {q.promptLines.map((line, index) => <p className={/^Statement\s/i.test(line) ? "statement-line" : ""} key={`${q.id}-line-${index}`}><MathText value={line}/></p>)}
-          </div>
+          <PracticePromptView questionId={q.id} promptLines={q.promptLines} options={q.options} className="prompt-lines" interactive />
           <div className="options">
             {Object.entries(q.options).map(([key,value]) => {
               let className = answers[current]===key ? "option selected" : "option";
@@ -884,7 +883,7 @@ function Results({result, questions, answers, exam, subjects, difficulty, mode, 
         <h2>Solutions</h2>
         {questions.map((question, index) => <article className="solution-row" key={question.id}>
           <div className="meta">Question {index + 1} · {questionSourceLabel(question)}</div>
-          <div className="solution-prompt">{question.promptLines.map((line, lineIndex) => <p key={`${question.id}-solution-line-${lineIndex}`}><MathText value={line}/></p>)}</div>
+          <PracticePromptView questionId={question.id} promptLines={question.promptLines} options={question.options} className="solution-prompt" interactive />
           <div className="solution-options">{Object.entries(question.options).map(([key, value]) => <div key={key}><span>{key}</span><MathText value={value}/></div>)}</div>
           <div className="meta">Your answer: {answers[index] ?? "Unattempted"} · {reviewedAnswer(question).exclusionReason ?? `Correct answer: ${reviewedAnswer(question).acceptedOptions?.join(' / ') ?? reviewedAnswer(question).correctOption ?? "Unavailable"}`}</div>
           <p><MathText value={question.explanation || "No editorial explanation has been added yet."}/></p>

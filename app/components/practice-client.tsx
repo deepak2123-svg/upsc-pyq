@@ -7,7 +7,7 @@ import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useStat
 import type { Bookmark, LocalAttempt, PracticeQuestion } from "../../lib/practice-types";
 import { deleteBookmark, getAttempt, listBookmarks, putAttempt, saveBookmark } from "../../lib/practice-store";
 import { attemptClock, attemptReturnPath, completeAttempt, formatPracticeTime, hasCompleteFeedback, requestAnswerFeedback } from "../../lib/practice-session";
-import { formatPracticePrompt, formatPracticeText } from "../../lib/practice-prompt";
+import { formatPracticeText } from "../../lib/practice-prompt";
 import { PYQ_EXAM_COLORS } from "../../lib/pyq-exams";
 import { PracticePromptView } from "./practice-prompt-view";
 import {MathText} from './math-text';
@@ -413,7 +413,7 @@ function PracticeAttempt({ id }: { id: string }) {
   const locked = busy || saveFailed || pendingSubmit || clock.expired || attempt.status === "completed";
   const isTimed = clock.remainingSeconds !== null;
   const timerValue = isTimed && attempt.status !== "completed" ? clock.remainingSeconds! : clock.elapsedSeconds;
-  const prompt = formatPracticePrompt(question.promptLines,{options:question.options});
+
   const sourceLabel = `${question.exam} · ${question.paper} · ${question.year}`;
   const officialPaper = isOfficialPaperSession(attempt);
   const paperTitle = officialPaper ? officialPaperTitle(attempt.snapshot.questions) : "Practice session";
@@ -468,7 +468,7 @@ function PracticeAttempt({ id }: { id: string }) {
           <div className="question-heading"><div className="question-context"><span className="visually-hidden">{questionPosition}</span><span className="question-subject-badge">{question.subject}</span>{question.topic ? <span className="question-topic-badge">{question.topic}</span> : null}</div><div className="practice-reading-controls"><fieldset className="reading-size" aria-label="Question text size"><legend>Text size</legend>{readingSizes.map((size) => <button key={size.value} type="button" title={size.label} aria-label={size.label} aria-pressed={readingSize === size.value} onClick={() => chooseReadingSize(size.value)}>{size.symbol}</button>)}</fieldset><div className="practice-compact-bookmark">{bookmarkButton}</div></div></div>
           <div className="question-copy">
             <div className="question-paper">
-              <PracticePromptView blocks={prompt} className="practice-prompt" figure={question.figure} underlined={question.underlined} containerRef={promptRef} accessibleName={questionPosition} interactive />
+              <PracticePromptView questionId={question.id} promptLines={question.promptLines} options={question.options} className="practice-prompt" figure={question.figure} underlined={question.underlined} containerRef={promptRef} accessibleName={questionPosition} interactive />
               {!singleOfficialPaper && <p className="question-origin"><span style={{ background: PYQ_EXAM_COLORS[question.exam] }} />First appeared: <strong>{sourceLabel}</strong></p>}
               {questionCorrectionNotice(question) && <p className="question-origin">{questionCorrectionNotice(question)}</p>}
             </div>

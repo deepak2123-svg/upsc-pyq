@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useState, useSyncExternalStore } from 'react';
 import type { PyqSearchResult } from '../../lib/pyq-search';
 import { MathText } from './math-text';
+import { PracticePromptView } from './practice-prompt-view';
 
 type CheckResult = {
   disposition: 'scored' | 'excluded';
@@ -67,9 +68,7 @@ export function SearchQuestionCard({ question }: { question: PyqSearchResult }) 
         </Link>
       ) : <small>{question.subject} · {question.topic}</small>}
     </header>
-    <div className="pyq-search-prompt">
-      {question.promptLines.map((line, index) => <p key={`${question.id}-${index}`}><MathText value={line} /></p>)}
-    </div>
+    <PracticePromptView questionId={question.id} promptLines={question.promptLines} options={question.options} figure={question.figure} className="pyq-search-prompt" interactive />
     <div className="pyq-search-options" role="group" aria-label={`Answer question ${question.questionNumber}`}>
       {Object.entries(question.options).map(([letter, option]) => {
         const isSelected = selected === letter;
