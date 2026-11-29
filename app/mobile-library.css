@@ -125,22 +125,6 @@ html:has(.library-panel[open], .compact-setup[open]) {
   line-height: 1.5;
 }
 
-.compact-selected-topics {
-  margin: 0 0 16px;
-}
-
-.compact-selected-topics ul {
-  margin: 5px 0 0;
-  padding-inline-start: 20px;
-}
-
-.compact-selected-topics summary {
-  display: list-item;
-  min-height: 28px;
-  padding-block: 5px;
-  cursor: pointer;
-}
-
 @media (max-width: 820px) {
   .library-workspace {
     padding-block: 12px calc(100px + env(safe-area-inset-bottom));
@@ -416,12 +400,10 @@ html:has(.library-panel[open], .compact-setup[open]) {
 
   .compact-setup .compact-setup-back,
   .compact-setup .compact-methods button,
-  .compact-setup .compact-custom-count,
   .compact-setup .compact-counts button,
   .compact-setup .compact-settings select,
   .compact-setup .compact-settings input,
-  .compact-setup .confirm-practice,
-  .compact-setup .compact-selected-topics summary {
+  .compact-setup .confirm-practice {
     min-height: 44px;
   }
 
@@ -429,24 +411,29 @@ html:has(.library-panel[open], .compact-setup[open]) {
     min-width: 44px;
   }
 
-  .compact-setup .compact-counts {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    align-items: stretch;
+  .compact-setup .compact-methods,
+  .compact-setup fieldset,
+  .compact-setup .compact-settings {
+    margin-bottom: 16px;
   }
 
-  .compact-setup .compact-custom-count {
-    grid-column: span 2;
+  .compact-setup .compact-topic-list li {
     width: 100%;
   }
 
-  .compact-counts button:last-child {
-    grid-column: span 2;
+  .compact-setup .compact-topic-list strong {
+    flex: 1;
   }
 
   .compact-setup .compact-custom-count input,
   .compact-setup .compact-settings input,
   .compact-setup .compact-settings select {
     font-size: 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .compact-setup .compact-source-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

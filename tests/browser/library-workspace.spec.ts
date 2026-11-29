@@ -314,7 +314,8 @@ test("different subjects combine into one paper and export the exact selection",
   await summary(page).getByRole("button", { name: "Finalise test" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("button", { name: "Offline - PDF paper", exact: true }).click();
-  await dialog.getByRole("group", { name: "Questions", exact: true }).getByRole("button", { name: "All", exact: true }).click();
+  await dialog.getByRole("button", { name: "Custom", exact: true }).click();
+  await dialog.getByRole("spinbutton", { name: "Custom question count" }).fill(String(expected));
   await dialog.getByLabel("Answer key", { exact: true }).selectOption("yes");
   const popupPromise = page.waitForEvent("popup");
   await dialog.getByRole("button", { name: "Create PDF →", exact: true }).click();

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useTransition, type CSSProperties, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import { useRouter } from "next/navigation";
 import { PYQ_EXAMS, PYQ_EXAM_COLORS, type PyqExam } from "../../lib/pyq-exams";
 import type { SubjectPracticeInventory } from "../../lib/pyq-catalog";
@@ -14,12 +15,14 @@ import { SyllabusNavigation } from "./syllabus-navigation";
 import { preparationDraftKey, preparationLandingScope, type PreparationExam, type PreparationView } from '../../lib/preparation-exams';
 import {PreparationSelector} from './preparation-selector';
 
-const COUNTS = [10, 20, 30, 50] as const;
+const COUNTS = [10, 20];
+const MAX_CUSTOM_COUNT = 5000;
 const DURATIONS = [10, 20, 30, 60, 120] as const;
 const format = (value: number) => value.toLocaleString("en-IN");
 type YearsByExam = Record<PyqExam, number[]>;
 type MobilePanel = "syllabus" | "sources" | "cart";
 type OpenPanel = { kind: MobilePanel; opener: HTMLElement };
+type SelectedTopic = { id: string; label: string };
 
 function LibraryPanel({ panel, title, children, onClose, opener }: {
   panel: MobilePanel; title: string; children: ReactNode; onClose: () => void; opener: HTMLElement | null;
@@ -45,19 +48,37 @@ function LibraryPanel({ panel, title, children, onClose, opener }: {
   </dialog>;
 }
 
-function PracticeSetupDialog({ matchingCount, selectedTopics, examMetrics, count, order, durationChoice, customMinutes, includeAnswerKey, shortage, validDuration, loading, exporting, canStart, error, opener, onExam, onCount, onOrder, onDuration, onCustomMinutes, onIncludeAnswerKey, onUseAll, onStart, onExport, onCancel }: {
+function PracticeSetupDialog({ matchingCount, selectedTopics, examMetrics, count, order, durationChoice, customMinutes, includeAnswerKey, shortage, validDuration, loading, exporting, canStart, error, opener, onRemoveTopic, onExam, onCount, onOrder, onDuration, onCustomMinutes, onIncludeAnswerKey, onStart, onExport, onCancel }: {
   matchingCount: number; count: number | "all" | null; order: PracticeOrder; durationChoice: string; customMinutes: string; includeAnswerKey: boolean; shortage: boolean; validDuration: boolean; loading: boolean; exporting: boolean; canStart: boolean; error: string;
   opener: HTMLElement | null;
-  selectedTopics: string[];
+  selectedTopics: SelectedTopic[];
   examMetrics: Record<PyqExam, { available: number; count: number; state: "none" | "partial" | "all" }>;
-  onExam: (exam: PyqExam) => void; onCount: (value: number | "all" | null) => void; onOrder: (value: PracticeOrder) => void; onDuration: (value: string) => void; onCustomMinutes: (value: string) => void; onIncludeAnswerKey: (value: boolean) => void; onUseAll: () => void; onStart: () => void; onExport: () => void; onCancel: () => void;
+  onRemoveTopic: (id: string) => void; onExam: (exam: PyqExam) => void; onCount: (value: number | null) => void; onOrder: (value: PracticeOrder) => void; onDuration: (value: string) => void; onCustomMinutes: (value: string) => void; onIncludeAnswerKey: (value: boolean) => void; onStart: () => void; onExport: () => void; onCancel: () => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const customCountInput = useRef<HTMLInputElement>(null);
   const [mode, setMode] = useState<"online" | "pdf">("online");
+  const [customCount, setCustomCount] = useState<string | null>(() => {
+    if (count === "all") return "";
+    return count !== null && !COUNTS.includes(count) ? String(count) : null;
+  });
   const practiceCount = count === "all" ? matchingCount : count;
+  const customCountLimit = Math.min(MAX_CUSTOM_COUNT, matchingCount);
+  const customCountError = customCount !== null && ((customCount !== "" && count === null) || shortage);
   const busy = loading || exporting;
+
+  function chooseCustomCount() {
+    if (customCount === null) {
+      // Focus within the button's tap so mobile browsers can open the keyboard.
+      flushSync(() => setCustomCount(count === null ? "" : String(count)));
+    }
+    customCountInput.current?.focus();
+  }
+
   useLayoutEffect(() => {
     const current = dialog.current;
+    const workspace = current?.closest(".library-workspace");
     current?.showModal();
     const viewport = window.visualViewport;
     const updateViewport = () => {
@@ -77,32 +98,72 @@ function PracticeSetupDialog({ matchingCount, selectedTopics, examMetrics, count
       viewport?.removeEventListener("scroll", updateViewport);
       current?.close();
       window.requestAnimationFrame(() => {
-        if (!document.querySelector("dialog[open]")) opener?.focus({ preventScroll: true });
+        if (document.querySelector("dialog[open]")) return;
+        if (opener?.isConnected && !opener.matches(":disabled")) {
+          opener.focus({ preventScroll: true });
+          return;
+        }
+        const cart = workspace?.querySelector<HTMLButtonElement>(".explorer-test-toggle");
+        const fallback = cart?.getClientRects().length ? cart : workspace?.querySelector<HTMLButtonElement>(".scope-library-browser button:not(:disabled)");
+        fallback?.focus({ preventScroll: true });
       });
     };
   }, [opener]);
   return <dialog ref={dialog} className="scope-add-dialog practice-setup-dialog compact-setup" aria-labelledby="practice-setup-title" onCancel={event => { event.preventDefault(); if (!busy) onCancel(); }}>
     <form onSubmit={event => { event.preventDefault(); if (canStart && !busy) { if (mode === "online") onStart(); else onExport(); } }}>
       <header className="compact-setup-heading">
-        <button type="button" className="compact-setup-back" aria-label="Close test setup" disabled={busy} onClick={onCancel}>←</button>
+        <button ref={closeButton} type="button" className="compact-setup-back" aria-label="Close test setup" disabled={busy} onClick={onCancel}>←</button>
         <div><h2 id="practice-setup-title">Finalise test</h2><p>{format(matchingCount)} available MCQs</p></div>
       </header>
       <div className="compact-setup-body">
-      <div className="compact-selected-topics" aria-label="Selected topics">
-        {selectedTopics.length > 1
-          ? <details><summary>{selectedTopics.length} selected topics</summary><ul>{selectedTopics.map((topic,index)=><li key={`${topic}:${index}`}>{topic}</li>)}</ul></details>
-          : <strong>{selectedTopics[0]}</strong>}
+      <div className="compact-selected-topics" role="group" aria-labelledby="compact-selected-topics-label">
+        <span id="compact-selected-topics-label">Selected topics</span>
+        {selectedTopics.length > 0 ? <ul className="compact-topic-list">
+          {selectedTopics.map(topic => <li key={topic.id}>
+            <strong>{topic.label}</strong>
+            <button type="button" aria-label={`Remove ${topic.label}`} disabled={busy} onClick={event => {
+              const row = event.currentTarget.parentElement;
+              const sibling = row?.nextElementSibling ?? row?.previousElementSibling;
+              const nextTarget = sibling?.querySelector("button") ?? closeButton.current;
+              onRemoveTopic(topic.id);
+              nextTarget?.focus({ preventScroll: true });
+            }}><span aria-hidden="true">−</span></button>
+          </li>)}
+        </ul> : <p className="compact-topic-empty" role="status">Go back to add a subject or topic.</p>}
       </div>
       <div className="compact-methods" aria-label="Attempt method">{(["online","pdf"] as const).map(value => <button key={value} type="button" disabled={busy} aria-pressed={mode === value} onClick={() => setMode(value)}>{value === "online" ? "Online test" : "Offline - PDF paper"}</button>)}</div>
       <fieldset className="compact-source-options" disabled={busy}><legend>Exam sources <small>Whole test</small></legend><div className="compact-source-grid">{PYQ_EXAMS.map(exam => {
         const metric = examMetrics[exam], included = metric.state !== "none";
         return <button type="button" key={exam} className="compact-source" aria-pressed={included} disabled={busy || metric.available === 0} style={{"--exam-color":PYQ_EXAM_COLORS[exam]} as CSSProperties} onClick={() => onExam(exam)}><span><i aria-hidden="true" />{exam} · {format(included ? metric.count : metric.available)}</span><small>{included ? metric.state === "partial" ? "Selected years" : "Included" : "Excluded"}</small></button>;
       })}</div></fieldset>
-      <fieldset className="compact-count-options" disabled={busy}><legend>Questions</legend><div className="compact-counts">{COUNTS.map(value => <button type="button" key={value} aria-pressed={count === value} onClick={() => onCount(value)}>{value}</button>)}<label className="compact-custom-count"><input aria-label="Custom question count" type="number" inputMode="numeric" min={1} max={matchingCount} step={1} value={typeof count === "number" && !COUNTS.includes(count as typeof COUNTS[number]) ? count : ""} placeholder="Custom" onChange={event => { const value=Number(event.target.value);onCount(event.target.value!==""&&Number.isInteger(value)&&value>0?value:null); }} /></label><button type="button" aria-pressed={count === "all"} onClick={() => onCount("all")}>All</button></div></fieldset>
-      {matchingCount === 0
+      <fieldset className="compact-count-options" disabled={busy || matchingCount === 0}>
+        <legend>Questions</legend>
+        <div className="compact-counts">
+          {COUNTS.map(value => <button type="button" key={value} aria-pressed={customCount === null && count === value} onClick={() => {
+            setCustomCount(null);
+            onCount(value);
+          }}>{value}</button>)}
+          <button type="button" aria-pressed={customCount !== null} onClick={chooseCustomCount}>Custom</button>
+        </div>
+        {customCount !== null && <div className="compact-custom-count">
+          <label htmlFor="practice-custom-count">Custom question count</label>
+          <input id="practice-custom-count" ref={customCountInput} type="number" inputMode="numeric" min={1} max={Math.max(1, count === "all" ? matchingCount : customCountLimit)} step={1}
+            aria-describedby={customCountLimit > 0 ? "practice-custom-range" : undefined} aria-invalid={customCountError || undefined}
+            value={count === "all" ? matchingCount || "" : customCount} onChange={event => {
+              const raw = event.target.value;
+              const value = Number(raw);
+              setCustomCount(raw);
+              onCount(/^\d+$/.test(raw) && value > 0 && value <= MAX_CUSTOM_COUNT ? value : null);
+            }} />
+          {customCountLimit > 0 && <p id="practice-custom-range" className="compact-count-range" role={customCountError ? "alert" : undefined}>
+            {customCountError ? `Enter a whole number between 1 and ${format(customCountLimit)}.` : `1–${format(customCountLimit)} questions`}
+          </p>}
+        </div>}
+      </fieldset>
+      {matchingCount === 0 && selectedTopics.length > 0
         ? <p className="compact-hint" role="alert">Include an exam source with available questions.</p>
-        : count === null ? <p className="compact-hint">Choose a question count.</p> : null}
-      {shortage ? <div className="scope-shortage" role="alert"><p>Only {format(matchingCount)} questions match.</p><button type="button" disabled={busy} onClick={onUseAll}>Use all {format(matchingCount)} available</button></div> : null}
+        : matchingCount > 0 && count === null && customCount === null ? <p className="compact-hint">Choose a question count.</p> : null}
+      {shortage && customCount === null && <p className="compact-hint" role="alert">Only {format(matchingCount)} questions match. Choose Custom to enter a smaller count.</p>}
       <div className="compact-settings">
         <label>{mode === "pdf" ? "Time printed on paper" : "Time limit"}<select aria-label={mode === "pdf" ? "Time printed on paper" : "Time limit"} disabled={busy} value={durationChoice} onChange={event => onDuration(event.target.value)}><option value="untimed">No time limit</option>{DURATIONS.map(minutes => <option key={minutes} value={String(minutes)}>{minutes} minutes</option>)}<option value="custom">Custom</option></select></label>
         <label>Question order<select aria-label="Question order" disabled={busy} value={order} onChange={event => onOrder(event.target.value as PracticeOrder)}><option value="newest">Newest first</option><option value="shuffle">Shuffle questions</option></select></label>
@@ -113,7 +174,7 @@ function PracticeSetupDialog({ matchingCount, selectedTopics, examMetrics, count
       {error ? <p className="inline-error" role="alert">{error}</p> : null}
       </div>
       <footer className="compact-setup-footer">
-        <div aria-live="polite"><strong>{format(practiceCount ?? matchingCount)}</strong><small>{practiceCount === null ? "MCQs available" : shortage ? "MCQs requested" : "MCQs selected"}</small></div>
+        <div aria-live="polite"><strong>{format(matchingCount === 0 ? 0 : practiceCount ?? matchingCount)}</strong><small>{practiceCount === null || matchingCount === 0 ? "MCQs available" : shortage ? "MCQs requested" : "MCQs selected"}</small></div>
         <button type="submit" className="scope-primary confirm-practice" disabled={!canStart || busy}>{busy ? "Preparing…" : mode === "online" ? "Start test →" : "Create PDF →"}</button>
       </footer>
     </form>
@@ -289,7 +350,10 @@ export function ArchiveWorkspace({ initialInventory, initialExam }: { initialInv
   const filteredPaths=useMemo(()=>Object.fromEntries(Object.entries(paths).map(([id,exams])=>[id,exams.filter(exam=>enabledExams.includes(exam))])),[paths,enabledExams]);
   const totals = useMemo(() => selectionCountsByYears(filteredPaths,index,workingInventory.questionYearsById,selectedYearsByExam), [filteredPaths,index,workingInventory.questionYearsById,selectedYearsByExam]);
   const selectedIds = useMemo(() => selectedScopeIds(paths, index), [paths, index]);
-  const selectedTopicLabels = useMemo(() => selectedIds.map(id => index.nodesById.get(id)?.label).filter((label): label is string => Boolean(label)), [selectedIds, index]);
+  const selectedTopics = useMemo(() => selectedIds.flatMap(id => {
+    const topic = index.nodesById.get(id);
+    return topic ? [{ id, label: topic.label }] : [];
+  }), [selectedIds, index]);
   const current = focusId ? index.nodesById.get(focusId) : undefined;
   const activeView = (current && views?.find(view => view.subjectIds.includes(current.subjectId))) || views?.find(view => view.id === viewId) || views?.[0];
   const visibleSubjectIds = activeView?.subjectIds;
@@ -391,7 +455,7 @@ export function ArchiveWorkspace({ initialInventory, initialExam }: { initialInv
     setPaths({}); setError(""); setNotice("Selection cleared.");
   }
   function remove(id: string) {
-    if (loading || !restored) return;
+    if (loading || exporting || !restored) return;
     setPaths((existing) => removeScope(existing, id, index)); setError("");
     setNotice(`${index.nodesById.get(id)?.label ?? "Topic"} removed from test.`);
   }
@@ -516,7 +580,7 @@ export function ArchiveWorkspace({ initialInventory, initialExam }: { initialInv
     {mobilePanel?.kind === "syllabus" ? <LibraryPanel panel="syllabus" title="Library" opener={mobilePanel.opener} onClose={() => setMobilePanel(null)}><div className="library-panel-content">{syllabusTree}</div></LibraryPanel> : null}
     {mobilePanel?.kind === "sources" ? <LibraryPanel panel="sources" title="Question sources" opener={mobilePanel.opener} onClose={() => setMobilePanel(null)}><div className="library-panel-content">{sourceFilters}</div></LibraryPanel> : null}
     {mobilePanel?.kind === "cart" ? <LibraryPanel panel="cart" title="Your test" opener={mobilePanel.opener} onClose={() => setMobilePanel(null)}><div className="scope-test-summary library-panel-content">{testContents}</div></LibraryPanel> : null}
-    {setup ? <PracticeSetupDialog matchingCount={totals.matchingCount} selectedTopics={selectedTopicLabels} examMetrics={setupSourceMetrics} count={count} order={order} durationChoice={durationChoice} customMinutes={customMinutes} includeAnswerKey={includeAnswerKey} shortage={shortage} validDuration={validDuration} loading={loading} exporting={exporting} canStart={canStart} error={error} opener={setup.opener} onExam={toggleSetupSource} onCount={(value) => { setCount(value); setError(""); }} onOrder={setOrder} onDuration={(value) => { setDurationChoice(value); setError(""); }} onCustomMinutes={setCustomMinutes} onIncludeAnswerKey={setIncludeAnswerKey} onUseAll={() => setCount("all")} onStart={() => void startPractice()} onExport={() => void exportPaper()} onCancel={() => {
+    {setup ? <PracticeSetupDialog matchingCount={totals.matchingCount} selectedTopics={selectedTopics} examMetrics={setupSourceMetrics} count={count} order={order} durationChoice={durationChoice} customMinutes={customMinutes} includeAnswerKey={includeAnswerKey} shortage={shortage} validDuration={validDuration} loading={loading} exporting={exporting} canStart={canStart} error={error} opener={setup.opener} onRemoveTopic={remove} onExam={toggleSetupSource} onCount={(value) => { setCount(value); setError(""); }} onOrder={setOrder} onDuration={(value) => { setDurationChoice(value); setError(""); }} onCustomMinutes={setCustomMinutes} onIncludeAnswerKey={setIncludeAnswerKey} onStart={() => void startPractice()} onExport={() => void exportPaper()} onCancel={() => {
       setSetup(null);
       setError("");
       if (setup.returnToCart && window.matchMedia("(max-width: 1280px)").matches) setMobilePanel(setup.returnToCart);

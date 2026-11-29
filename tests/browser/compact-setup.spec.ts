@@ -1,13 +1,13 @@
 import {expect,test} from '@playwright/test';
 
-test('compact setup keeps sources explicit, validates timing and starts the selected online test',async({page})=>{
+test('compact setup keeps sources explicit, validates timing and starts the selected online test',async({page},testInfo)=>{
  await page.goto('/library');
  const browser=page.locator('.scope-library-browser');
  await browser.getByRole('button',{name:'Add to test: Geography',exact:true}).click();
  await page.locator('.scope-test-summary').getByRole('button',{name:'Finalise test →',exact:true}).click();
  const dialog=page.getByRole('dialog',{name:'Finalise test',exact:true});
  await expect(dialog).toBeVisible();
- await expect(dialog.getByLabel('Selected topics')).toContainText('Geography');
+ await expect(dialog.getByRole('group',{name:'Selected topics'})).toContainText('Geography');
  expect((await dialog.boundingBox())!.width).toBeLessThanOrEqual(521);
  const sources=dialog.locator('.compact-source');
  await expect(sources).toHaveCount(4);
@@ -21,16 +21,20 @@ test('compact setup keeps sources explicit, validates timing and starts the sele
  for(const exam of ['CAPF','CDS','NDA'])await sources.filter({hasText:exam}).click();
  await expect(dialog.getByRole('button',{name:'Start test →',exact:true})).toBeDisabled();
  await cse.click();
- const customCount=dialog.getByLabel('Custom question count',{exact:true});
- const customControl=dialog.locator('.compact-custom-count');
- const customBox=await customControl.boundingBox();
- expect(customBox?.width).toBe(86);
- expect(customBox?.height).toBe(38);
- await expect(customCount).toHaveAttribute('placeholder','Custom');
- expect(await customCount.evaluate(input=>getComputedStyle(input).appearance)).toBe('textfield');
- await customCount.fill('17');
- await expect(dialog.locator('.compact-setup-footer')).toContainText('17');
- await dialog.getByRole('group',{name:'Questions',exact:true}).getByRole('button',{name:'10',exact:true}).click();
+ const questions=dialog.getByRole('group',{name:'Questions',exact:true});
+ await expect(questions.getByRole('button')).toHaveText(['10','20','Custom']);
+ const customCount=questions.getByRole('spinbutton',{name:'Custom question count',exact:true});
+ await expect(customCount).toBeHidden();
+ await questions.getByRole('button',{name:'Custom',exact:true}).click();
+ await expect(customCount).toBeFocused();
+ await customCount.pressSequentially('104');
+ await expect(customCount).toHaveValue('104');
+ await expect(dialog.locator('.compact-setup-footer')).toContainText('104');
+ await customCount.fill('10000');
+ await expect(customCount).toHaveAttribute('aria-invalid','true');
+ await expect(dialog.getByRole('button',{name:'Start test →',exact:true})).toBeDisabled();
+ await questions.getByRole('button',{name:'10',exact:true}).click();
+ await expect(customCount).toBeHidden();
  await dialog.getByLabel('Time limit',{exact:true}).selectOption('custom');
  await dialog.getByLabel('Custom minutes',{exact:true}).fill('0');
  await expect(dialog.getByRole('button',{name:'Start test →',exact:true})).toBeDisabled();
@@ -38,10 +42,10 @@ test('compact setup keeps sources explicit, validates timing and starts the sele
  await dialog.getByRole('button',{name:'Offline - PDF paper',exact:true}).click();
  await dialog.getByLabel('Answer key',{exact:true}).selectOption('yes');
  await dialog.getByRole('button',{name:'Online test',exact:true}).click();
- await page.screenshot({path:'tmp/compact-setup-desktop.png'});
+ await page.screenshot({path:testInfo.outputPath('compact-setup-desktop.png')});
  await page.setViewportSize({width:390,height:844});
  expect(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
- await page.screenshot({path:'tmp/compact-setup-mobile.png'});
+ await page.screenshot({path:testInfo.outputPath('compact-setup-mobile.png')});
  const created=page.waitForResponse(r=>r.url().endsWith('/api/practice-snapshots')&&r.request().method()==='POST');
  await dialog.getByRole('button',{name:'Start test →',exact:true}).click();
  const snapshot=await(await created).json();
@@ -49,4 +53,51 @@ test('compact setup keeps sources explicit, validates timing and starts the sele
  expect(snapshot.questions.every((q:{exam:string})=>q.exam==='CSE')).toBe(true);
  expect(snapshot.recipe.durationMinutes).toBe(15);
  await expect(page.locator('.question-heading')).toContainText('Question 1 of 10');
+});
+
+test.describe('phone setup',()=>{
+ test.use({viewport:{width:320,height:568},isMobile:true,hasTouch:true});
+
+ test('removes whole subjects in setup and keeps count controls within reach',async({page},testInfo)=>{
+  await page.goto('/library');
+  const browser=page.locator('.scope-library-browser');
+  await browser.getByRole('button',{name:'Add to test: Geography',exact:true}).tap();
+  await browser.getByRole('button',{name:'Add to test: History',exact:true}).tap();
+  const historyCount=Number(await browser.locator('[data-scope-id="subject:history"]').getAttribute('data-available-count'));
+  expect(historyCount).toBeGreaterThan(0);
+  await page.locator('.scope-mobile-bar').getByRole('button',{name:'Finalise test →',exact:true}).tap();
+
+  const dialog=page.getByRole('dialog',{name:'Finalise test',exact:true});
+  const topics=dialog.getByRole('group',{name:'Selected topics'});
+  const questions=dialog.getByRole('group',{name:'Questions',exact:true});
+  const start=dialog.getByRole('button',{name:'Start test →',exact:true});
+  await expect(topics.getByRole('button',{name:'Remove Geography',exact:true})).toBeVisible();
+  await expect(topics.getByRole('button',{name:'Remove History',exact:true})).toBeVisible();
+  await expect(questions.getByRole('button')).toHaveText(['10','20','Custom']);
+  await page.screenshot({path:testInfo.outputPath('compact-setup-320-topics.png')});
+  for(const button of await questions.getByRole('button').all()){
+   const box=await button.boundingBox();
+   expect(box?.height).toBeGreaterThanOrEqual(44);
+   expect(box!.x + box!.width).toBeLessThanOrEqual(320);
+  }
+  await questions.getByRole('button',{name:'Custom',exact:true}).tap();
+  const customCount=questions.getByRole('spinbutton',{name:'Custom question count',exact:true});
+  await expect(customCount).toHaveAttribute('inputmode','numeric');
+  await customCount.pressSequentially('104');
+  await expect(customCount).toHaveValue('104');
+  await expect(start).toBeInViewport();
+  expect(await dialog.evaluate(el=>el.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.screenshot({path:testInfo.outputPath('compact-setup-320.png')});
+
+  await topics.getByRole('button',{name:'Remove Geography',exact:true}).tap();
+  await expect(topics.getByRole('button',{name:'Remove Geography',exact:true})).toHaveCount(0);
+  await expect(topics.getByRole('button',{name:'Remove History',exact:true})).toBeVisible();
+  await expect(dialog.getByText(`${historyCount.toLocaleString('en-IN')} available MCQs`,{exact:true})).toBeVisible();
+  await topics.getByRole('button',{name:'Remove History',exact:true}).tap();
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByText('0 available MCQs',{exact:true})).toBeVisible();
+  await expect(start).toBeDisabled();
+  await dialog.getByRole('button',{name:'Close test setup',exact:true}).tap();
+  await expect(page.locator('.scope-mobile-bar')).toContainText('0 MCQs');
+ });
 });

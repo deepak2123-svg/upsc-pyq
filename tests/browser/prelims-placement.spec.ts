@@ -57,7 +57,8 @@ test('2015 innovation institution is browsable and its reviewed pilgrimage/Rowla
   const created=page.waitForResponse(response=>response.url().endsWith('/api/practice-snapshots')&&response.request().method()==='POST');
   await summary.getByRole('button',{name:/^Test this folder/}).click();
   const dialog=page.getByRole('dialog');await dialog.getByRole('button',{name: "Online test", exact: true}).click();
-  await dialog.getByRole('group',{name: "Questions", exact: true}).getByRole('button',{name: "All",exact:true}).click();
+  await dialog.getByRole('button',{name: "Custom",exact:true}).click();
+  await dialog.getByRole('spinbutton',{name: "Custom question count"}).fill('1');
   await dialog.getByRole('button',{name:'Start test →',exact:true}).click();
   const response=await created;expect(response.status()).toBe(201);
   expect((await response.json()).questions.map((q:{id:string})=>q.id)).toEqual(['cse-2015-gs-i-10']);
@@ -98,7 +99,8 @@ test('reviewed national-calendar topic opens through setup, grading and a one-an
   await summary.getByRole('button',{name:/^Test this folder/}).click();
   const dialog=page.getByRole('dialog');
   await dialog.getByRole('button',{name: "Online test", exact: true}).click();
-  await dialog.getByRole('group',{name: "Questions", exact: true}).getByRole('button',{name: "All",exact:true}).click();
+  await dialog.getByRole('button',{name: "Custom",exact:true}).click();
+  await dialog.getByRole('spinbutton',{name: "Custom question count"}).fill('1');
   await dialog.getByRole('button',{name:'Start test →',exact:true}).click();
   const response=await created;expect(response.status()).toBe(201);
   const snapshot:PracticeSnapshot=await response.json();
@@ -167,7 +169,8 @@ test('historical BRICS membership keeps one occurrence when IR and Current Affai
   const created=page.waitForResponse(r=>r.url().endsWith('/api/practice-snapshots')&&r.request().method()==='POST');
   await summary.getByRole('button',{name:/Set up test/}).click();const dialog=page.getByRole('dialog');
   await dialog.getByRole('button',{name: "Online test", exact: true}).click();
-  await dialog.getByRole('group',{name: "Questions", exact: true}).getByRole('button',{name: "All",exact:true}).click();
+  await dialog.getByRole('button',{name: "Custom",exact:true}).click();
+  await dialog.getByRole('spinbutton',{name: "Custom question count"}).fill(String(ids.size));
   await dialog.getByRole('button',{name: "Start test →",exact:true}).click();
   const response=await created;expect(response.status()).toBe(201);const snapshot=await response.json();
   expect(snapshot.questions.map((q:any)=>q.id).sort()).toEqual([...ids].sort());
@@ -196,7 +199,8 @@ test('source-reviewed Legal aid opens from the explorer and scores through setup
   await summary.getByRole('button',{name:/^Test this folder/}).click();
   const dialog=page.getByRole('dialog');
   await dialog.getByRole('button',{name: "Online test", exact: true}).click();
-  await dialog.getByRole('group',{name: "Questions", exact: true}).getByRole('button',{name: "All",exact:true}).click();
+  await dialog.getByRole('button',{name: "Custom",exact:true}).click();
+  await dialog.getByRole('spinbutton',{name: "Custom question count"}).fill('1');
   await dialog.getByRole('button',{name:'Start test →',exact:true}).click();
   const response=await created;expect(response.status()).toBe(201);
   const snapshot=await response.json();
@@ -267,7 +271,8 @@ test('History overlap stays unique through source counts, timed setup, results a
   await summary.getByRole('button',{name:'Set up test'}).click();
   const dialog=page.getByRole('dialog');
   await dialog.getByRole('button',{name: "Online test", exact: true}).click();
-  await dialog.getByRole('group',{name: "Questions", exact: true}).getByRole('button',{name: "All",exact:true}).click();
+  await dialog.getByRole('button',{name: "Custom",exact:true}).click();
+  await dialog.getByRole('spinbutton',{name: "Custom question count"}).fill('4');
   await dialog.getByLabel('Time limit',{exact:true}).selectOption('30');
   await dialog.getByRole('button',{name:'Start test →',exact:true}).click();
   await expect(page).toHaveURL(/\/practice\/[^/]+$/);

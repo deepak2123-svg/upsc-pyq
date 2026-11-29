@@ -38,7 +38,9 @@ test('target selector, separate carts, NDA branches and optional sources', async
   await page.reload();
   await expect(page.locator('.test-cart-total strong')).toHaveText(ndaCount);
   await page.getByRole('button', { name: 'Finalise test →', exact: true }).first().click();
-  await page.getByRole('button', { name: 'All', exact: true }).click();
+  const setup = page.getByRole('dialog', { name: 'Finalise test' });
+  await setup.getByRole('button', { name: 'Custom', exact: true }).click();
+  await setup.getByRole('spinbutton', { name: 'Custom question count' }).fill(ndaCount.replaceAll(',', ''));
   await page.getByRole('button', { name: 'Start test →', exact: true }).click();
   await expect(page).toHaveURL(/\/practice\//);
   await page.getByRole('link', { name: 'Exit test', exact: true }).click();

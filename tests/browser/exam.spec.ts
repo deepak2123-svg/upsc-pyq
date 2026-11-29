@@ -177,7 +177,8 @@ test("Exit restores the exam-specific builder's scope, sources, size and duratio
   await choose(page, CHAPTER);
   await expect(page.getByTestId("matching-count").locator("strong")).toHaveText("5");
   let dialog = await openOnlineSetup(page);
-  await dialog.getByRole("group", { name: "Questions", exact: true }).getByRole("button", { name: "All", exact: true }).click();
+  await dialog.getByRole("button", { name: "Custom", exact: true }).click();
+  await dialog.getByRole("spinbutton", { name: "Custom question count" }).fill("5");
   await dialog.getByLabel("Time limit", { exact: true }).selectOption("20");
   await start(page).click();
   await expect(page.locator(".question-heading")).toContainText("Question 1 of 5");
@@ -188,7 +189,7 @@ test("Exit restores the exam-specific builder's scope, sources, size and duratio
   await expect(syllabus.getByRole("button", { name: "Physical Geography", exact: true })).toBeVisible();
   await expect(syllabus.getByRole("button", { name: CHAPTER, exact: true })).toHaveAttribute("aria-current", "location");
   dialog = await openOnlineSetup(page);
-  await expect(dialog.getByRole("group", { name: "Questions", exact: true }).getByRole("button", { name: "All", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(dialog.getByRole("spinbutton", { name: "Custom question count" })).toHaveValue("5");
   await expect(dialog.getByLabel("Time limit", { exact: true })).toHaveValue("20");
   const exams = dialog.getByRole("group", { name: /Exam sources/ });
   await expect(exams.getByRole("button", { name: /^CSE\b/ })).toHaveAttribute("aria-pressed", "true");

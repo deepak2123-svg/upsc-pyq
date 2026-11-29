@@ -26,6 +26,8 @@ test('a saved exact subset survives catalogue growth, reload, source changes and
   await summary.getByRole('button',{name:/^Finalise test/}).click();
   const dialog=page.getByRole('dialog');
   await dialog.getByRole('button',{name: "Online test", exact: true}).click();
+  await expect(dialog.getByRole('button',{name:'Custom',exact:true})).toHaveAttribute('aria-pressed','true');
+  await expect(dialog.getByRole('spinbutton',{name:'Custom question count'})).toHaveValue('1');
   await expect(dialog.getByLabel('Time limit',{exact:true})).toHaveValue('20');
   const response=page.waitForResponse(response=>response.url().endsWith('/api/practice-snapshots')&&response.request().method()==='POST');
   await dialog.getByRole('button',{name:'Start test →',exact:true}).click();
