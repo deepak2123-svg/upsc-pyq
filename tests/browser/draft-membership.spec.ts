@@ -15,7 +15,7 @@ test('a saved exact subset survives catalogue growth, reload, source changes and
   await expect(page.locator('.explorer-test-items li')).toHaveCount(1);
   await expect(page.locator('.scope-library-browser').getByRole('button',{name:`Open ${leaf.label}`,exact:true})).toBeVisible();
   await page.screenshot({path:testInfo.outputPath('saved-exact-subset.png'),fullPage:true});
-  const source = page.getByRole('group',{name:'Included exam sources'}).getByRole('button',{name:/^CSE,/});
+  const source = page.getByRole('region', { name: 'Exam sources' }).getByRole('button', { name: /^CSE,/ });
   await source.click();
   await expect(count).toHaveText('0');
   await expect(summary.getByRole('button',{name:/^Finalise test/})).toBeDisabled();
@@ -25,9 +25,9 @@ test('a saved exact subset survives catalogue growth, reload, source changes and
   await expect(count).toHaveText('1');
   await summary.getByRole('button',{name:/^Finalise test/}).click();
   const dialog=page.getByRole('dialog');
+  await dialog.getByRole('button',{name: "Online test", exact: true}).click();
   await expect(dialog.getByRole('button',{name:'Custom',exact:true})).toHaveAttribute('aria-pressed','true');
   await expect(dialog.getByRole('spinbutton',{name:'Custom question count'})).toHaveValue('1');
-  await dialog.getByRole('button',{name: "Online test", exact: true}).click();
   await expect(dialog.getByLabel('Time limit',{exact:true})).toHaveValue('20');
   const response=page.waitForResponse(response=>response.url().endsWith('/api/practice-snapshots')&&response.request().method()==='POST');
   await dialog.getByRole('button',{name:'Start test →',exact:true}).click();
@@ -37,6 +37,37 @@ test('a saved exact subset survives catalogue growth, reload, source changes and
   expect(result.recipe.frozenScopes[0].id).toBe(`draft:${leaf.id}`);
   await expect(page).toHaveURL(/\/practice\/[^/]+$/);
   await expect(page.locator('.question-heading')).toContainText('Question 1 of 1');
+});
+
+test('an older broken preparation draft recovers only the exact frozen target question', async ({ page, request }) => {
+  const inventory = await (await request.get('/api/pyqs/inventory?preparationExam=NDA')).json();
+  const leaf = inventory.nodes.find((node: { label: string }) => node.label === 'Climate negotiations');
+  const [id] = leaf.questionIdsByExam.NDA;
+  const empty = { CSE: [], CAPF: [], CDS: [], NDA: [] };
+  await page.goto('/prepare/NDA');
+  const draftKey = 'upsc-pyq-builder:preparation-v1:NDA';
+  await page.waitForFunction(key => sessionStorage.getItem(key) !== null, draftKey);
+  await page.evaluate(({ key, draft }) => sessionStorage.setItem(key, JSON.stringify(draft)), {
+    key: draftKey,
+    draft: {
+      version: 6, inventoryVersion: inventory.version, taxonomyVersion: inventory.taxonomyVersion,
+      paths: { [leaf.id]: [] }, focusId: leaf.id, enabledExams: ['CSE'], yearsByExam: empty, count: 'all',
+      frozenScopes: [{ id: leaf.id, subjectId: leaf.subjectId, label: leaf.label, parentId: leaf.parentId,
+        order: leaf.order, questionIdsByExam: { ...empty, NDA: [id] } }],
+    },
+  });
+  await page.reload();
+  const cart = page.locator('.scope-dock');
+  await expect(cart.getByTestId('matching-count').locator('strong')).toHaveText('1');
+  await cart.getByRole('button', { name: /^Finalise test/ }).click();
+  const dialog = page.getByRole('dialog', { name: 'Finalise test' });
+  await expect(dialog.getByRole('spinbutton', { name: 'Custom question count' })).toHaveValue('1');
+  const created = page.waitForResponse(response => response.url().endsWith('/api/practice-snapshots') && response.request().method() === 'POST');
+  await dialog.getByRole('button', { name: /^Start test/ }).click();
+  const response = await created;
+  expect(response.status()).toBe(201);
+  const result = await response.json();
+  expect(result.questions.map((question: { id: string }) => question.id)).toEqual([id]);
 });
 
 test('unverifiable pre-membership working drafts require confirmation, not silent enlargement',async({page,request})=>{

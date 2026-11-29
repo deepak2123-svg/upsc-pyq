@@ -23,7 +23,8 @@ test('rounded selector merges only the completed choice and reopens without dupl
  await page.reload();await expect(summary).toContainText('English');await summary.click();await expect(english).toHaveAttribute('aria-pressed','true');
  await page.setViewportSize({width:390,height:844});await english.click();
  await expect(page.locator('.preparation-selector-options')).toBeHidden();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
- await summary.click();await expect(summary).toBeHidden();
+ await summary.click();
+ await expect(page.getByRole('dialog',{name:'Choose preparation'})).toBeVisible();
  await page.screenshot({path:'tmp/preparation-selector-mobile.png',fullPage:true});expect(errors).toEqual([]);
 });
 

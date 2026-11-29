@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import { useId, type CSSProperties } from "react";
 import type { PyqExam } from "../../lib/pyq-exams";
 import {
   scopeDisplayNumber,
@@ -12,7 +12,7 @@ type SyllabusNavigationProps = {
   index: SelectionIndex;
   focusPath: ScopeNode[];
   expandedIds: string[];
-  preferredExam?: PyqExam;
+  enabledExams: readonly PyqExam[];
   visibleSubjectIds?: string[];
   disabled?: boolean;
   onBrowse: (id: string) => void;
@@ -22,21 +22,19 @@ type SyllabusNavigationProps = {
 
 const format = (value: number) => value.toLocaleString("en-IN");
 
-function nodeCount(node: ScopeNode, preferredExam?: PyqExam) {
-  return preferredExam ? node.examCounts[preferredExam] : node.questionCount;
-}
-
 export function SyllabusNavigation({
   index,
   focusPath,
   expandedIds,
-  preferredExam,
+  enabledExams,
   visibleSubjectIds,
   disabled = false,
   onBrowse,
   onBrowseRoot,
   onToggle,
 }: SyllabusNavigationProps) {
+  const chaptersTitleId = useId();
+  const nodeCount = (node: ScopeNode) => enabledExams.reduce((sum, exam) => sum + node.examCounts[exam], 0);
   const activeId = focusPath.at(-1)?.id;
   const activePathIds = new Set(focusPath.map((node) => node.id));
   const expanded = new Set(expandedIds);
@@ -74,7 +72,7 @@ export function SyllabusNavigation({
         >
           <span data-numbered={Boolean(displayNumber)}>{displayNumber ? <small>{displayNumber.replace(/^Chapter\s+/i, "")}</small> : null}<span className="syllabus-node-label">{node.label}</span></span>
         </button>
-        <span className="scope-syllabus-count">{format(nodeCount(node, preferredExam))}</span>
+        <span className="scope-syllabus-count">{format(nodeCount(node))}</span>
       </div>
       {children.length && isExpanded ? <ul>{children.map((child) => renderNode(child, depth + 1))}</ul> : null}
     </li>;
@@ -86,10 +84,10 @@ export function SyllabusNavigation({
       <span>{subject ? "← All subjects" : "Subjects"}</span>
     </button>
     {subject ? <>
-      <button type="button" className="syllabus-subject" disabled={disabled} aria-label={subject.label} aria-current={activeId === subject.id ? "location" : undefined} onClick={() => onBrowse(subject.id)}><strong>{subject.label}</strong><span>{format(nodeCount(subject, preferredExam))}</span></button>
-      <ul className="syllabus-sections">{(index.childrenById.get(subject.id) || []).filter((node) => subject.legacyOnly||!node.legacyOnly).map((node) => <li key={node.id}><button type="button" disabled={disabled} aria-label={node.label} aria-current={node.id === activeId ? "location" : undefined} data-active={section?.id === node.id} onClick={() => onBrowse(node.id)}><span>{node.kind === "head" && subject.label === "Mathematics" ? `${scopeDisplayNumber(node.id,index)} · ` : node.kind === "head" && subject.label === "Geography" ? `${node.order}. ` : null}{node.label}</span><small>{format(nodeCount(node, preferredExam))}</small></button></li>)}</ul>
-    </> : <ul className="syllabus-sections">{subjects.map((node) => <li key={node.id}><button type="button" disabled={disabled} aria-label={node.label} onClick={() => onBrowse(node.id)}><strong>{node.label}</strong><small>{format(nodeCount(node, preferredExam))}</small></button></li>)}</ul>}
+      <button type="button" className="syllabus-subject" disabled={disabled} aria-label={subject.label} aria-current={activeId === subject.id ? "location" : undefined} onClick={() => onBrowse(subject.id)}><strong>{subject.label}</strong><span>{format(nodeCount(subject))}</span></button>
+      <ul className="syllabus-sections">{(index.childrenById.get(subject.id) || []).filter((node) => subject.legacyOnly||!node.legacyOnly).map((node) => <li key={node.id}><button type="button" disabled={disabled} aria-label={node.label} aria-current={node.id === activeId ? "location" : undefined} data-active={section?.id === node.id} onClick={() => onBrowse(node.id)}><span>{node.kind === "head" && subject.label === "Mathematics" ? `${scopeDisplayNumber(node.id,index)} · ` : node.kind === "head" && subject.label === "Geography" ? `${node.order}. ` : null}{node.label}</span><small>{format(nodeCount(node))}</small></button></li>)}</ul>
+    </> : <ul className="syllabus-sections">{subjects.map((node) => <li key={node.id}><button type="button" disabled={disabled} aria-label={node.label} onClick={() => onBrowse(node.id)}><strong>{node.label}</strong><small>{format(nodeCount(node))}</small></button></li>)}</ul>}
     </section>
-    {section ? <section className="syllabus-chapters-panel" aria-labelledby="syllabus-chapters-title"><header><small>{section.label}</small><h3 id="syllabus-chapters-title">{isNdaScience ? "NCERT-style chapters & topics" : "Chapters & subchapters"}</h3>{isNdaScience ? <p>Arranged for progressive study without class labels.</p> : null}</header><ul className="scope-syllabus-tree">{(index.childrenById.get(section.id) || []).filter((node) => section.legacyOnly||!node.legacyOnly).map((node) => renderNode(node, 0))}</ul></section> : null}
+    {section ? <section className="syllabus-chapters-panel" aria-labelledby={chaptersTitleId}><header><small>{section.label}</small><h3 id={chaptersTitleId}>{isNdaScience ? "NCERT-style chapters & topics" : "Chapters & subchapters"}</h3>{isNdaScience ? <p>Arranged for progressive study without class labels.</p> : null}</header><ul className="scope-syllabus-tree">{(index.childrenById.get(section.id) || []).filter((node) => section.legacyOnly||!node.legacyOnly).map((node) => renderNode(node, 0))}</ul></section> : null}
   </nav>;
 }

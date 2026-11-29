@@ -1,7 +1,113 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { formatPracticePrompt, formatPracticeText } from "../lib/practice-prompt.ts";
+import { combinedQuestions } from "../lib/combined-question-bank.ts";
 import fs from 'node:fs';
+
+test("restores both lists in the compact geomorphology question", () => {
+  const paper = JSON.parse(fs.readFileSync("content/nda-2014-ii-official-paper.json"));
+  const question = paper.questions.find(question => question.id === "nda-2014-ii-75");
+  const original = JSON.stringify(question);
+  const [intro, table, code] = formatPracticePrompt(question.promptLines);
+  assert.match(intro.text, /^Match List-I with List-II/);
+  assert.equal(table.kind, "match-table");
+  assert.equal(table.left.heading, "List-I");
+  assert.equal(table.left.title, "Geographical feature");
+  assert.equal(table.right.heading, "List-II");
+  assert.equal(table.right.title, "Type of geographic process");
+  assert.deepEqual(table.left.items.map(item => [item.label, item.punctuation, item.text]), [
+    ["A", ".", "Cirque"],
+    ["B", ".", "Yardang"],
+    ["C", ".", "Barkhan"],
+    ["D", ".", "Drumlin"],
+  ]);
+  assert.deepEqual(table.right.items.map(item => [item.label, item.text]), [
+    ["1", "Erosional feature of wind"],
+    ["2", "Depositional feature of glacier"],
+    ["3", "Depositional feature of wind"],
+    ["4", "Erosional feature of glacier"],
+  ]);
+  assert.deepEqual(code, { kind: "text", text: "Code:" });
+  assert.equal(JSON.stringify(question), original);
+});
+
+test("reads stacked headings, delimited rows, and titles from the directions", () => {
+  const cases = [
+    ["nda-2015-i", 63, ["Compound", "Nature"], ["Sodium hydroxide", "Strong acid"]],
+    ["nda-2015-ii", 83, ["Place", "Normal vegetation type"], ["Western Ghats", "Tropical Moist Deciduous"]],
+    ["nda-2016-ii", 61, ["River", "Mouth of the river"], ["Danube", "North sea"]],
+    ["nda-2017-i", 99, ["", ""], ["Manganese", "Uttarakhand"]],
+  ];
+  for (const [paperId, number, titles, firstItems] of cases) {
+    const paper = JSON.parse(fs.readFileSync("content/" + paperId + "-official-paper.json"));
+    const question = paper.questions.find(question => question.questionNumber === number);
+    const table = formatPracticePrompt(question.promptLines).find(block => block.kind === "match-table");
+    assert.ok(table, question.id);
+    assert.deepEqual([table.left.title, table.right.title], titles, question.id);
+    assert.deepEqual([table.left.items[0].text, table.right.items[0].text], firstItems, question.id);
+    assert.deepEqual(table.left.items.map(item => item.label), ["A", "B", "C", "D"], question.id);
+    assert.deepEqual(table.right.items.map(item => item.label), ["1", "2", "3", "4"], question.id);
+  }
+});
+
+test("preserves parenthesis markers and leaves a malformed match written as supplied", () => {
+  const input = "List I: List II: A) Alpha 1) One B) Beta 2) Two C) Gamma 3) Three";
+  const [table] = formatPracticePrompt([input]);
+  assert.equal(table.kind, "match-table");
+  assert.deepEqual(table.left.items[1], { label: "B", punctuation: ")", text: "Beta" });
+  assert.deepEqual(table.right.items[1], { label: "2", punctuation: ")", text: "Two" });
+  const ambiguous = input.replace("B) Beta", "D) Beta");
+  assert.deepEqual(formatPracticePrompt([ambiguous]), [{ kind: "text", text: ambiguous }]);
+});
+
+test("every text-to-text matching question renders both lists in source order", () => {
+  const mapQuestions = new Set(["capf-2017-i-120", "capf-2019-i-113", "capf-2019-i-120", "cds-2015-1-10"]);
+  let checked = 0;
+  for (const question of combinedQuestions) {
+    const source = question.promptLines.map(formatPracticeText).join(" ").replace(/\s+/g, " ");
+    const hasTwoLists = /\bList\s*[-–—]?\s*(?:I|1)\b.*\bList\s*[-–—]?\s*(?:II|2)\b/i.test(source);
+    if (!hasTwoLists || mapQuestions.has(question.id)) continue;
+    const table = formatPracticePrompt(question.promptLines, { options: question.options })
+      .find(block => block.kind === "match-table");
+    assert.ok(table, question.id);
+    for (const list of [table.left, table.right]) {
+      let end = 0;
+      assert.ok(list.items.length >= 2, question.id);
+      for (const { label, punctuation, text } of list.items) {
+        const item = label + punctuation + " " + text;
+        const start = source.indexOf(item, end);
+        assert.ok(text && start >= end, question.id + ": " + item);
+        end = start + item.length;
+      }
+    }
+    checked++;
+  }
+  assert.ok(checked >= 98);
+});
+
+test("a matching map keeps the left list and source directions beside the figure", () => {
+  const cases = [
+    ["capf-2017-i-120", "National Park", "Location in map", ["Code:"]],
+    ["capf-2019-i-113", "River", "Location in map", ["① ② ③ ④", "Code: A B C D"]],
+    ["capf-2019-i-120", "Border of Sikkim", "Location in map", ["Use the numbered locations shown in the original map.", "Code: A B C D"]],
+    ["cds-2015-1-10", "Ocean current", "Location in Мар", []],
+  ];
+  for (const [id, leftTitle, rightTitle, directions] of cases) {
+    const question = combinedQuestions.find(question => question.id === id);
+    const [intro, map, ...trailing] = formatPracticePrompt(question.promptLines, { hasFigure: true });
+    assert.match(intro.text, /^Match List I with List II/, id);
+    assert.equal(map.kind, "match-figure", id);
+    assert.equal(map.left.title, leftTitle, id);
+    assert.deepEqual(map.left.items.map(item => item.label), ["A", "B", "C", "D"], id);
+    assert.deepEqual(map.right, { heading: "List II", title: rightTitle }, id);
+    assert.deepEqual(trailing.map(block => block.text), directions, id);
+    assert.deepEqual(
+      formatPracticePrompt(question.promptLines, { hasFigure: false }),
+      question.promptLines.map(text => ({ kind: "text", text: formatPracticeText(text).trim() })),
+      id,
+    );
+  }
+});
 
 test('NDA II 2026 preserves chemical tables and Roman-to-letter matching lists',()=>{
   const questions=JSON.parse(fs.readFileSync('content/reviewed-prelims-imports.json')).questions;

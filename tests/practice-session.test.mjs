@@ -73,17 +73,17 @@ test("match-the-list questions become an aligned two-column table", () => {
     { kind: "text", text: "Match List-I with List-II and select the correct answer using the code given below the Lists:" },
     {
       kind: "match-table",
-      left: { title: "Weathering type", items: [
-        { label: "A", text: "Chemical weathering" },
-        { label: "B", text: "Mechanical weathering" },
-        { label: "C", text: "Glacial deposits" },
-        { label: "D", text: "Deposition by ground-water" },
+      left: { heading: "List-I", title: "Weathering type", items: [
+        { label: "A", punctuation: ".", text: "Chemical weathering" },
+        { label: "B", punctuation: ".", text: "Mechanical weathering" },
+        { label: "C", punctuation: ".", text: "Glacial deposits" },
+        { label: "D", punctuation: ".", text: "Deposition by ground-water" },
       ] },
-      right: { title: "Landform/Process", items: [
-        { label: "1", text: "Till" },
-        { label: "2", text: "Oxidation" },
-        { label: "3", text: "Plant roots" },
-        { label: "4", text: "Stalactite" },
+      right: { heading: "List-II", title: "Landform/Process", items: [
+        { label: "1", punctuation: ".", text: "Till" },
+        { label: "2", punctuation: ".", text: "Oxidation" },
+        { label: "3", punctuation: ".", text: "Plant roots" },
+        { label: "4", punctuation: ".", text: "Stalactite" },
       ] },
     },
   ]);

@@ -66,8 +66,16 @@ function pathsFor(nodes) {
 
 test("multi-placement inventory conserves every unique parent and examination count", async () => {
   const data = await inventory();
+  const { questions: cds2025Questions } = JSON.parse(await readFile(
+    new URL('../content/staging/cds-2025-i-gk-import-draft.json', import.meta.url), 'utf8',
+  ));
+  assert.equal(cds2025Questions.length, 120);
   assert.equal(data.version, 4);
-  assert.equal(data.totalCount, 2521); // The reviewed GS roster excludes defence-only and original-paper-only questions.
+  assert.equal(data.totalCount, 2521 + cds2025Questions.length);
+  const cds2025Ids = new Set(cds2025Questions.map(question => question.id));
+  const visibleCdsIds = new Set(data.nodes.filter(node => node.kind === 'subtopic' && !node.legacyOnly)
+    .flatMap(node => node.questionIdsByExam.CDS).filter(id => cds2025Ids.has(id)));
+  assert.deepEqual(visibleCdsIds, cds2025Ids);
   assert.equal(data.mappedCount + data.unmappedCount, data.totalCount);
   assert.ok(data.mappedCount >= 1208, 'Reviewed mappings must not disappear');
   assert.equal(new Set(data.nodes.map((node) => node.id)).size, data.nodes.length);
@@ -81,6 +89,7 @@ test("multi-placement inventory conserves every unique parent and examination co
   latestPaper.questions.unshift(...JSON.parse(await readFile(new URL('../content/nda-2017-i-official-paper.json',import.meta.url),'utf8')).questions);
   latestPaper.questions.unshift(...JSON.parse(await readFile(new URL('../content/nda-2016-ii-official-paper.json',import.meta.url),'utf8')).questions);
   latestPaper.questions.unshift(...JSON.parse(await readFile(new URL('../content/nda-2016-i-official-paper.json',import.meta.url),'utf8')).questions);
+  latestPaper.questions.push(...cds2025Questions);
   // The reviewed paper overlay supersedes old placements (not raw records).
   // Q79 geological eras and Q124 Indian soils leave their former Physical homes.
   for(const q of latestPaper.questions){expectedPhysical.delete(q.id);if(questionEligible(q.id)&&[{subject:q.subject,head:q.taxonomyHead},...q.additionalPaths].some(p=>p.subject==='Geography'&&p.head==='Physical Geography'))expectedPhysical.add(q.id);}

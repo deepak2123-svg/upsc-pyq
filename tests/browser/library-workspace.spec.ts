@@ -8,7 +8,7 @@ const add = (page: Page, name: string) => browser(page).getByRole("button", { na
 const count = (page: Page) => summary(page).getByTestId("matching-count").locator("strong");
 const heading = (page: Page) => browser(page).locator(".scope-cards-heading h3");
 const physicalCount=async(page:Page)=>{
-  const data=await(await page.request.get('/api/pyqs/inventory')).json();
+  const data=await(await page.request.get('/api/pyqs/inventory?preparationExam=CSE')).json();
   return data.nodes.find((node:{kind:string;label:string;legacyOnly?:boolean})=>node.kind==='head'&&node.label==='Physical Geography'&&!node.legacyOnly).questionCount as number;
 };
 const chapterUnionCount=async(page:Page,labels:string[],exams=['CSE','CAPF','CDS','NDA'])=>{
@@ -220,16 +220,16 @@ test("economic current affairs can be browsed and added from either subject with
 test("unnumbered chapters use the panel width and the library heading fits", async ({ page }, testInfo) => {
   await open(page, "Geography");
   await open(page, "Human & Economic Geography");
-  const label = page.locator(".syllabus-chapters-panel .syllabus-node-label").first();
   for (const width of [1600, 1024, 390, 320]) {
     await page.setViewportSize({ width, height: 1000 });
     if (width <= 820) await page.locator(".scope-syllabus-mobile-toggle").click();
+    const label = page.getByRole("navigation", { name: "Syllabus" }).locator(".syllabus-chapters-panel .syllabus-node-label").first();
     await expect(label).toBeVisible();
     const bounds = await label.boundingBox();
     expect(bounds!.width).toBeGreaterThan(100);
     expect(bounds!.height).toBeLessThan(70);
     if (width <= 820) await page.keyboard.press("Escape");
-    const title = page.getByRole("heading", { name: "Question library", exact: true });
+    const title = page.getByRole("heading", { name: "CSE question library", exact: true });
     const titleBounds = await title.boundingBox();
     expect(titleBounds!.x + titleBounds!.width).toBeLessThanOrEqual(width);
     expect(await title.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
@@ -314,7 +314,8 @@ test("different subjects combine into one paper and export the exact selection",
   await summary(page).getByRole("button", { name: "Finalise test" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("button", { name: "Offline - PDF paper", exact: true }).click();
-  await dialog.getByRole("group", { name: "Questions", exact: true }).getByRole("button", { name: "All", exact: true }).click();
+  await dialog.getByRole("button", { name: "Custom", exact: true }).click();
+  await dialog.getByRole("spinbutton", { name: "Custom question count" }).fill(String(expected));
   await dialog.getByLabel("Answer key", { exact: true }).selectOption("yes");
   const popupPromise = page.waitForEvent("popup");
   await dialog.getByRole("button", { name: "Create PDF →", exact: true }).click();
@@ -396,15 +397,16 @@ test("mobile library drawer and test panel remain independently usable", async (
   await expect(tree).not.toBeVisible();
   await add(page, "Physical Geography");
   await page.locator(".explorer-test-toggle").click();
-  await expect(summary(page)).toBeVisible();
-  const panelBounds=await summary(page).boundingBox();
+  const cart = page.getByRole("dialog", { name: "Your test" });
+  await expect(cart).toBeVisible();
+  const panelBounds=await cart.boundingBox();
   expect(panelBounds!.x+panelBounds!.width).toBeLessThanOrEqual(390);
-  await expect(count(page)).toHaveText(String(await physicalCount(page)));
+  await expect(cart.getByTestId("matching-count").locator("strong")).toHaveText(String(await physicalCount(page)));
   await page.screenshot({ path: testInfo.outputPath("explorer-mobile.png"), fullPage: true });
   await page.screenshot({ path: 'tmp/test-cart-mobile.png', fullPage: true });
-  await summary(page).getByRole("button", { name: "Clear all", exact: true }).click();
+  await cart.getByRole("button", { name: "Clear all", exact: true }).click();
+  await cart.getByRole("button", { name: "Close your test", exact: true }).click();
   await expect(heading(page)).toHaveText("Geography");
-  await summary(page).getByRole("button", { name: "Close ×", exact: true }).click();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await expect(page.locator(".scope-mobile-bar").getByRole("button", { name: "Finalise test" })).toBeDisabled();
   await add(page, "Physical Geography");

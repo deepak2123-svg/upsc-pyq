@@ -89,6 +89,13 @@ test.describe('phone setup',()=>{
   expect(await dialog.evaluate(el=>el.scrollWidth)).toBeLessThanOrEqual(320);
   await page.screenshot({path:testInfo.outputPath('compact-setup-320.png')});
 
+  await page.setViewportSize({width:900,height:350});
+  await expect(dialog).toHaveCSS('position','fixed');
+  await expect(start).toBeInViewport();
+  const landscapeStart=await start.boundingBox();
+  expect(landscapeStart!.y+landscapeStart!.height).toBeLessThanOrEqual(350);
+  await page.setViewportSize({width:320,height:568});
+
   await topics.getByRole('button',{name:'Remove Geography',exact:true}).tap();
   await expect(topics.getByRole('button',{name:'Remove Geography',exact:true})).toHaveCount(0);
   await expect(topics.getByRole('button',{name:'Remove History',exact:true})).toBeVisible();

@@ -1,23 +1,31 @@
+type MatchItem = { label: string; punctuation: string; text: string };
+type MatchHeading = { heading: string; title: string };
+type MatchList = MatchHeading & { items: MatchItem[] };
+
 export type PracticePromptBlock =
   | { kind: "text"; text: string }
   | { kind: "statement"; marker: string; text: string }
   | { kind: "error-line"; segments: { marker: string; text: string }[] }
   | { kind: "word-order"; segments: { marker: string; text: string }[] }
   | { kind: "pair-table"; leftTitle: string; rightTitle: string; rows: { marker: string; left: string; right: string }[] }
-  | {
-    kind: "match-table";
-    left: { title: string; items: { label: string; text: string }[] };
-    right: { title: string; items: { label: string; text: string }[] };
-  };
+  | { kind: "match-table"; left: MatchList; right: MatchList }
+  | { kind: "match-figure"; left: MatchList; right: MatchHeading };
 
 const numberedMarker = /(?<!\S)(\d{1,2})([.)])\s+/g;
 const romanMarker = /(?<!\S)(I|II|III|IV|V|VI|VII|VIII|IX|X)([.)])\s+/gi;
 const instructionMarker = /\s+(?=(?:Select|Choose) the (?:correct )?answer\b|Which of the (?:following|statements|above)\b|How many of the (?:above|following)\b)/i;
 const leadingArabicMarker = /^\s*(\d{1,2})([.)])\s+(.+)$/;
 const leadingRomanMarker = /^\s*(I|II|III|IV|V|VI|VII|VIII|IX|X)([.)])\s+(.+)$/i;
-const listOneMarker = /\bList\s*[-–—]?\s*(?:I|1)\s*\(([^)]*)\)/i;
-const listTwoMarker = /\bList\s*[-–—]?\s*(?:II|2)\s*\(([^)]*)\)/i;
-const letteredItemMarker = /(?<!\S)([A-Z])[.)]\s+/g;
+const listHeading = /\b(List\s*[-–—]?\s*(II|2|I|1))(?![\p{L}\p{N}])(?:\s*\(([^()]*)\))?/giu;
+const spacedMatchMarker = /(?<![\p{L}\p{N}])([1-9][0-9]?|VIII|VII|III|II|IV|VI|IX|[IVX]|[A-H])([.)])(?=\s)/gu;
+const compactMatchMarker = /(?<![\p{Lu}\p{N}])([1-9][0-9]?|VIII|VII|III|II|IV|VI|IX|[IVX]|[A-H])([.)])(?=\s)/gu;
+const matchDirections = /(?:\b[Cc]odes?\s*:|(?<=[a-z])Code\s*:|\s+(?:Select|Choose) the (?:correct )?(?:answer|code)\b)/;
+const separatedTitles = /^\s*\(([^()]*)\)\s*[:|;]\s*\(([^()]*)\)\s*[:|;]?/;
+const listSchemes = [
+  ["A", "B", "C", "D", "E", "F", "G", "H"],
+  Array.from({ length: 10 }, (_, index) => String(index + 1)),
+  ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"],
+];
 const errorMarker = /^\(([a-z])\)$/i;
 const inlineErrorMarker = /\(([a-d])\)/gi;
 const inlineWordOrderMarker = /\(([PQRS])\)/g;
@@ -238,44 +246,113 @@ function splitSequence(line: string, marker: RegExp, valueOf: (value: string) =>
   return blocks;
 }
 
-function listItems(value: string, marker: RegExp, expectedLabels: string[]) {
+function matchItems(value: string, marker: RegExp) {
   const matches = [...value.matchAll(marker)];
-  if (matches.length < 2 || !matches.every((match, index) => match[1].toUpperCase() === expectedLabels[index])) return null;
-  return matches.map((match, index) => {
-    const markerStart = match.index! + (match[0].startsWith(" ") ? 1 : 0);
-    const contentStart = markerStart + match[0].trimStart().length;
-    const contentEnd = matches[index + 1]?.index ?? value.length;
-    return { label: match[1].toUpperCase(), text: value.slice(contentStart, contentEnd).trim() };
-  });
+  if (matches.length < 2 || value.slice(0, matches[0].index).trim()) return [];
+  const items = matches.map((match, index) => ({
+    label: match[1],
+    punctuation: match[2],
+    text: value.slice(match.index + match[0].length, matches[index + 1]?.index ?? value.length).trim(),
+  }));
+  return items.every(item => item.text) ? items : [];
+}
+
+function matchScheme(items: MatchItem[]) {
+  if (items.length < 2) return undefined;
+  return listSchemes.find(scheme => items.every((item, index) => item.label === scheme[index]));
+}
+
+function joinMatchRows(items: MatchItem[], compact = false) {
+  if (items.length < (compact ? 6 : 4) || items.length % 2) return null;
+  const leftItems = items.filter((_, index) => index % 2 === 0);
+  const rightItems = items.filter((_, index) => index % 2 === 1);
+  const leftScheme = matchScheme(leftItems);
+  const rightScheme = matchScheme(rightItems);
+  return leftScheme && rightScheme && leftScheme !== rightScheme ? { leftItems, rightItems } : null;
 }
 
 /** Recognise imported match-the-list stems without changing their stored wording. */
-function matchingListBlocks(lines: string[]): PracticePromptBlock[] | null {
+function matchingListBlocks(lines: string[], hasFigure?: boolean): PracticePromptBlock[] | null {
   const value = lines.join(" ").replace(/\s+/g, " ").trim();
-  const first = listOneMarker.exec(value);
-  if (!first) return null;
-  const afterFirst = first.index + first[0].length;
-  const second = listTwoMarker.exec(value.slice(afterFirst));
-  if (!second) return null;
-  const secondStart = afterFirst + second.index;
-  const afterSecond = secondStart + second[0].length;
-  const codeStart = value.slice(afterSecond).search(/\s+(?:Code\s*:|Select the (?:correct )?answer\b)/i);
-  const leftText = value.slice(afterFirst, secondStart);
-  const rightText = value.slice(afterSecond, codeStart >= 0 ? afterSecond + codeStart : value.length);
-  const romanLeft = /^\s*I[.)]\s/.test(leftText);
-  const leftItems = romanLeft ? listItems(leftText, romanMarker, ["I","II","III","IV","V"]) : listItems(leftText, letteredItemMarker, ["A", "B", "C", "D", "E"]);
-  const rightItems = romanLeft ? listItems(rightText, letteredItemMarker, ["A","B","C","D","E"]) : listItems(rightText, numberedMarker, ["1", "2", "3", "4", "5"]) ?? listItems(rightText,romanMarker,["I","II","III","IV","V"]);
-  if (!leftItems || !rightItems) return null;
+  const headings = [...value.matchAll(listHeading)];
+  const firstIndex = headings.findLastIndex((heading, index) =>
+    /^(?:I|1)$/i.test(heading[2]) && /^(?:II|2)$/i.test(headings[index + 1]?.[2] ?? ""),
+  );
+  if (firstIndex < 0) return null;
+  const first = headings[firstIndex];
+  const second = headings[firstIndex + 1];
+  const afterSecond = value.slice(second.index + second[0].length);
+  const codeStart = afterSecond.search(matchDirections);
+  const leftText = value.slice(first.index + first[0].length, second.index).replace(/^\s*[:|]?\s*/, "").trim();
+  let rightText = afterSecond.slice(0, codeStart < 0 ? afterSecond.length : codeStart).replace(/^\s*[:|]?\s*/, "").trim();
+  let leftTitle = first[3]?.trim() || "";
+  let rightTitle = second[3]?.trim() || "";
+
+  const splitTitles = !leftText && !leftTitle && !rightTitle ? rightText.match(separatedTitles) : null;
+  if (splitTitles) {
+    leftTitle = splitTitles[1].trim();
+    rightTitle = splitTitles[2].trim();
+    rightText = rightText.slice(splitTitles[0].length).trim();
+  }
+  // Some transcriptions give the titles in the directions and repeat only the
+  // list names at the table. Reuse the source titles while retaining the directions.
+  if (firstIndex > 1) {
+    const [earlierLeft, earlierRight] = headings.slice(firstIndex - 2, firstIndex);
+    if (/^(?:I|1)$/i.test(earlierLeft[2]) && /^(?:II|2)$/i.test(earlierRight[2])) {
+      leftTitle ||= earlierLeft[3]?.trim() || "";
+      rightTitle ||= earlierRight[3]?.trim() || "";
+    }
+  }
+
   const introduction = value.slice(0, first.index).trim();
-  const trailing = codeStart >= 0 ? value.slice(afterSecond + codeStart).trim() : "";
+  const trailing = codeStart < 0 ? "" : afterSecond.slice(codeStart).trim();
+  const prefix: PracticePromptBlock[] = introduction ? [{ kind: "text", text: introduction }] : [];
+  const suffix: PracticePromptBlock[] = trailing ? [{ kind: "text", text: trailing }] : [];
+  const left = { heading: first[1], title: leftTitle };
+  const right = { heading: second[1], title: rightTitle };
+
+  const interleaved = !leftText;
+  let parsed;
+  if (interleaved) {
+    parsed = joinMatchRows(matchItems(rightText, spacedMatchMarker))
+      ?? joinMatchRows(matchItems(rightText, compactMatchMarker), true);
+  } else {
+    const leftItems = matchItems(leftText, spacedMatchMarker);
+    const rightItems = matchItems(rightText, spacedMatchMarker);
+    if (matchScheme(leftItems)) {
+      if (matchScheme(rightItems)) parsed = { leftItems, rightItems };
+      // Some papers print a numbered map as the second list. Use the original
+      // figure only when available and retain any accompanying source text.
+      else if (hasFigure && /^location in (?:the )?(?:map|мар)$/iu.test(right.title)) {
+        return [
+          ...prefix,
+          { kind: "match-figure", left: { ...left, items: leftItems }, right },
+          ...(rightText ? [{ kind: "text" as const, text: rightText }] : []),
+          ...suffix,
+        ];
+      }
+    }
+  }
+  if (!parsed) return lines.map(text => ({ kind: "text", text }));
+  const { leftItems, rightItems } = parsed;
+  const allItems = [...leftItems, ...rightItems];
+  // Remove only separators that mark the imported grid consistently.
+  if (interleaved && allItems.every(item => item.text.endsWith(":"))) {
+    for (const item of allItems) item.text = item.text.slice(0, -1).trimEnd();
+  } else if (interleaved && leftItems.every(item => item.text.endsWith("|"))) {
+    for (const item of leftItems) item.text = item.text.slice(0, -1).trimEnd();
+    for (const item of rightItems.slice(0, -1)) item.text = item.text.replace(/;$/, "").trimEnd();
+  }
+  if (allItems.some(item => !item.text)) return lines.map(text => ({ kind: "text", text }));
+
   return [
-    ...(introduction ? [{ kind: "text" as const, text: introduction }] : []),
+    ...prefix,
     {
-      kind: "match-table" as const,
-      left: { title: first[1]?.trim() || "List I", items: leftItems },
-      right: { title: second[1]?.trim() || "List II", items: rightItems },
+      kind: "match-table",
+      left: { ...left, items: leftItems },
+      right: { ...right, items: rightItems },
     },
-    ...(trailing ? [{ kind: "text" as const, text: trailing }] : []),
+    ...suffix,
   ];
 }
 
@@ -331,7 +408,10 @@ function pairedRowBlocks(lines: string[]): PracticePromptBlock[] | null {
  * It only restructures a sequential list beginning at 1, so years, quantities,
  * and other isolated numbers remain untouched.
  */
-export function formatPracticePrompt(lines: string[],meta?:{options?:Record<string,string>}): PracticePromptBlock[] {
+export function formatPracticePrompt(
+  lines: string[],
+  meta?: { options?: Record<string, string>; hasFigure?: boolean },
+): PracticePromptBlock[] {
   const cleanLines = lines.map((line) => formatPracticeText(line).trim()).filter(Boolean);
   const optionErrorLine=optionErrorLineBlocks(cleanLines,meta?.options);
   if(optionErrorLine)return optionErrorLine;
@@ -345,7 +425,7 @@ export function formatPracticePrompt(lines: string[],meta?:{options?:Record<stri
   if(sentenceOrder)return sentenceOrder;
   const wordOrder = wordOrderBlocks(cleanLines,meta?.options);
   if (wordOrder) return wordOrder;
-  const matchingLists = matchingListBlocks(cleanLines);
+  const matchingLists = matchingListBlocks(cleanLines, meta?.hasFigure);
   if (matchingLists) return matchingLists;
   const pairedRows = pairedRowBlocks(cleanLines);
   if (pairedRows) return pairedRows;

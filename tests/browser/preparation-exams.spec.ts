@@ -3,7 +3,8 @@ import type {Page} from '@playwright/test';
 
 async function openSelector(page:Page){
  const change=page.getByRole('button',{name:'Change preparation selection',exact:true});
- if(await change.isVisible()){await change.click();await expect(change).toBeHidden();}
+ await change.click();
+ await expect(page.getByRole('group',{name:'Preparing for',exact:true})).toBeVisible();
 }
 async function changeExam(page:Page,exam:string){
  await openSelector(page);
@@ -13,7 +14,9 @@ async function changeExam(page:Page,exam:string){
 
 test('target selector, separate carts, NDA branches and optional sources', async ({ page }) => {
   await page.goto('/prepare/NDA');
-  await expect(page.getByRole('button', { name: 'UPSC NDA',exact:true })).toHaveAttribute('aria-pressed','true');
+  await openSelector(page);
+  await expect(page.getByRole('group', { name: 'Preparing for', exact: true })
+    .getByRole('button', { name: 'UPSC NDA', exact: true })).toHaveAttribute('aria-pressed','true');
   const gat = page.getByRole('group', { name: 'GAT section', exact: true });
   await expect(gat.getByRole('button')).toHaveText(['English', 'GS', 'Science']);
   await gat.getByRole('button', { name: 'English', exact: true }).click();
@@ -25,8 +28,6 @@ test('target selector, separate carts, NDA branches and optional sources', async
   await page.getByRole('button', { name: 'Add entire folder', exact: true }).click();
   await expect(page.locator('.test-cart-total strong')).not.toHaveText('0');
   const ndaCount = await page.locator('.test-cart-total strong').innerText();
-  await expect(page.locator('.scope-source-grid button').filter({ hasText: 'NDA' })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('.scope-source-grid button').filter({ hasText: 'CSE' })).toHaveAttribute('aria-pressed', 'false');
   await openSelector(page);
   await gat.getByRole('button', { name: 'GS', exact: true }).click();
   await expect(page.locator('.test-cart-total strong')).toHaveText(ndaCount);
@@ -37,27 +38,63 @@ test('target selector, separate carts, NDA branches and optional sources', async
   await expect(page.locator('.test-cart-total strong')).toHaveText(ndaCount);
   await page.reload();
   await expect(page.locator('.test-cart-total strong')).toHaveText(ndaCount);
-  await page.getByRole('button', { name: 'Finalise test →', exact: true }).first().click();
-  await page.getByRole('button', { name: 'All', exact: true }).click();
-  await page.getByRole('button', { name: 'Start test →', exact: true }).click();
+  await page.locator('.scope-test-summary').getByRole('button', { name: 'Finalise test →', exact: true }).click();
+  const setup = page.getByRole('dialog', { name: 'Finalise test' });
+  const sources = setup.getByRole('group', { name: /^Exam sources/ });
+  const nda = sources.getByRole('button', { name: /^NDA ·/ });
+  await expect(nda).toHaveAttribute('aria-pressed', 'true');
+  const cse = sources.getByRole('button', { name: /^CSE ·/ });
+  await expect(cse).toHaveAttribute('aria-pressed', 'false');
+  await expect(cse).toBeDisabled();
+  await nda.click();
+  await expect(setup.getByText('0 available MCQs', { exact: true })).toBeVisible();
+  await nda.click();
+  await setup.getByRole('button', { name: 'Custom', exact: true }).click();
+  await setup.getByRole('spinbutton', { name: 'Custom question count' }).fill(ndaCount.replaceAll(',', ''));
+  await setup.getByRole('button', { name: 'Start test →', exact: true }).click();
   await expect(page).toHaveURL(/\/practice\//);
   await page.getByRole('link', { name: 'Exit test', exact: true }).click();
   await expect(page).toHaveURL(/\/prepare\/NDA/);
   await expect(page.locator('.test-cart-total strong')).toHaveText(ndaCount);
 });
 
-test('empty maths and CSAT topics stay browsable, with responsive navigation', async ({ page }) => {
+test('empty maths and CSAT topics stay browsable, with responsive navigation', async ({ page }, testInfo) => {
   await page.goto('/prepare/NDA');
+  const change = page.getByRole('button', { name: 'Change preparation selection', exact: true });
+  await change.click();
+  await page.keyboard.press('Escape');
+  await expect(change).toHaveAttribute('aria-expanded', 'false');
+  await expect(change).toBeFocused();
+  await openSelector(page);
   await page.getByRole('group', { name: 'Paper', exact: true }).getByRole('button', { name: 'Mathematics', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Open Differential Calculus', exact: true })).toBeVisible();
+  const mathematics = page.getByRole('region', { name: 'Mathematics chapters', exact: true });
+  await expect(mathematics.getByRole('button', { name: 'Open Functions, Limits, Continuity and Differentiability', exact: true })).toBeVisible();
+  await mathematics.getByRole('button', { name: 'Open Pair of Straight Lines', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Pair of Straight Lines', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Add entire folder', exact: true })).toBeDisabled();
   await changeExam(page,'CDS');
+  await openSelector(page);
   await expect(page.getByText('OTA: English + General Knowledge. Mathematics: IMA / INA / AFA.')).toBeVisible();
-  await changeExam(page,'CSE');
+  await page.getByRole('group', { name: 'Preparing for', exact: true })
+    .getByRole('button', { name: 'UPSC CSE', exact: true }).click();
+  await expect(page).toHaveURL(/\/prepare\/CSE/);
+  await openSelector(page);
   await page.getByRole('button', { name: 'GS Paper II / CSAT', exact: true }).click();
   await page.getByRole('button', { name: 'Open CSAT', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Open Data Interpretation', exact: true })).toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(page.getByRole('button', { name: 'Change preparation selection',exact:true })).toBeVisible();
+  await expect(change).toHaveAttribute('aria-haspopup', 'dialog');
+  await openSelector(page);
+  const selector = page.getByRole('dialog', { name: 'Choose preparation', exact: true });
+  await expect(selector.getByRole('button', { name: 'UPSC CSE', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(selector.getByRole('button', { name: 'GS Paper II / CSAT', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await selector.getByRole('button', { name: 'Close preparation', exact: true }).click();
+  await expect(selector).toBeHidden();
+  await expect(change).toBeFocused();
+  await openSelector(page);
+  await page.keyboard.press('Escape');
+  await expect(selector).toBeHidden();
+  await expect(change).toBeFocused();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await page.screenshot({ path: 'tmp/preparation-mobile.png', fullPage: true });
+  await page.screenshot({ path: testInfo.outputPath('preparation-mobile.png'), fullPage: true });
 });

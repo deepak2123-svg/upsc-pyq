@@ -1,5 +1,6 @@
 import katex from "katex";
 import {normalizeMathDelimiters} from '../../lib/math-text-normalizer';
+import { PracticeFormula } from "./practice-media";
 
 const accentToken = /([A-Za-z](?:\u20d7|\u0302)|[îĵ])/gu;
 const latexToken = /(\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])/g;
@@ -20,7 +21,7 @@ function UnicodeMathText({value}:{value:string}) {
   })}</>;
 }
 
-function LatexMath({value}:{value:string}) {
+function LatexMath({value,interactive}:{value:string;interactive:boolean}) {
   const displayMode=value.startsWith('\\[');
   const expression=value.slice(2,-2);
   const cacheKey=`${displayMode?'display':'inline'}:${expression}`;
@@ -29,14 +30,15 @@ function LatexMath({value}:{value:string}) {
     html=katex.renderToString(expression,{displayMode,throwOnError:false,strict:false,output:'htmlAndMathml'});
     latexHtml.set(cacheKey,html);
   }
-  return <span className={displayMode?'math-latex math-latex-display':'math-latex'} dangerouslySetInnerHTML={{__html:html}}/>;
+  return interactive ? <PracticeFormula html={html} display={displayMode}/>
+    : <span className={displayMode?'math-latex math-latex-display':'math-latex'} dangerouslySetInnerHTML={{__html:html}}/>;
 }
 
 /** Render delimited LaTeX plus imported Unicode accents without changing source text. */
-export function MathText({value}:{value:string}) {
+export function MathText({value,interactive=false}:{value:string;interactive?:boolean}) {
   return <>{normalizeMathDelimiters(value).split(latexToken).map((token,index)=>
     /^(?:\\\([\s\S]*\\\)|\\\[[\s\S]*\\\])$/.test(token)
-      ? <LatexMath value={token} key={index}/>
+      ? <LatexMath value={token} interactive={interactive} key={index}/>
       : <UnicodeMathText value={token} key={index}/>
   )}</>;
 }

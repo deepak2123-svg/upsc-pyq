@@ -3,11 +3,11 @@ import {feedbackAnswerLabel,feedbackAcceptsOption} from '../../lib/answer-option
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { memo, useCallback, useEffect, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import type { Bookmark, LocalAttempt, PracticeQuestion } from "../../lib/practice-types";
 import { deleteBookmark, getAttempt, listBookmarks, putAttempt, saveBookmark } from "../../lib/practice-store";
 import { attemptClock, attemptReturnPath, completeAttempt, formatPracticeTime, hasCompleteFeedback, requestAnswerFeedback } from "../../lib/practice-session";
-import { formatPracticePrompt, formatPracticeText } from "../../lib/practice-prompt";
+import { formatPracticeText } from "../../lib/practice-prompt";
 import { PYQ_EXAM_COLORS } from "../../lib/pyq-exams";
 import { PracticePromptView } from "./practice-prompt-view";
 import {MathText} from './math-text';
@@ -20,6 +20,14 @@ const readingSizes: { value: ReadingSize; label: string; symbol: string }[] = [
   { value: "standard", label: "Default question text", symbol: "A" },
   { value: "large", label: "Large question text", symbol: "A+" },
 ];
+
+function storedReadingSize(): ReadingSize {
+  try {
+    const saved = typeof window !== "undefined" && window.localStorage.getItem(READING_SIZE_KEY);
+    if (saved === "small" || saved === "standard" || saved === "large") return saved;
+  } catch { /* The preference is optional when storage is unavailable. */ }
+  return "standard";
+}
 
 function paperSection(question: PracticeQuestion) {
   if (question.exam === "NDA") {
@@ -57,7 +65,8 @@ function isOfficialPaperSession(attempt: LocalAttempt) {
   return singleSource && "version" in recipe && recipe.version === 4 && Boolean(recipe.frozenScopes?.length);
 }
 
-const QuestionPalette = memo(function QuestionPalette({ questions, answers, currentIndex, bookmarkedIds, disabled, sectioned, sectionElapsedSeconds, onNavigate }: {
+type PaletteFilter = "all" | "unanswered" | "bookmarked";
+type PaletteProps = {
   questions: PracticeQuestion[];
   answers: Record<string, string>;
   currentIndex: number;
@@ -66,47 +75,117 @@ const QuestionPalette = memo(function QuestionPalette({ questions, answers, curr
   sectioned: boolean;
   sectionElapsedSeconds: Record<string, number>;
   onNavigate: (index: number) => void;
-}) {
-  const [open, setOpen] = useState(false);
-  const answered = questions.reduce((total, question) => total + Number(Boolean(answers[question.id])), 0);
-  return <aside className={`question-palette ${open ? "open" : ""}`} aria-label="Question palette">
-    <div className="palette-heading"><div><strong>Questions</strong><span>{answered}/{questions.length} answered</span></div><button type="button" className="palette-toggle" aria-expanded={open} aria-controls="question-palette-body" onClick={() => setOpen((value) => !value)}>{open ? "Hide numbers" : "Show all numbers"}</button></div>
-    <div className="palette-body" id="question-palette-body">
-      <div className="palette-legend" aria-label="Question status legend"><span><i className="current" />Current</span><span><i className="answered" />Answered</span><span><i className="saved" />Saved</span><span><i className="unanswered" />Not answered</span></div>
-      {sectioned ? Array.from(new Set(questions.map(paperSection))).sort((a,b)=>["English","Science","General Studies","Mathematics"].indexOf(a)-["English","Science","General Studies","Mathematics"].indexOf(b)).map((section) => <section className="palette-section" key={section} aria-label={`${section} questions`}>
+};
+
+const PaletteGrid = memo(function PaletteGrid({ questions, answers, currentIndex, bookmarkedIds, disabled, sectioned, sectionElapsedSeconds, onNavigate, filter = "all" }: PaletteProps & { filter?: PaletteFilter }) {
+  const sections = useMemo(() => {
+    const bySection = new Map<string, { item: PracticeQuestion; index: number }[]>();
+    questions.forEach((item, index) => {
+      const section = sectioned ? paperSection(item) : "";
+      const members = bySection.get(section) ?? [];
+      members.push({ item, index });
+      bySection.set(section, members);
+    });
+    const order = ["English", "Science", "General Studies", "Mathematics"];
+    return [...bySection].sort(([a], [b]) => order.indexOf(a) - order.indexOf(b));
+  }, [questions, sectioned]);
+  const visibleSections = sections.map(([section, members]) => ({
+    section,
+    members: members.filter(({ item }) =>
+      filter === "all" || (filter === "unanswered" ? !answers[item.id] : bookmarkedIds.has(item.id))),
+  })).filter(({ members }) => members.length > 0);
+
+  return <>
+    <div className="palette-legend" aria-label="Question status legend"><span><i className="current" />Current</span><span><i className="answered" />Answered</span><span><i className="saved" />Bookmarked</span><span><i className="unanswered" />Not answered</span></div>
+    {visibleSections.length ? visibleSections.map(({ section, members }) => {
+      const grid = <div className="palette-grid">{members.map(({ item, index }) => {
+        const isCurrent = index === currentIndex;
+        const isAnswered = Boolean(answers[item.id]);
+        const isSaved = bookmarkedIds.has(item.id);
+        const state = [isCurrent ? "current" : "", isAnswered ? "answered" : "unanswered", isSaved ? "saved" : ""].filter(Boolean).join(" ");
+        return <button key={item.id} type="button" className={state} aria-current={isCurrent ? "step" : undefined} aria-label={`Question ${index + 1}, ${isAnswered ? "answered" : "not answered"}${isSaved ? ", bookmarked" : ""}`} disabled={disabled} onClick={() => onNavigate(index)}>{index + 1}</button>;
+      })}</div>;
+      return sectioned ? <section className="palette-section" key={section} aria-label={`${section} questions`}>
         <div className="palette-section-heading"><strong>{section}</strong><span>{formatPracticeTime(sectionElapsedSeconds[section] || 0)}</span></div>
-        <div className="palette-grid">{questions.map((item, index) => ({ item, index })).filter(({ item }) => paperSection(item) === section).map(({ item, index }) => {
-          const isCurrent = index === currentIndex;
-          const isAnswered = Boolean(answers[item.id]);
-          const isSaved = bookmarkedIds.has(item.id);
-          const state = [isCurrent ? "current" : "", isAnswered ? "answered" : "unanswered", isSaved ? "saved" : ""].filter(Boolean).join(" ");
-          return <button key={item.id} type="button" className={state} aria-current={isCurrent ? "step" : undefined} aria-label={`Question ${index + 1}, ${isAnswered ? "answered" : "not answered"}${isSaved ? ", saved" : ""}`} disabled={disabled} onClick={() => onNavigate(index)}>{index + 1}</button>;
-        })}</div>
-      </section>) : <div className="palette-grid">
-        {questions.map((item, index) => {
-          const isCurrent = index === currentIndex;
-          const isAnswered = Boolean(answers[item.id]);
-          const isSaved = bookmarkedIds.has(item.id);
-          const state = [isCurrent ? "current" : "", isAnswered ? "answered" : "unanswered", isSaved ? "saved" : ""].filter(Boolean).join(" ");
-          return <button key={item.id} type="button" className={state} aria-current={isCurrent ? "step" : undefined} aria-label={`Question ${index + 1}, ${isAnswered ? "answered" : "not answered"}${isSaved ? ", saved" : ""}`} disabled={disabled} onClick={() => onNavigate(index)}>{index + 1}</button>;
-        })}</div>}
-    </div>
+        {grid}
+      </section> : <div key={section}>{grid}</div>;
+    }) : <p className="practice-palette-empty">{filter === "unanswered" ? "Every question is answered." : "No bookmarked questions in this test."}</p>}
+  </>;
+});
+
+const QuestionPalette = memo(function QuestionPalette(props: PaletteProps) {
+  const { questions, answers } = props;
+  const answered = questions.reduce((total, question) => total + Number(Boolean(answers[question.id])), 0);
+  return <aside className="question-palette" aria-label="Question palette">
+    <div className="palette-heading"><div><strong>Questions</strong><span>{answered}/{questions.length} answered</span></div></div>
+    <div className="palette-body"><PaletteGrid {...props}/></div>
   </aside>;
 });
 
+function MobileQuestionPalette({ onDismiss, ...props }: PaletteProps & { onDismiss: () => void }) {
+  const [filter, setFilter] = useState<PaletteFilter>("all");
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (!dialog.open) dialog.showModal();
+    dialog.querySelector<HTMLElement>(".practice-sheet-close")?.focus();
+    const scroller = scrollRef.current;
+    const current = scroller?.querySelector('[aria-current="step"]');
+    if (scroller && current) {
+      scroller.scrollTop = Math.max(0, current.getBoundingClientRect().top - scroller.getBoundingClientRect().top - scroller.clientHeight / 2);
+    }
+  }, []);
+
+  useEffect(() => {
+    const compact = window.matchMedia("(width < 1180px)");
+    const closeOnDesktop = () => { if (!compact.matches) dialogRef.current?.close(); };
+    compact.addEventListener("change", closeOnDesktop);
+    return () => compact.removeEventListener("change", closeOnDesktop);
+  }, []);
+
+  const close = () => dialogRef.current?.close();
+  return <dialog id="practice-question-sheet" className="practice-question-sheet" ref={dialogRef} aria-labelledby="practice-question-sheet-title" onClose={onDismiss}>
+    <div className="practice-sheet-layout">
+      <header className="practice-sheet-header">
+        <div><h2 id="practice-question-sheet-title">Questions</h2><p>{props.currentIndex + 1} of {props.questions.length} · {props.sectioned ? paperSection(props.questions[props.currentIndex]) : "Practice"}</p></div>
+        <button type="button" className="practice-sheet-close" onClick={close}>Close</button>
+      </header>
+      <div className="practice-palette-filters" role="group" aria-label="Question filters">
+        {([["all", "All"], ["unanswered", "Unanswered"], ["bookmarked", "Bookmarked"]] as const).map(([value, label]) =>
+          <button key={value} type="button" aria-pressed={filter === value} onClick={() => {
+            setFilter(value);
+            scrollRef.current?.scrollTo(0, 0);
+          }}>{label}</button>
+        )}
+      </div>
+      <div className="practice-sheet-scroll" ref={scrollRef}>
+        <PaletteGrid {...props} filter={filter} onNavigate={(index) => { close(); props.onNavigate(index); }}/>
+      </div>
+    </div>
+  </dialog>;
+}
+
 export function PracticeClient({ id }: { id: string }) {
+  return <PracticeAttempt key={id} id={id}/>;
+}
+
+function PracticeAttempt({ id }: { id: string }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [attempt, setAttempt] = useState<LocalAttempt | null>();
   const [busy, setBusy] = useState(false);
-  const [bookmarked, setBookmarked] = useState(false);
   const [bookmarkedIds, setBookmarkedIds] = useState<Set<string>>(() => new Set());
-  const [readingSize, setReadingSize] = useState<ReadingSize>("standard");
+  const [bookmarkPending, setBookmarkPending] = useState(false);
+  const [readingSize, setReadingSize] = useState(storedReadingSize);
   const [error, setError] = useState("");
   const [gradeError, setGradeError] = useState("");
   const [gradeRetry, setGradeRetry] = useState(0);
   const [saveFailed, setSaveFailed] = useState(false);
-  const [confirmingFinish, setConfirmingFinish] = useState(false);
+  const [pendingSubmit, setPendingSubmit] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
   const [now, setNow] = useState(() => Date.now());
   const current = useRef<LocalAttempt | null>(null);
   const writes = useRef<Promise<void>>(Promise.resolve());
@@ -114,14 +193,12 @@ export function PracticeClient({ id }: { id: string }) {
   const expiryTried = useRef(false);
   const pendingCompletion = useRef<LocalAttempt | null>(null);
   const lastSectionTick = useRef<number | null>(null);
+  const finishDialog = useRef<HTMLDialogElement>(null);
+  const finishOpener = useRef<HTMLButtonElement>(null);
+  const headerRef = useRef<HTMLDivElement>(null);
+  const promptRef = useRef<HTMLDivElement>(null);
+  const focusQuestionIndex = useRef<number | null>(null);
   const queryIndex = searchParams.get("q");
-
-  useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(READING_SIZE_KEY);
-      if (saved === "small" || saved === "standard" || saved === "large") setReadingSize(saved);
-    } catch { /* The control still works for this page if storage is unavailable. */ }
-  }, []);
 
   const chooseReadingSize = useCallback((size: ReadingSize) => {
     setReadingSize(size);
@@ -142,16 +219,6 @@ export function PracticeClient({ id }: { id: string }) {
 
   useEffect(() => {
     let active = true;
-    current.current = null;
-    pendingCompletion.current = null;
-    expiryTried.current = false;
-    submitting.current = false;
-    setAttempt(undefined);
-    setBusy(false);
-    setError("");
-    setGradeError("");
-    setSaveFailed(false);
-    setConfirmingFinish(false);
     lastSectionTick.current = Date.now();
     void getAttempt(id).then((stored) => {
       if (!active) return;
@@ -181,10 +248,12 @@ export function PracticeClient({ id }: { id: string }) {
     setError("");
     const completed = pendingCompletion.current || completeAttempt(value, attemptClock(value).expired ? "time_expired" : reason);
     pendingCompletion.current = completed;
+    setPendingSubmit(true);
     try {
       await persist(completed);
       showAttempt(completed);
       setSaveFailed(false);
+      setPendingSubmit(false);
       router.push(`/practice/${id}/results`);
     } catch {
       setSaveFailed(true);
@@ -242,7 +311,7 @@ export function PracticeClient({ id }: { id: string }) {
   }, [attemptStatus, finish, persist, showAttempt]);
 
   const question = attempt?.snapshot.questions[attempt.currentIndex];
-  const questionId = question?.id;
+  const bookmarked = question ? bookmarkedIds.has(question.id) : false;
   const feedback = attempt?.status === "completed" && question && hasCompleteFeedback(attempt) ? attempt.feedback[question.id] : undefined;
   const selectedAnswer = question ? attempt?.answers[question.id] : undefined;
 
@@ -250,12 +319,10 @@ export function PracticeClient({ id }: { id: string }) {
     let active = true;
     void listBookmarks().then((items) => {
       if (!active) return;
-      const ids = new Set(items.map((item) => item.questionId));
-      setBookmarkedIds(ids);
-      setBookmarked(questionId ? ids.has(questionId) : false);
-    }).catch(() => { if (active) { setBookmarkedIds(new Set()); setBookmarked(false); } });
+      setBookmarkedIds(new Set(items.map((item) => item.questionId)));
+    }).catch(() => { if (active) setBookmarkedIds(new Set()); });
     return () => { active = false; };
-  }, [questionId]);
+  }, [id]);
 
   useEffect(() => {
     const value = current.current;
@@ -295,18 +362,35 @@ export function PracticeClient({ id }: { id: string }) {
     await saveChange({ ...value, answers, feedback: {} });
   }
 
+  const focusPrompt = useCallback(() => {
+    const prompt = promptRef.current;
+    if (!prompt) return;
+    prompt.focus({ preventScroll: true });
+    const headerHeight = headerRef.current?.getBoundingClientRect().height ?? 0;
+    window.scrollBy({ top: prompt.getBoundingClientRect().top - headerHeight - 12, behavior: "instant" });
+  }, []);
+
+  const currentIndex = attempt?.currentIndex;
+  useLayoutEffect(() => {
+    if (currentIndex === undefined || focusQuestionIndex.current !== currentIndex) return;
+    focusQuestionIndex.current = null;
+    focusPrompt();
+  }, [currentIndex, focusPrompt]);
+
   const navigate = useCallback(async (index: number) => {
     const value = current.current;
     if (!value || busy || pendingCompletion.current) return;
     const next = { ...value, currentIndex: Math.max(0, Math.min(value.snapshot.questions.length - 1, index)) };
+    if (next.currentIndex === value.currentIndex) { focusPrompt(); return; }
+    focusQuestionIndex.current = next.currentIndex;
     await saveChange(next);
     window.history.replaceState(null, "", `/practice/${id}?q=${next.currentIndex}`);
-    document.querySelector<HTMLElement>(".practice-question h1")?.focus();
-  }, [busy, id, saveChange]);
+  }, [busy, focusPrompt, id, saveChange]);
   const jumpToQuestion = useCallback((index: number) => { void navigate(index); }, [navigate]);
 
   async function toggleBookmark() {
-    if (!question) return;
+    if (!question || bookmarkPending) return;
+    setBookmarkPending(true);
     try {
       if (bookmarked) await deleteBookmark(question.id);
       else {
@@ -314,48 +398,79 @@ export function PracticeClient({ id }: { id: string }) {
         await saveBookmark(bookmark);
       }
       const nextBookmarked = !bookmarked;
-      setBookmarked(nextBookmarked);
       setBookmarkedIds((ids) => {
         const next = new Set(ids);
         if (nextBookmarked) next.add(question.id); else next.delete(question.id);
         return next;
       });
-    } catch { setError("This bookmark could not be saved. Your selected answer has not changed."); }
+    } catch { setError("Could not update this bookmark. Try again."); }
+    finally { setBookmarkPending(false); }
   }
 
   if (attempt === undefined) return <main className="practice-loading" aria-busy="true"><div /><div /><div /></main>;
   if (!attempt || !question) return <main className="practice-missing"><p className="pyq-kicker">Local practice</p><h1>This session is not on this device.</h1><p>{error || "Practice history is stored only in this browser."}</p><Link href="/">Return to PYQs</Link></main>;
 
   const clock = attemptClock(attempt, now);
-  const locked = busy || saveFailed || Boolean(pendingCompletion.current) || clock.expired || attempt.status === "completed";
+  const locked = busy || saveFailed || pendingSubmit || clock.expired || attempt.status === "completed";
   const isTimed = clock.remainingSeconds !== null;
   const timerValue = isTimed && attempt.status !== "completed" ? clock.remainingSeconds! : clock.elapsedSeconds;
-  const prompt = formatPracticePrompt(question.promptLines,{options:question.options});
+
   const sourceLabel = `${question.exam} · ${question.paper} · ${question.year}`;
   const officialPaper = isOfficialPaperSession(attempt);
+  const paperTitle = officialPaper ? officialPaperTitle(attempt.snapshot.questions) : "Practice session";
   const singleOfficialPaper = officialPaper && attempt.snapshot.questions.every((item) => item.exam === question.exam && item.year === question.year && item.paper === question.paper);
   const answeredCount = attempt.snapshot.questions.reduce((total, item) => total + Number(Boolean(attempt.answers[item.id])), 0);
-  const requestFinish = () => {
+  const questionPosition = `Question ${attempt.currentIndex + 1} of ${attempt.snapshot.questions.length}`;
+  const navigationDisabled = busy || pendingSubmit;
+  const paletteProps = {
+    questions: attempt.snapshot.questions,
+    answers: attempt.answers,
+    currentIndex: attempt.currentIndex,
+    bookmarkedIds,
+    disabled: navigationDisabled,
+    sectioned: officialPaper && question.exam === "NDA" && !attempt.snapshot.questions.every((item) => item.subject === "Mathematics"),
+    sectionElapsedSeconds: attempt.sectionElapsedSeconds || {},
+    onNavigate: jumpToQuestion,
+  };
+  const bookmarkButton = <button type="button" className="bookmark-action" aria-pressed={bookmarked} disabled={bookmarkPending} onClick={() => void toggleBookmark()}>Bookmark</button>;
+  const requestFinish = (event: MouseEvent<HTMLButtonElement>) => {
     if (attempt.status === "completed" || pendingCompletion.current) { void finish(); return; }
-    setConfirmingFinish(true);
+    const dialog = finishDialog.current;
+    if (dialog && !dialog.open) {
+      finishOpener.current = event.currentTarget;
+      dialog.showModal();
+      dialog.querySelector<HTMLElement>(".continue-practice")?.focus();
+    }
   };
   return (
     <main className="practice-shell exam-experience">
-      <div className="practice-header-shell"><header className="practice-topbar">
+      <div ref={headerRef} className="practice-header-shell"><header className="practice-topbar">
         <Link href={attemptReturnPath(attempt)} aria-label="Exit test" onClick={(event) => { if (busy || saveFailed || pendingCompletion.current) { event.preventDefault(); setError("Save your latest progress before leaving this page."); } }}><span aria-hidden="true">‹</span> Exit</Link>
-        <span className="practice-paper-title">{officialPaper ? <><strong>{officialPaperTitle(attempt.snapshot.questions)}</strong><small>Official paper practice</small></> : <><strong>Practice session</strong><small>Thematic MCQs</small></>}</span>
-        <div className="practice-topbar-actions"><div className={`practice-timer ${isTimed && timerValue <= 60 && attempt.status !== "completed" ? "is-low" : ""}`}><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 10v4l2 1M9 3h6M12 3v3"/></svg><time aria-label={`${isTimed && attempt.status !== "completed" ? "Time remaining" : "Elapsed time"} ${formatPracticeTime(timerValue)}`}>{formatPracticeTime(timerValue)}</time></div><button className={`finish-practice ${attempt.status === "completed" ? "view-results" : ""}`} disabled={busy} onClick={requestFinish}>{busy ? "Saving…" : attempt.status === "completed" ? "View results" : pendingCompletion.current ? "Retry saving" : "Finish"}</button></div>
-      </header></div>
-      {confirmingFinish && <div className="finish-confirm-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setConfirmingFinish(false); }}><section className="finish-confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="finish-confirm-title"><p className="pyq-kicker">Submit practice</p><h2 id="finish-confirm-title">Finish this test?</h2><p>You have answered <strong>{answeredCount}</strong> of <strong>{attempt.snapshot.questions.length}</strong> questions. {attempt.snapshot.questions.length - answeredCount > 0 ? `${attempt.snapshot.questions.length - answeredCount} will remain unattempted.` : "Every question has an answer."}</p><div><button type="button" onClick={() => setConfirmingFinish(false)}>Continue test</button><button type="button" className="confirm-finish" onClick={() => { setConfirmingFinish(false); void finish(); }}>Finish and view results</button></div></section></div>}
-      {error && <div className="practice-save-error" role="alert"><p>{error}</p>{saveFailed && !pendingCompletion.current && <button onClick={() => { const value = current.current; if (value) void saveChange(value); }}>Retry saving</button>}</div>}
+        <span className="practice-paper-title"><strong>{paperTitle}</strong><small>{officialPaper ? "Official paper practice" : "Thematic MCQs"}</small></span>
+        <div className="practice-compact-context">
+          <span className="practice-compact-progress" aria-label={questionPosition}>Q {attempt.currentIndex + 1} / {attempt.snapshot.questions.length}</span>
+          <span className="practice-compact-paper-title">{paperTitle}</span>
+        </div>
+        <div className="practice-topbar-actions"><div className={`practice-timer ${isTimed && timerValue <= 60 && attempt.status !== "completed" ? "is-low" : ""}`}><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 10v4l2 1M9 3h6M12 3v3"/></svg><time aria-label={`${isTimed && attempt.status !== "completed" ? "Time remaining" : "Elapsed time"} ${formatPracticeTime(timerValue)}`}>{formatPracticeTime(timerValue)}</time></div><button className={`finish-practice ${attempt.status === "completed" ? "view-results" : ""}`} disabled={busy} onClick={requestFinish}>{busy ? "Saving…" : attempt.status === "completed" ? "View results" : pendingSubmit ? "Retry saving" : "Finish"}</button></div>
+      </header>
+        <div className="practice-position-track" aria-hidden="true">
+          <div style={{ width: `${(attempt.currentIndex + 1) / attempt.snapshot.questions.length * 100}%` }} />
+        </div>
+      </div>
+      <dialog ref={finishDialog} className="finish-confirm-dialog" aria-labelledby="finish-confirm-title" onClose={() => finishOpener.current?.focus({ preventScroll: true })}>
+        <h2 id="finish-confirm-title">Finish this test?</h2>
+        <p>You have answered <strong>{answeredCount}</strong> of <strong>{attempt.snapshot.questions.length}</strong> questions. {attempt.snapshot.questions.length - answeredCount > 0 ? `${attempt.snapshot.questions.length - answeredCount} will remain unattempted.` : "Every question has an answer."}</p>
+        <div><button type="button" className="continue-practice" onClick={() => finishDialog.current?.close()}>Continue test</button><button type="button" className="confirm-finish" onClick={() => { finishDialog.current?.close(); void finish(); }}>Finish and view results</button></div>
+      </dialog>
+      {error && <div className="practice-save-error" role="alert"><p>{error}</p>{saveFailed && !pendingSubmit && <button onClick={() => { const value = current.current; if (value) void saveChange(value); }}>Retry saving</button>}</div>}
       <div className="exam-workspace">
         {/* Replace the question atomically: an exiting animated question must not
             retain answer buttons after the palette has moved to another ID. */}
         <article className={`practice-question reading-${readingSize}`} key={question.id}>
-          <div className="question-heading"><div className="question-context"><span className="visually-hidden">Question {attempt.currentIndex + 1} of {attempt.snapshot.questions.length}</span><span className="question-subject-badge">{question.subject}</span>{question.topic ? <span className="question-topic-badge">{question.topic}</span> : null}</div><fieldset className="reading-size" aria-label="Question text size"><legend>Text size</legend>{readingSizes.map((size) => <button key={size.value} type="button" title={size.label} aria-label={size.label} aria-pressed={readingSize === size.value} onClick={() => chooseReadingSize(size.value)}>{size.symbol}</button>)}</fieldset></div>
+          <div className="question-heading"><div className="question-context"><span className="visually-hidden">{questionPosition}</span><span className="question-subject-badge">{question.subject}</span>{question.topic ? <span className="question-topic-badge">{question.topic}</span> : null}</div><div className="practice-reading-controls"><fieldset className="reading-size" aria-label="Question text size"><legend>Text size</legend>{readingSizes.map((size) => <button key={size.value} type="button" title={size.label} aria-label={size.label} aria-pressed={readingSize === size.value} onClick={() => chooseReadingSize(size.value)}>{size.symbol}</button>)}</fieldset><div className="practice-compact-bookmark">{bookmarkButton}</div></div></div>
           <div className="question-copy">
             <div className="question-paper">
-              <PracticePromptView blocks={prompt} className="practice-prompt" figure={question.figure} underlined={question.underlined} />
+              <PracticePromptView questionId={question.id} promptLines={question.promptLines} options={question.options} className="practice-prompt" figure={question.figure} underlined={question.underlined} containerRef={promptRef} accessibleName={questionPosition} interactive />
               {!singleOfficialPaper && <p className="question-origin"><span style={{ background: PYQ_EXAM_COLORS[question.exam] }} />First appeared: <strong>{sourceLabel}</strong></p>}
               {questionCorrectionNotice(question) && <p className="question-origin">{questionCorrectionNotice(question)}</p>}
             </div>
@@ -373,10 +488,18 @@ export function PracticeClient({ id }: { id: string }) {
           </div>
           {attempt.status === "completed" && !feedback && <div className="practice-answer-hint" role="status"><p>{gradeError || "Loading your submitted answer sheet…"}</p>{gradeError && <button onClick={() => setGradeRetry((value) => value + 1)}>Retry answers</button>}</div>}
           {feedback && <section className={`answer-feedback ${feedback.disposition === 'excluded' ? 'is-excluded' : !selectedAnswer ? "is-unattempted" : feedback.correct ? "is-correct" : "is-incorrect"}`}><div><strong>{feedback.disposition === 'excluded' ? 'Excluded from score' : !selectedAnswer ? `Unattempted · Correct answer: ${feedbackAnswerLabel(feedback)}` : feedback.correct ? `Correct · Answer ${feedbackAnswerLabel(feedback)}` : `Correct answer: ${feedbackAnswerLabel(feedback)} · Your answer: ${selectedAnswer}`}</strong></div>{feedback.explanation ? <p><MathText value={feedback.explanation}/></p> : <p className="explanation-unavailable">No published explanation is available for this question.</p>}</section>}
-          <nav className="question-navigation" aria-label="Question navigation"><button disabled={busy || Boolean(pendingCompletion.current) || attempt.currentIndex === 0} onClick={() => void navigate(attempt.currentIndex - 1)}>← Previous</button><button className="bookmark-action" onClick={() => void toggleBookmark()}>{bookmarked ? "Saved" : "Save for later"}</button>{attempt.currentIndex < attempt.snapshot.questions.length - 1 ? <button className="next-question" disabled={busy || Boolean(pendingCompletion.current)} onClick={() => void navigate(attempt.currentIndex + 1)}>Save & next →</button> : <button className="next-question" disabled={busy} onClick={requestFinish}>{attempt.status === "completed" ? "View results" : "Submit test"}</button>}</nav>
+          <nav className="question-navigation" aria-label="Question navigation">
+            <button disabled={navigationDisabled || attempt.currentIndex === 0} onClick={() => void navigate(attempt.currentIndex - 1)}>← Previous</button>
+            <div className="practice-desktop-bookmark">{bookmarkButton}</div>
+            <button type="button" className="practice-open-sheet" aria-haspopup="dialog" disabled={navigationDisabled} onClick={() => setPaletteOpen(true)}>Questions</button>
+            {attempt.currentIndex < attempt.snapshot.questions.length - 1
+              ? <button className="next-question" disabled={navigationDisabled} onClick={() => void navigate(attempt.currentIndex + 1)}><span className="practice-next-wide">Save &amp; next →</span><span className="practice-next-compact">Next →</span></button>
+              : <button className="next-question" disabled={busy} onClick={requestFinish}>{attempt.status === "completed" ? "View results" : "Submit test"}</button>}
+          </nav>
         </article>
-        <QuestionPalette questions={attempt.snapshot.questions} answers={attempt.answers} currentIndex={attempt.currentIndex} bookmarkedIds={bookmarkedIds} disabled={busy || Boolean(pendingCompletion.current)} sectioned={officialPaper && question.exam === "NDA" && !attempt.snapshot.questions.every((item) => item.subject === "Mathematics")} sectionElapsedSeconds={attempt.sectionElapsedSeconds || {}} onNavigate={jumpToQuestion} />
+        <QuestionPalette {...paletteProps}/>
       </div>
+      {paletteOpen && <MobileQuestionPalette {...paletteProps} onDismiss={() => setPaletteOpen(false)}/>}
     </main>
   );
 }
