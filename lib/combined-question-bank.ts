@@ -37,6 +37,7 @@ import officialNda2017IIPaper from '../content/nda-2017-ii-official-paper.json' 
 import {prelimsPath,reviewedPrelimsPlacements,PRELIMS_TAXONOMY_VERSION} from './prelims-taxonomy.ts';
 import type {PyqQuestion} from './pyq-catalog';
 import {migrateNdaMathematicsQuestion} from './nda-mathematics-taxonomy.ts';
+import cds2025IGkDraft from '../content/staging/cds-2025-i-gk-import-draft.json' with {type:'json'};
 import { geomorphicClassificationRevision, geomorphicReviewPlacements, getGeomorphicDefencePath } from "./geomorphic-review-placements.ts";
 
 // Bound the catalogue's TypeScript shape instead of constructing an exponentially
@@ -77,6 +78,9 @@ const reviewedBaseQuestions:BankQuestion[]=legacyQuestions.map(question=>{
 // the original records' hashes before applying any paper correction.
 const freshPlacementIds=new Set([...officialNda2023IIMathematicsPaper.questions,...officialNda2024IIMathematicsPaper.questions,...officialNda2025IIMathematicsPaper.questions,...officialNda2025IMathematicsPaper.questions,...officialNdaIMathematicsPaper.questions,...officialNdaIIMathematicsPaper.questions,...officialNda2014IPaper.questions,...officialNda2014IIPaper.questions,...officialNda2015IPaper.questions,...officialNda2016IIPaper.questions,...officialNda2017IPaper.questions,...reviewedNda2024IIPaper.questions,...officialNda2024IPaper.questions,...officialNda2023IIPaper.questions,...officialNda2023IPaper.questions,...officialNda2022IIPaper.questions,...officialNda2022IPaper.questions,...officialNda2021IIPaper.questions,...officialNda2021IPaper.questions,...officialNda2020CombinedPaper.questions,...officialNda2019IIPaper.questions,...officialNda2019IPaper.questions,...officialNda2018IIPaper.questions,...officialNda2018IPaper.questions,...officialNda2017IIPaper.questions].map(q=>q.id));
 const officialQuestions:BankQuestion[]=([...officialNda2023IIMathematicsPaper.questions,...officialNda2024IIMathematicsPaper.questions,...officialNdaPaper.questions,...officialNda2025IIMathematicsPaper.questions,...officialNda2025IMathematicsPaper.questions,...officialNda2014IPaper.questions,...officialNda2014IIPaper.questions,...officialNdaIIPaper.questions,...officialNdaIMathematicsPaper.questions,...officialNdaIIMathematicsPaper.questions,...officialNda2025IIPaper.questions,...officialNda2025IPaper.questions,...reviewedNda2024IIPaper.questions,...officialNda2024IPaper.questions,...officialNda2023IIPaper.questions,...officialNda2023IPaper.questions,...officialNda2022IIPaper.questions,...officialNda2022IPaper.questions,...officialNda2021IIPaper.questions,...officialNda2021IPaper.questions,...officialNda2020CombinedPaper.questions,...officialNda2019IIPaper.questions,...officialNda2019IPaper.questions,...officialNda2018IIPaper.questions,...officialNda2018IPaper.questions,...officialNda2017IIPaper.questions,...officialNda2017IPaper.questions,...officialNda2016IPaper.questions,...officialNda2016IIPaper.questions,...officialNda2015IIPaper.questions,...officialNda2015IPaper.questions] as unknown as BankQuestion[]).map(q=>migrateNdaMathematicsQuestion(q));
+if (process.env.CDS_2025_I_GK_PREVIEW === '1') {
+  officialQuestions.push(...cds2025IGkDraft.questions as BankQuestion[]);
+}
 const officialById=new Map(officialQuestions.map(q=>[q.id,q]));
 const priorIds=new Set(reviewedBaseQuestions.map(q=>q.id));
 export const combinedQuestions=[...reviewedBaseQuestions.map(question=>{

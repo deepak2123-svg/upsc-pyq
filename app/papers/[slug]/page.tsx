@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import cds2025IGkDraft from '../../../content/staging/cds-2025-i-gk-import-draft.json';
 import {notFound} from 'next/navigation';
 import {SiteHeader} from '../../components/site-header';
 import {OfficialPaperLauncher} from '../../components/official-paper-launcher';
@@ -36,6 +37,9 @@ import type {PracticeRecipeV4} from '../../../lib/practice-types';
 type PaperQuestion={id:string;questionNumber:number;preparationScope:string};
 type PaperData={paperId:string;questions:PaperQuestion[];evidence?:{status:string;series?:string;url?:string;asset?:string|null;sha256?:string|null}};
 const papers:Record<string,{data:PaperData;title:string;summary:string;notice:string}>={
+ ...(process.env.CDS_2025_I_GK_PREVIEW === '1' ? {
+   'cds-2025-i-gk': {data: cds2025IGkDraft, title: 'CDS I 2025 · General Knowledge', summary: '120 draft questions · Series A', notice: 'Local review preview. Content is awaiting publication.'},
+ } : {}),
  'nda-2023-ii-mathematics':{data:nda2023IIMathematics,title:'NDA II 2023 · Mathematics',summary:'120 available / 120 source questions · Paper I · Series A',notice:'All 120 questions are scored against the official final Series A Mathematics key.'},
  'nda-2024-ii-mathematics':{data:nda2024IIMathematics,title:'NDA II 2024 · Mathematics',summary:'120 available / 120 source questions · Paper I · Series A',notice:'No matching official UPSC Mathematics key was located. All 120 answers were independently reviewed; Q26, Q79, Q94 and Q100 are scored under explicit intended-reading notes for defects in the printed items.'},
  'nda-2025-ii-mathematics':{data:nda2025IIMathematics,title:'NDA II 2025 · Mathematics',summary:'120 available / 120 source questions · Paper I · Series A',notice:'All 120 questions use the supplied publisher Set A key with 15 independently reasoned corrections; no official UPSC key was supplied.'},
@@ -71,15 +75,17 @@ export async function generateMetadata({params}:{params:Promise<{slug:string}>})
 export default async function PastPaperPage({params}:{params:Promise<{slug:string}>}){
  const paper=papers[(await params).slug];
  if(!paper)notFound();
- const inventory=getPreparationInventory('NDA');
+ const cds=paper.data.paperId.startsWith('cds-');
+ const preparationExam=cds?'CDS':'NDA';
+ const inventory=getPreparationInventory(preparationExam);
  const mathematics=paper.data.paperId.endsWith('-mathematics');
- const choices=(mathematics?[['Full Mathematics',null]]:[['Full GAT',null],['English','english'],['Science','science'],['GS','gs']]).flatMap(([label,scope])=>{
+ const choices=(cds?[['Full General Knowledge',null]]:mathematics?[['Full Mathematics',null]]:[['Full GAT',null],['English','english'],['Science','science'],['GS','gs']]).flatMap(([label,scope])=>{
   const wanted=new Set(paper.data.questions.filter(q=>(!scope||(scope==='gs'?['gs','defence-world-history'].includes(q.preparationScope):q.preparationScope===scope))&&questionEligible(q.id)).map(q=>q.id));
   if(!wanted.size)return [];
-  const leaves=inventory.nodes.filter(node=>node.kind==='subtopic'&&node.questionIdsByExam?.NDA.some(id=>wanted.has(id)));
-  const covered=new Set(leaves.flatMap(node=>node.questionIdsByExam!.NDA.filter(id=>wanted.has(id))));
+  const leaves=inventory.nodes.filter(node=>node.kind==='subtopic'&&node.questionIdsByExam?.[preparationExam].some(id=>wanted.has(id)));
+  const covered=new Set(leaves.flatMap(node=>node.questionIdsByExam![preparationExam].filter(id=>wanted.has(id))));
   if(covered.size!==wanted.size)throw new Error(`Incomplete ${paper.title}: ${label}, ${covered.size}/${wanted.size}`);
-  const recipe:PracticeRecipeV4={version:4,preparationExam:'NDA',taxonomyVersion:inventory.taxonomyVersion,subjectIds:[...new Set(leaves.map(node=>node.subjectId))],paths:leaves.map(node=>({subtopicId:node.id,exams:['NDA']})),frozenScopes:leaves.map(node=>({id:node.id,subjectId:node.subjectId,label:node.label,parentId:node.parentId,order:node.order,questionIdsByExam:{CSE:[],CAPF:[],CDS:[],NDA:node.questionIdsByExam!.NDA.filter(id=>wanted.has(id))}})),count:'all',order:'newest',durationMinutes:150};
+  const recipe:PracticeRecipeV4={version:4,preparationExam,taxonomyVersion:inventory.taxonomyVersion,subjectIds:[...new Set(leaves.map(node=>node.subjectId))],paths:leaves.map(node=>({subtopicId:node.id,exams:[preparationExam]})),frozenScopes:leaves.map(node=>({id:node.id,subjectId:node.subjectId,label:node.label,parentId:node.parentId,order:node.order,questionIdsByExam:{CSE:[],CAPF:[],CDS:cds?node.questionIdsByExam!.CDS.filter(id=>wanted.has(id)):[],NDA:cds?[]:node.questionIdsByExam!.NDA.filter(id=>wanted.has(id))}})),count:'all',order:'newest',durationMinutes:cds?120:150};
   return [{label:label!,count:wanted.size,recipe}];
  });
  const evidence=paper.data.evidence;
@@ -87,7 +93,7 @@ export default async function PastPaperPage({params}:{params:Promise<{slug:strin
  return <><SiteHeader/><main className="original-paper-page"><Link href="/papers">← Practice official papers</Link>
   <header><div className="eyebrow">{official?'Official UPSC final key':provisional?'Official UPSC provisional key':archived?'Archived final key':'Independently verified'}{evidence?.series?` · Series ${evidence.series}`:''}</div><h1>{paper.title}</h1><p>{paper.summary}</p></header>
   <p className="original-paper-notice">{paper.notice} Original wording, question numbers and option order are preserved.</p>
-  <OfficialPaperLauncher choices={choices} paperTitle={paper.title} timeLimitLabel={mathematics?'Mathematics':'GAT'}/>
+  <OfficialPaperLauncher choices={choices} paperTitle={paper.title} timeLimitLabel={cds?'General Knowledge':mathematics?'Mathematics':'GAT'}/>
   <details className="original-paper-provenance"><summary>Source and answer evidence</summary><p>{official?'The available questions use the preserved official UPSC final answer key.':provisional?'The available questions use the preserved official UPSC provisional answer key.':archived?'The complete post-examination key scan covers all four booklet series, records 149 scored questions and marks one withdrawal. Its original issuer URL was not recovered, so it is labelled as an archived final key.':'Available questions were retained after individual review.'}</p>{evidence?.url||evidence?.asset?<p>{evidence.url?<a href={evidence.url} target="_blank" rel="noreferrer">Answer evidence</a>:null}{evidence.url&&evidence.asset?' · ':null}{evidence.asset?<a href={evidence.asset} target="_blank" rel="noreferrer">Preserved copy</a>:null}</p>:null}{evidence?.sha256?<p>Key SHA-256: <code>{evidence.sha256}</code></p>:null}</details>
  </main></>;
 }
