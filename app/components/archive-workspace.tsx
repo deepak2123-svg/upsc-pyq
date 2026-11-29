@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState, useTransition, type CSSProperties } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useTransition, type CSSProperties, type MouseEvent } from "react";
+import { flushSync } from "react-dom";
 import { useRouter } from "next/navigation";
 import { PYQ_EXAMS, PYQ_EXAM_COLORS, type PyqExam } from "../../lib/pyq-exams";
 import type { PracticeInventoryNode, SubjectPracticeInventory } from "../../lib/pyq-catalog";
@@ -14,10 +15,12 @@ import { SyllabusNavigation } from "./syllabus-navigation";
 import { preparationDraftKey, preparationLandingScope, type PreparationExam, type PreparationView } from '../../lib/preparation-exams';
 import {PreparationSelector} from './preparation-selector';
 
-const COUNTS = [10, 20, 30, 50] as const;
+const COUNTS = [10, 20];
+const MAX_CUSTOM_COUNT = 5000;
 const DURATIONS = [10, 20, 30, 60, 120] as const;
 const format = (value: number) => value.toLocaleString("en-IN");
 type YearsByExam = Record<PyqExam, number[]>;
+type SelectedTopic = { id: string; label: string };
 
 function SourceYearMatrix({ years, selected, counts, disabled, onCell, onExam, onYear, onQuick }: { years:number[]; selected:YearsByExam; counts:Record<PyqExam,Record<number,number>>; disabled:boolean; onCell:(exam:PyqExam,year:number,enabled:boolean)=>void; onExam:(exam:PyqExam)=>void; onYear:(year:number)=>void; onQuick:(mode:"all"|"five"|"ten"|"clear")=>void }) {
   const paint=useRef<{enabled:boolean;active:boolean}>({enabled:false,active:false});
@@ -25,42 +28,135 @@ function SourceYearMatrix({ years, selected, counts, disabled, onCell, onExam, o
   return <section className="source-year-matrix" aria-labelledby="source-year-title"><div className="source-year-heading"><div><h3 id="source-year-title">Exams and years</h3><p>Choose whole rows or individual years.</p></div><div className="source-year-quick" aria-label="Quick year selections"><span>Quick</span><button type="button" onClick={()=>onQuick("all")}>All</button><button type="button" onClick={()=>onQuick("five")}>Last 5</button><button type="button" onClick={()=>onQuick("ten")}>Last 10</button><button type="button" onClick={()=>onQuick("clear")}>Clear</button></div></div><div className="source-year-scroll" role="region" aria-label="Exam and year selection grid"><div className="source-year-grid" style={{"--year-columns":years.length} as CSSProperties}><span className="source-year-corner" />{years.map(year=><button type="button" className="source-year-column" key={year} disabled={disabled} aria-label={`Toggle ${year} for every exam`} onClick={()=>onYear(year)}>{String(year).slice(-2)}</button>)}{PYQ_EXAMS.map(exam=><div className="source-year-row" key={exam} style={{"--exam-color":PYQ_EXAM_COLORS[exam]} as CSSProperties}><button type="button" className="source-year-exam" disabled={disabled} aria-pressed={selected[exam].length>0} onClick={()=>onExam(exam)}><i aria-hidden="true">✓</i><strong>{exam}</strong></button>{years.map(year=>{const active=selected[exam].includes(year),count=counts[exam][year]||0;return <button type="button" key={year} className="source-year-cell" disabled={disabled||count===0} aria-pressed={active&&count>0} aria-label={`${exam} ${year}, ${format(count)} questions, ${active?"included":"excluded"}`} onPointerDown={event=>{if(event.pointerType!=="mouse"||event.button===0){paint.current={active:true,enabled:!active};onCell(exam,year,!active);}}} onPointerEnter={()=>{if(paint.current.active)onCell(exam,year,paint.current.enabled);}} onClick={event=>{if(event.detail===0)onCell(exam,year,!active);}}>{format(count)}</button>})}</div>)}</div></div></section>;
 }
 
-function PracticeSetupDialog({ matchingCount, selectedTopics, examMetrics, count, order, durationChoice, customMinutes, includeAnswerKey, shortage, validDuration, loading, exporting, canStart, error, onExam, onCount, onOrder, onDuration, onCustomMinutes, onIncludeAnswerKey, onUseAll, onStart, onExport, onCancel }: {
+function PracticeSetupDialog({ matchingCount, selectedTopics, examMetrics, count, order, durationChoice, customMinutes, includeAnswerKey, shortage, validDuration, loading, exporting, canStart, error, opener, onRemoveTopic, onExam, onCount, onOrder, onDuration, onCustomMinutes, onIncludeAnswerKey, onStart, onExport, onCancel }: {
   matchingCount: number; count: number | "all" | null; order: PracticeOrder; durationChoice: string; customMinutes: string; includeAnswerKey: boolean; shortage: boolean; validDuration: boolean; loading: boolean; exporting: boolean; canStart: boolean; error: string;
-  selectedTopics: string[];
+  opener: HTMLElement | null;
+  selectedTopics: SelectedTopic[];
   examMetrics: Record<PyqExam, { available: number; count: number; state: "none" | "partial" | "all" }>;
-  onExam: (exam: PyqExam) => void; onCount: (value: number | "all" | null) => void; onOrder: (value: PracticeOrder) => void; onDuration: (value: string) => void; onCustomMinutes: (value: string) => void; onIncludeAnswerKey: (value: boolean) => void; onUseAll: () => void; onStart: () => void; onExport: () => void; onCancel: () => void;
+  onRemoveTopic: (id: string) => void; onExam: (exam: PyqExam) => void; onCount: (value: number | null) => void; onOrder: (value: PracticeOrder) => void; onDuration: (value: string) => void; onCustomMinutes: (value: string) => void; onIncludeAnswerKey: (value: boolean) => void; onStart: () => void; onExport: () => void; onCancel: () => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const customCountInput = useRef<HTMLInputElement>(null);
   const [mode, setMode] = useState<"online" | "pdf">("online");
+  const [customCount, setCustomCount] = useState<string | null>(() => {
+    if (count === "all") return "";
+    return count !== null && !COUNTS.includes(count) ? String(count) : null;
+  });
   const practiceCount = count === "all" ? matchingCount : count;
+  const customCountLimit = Math.min(MAX_CUSTOM_COUNT, matchingCount);
+  const customCountError = customCount !== null && ((customCount !== "" && count === null) || shortage);
   const busy = loading || exporting;
-  useEffect(() => {
-    const previous = document.activeElement as HTMLElement | null;
+
+  function chooseCustomCount() {
+    if (customCount === null) {
+      // Focus within the button's tap so mobile browsers can open the keyboard.
+      flushSync(() => setCustomCount(count === null ? "" : String(count)));
+    }
+    customCountInput.current?.focus();
+  }
+
+  useLayoutEffect(() => {
     const current = dialog.current;
+    const workspace = current?.closest(".library-workspace");
     current?.showModal();
-    return () => { current?.close(); previous?.focus(); };
-  }, []);
+    const viewport = window.visualViewport;
+    const updateViewport = () => {
+      if (viewport?.scale === 1) {
+        current?.style.setProperty("--setup-viewport-height", `${viewport.height}px`);
+        current?.style.setProperty("--setup-viewport-top", `${viewport.offsetTop}px`);
+      } else {
+        current?.style.removeProperty("--setup-viewport-height");
+        current?.style.removeProperty("--setup-viewport-top");
+      }
+    };
+    updateViewport();
+    viewport?.addEventListener("resize", updateViewport);
+    viewport?.addEventListener("scroll", updateViewport);
+    return () => {
+      viewport?.removeEventListener("resize", updateViewport);
+      viewport?.removeEventListener("scroll", updateViewport);
+      current?.close();
+      window.requestAnimationFrame(() => {
+        if (document.querySelector("dialog[open]")) return;
+        if (opener?.isConnected && !opener.matches(":disabled")) {
+          opener.focus({ preventScroll: true });
+          return;
+        }
+        const cart = workspace?.querySelector<HTMLButtonElement>(".explorer-test-toggle");
+        const fallback = cart?.getClientRects().length ? cart : workspace?.querySelector<HTMLButtonElement>(".scope-library-browser button:not(:disabled)");
+        fallback?.focus({ preventScroll: true });
+      });
+    };
+  }, [opener]);
   return <dialog ref={dialog} className="scope-add-dialog practice-setup-dialog compact-setup" aria-labelledby="practice-setup-title" onCancel={event => { event.preventDefault(); if (!busy) onCancel(); }}>
     <form onSubmit={event => { event.preventDefault(); if (canStart && !busy) { if (mode === "online") onStart(); else onExport(); } }}>
-      <header className="compact-setup-heading"><button type="button" className="compact-setup-back" aria-label="Close test setup" disabled={busy} onClick={onCancel}>←</button><div><h2 id="practice-setup-title">Finalise test</h2><p>{format(matchingCount)} available MCQs</p><div className="compact-selected-topics" aria-label="Selected topics"><span>Selected</span>{selectedTopics.map((topic,index)=><strong key={`${topic}:${index}`}>{topic}</strong>)}</div></div></header>
-      <div className="compact-methods" aria-label="Attempt method">{(["online","pdf"] as const).map(value => <button key={value} type="button" disabled={busy} aria-pressed={mode === value} onClick={() => setMode(value)}>{value === "online" ? "Online test" : "Offline - PDF paper"}</button>)}</div>
-      <fieldset className="compact-source-options" disabled={busy}><legend>Exam sources <small>Whole test</small></legend><div className="compact-source-grid">{PYQ_EXAMS.map(exam => {
-        const metric = examMetrics[exam], included = metric.state !== "none";
-        return <button type="button" key={exam} className="compact-source" aria-pressed={included} disabled={busy || metric.available === 0} style={{"--exam-color":PYQ_EXAM_COLORS[exam]} as CSSProperties} onClick={() => onExam(exam)}><span><i aria-hidden="true" />{exam} · {format(metric.available)}</span><small>{included ? "Included" : "Excluded"}</small></button>;
-      })}</div></fieldset>
-      <fieldset className="compact-count-options" disabled={busy}><legend>Questions</legend><div className="compact-counts">{COUNTS.map(value => <button type="button" key={value} aria-pressed={count === value} onClick={() => onCount(value)}>{value}</button>)}<label className="compact-custom-count"><input aria-label="Custom question count" type="number" inputMode="numeric" min={1} max={matchingCount} step={1} value={typeof count === "number" && !COUNTS.includes(count as typeof COUNTS[number]) ? count : ""} placeholder="Custom" onChange={event => { const value=Number(event.target.value);onCount(event.target.value!==""&&Number.isInteger(value)&&value>0?value:null); }} /></label><button type="button" aria-pressed={count === "all"} onClick={() => onCount("all")}>All</button></div></fieldset>
-      {count === null ? <p className="compact-hint">Choose a question count.</p> : null}
-      {shortage ? <div className="scope-shortage" role="alert"><p>Only {format(matchingCount)} questions match.</p><button type="button" disabled={busy} onClick={onUseAll}>Use all {format(matchingCount)} available</button></div> : null}
-      <div className="compact-settings">
-        <label>{mode === "pdf" ? "Time printed on paper" : "Time limit"}<select aria-label={mode === "pdf" ? "Time printed on paper" : "Time limit"} disabled={busy} value={durationChoice} onChange={event => onDuration(event.target.value)}><option value="untimed">No time limit</option>{DURATIONS.map(minutes => <option key={minutes} value={String(minutes)}>{minutes} minutes</option>)}<option value="custom">Custom</option></select></label>
-        <label>Question order<select aria-label="Question order" disabled={busy} value={order} onChange={event => onOrder(event.target.value as PracticeOrder)}><option value="newest">Newest first</option><option value="shuffle">Shuffle questions</option></select></label>
-        {durationChoice === "custom" ? <label>Custom minutes<input type="number" inputMode="numeric" min={1} max={720} step={1} disabled={busy} value={customMinutes} onChange={event => onCustomMinutes(event.target.value)} /></label> : null}
-        {mode === "pdf" ? <label>Answer key<select aria-label="Answer key" disabled={busy} value={includeAnswerKey ? "yes" : "no"} onChange={event => onIncludeAnswerKey(event.target.value === "yes")}><option value="no">Questions only</option><option value="yes">Include answer key</option></select></label> : null}
+      <header className="compact-setup-heading">
+        <button ref={closeButton} type="button" className="compact-setup-back" aria-label="Close test setup" disabled={busy} onClick={onCancel}>←</button>
+        <div><h2 id="practice-setup-title">Finalise test</h2><p>{format(matchingCount)} available MCQs</p></div>
+      </header>
+      <div className="compact-setup-body">
+        <div className="compact-selected-topics" role="group" aria-labelledby="compact-selected-topics-label">
+          <span id="compact-selected-topics-label">Selected topics</span>
+          {selectedTopics.length > 0 ? <ul className="compact-topic-list">
+            {selectedTopics.map(topic => <li key={topic.id}>
+              <strong>{topic.label}</strong>
+              <button type="button" aria-label={`Remove ${topic.label}`} disabled={busy} onClick={event => {
+                const row = event.currentTarget.parentElement;
+                const sibling = row?.nextElementSibling ?? row?.previousElementSibling;
+                const nextTarget = sibling?.querySelector("button") ?? closeButton.current;
+                onRemoveTopic(topic.id);
+                nextTarget?.focus({ preventScroll: true });
+              }}><span aria-hidden="true">−</span></button>
+            </li>)}
+          </ul> : <p className="compact-topic-empty" role="status">Go back to add a subject or topic.</p>}
+        </div>
+        <div className="compact-methods" aria-label="Attempt method">{(["online","pdf"] as const).map(value => <button key={value} type="button" disabled={busy} aria-pressed={mode === value} onClick={() => setMode(value)}>{value === "online" ? "Online test" : "Offline - PDF paper"}</button>)}</div>
+        <fieldset className="compact-source-options" disabled={busy}><legend>Exam sources <small>Whole test</small></legend><div className="compact-source-grid">{PYQ_EXAMS.map(exam => {
+          const metric = examMetrics[exam], included = metric.state !== "none";
+          return <button type="button" key={exam} className="compact-source" aria-pressed={included} disabled={busy || metric.available === 0} style={{"--exam-color":PYQ_EXAM_COLORS[exam]} as CSSProperties} onClick={() => onExam(exam)}><span><i aria-hidden="true" />{exam} · {format(included ? metric.count : metric.available)}</span><small>{included ? metric.state === "partial" ? "Selected years" : "Included" : "Excluded"}</small></button>;
+        })}</div></fieldset>
+        <fieldset className="compact-count-options" disabled={busy || matchingCount === 0}>
+          <legend>Questions</legend>
+          <div className="compact-counts">
+            {COUNTS.map(value => <button type="button" key={value} aria-pressed={customCount === null && count === value} onClick={() => {
+              setCustomCount(null);
+              onCount(value);
+            }}>{value}</button>)}
+            <button type="button" aria-pressed={customCount !== null} onClick={chooseCustomCount}>Custom</button>
+          </div>
+          {customCount !== null && <div className="compact-custom-count">
+            <label htmlFor="practice-custom-count">Custom question count</label>
+            <input id="practice-custom-count" ref={customCountInput} type="number" inputMode="numeric" min={1} max={Math.max(1, count === "all" ? matchingCount : customCountLimit)} step={1}
+              aria-describedby={customCountLimit > 0 ? "practice-custom-range" : undefined} aria-invalid={customCountError || undefined}
+              value={count === "all" ? matchingCount || "" : customCount} onChange={event => {
+                const raw = event.target.value;
+                const value = Number(raw);
+                setCustomCount(raw);
+                onCount(/^\d+$/.test(raw) && value > 0 && value <= MAX_CUSTOM_COUNT ? value : null);
+              }} />
+            {customCountLimit > 0 && <p id="practice-custom-range" className="compact-count-range" role={customCountError ? "alert" : undefined}>
+              {customCountError ? `Enter a whole number between 1 and ${format(customCountLimit)}.` : `1–${format(customCountLimit)} questions`}
+            </p>}
+          </div>}
+        </fieldset>
+        {matchingCount === 0 && selectedTopics.length > 0
+          ? <p className="compact-hint" role="alert">Include an exam source with available questions.</p>
+          : matchingCount > 0 && count === null && customCount === null ? <p className="compact-hint">Choose a question count.</p> : null}
+        {shortage && customCount === null && <p className="compact-hint" role="alert">Only {format(matchingCount)} questions match. Choose Custom to enter a smaller count.</p>}
+        <div className="compact-settings">
+          <label>{mode === "pdf" ? "Time printed on paper" : "Time limit"}<select aria-label={mode === "pdf" ? "Time printed on paper" : "Time limit"} disabled={busy} value={durationChoice} onChange={event => onDuration(event.target.value)}><option value="untimed">No time limit</option>{DURATIONS.map(minutes => <option key={minutes} value={String(minutes)}>{minutes} minutes</option>)}<option value="custom">Custom</option></select></label>
+          <label>Question order<select aria-label="Question order" disabled={busy} value={order} onChange={event => onOrder(event.target.value as PracticeOrder)}><option value="newest">Newest first</option><option value="shuffle">Shuffle questions</option></select></label>
+          {durationChoice === "custom" ? <label>Custom minutes<input type="number" inputMode="numeric" min={1} max={720} step={1} disabled={busy} value={customMinutes} onChange={event => onCustomMinutes(event.target.value)} /></label> : null}
+          {mode === "pdf" ? <label>Answer key<select aria-label="Answer key" disabled={busy} value={includeAnswerKey ? "yes" : "no"} onChange={event => onIncludeAnswerKey(event.target.value === "yes")}><option value="no">Questions only</option><option value="yes">Include answer key</option></select></label> : null}
+        </div>
+        {!validDuration ? <p className="inline-error" role="alert">Enter 1–720 whole minutes.</p> : null}
+        {error ? <p className="inline-error" role="alert">{error}</p> : null}
       </div>
-      {!validDuration ? <p className="inline-error" role="alert">Enter 1–720 whole minutes.</p> : null}
-      {error ? <p className="inline-error" role="alert">{error}</p> : null}
-      <footer className="compact-setup-footer"><div><strong>{format(practiceCount ?? matchingCount)}</strong><small>unique MCQs</small></div><button type="submit" className="scope-primary confirm-practice" disabled={!canStart || busy}>{busy ? "Preparing…" : mode === "online" ? "Start test →" : "Create PDF →"}</button></footer>
+      <footer className="compact-setup-footer">
+        <div aria-live="polite"><strong>{format(matchingCount === 0 ? 0 : practiceCount ?? matchingCount)}</strong><small>{practiceCount === null || matchingCount === 0 ? "MCQs available" : shortage ? "MCQs requested" : "MCQs selected"}</small></div>
+        <button type="submit" className="scope-primary confirm-practice" disabled={!canStart || busy}>{busy ? "Preparing…" : mode === "online" ? "Start test →" : "Create PDF →"}</button>
+      </footer>
     </form>
   </dialog>;
 }
@@ -95,7 +191,7 @@ export function ArchiveWorkspace({ initialInventory, initialExam }: { initialInv
   const [includeAnswerKey, setIncludeAnswerKey] = useState(false);
   const [error, setError] = useState("");
   const [restored, setRestored] = useState(false);
-  const [setupOpen, setSetupOpen] = useState(false);
+  const [setupOpener, setSetupOpener] = useState<HTMLButtonElement | null>(null);
   const [syllabusOpen, setSyllabusOpen] = useState(false);
   const [testPanelOpen, setTestPanelOpen] = useState(false);
   const [notice, setNotice] = useState("");
@@ -146,23 +242,25 @@ export function ArchiveWorkspace({ initialInventory, initialExam }: { initialInv
         if (views?.some(view => view.id === draft.viewId)) {setViewId(draft.viewId);restoredViewId=draft.viewId;}
         if ([3, 4, 5, 6, 7, 8].includes(draft.version) && (draft.inventoryVersion === initialInventory.version || draft.inventoryVersion === 3 && initialInventory.version === 4)) {
           let savedPaths:SelectionPaths;
+          const upgradingExclusivePreparationDraft = draft.version < 8 && Boolean(preparationExam);
           if(draft.version>=6) {
             const frozen=restoreFrozenSelection(initialInventory,draft.paths,draft.frozenScopes);
-            const upgradingExclusivePreparationDraft=draft.version<8&&Boolean(preparationExam);
-            const membershipInventory=upgradingExclusivePreparationDraft?initialInventory:frozen.inventory;
-            const membershipIndex=buildSelectionIndex(membershipInventory);
-            const membershipIds=upgradingExclusivePreparationDraft?Object.keys(draft.paths):Object.keys(frozen.paths);
-            savedPaths=Object.fromEntries(membershipIds.flatMap(id=>{
-              const leaf=membershipIndex.nodesById.get(id);
-              return leaf?.kind==='subtopic'?[[id,defaultSources(leaf,initialExam)]]:[];
-            }));
-            setWorkingInventory(membershipInventory);
-            if(!upgradingExclusivePreparationDraft&&frozen.removedCount)setDraftWarning('Some saved questions are no longer eligible and were removed.');
+            if (upgradingExclusivePreparationDraft) {
+              savedPaths = Object.fromEntries(Object.keys(draft.paths).flatMap(id => {
+                const leaf = baseIndex.nodesById.get(id);
+                return leaf?.kind === "subtopic" ? [[id, defaultSources(leaf, initialExam)]] : [];
+              }));
+              setWorkingInventory(initialInventory);
+            } else {
+              savedPaths = frozen.paths;
+              setWorkingInventory(frozen.inventory);
+              if (frozen.removedCount) setDraftWarning("Some saved questions are no longer eligible and were removed.");
+            }
           } else if(draft.taxonomyVersion===initialInventory.taxonomyVersion&&draft.taxonomyVersion&&Object.keys(draft.paths||{}).length) {
             savedPaths={};setDraftWarning('This older selection has no question-membership record. Re-add its parts to confirm the current questions.');
           } else savedPaths=restoreVersionedPaths(draft.paths,baseIndex,initialInventory.legacyAliases,initialInventory.legacyRestoreAliases||{},draft.taxonomyVersion!==initialInventory.taxonomyVersion);
           setPaths(savedPaths);
-          if(draft.version<8) {
+          if (upgradingExclusivePreparationDraft || draft.version < 8 && !Array.isArray(draft.enabledExams)) {
             const recovered=PYQ_EXAMS.filter(exam=>Object.values(savedPaths).some(exams=>exams.includes(exam))&&(!initialExam||initialExam===exam));
             setEnabledExams(recovered);
             setSelectedYearsByExam(Object.fromEntries(PYQ_EXAMS.map(exam=>[exam,recovered.includes(exam)?[...availableYearsByExam[exam]]:[]])) as YearsByExam);
@@ -178,7 +276,13 @@ export function ArchiveWorkspace({ initialInventory, initialExam }: { initialInv
           }
           if (draft.version >= 4 && (draft.count === "all" || Number.isInteger(draft.count) && draft.count > 0 && draft.count <= 5000)) setCount(draft.count);
           if (draft.order === "newest" || draft.order === "shuffle") setOrder(draft.order);
-          if(draft.version>=8&&draft.yearsByExam&&typeof draft.yearsByExam==="object")setSelectedYearsByExam(Object.fromEntries(PYQ_EXAMS.map(exam=>[exam,availableYearsByExam[exam].filter(year=>Array.isArray(draft.yearsByExam[exam])&&draft.yearsByExam[exam].includes(year))])) as YearsByExam);
+          if (!upgradingExclusivePreparationDraft && draft.yearsByExam && typeof draft.yearsByExam === "object") {
+            setSelectedYearsByExam(Object.fromEntries(PYQ_EXAMS.map(exam => [exam,
+              Array.isArray(draft.yearsByExam[exam])
+                ? availableYearsByExam[exam].filter(year => draft.yearsByExam[exam].includes(year))
+                : [...availableYearsByExam[exam]],
+            ])) as YearsByExam);
+          }
           if (Number.isInteger(draft.durationMinutes) && draft.durationMinutes >= 1 && draft.durationMinutes <= 720) {
             const savedMinutes = String(draft.durationMinutes);
             setDurationChoice(DURATIONS.some((minutes) => minutes === draft.durationMinutes) ? savedMinutes : "custom");
@@ -217,7 +321,7 @@ export function ArchiveWorkspace({ initialInventory, initialExam }: { initialInv
       const locationId = scope && baseIndex.nodesById.has(scope) ? scope : undefined;
       setFocusId(locationId);
       setExpandedIds(locationId ? ancestors(locationId, baseIndex).map((node) => node.id) : []);
-      setSetupOpen(false); setSyllabusOpen(false); setTestPanelOpen(false);
+      setSetupOpener(null); setSyllabusOpen(false); setTestPanelOpen(false);
     }
     window.addEventListener("popstate", restoreLocation);
     return () => window.removeEventListener("popstate", restoreLocation);
@@ -231,7 +335,10 @@ export function ArchiveWorkspace({ initialInventory, initialExam }: { initialInv
   const filteredPaths=useMemo(()=>Object.fromEntries(Object.entries(paths).map(([id,exams])=>[id,exams.filter(exam=>enabledExams.includes(exam))])),[paths,enabledExams]);
   const totals = useMemo(() => selectionCountsByYears(filteredPaths,index,workingInventory.questionYearsById,selectedYearsByExam), [filteredPaths,index,workingInventory.questionYearsById,selectedYearsByExam]);
   const selectedIds = useMemo(() => selectedScopeIds(paths, index), [paths, index]);
-  const selectedTopicLabels = useMemo(() => selectedIds.map(id => index.nodesById.get(id)?.label).filter((label): label is string => Boolean(label)), [selectedIds, index]);
+  const selectedTopics = useMemo(() => selectedIds.flatMap(id => {
+    const topic = index.nodesById.get(id);
+    return topic ? [{ id, label: topic.label }] : [];
+  }), [selectedIds, index]);
   const current = focusId ? index.nodesById.get(focusId) : undefined;
   const activeView = (current && views?.find(view => view.subjectIds.includes(current.subjectId))) || views?.find(view => view.id === viewId) || views?.[0];
   const visibleSubjectIds = activeView?.subjectIds;
@@ -248,14 +355,12 @@ export function ArchiveWorkspace({ initialInventory, initialExam }: { initialInv
   }
   const focusPath = current ? ancestors(current.id, index) : [];
   const hasExplicitSelection = selectedIds.length > 0;
-  const summaryPaths = paths;
-  const summaryTotals = useMemo(() => selectionCounts(summaryPaths,index), [summaryPaths,index]);
   const summaryActionLabel = "Finalise test →";
-  const sourceLeaves = [...index.nodesById.values()].filter((node):node is PracticeInventoryNode => node.kind === "subtopic" && Object.hasOwn(summaryPaths, node.id));
+  const sourceLeaves = [...index.nodesById.values()].filter((node):node is PracticeInventoryNode => node.kind === "subtopic" && Object.hasOwn(paths, node.id));
   const matrixYears=[...new Set(PYQ_EXAMS.flatMap(exam=>availableYearsByExam[exam]))].sort((a,b)=>a-b);
   const matrixLeaves=sourceLeaves.length?sourceLeaves:[...index.nodesById.values()].filter((node):node is PracticeInventoryNode=>node.kind==="subtopic"&&!node.legacyOnly);
   const sourceYearCounts=Object.fromEntries(PYQ_EXAMS.map(exam=>{
-    const ids=new Set(matrixLeaves.flatMap(leaf=>sourceLeaves.length&&!summaryPaths[leaf.id]?.includes(exam)?[]:leaf.questionIdsByExam?.[exam]||[]));
+    const ids=new Set(matrixLeaves.flatMap(leaf=>sourceLeaves.length&&!paths[leaf.id]?.includes(exam)?[]:leaf.questionIdsByExam?.[exam]||[]));
     const counts=Object.fromEntries(matrixYears.map(year=>[year,[...ids].filter(id=>workingInventory.questionYearsById[id]===year).length]));
     return [exam,counts];
   })) as Record<PyqExam,Record<number,number>>;
@@ -361,13 +466,13 @@ export function ArchiveWorkspace({ initialInventory, initialExam }: { initialInv
     setPaths({}); setError(""); setNotice("Selection cleared.");
   }
   function remove(id: string) {
-    if (loading || !restored) return;
+    if (loading || exporting || !restored) return;
     setPaths((existing) => removeScope(existing, id, index)); setError("");
   }
-  function openSetup() {
-    if (!restored || loading || summaryTotals.matchingCount === 0) return;
+  function openSetup(event: MouseEvent<HTMLButtonElement>) {
+    if (!restored || loading || exporting || totals.matchingCount === 0) return;
     setTestPanelOpen(false);
-    setSetupOpen(true);
+    setSetupOpener(event.currentTarget);
   }
   async function createSnapshot() {
     if (count === null || practiceCount === null) return;
@@ -437,15 +542,16 @@ export function ArchiveWorkspace({ initialInventory, initialExam }: { initialInv
             const node = index.nodesById.get(id)!;
             const context = ancestors(id, index).slice(0, -1).map((parent) => parent.label).join(" › ");
             const leaves = index.leavesById.get(id) || [];
-            const metric = selectionCounts(Object.fromEntries(leaves.filter(leaf => Object.hasOwn(paths, leaf.id)).map(leaf => [leaf.id, paths[leaf.id]])),index);
+            const selectedPaths = Object.fromEntries(leaves.filter(leaf => Object.hasOwn(filteredPaths, leaf.id)).map(leaf => [leaf.id, filteredPaths[leaf.id]]));
+            const metric = selectionCountsByYears(selectedPaths, index, workingInventory.questionYearsById, selectedYearsByExam);
             return <li key={id}><div><strong>{scopeDisplayNumber(id, index)} {node.label}</strong>{context ? <small className="test-item-path">{context}</small> : null}</div><div className="test-item-actions"><span>{format(metric.matchingCount)} MCQs</span><button type="button" disabled={loading} aria-label={`Remove ${node.label} from test`} onClick={() => remove(id)}>Remove</button></div></li>;
           })}</ul> : null}
         </div>
-        <div className="scope-dock-footer"><div className="scope-matching test-cart-total" data-testid="matching-count"><strong>{format(summaryTotals.matchingCount)}</strong><span>unique MCQs</span></div><button type="button" className="start-practice" disabled={!restored || summaryTotals.matchingCount === 0 || loading} onClick={openSetup}>{summaryActionLabel}</button>{draftWarning ? <p className="scope-shortage">{draftWarning}</p> : null}</div>
+        <div className="scope-dock-footer"><div className="scope-matching test-cart-total" data-testid="matching-count"><strong>{format(totals.matchingCount)}</strong><span>unique MCQs</span></div><button type="button" className="start-practice" disabled={!restored || totals.matchingCount === 0 || loading} onClick={openSetup}>{summaryActionLabel}</button>{draftWarning ? <p className="scope-shortage">{draftWarning}</p> : null}</div>
       </aside>
     </div>
     {syllabusOpen || testPanelOpen ? <button type="button" className="explorer-overlay" aria-label="Close panels" onClick={() => { setSyllabusOpen(false); setTestPanelOpen(false); }} /> : null}
-    <div className="scope-mobile-bar"><button type="button" className="explorer-test-toggle" aria-expanded={testPanelOpen} onClick={() => { setSyllabusOpen(false); setTestPanelOpen((open) => !open); }}><strong>{format(summaryTotals.matchingCount)} MCQs</strong><span>Your test ↑</span></button><button type="button" disabled={!restored || summaryTotals.matchingCount === 0 || loading} onClick={openSetup}>{summaryActionLabel}</button></div>
-    {setupOpen ? <PracticeSetupDialog matchingCount={totals.matchingCount} selectedTopics={selectedTopicLabels} examMetrics={setupSourceMetrics} count={count} order={order} durationChoice={durationChoice} customMinutes={customMinutes} includeAnswerKey={includeAnswerKey} shortage={shortage} validDuration={validDuration} loading={loading} exporting={exporting} canStart={canStart} error={error} onExam={toggleSetupSource} onCount={(value) => { setCount(value); setError(""); }} onOrder={setOrder} onDuration={(value) => { setDurationChoice(value); setError(""); }} onCustomMinutes={setCustomMinutes} onIncludeAnswerKey={setIncludeAnswerKey} onUseAll={() => setCount("all")} onStart={() => void startPractice()} onExport={() => void exportPaper()} onCancel={() => { setSetupOpen(false); setError(""); }} /> : null}
+    <div className="scope-mobile-bar"><button type="button" className="explorer-test-toggle" aria-expanded={testPanelOpen} onClick={() => { setSyllabusOpen(false); setTestPanelOpen((open) => !open); }}><strong>{format(totals.matchingCount)} MCQs</strong><span>Your test ↑</span></button><button type="button" disabled={!restored || totals.matchingCount === 0 || loading} onClick={openSetup}>{summaryActionLabel}</button></div>
+    {setupOpener ? <PracticeSetupDialog matchingCount={totals.matchingCount} selectedTopics={selectedTopics} examMetrics={setupSourceMetrics} count={count} order={order} durationChoice={durationChoice} customMinutes={customMinutes} includeAnswerKey={includeAnswerKey} shortage={shortage} validDuration={validDuration} loading={loading} exporting={exporting} canStart={canStart} error={error} opener={setupOpener} onRemoveTopic={remove} onExam={toggleSetupSource} onCount={(value) => { setCount(value); setError(""); }} onOrder={setOrder} onDuration={(value) => { setDurationChoice(value); setError(""); }} onCustomMinutes={setCustomMinutes} onIncludeAnswerKey={setIncludeAnswerKey} onStart={() => void startPractice()} onExport={() => void exportPaper()} onCancel={() => { setSetupOpener(null); setError(""); }} /> : null}
   </main>;
 }
