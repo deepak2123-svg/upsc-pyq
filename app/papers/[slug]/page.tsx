@@ -37,9 +37,7 @@ import type {PracticeRecipeV4} from '../../../lib/practice-types';
 type PaperQuestion={id:string;questionNumber:number;preparationScope:string};
 type PaperData={paperId:string;questions:PaperQuestion[];evidence?:{status:string;series?:string;url?:string;asset?:string|null;sha256?:string|null}};
 const papers:Record<string,{data:PaperData;title:string;summary:string;notice:string}>={
- ...(process.env.CDS_2025_I_GK_PREVIEW === '1' ? {
-   'cds-2025-i-gk': {data: cds2025IGkDraft, title: 'CDS I 2025 · General Knowledge', summary: '120 draft questions · Series A', notice: 'Local review preview. Content is awaiting publication.'},
- } : {}),
+ 'cds-2025-i-gk': {data: cds2025IGkDraft, title: 'CDS I 2025 · General Knowledge', summary: '120 available / 120 source questions · Series A', notice: 'All 120 questions are scored against the official final Series A key.'},
  'nda-2023-ii-mathematics':{data:nda2023IIMathematics,title:'NDA II 2023 · Mathematics',summary:'120 available / 120 source questions · Paper I · Series A',notice:'All 120 questions are scored against the official final Series A Mathematics key.'},
  'nda-2024-ii-mathematics':{data:nda2024IIMathematics,title:'NDA II 2024 · Mathematics',summary:'120 available / 120 source questions · Paper I · Series A',notice:'No matching official UPSC Mathematics key was located. All 120 answers were independently reviewed; Q26, Q79, Q94 and Q100 are scored under explicit intended-reading notes for defects in the printed items.'},
  'nda-2025-ii-mathematics':{data:nda2025IIMathematics,title:'NDA II 2025 · Mathematics',summary:'120 available / 120 source questions · Paper I · Series A',notice:'All 120 questions use the supplied publisher Set A key with 15 independently reasoned corrections; no official UPSC key was supplied.'},
