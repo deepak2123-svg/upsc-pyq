@@ -27,6 +27,7 @@ test('a saved exact subset survives catalogue growth, reload, source changes and
   const dialog=page.getByRole('dialog');
   await dialog.getByRole('button',{name: "Online test", exact: true}).click();
   await expect(dialog.getByRole('button',{name:'All',exact:true})).toHaveAttribute('aria-pressed','true');
+  await expect(dialog.getByRole('spinbutton',{name:'Custom question count'})).toBeHidden();
   await expect(dialog.locator('.compact-setup-footer strong')).toHaveText('1');
   await expect(dialog.getByLabel('Time limit',{exact:true})).toHaveValue('20');
   const response=page.waitForResponse(response=>response.url().endsWith('/api/practice-snapshots')&&response.request().method()==='POST');
@@ -106,6 +107,7 @@ test('explicit Add remaining replaces the saved subset and PDF uses that exact c
   const popup=page.waitForEvent('popup');
   await dialog.getByRole('button',{name: "Create PDF →",exact:true}).click();
   const result=await(await response).json();
+  expect(result.recipe.count).toBe('all');
   expect(result.questions.map((q:any)=>q.id).sort()).toEqual([...leaf.questionIdsByExam.CSE].sort());
   const print=await popup;
   await expect(print.locator('.print-question')).toHaveCount(leaf.questionIdsByExam.CSE.length);
