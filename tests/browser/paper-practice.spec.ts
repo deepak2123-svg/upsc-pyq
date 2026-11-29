@@ -29,8 +29,8 @@ test('whole-paper practice keeps term and subject selections exact',async({page}
  await expect(page.getByRole('button',{name:'NDA II · Mathematics 2026, 120 questions, not selected'})).toBeVisible();
  expect(errors).toEqual([]);
  await page.getByRole('button',{name:'CAPF · Paper I 2019, 22 questions, not selected'}).click();
- await expect(page.locator('.paper-cart-availability')).toContainText('103 questions are dropped');
- await expect(page.locator('.paper-cart-availability')).toContainText('22 currently available questions');
+ await expect(page.locator('.paper-cart-availability')).toContainText('Partial paper available');
+ await expect(page.locator('.paper-cart-availability')).toContainText('22 of 125 questions available');
  await page.getByRole('button',{name:'NDA II · Mathematics 2026, 120 questions, not selected'}).click();
  await expect(page.getByRole('button',{name:'NDA II · Mathematics 2026, 120 questions, selected'})).toBeVisible();
  await expect(page.locator('.paper-cart-items')).toContainText('NDA 2026 · Attempt II');
@@ -66,13 +66,46 @@ test('whole-paper practice keeps term and subject selections exact',async({page}
  await expect(page.locator('.result-final-score')).toContainText('Final score');
 });
 
-test('paper grid lists all CDS subjects for both terms',async({page})=>{
+test('the phone paper picker lists each term and launches the chosen complete paper',async({page})=>{
  await page.goto('/papers');
- for(const label of ['English','General Knowledge','Elementary Mathematics'])await expect(page.locator('.paper-row-label',{hasText:label})).toHaveCount(2);
- await page.setViewportSize({width:390,height:844});
- await expect(page.locator('.source-year-scroll')).toBeVisible();
- await expect(page.locator('.paper-selection-bar')).toHaveCSS('position','static');
+ for(const label of ['English','General Knowledge','Elementary Mathematics']) await expect(page.locator('.paper-row-label',{hasText:label})).toHaveCount(2);
+ await page.setViewportSize({width:320,height:568});
+ const exam = page.getByRole('group',{name:'Paper exam'});
+ await expect(page.locator('.source-year-scroll')).toBeHidden();
+ await exam.getByRole('button',{name:'CDS',exact:true}).click();
+ await expect(page.locator('.paper-phone-list').getByRole('button',{name:/CDS I · General Knowledge/}).first()).toBeVisible();
+ await expect(page.locator('.paper-phone-list').getByRole('button',{name:/CDS II · General Knowledge/}).first()).toBeVisible();
+ await expect(page.getByText('English and Elementary Mathematics have no questions available.')).toBeVisible();
+ await exam.getByRole('button',{name:'NDA',exact:true}).click();
+ const latest = page.getByRole('region',{name:'2026',exact:true});
+ await latest.getByRole('button',{name:'NDA II · GAT 150 questions · Complete paper'}).click();
+ const selected = page.getByRole('complementary',{name:'Selected paper'});
+ await expect(selected).toHaveCSS('position','fixed');
+ await expect(selected.getByRole('status')).toContainText('NDA II · GAT · 2026');
+ await expect(selected.getByRole('button',{name:'Create PDF'})).toBeEnabled();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ const response = page.waitForResponse(value=>value.url().endsWith('/api/practice-snapshots') && value.request().method()==='POST');
+ await selected.getByRole('button',{name:'Start selected paper →'}).click();
+ const snapshot = await(await response).json();
+ expect(snapshot.recipe.paperKeys).toEqual(['NDA:II:GAT:2026']);
+ expect(snapshot.questions).toHaveLength(150);
+ await expect(page).toHaveURL(/\/practice\//);
+ await page.getByRole('button',{name:'Finish',exact:true}).click();
+ await page.getByRole('button',{name:'Finish and view results',exact:true}).click();
+ const filters = page.getByRole('group',{name:'Filter answer review'});
+ await expect(filters).toBeVisible();
+ await expect(page.locator('.result-mobile-score')).toContainText('Final score');
+ await filters.getByRole('button',{name:'Incorrect',exact:true}).click();
+ await expect(page.getByText('No questions in this filter.')).toBeVisible();
+ await filters.getByRole('button',{name:'Unanswered',exact:true}).click();
+ await expect(page.getByRole('button',{name:'Review question 1',exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'Review question 1',exact:true}).click();
+ await expect(page.getByText('Open in question view')).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await filters.getByRole('button',{name:'Excluded',exact:true}).click();
+ await page.emulateMedia({media:'print'});
+ await expect(page.getByRole('table',{name:'Answer sheet'}).getByRole('columnheader',{name:'Marks'})).toBeVisible();
+ await expect(page.getByRole('button',{name:/^(Review|Close) question 1$/})).toBeVisible();
 });
 
 test('short official papers use a compact ten-column navigator and centred paper heading',async({page})=>{

@@ -1,0 +1,464 @@
+.practice-compact-context,
+.practice-position-track,
+.practice-compact-bookmark,
+.practice-next-compact,
+.exam-experience .practice-open-sheet {
+  display: none;
+}
+
+.exam-experience .bookmark-action[aria-pressed="true"] {
+  background: #edf2ff !important;
+}
+
+.practice-figure-open {
+  display: block;
+  margin: 6px auto 0;
+}
+
+.practice-figure-open,
+.practice-sheet-header > button,
+.practice-palette-filters > button,
+.practice-figure-actions > button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: white;
+  color: var(--accent);
+  font: inherit;
+  font-size: .875rem;
+  font-weight: 650;
+}
+
+.practice-question-sheet,
+.practice-figure-dialog,
+.finish-confirm-dialog {
+  box-sizing: border-box;
+  max-height: calc(100dvh - 24px);
+  max-width: calc(100% - 24px);
+  color: var(--ink);
+  background: white;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.practice-question-sheet::backdrop,
+.practice-figure-dialog::backdrop,
+.finish-confirm-dialog::backdrop {
+  background: rgb(18 27 43 / 48%);
+}
+
+html:has(.practice-question-sheet:modal, .practice-figure-dialog:modal, .finish-confirm-dialog:modal) {
+  overflow: hidden;
+}
+
+.finish-confirm-dialog h2 {
+  margin-top: 0;
+}
+
+.finish-confirm-dialog > div {
+  flex-wrap: wrap;
+}
+
+.practice-question-sheet {
+  inset: auto 0 0;
+  width: min(100%, 38rem);
+  max-width: 100%;
+  margin: auto auto 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 16px 16px 0 0;
+}
+
+.practice-sheet-layout {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  max-height: min(85dvh, 44rem);
+  padding: 12px 16px max(12px, env(safe-area-inset-bottom));
+}
+
+.practice-sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.practice-sheet-header h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.practice-sheet-header p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.practice-palette-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.practice-palette-filters > button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: white;
+}
+
+.practice-sheet-scroll {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 4px 8px;
+}
+
+.exam-experience .practice-sheet-scroll .palette-grid {
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+}
+
+.exam-experience .practice-sheet-scroll .palette-grid button {
+  min-height: 44px;
+  height: auto;
+}
+
+.practice-palette-empty {
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.practice-figure-dialog {
+  width: min(56rem, calc(100% - 24px));
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.practice-figure-dialog[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 10px;
+}
+
+.practice-figure-scroll {
+  min-width: 0;
+  min-height: 0;
+  padding: 2px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.practice-figure-scroll img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+.practice-figure-scroll[data-zoomed="true"] img {
+  width: 200%;
+  max-width: none;
+  margin-inline: 0;
+}
+
+.practice-figure-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.practice-table,
+.practice-prompt > *,
+.result-question-prompt > * {
+  min-inline-size: 0;
+}
+
+.practice-table-hint {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font: .8125rem var(--font-interface), sans-serif;
+}
+
+.practice-formula:focus-visible,
+.practice-table [tabindex="0"]:focus-visible,
+.practice-figure-scroll:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.practice-formula[role="region"] .katex-display > .katex {
+  text-align: start;
+}
+
+@media (width < 1180px) {
+  .exam-experience {
+    --practice-controls-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+
+  .exam-experience .practice-header-shell {
+    padding-block-start: env(safe-area-inset-top);
+  }
+
+  .exam-experience .practice-topbar {
+    width: min(100% - 24px, 52rem);
+    min-height: 60px;
+    height: auto;
+    padding-block: 6px;
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr) max-content;
+    align-items: center;
+    column-gap: 8px;
+  }
+
+  .exam-experience .practice-topbar > a {
+    grid-column: 1;
+    grid-row: 1;
+    justify-content: center;
+    gap: 4px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 4px;
+    border-color: transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+  }
+
+  .exam-experience .practice-topbar > .practice-paper-title,
+  .exam-experience .question-palette,
+  .practice-desktop-bookmark,
+  .practice-next-wide {
+    display: none;
+  }
+
+  .exam-experience .practice-compact-context {
+    display: grid;
+    grid-column: 2;
+    grid-row: 1;
+    gap: 2px;
+    min-width: 0;
+    text-align: center;
+  }
+
+  .practice-compact-progress {
+    color: var(--ink);
+    font-size: .9375rem;
+    line-height: 1.2;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .practice-compact-paper-title {
+    color: var(--muted);
+    font-size: .6875rem;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .practice-position-track {
+    display: block;
+    height: 2px;
+    background: #e9eef8;
+  }
+
+  .practice-position-track > div {
+    height: 100%;
+    background: var(--accent);
+  }
+
+  .practice-topbar-actions {
+    grid-column: 3;
+    grid-row: 1;
+    gap: 6px;
+  }
+
+  .practice-timer {
+    min-width: 0;
+    min-height: 44px;
+    padding: 4px 7px;
+    border: 1px solid #e1e5ec;
+    border-radius: 8px;
+    background: #f5f7fa;
+  }
+
+  .exam-experience .practice-timer time {
+    font-size: .8125rem;
+    letter-spacing: normal;
+  }
+
+  .exam-experience .practice-topbar .finish-practice {
+    min-height: 44px;
+    max-width: 88px;
+    padding: 5px 8px;
+    border-radius: 8px;
+    font-size: .8125rem;
+    line-height: 1.2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .exam-experience .practice-topbar .finish-practice:not(.view-results) {
+    border-color: #e5bfc0;
+    background: var(--surface);
+    color: #a52026;
+  }
+
+  .exam-experience .practice-topbar .finish-practice:not(.view-results):hover {
+    background: #fff3f3;
+  }
+
+  .exam-experience .exam-workspace {
+    display: block;
+    width: min(100% - 24px, 52rem);
+    padding-block-end: calc(7rem + var(--practice-controls-bottom));
+  }
+
+  .exam-experience .practice-question {
+    --question-font-size: 1.125rem;
+    --option-font-size: 1rem;
+    margin-block-start: 12px;
+    padding: 14px;
+  }
+
+  .exam-experience .practice-question.reading-small {
+    --question-font-size: 1rem;
+    --option-font-size: .9375rem;
+  }
+
+  .exam-experience .practice-question.reading-large {
+    --question-font-size: 1.3125rem;
+    --option-font-size: 1.1875rem;
+  }
+
+  .exam-experience .question-heading {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+
+  .practice-reading-controls {
+    display: flex;
+    gap: 6px;
+  }
+
+  .exam-experience .reading-size button,
+  .exam-experience .practice-compact-bookmark > button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .practice-compact-bookmark {
+    display: flex;
+    align-items: center;
+  }
+
+  .practice-compact-bookmark > button {
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-size: .875rem;
+  }
+
+  .practice-prompt {
+    overflow-wrap: anywhere;
+  }
+
+  .exam-experience .practice-options button {
+    grid-template-columns: 28px minmax(0, 1fr);
+    font-size: 1rem;
+  }
+
+  .exam-experience .practice-options button em {
+    grid-column: 2;
+  }
+
+  .exam-experience .practice-options button strong {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .exam-experience .practice-answer-hint button {
+    min-height: 44px;
+  }
+
+  .exam-experience .question-navigation {
+    position: fixed;
+    z-index: 40;
+    inset: auto 0 0;
+    width: 100%;
+    box-sizing: border-box;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    padding: 8px max(12px, env(safe-area-inset-right)) var(--practice-controls-bottom) max(12px, env(safe-area-inset-left));
+    gap: 6px;
+    background: var(--surface);
+  }
+
+  .exam-experience .question-navigation > button {
+    width: 100%;
+    min-height: 44px;
+    padding: 6px 4px;
+    font-size: .8125rem;
+    overflow-wrap: anywhere;
+  }
+
+  .exam-experience .practice-open-sheet,
+  .practice-next-compact {
+    display: inline-block;
+  }
+
+  .practice-prompt .matching-list-table,
+  .result-question-prompt .matching-list-table {
+    table-layout: fixed;
+    min-width: 0;
+    font-size: .9em;
+    overflow-wrap: anywhere;
+  }
+
+  .practice-prompt .matching-list-table th,
+  .practice-prompt .matching-list-table td,
+  .result-question-prompt .matching-list-table th,
+  .result-question-prompt .matching-list-table td {
+    padding: 8px;
+  }
+
+  .practice-prompt .matching-list-table td > b,
+  .result-question-prompt .matching-list-table td > b {
+    width: auto;
+    margin-inline-end: .4em;
+  }
+
+  .practice-prompt .math-latex,
+  .practice-options .math-latex,
+  .result-question-prompt .math-latex {
+    display: inline-block;
+    max-inline-size: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    vertical-align: middle;
+  }
+
+  .practice-prompt .math-latex-display,
+  .practice-options .math-latex-display,
+  .result-question-prompt .math-latex-display {
+    display: block;
+  }
+
+  .practice-options .math-latex-display .katex,
+  .practice-prompt .math-latex-display .katex {
+    text-align: start;
+  }
+}
+
+@media print {
+  .practice-table-hint,
+  .practice-figure-open,
+  .practice-figure-dialog,
+  .practice-question-sheet,
+  .finish-confirm-dialog,
+  .exam-experience .question-navigation {
+    display: none !important;
+  }
+}

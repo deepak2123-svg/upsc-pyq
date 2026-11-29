@@ -214,7 +214,7 @@ test('reading layout places full-width answers left and the palette right',async
   expect(await page.locator('.question-heading').evaluate(element=>parseFloat(getComputedStyle(element).marginBottom))).toBeLessThanOrEqual(16);
   await expect(palette.getByRole('group')).toHaveCount(0);
   await expect(palette.locator('.palette-legend')).toContainText('Not answered');
-  await page.getByRole('button',{name:'Save for later',exact:true}).click();
+  await page.getByRole('button',{name:'Bookmark',exact:true}).click();
   await expect(palette.getByRole('button',{name:/^Question 1,/})).toHaveClass(/saved/);
   await options.getByRole('button').first().click();
   await expect(palette.getByRole('button',{name:/^Question 1,/})).toHaveClass(/answered/);
@@ -223,8 +223,8 @@ test('reading layout places full-width answers left and the palette right',async
     await page.setViewportSize({width,height:900});
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
   }
-  await palette.getByRole('button',{name:'Show all numbers',exact:true}).click();
-  await expect(palette.getByRole('button',{name:/^Question 3,/})).toBeVisible();
+  await page.getByRole('button',{name:'Questions',exact:true}).click();
+  await expect(page.getByRole('dialog',{name:'Questions',exact:true}).getByRole('button',{name:/^Question 3,/})).toBeVisible();
   await page.screenshot({path:'tmp/practice-reading-mobile.png',fullPage:true});
 });
 
@@ -479,11 +479,13 @@ for (const width of [390, 768, 1024, 1600]) {
     await page.setViewportSize({ width, height: 1000 });
     await page.emulateMedia({ reducedMotion: "reduce" });
     await fixture(page, request);
-    const paletteToggle = page.getByRole("button", { name: "Show all numbers", exact: true });
-    if (width < 960) {
+    const paletteToggle = page.getByRole("button", { name: "Questions", exact: true });
+    if (width < 1180) {
       await expect(paletteToggle).toBeVisible();
       await paletteToggle.click();
-      await expect(page.getByRole("complementary", { name: "Question palette" }).getByRole("button", { name: /^Question 1,/ })).toBeVisible();
+      const sheet = page.getByRole("dialog", { name: "Questions", exact: true });
+      await expect(sheet.getByRole("button", { name: /^Question 1,/ })).toBeVisible();
+      await sheet.getByRole("button", { name: "Close", exact: true }).click();
     } else {
       await expect(paletteToggle).toBeHidden();
     }
@@ -491,8 +493,7 @@ for (const width of [390, 768, 1024, 1600]) {
       const style = getComputedStyle(element);
       return { font: style.fontFamily, size: parseFloat(style.fontSize), lineHeight: parseFloat(style.lineHeight) };
     });
-    // Existing reading-size design uses 17px on desktop and 18px on mobile.
-    expect(reading.size).toBeGreaterThanOrEqual(width >= 1024 ? 17 : 18);
+    expect(reading.size).toBeGreaterThanOrEqual(18);
     expect(reading.lineHeight / reading.size).toBeGreaterThanOrEqual(1.5);
     expect(reading.font.toLowerCase()).toContain("serif");
     expect(reading.font).not.toMatch(/\bsans-serif\b/);
@@ -507,7 +508,10 @@ for (const width of [390, 768, 1024, 1600]) {
     await page.getByRole("button", { name: "Finish", exact: true }).click();
     await page.getByRole("button", { name: "Finish and view results", exact: true }).click();
     await expect(page.getByRole("table", { name: "Answer sheet" })).toBeVisible();
-    if (width < 600) await expect(page.getByText("Swipe to view all columns.", { exact: true }).first()).toBeVisible();
+    if (width < 700) {
+      await expect(page.getByRole("group", { name: "Filter answer review" })).toBeVisible();
+      await expect(page.locator(".result-mobile-score")).toBeVisible();
+    }
     expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
     await page.screenshot({ path: testInfo.outputPath(`results-${width}.png`), fullPage: true });
   });

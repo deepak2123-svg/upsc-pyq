@@ -15,10 +15,11 @@ test('a saved exact subset survives catalogue growth, reload, source changes and
   await expect(page.locator('.explorer-test-items li')).toHaveCount(1);
   await expect(page.locator('.scope-library-browser').getByRole('button',{name:`Open ${leaf.label}`,exact:true})).toBeVisible();
   await page.screenshot({path:testInfo.outputPath('saved-exact-subset.png'),fullPage:true});
-  await summary.getByRole('button',{name:/^CSE\b/}).click();
+  const source = page.getByRole('region', { name: 'Exam sources' }).getByRole('button', { name: /^CSE,/ });
+  await source.click();
   await expect(count).toHaveText('0');
   await expect(summary.getByRole('button',{name:/^Finalise test/})).toBeDisabled();
-  await summary.getByRole('button',{name:/^CSE\b/}).click();
+  await source.click();
   await expect(count).toHaveText('1');
   await page.reload();
   await expect(count).toHaveText('1');

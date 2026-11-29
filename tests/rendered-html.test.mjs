@@ -230,7 +230,7 @@ test("ships exact, locked source records and the local-only PWA model", async ()
   assert.match(archiveSource, /ScopeFlow/);
   assert.match(archiveSource, /SyllabusNavigation/);
   assert.doesNotMatch(archiveSource, /scope-breadcrumbs/);
-  assert.match(archiveSource, /source-year-matrix/);
+  assert.match(archiveSource, /Included exam sources/);
   assert.match(archiveSource, /matchingCount/);
   assert.match(localStoreSource, /openDB/);
   assert.match(localStoreSource, /attempts/);

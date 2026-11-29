@@ -1,11 +1,17 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import "./scope-flow-redesign.css";
 import "./practice-builder.css";
 import "./practice-experience.css";
+import "./mobile-discovery.css";
+import "./mobile-library.css";
+import "./mobile-practice.css";
+import "./mobile-papers-results.css";
 import "katex/dist/katex.min.css";
 import { PwaRegister } from "./pwa-register";
+
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 const inter = Inter({
   variable: "--font-interface",

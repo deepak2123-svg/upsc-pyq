@@ -2,6 +2,7 @@
 
 import { useMemo, type CSSProperties } from "react";
 import type { SubjectPracticeInventory } from "../../lib/pyq-catalog";
+import type { PreparationExam } from "../../lib/preparation-exams";
 import { PYQ_EXAMS, PYQ_EXAM_COLORS, type PyqExam } from "../../lib/pyq-exams";
 import {
   buildSelectionIndex,
@@ -14,7 +15,7 @@ import {
 } from "../../lib/practice-selection";
 
 type ScopeCardsProps = {
-  inventory: SubjectPracticeInventory;
+  inventory: SubjectPracticeInventory & { preparationExam?: PreparationExam };
   paths: SelectionPaths;
   focusId?: string;
   preferredExam?: PyqExam;
@@ -24,6 +25,7 @@ type ScopeCardsProps = {
   onBrowse: (id: string) => void;
   onBack: () => void;
   onBrowseRoot: () => void;
+  onBrowseSyllabus: (trigger: HTMLButtonElement) => void;
   disabled?: boolean;
 };
 
@@ -48,7 +50,9 @@ function cardMetrics(node: ScopeNode, paths: SelectionPaths, index: ReturnType<t
   const metric = scopeMetrics(node.id, paths, index);
   const availableExams = emptyExamCounts();
   for (const exam of PYQ_EXAMS) if ((!preferredExam || exam === preferredExam)&&enabledExams.includes(exam)) availableExams[exam] = node.examCounts[exam];
-  return { selectedCount: metric.selectedCount, state: metric.state, availableExams };
+  const availableCount = Object.values(availableExams).reduce((sum, count) => sum + count, 0);
+  const state = metric.selectedCount === 0 ? "none" : metric.selectedCount >= availableCount ? "all" : "partial";
+  return { selectedCount: metric.selectedCount, state, availableExams };
 }
 
 function SourceDistribution({ counts, exams = PYQ_EXAMS }: { counts: ExamCounts; exams?: readonly PyqExam[] }) {
@@ -70,7 +74,7 @@ function SourceDistribution({ counts, exams = PYQ_EXAMS }: { counts: ExamCounts;
   </>;
 }
 
-export function ScopeFlow({ inventory, paths, focusId, preferredExam, enabledExams=PYQ_EXAMS, visibleSubjectIds, onAdd, onBrowse, onBack, onBrowseRoot, disabled = false }: ScopeCardsProps) {
+export function ScopeFlow({ inventory, paths, focusId, preferredExam, enabledExams=PYQ_EXAMS, visibleSubjectIds, onAdd, onBrowse, onBack, onBrowseRoot, onBrowseSyllabus, disabled = false }: ScopeCardsProps) {
   const index = useMemo(() => buildSelectionIndex(inventory), [inventory]);
   const focus = index.nodesById.get(focusId || "");
 
@@ -89,11 +93,15 @@ export function ScopeFlow({ inventory, paths, focusId, preferredExam, enabledExa
   const nextLevel = isNdaScience && nextKind === "subtopic" ? "topic" : levelNames[nextKind];
   const pluralLevel = `${nextLevel}${nextLevel === "subpart" ? "s" : "s"}`;
   const heading = pluralLevel.charAt(0).toUpperCase() + pluralLevel.slice(1);
-  const focusState = focus ? scopeMetrics(focus.id, paths, index).state : "none";
+  const focusState = focus ? cardMetrics(focus, paths, index, preferredExam, enabledExams).state : "none";
   const activeExams=preferredExam?[preferredExam]:enabledExams;
   const focusAvailable=focus?activeExams.reduce((sum,exam)=>sum+focus.examCounts[exam],0):0;
 
   return <section className="scope-cards" aria-label={`${subjectLabel} ${pluralLevel}`} data-focus-id={focus?.id || "root"}>
+    <div className="library-mobile-navigation">
+      {focus ? <button type="button" className="library-mobile-back" aria-label="Back to previous folder" disabled={disabled} onClick={onBack}>← Back</button> : null}
+      <button type="button" className="scope-syllabus-mobile-toggle" aria-label="Browse syllabus" aria-haspopup="dialog" onClick={event => onBrowseSyllabus(event.currentTarget)}>Syllabus</button>
+    </div>
     {focus ? <nav className="library-breadcrumbs" aria-label="Folder path">
       <button type="button" className="library-back-arrow" aria-label="Back to previous folder" disabled={disabled} onClick={onBack}>←</button>
       <ol>
@@ -106,7 +114,7 @@ export function ScopeFlow({ inventory, paths, focusId, preferredExam, enabledExa
     <header className="scope-cards-heading">
       <div>
         {focus&&!isNdaMathRoot ? <small>{scopeDisplayNumber(focus.id, index)}</small> : null}
-        <h3>{isNdaMathRoot?subjectLabel:focus?.label || "Subjects"}</h3>
+        <h3 tabIndex={-1} data-folder-heading>{isNdaMathRoot?subjectLabel:focus?.label || "Subjects"}</h3>
         {focus ? <span>{number(focusAvailable)} MCQs</span> : null}
         {isNdaScience ? <p>NCERT-style chapter order · class labels omitted</p> : null}
       </div>
