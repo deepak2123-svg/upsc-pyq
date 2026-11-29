@@ -21,7 +21,7 @@ const leaves = new Map(registry.nodes.filter(node => node.kind === 'subpart').ma
   return [labels.join('/'), node.id];
 }));
 const {slots} = JSON.parse(execFileSync(process.execPath, ['scripts/audit-cds-2025-i-gk-options.mjs'], {encoding: 'utf8'}));
-const starts = [1,7,14,21,27,35,42,47,56,64,71,81,87,92,98,106,113];
+const starts = [1,7,14,21,27,35,41,47,56,64,71,81,87,92,98,106,113];
 const questions = slots.map(({questionNumber, prompt, options, officialAnswer, sourcePage}) => {
   const path = assignments[questionNumber];
   const taxonomyId = leaves.get(path);
