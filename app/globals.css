@@ -1876,7 +1876,7 @@ h3 { font-size: 16px; }
 .compact-counts { display: flex; flex-wrap: wrap; gap: 6px; }
 .compact-counts button { border: 1px solid var(--line); border-radius: 8px; background: white; color: var(--muted); padding: 9px 14px; font: inherit; font-size: 13px; }
 .compact-counts button[aria-pressed=true] { background: #eef2ff; color: var(--accent); border-color: #9cb2ff; }
-.compact-setup .compact-count-options > .compact-counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.compact-setup .compact-count-options > .compact-counts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .compact-setup .compact-count-options button { min-width: 0; min-height: 44px; padding: 7px 6px; font-weight: 650; }
 .compact-custom-count { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 5px 12px; margin-top: 10px; }
 .compact-setup .compact-custom-count label { margin: 0; }
@@ -1894,7 +1894,7 @@ h3 { font-size: 16px; }
 
 html:has(.compact-setup[open]) { overflow: hidden; }
 
-@media (max-width: 820px) {
+@media (max-width: 820px), (max-height: 520px) and (pointer: coarse) {
   .compact-setup[open] {
     position: fixed;
     inset: var(--setup-viewport-top, 0px) 0 auto;

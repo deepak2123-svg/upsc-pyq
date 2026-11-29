@@ -33,16 +33,15 @@ function PracticeSetupDialog({ matchingCount, selectedTopics, examMetrics, count
   opener: HTMLElement | null;
   selectedTopics: SelectedTopic[];
   examMetrics: Record<PyqExam, { available: number; count: number; state: "none" | "partial" | "all" }>;
-  onRemoveTopic: (id: string) => void; onExam: (exam: PyqExam) => void; onCount: (value: number | null) => void; onOrder: (value: PracticeOrder) => void; onDuration: (value: string) => void; onCustomMinutes: (value: string) => void; onIncludeAnswerKey: (value: boolean) => void; onStart: () => void; onExport: () => void; onCancel: () => void;
+  onRemoveTopic: (id: string) => void; onExam: (exam: PyqExam) => void; onCount: (value: number | "all" | null) => void; onOrder: (value: PracticeOrder) => void; onDuration: (value: string) => void; onCustomMinutes: (value: string) => void; onIncludeAnswerKey: (value: boolean) => void; onStart: () => void; onExport: () => void; onCancel: () => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const customCountInput = useRef<HTMLInputElement>(null);
   const [mode, setMode] = useState<"online" | "pdf">("online");
-  const [customCount, setCustomCount] = useState<string | null>(() => {
-    if (count === "all") return "";
-    return count !== null && !COUNTS.includes(count) ? String(count) : null;
-  });
+  const [customCount, setCustomCount] = useState<string | null>(() =>
+    typeof count === "number" && !COUNTS.includes(count) ? String(count) : null,
+  );
   const practiceCount = count === "all" ? matchingCount : count;
   const customCountLimit = Math.min(MAX_CUSTOM_COUNT, matchingCount);
   const customCountError = customCount !== null && ((customCount !== "" && count === null) || shortage);
@@ -51,7 +50,11 @@ function PracticeSetupDialog({ matchingCount, selectedTopics, examMetrics, count
   function chooseCustomCount() {
     if (customCount === null) {
       // Focus within the button's tap so mobile browsers can open the keyboard.
-      flushSync(() => setCustomCount(count === null ? "" : String(count)));
+      const initialCustomCount = count === "all" ? customCountLimit : count;
+      flushSync(() => {
+        setCustomCount(initialCustomCount === null ? "" : String(initialCustomCount));
+        if (count === "all") onCount(initialCustomCount);
+      });
     }
     customCountInput.current?.focus();
   }
@@ -124,12 +127,16 @@ function PracticeSetupDialog({ matchingCount, selectedTopics, examMetrics, count
               onCount(value);
             }}>{value}</button>)}
             <button type="button" aria-pressed={customCount !== null} onClick={chooseCustomCount}>Custom</button>
+            <button type="button" aria-pressed={count === "all"} onClick={() => {
+              setCustomCount(null);
+              onCount("all");
+            }}>All</button>
           </div>
           {customCount !== null && <div className="compact-custom-count">
             <label htmlFor="practice-custom-count">Custom question count</label>
-            <input id="practice-custom-count" ref={customCountInput} type="number" inputMode="numeric" min={1} max={Math.max(1, count === "all" ? matchingCount : customCountLimit)} step={1}
+            <input id="practice-custom-count" ref={customCountInput} type="number" inputMode="numeric" min={1} max={Math.max(1, customCountLimit)} step={1}
               aria-describedby={customCountLimit > 0 ? "practice-custom-range" : undefined} aria-invalid={customCountError || undefined}
-              value={count === "all" ? matchingCount || "" : customCount} onChange={event => {
+              value={customCount} onChange={event => {
                 const raw = event.target.value;
                 const value = Number(raw);
                 setCustomCount(raw);
@@ -143,7 +150,7 @@ function PracticeSetupDialog({ matchingCount, selectedTopics, examMetrics, count
         {matchingCount === 0 && selectedTopics.length > 0
           ? <p className="compact-hint" role="alert">Include an exam source with available questions.</p>
           : matchingCount > 0 && count === null && customCount === null ? <p className="compact-hint">Choose a question count.</p> : null}
-        {shortage && customCount === null && <p className="compact-hint" role="alert">Only {format(matchingCount)} questions match. Choose Custom to enter a smaller count.</p>}
+        {shortage && customCount === null && <p className="compact-hint" role="alert">Only {format(matchingCount)} questions match. Choose All or enter a smaller custom count.</p>}
         <div className="compact-settings">
           <label>{mode === "pdf" ? "Time printed on paper" : "Time limit"}<select aria-label={mode === "pdf" ? "Time printed on paper" : "Time limit"} disabled={busy} value={durationChoice} onChange={event => onDuration(event.target.value)}><option value="untimed">No time limit</option>{DURATIONS.map(minutes => <option key={minutes} value={String(minutes)}>{minutes} minutes</option>)}<option value="custom">Custom</option></select></label>
           <label>Question order<select aria-label="Question order" disabled={busy} value={order} onChange={event => onOrder(event.target.value as PracticeOrder)}><option value="newest">Newest first</option><option value="shuffle">Shuffle questions</option></select></label>
