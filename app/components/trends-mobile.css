@@ -1,0 +1,192 @@
+.trends-title {
+  margin: 0 0 14px;
+  font-size: clamp(26px, 4vw, 36px);
+  line-height: 1.15;
+  letter-spacing: -.035em;
+}
+
+.trends-card-list {
+  display: none;
+}
+
+.trends-table-scroll:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media screen and (max-width: 900px) {
+  .trends-page {
+    padding-top: 18px;
+  }
+
+  .trends-page > .preparation-navigation {
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .trends-page .preparation-navigation button {
+    min-height: 44px;
+  }
+
+  .trends-range,
+  .trend-card-views {
+    display: grid;
+    gap: 4px;
+    padding: 4px;
+  }
+
+  .trends-range {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    margin: 0 0 12px;
+  }
+
+  .trends-range button,
+  .trend-card-views button {
+    min-height: 44px;
+    padding: 6px;
+  }
+
+  .trends-context {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px;
+  }
+
+  .trends-context span::before {
+    content: none;
+  }
+
+  .trends-table-section {
+    margin-top: 12px;
+  }
+
+  .trends-table-scroll {
+    display: none;
+  }
+
+  .trends-card-list,
+  .trend-topic-list {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .trend-card {
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+
+  .trend-card-toggle {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    row-gap: 4px;
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 12px;
+    border: 0;
+    border-radius: inherit;
+    color: var(--ink);
+    background: transparent;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  .trend-card-stat {
+    grid-column: 1;
+    color: var(--muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .trend-card-toggle .trend-chevron {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-left: 8px;
+  }
+
+  .trend-card-toggle[aria-expanded="true"] .trend-chevron {
+    transform: rotate(180deg);
+  }
+
+  .trend-card-details {
+    padding: 10px 12px 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  .trend-card-views {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 10px;
+    border-radius: 8px;
+    background: var(--paper);
+  }
+
+  .trend-card-views button {
+    border: 1px solid transparent;
+    border-radius: 6px;
+    color: var(--ink);
+    background: transparent;
+    font-size: 13px;
+  }
+
+  .trend-card-views button[aria-pressed="true"] {
+    border-color: var(--line);
+    color: var(--accent);
+    background: var(--surface);
+    font-weight: 650;
+  }
+
+  .trend-topic-list > li {
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+
+  .trend-topic-list > li > div {
+    padding: 0 10px 8px;
+  }
+
+  .trend-topic-list .trend-card-toggle {
+    font-size: 14px;
+  }
+
+  .trend-year-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .trend-year-table th,
+  .trend-year-table td {
+    padding: 7px 5px;
+    border-bottom: 1px solid var(--line);
+    text-align: right;
+  }
+
+  .trend-year-table th:first-child {
+    text-align: left;
+  }
+
+  .trend-year-table thead th {
+    color: var(--muted);
+    font-weight: 650;
+  }
+
+  .trend-year-table tr:last-child > * {
+    border-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trend-card-toggle .trend-chevron {
+    transition: none;
+  }
+}

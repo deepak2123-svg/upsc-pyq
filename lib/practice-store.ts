@@ -61,7 +61,12 @@ export async function deleteBookmark(id: string) { await (await database()).dele
 
 export async function clearPracticeData() {
   const db = await database();
-  await Promise.all([db.clear("attempts"), db.clear("bookmarks")]);
+  const transaction = db.transaction(["attempts", "bookmarks"], "readwrite");
+  await Promise.all([
+    transaction.objectStore("attempts").clear(),
+    transaction.objectStore("bookmarks").clear(),
+    transaction.done,
+  ]);
 }
 
 export async function exportPracticeData() {
