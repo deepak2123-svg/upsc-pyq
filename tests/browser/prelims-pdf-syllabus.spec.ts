@@ -72,15 +72,15 @@ test('the compact explorer restores the exact IDs of an older saved draft',async
   expect(snapshot.questions.map((question:{id:string})=>question.id).sort()).toEqual(expected.sort());
 });
 
-test('desktop GS subject cards show their titles and open the syllabus', async({page})=>{
+test('desktop GS subjects and sections are numbered, with Geography and History first', async({page})=>{
   await page.setViewportSize({width:1440,height:900});
   await page.goto('/prepare/NDA?view=nda-gs');
   const library = page.locator('.scope-library-browser');
   const cards = library.locator('.scope-card-grid > .subject-overview');
   const titles = [
-    'Current Events of National and International Importance',
-    'History of India and Indian National Movement',
     'Indian and World Geography',
+    'History of India and Indian National Movement',
+    'Current Events of National and International Importance',
     'Indian Polity and Governance',
     'Economic and Social Development',
     'Environmental Ecology, Biodiversity, and Climate Change',
@@ -88,12 +88,38 @@ test('desktop GS subject cards show their titles and open the syllabus', async({
     'NDA-specific topics',
   ];
   await expect(cards).toHaveCount(titles.length);
+  const sidebar = page.getByRole('navigation',{name:'Syllabus',exact:true});
   for (const [index,title] of titles.entries()) {
-    await expect(cards.nth(index).locator('h4').getByText(title,{exact:true})).toBeVisible();
+    const name = cards.nth(index).locator('h4 button > span').first();
+    await expect(name).toBeVisible();
+    await expect(name).toHaveText((index+1)+'. '+title);
+    await expect(sidebar.getByRole('button',{name:title,exact:true}).locator('.scope-syllabus-number')).toHaveText((index+1)+'.');
   }
-  const geography = cards.nth(2);
+  const geography = cards.first();
   await expect(geography.getByRole('button',{name:'Add to test: Indian and World Geography',exact:true})).toBeEnabled();
   await geography.getByRole('button',{name:'Open Indian and World Geography',exact:true}).click();
   await expect(library.locator('.scope-cards-heading h3')).toHaveText('Indian and World Geography');
-  await expect(library.getByRole('button',{name:'Open Physical Geography',exact:true})).toBeVisible();
+  for (const [index,section] of ['Physical Geography','Indian Geography','World Geography'].entries()) {
+    const row = library.getByRole('button',{name:'Open '+section,exact:true});
+    await expect(row).toBeVisible();
+    await expect(row.locator('.scope-syllabus-number')).toHaveText((index+1)+'.');
+    await expect(sidebar.getByRole('button',{name:section,exact:true}).locator('.scope-syllabus-number')).toHaveText((index+1)+'.');
+  }
+});
+
+test('GS numbering is visible on phones when browsing and selecting', async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/prepare/CDS?view=cds-gk');
+  const library = page.locator('.scope-library-browser');
+  const geography = library.getByRole('button',{name:'Open Indian and World Geography',exact:true});
+  await expect(geography.locator('.scope-syllabus-number')).toHaveText('1.');
+  await expect(geography.locator('.scope-syllabus-number')).toBeVisible();
+  const history = library.getByRole('button',{name:'Open History of India and Indian National Movement',exact:true});
+  await expect(history.locator('.scope-syllabus-number')).toHaveText('2.');
+  await geography.click();
+  await expect(library.getByRole('button',{name:'Open World Geography',exact:true}).locator('.scope-syllabus-number')).toHaveText('3.');
+  await library.getByRole('button',{name:'Select topics',exact:true}).click();
+  const section = library.getByRole('checkbox',{name:'World Geography',exact:true});
+  await expect(section.locator('.scope-syllabus-number')).toBeVisible();
+  await expect(section.locator('.scope-syllabus-number')).toHaveText('3.');
 });

@@ -1175,6 +1175,7 @@ h3 { font-size: 16px; }
 .scope-card-main { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: start; gap: 8px; }
 .scope-card-copy { display: grid; min-width: 0; gap: 4px; }
 .scope-card-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.scope-syllabus-number { font-variant-numeric: tabular-nums; }
 .scope-card-number { color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 .scope-card h4 { margin: 0; font-size: 15px; line-height: 1.35; letter-spacing: -.015em; overflow-wrap: anywhere; }
 .scope-card-copy > p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.35; font-variant-numeric: tabular-nums; }

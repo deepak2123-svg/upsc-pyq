@@ -286,6 +286,16 @@ export function ancestors(scopeId: string, index: SelectionIndex): ScopeNode[] {
   return result;
 }
 
+/** Number the GS subjects and first-level folders in the order students browse them. */
+export function prelimsFolderNumber(node: ScopeNode, index: SelectionIndex, subjectIds?: readonly string[]): number | undefined {
+  if (node.legacyOnly || !node.subjectId.startsWith("subject:pdf-gs:")) return undefined;
+  const position = node.kind === "head"
+    ? index.childrenById.get(node.subjectId)?.filter(sibling=>!sibling.legacyOnly).findIndex(sibling=>sibling.id===node.id)
+    : node.kind === "subject" ? subjectIds?.indexOf(node.id) : undefined;
+  if (position === undefined) return undefined;
+  return position < 0 ? undefined : position + 1;
+}
+
 /** Stable section (NDA maths), chapter and subpart display numbering. */
 export function scopeDisplayNumber(scopeId: string, index: SelectionIndex): string | undefined {
   const path = ancestors(scopeId, index);

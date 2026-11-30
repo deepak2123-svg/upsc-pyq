@@ -36,8 +36,10 @@ function recipe(exam, selected, source) {
   };
 }
 
-test('the seven PDF headings and 183 checklist topics are in document order',()=>{
-  const topics = syllabus.headings.flatMap(heading=>heading.groups.flatMap(group=>group.topics));
+test('Geography and History lead the seven PDF headings and all 183 checklist topics remain ordered within each subject',()=>{
+  const headingOrder = ['geography','history','current-events','polity','development','environment','science'];
+  const headings = headingOrder.map(id=>syllabus.headings.find(heading=>heading.id===id));
+  const topics = headings.flatMap(heading=>heading.groups.flatMap(group=>group.topics));
   assert.equal(topics.length,183);
   const ids = new Set(topics.map(topic=>topic.id));
   const oldIds = new Set(legacy.nodes.map(node=>node.id));
@@ -47,7 +49,7 @@ test('the seven PDF headings and 183 checklist topics are in document order',()=
   }
   for (const [exam,data] of inventory) {
     const actual = data.subjects.filter(subject=>subj(exam).includes(subject.id));
-    assert.deepEqual(actual.slice(0,7).map(subject=>subject.label),syllabus.headings.map(heading=>heading.label));
+    assert.deepEqual(actual.slice(0,7).map(subject=>subject.label),headings.map(heading=>heading.label));
     assert.deepEqual(data.nodes.filter(node=>ids.has(node.id.replace(/^pdf-gs:/,''))).map(node=>node.id),topics.map(topic=>'pdf-gs:'+topic.id));
     assert.equal(actual.some(subject=>subject.label===exam+'-specific topics'),exam!=='CSE');
     const ancestors = new Set([...data.subjects,...data.nodes].map(node=>node.id));

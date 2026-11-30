@@ -8,6 +8,11 @@ import type {PreparationInventory} from './preparation-catalog';
 
 export const PDF_GS_VIEW: Record<PreparationExam, string> = {NDA:'nda-gs', CDS:'cds-gk', CSE:'cse-gs'};
 export const PDF_GS_VERSION = syllabus.version;
+const priority = ['geography','history'];
+const displayHeadings = [
+  ...priority.flatMap(id=>syllabus.headings.filter(heading=>heading.id===id)),
+  ...syllabus.headings.filter(heading=>!priority.includes(heading.id)),
+];
 const sourceExams = ['CSE','CDS','NDA'] as const;
 const zero = (): ExamCounts => ({CSE:0, CAPF:0, CDS:0, NDA:0});
 const empty = (): Record<PyqExam,string[]> => ({CSE:[], CAPF:[], CDS:[], NDA:[]});
@@ -83,7 +88,7 @@ export function projectPdfGs(
   const publishedSubjects:PracticeSubject[] = [];
   const projected = new Map<string,PracticeInventoryNode>();
   const topicNodes = new Map<string,PracticeInventoryNode>();
-  for (const heading of syllabus.headings) {
+  for (const heading of displayHeadings) {
     const subjectId = 'subject:pdf-gs:'+heading.id;
     publishedSubjects.push({id:subjectId,label:heading.label,examCounts:zero(),questionCount:0});
     for (const [groupIndex,group] of heading.groups.entries()) {

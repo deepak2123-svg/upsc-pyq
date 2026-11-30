@@ -5,6 +5,7 @@ import type { SubjectPracticeInventory } from "../../lib/pyq-catalog";
 import { PYQ_EXAMS, PYQ_EXAM_COLORS, type PyqExam } from "../../lib/pyq-exams";
 import {
   buildSelectionIndex,
+  prelimsFolderNumber,
   scopeDisplayNumber,
   scopeMetrics,
   ancestors,
@@ -149,6 +150,8 @@ export function ScopeFlow({ inventory, paths, focusId, preferredExam, enabledExa
         const metrics = cardMetrics(node, paths, index, preferredExam,enabledExams);
         const availableCount = activeExams.reduce((sum,exam)=>sum+node.examCounts[exam],0);
         const displayNumber = scopeDisplayNumber(node.id, index);
+        const folderNumber = prelimsFolderNumber(node, index, visibleSubjectIds);
+        const numberPrefix = folderNumber === undefined ? null : <span className="scope-syllabus-number" aria-hidden="true">{folderNumber}. </span>;
         const countText = `${number(availableCount)} questions`;
         const eligibleLeaves = selecting ? (index.leavesById.get(node.id) || []).filter((leaf) => activeExams.some((exam) => leaf.examCounts[exam] > 0)) : [];
         const selectedLeaves = eligibleLeaves.filter((leaf) => paths[leaf.id]?.length).length;
@@ -166,7 +169,7 @@ export function ScopeFlow({ inventory, paths, focusId, preferredExam, enabledExa
             <div className="scope-card-main">
               <div className="scope-card-copy">
                 {displayNumber ? <div className="scope-card-meta"><span className="scope-card-number">{displayNumber}</span></div> : null}
-                <h4><button type="button" className="explorer-folder" disabled={disabled} aria-label={`Open ${node.label}`} onClick={() => onBrowse(node.id)}><span>{node.kind === "head" && subjectLabel === "Geography" ? <span className="scope-folder-order">{node.order}. </span> : null}{node.label}</span><span aria-hidden="true">›</span></button></h4>
+                <h4><button type="button" className="explorer-folder" disabled={disabled} aria-label={`Open ${node.label}`} onClick={() => onBrowse(node.id)}><span>{numberPrefix ?? (node.kind === "head" && subjectLabel === "Geography" ? <span className="scope-folder-order">{node.order}. </span> : null)}{node.label}</span><span aria-hidden="true">›</span></button></h4>
                 <p>{countText}</p>
                 {metrics.state !== "none" ? <small className="explorer-added">{metrics.state === "all" ? "Added" : "Partly added"}</small> : null}
               </div>
@@ -182,7 +185,7 @@ export function ScopeFlow({ inventory, paths, focusId, preferredExam, enabledExa
               >
                 <span className="scope-phone-box" aria-hidden="true" />
                 <span className="scope-phone-topic">
-                  <strong>{node.label}</strong>
+                  <strong>{numberPrefix}{node.label}</strong>
                   <span>{countText}</span>
                 </span>
               </button> : null}
