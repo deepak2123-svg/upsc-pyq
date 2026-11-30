@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, type CSSProperties } from "react";
+import { useMemo, useState, type CSSProperties } from "react";
 import type { SubjectPracticeInventory } from "../../lib/pyq-catalog";
 import { PYQ_EXAMS, PYQ_EXAM_COLORS, type PyqExam } from "../../lib/pyq-exams";
 import {
@@ -21,9 +21,11 @@ type ScopeCardsProps = {
   enabledExams?: readonly PyqExam[];
   visibleSubjectIds?: string[];
   onAdd: (id: string) => void;
+  onRemove: (id: string) => void;
   onBrowse: (id: string) => void;
   onBack: () => void;
   onBrowseRoot: () => void;
+  onBrowseSyllabus: (trigger: HTMLButtonElement) => void;
   disabled?: boolean;
 };
 
@@ -70,8 +72,10 @@ function SourceDistribution({ counts, exams = PYQ_EXAMS }: { counts: ExamCounts;
   </>;
 }
 
-export function ScopeFlow({ inventory, paths, focusId, preferredExam, enabledExams=PYQ_EXAMS, visibleSubjectIds, onAdd, onBrowse, onBack, onBrowseRoot, disabled = false }: ScopeCardsProps) {
+export function ScopeFlow({ inventory, paths, focusId, preferredExam, enabledExams=PYQ_EXAMS, visibleSubjectIds, onAdd, onRemove, onBrowse, onBack, onBrowseRoot, onBrowseSyllabus, disabled = false }: ScopeCardsProps) {
   const index = useMemo(() => buildSelectionIndex(inventory), [inventory]);
+  const [showExamCounts, setShowExamCounts] = useState(false);
+  const [selectingScope, setSelectingScope] = useState<string | null>(null);
   const focus = index.nodesById.get(focusId || "");
 
   const cards = useMemo(() => {
@@ -93,7 +97,22 @@ export function ScopeFlow({ inventory, paths, focusId, preferredExam, enabledExa
   const activeExams=preferredExam?[preferredExam]:enabledExams;
   const focusAvailable=focus?activeExams.reduce((sum,exam)=>sum+focus.examCounts[exam],0):0;
 
-  return <section className="scope-cards" aria-label={`${subjectLabel} ${pluralLevel}`} data-focus-id={focus?.id || "root"}>
+  const scopeId = focus?.id || "root";
+  const selecting = selectingScope === scopeId;
+  const syllabusButton = <button
+    type="button"
+    className="scope-syllabus-mobile-toggle"
+    aria-label="Browse syllabus"
+    aria-haspopup="dialog"
+    disabled={disabled}
+    onClick={event => onBrowseSyllabus(event.currentTarget)}
+  >Syllabus</button>;
+
+  return <section className="scope-cards" aria-label={`${subjectLabel} ${pluralLevel}`} data-focus-id={scopeId} data-exam-counts={showExamCounts} data-selecting={selecting} data-has-children={cards.length > 0}>
+    {focus ? <nav className="scope-phone-navigation" aria-label="Folder navigation">
+      <button type="button" disabled={disabled} aria-label="Back to previous folder" onClick={onBack}>← Back</button>
+      {syllabusButton}
+    </nav> : null}
     {focus ? <nav className="library-breadcrumbs" aria-label="Folder path">
       <button type="button" className="library-back-arrow" aria-label="Back to previous folder" disabled={disabled} onClick={onBack}>←</button>
       <ol>
@@ -106,7 +125,7 @@ export function ScopeFlow({ inventory, paths, focusId, preferredExam, enabledExa
     <header className="scope-cards-heading">
       <div>
         {focus&&!isNdaMathRoot ? <small>{scopeDisplayNumber(focus.id, index)}</small> : null}
-        <h3>{isNdaMathRoot?subjectLabel:focus?.label || "Subjects"}</h3>
+        <h3 tabIndex={-1} data-folder-heading>{isNdaMathRoot?subjectLabel:focus?.label || "Subjects"}</h3>
         {focus ? <span>{number(focusAvailable)} MCQs</span> : null}
         {isNdaScience ? <p>NCERT-style chapter order · class labels omitted</p> : null}
       </div>
@@ -115,13 +134,25 @@ export function ScopeFlow({ inventory, paths, focusId, preferredExam, enabledExa
       </div>
       {focus ? <button type="button" className="explorer-add" disabled={disabled || focusAvailable===0 || focusState === "all"} onClick={() => onAdd(focus.id)}>{focusState === "all" ? "Added" : focusState === "partial" ? "Add remaining" : "Add entire folder"}</button> : null}
     </header>
-    {cards.length && focus ? <h4 className="explorer-contents-label">{heading}</h4> : !cards.length && focus ? <div className="explorer-leaf"><SourceDistribution counts={cardMetrics(focus, paths, index, preferredExam,enabledExams).availableExams} exams={activeExams} /></div> : null}
+    <div className="scope-folder-tools">
+      {cards.length > 0 ? <h4 className={focus ? "explorer-contents-label" : "scope-phone-subjects"}>{heading}</h4> : null}
+      <div className="scope-phone-actions">
+        {!focus ? syllabusButton : null}
+        {activeExams.length > 1 ? <button type="button" className="scope-exam-counts-toggle" disabled={disabled} aria-pressed={showExamCounts} onClick={() => setShowExamCounts((visible) => !visible)}>Exam counts</button> : null}
+        {cards.length > 0 ? <button type="button" className="scope-select-toggle" disabled={disabled} onClick={() => setSelectingScope(selecting ? null : scopeId)}>{selecting ? "Done" : "Select topics"}</button> : null}
+      </div>
+    </div>
+    {selecting ? <p className="scope-select-hint">Tap a topic to add or remove it.</p> : null}
+    {!cards.length && focus ? <div className="explorer-leaf"><SourceDistribution counts={cardMetrics(focus, paths, index, preferredExam,enabledExams).availableExams} exams={activeExams} /></div> : null}
     <div className="scope-card-grid">
       {cards.map((node) => {
         const metrics = cardMetrics(node, paths, index, preferredExam,enabledExams);
         const availableCount = activeExams.reduce((sum,exam)=>sum+node.examCounts[exam],0);
         const displayNumber = scopeDisplayNumber(node.id, index);
         const countText = `${number(availableCount)} questions`;
+        const eligibleLeaves = selecting ? (index.leavesById.get(node.id) || []).filter((leaf) => activeExams.some((exam) => leaf.examCounts[exam] > 0)) : [];
+        const selectedLeaves = eligibleLeaves.filter((leaf) => paths[leaf.id]?.length).length;
+        const checked = selectedLeaves > 0 && selectedLeaves === eligibleLeaves.length;
         return <article
           key={node.id}
           className={`scope-card${node.kind === "subject" ? " subject-overview" : ""}`}
@@ -135,11 +166,26 @@ export function ScopeFlow({ inventory, paths, focusId, preferredExam, enabledExa
             <div className="scope-card-main">
               <div className="scope-card-copy">
                 {displayNumber ? <div className="scope-card-meta"><span className="scope-card-number">{displayNumber}</span></div> : null}
-                <h4><button type="button" className="explorer-folder" disabled={disabled} aria-label={`Open ${node.label}`} onClick={() => onBrowse(node.id)}>{node.kind === "head" && subjectLabel === "Geography" ? `${node.order}. ` : null}{node.label}<span aria-hidden="true">›</span></button></h4>
+                <h4><button type="button" className="explorer-folder" disabled={disabled} aria-label={`Open ${node.label}`} onClick={() => onBrowse(node.id)}><span>{node.kind === "head" && subjectLabel === "Geography" ? <span className="scope-folder-order">{node.order}. </span> : null}{node.label}</span><span aria-hidden="true">›</span></button></h4>
                 <p>{countText}</p>
                 {metrics.state !== "none" ? <small className="explorer-added">{metrics.state === "all" ? "Added" : "Partly added"}</small> : null}
               </div>
               <button type="button" className="explorer-add" disabled={disabled || availableCount===0 || metrics.state === "all"} aria-label={`${metrics.state === "all" ? "Added" : "Add to test:"} ${node.label}`} onClick={() => onAdd(node.id)}>{metrics.state === "all" ? "Added" : metrics.state === "partial" ? "Add remaining" : node.kind === "subject" ? "+ Add to test" : "Add to test"}</button>
+              {selecting ? <button
+                type="button"
+                role="checkbox"
+                className="scope-phone-checkbox"
+                aria-label={node.label}
+                aria-checked={checked ? true : selectedLeaves > 0 ? "mixed" : false}
+                disabled={disabled || eligibleLeaves.length === 0}
+                onClick={() => checked ? onRemove(node.id) : onAdd(node.id)}
+              >
+                <span className="scope-phone-box" aria-hidden="true" />
+                <span className="scope-phone-topic">
+                  <strong>{node.label}</strong>
+                  <span>{countText}</span>
+                </span>
+              </button> : null}
             </div>
             <SourceDistribution counts={metrics.availableExams} exams={preferredExam ? [preferredExam] : node.kind === "subject" ? SUBJECT_SOURCE_ORDER.filter(exam=>activeExams.includes(exam)) : activeExams} />
           </div>

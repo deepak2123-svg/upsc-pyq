@@ -218,6 +218,7 @@ test("economic current affairs can be browsed and added from either subject with
 });
 
 test("unnumbered chapters use the panel width and the library heading fits", async ({ page }, testInfo) => {
+  await page.goto("/library");
   await open(page, "Geography");
   await open(page, "Human & Economic Geography");
   const label = page.locator(".syllabus-chapters-panel .syllabus-node-label").first();
@@ -389,12 +390,15 @@ test("deepest subpart renders once and keyboard navigation opens folders", async
 
 test("mobile library drawer and test panel remain independently usable", async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/library");
   await page.locator(".scope-syllabus-mobile-toggle").click();
   const tree = page.getByRole("navigation", { name: "Syllabus" });
   await tree.getByRole("button", { name: "Geography", exact: true }).click();
   await expect(heading(page)).toHaveText("Geography");
   await expect(tree).not.toBeVisible();
-  await add(page, "Physical Geography");
+  await browser(page).getByRole("button", { name: "Select topics", exact: true }).click();
+  const physicalGeography = browser(page).getByRole("checkbox", { name: "Physical Geography", exact: true });
+  await physicalGeography.click();
   await page.locator(".explorer-test-toggle").click();
   await expect(summary(page)).toBeVisible();
   const panelBounds=await summary(page).boundingBox();
@@ -407,7 +411,8 @@ test("mobile library drawer and test panel remain independently usable", async (
   await summary(page).getByRole("button", { name: "Close ×", exact: true }).click();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await expect(page.locator(".scope-mobile-bar").getByRole("button", { name: "Finalise test" })).toBeDisabled();
-  await add(page, "Physical Geography");
+  await expect(physicalGeography).not.toBeChecked();
+  await physicalGeography.click();
   await page.locator(".scope-mobile-bar").getByRole("button", { name: "Finalise test" }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.keyboard.press("Escape");

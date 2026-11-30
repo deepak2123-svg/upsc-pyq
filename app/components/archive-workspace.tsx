@@ -205,7 +205,10 @@ export function ArchiveWorkspace({ initialInventory, initialExam }: { initialInv
   const [notice, setNotice] = useState("");
   const [draftWarning, setDraftWarning] = useState("");
   const libraryDrawer = useRef<HTMLDivElement>(null);
+  const syllabusTrigger = useRef<HTMLButtonElement>(null);
   const testDrawer = useRef<HTMLElement>(null);
+  const libraryBrowser = useRef<HTMLElement>(null);
+  const restoreFolderPosition = useRef<{ scrollY?: number; rowId?: string } | null>(null);
   const draftKey = preparationExam ? preparationDraftKey(preparationExam) : "upsc-pyq-builder:v3:" + (initialExam || "all");
   const prefetchExam=useCallback((exam:PreparationExam)=>{
     const connection=(navigator as Navigator & {connection?:{saveData?:boolean;effectiveType?:string}}).connection;
@@ -223,7 +226,7 @@ export function ArchiveWorkspace({ initialInventory, initialExam }: { initialInv
   useEffect(() => {
     if (!syllabusOpen && !testPanelOpen) return;
     const panel = syllabusOpen ? libraryDrawer.current : testDrawer.current;
-    const previous = document.activeElement as HTMLElement | null;
+    const previous = syllabusOpen ? syllabusTrigger.current : document.activeElement as HTMLElement | null;
     const oldOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const focusable = () => Array.from(panel?.querySelectorAll<HTMLElement>('button:not(:disabled), select:not(:disabled), input:not(:disabled), a[href]') || []).filter((element) => element.getClientRects().length);
@@ -327,6 +330,8 @@ export function ArchiveWorkspace({ initialInventory, initialExam }: { initialInv
       const view = new URL(window.location.href).searchParams.get('view');
       if (views?.some(item => item.id === view)) setViewId(view!);
       const locationId = scope && baseIndex.nodesById.has(scope) ? scope : undefined;
+      const entry = window.history.state?.pyqLibrary;
+      restoreFolderPosition.current = entry?.draftKey === draftKey ? entry : {};
       setFocusId(locationId);
       setExpandedIds(locationId ? ancestors(locationId, baseIndex).map((node) => node.id) : []);
       setSetupOpener(null); setSyllabusOpen(false); setTestPanelOpen(false);
@@ -334,6 +339,26 @@ export function ArchiveWorkspace({ initialInventory, initialExam }: { initialInv
     window.addEventListener("popstate", restoreLocation);
     return () => window.removeEventListener("popstate", restoreLocation);
   }, [restored, draftKey, baseIndex, focusId, views]);
+  useLayoutEffect(() => {
+    const destination = restoreFolderPosition.current;
+    if (!restored || !destination) return;
+    restoreFolderPosition.current = null;
+    if (!window.matchMedia("(max-width: 820px)").matches) return;
+
+    const frame = window.requestAnimationFrame(() => {
+      const row = destination.rowId
+        ? libraryBrowser.current?.querySelector<HTMLElement>(`[data-scope-id="${CSS.escape(destination.rowId)}"] .explorer-folder`)
+        : null;
+      const landing = row ?? libraryBrowser.current?.querySelector<HTMLElement>("[data-folder-heading]");
+      landing?.focus({ preventScroll: true });
+      if (destination.scrollY !== undefined) {
+        window.scrollTo({ top: destination.scrollY, behavior: "instant" });
+      } else {
+        libraryBrowser.current?.scrollIntoView({ block: "start", behavior: "instant" });
+      }
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [focusId, restored, viewId]);
   const frozenMembership=useMemo(()=>freezeSelectionMembership(paths,index),[paths,index]);
   useEffect(() => {
     if (!restored) return;
@@ -446,6 +471,10 @@ export function ArchiveWorkspace({ initialInventory, initialExam }: { initialInv
       ? existing.filter((item) => !ancestors(item, index).some((ancestor) => ancestor.id === id))
       : ancestors(id, index).map((node) => node.id));
   }
+  function openSyllabus(trigger: HTMLButtonElement) {
+    syllabusTrigger.current = trigger;
+    setSyllabusOpen(true);
+  }
   function browseRoot() {
     if (loading || !restored) return;
     recordLocation();
@@ -464,6 +493,13 @@ export function ArchiveWorkspace({ initialInventory, initialExam }: { initialInv
     if (locationView) url.searchParams.set('view', locationView);
     const previous = window.history.state?.pyqLibrary;
     const depth = previous?.draftKey === draftKey && Number.isInteger(previous.depth) ? previous.depth : 0;
+    if (!nextViewId && window.matchMedia("(max-width: 820px)").matches) {
+      window.history.replaceState({
+        ...window.history.state,
+        pyqLibrary: { draftKey, depth, scrollY: window.scrollY, rowId: id },
+      }, "");
+      restoreFolderPosition.current = {};
+    }
     window.history.pushState({ ...window.history.state, pyqLibrary: { draftKey, depth: depth + 1 } }, "", url);
   }
   function goBack() {
@@ -548,16 +584,15 @@ export function ArchiveWorkspace({ initialInventory, initialExam }: { initialInv
       <h2 className="library-column-label library-column-label-middle">{current ? ({subject:"Sections",head:"Chapters",topic:"Subparts",subtopic:"Subpart"} as const)[current.kind] : "Subjects"}</h2>
       <h2 className="library-column-label library-column-label-right" id="practice-summary-title">Test</h2>
       <aside className="scope-syllabus-rail">
-        <button type="button" className="scope-syllabus-mobile-toggle" aria-expanded={syllabusOpen} aria-controls="scope-syllabus-content" onClick={() => setSyllabusOpen((open) => !open)}><span>Library</span><strong>{current?.label || "All subjects"}</strong></button>
           <div ref={libraryDrawer} id="scope-syllabus-content" className="scope-syllabus-content" data-mobile-open={syllabusOpen ? "true" : "false"} role={syllabusOpen ? "dialog" : undefined} aria-modal={syllabusOpen || undefined} aria-label={syllabusOpen ? "Library" : undefined}>
             <button type="button" className="explorer-drawer-close" onClick={() => setSyllabusOpen(false)}>Close library ×</button>
             <SyllabusNavigation index={index} focusPath={focusPath} expandedIds={expandedIds} preferredExam={initialExam} visibleSubjectIds={visibleSubjectIds} disabled={loading || !restored} onBrowse={browse} onBrowseRoot={browseRoot} onToggle={toggleBranch} />
           </div>
       </aside>
 
-      <section className="scope-refine scope-library-browser" aria-labelledby="scope-refine-title">
+      <section ref={libraryBrowser} className="scope-refine scope-library-browser" aria-labelledby="scope-refine-title">
         <h2 id="scope-refine-title" className="visually-hidden">{current ? `Browse ${current.label}` : "Browse subjects"}</h2>
-        <ScopeFlow inventory={workingInventory} paths={filteredPaths} focusId={focusId} preferredExam={initialExam} enabledExams={enabledExams} visibleSubjectIds={visibleSubjectIds} onAdd={addToTest} onBrowse={browse} onBack={goBack} onBrowseRoot={browseRoot} disabled={loading || !restored} />
+        <ScopeFlow inventory={workingInventory} paths={filteredPaths} focusId={focusId} preferredExam={initialExam} enabledExams={enabledExams} visibleSubjectIds={visibleSubjectIds} onAdd={addToTest} onRemove={remove} onBrowse={browse} onBack={goBack} onBrowseRoot={browseRoot} onBrowseSyllabus={openSyllabus} disabled={loading || !restored} />
         <p className="visually-hidden" role="status" aria-live="polite">{notice}</p>
       </section>
 

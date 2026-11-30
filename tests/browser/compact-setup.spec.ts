@@ -61,8 +61,11 @@ test.describe('phone setup',()=>{
  test('keeps All in reach on phones and updates its count with sources and subjects',async({page},testInfo)=>{
   await page.goto('/library');
   const browser=page.locator('.scope-library-browser');
-  await browser.getByRole('button',{name:'Add to test: Geography',exact:true}).tap();
-  await browser.getByRole('button',{name:'Add to test: History',exact:true}).tap();
+  await expect(browser.getByRole('button',{name:'Open Geography',exact:true})).toBeEnabled();
+  await browser.getByRole('button',{name:'Select topics',exact:true}).tap();
+  await browser.getByRole('checkbox',{name:'Geography',exact:true}).tap();
+  await browser.getByRole('checkbox',{name:'History',exact:true}).tap();
+  await browser.getByRole('button',{name:'Done',exact:true}).tap();
   const historyCount=Number(await browser.locator('[data-scope-id="subject:history"]').getAttribute('data-available-count'));
   expect(historyCount).toBeGreaterThan(0);
   await page.locator('.scope-mobile-bar').getByRole('button',{name:'Finalise test →',exact:true}).tap();
