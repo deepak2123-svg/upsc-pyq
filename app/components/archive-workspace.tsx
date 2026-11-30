@@ -10,6 +10,7 @@ import type { PracticeOrder, PracticeRecipeV3, PracticeRecipeV4, PracticeSnapsho
 import { createLocalAttempt } from "../../lib/practice-store";
 import { addScope, ancestors, buildSelectionIndex, defaultSources, removeScope, restoreVersionedPaths, scopeDisplayNumber, selectedScopeIds, selectionCounts, selectionCountsByYears, type SelectionPaths } from "../../lib/practice-selection";
 import {coalesceCoveredDraftScopes,freezeSelectionMembership,restoreFrozenSelection} from '../../lib/practice-draft-membership';
+import {unpackExplorerInventory, type CompactExplorerInventory} from '../../lib/preparation-explorer-inventory';
 import { ScopeFlow } from "./scope-flow";
 import { SyllabusNavigation } from "./syllabus-navigation";
 import { preparationDraftKey, preparationLandingScope, type PreparationExam, type PreparationView } from '../../lib/preparation-exams';
@@ -169,7 +170,11 @@ function PracticeSetupDialog({ matchingCount, selectedTopics, examMetrics, count
   </dialog>;
 }
 
-export function ArchiveWorkspace({ initialInventory, initialExam }: { initialInventory: SubjectPracticeInventory & { preparationExam?: PreparationExam; preparationViews?: PreparationView[] }; initialExam?: PyqExam }) {
+export function ArchiveWorkspace({ initialInventory: encodedInventory, initialExam }: {
+  initialInventory: (SubjectPracticeInventory & {preparationExam?: PreparationExam; preparationViews?: PreparationView[]}) | CompactExplorerInventory;
+  initialExam?: PyqExam;
+}) {
+  const initialInventory = useMemo(()=>unpackExplorerInventory(encodedInventory),[encodedInventory]);
   const router = useRouter();
   const [switching, startExamTransition] = useTransition();
   const [requestedExam,setRequestedExam] = useState<PreparationExam>();

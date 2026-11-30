@@ -114,3 +114,12 @@ test('the legacy catalogue remains available for a scoped rollback',async()=>{
     delete process.env.UPSC_PDF_GS_PREVIEW;
   }
 });
+
+
+test('the production NDA explorer stays below the existing 900 KB data budget', async()=>{
+  const response = await request('/prepare/NDA.rsc');
+  assert.equal(response.status,200);
+  const payload = await response.text();
+  assert.match(payload,/"packedNodes":/);
+  assert.ok(Buffer.byteLength(payload)<900000, 'the preparation explorer should retain its mobile payload budget');
+});

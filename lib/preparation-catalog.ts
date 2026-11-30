@@ -37,7 +37,8 @@ import officialNda2017IIPlacements from '../content/nda-2017-ii-preparation-plac
 import {organiseNdaScience} from './nda-science-syllabus';
 import {migrateNdaMathematicsSubtopicId} from './nda-mathematics-taxonomy.ts';
 import { geomorphicDefenceTransfers, geomorphicReviewPlacements } from './geomorphic-review-placements.ts';
-import {pdfGsSubjectIds, projectPdfGs} from './prelims-pdf-projection.ts';
+import {packExplorerInventory} from './preparation-explorer-inventory.ts';
+import {PDF_GS_VERSION, pdfGsSubjectIds, projectPdfGs} from './prelims-pdf-projection.ts';
 
 export type PreparationInventory = SubjectPracticeInventory & { preparationExam: PreparationExam; preparationViews: PreparationView[] };
 const exams: PyqExam[] = ['CSE', 'CAPF', 'CDS', 'NDA'];
@@ -95,8 +96,9 @@ export function getPreparationInventory(target: PreparationExam): PreparationInv
 }
 
 /** Explorer does not consume graph edges. Preserve the full API contract separately. */
-export function getPreparationExplorerInventory(target:PreparationExam):PreparationInventory {
-  return {...getPreparationInventory(target),links:[]};
+export function getPreparationExplorerInventory(target:PreparationExam) {
+  const inventory = {...getPreparationInventory(target),links:[]};
+  return inventory.taxonomyVersion?.endsWith(':'+PDF_GS_VERSION) ? packExplorerInventory(inventory) : inventory;
 }
 
 function buildPreparationInventory(target: PreparationExam): PreparationInventory {

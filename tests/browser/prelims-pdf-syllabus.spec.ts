@@ -51,3 +51,23 @@ test('search links open the matching PDF syllabus location',async({page})=>{
   await link.click();
   await expect(page.locator('.scope-cards-heading h3')).toContainText('Ocean Currents');
 });
+
+
+test('the compact explorer restores the exact IDs of an older saved draft',async({page,request})=>{
+  const data = await (await request.get('/api/pyqs/inventory?preparationExam=NDA')).json();
+  const leaf = data.nodes.find((node:{id:string})=>node.id==='subtopic:economy:development:development-policy:five-year-plans');
+  const expected = leaf.questionIdsByExam.NDA.slice(0,2);
+  expect(expected).toHaveLength(2);
+  const scope = {...leaf,questionIdsByExam:{NDA:expected,CDS:[],CSE:[],CAPF:[]}};
+  await page.addInitScript(draft=>sessionStorage.setItem('upsc-pyq-builder:preparation-v1:NDA',JSON.stringify(draft)),{
+    version:8,inventoryVersion:4,taxonomyVersion:data.taxonomyVersion.replace(/:prelims-pdf-v1$/,''),
+    viewId:'nda-gs',paths:{[leaf.id]:['NDA']},frozenScopes:[scope],enabledExams:['NDA'],count:'all',
+  });
+  await page.goto('/prepare/NDA');
+  await page.locator('.scope-test-summary').getByRole('button',{name:'Finalise test →',exact:true}).click();
+  const settings = page.getByRole('dialog',{name:'Finalise test'});
+  const created = page.waitForResponse(response=>response.url().endsWith('/api/practice-snapshots') && response.request().method()==='POST');
+  await settings.getByRole('button',{name:'Start test →',exact:true}).click();
+  const snapshot = await (await created).json();
+  expect(snapshot.questions.map((question:{id:string})=>question.id).sort()).toEqual(expected.sort());
+});

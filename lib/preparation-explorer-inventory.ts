@@ -1,0 +1,61 @@
+import type {PracticeInventoryNode, SubjectPracticeInventory} from './pyq-catalog';
+import type {PreparationExam, PreparationView} from './preparation-exams';
+
+type ExplorerInventory = SubjectPracticeInventory & {
+  preparationExam?: PreparationExam;
+  preparationViews?: PreparationView[];
+};
+
+const kinds = ['head','topic','subtopic'] as const;
+type Counts = [cse:number,capf:number,cds:number,nda:number];
+type Members = [cse:string[],capf:string[],cds:string[],nda:string[]];
+type ExplorerNode = [
+  label:string,
+  kind:number,
+  subject:number,
+  parent:number|null,
+  order:number,
+  counts:Counts,
+  members:Members|null,
+  legacy:boolean,
+];
+
+/** Keep the full compatibility memberships but encode catalogue IDs only once. */
+export type CompactExplorerInventory = Omit<ExplorerInventory,'nodes'> & {
+  scopeIds:string[];
+  packedNodes:ExplorerNode[];
+};
+
+export function packExplorerInventory(inventory:ExplorerInventory):CompactExplorerInventory {
+  const scopeIds = [...inventory.subjects.map(subject=>subject.id),...inventory.nodes.map(node=>node.id)];
+  const index = new Map(scopeIds.map((id,position)=>[id,position]));
+  const {nodes,...metadata} = inventory;
+  return {
+    ...metadata,scopeIds,packedNodes:nodes.map(node=>{
+      const counts = node.examCounts;
+      const members = node.questionIdsByExam;
+      return [
+        node.label,kinds.indexOf(node.kind),index.get(node.subjectId)!,node.parentId ? index.get(node.parentId)! : null,node.order,
+        [counts.CSE,counts.CAPF,counts.CDS,counts.NDA],
+        members ? [members.CSE,members.CAPF,members.CDS,members.NDA] : null,
+        node.legacyOnly===true,
+      ];
+    }),
+  };
+}
+
+export function unpackExplorerInventory(inventory:ExplorerInventory|CompactExplorerInventory):ExplorerInventory {
+  if (!('packedNodes' in inventory)) return inventory;
+  const {scopeIds,packedNodes,...metadata} = inventory;
+  const nodes = packedNodes.map((row,position):PracticeInventoryNode=>{
+    const [label,kind,subject,parent,order,[CSE,CAPF,CDS,NDA],members,legacy] = row;
+    return {
+      id:scopeIds[metadata.subjects.length+position],
+      label,kind:kinds[kind],subjectId:scopeIds[subject],parentId:parent===null?undefined:scopeIds[parent],order,
+      examCounts:{CSE,CAPF,CDS,NDA},questionCount:CSE+CAPF+CDS+NDA,
+      ...(members ? {questionIdsByExam:{CSE:members[0],CAPF:members[1],CDS:members[2],NDA:members[3]}} : {}),
+      ...(legacy ? {legacyOnly:true} : {}),
+    };
+  });
+  return {...metadata,nodes};
+}
