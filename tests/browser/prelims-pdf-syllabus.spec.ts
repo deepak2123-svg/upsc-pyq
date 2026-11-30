@@ -32,8 +32,22 @@ test('mobile CDS GK and NDA GAT GS show their exam-specific topics',async({page}
   for(const [exam,view] of [['NDA','nda-gs'],['CDS','cds-gk']]){
     await page.goto('/prepare/'+exam+'?view='+view);
     const library = page.locator('.scope-library-browser');
-    await expect(library.getByRole('button',{name:'Add to test: '+exam+'-specific topics',exact:true})).toBeVisible();
-    await expect(library.getByRole('button',{name:'Add to test: Indian and World Geography',exact:true})).toBeVisible();
+    const examTopics = library.getByRole('button',{name:'Open '+exam+'-specific topics',exact:true});
+    await expect(examTopics).toBeVisible();
+    await expect(library.getByRole('button',{name:'Open Indian and World Geography',exact:true})).toBeVisible();
+    await examTopics.click();
+    await expect(library.locator('.scope-cards-heading h3')).toHaveText(exam+'-specific topics');
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   }
+});
+
+
+test('search links open the matching PDF syllabus location',async({page})=>{
+  await page.goto('/?q='+encodeURIComponent('Benguela current'));
+  const result = page.locator('.pyq-search-card').filter({hasText:'Which one among the following statements with reference to Benguela current'}).first();
+  const link = result.getByRole('link');
+  await expect(link).toContainText('Oceanography');
+  await expect(link).toHaveAttribute('href',/pdf-gs%3Ageography/);
+  await link.click();
+  await expect(page.locator('.scope-cards-heading h3')).toContainText('Ocean Currents');
 });

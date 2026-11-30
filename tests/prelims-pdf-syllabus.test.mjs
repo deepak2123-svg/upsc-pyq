@@ -4,7 +4,8 @@ import syllabus from '../content/taxonomy/prelims-pdf-v1.json' with {type:'json'
 import crosswalk from '../content/taxonomy/prelims-pdf-crosswalk.json' with {type:'json'};
 import legacy from '../content/taxonomy/upsc-prelims-v2-draft.json' with {type:'json'};
 
-process.env.UPSC_PDF_GS_PREVIEW = '1';
+delete process.env.UPSC_PDF_GS_PREVIEW;
+process.env.VERCEL_ENV = 'production';
 const {default:worker} = await import('../dist/server/index.js');
 const runtime = {ASSETS:{fetch: async()=>new Response('',{status:404})}};
 const ctx = {waitUntil(){},passThroughOnException(){}};
@@ -98,4 +99,18 @@ test('historical preparation leaves remain selectable with exactly their former 
   assert.equal(response.status,201);
   const result = await response.json();
   assert.deepEqual(result.questions.map(q=>q.id).sort(),[...before].sort());
+});
+
+
+test('the legacy catalogue remains available for a scoped rollback',async()=>{
+  process.env.UPSC_PDF_GS_PREVIEW = '0';
+  try {
+    const response = await request('/api/pyqs/inventory?preparationExam=CSE');
+    assert.equal(response.status,200);
+    const legacyInventory = await response.json();
+    assert.ok(!legacyInventory.taxonomyVersion.endsWith(':prelims-pdf-v1'));
+    assert.ok(legacyInventory.subjects.some(subject=>subject.label==='Geography'&&!subject.legacyOnly));
+  } finally {
+    delete process.env.UPSC_PDF_GS_PREVIEW;
+  }
 });

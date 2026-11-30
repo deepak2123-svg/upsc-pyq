@@ -77,7 +77,9 @@ export function getLegacyPreparationInventory(target: PreparationExam): Preparat
 }
 
 export function getPreparationInventory(target: PreparationExam): PreparationInventory {
-  if (process.env.UPSC_PDF_GS_PREVIEW !== '1') return getLegacyPreparationInventory(target);
+  const override = process.env.UPSC_PDF_GS_PREVIEW;
+  const pdfEnabled = override === '1' || (override !== '0' && process.env.VERCEL_ENV === 'production');
+  if (!pdfEnabled) return getLegacyPreparationInventory(target);
   const cached = inventoryCache.get(target);
   if (cached) return cached;
   pdfSourceIds ??= new Map((['CSE','CDS','NDA'] as const).map(source=>{

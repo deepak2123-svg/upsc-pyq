@@ -4,7 +4,7 @@ The preview uses the seven GS Paper I headings and 183 checklist topics from pag
 
 ## Inventory
 
-The baseline is UPSC Puraan `main` at `0dc176d`. The counts below use each view’s own exam source and exclude CAPF, other papers and existing held records. Cross-source practice can show additional counts.
+The counts were taken from UPSC Puraan `main` at `0dc176d` and reproduced after integrating the mobile browsing update at `b4ad922`. The counts below use each view’s own exam source and exclude CAPF, other papers and existing held records. Cross-source practice can show additional counts.
 
 | Source | Eligible baseline | PDF topics | Exam-specific topics | Original paper only |
 | --- | ---: | ---: | ---: | ---: |
@@ -24,4 +24,4 @@ The audit assigns one outcome in the table to each ID. A question can have multi
 
 ## Release status
 
-The placement audit accounts for the entire active cohort, including the source-only exceptions. The audit ledger records the exact membership rechecked after the first spot-check found stale legacy classifications. The answer-evidence checks can resolve relocated files using the SHA-256 evidence cache. The cache is local and each file must still match its original expected hash.
+Vercel production enables the PDF syllabus. Setting `UPSC_PDF_GS_PREVIEW=0` restores the previous catalogue without changing source records. The placement audit accounts for the entire active cohort, including the source-only exceptions. The audit ledger records the exact membership rechecked after the first spot-check found stale legacy classifications. The answer-evidence checks can resolve relocated files using the SHA-256 evidence cache. The cache is local and each file must still match its original expected hash.
