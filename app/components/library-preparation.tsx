@@ -1,0 +1,39 @@
+"use client";
+
+import { PREPARATION_EXAMS, type PreparationExam, type PreparationView } from "../../lib/preparation-exams";
+import "./library-preparation.css";
+
+type Props = {
+  exam?: PreparationExam;
+  views?: PreparationView[];
+  activeView?: PreparationView;
+  pendingExam?: PreparationExam;
+  disabled: boolean;
+  onExam: (exam: PreparationExam) => void;
+  onView: (view: PreparationView) => void;
+};
+
+export function LibraryPreparation({ exam, views, activeView, pendingExam, disabled, onExam, onView }: Props) {
+  const papers = exam === "NDA"
+    ? views?.toSorted((a, b) => Number(b.paper === "GAT") - Number(a.paper === "GAT"))
+    : views;
+
+  return <section className="library-quick-preparation" aria-label="Preparation">
+    <div className="library-preparation-exams" role="group" aria-label="Preparation exam">
+      {PREPARATION_EXAMS.map(target => <button type="button" key={target}
+        aria-label={`UPSC ${target}`} aria-pressed={(pendingExam ?? exam) === target} disabled={disabled}
+        onClick={() => { if (target !== exam) onExam(target); }}>
+        {target}
+      </button>)}
+    </div>
+    {pendingExam
+      ? <p className="library-preparation-status" role="status">Switching to UPSC {pendingExam}…</p>
+      : papers?.length ? <div className="library-preparation-papers" role="group" aria-label="Preparation paper">
+        {papers.map(view => <button type="button" key={view.id}
+          aria-pressed={activeView?.id === view.id} disabled={disabled}
+          onClick={() => { if (activeView?.id !== view.id) onView(view); }}>
+          {view.id === "nda-maths" ? "Maths" : exam === "NDA" && view.paper === "GAT" ? `GAT ${view.label}` : view.label}
+        </button>)}
+      </div> : null}
+  </section>;
+}

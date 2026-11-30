@@ -21,10 +21,14 @@ test('rounded selector merges only the completed choice and reopens without dupl
  const english=page.getByRole('group',{name:'GAT section',exact:true}).getByRole('button',{name:'English',exact:true});
  await english.click();await expect(page.locator('.preparation-selector-options')).toBeHidden();
  await page.reload();await expect(summary).toContainText('English');await summary.click();await expect(english).toHaveAttribute('aria-pressed','true');
- await page.setViewportSize({width:390,height:844});await english.click();
- await expect(page.locator('.preparation-selector-options')).toBeHidden();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
- await summary.click();
- await expect(page.getByRole('dialog',{name:'Choose preparation'})).toBeVisible();
+ await page.setViewportSize({width:390,height:844});
+ const paper=page.getByRole('group',{name:'Preparation paper',exact:true});
+ await expect(summary).toBeHidden();
+ await expect(page.locator('.preparation-selector-options')).toBeHidden();
+ await expect(paper.getByRole('button',{name:'GAT English',exact:true})).toHaveAttribute('aria-pressed','true');
+ await paper.getByRole('button',{name:'Maths',exact:true}).click();
+ await expect(paper.getByRole('button',{name:'Maths',exact:true})).toHaveAttribute('aria-pressed','true');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  await page.screenshot({path:'tmp/preparation-selector-mobile.png',fullPage:true});expect(errors).toEqual([]);
 });
 

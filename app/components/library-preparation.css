@@ -1,0 +1,121 @@
+.library-quick-preparation {
+  display: none;
+}
+
+@media (max-width: 820px), (max-width: 1024px) and (max-height: 520px) and (pointer: coarse) {
+  .library-workspace .library-control-bar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .library-control-bar > .preparation-navigation {
+    display: none;
+  }
+
+  .library-workspace .library-control-bar .scope-library-heading {
+    grid-row: 1;
+    grid-column: 1;
+    border: 0;
+    padding: 2px 0;
+  }
+
+  .library-workspace .library-control-bar .library-source-trigger {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .library-control-bar > .library-source-filter {
+    grid-row: 3;
+    grid-column: 1 / -1;
+    gap: 4px;
+    padding-top: 6px;
+  }
+
+  .library-control-bar > .library-source-filter [role="group"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .library-control-bar > .library-source-filter button {
+    justify-content: center;
+    flex-direction: column;
+    min-height: 44px;
+    min-width: 0;
+    gap: 3px;
+    padding: 3px;
+    border-radius: 8px;
+  }
+
+  .library-control-bar > .library-source-filter button strong,
+  .library-control-bar > .library-source-filter button b {
+    min-height: 0;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-size: 11px;
+  }
+
+  .library-quick-preparation {
+    display: grid;
+    grid-row: 2;
+    grid-column: 1 / -1;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .library-preparation-exams,
+  .library-preparation-papers {
+    display: flex;
+    gap: 4px;
+  }
+
+  .library-preparation-exams {
+    border-radius: 10px;
+    padding: 3px;
+    background: #edf0f5;
+  }
+
+  .library-quick-preparation button {
+    flex: 1 1 0;
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    padding: 4px;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .library-preparation-exams button[aria-pressed="true"] {
+    border-color: #244fcb;
+    background: #244fcb;
+    color: #fff;
+  }
+
+  .library-preparation-papers button {
+    border-color: var(--line);
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  .library-preparation-papers button[aria-pressed="true"] {
+    border-color: #91a8ed;
+    background: #edf2ff;
+    color: #1742ad;
+  }
+
+  .library-preparation-status {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+}

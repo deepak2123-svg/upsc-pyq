@@ -14,6 +14,7 @@ import { ScopeFlow } from "./scope-flow";
 import { SyllabusNavigation } from "./syllabus-navigation";
 import { preparationDraftKey, preparationLandingScope, type PreparationExam, type PreparationView } from '../../lib/preparation-exams';
 import {PreparationSelector} from './preparation-selector';
+import { LibraryPreparation } from "./library-preparation";
 
 const COUNTS = [10, 20];
 const MAX_CUSTOM_COUNT = 5000;
@@ -455,6 +456,10 @@ export function ArchiveWorkspace({ initialInventory, initialExam }: { initialInv
   function recordLocation(id?: string, nextViewId?: string) {
     if (id === focusId && (!nextViewId || nextViewId === viewId)) return;
     const url = new URL(window.location.href);
+    if (activeView && !url.searchParams.has("view")) {
+      url.searchParams.set("view", activeView.id);
+      window.history.replaceState(window.history.state, "", url);
+    }
     if (id) url.searchParams.set("scope", id);
     else url.searchParams.delete("scope");
     const locationView = nextViewId || views?.find(view => id && view.subjectIds.includes(index.nodesById.get(id)?.subjectId || ''))?.id || activeView?.id;
@@ -573,9 +578,23 @@ export function ArchiveWorkspace({ initialInventory, initialExam }: { initialInv
       {draftWarning ? <p className="scope-shortage" role="status">{draftWarning}</p> : null}
     </div>
   </>;
+  const preparationControls = {
+    exam: preparationExam,
+    views,
+    activeView,
+    pendingExam: switching ? requestedExam : undefined,
+    disabled: !restored || loading || exporting || switching,
+    onExam: (exam: PreparationExam) => {
+      setRequestedExam(exam);
+      startExamTransition(() => router.push(`/prepare/${exam}`));
+    },
+    onView: changeView,
+  };
+
   return <main className="pyq-page archive-workspace scope-workspace library-workspace" aria-busy={loading||switching}>
     <div className="library-control-bar">
-      <PreparationSelector mobileDialog exam={preparationExam} views={views} activeView={activeView} pendingExam={switching?requestedExam:undefined} onPrefetchExam={prefetchExam} disabled={!restored || loading || exporting || switching} onExam={exam=>{setRequestedExam(exam);startExamTransition(()=>router.push(`/prepare/${exam}`));}} onView={changeView}/>
+      <PreparationSelector {...preparationControls} onPrefetchExam={prefetchExam} compactInitial />
+      <LibraryPreparation {...preparationControls} />
       <header className="scope-library-heading"><div>{initialExam ? <><Link className="back-link" href="/">← All UPSC sources</Link><p className="pyq-kicker">{initialExam}</p></> : null}<h1>{preparationExam ? `${preparationExam} question library` : initialExam ? `${initialExam} question library` : "Question library"}</h1></div></header>
       {sourceFilters}
       <button type="button" className="library-source-trigger" aria-haspopup="dialog"

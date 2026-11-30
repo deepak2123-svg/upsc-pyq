@@ -7,7 +7,10 @@ test("shows subjects early and restores the tapped row after a folder visit", as
   const library = page.locator(".scope-library-browser");
   const geography = library.getByRole("button", { name: "Open Geography", exact: true });
   await expect(geography).toBeEnabled();
-  expect((await library.locator(".scope-card").first().boundingBox())!.y).toBeLessThan(240);
+  const subjects = library.locator(".scope-card");
+  // The two persistent preparation rows are above the subjects.
+  expect((await subjects.first().boundingBox())!.y).toBeLessThan(305);
+  await expect(subjects.nth(3)).toBeInViewport();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 
   const history = library.getByRole("button", { name: "Open History", exact: true });
@@ -23,15 +26,12 @@ test("shows subjects early and restores the tapped row after a folder visit", as
   expect(Math.abs(await page.evaluate(() => window.scrollY) - previousPosition)).toBeLessThan(2);
 });
 
-test("runs preparation, sources, cart and setup as separate dialogs with a persistent short-screen footer", async ({ page }) => {
+test("shows preparation shortcuts and keeps the sources, cart and setup dialogs usable on a short screen", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 600 });
   await page.goto("/");
-  const prep = page.getByRole("button", { name: "Change preparation selection" });
-  await prep.tap();
-  const chooser = page.getByRole("dialog", { name: "Choose preparation" });
-  await chooser.getByRole("button", { name: "Close preparation" }).tap();
-  await expect(chooser).toHaveCount(0);
-  await expect(prep).toBeFocused();
+  const prep = page.getByRole("group", { name: "Preparation exam", exact: true });
+  await expect(prep.getByRole("button")).toHaveText(["NDA", "CDS", "CSE"]);
+  await expect(page.getByRole("button", { name: "Change preparation selection" })).toBeHidden();
 
   const sources = page.getByRole("button", { name: /^Sources ·/ });
   await sources.tap();

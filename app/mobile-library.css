@@ -91,8 +91,7 @@ html:has(.library-panel[open], .compact-setup[open]) {
 .library-panel-cart .scope-dock-footer .start-practice,
 .library-panel-cart .explorer-clear,
 .library-panel-cart .test-item-actions button,
-.library-panel-syllabus button,
-.library-preparation-dialog .preparation-choice-row button {
+.library-panel-syllabus button {
   min-height: 44px;
 }
 
@@ -150,37 +149,6 @@ html:has(.library-panel[open], .compact-setup[open]) {
     margin: 0;
     font-size: 19px;
     line-height: 1.2;
-  }
-
-  .library-control-bar .preparation-navigation {
-    grid-row: 2;
-    min-width: 0;
-  }
-
-  .library-control-bar .preparation-selector-shell,
-  .library-control-bar .preparation-selector-shell[data-collapsed=true] {
-    width: 100%;
-    min-width: 0;
-    border: 0;
-  }
-
-  .library-control-bar .preparation-selection {
-    gap: 7px;
-    min-height: 44px;
-    padding: 3px 0;
-  }
-
-  .library-control-bar .preparation-selection-path {
-    gap: 4px;
-    font-size: 12px;
-  }
-
-  .library-control-bar .preparation-change {
-    gap: 4px;
-  }
-
-  .library-control-bar .preparation-change .preparation-chevron {
-    display: none;
   }
 
   .library-control-bar > .library-source-filter {
