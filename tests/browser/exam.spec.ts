@@ -200,7 +200,8 @@ test('reading layout places full-width answers left and the palette right',async
   const card=page.locator('.practice-question'),palette=page.getByRole('complementary',{name:'Question palette'});
   const cardBox=(await card.boundingBox())!,paletteBox=(await palette.boundingBox())!;
   expect(cardBox.x+cardBox.width).toBeLessThan(paletteBox.x);
-  expect(Math.abs(cardBox.y-paletteBox.y)).toBeLessThan(1);
+  const paletteStickyTop = await palette.evaluate(element => parseFloat(getComputedStyle(element).top));
+  expect(Math.abs(Math.max(cardBox.y, paletteStickyTop) - paletteBox.y)).toBeLessThan(1);
   await expect(page.locator('.question-subject-badge')).toHaveText('Geography');
   const options=page.getByRole('group',{name:'Answer options'});
   const first=(await options.getByRole('button').first().boundingBox())!;
@@ -214,7 +215,10 @@ test('reading layout places full-width answers left and the palette right',async
   expect(await page.locator('.question-heading').evaluate(element=>parseFloat(getComputedStyle(element).marginBottom))).toBeLessThanOrEqual(16);
   await expect(palette.getByRole('group')).toHaveCount(0);
   await expect(palette.locator('.palette-legend')).toContainText('Not answered');
-  await page.getByRole('button',{name:'Save for later',exact:true}).click();
+  const bookmark = page.getByRole('button', { name: 'Bookmark', exact: true });
+  await expect(bookmark).toHaveAttribute('aria-pressed', 'false');
+  await bookmark.click();
+  await expect(bookmark).toHaveAttribute('aria-pressed', 'true');
   await expect(palette.getByRole('button',{name:/^Question 1,/})).toHaveClass(/saved/);
   await options.getByRole('button').first().click();
   await expect(palette.getByRole('button',{name:/^Question 1,/})).toHaveClass(/answered/);
@@ -223,8 +227,10 @@ test('reading layout places full-width answers left and the palette right',async
     await page.setViewportSize({width,height:900});
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
   }
-  await palette.getByRole('button',{name:'Show all numbers',exact:true}).click();
-  await expect(palette.getByRole('button',{name:/^Question 3,/})).toBeVisible();
+  await expect(palette).toBeHidden();
+  await page.getByRole('button', { name: 'Questions', exact: true }).click();
+  const sheet = page.getByRole('dialog', { name: 'Questions', exact: true });
+  await expect(sheet.getByRole('button', { name: /^Question 3,/ })).toBeVisible();
   await page.screenshot({path:'tmp/practice-reading-mobile.png',fullPage:true});
 });
 
@@ -363,7 +369,7 @@ test("editing an old fully graded in-progress attempt invalidates cached feedbac
   await expect(sheet.getByRole("row").nth(1)).toContainText("Incorrect");
   await expect(sheet.getByRole("row").nth(2)).toContainText("Correct");
   await expect(sheet.getByRole("row").nth(3)).toContainText("Correct");
-  await expect(page.getByRole("table", { name: "Subject and topic performance", exact: true }).getByRole("row").nth(1).getByRole("cell")).toHaveText(["3", "3", "2", "1", "0", "67%"]);
+  await expect(page.locator(".result-numbers strong")).toHaveText(["3", "3", "2", "1", "0", "67%"]);
   expect(calls).toHaveLength(1);
   expect(((await storedAttempt(page, snapshot.id)).feedback as Record<string, { correct: boolean }>)[first.id].correct).toBe(false);
 });
@@ -474,18 +480,28 @@ test("expired submission stays recoverable when browser storage fails", async ({
   expect(saved.answers).toEqual({ [first.id]: correctAnswer(first.id) });
 });
 
-for (const width of [390, 768, 1024, 1600]) {
+for (const width of [390, 768, 1024, 1180, 1600]) {
   test(`practice and result sheet remain readable at ${width}px`, async ({ page, request }, testInfo) => {
     await page.setViewportSize({ width, height: 1000 });
     await page.emulateMedia({ reducedMotion: "reduce" });
     await fixture(page, request);
-    const paletteToggle = page.getByRole("button", { name: "Show all numbers", exact: true });
-    if (width < 960) {
-      await expect(paletteToggle).toBeVisible();
-      await paletteToggle.click();
-      await expect(page.getByRole("complementary", { name: "Question palette" }).getByRole("button", { name: /^Question 1,/ })).toBeVisible();
+    const navigation = page.getByRole("navigation", { name: "Question navigation", exact: true });
+    const questions = navigation.getByRole("button", { name: "Questions", exact: true });
+    const palette = page.getByRole("complementary", { name: "Question palette" });
+    if (width < 1180) {
+      await expect(navigation).toHaveCSS("position", "fixed");
+      await expect(navigation.getByRole("button", { name: /Previous$/ })).toBeInViewport();
+      await expect(questions).toBeInViewport();
+      await expect(navigation.getByRole("button", { name: /^Next/ })).toBeInViewport();
+      await expect(palette).toBeHidden();
+      await questions.click();
+      const sheet = page.getByRole("dialog", { name: "Questions", exact: true });
+      await expect(sheet.getByRole("button", { name: /^Question 1,/ })).toBeVisible();
+      await sheet.getByRole("button", { name: "Close", exact: true }).click();
+      await expect(sheet).toBeHidden();
     } else {
-      await expect(paletteToggle).toBeHidden();
+      await expect(questions).toBeHidden();
+      await expect(palette.getByRole("button", { name: /^Question 1,/ })).toBeVisible();
     }
     const reading = await page.locator(".practice-question .practice-prompt").evaluate((element) => {
       const style = getComputedStyle(element);
