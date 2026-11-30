@@ -16,6 +16,8 @@ import { SyllabusNavigation } from "./syllabus-navigation";
 import { preparationDraftKey, preparationLandingScope, type PreparationExam, type PreparationView } from '../../lib/preparation-exams';
 import {PreparationSelector} from './preparation-selector';
 import { LibraryPreparation } from "./library-preparation";
+import { SiteHeader } from "./site-header";
+import { designTestHref } from "../../lib/design-test-draft";
 
 const COUNTS = [10, 20];
 const MAX_CUSTOM_COUNT = 5000;
@@ -581,17 +583,15 @@ export function ArchiveWorkspace({ initialInventory: encodedInventory, initialEx
     onView: changeView,
   };
 
-  return <main className="pyq-page archive-workspace scope-workspace library-workspace" aria-busy={loading||switching}>
+  return <><SiteHeader designTestUrl={preparationExam && activeView
+    ? designTestHref({ exam: preparationExam, viewId: activeView.id })
+    : undefined} />
+  <main className="pyq-page archive-workspace scope-workspace library-workspace" aria-busy={loading||switching}>
     <div className="library-control-bar">
       <PreparationSelector {...preparationControls} onPrefetchExam={prefetchExam} />
       <LibraryPreparation {...preparationControls} />
       <header className="scope-library-heading"><div>{initialExam ? <><Link className="back-link" href="/">← All UPSC sources</Link><p className="pyq-kicker">{initialExam}</p></> : null}<h1>{preparationExam ? `${preparationExam} question library` : initialExam ? `${initialExam} question library` : "Question library"}</h1></div></header>
       <section className="library-source-filter" aria-label="Exam sources"><span className="library-source-filter-label">Sources</span><div role="group" aria-label="Included exam sources">{filterExams.map(exam=>{const active=enabledExams.includes(exam),available=sourceFilterCounts[exam];return <button type="button" key={exam} disabled={!restored||loading||available===0} aria-label={`${exam}, ${format(available)} questions, ${active?'included':'excluded'}`} aria-pressed={active} style={{"--exam-color":PYQ_EXAM_COLORS[exam]} as CSSProperties} onClick={()=>toggleSource(exam)}><strong>{exam}</strong><b>{format(available)}</b></button>})}</div></section>
-    </div>
-    <div className="library-designer-entry">
-      <Link href={preparationExam && activeView
-        ? `/design-test?exam=${preparationExam}&view=${encodeURIComponent(activeView.id)}`
-        : "/design-test"}>Design your own test <span aria-hidden="true">→</span></Link>
     </div>
     <div className={`scope-library-layout explorer-layout ${selectedIds.length ? "has-selection" : "no-selection"}`}>
       <h2 className="library-column-label library-column-label-left">Library</h2>
@@ -628,5 +628,5 @@ export function ArchiveWorkspace({ initialInventory: encodedInventory, initialEx
     {syllabusOpen || testPanelOpen ? <button type="button" className="explorer-overlay" aria-label="Close panels" onClick={() => { setSyllabusOpen(false); setTestPanelOpen(false); }} /> : null}
     <div className="scope-mobile-bar"><button type="button" className="explorer-test-toggle" aria-expanded={testPanelOpen} onClick={() => { setSyllabusOpen(false); setTestPanelOpen((open) => !open); }}><strong>{format(totals.matchingCount)} MCQs</strong><span>Your test ↑</span></button><button type="button" disabled={!restored || totals.matchingCount === 0 || loading} onClick={openSetup}>{summaryActionLabel}</button></div>
     {setupOpener ? <PracticeSetupDialog matchingCount={totals.matchingCount} selectedTopics={selectedTopics} examMetrics={setupSourceMetrics} count={count} order={order} durationChoice={durationChoice} customMinutes={customMinutes} includeAnswerKey={includeAnswerKey} shortage={shortage} validDuration={validDuration} loading={loading} exporting={exporting} canStart={canStart} error={error} opener={setupOpener} onRemoveTopic={remove} onExam={toggleSetupSource} onCount={(value) => { setCount(value); setError(""); }} onOrder={setOrder} onDuration={(value) => { setDurationChoice(value); setError(""); }} onCustomMinutes={setCustomMinutes} onIncludeAnswerKey={setIncludeAnswerKey} onStart={() => void startPractice()} onExport={() => void exportPaper()} onCancel={() => { setSetupOpener(null); setError(""); }} /> : null}
-  </main>;
+  </main></>;
 }

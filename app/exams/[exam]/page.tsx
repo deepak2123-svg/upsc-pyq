@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { SiteHeader } from "../../components/site-header";
 import { ArchiveWorkspace } from "../../components/archive-workspace";
 import { PYQ_EXAMS, getExamSummary, getSubjectPracticeInventory, isPyqExam, type PyqExam } from "../../../lib/pyq-catalog";
 import { isPreparationExam } from '../../../lib/preparation-exams';
@@ -22,7 +21,7 @@ export default async function ExamPage({ params }: { params: Promise<{ exam: str
   const { exam: rawExam } = await params;
   if (!isPyqExam(rawExam)) notFound();
   const exam = rawExam.toUpperCase() as PyqExam;
-  if (isPreparationExam(exam)) return <><SiteHeader /><ArchiveWorkspace key={exam} initialInventory={getPreparationExplorerInventory(exam)} /></>;
+  if (isPreparationExam(exam)) return <ArchiveWorkspace key={exam} initialInventory={getPreparationExplorerInventory(exam)} />;
   const inventory = getSubjectPracticeInventory();
-  return <><SiteHeader /><ArchiveWorkspace initialInventory={inventory} initialExam={exam} /></>;
+  return <ArchiveWorkspace initialInventory={inventory} initialExam={exam} />;
 }

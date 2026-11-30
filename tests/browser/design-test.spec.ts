@@ -10,6 +10,8 @@ const geography = "(?:Indian and World )?Geography";
 const history = "History(?: of India and Indian National Movement)?";
 const designPath = "/design-test?exam=CSE&view=cse-gs";
 
+const designLink = (page: Page) => page.getByRole("banner").getByRole("link", { name: "Design your own test", exact: true });
+
 async function confirmPaper(page: Page) {
   await expect(page.getByRole("heading", { name: "Confirm the paper", exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "CSE", exact: true })).toHaveAttribute("aria-pressed", "true");
@@ -53,7 +55,9 @@ test.describe("design a test on a phone", () => {
 
   test("the library leads to a confirmed paper and exact topic counts survive review, reload and retake", async ({ page }) => {
     await page.goto("/prepare/CSE", { waitUntil: "domcontentloaded" });
-    await page.getByRole("link", { name: "Design your own test", exact: true }).click();
+    await expect(page.getByRole("link", { name: "Design your own test", exact: true })).toHaveCount(1);
+    await expect(designLink(page)).toBeVisible();
+    await designLink(page).click();
     await expect(page).toHaveURL(/\/design-test\?exam=CSE&view=cse-gs$/);
     await confirmPaper(page);
 
@@ -127,6 +131,19 @@ test.describe("design a test on a phone", () => {
     await expect(page.getByRole("heading", { name: "Build your question mix", exact: true })).toBeVisible();
     await expect(topicCount(page, geography)).toHaveValue("3");
     await expect(topicCount(page, history)).toHaveValue("2");
+  });
+
+  test("the phone header opens the builder with the currently selected paper", async ({ page }) => {
+    await page.goto("/prepare/CSE", { waitUntil: "domcontentloaded" });
+    const csat = page.getByRole("group", { name: "Preparation paper", exact: true })
+      .getByRole("button", { name: "GS Paper II / CSAT", exact: true });
+    await csat.click();
+    await expect(csat).toHaveAttribute("aria-pressed", "true");
+    await expect(designLink(page)).toHaveAttribute("href", "/design-test?exam=CSE&view=cse-csat");
+    await designLink(page).click();
+    await expect(page).toHaveURL(/\/design-test\?exam=CSE&view=cse-csat$/);
+    await expect(page.getByRole("heading", { name: "Confirm the paper", exact: true })).toBeVisible();
+    await expect(page.getByRole("button", { name: "GS Paper II / CSAT", exact: true })).toHaveAttribute("aria-pressed", "true");
   });
 });
 

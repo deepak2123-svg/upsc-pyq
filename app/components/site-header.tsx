@@ -1,6 +1,16 @@
 import Link from "next/link";
 
-export function SiteHeader({searchQuery=""}:{searchQuery?:string}) {
+const navigationLinks = [
+  { href: "/trends", label: "Trends" },
+  { href: "/papers", label: "Practice Official Papers" },
+  { href: "/attempts", label: "Attempts" },
+  { href: "/bookmarks", label: "Bookmarks" },
+];
+
+export function SiteHeader({ searchQuery = "", designTestUrl = "/design-test" }: {
+  searchQuery?: string;
+  designTestUrl?: string;
+}) {
   return (
     <header className="pyq-header">
       <div className="pyq-header-inner">
@@ -13,10 +23,19 @@ export function SiteHeader({searchQuery=""}:{searchQuery?:string}) {
           <button type="submit" aria-label="Search PYQs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></button>
         </form>
         <nav className="pyq-nav" aria-label="Primary navigation">
-          <Link href="/trends">Trends</Link>
-          <Link href="/papers">Practice Official Papers</Link>
-          <Link href="/attempts">Attempts</Link>
-          <Link href="/bookmarks">Bookmarks</Link>
+          <Link className="pyq-design-link" href={designTestUrl} aria-label="Design your own test">
+            <span className="pyq-design-full">Design your own test</span>
+            <span className="pyq-design-short">Design test</span>
+          </Link>
+          <div className="pyq-nav-links">
+            {navigationLinks.map(({ href, label }) => <Link key={href} href={href}>{label}</Link>)}
+          </div>
+          <details className="pyq-nav-menu">
+            <summary>Menu</summary>
+            <div className="pyq-nav-panel">
+              {navigationLinks.map(({ href, label }) => <Link key={href} href={href}>{label}</Link>)}
+            </div>
+          </details>
         </nav>
       </div>
     </header>
