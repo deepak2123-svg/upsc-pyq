@@ -71,3 +71,29 @@ test('the compact explorer restores the exact IDs of an older saved draft',async
   const snapshot = await (await created).json();
   expect(snapshot.questions.map((question:{id:string})=>question.id).sort()).toEqual(expected.sort());
 });
+
+test('desktop GS subject cards show their titles and open the syllabus', async({page})=>{
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('/prepare/NDA?view=nda-gs');
+  const library = page.locator('.scope-library-browser');
+  const cards = library.locator('.scope-card-grid > .subject-overview');
+  const titles = [
+    'Current Events of National and International Importance',
+    'History of India and Indian National Movement',
+    'Indian and World Geography',
+    'Indian Polity and Governance',
+    'Economic and Social Development',
+    'Environmental Ecology, Biodiversity, and Climate Change',
+    'General Science',
+    'NDA-specific topics',
+  ];
+  await expect(cards).toHaveCount(titles.length);
+  for (const [index,title] of titles.entries()) {
+    await expect(cards.nth(index).locator('h4').getByText(title,{exact:true})).toBeVisible();
+  }
+  const geography = cards.nth(2);
+  await expect(geography.getByRole('button',{name:'Add to test: Indian and World Geography',exact:true})).toBeEnabled();
+  await geography.getByRole('button',{name:'Open Indian and World Geography',exact:true}).click();
+  await expect(library.locator('.scope-cards-heading h3')).toHaveText('Indian and World Geography');
+  await expect(library.getByRole('button',{name:'Open Physical Geography',exact:true})).toBeVisible();
+});
