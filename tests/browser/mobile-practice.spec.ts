@@ -50,7 +50,12 @@ test("a thematic test keeps the question and controls usable at 412px", async ({
   await page.locator(".scope-mobile-bar").getByRole("button", { name: /Finalise test/ }).tap();
   const setup = page.getByRole("dialog", { name: "Finalise test" });
   await setup.getByRole("button", { name: "10", exact: true }).tap();
+  const created = page.waitForResponse(response => response.url().endsWith("/api/practice-snapshots") && response.status() === 201);
   await setup.getByRole("button", { name: /Start test/ }).tap();
+  const { questions: [firstQuestion] } = (await (await created).json()) as PracticeSnapshot;
+  await expect(page.locator(".question-origin").first()).toHaveText(
+    `First appeared: ${firstQuestion.exam} · ${firstQuestion.paper} · ${firstQuestion.year} · Q${firstQuestion.questionNumber}`,
+  );
 
   const nav = page.getByRole("navigation", { name: "Question navigation" });
   const prompt = page.locator(".practice-prompt");
@@ -75,6 +80,46 @@ test("a thematic test keeps the question and controls usable at 412px", async ({
   await expect(prompt).toBeFocused();
   expect((await prompt.boundingBox())!.y).toBeGreaterThanOrEqual((await header.boundingBox())!.height);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(412);
+});
+
+test("source numbers, collapsed text sizes and reflowed prompts fit phone, tablet and desktop", async ({page, request}) => {
+  const snapshot = await originalPaper(request, "CSE:paper:2024");
+  const index = snapshot.questions.findIndex(question => question.id === "cse-2024-gs-i-14");
+  expect(index).toBeGreaterThanOrEqual(0);
+  await openAttempt(page, snapshot, index);
+  const source = page.locator(".question-origin").first();
+  const prompt = page.locator(".practice-prompt");
+  const trigger = page.getByRole("button", {name:"Text size", exact:true});
+  const panel = page.getByRole("group", {name:"Question text size"});
+  await expect(source).toHaveText("First appeared: CSE · GS-I · 2024 · Q14");
+  await expect(prompt.locator("p").first()).toContainText("which of the following statements is/are correct?");
+  await expect(prompt.locator(".paper-statement")).toHaveCount(2);
+  await expect(prompt.locator(".paper-statement").last()).toContainText("is absent at the equator.");
+  for (const width of [320, 768, 1024, 1600]) {
+    await page.setViewportSize({width, height:900});
+    await expect(trigger).toBeInViewport();
+    await expect(panel).toBeHidden();
+    await trigger.tap();
+    await expect(panel).toBeVisible();
+    const bounds = await panel.boundingBox();
+    expect(bounds!.x).toBeGreaterThanOrEqual(0);
+    expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width);
+    await page.keyboard.press("Escape");
+    await expect(panel).toBeHidden();
+    await expect(trigger).toBeFocused();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  }
+  await trigger.tap();
+  await expect(panel).toBeVisible();
+  await source.tap();
+  await expect(panel).toBeHidden();
+  await trigger.tap();
+  await panel.getByRole("button",{name:"Large question text"}).tap();
+  await expect(panel).toBeHidden();
+  await expect(page.locator(".practice-question")).toHaveClass(/reading-large/);
+  await page.reload();
+  await expect(page.locator(".practice-question")).toHaveClass(/reading-large/);
+  await expect(panel).toBeHidden();
 });
 
 test("a long timed paper supports mobile progress, bookmarks and focused question jumps", async ({ page, request }) => {

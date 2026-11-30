@@ -25,6 +25,33 @@ const leadingWordOrderMarker = /^([PQRS])\s*[.:]\s*(.+)$/;
 const labelledStatementMarker = /\bStatement\s*[-–—]?\s*(I|II)\s*:\s*/gi;
 const errorDirections = /(?:underlined parts? label|spot the error|sentence (?:is )?given in (?:three|four) parts|find out which part .* error)/i;
 const wordOrderDirections = /(?:parts? .*jumbled|jumbled parts?|proper sequence|rearrange .* parts?)/i;
+const sentenceBoundary = /[.!?:;]["'”’)\]]*$/u;
+const continuationLead = /^\p{Ll}/u;
+const unfinishedPhrase = /\b(?:a|an|the|of|for|from|to|with|and|or|is|are|was|were|be|has|have|by|in|on|at|than)$/i;
+const structuralLine = /^(?:[•*–—-]\s|(?:[A-Z]|\d{1,2}|[IVX]{1,4})[.):]\s|\([a-z0-9]+\)(?:\s|$)|(?:List\s*[-–—]?\s*(?:I{1,2}|[12])\b|Code\s*:|Statements?\s*[-–—]?\s*[IVX]+\s*:)|(?:Select|Choose) the (?:correct )?answer\b)/i;
+const standaloneMath = /^(?:(?:[IVX]+|\d{1,2})[.)]\s+)?\\\(.*\\\)$/i;
+
+function reflowPromptLines(lines: string[]): string[] {
+  const result: string[] = [];
+  let paragraphOpen = false;
+  for (const line of lines) {
+    if (!line) {
+      paragraphOpen = false;
+      continue;
+    }
+    const previous = result.at(-1);
+    if (paragraphOpen && previous && !sentenceBoundary.test(previous)
+      && !structuralLine.test(line) && !/[|\n\r]/.test(previous + line)
+      && !previous.includes("\\[") && !line.includes("\\[") && !standaloneMath.test(previous)
+      && (continuationLead.test(line) || (unfinishedPhrase.test(previous) && /^\p{L}/u.test(line)))) {
+      result[result.length - 1] = previous + " " + line;
+    } else {
+      result.push(line);
+    }
+    paragraphOpen = true;
+  }
+  return result;
+}
 
 function romanValue(value: string) {
   const numerals: Record<string, number> = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10 };
@@ -78,9 +105,13 @@ function inlineErrorLineBlock(lines: string[]): PracticePromptBlock | null {
 }
 
 /** Restore the underlined P/Q/R/S strips used by ordering-of-words items. */
-function wordOrderBlocks(lines: string[],options?:Record<string,string>): PracticePromptBlock[] | null {
+function hasWordOrderOptions(options?:Record<string,string>) {
   const optionValues=Object.values(options??{});
-  if(optionValues.length!==4||!optionValues.every(value=>/^[PQRS](?:\s*[-–—]?\s*[PQRS]){3}$/i.test(value.trim())))return null;
+  return optionValues.length===4&&optionValues.every(value=>/^[PQRS](?:\s*[-–—]?\s*[PQRS]){3}$/i.test(value.trim()));
+}
+
+function wordOrderBlocks(lines: string[],options?:Record<string,string>): PracticePromptBlock[] | null {
+  if(!hasWordOrderOptions(options))return null;
   if(!wordOrderDirections.test(lines.join(' '))||lines.some(line=>/^S[16]\s*:/i.test(line)))return null;
   const labelled=lines.map(line=>line.match(leadingWordOrderMarker));
   const first=labelled.findIndex(match=>match?.[1]==='P');
@@ -327,12 +358,12 @@ function pairedRowBlocks(lines: string[]): PracticePromptBlock[] | null {
 }
 
 /**
- * Restores paper-style statement lines when an imported source was flattened.
- * It only restructures a sequential list beginning at 1, so years, quantities,
- * and other isolated numbers remain untouched.
+ * Reflows printed-column continuations and restores paper-style statement lines.
+ * An unlabelled number becomes a marker only in a sequence starting at 1.
  */
 export function formatPracticePrompt(lines: string[],meta?:{options?:Record<string,string>}): PracticePromptBlock[] {
-  const cleanLines = lines.map((line) => formatPracticeText(line).trim()).filter(Boolean);
+  const sourceLines = lines.map((line) => formatPracticeText(line).trim());
+  const cleanLines = sourceLines.filter(Boolean);
   const optionErrorLine=optionErrorLineBlocks(cleanLines,meta?.options);
   if(optionErrorLine)return optionErrorLine;
   const errorLine = errorLineBlock(cleanLines);
@@ -349,7 +380,10 @@ export function formatPracticePrompt(lines: string[],meta?:{options?:Record<stri
   if (matchingLists) return matchingLists;
   const pairedRows = pairedRowBlocks(cleanLines);
   if (pairedRows) return pairedRows;
-  const leading = cleanLines.map((line) => {
+  // Rejoin printed-column wraps after the structured formats have been resolved.
+  // This changes the display blocks only and keeps statement markers intact.
+  const reflowedLines = hasWordOrderOptions(meta?.options) ? cleanLines : reflowPromptLines(sourceLines);
+  const leading = reflowedLines.map((line) => {
     const arabic = line.match(leadingArabicMarker);
     if (arabic) return { order: Number(arabic[1]), marker: `${arabic[1]}${arabic[2]}`, text: arabic[3] };
     const roman = line.match(leadingRomanMarker);
@@ -363,7 +397,7 @@ export function formatPracticePrompt(lines: string[],meta?:{options?:Record<stri
     if (end > start) for (let index = start; index <= end; index += 1) sequenceIndexes.add(index);
   }
 
-  return cleanLines.flatMap((line, lineIndex) => {
+  return reflowedLines.flatMap((line, lineIndex) => {
     if (sequenceIndexes.has(lineIndex)) {
       const { marker, text } = leading[lineIndex]!;
       return [{ kind: "statement" as const, marker, text }];

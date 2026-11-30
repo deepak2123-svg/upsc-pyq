@@ -3,7 +3,7 @@ import {feedbackAnswerLabel,feedbackAcceptsOption} from '../../lib/answer-option
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent } from "react";
+import { memo, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import type { Bookmark, LocalAttempt, PracticeQuestion } from "../../lib/practice-types";
 import { deleteBookmark, getAttempt, listBookmarks, putAttempt, saveBookmark } from "../../lib/practice-store";
 import { attemptClock, attemptReturnPath, completeAttempt, formatPracticeTime, hasCompleteFeedback, requestAnswerFeedback } from "../../lib/practice-session";
@@ -16,10 +16,52 @@ import { questionCorrectionNotice } from '../../lib/question-review';
 type ReadingSize = "small" | "standard" | "large";
 const READING_SIZE_KEY = "upsc-pyq-reading-size:v1";
 const readingSizes: { value: ReadingSize; label: string; symbol: string }[] = [
-  { value: "small", label: "Small question text", symbol: "A−" },
-  { value: "standard", label: "Default question text", symbol: "A" },
-  { value: "large", label: "Large question text", symbol: "A+" },
+  { value: "small", label: "Small", symbol: "A−" },
+  { value: "standard", label: "Default", symbol: "A" },
+  { value: "large", label: "Large", symbol: "A+" },
 ];
+
+function ReadingSizeControl({ size, onChange }: { size: ReadingSize; onChange: (size: ReadingSize) => void }) {
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
+  const control = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const dismiss = (event: PointerEvent) => {
+      if (event.target instanceof Node && !control.current?.contains(event.target)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", dismiss);
+    return () => document.removeEventListener("pointerdown", dismiss);
+  }, [open]);
+
+  function closeAndFocusTrigger() {
+    setOpen(false);
+    trigger.current?.focus({ preventScroll: true });
+  }
+
+  return <div className="practice-reading-size" ref={control}
+    onBlur={(event) => {
+      if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+    }}
+    onKeyDown={(event) => {
+      if (event.key === "Escape" && open) {
+        event.stopPropagation();
+        closeAndFocusTrigger();
+      }
+    }}>
+    <button type="button" className="reading-size-trigger" ref={trigger} aria-label="Text size"
+      title="Text size" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen((expanded) => !expanded)}>Aa</button>
+    <div className="reading-size-panel" id={panelId} role="group" aria-label="Question text size" hidden={!open}>
+      {readingSizes.map((option) => <button key={option.value} type="button" aria-label={`${option.label} question text`}
+        aria-pressed={size === option.value} onClick={() => {
+          onChange(option.value);
+          closeAndFocusTrigger();
+        }}><span aria-hidden="true">{option.symbol}</span>{option.label}</button>)}
+    </div>
+  </div>;
+}
 
 function storedReadingSize(): ReadingSize {
   try {
@@ -421,10 +463,11 @@ function PracticeAttempt({ id }: { id: string }) {
   const isTimed = clock.remainingSeconds !== null;
   const timerValue = isTimed && attempt.status !== "completed" ? clock.remainingSeconds! : clock.elapsedSeconds;
   const prompt = formatPracticePrompt(question.promptLines,{options:question.options});
-  const sourceLabel = `${question.exam} · ${question.paper} · ${question.year}`;
+  const originalNumber = Number.isInteger(question.questionNumber) && question.questionNumber > 0
+    ? ` · Q${question.questionNumber}` : "";
+  const sourceLabel = `${question.exam} · ${question.paper} · ${question.year}${originalNumber}`;
   const officialPaper = isOfficialPaperSession(attempt);
   const paperTitle = officialPaper ? officialPaperTitle(attempt.snapshot.questions) : "Practice session";
-  const singleOfficialPaper = officialPaper && attempt.snapshot.questions.every((item) => item.exam === question.exam && item.year === question.year && item.paper === question.paper);
   const answeredCount = attempt.snapshot.questions.reduce((total, item) => total + Number(Boolean(attempt.answers[item.id])), 0);
   const questionPosition = `Question ${attempt.currentIndex + 1} of ${attempt.snapshot.questions.length}`;
   const navigationDisabled = busy || pendingSubmit;
@@ -457,7 +500,11 @@ function PracticeAttempt({ id }: { id: string }) {
           <span className="practice-compact-progress" aria-label={questionPosition}>Q {attempt.currentIndex + 1} / {attempt.snapshot.questions.length}</span>
           <span className="practice-compact-paper-title">{paperTitle}</span>
         </div>
-        <div className="practice-topbar-actions"><div className={`practice-timer ${isTimed && timerValue <= 60 && attempt.status !== "completed" ? "is-low" : ""}`}><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 10v4l2 1M9 3h6M12 3v3"/></svg><time aria-label={`${isTimed && attempt.status !== "completed" ? "Time remaining" : "Elapsed time"} ${formatPracticeTime(timerValue)}`}>{formatPracticeTime(timerValue)}</time></div><button className={`finish-practice ${attempt.status === "completed" ? "view-results" : ""}`} disabled={busy} onClick={requestFinish}>{busy ? "Saving…" : attempt.status === "completed" ? "View results" : pendingSubmit ? "Retry saving" : "Finish"}</button></div>
+        <div className="practice-topbar-actions">
+          <ReadingSizeControl size={readingSize} onChange={chooseReadingSize} />
+          <div className={`practice-timer ${isTimed && timerValue <= 60 && attempt.status !== "completed" ? "is-low" : ""}`}><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 10v4l2 1M9 3h6M12 3v3"/></svg><time aria-label={`${isTimed && attempt.status !== "completed" ? "Time remaining" : "Elapsed time"} ${formatPracticeTime(timerValue)}`}>{formatPracticeTime(timerValue)}</time></div>
+          <button className={`finish-practice ${attempt.status === "completed" ? "view-results" : ""}`} disabled={busy} onClick={requestFinish}>{busy ? "Saving…" : attempt.status === "completed" ? "View results" : pendingSubmit ? "Retry saving" : "Finish"}</button>
+        </div>
       </header>
         <div className="practice-position-track" aria-hidden="true">
           <div style={{ width: `${(attempt.currentIndex + 1) / attempt.snapshot.questions.length * 100}%` }} />
@@ -473,11 +520,14 @@ function PracticeAttempt({ id }: { id: string }) {
         {/* Replace the question atomically: an exiting animated question must not
             retain answer buttons after the palette has moved to another ID. */}
         <article className={`practice-question reading-${readingSize}`} key={question.id}>
-          <div className="question-heading"><div className="question-context"><span className="visually-hidden">{questionPosition}</span><span className="question-subject-badge">{question.subject}</span>{question.topic ? <span className="question-topic-badge">{question.topic}</span> : null}</div><div className="practice-reading-controls"><fieldset className="reading-size" aria-label="Question text size"><legend>Text size</legend>{readingSizes.map((size) => <button key={size.value} type="button" title={size.label} aria-label={size.label} aria-pressed={readingSize === size.value} onClick={() => chooseReadingSize(size.value)}>{size.symbol}</button>)}</fieldset><div className="practice-compact-bookmark">{bookmarkButton}</div></div></div>
+          <div className="question-heading">
+            <div className="question-context"><span className="visually-hidden">{questionPosition}</span><span className="question-subject-badge">{question.subject}</span>{question.topic ? <span className="question-topic-badge">{question.topic}</span> : null}</div>
+            <div className="practice-compact-bookmark">{bookmarkButton}</div>
+          </div>
           <div className="question-copy">
             <div className="question-paper">
               <PracticePromptView blocks={prompt} className="practice-prompt" figure={question.figure} underlined={question.underlined} containerRef={promptRef} accessibleName={questionPosition} interactive />
-              {!singleOfficialPaper && <p className="question-origin"><span style={{ background: PYQ_EXAM_COLORS[question.exam] }} />First appeared: <strong>{sourceLabel}</strong></p>}
+              <p className="question-origin"><span aria-hidden="true" style={{ background: PYQ_EXAM_COLORS[question.exam] }} />First appeared: <strong>{sourceLabel}</strong></p>
               {questionCorrectionNotice(question) && <p className="question-origin">{questionCorrectionNotice(question)}</p>}
             </div>
             <div className="practice-choice-panel">

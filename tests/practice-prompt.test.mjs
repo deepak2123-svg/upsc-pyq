@@ -3,6 +3,51 @@ import test from "node:test";
 import { formatPracticePrompt, formatPracticeText } from "../lib/practice-prompt.ts";
 import fs from 'node:fs';
 
+test("reflows printed-column wraps within a stem and a numbered statement", () => {
+  const lines = [
+    'With reference to "Coriolis force”, which of the',
+    'following statements is/are correct?',
+    '1. It increases with increase in wind velocity.',
+    '2. It is maximum at the poles and is absent',
+    'at the equator.',
+    'Select the answer using the code given below :',
+  ];
+  assert.deepEqual(formatPracticePrompt(lines), [
+    {kind:"text", text:'With reference to "Coriolis force”, which of the following statements is/are correct?'},
+    {kind:"statement", marker:"1.", text:"It increases with increase in wind velocity."},
+    {kind:"statement", marker:"2.", text:"It is maximum at the poles and is absent at the equator."},
+    {kind:"text", text:"Select the answer using the code given below:"},
+  ]);
+  assert.equal(lines.length,6);
+  assert.deepEqual(formatPracticePrompt(["Which one of the following statements is", "not", "correct ?"]), [
+    {kind:"text", text:"Which one of the following statements is not correct?"},
+  ]);
+});
+
+test("reflow preserves standalone formulas, paragraph boundaries, and answer instructions", () => {
+  const formula = String.raw`\[a^2 + b^2 = c^2\]`;
+  const lines = ["Consider the following:", "1. A triangle", "2. A square", "Select the answer", "", "as recorded", formula, "where a and b are positive."];
+  const blocks = formatPracticePrompt(lines);
+  assert.deepEqual(blocks.map(block=>block.kind), ["text","statement","statement","text","text","text","text"]);
+  assert.equal(blocks[3].text,"Select the answer");
+  assert.equal(blocks[4].text,"as recorded");
+  assert.equal(blocks[5].text,formula);
+  const vector = String.raw`\(\vec{a} \times \vec{b}\)`;
+  const numberedFormula = formatPracticePrompt(["Consider the following:", "I. A vector", "II. "+vector, "where the order matters."]);
+  assert.deepEqual(numberedFormula.slice(-2), [
+    {kind:"statement", marker:"II.", text:vector}, {kind:"text", text:"where the order matters."},
+  ]);
+});
+
+test("reflow preserves separate phrases in older sentence-order questions", () => {
+  const lines = [
+    "Each sentence has four parts marked P, Q, R and S. Arrange them to form a meaningful sentence and select the correct sequence.",
+    "takes the longest", "that never started", "the job", "to finish",
+  ];
+  const options = {A:"PQRS",B:"QPRS",C:"QRPS",D:"QRSP"};
+  assert.deepEqual(formatPracticePrompt(lines,{options}),lines.map(text=>({kind:"text",text})));
+});
+
 test('NDA II 2026 preserves chemical tables and Roman-to-letter matching lists',()=>{
   const questions=JSON.parse(fs.readFileSync('content/reviewed-prelims-imports.json')).questions;
   for(const number of [84,90]) {
