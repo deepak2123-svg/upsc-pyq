@@ -59,6 +59,7 @@ test("switching exams shows their final papers and retains each exam's own cart"
   await expect(page.getByRole("button", { name: "Open Pair of Straight Lines", exact: true })).toBeVisible();
   await science.tap();
   await expect(science).toHaveAttribute("aria-pressed", "true");
+  await expect(science).toBeInViewport();
   await expect(page.getByRole("button", { name: "Open Physics", exact: true })).toBeVisible();
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await page.getByRole("button", { name: "Add entire folder", exact: true }).tap();

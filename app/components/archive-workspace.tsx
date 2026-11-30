@@ -471,7 +471,7 @@ export function ArchiveWorkspace({ initialInventory, initialExam }: { initialInv
         ...window.history.state,
         pyqLibrary: { draftKey, depth, scrollY: window.scrollY, rowId: id },
       }, "");
-      restorePosition.current = {};
+      if (!nextViewId) restorePosition.current = {};
     }
     window.history.pushState({ ...window.history.state, pyqLibrary: { draftKey, depth: depth + 1 } }, "", url);
   }
