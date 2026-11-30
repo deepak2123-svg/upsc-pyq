@@ -1,4 +1,4 @@
-import type { AnswerFeedback, LocalAttempt, PracticeRecipe, PracticeReturnPath } from "./practice-types";
+import { isPracticeRecipeV3, type AnswerFeedback, type LocalAttempt, type PracticeRecipe, type PracticeReturnPath } from "./practice-types.ts";
 import type { PyqExam } from "./pyq-exams";
 import publishedAnswerKeyRevisions from "../content/answer-key-revisions.json" with { type: "json" };
 import officialNdaKeyRevisions from '../content/nda-2026-i-key-revisions.json' with {type:'json'};
@@ -20,20 +20,21 @@ export function answerKeyRevision(questionId: string) { return answerKeyRevision
 export function safePracticeReturnPath(value: unknown): PracticeReturnPath {
   if (typeof value === "string" && value.trim() === value && /^\/exams\/(CSE|CAPF|CDS|NDA)$/.test(value)) return value as `/exams/${PyqExam}`;
   if (typeof value === 'string' && /^\/prepare\/(CSE|CDS|NDA)$/.test(value)) return value as PracticeReturnPath;
-  if (value === '/library' || value === '/papers') return value;
+  if (value === '/library' || value === '/papers' || value === '/design-test') return value;
   return "/";
 }
 
 export function attemptReturnPath(attempt: LocalAttempt): PracticeReturnPath {
   if (attempt.returnPath !== undefined) return safePracticeReturnPath(attempt.returnPath);
   const recipe = attempt.snapshot.recipe;
+  if ('version' in recipe && recipe.version === 6) return '/design-test';
   if ('version' in recipe && recipe.version === 5) return '/papers';
   if ('version' in recipe && recipe.version === 4 && recipe.preparationExam) return safePracticeReturnPath(`/prepare/${recipe.preparationExam}`);
   return "exam" in recipe ? safePracticeReturnPath(`/exams/${recipe.exam}`) : "/";
 }
 
 export function practiceDurationMinutes(recipe: PracticeRecipe): number | null {
-  if (!("version" in recipe) || recipe.version !== 3 && recipe.version !== 4 && recipe.version !== 5) return null;
+  if (!isPracticeRecipeV3(recipe)) return null;
   const duration = recipe.durationMinutes;
   return typeof duration === "number" && Number.isInteger(duration) && duration >= 1 && duration <= 720 ? duration : null;
 }

@@ -10,6 +10,7 @@ import { attemptReturnPath, formatPracticeTime, hasCompleteFeedback, practiceDur
 import { PYQ_EXAM_COLORS } from "../../lib/pyq-exams";
 import { formatPracticePrompt, formatPracticeText } from "../../lib/practice-prompt";
 import { PracticePromptView } from "./practice-prompt-view";
+import { designTestHref, restoreDesignRecipe } from "../../lib/design-test-draft";
 import {MathText} from './math-text';
 import { questionExclusion, questionCorrectionNotice } from '../../lib/question-review';
 
@@ -64,6 +65,7 @@ export function ResultsClient({ id }: { id: string }) {
   const [retaking, setRetaking] = useState(false);
   const [retry, setRetry] = useState(0);
   const [actionError, setActionError] = useState("");
+  const [mixNeedsReview, setMixNeedsReview] = useState(false);
   const [expandedQuestion, setExpandedQuestion] = useState<number | null>(null);
   useEffect(() => {
     let active = true;
@@ -103,9 +105,13 @@ export function ResultsClient({ id }: { id: string }) {
     if (!attempt || retaking) return;
     setRetaking(true);
     setActionError("");
+    setMixNeedsReview(false);
     try {
       const response = await fetch("/api/practice-snapshots", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(attempt.snapshot.recipe) });
       const result = await response.json().catch(() => null) as (PracticeSnapshot & { error?: string }) | null;
+      if (response.status === 409 && "version" in attempt.snapshot.recipe && attempt.snapshot.recipe.version === 6) {
+        setMixNeedsReview(true);
+      }
       if (!response.ok || !result?.id || !Array.isArray(result.questions) || !result.questions.length) throw new Error(result?.error || "This selection could not be recreated. Please try again.");
       try { await createLocalAttempt(result, attemptReturnPath(attempt)); }
       catch { throw new Error("This browser could not save the new attempt. Allow browser storage and try again. Your result is still here."); }
@@ -122,6 +128,8 @@ export function ResultsClient({ id }: { id: string }) {
   const subjects = [...new Set(attempt.snapshot.questions.map((question) => question.subject))].join(" + ");
   const completed = attempt.completionReason === "time_expired" ? "Time expired" : "Submitted";
   const returnPath = attemptReturnPath(attempt);
+  const recipe = attempt.snapshot.recipe;
+  const customMix = "version" in recipe && recipe.version === 6 ? recipe : null;
   const score = ready ? attempt.snapshot.questions.reduce((total, question) => total + questionMarks(attempt, question), 0) : 0;
   const maximumScore = attempt.snapshot.questions.reduce((total, question) => questionExclusion(question.id, question.contentRevision ?? 0) ? total : total + markingRule(question).positive, 0);
   return (
@@ -137,6 +145,14 @@ export function ResultsClient({ id }: { id: string }) {
         {(grading || !ready) && <div className="result-grading-status result-no-print" role={error ? "alert" : "status"} aria-live="polite"><p>{error || "Your answers are submitted and saved. Loading the answer sheet…"}</p>{error && <button disabled={grading} onClick={() => setRetry((value) => value + 1)}>Retry answers</button>}</div>}
         <div className="result-actions result-no-print"><button disabled={retaking} onClick={() => void retake()}>{retaking ? "Starting…" : "Retake selection"}</button><button className="result-print-button" disabled={!ready} onClick={() => window.print()}>Print result sheet</button><Link href={returnPath}>Choose new PYQs</Link></div>
         {actionError && <p className="result-action-error result-no-print" role="alert">{actionError}</p>}
+        {mixNeedsReview && customMix ? <div className="result-actions result-no-print"><button type="button" onClick={() => {
+          try {
+            restoreDesignRecipe(customMix);
+            router.push(designTestHref({ exam: customMix.preparationExam, viewId: customMix.viewId }, "topics"));
+          } catch {
+            setActionError("Allow browser storage to reopen this mix. Your result is still saved.");
+          }
+        }}>Review saved mix</button></div> : null}
       </section>
       <section className="result-answer-sheet result-combined-review"><h2>Answer key and score</h2><p>Your selected option, the official answer and marks for every question. Select a row to review the full question.</p><p className="result-scroll-hint">Swipe to view all columns.</p><div className="result-table-scroll"><table aria-label="Answer sheet" data-testid="answer-sheet"><thead><tr><th scope="col">No.</th><th scope="col">Source / topic</th><th scope="col">Your option</th><th scope="col">Correct option</th><th scope="col">Result</th><th scope="col">Marks</th></tr></thead><tbody>{attempt.snapshot.questions.map((question, index) => {
         const feedback = ready ? attempt.feedback[question.id] : undefined;

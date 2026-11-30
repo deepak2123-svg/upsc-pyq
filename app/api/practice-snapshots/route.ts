@@ -5,9 +5,11 @@ import { questionContentRevision,questionReview } from '../../../lib/question-re
 import { geomorphicReviewPlacements } from '../../../lib/geomorphic-review-placements';
 import { getPreparationInventory, preparationQuestionIds, getPreparationQuestions, preparationPathResolver } from '../../../lib/preparation-catalog';
 import { isPreparationExam } from '../../../lib/preparation-exams';
-import { PYQ_EXAMS, getExamQuestions, getLegacyQuestionPath, getSubjectPracticeInventory, isPyqExam, pyqQuestions, type PracticeInventoryNode, type PyqExam } from "../../../lib/pyq-catalog";
+import { allocateCustomPractice, CUSTOM_PRACTICE_MAX_QUESTIONS, customPracticePool, customPracticeViews } from "../../../lib/custom-practice";
+import { buildSelectionIndex } from "../../../lib/practice-selection";
+import { PYQ_EXAMS, getExamQuestions, getLegacyQuestionPath, getSubjectPracticeInventory, isPyqExam, pyqQuestions, type PracticeInventoryNode, type PyqExam, type PyqQuestion } from "../../../lib/pyq-catalog";
 import {isPaperPracticeKey,resolvePaperKeys} from '../../../lib/paper-practice-catalog';
-import type { PracticeFrozenScope, PracticePathSelection, PracticeQuestion, PracticeRecipe, PracticeRecipeV2, PracticeRecipeV3, PracticeRecipeV4, PracticeRecipeV5, PracticeSnapshot } from "../../../lib/practice-types";
+import type { CustomPracticeAllocation, CustomPracticeQuota, PracticeFrozenScope, PracticePathSelection, PracticeQuestion, PracticeRecipe, PracticeRecipeV2, PracticeRecipeV5, PracticeRecipeV6, PracticeSnapshot } from "../../../lib/practice-types";
 
 function seededShuffle<T>(items: T[], seed: string) {
   let state = [...seed].reduce((value, character) => Math.imul(value ^ character.charCodeAt(0), 2654435761), 2166136261) >>> 0;
@@ -28,6 +30,89 @@ function isExactExam(value: unknown): value is PyqExam {
   return typeof value === "string" && PYQ_EXAMS.includes(value as PyqExam);
 }
 
+function compareNewest(a: PyqQuestion, b: PyqQuestion) {
+  return b.year - a.year || a.paper.localeCompare(b.paper) || a.questionNumber - b.questionNumber;
+}
+
+function customPracticeSelection(input: Record<string, unknown>, order: PracticeRecipeV6["order"], id: string) {
+  if (!isPreparationExam(input.preparationExam) || typeof input.viewId !== "string" || typeof input.taxonomyVersion !== "string") {
+    return NextResponse.json({ error: "Confirm a valid exam and paper before starting your test." }, { status: 400 });
+  }
+  if (!Array.isArray(input.sources) || !input.sources.length || !input.sources.every(isExactExam)) {
+    return NextResponse.json({ error: "Choose at least one valid exam source." }, { status: 400 });
+  }
+  const sources = PYQ_EXAMS.filter(exam => (input.sources as PyqExam[]).includes(exam));
+  let years: number[] | undefined;
+  if (input.years !== undefined) {
+    if (!Array.isArray(input.years) || !input.years.length ||
+      input.years.some(year => !Number.isInteger(year) || year < 1900 || year > 2100)) {
+      return NextResponse.json({ error: "Choose at least one valid exam year, or use all years." }, { status: 400 });
+    }
+    years = [...new Set<number>(input.years)].sort((a, b) => a - b);
+  }
+  if (!Array.isArray(input.topicQuotas) || !input.topicQuotas.length || input.topicQuotas.length > CUSTOM_PRACTICE_MAX_QUESTIONS) {
+    return NextResponse.json({ error: "Add at least one syllabus topic and choose its question count." }, { status: 400 });
+  }
+  const topicQuotas: CustomPracticeQuota[] = [];
+  const usedScopes = new Set<string>();
+  let total = 0;
+  for (const quota of input.topicQuotas) {
+    if (!isRecord(quota) || typeof quota.scopeId !== "string" || !quota.scopeId ||
+      typeof quota.count !== "number" || !Number.isSafeInteger(quota.count) || quota.count < 1 ||
+      usedScopes.has(quota.scopeId)) {
+      return NextResponse.json({ error: "Choose a positive whole-number count for each distinct topic." }, { status: 400 });
+    }
+    usedScopes.add(quota.scopeId);
+    topicQuotas.push({ scopeId: quota.scopeId, count: quota.count });
+    total += quota.count;
+  }
+  if (total > CUSTOM_PRACTICE_MAX_QUESTIONS) {
+    return NextResponse.json({ error: `Choose up to ${CUSTOM_PRACTICE_MAX_QUESTIONS.toLocaleString("en-IN")} questions in total.` }, { status: 400 });
+  }
+
+  const inventory = getPreparationInventory(input.preparationExam);
+  if (input.taxonomyVersion !== inventory.taxonomyVersion) {
+    return NextResponse.json({
+      error: "The syllabus has changed. Reopen Design your own test and review your question mix.",
+      code: "catalogue_changed",
+    }, { status: 409 });
+  }
+  const view = customPracticeViews(input.preparationExam, inventory.preparationViews).find(item => item.id === input.viewId);
+  if (!view) return NextResponse.json({ error: "Choose a paper offered for this preparation exam." }, { status: 400 });
+  const pool = customPracticePool(buildSelectionIndex(inventory), inventory.questionYearsById, view, sources, years);
+  const eligibleScopes = new Set(pool.eligibleScopeIds);
+  if (topicQuotas.some(quota => !eligibleScopes.has(quota.scopeId))) {
+    return NextResponse.json({ error: "Choose topics from the confirmed paper’s syllabus." }, { status: 400 });
+  }
+
+  const newest = getPreparationQuestions(inventory).sort(compareNewest);
+  const ranked = order === "shuffle" ? seededShuffle(newest, id) : newest;
+  const ids = ranked.map(question => question.id);
+  const published = new Set(ids);
+  const result = allocateCustomPractice(topicQuotas, scopeId => pool.candidateIds(scopeId).filter(id => published.has(id)), ids);
+  if (result.shortages.length) {
+    return NextResponse.json({
+      error: "This mix has too few distinct PYQs. Lower a topic count or broaden your filters.",
+      available: result.matchingCount,
+      shortages: result.shortages,
+    }, { status: 409 });
+  }
+
+  const assigned = new Set(result.allocations.flatMap(row => row.questionIds));
+  const recipe: PracticeRecipeV6 = {
+    version: 6,
+    preparationExam: input.preparationExam,
+    viewId: view.id,
+    taxonomyVersion: input.taxonomyVersion,
+    sources,
+    ...(years ? { years } : {}),
+    topicQuotas,
+    order,
+    durationMinutes: typeof input.durationMinutes === "number" ? input.durationMinutes : null,
+  };
+  return { recipe, eligible: ranked.filter(question => assigned.has(question.id)), ...result };
+}
+
 function resolveSubtopics(id: string, subtopics: Map<string, PracticeInventoryNode>, aliases: Record<string, string[]>, allowLegacy: boolean) {
   if (subtopics.has(id)) return [id];
   const candidates = allowLegacy && Object.hasOwn(aliases, id) ? aliases[id] : [];
@@ -37,17 +122,17 @@ function resolveSubtopics(id: string, subtopics: Map<string, PracticeInventoryNo
 export async function POST(request: Request) {
   const input: unknown = await request.json().catch(() => null);
   if (!isRecord(input)) return NextResponse.json({ error: "Choose at least one subject." }, { status: 400 });
-  if (input.preparationExam !== undefined && (!isPreparationExam(input.preparationExam) || input.version !== 4)) {
+  if (input.preparationExam !== undefined && input.version !== 6 && (!isPreparationExam(input.preparationExam) || input.version !== 4)) {
     return NextResponse.json({ error: 'Choose a valid preparation exam with a V4 recipe.' }, { status: 400 });
   }
   const preparationExam = isPreparationExam(input.preparationExam) ? input.preparationExam : undefined;
-  if ("version" in input && input.version !== 2 && input.version !== 3 && input.version !== 4 && input.version !== 5) {
+  if ("version" in input && input.version !== 2 && input.version !== 3 && input.version !== 4 && input.version !== 5 && input.version !== 6) {
     return NextResponse.json({ error: "Choose a supported practice recipe version." }, { status: 400 });
   }
   if(input.frozenScopes!==undefined&&input.version!==4)return NextResponse.json({error:'Exact question membership requires a V4 recipe.'},{status:400});
 
-  const strict = input.version === 3 || input.version === 4 || input.version === 5;
-  if (strict && input.count !== "all" && (typeof input.count !== "number" || !Number.isInteger(input.count) || input.count < 1 || input.count > 5000)) {
+  const strict = input.version === 3 || input.version === 4 || input.version === 5 || input.version === 6;
+  if (strict && input.version !== 6 && input.count !== "all" && (typeof input.count !== "number" || !Number.isInteger(input.count) || input.count < 1 || input.count > 5000)) {
     return NextResponse.json({ error: "Question count must be a positive whole number, or all." }, { status: 400 });
   }
   if (strict && input.order !== "newest" && input.order !== "shuffle") {
@@ -58,14 +143,24 @@ export async function POST(request: Request) {
   }
 
   const order = input.order === "shuffle" ? "shuffle" : "newest";
-  const requestedCount: number | "all" = input.count === "all" ? "all" : strict
+  const requestedCount: number | "all" = input.version === 6 || input.count === "all" ? "all" : strict
     ? input.count as number
     : Math.max(1, Math.min(100, Number(input.count) || 10));
   let recipe: PracticeRecipe;
   let eligible = [] as typeof pyqQuestions;
   let selectedYearsByExam: Partial<Record<PyqExam, number[]>> | undefined;
+  let topicAllocations: CustomPracticeAllocation[] | undefined;
+  let customMatchingCount: number | undefined;
+  const id = crypto.randomUUID();
 
-  if(input.version===5){
+  if (input.version === 6) {
+    const selection = customPracticeSelection(input, order, id);
+    if (selection instanceof Response) return selection;
+    recipe = selection.recipe;
+    eligible = selection.eligible;
+    topicAllocations = selection.allocations;
+    customMatchingCount = selection.matchingCount;
+  } else if(input.version===5){
     if(!Array.isArray(input.paperKeys)||!input.paperKeys.length||input.paperKeys.some(key=>typeof key!=='string'||!isPaperPracticeKey(key)))return NextResponse.json({error:'Choose at least one valid previous paper.'},{status:400});
     eligible=resolvePaperKeys(input.paperKeys as string[]);
     if(!eligible.length)return NextResponse.json({error:'No eligible questions are available in the selected papers.'},{status:409});
@@ -203,9 +298,23 @@ export async function POST(request: Request) {
       subtopicId,
       exams: PYQ_EXAMS.filter((exam) => exams.has(exam)),
     }));
-    recipe = strict
-      ? { version: input.version === 4 ? 4 : 3, ...(input.version===4?{taxonomyVersion:inventory.taxonomyVersion,...(preparationExam?{preparationExam}:{}),...(input.frozenScopes!==undefined?{frozenScopes}:{}),...(selectedYearsByExam?{yearsByExam:selectedYearsByExam}:{} )}:{}), subjectIds, paths, count: requestedCount, order, durationMinutes: typeof input.durationMinutes === "number" ? input.durationMinutes : null } satisfies PracticeRecipeV3 | PracticeRecipeV4
-      : { version: 2, subjectIds, paths, count: requestedCount, order } satisfies PracticeRecipeV2;
+    const selection: Omit<PracticeRecipeV2, "version"> = { subjectIds, paths, count: requestedCount, order };
+    const durationMinutes = typeof input.durationMinutes === "number" ? input.durationMinutes : null;
+    if (input.version === 4) {
+      recipe = {
+        ...selection,
+        version: 4,
+        durationMinutes,
+        taxonomyVersion: inventory.taxonomyVersion,
+        ...(preparationExam ? { preparationExam } : {}),
+        ...(input.frozenScopes !== undefined ? { frozenScopes } : {}),
+        ...(selectedYearsByExam ? { yearsByExam: selectedYearsByExam } : {}),
+      };
+    } else if (input.version === 3) {
+      recipe = { ...selection, version: 3, durationMinutes };
+    } else {
+      recipe = { ...selection, version: 2 };
+    }
   } else {
     if (!isPyqExam(input.exam)) return NextResponse.json({ error: "Choose a valid examination." }, { status: 400 });
     const exam = input.exam.toUpperCase() as PyqExam;
@@ -225,15 +334,16 @@ export async function POST(request: Request) {
     recipe = { exam, yearFrom, yearTo, taxonomyIds, count: requestedCount, order };
   }
 
-  const matchingCount = eligible.length;
-  eligible.sort((a, b) => b.year - a.year || a.paper.localeCompare(b.paper) || a.questionNumber - b.questionNumber);
+  const matchingCount = customMatchingCount ?? eligible.length;
   if (!matchingCount) return NextResponse.json({ error: "No PYQs match this selection." }, { status: 409 });
   if (requestedCount !== "all" && requestedCount > matchingCount) {
     return NextResponse.json({ error: "Only " + matchingCount + " PYQs are available for this selection.", available: matchingCount }, { status: 409 });
   }
-  const id = crypto.randomUUID();
-  if (order === "shuffle") eligible = seededShuffle(eligible, id);
-  if (requestedCount !== "all") eligible = eligible.slice(0, requestedCount);
+  if (input.version !== 6) {
+    eligible.sort(compareNewest);
+    if (order === "shuffle") eligible = seededShuffle(eligible, id);
+    if (requestedCount !== "all") eligible = eligible.slice(0, requestedCount);
+  }
 
   const resolvePath=preparationPathResolver(preparationExam?getPreparationInventory(preparationExam):undefined);
   const questions: PracticeQuestion[] = eligible.map((question) => {
@@ -261,6 +371,6 @@ export async function POST(request: Request) {
       } : undefined,
     };
   });
-  const snapshot: PracticeSnapshot = { id, contentVersion: "pyq-2026-10-physical-v1.2", createdAt: new Date().toISOString(), recipe, matchingCount, questions };
+  const snapshot: PracticeSnapshot = { id, contentVersion: "pyq-2026-10-physical-v1.2", createdAt: new Date().toISOString(), recipe, matchingCount, questions, ...(topicAllocations ? { topicAllocations } : {}) };
   return NextResponse.json(snapshot, { status: 201 });
 }

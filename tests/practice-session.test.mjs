@@ -134,6 +134,16 @@ test("saved practice return paths restore only known builders", () => {
   assert.equal(attemptReturnPath({ ...legacy, returnPath: "/" }), "/");
 });
 
+test("custom practice supports timed attempts and returns to the designer", () => {
+  const snapshot = {
+    ...attempt().snapshot,
+    recipe: { version: 6, durationMinutes: 10 },
+  };
+  assert.equal(practiceDurationMinutes(snapshot.recipe), 10);
+  assert.equal(safePracticeReturnPath("/design-test"), "/design-test");
+  assert.equal(attemptReturnPath(attempt({ snapshot })), "/design-test");
+});
+
 test("countdown uses its absolute deadline rather than stale saved elapsed time", () => {
   const saved = attempt({ elapsedSeconds: 2 });
   assert.deepEqual(attemptClock(saved, started + 20_000), { durationMinutes: 1, elapsedSeconds: 20, remainingSeconds: 40, expired: false });

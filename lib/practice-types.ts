@@ -41,14 +41,27 @@ export type PracticeFrozenScope = {
 };
 export type PracticeRecipeV4 = Omit<PracticeRecipeV3, 'version'> & { version: 4; taxonomyVersion?:string; frozenScopes?:PracticeFrozenScope[]; preparationExam?: PreparationExam; yearsByExam?: Partial<Record<PyqExam, number[]>> };
 export type PracticeRecipeV5 = { version:5; paperKeys:string[]; count:'all'; order:PracticeOrder; durationMinutes?:number|null };
-export type PracticeRecipe = LegacyPracticeRecipe | PracticeRecipeV2 | PracticeRecipeV3 | PracticeRecipeV4 | PracticeRecipeV5;
+export type CustomPracticeQuota = { scopeId: string; count: number };
+export type CustomPracticeAllocation = { scopeId: string; questionIds: string[] };
+export type PracticeRecipeV6 = {
+  version: 6;
+  preparationExam: PreparationExam;
+  viewId: string;
+  taxonomyVersion: string;
+  sources: PyqExam[];
+  years?: number[];
+  topicQuotas: CustomPracticeQuota[];
+  order: PracticeOrder;
+  durationMinutes?: number | null;
+};
+export type PracticeRecipe = LegacyPracticeRecipe | PracticeRecipeV2 | PracticeRecipeV3 | PracticeRecipeV4 | PracticeRecipeV5 | PracticeRecipeV6;
 
 export function isPracticeRecipeV2(recipe: PracticeRecipe): recipe is PracticeRecipeV2 {
   return "version" in recipe && recipe.version === 2;
 }
 
-export function isPracticeRecipeV3(recipe: PracticeRecipe): recipe is PracticeRecipeV3 | PracticeRecipeV4 | PracticeRecipeV5 {
-  return "version" in recipe && (recipe.version === 3 || recipe.version === 4 || recipe.version === 5);
+export function isPracticeRecipeV3(recipe: PracticeRecipe): recipe is PracticeRecipeV3 | PracticeRecipeV4 | PracticeRecipeV5 | PracticeRecipeV6 {
+  return "version" in recipe && (recipe.version === 3 || recipe.version === 4 || recipe.version === 5 || recipe.version === 6);
 }
 
 export type PracticeQuestion = {
@@ -80,6 +93,7 @@ export type PracticeSnapshot = {
   recipe: PracticeRecipe;
   questions: PracticeQuestion[];
   matchingCount?: number;
+  topicAllocations?: CustomPracticeAllocation[];
 };
 
 export type AnswerFeedback = {
@@ -112,7 +126,7 @@ export type LocalAttempt = {
   completionReason?: "submitted" | "time_expired";
   returnPath?: PracticeReturnPath;
 };
-export type PracticeReturnPath = '/' | '/library' | '/papers' | `/exams/${PyqExam}` | `/prepare/${PreparationExam}`;
+export type PracticeReturnPath = '/' | '/library' | '/papers' | '/design-test' | `/exams/${PyqExam}` | `/prepare/${PreparationExam}`;
 
 export type Bookmark = {
   questionId: string;

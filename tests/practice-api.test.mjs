@@ -30,6 +30,42 @@ async function create(recipe) {
   return { response, body: await response.json() };
 }
 
+test("custom practice snapshots use the confirmed syllabus, sources, and exact topic counts", async () => {
+  const data = await (await workerFetch("/api/pyqs/inventory?preparationExam=CSE")).json();
+  const view = data.preparationViews.find(item => item.id === "cse-gs");
+  const geography = data.subjects.find(item => view.subjectIds.includes(item.id) && /geography/i.test(item.label));
+  assert.ok(geography);
+  const leaves = data.nodes.filter(node => node.kind === "subtopic" && node.subjectId === geography.id && !node.legacyOnly);
+  const cseLeaf = leaves.find(node => node.questionIdsByExam.CSE.length && !node.questionIdsByExam.NDA.length);
+  const ndaLeaf = leaves.find(node => node.questionIdsByExam.NDA.length && !node.questionIdsByExam.CSE.length);
+  assert.ok(cseLeaf && ndaLeaf);
+  const topicQuotas = [{ scopeId: cseLeaf.id, count: 1 }, { scopeId: ndaLeaf.id, count: 1 }];
+  const recipe = {
+    version: 6, preparationExam: "CSE", viewId: view.id, taxonomyVersion: data.taxonomyVersion,
+    sources: ["CSE", "NDA"], topicQuotas, order: "newest", durationMinutes: 10,
+  };
+  const { response, body } = await create(recipe);
+  assert.equal(response.status, 201, body.error);
+  assert.deepEqual(body.recipe, recipe);
+  assert.equal(body.questions.length, 2);
+  assert.deepEqual(new Set(body.questions.map(question => question.exam)), new Set(["CSE", "NDA"]));
+  assert.deepEqual(new Set(body.topicAllocations.flatMap(row => row.questionIds)), new Set(body.questions.map(question => question.id)));
+  assert.deepEqual(body.topicAllocations.map(row => row.questionIds.length), [1, 1]);
+  assert.ok(body.questions.every(question => !("answer" in question)));
+
+  const year = data.questionYearsById[ndaLeaf.questionIdsByExam.NDA[0]];
+  const filtered = await create({ ...recipe, sources: ["NDA"], years: [year], topicQuotas: [topicQuotas[1]], order: "shuffle" });
+  assert.equal(filtered.response.status, 201, filtered.body.error);
+  assert.equal(filtered.body.questions[0].year, year);
+  assert.equal(filtered.body.questions[0].exam, "NDA");
+  assert.equal((await create({ ...recipe, sources: [] })).response.status, 400);
+  assert.equal((await create({ ...recipe, topicQuotas: [topicQuotas[0], topicQuotas[0]] })).response.status, 400);
+  assert.equal((await create({ ...recipe, viewId: "cse-csat" })).response.status, 400);
+  const stale = await create({ ...recipe, taxonomyVersion: "stale" });
+  assert.equal(stale.response.status, 409);
+  assert.equal(stale.body.code, "catalogue_changed");
+});
+
 test('NDA II 2026 original 100 Part B questions reach NDA snapshots including defence World History',async()=>{
  const data=await(await workerFetch('/api/pyqs/inventory?preparationExam=NDA')).json();
  const imports=JSON.parse(await readFile(new URL('../content/reviewed-prelims-imports.json',import.meta.url),'utf8')).questions.filter(q=>q.exam==='NDA'&&q.year===2026&&q.paper==='II');

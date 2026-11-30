@@ -588,6 +588,11 @@ export function ArchiveWorkspace({ initialInventory: encodedInventory, initialEx
       <header className="scope-library-heading"><div>{initialExam ? <><Link className="back-link" href="/">← All UPSC sources</Link><p className="pyq-kicker">{initialExam}</p></> : null}<h1>{preparationExam ? `${preparationExam} question library` : initialExam ? `${initialExam} question library` : "Question library"}</h1></div></header>
       <section className="library-source-filter" aria-label="Exam sources"><span className="library-source-filter-label">Sources</span><div role="group" aria-label="Included exam sources">{filterExams.map(exam=>{const active=enabledExams.includes(exam),available=sourceFilterCounts[exam];return <button type="button" key={exam} disabled={!restored||loading||available===0} aria-label={`${exam}, ${format(available)} questions, ${active?'included':'excluded'}`} aria-pressed={active} style={{"--exam-color":PYQ_EXAM_COLORS[exam]} as CSSProperties} onClick={()=>toggleSource(exam)}><strong>{exam}</strong><b>{format(available)}</b></button>})}</div></section>
     </div>
+    <div className="library-designer-entry">
+      <Link href={preparationExam && activeView
+        ? `/design-test?exam=${preparationExam}&view=${encodeURIComponent(activeView.id)}`
+        : "/design-test"}>Design your own test <span aria-hidden="true">→</span></Link>
+    </div>
     <div className={`scope-library-layout explorer-layout ${selectedIds.length ? "has-selection" : "no-selection"}`}>
       <h2 className="library-column-label library-column-label-left">Library</h2>
       <h2 className="library-column-label library-column-label-middle">{current ? ({subject:"Sections",head:"Chapters",topic:"Subparts",subtopic:"Subpart"} as const)[current.kind] : "Subjects"}</h2>
