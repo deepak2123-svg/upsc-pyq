@@ -67,7 +67,7 @@ function pathsFor(nodes) {
 test("multi-placement inventory conserves every unique parent and examination count", async () => {
   const data = await inventory();
   assert.equal(data.version, 4);
-  assert.equal(data.totalCount, 2521); // The reviewed GS roster excludes defence-only and original-paper-only questions.
+  assert.equal(data.totalCount, 2641); // The GS roster includes the 120-question CDS I 2025 GK release.
   assert.equal(data.mappedCount + data.unmappedCount, data.totalCount);
   assert.ok(data.mappedCount >= 1208, 'Reviewed mappings must not disappear');
   assert.equal(new Set(data.nodes.map((node) => node.id)).size, data.nodes.length);
@@ -99,6 +99,11 @@ test("multi-placement inventory conserves every unique parent and examination co
     }
   }
   projectGeomorphicReview(expectedPhysical, 'syllabus:geography/physical-geography/');
+  const cdsPaper = JSON.parse(await readFile(new URL('../content/staging/cds-2025-i-gk-import-draft.json',import.meta.url),'utf8'));
+  for (const question of cdsPaper.questions) {
+    if (questionEligible(question.id) && [question.taxonomyId,...(question.additionalPaths ?? []).map(path=>path.taxonomyId)]
+      .some(id=>id?.startsWith('syllabus:geography/physical-geography/'))) expectedPhysical.add(question.id);
+  }
   assert.equal(byId.get(physical).questionCount, expectedPhysical.size);
   // Other Geography shrinks when reviewed records receive precise subject homes.
   // Its exact count, like every parent, is checked against unique leaf IDs below.

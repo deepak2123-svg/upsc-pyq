@@ -1,0 +1,189 @@
+import syllabus from '../content/taxonomy/prelims-pdf-v1.json' with {type:'json'};
+import crosswalk from '../content/taxonomy/prelims-pdf-crosswalk.json' with {type:'json'};
+import reviewedDecisions from '../content/taxonomy/prelims-pdf-decisions.json' with {type:'json'};
+import {prelimsPaths, subjectScopeKey} from './prelims-taxonomy.ts';
+import type {ExamCounts, PracticeInventoryNode, PracticeSubject, PyqExam, PyqQuestion} from './pyq-catalog';
+import type {PreparationExam} from './preparation-exams';
+import type {PreparationInventory} from './preparation-catalog';
+
+export const PDF_GS_VIEW: Record<PreparationExam, string> = {NDA:'nda-gs', CDS:'cds-gk', CSE:'cse-gs'};
+export const PDF_GS_VERSION = syllabus.version;
+const sourceExams = ['CSE','CDS','NDA'] as const;
+const zero = (): ExamCounts => ({CSE:0, CAPF:0, CDS:0, NDA:0});
+const empty = (): Record<PyqExam,string[]> => ({CSE:[], CAPF:[], CDS:[], NDA:[]});
+const slug = (value:string) => value.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+
+function catalogueLeafId(path:typeof prelimsPaths[number]) {
+  return ['subtopic',subjectScopeKey(path.subject),slug(path.head),slug(path.chapter),slug(path.subtopic)].join(':');
+}
+
+const rules: Readonly<Record<string,string>> = crosswalk;
+const concepts = new Map(prelimsPaths.map(path => {
+  const chapterId = path.id.slice(0,path.id.lastIndexOf('/'));
+  return [catalogueLeafId(path), {chapter:path.chapter, chapterId, topic:rules[path.id] ?? rules[chapterId] ?? rules[chapterId.slice(0,chapterId.lastIndexOf('/'))]}];
+}));
+
+const examTopics = [
+  {label:'World History', prefix:'subtopic:history:world-history:'},
+  {label:'Defence Awareness', prefix:'subtopic:current-affairs:defence-security:'},
+  {label:'Books and Authors', prefix:'subtopic:current-affairs:sports-culture-recognition:books-and-authors:'},
+  {label:'Culture and Heritage Recognition', prefix:'subtopic:current-affairs:sports-culture-recognition:culture-and-heritage-recognition:'},
+  {label:'Significant Days and Themes', prefix:'subtopic:current-affairs:sports-culture-recognition:personalities-and-commemorations:significant-days-and-themes'},
+  {label:'International Institutions', prefix:'subtopic:international-relations-organisations:international-institutions:'},
+  {label:'External Sector', prefix:'subtopic:economy:external-sector:'},
+  {label:'Urban Geography'},
+  {label:'Industrial Geography'},
+  {label:'Agricultural Geography'},
+  {label:'Language Geography'},
+  {label:'Economic Foundations'},
+  {label:'International Headlines'},
+];
+
+function markCounts(subjects:PracticeSubject[], nodes:PracticeInventoryNode[]) {
+  const byId = new Map([...subjects,...nodes].map(node=>[node.id,node]));
+  const counts = new Map<string,Map<string,PyqExam>>();
+  for (const node of nodes) {
+    if (!node.questionIdsByExam) continue;
+    for (let ancestor = byId.get(node.id); ancestor; ancestor = 'parentId' in ancestor && typeof ancestor.parentId==='string' ? byId.get(ancestor.parentId) : undefined) {
+      const ids = counts.get(ancestor.id) ?? new Map<string,PyqExam>();
+      for (const source of [...sourceExams,'CAPF'] as const) {
+        for (const id of node.questionIdsByExam[source]) ids.set(id,source);
+      }
+      counts.set(ancestor.id,ids);
+    }
+  }
+  for (const [id, questionIds] of counts) {
+    const node = byId.get(id)!;
+    const examCounts = zero();
+    for (const exam of questionIds.values()) examCounts[exam]++;
+    node.examCounts = examCounts;
+    node.questionCount = questionIds.size;
+  }
+}
+
+export function pdfGsSubjectIds(inventory:PreparationInventory) {
+  return new Set(inventory.preparationViews.find(view=>view.id===PDF_GS_VIEW[inventory.preparationExam])?.subjectIds);
+}
+
+export function projectPdfGs(
+  base:PreparationInventory,
+  sourceIds:ReadonlyMap<PreparationExam,ReadonlySet<string>>,
+  reviewedScienceTransfers:ReadonlySet<string>,
+  questions:ReadonlyMap<string,PyqQuestion>,
+):PreparationInventory {
+  const target = base.preparationExam;
+  const originalGs = pdfGsSubjectIds(base);
+  const subjects = base.subjects.map(subject=>originalGs.has(subject.id) ? {...subject,legacyOnly:true} : subject);
+  const nodes = base.nodes.flatMap(node=>{
+    if (!originalGs.has(node.subjectId)) return [node];
+    if (node.kind !== 'subtopic' || !node.questionCount) return [];
+    // Exact old leaf sets support existing saved paths and source eligibility.
+    return [{...node,parentId:node.subjectId,legacyOnly:true}];
+  });
+  const publishedSubjects:PracticeSubject[] = [];
+  const projected = new Map<string,PracticeInventoryNode>();
+  const topicNodes = new Map<string,PracticeInventoryNode>();
+  for (const heading of syllabus.headings) {
+    const subjectId = 'subject:pdf-gs:'+heading.id;
+    publishedSubjects.push({id:subjectId,label:heading.label,examCounts:zero(),questionCount:0});
+    for (const [groupIndex,group] of heading.groups.entries()) {
+      const groupId = 'pdf-gs:'+heading.id+'/'+group.id;
+      if (group.label) {
+        projected.set(groupId,{id:groupId,label:group.label,kind:'head',subjectId,parentId:subjectId,order:groupIndex+1,examCounts:zero(),questionCount:0});
+      }
+      for (const [index,topic] of group.topics.entries()) {
+        const id = 'pdf-gs:'+topic.id;
+        const node:PracticeInventoryNode = {id,label:topic.label,kind:group.label?'topic':'head',subjectId,parentId:group.label?groupId:subjectId,order:index+1,examCounts:zero(),questionCount:0};
+        projected.set(id,node);
+        topicNodes.set(topic.id,node);
+      }
+    }
+  }
+
+  const decisions = new Map(reviewedDecisions.records.map(row=>[row.questionId,row]));
+  for (const row of decisions.values()) {
+    if (questions.get(row.questionId)?.sourceTextHash!==row.expectedSourceTextHash) throw new Error('Source changed for reviewed PDF syllabus placement: '+row.questionId);
+  }
+  const baseNodes = new Map(base.nodes.map(node=>[node.id,node]));
+  const examSubjectId = 'subject:pdf-gs:exam-specific';
+  function seedExamTopic(extra:typeof examTopics[number]) {
+    const id = 'pdf-gs:exam-specific/'+slug(extra.label);
+    const topic:PracticeInventoryNode = projected.get(id) ?? {id,label:extra.label,kind:'head',subjectId:examSubjectId,parentId:examSubjectId,order:examTopics.indexOf(extra)+1,examCounts:zero(),questionCount:0};
+    projected.set(id,topic);
+    return topic;
+  }
+  for (const source of base.nodes) {
+    if (source.kind !== 'subtopic' || !source.questionIdsByExam || !originalGs.has(source.subjectId)) continue;
+    const concept = concepts.get(source.id);
+    let topic = concept?.topic ? topicNodes.get(concept.topic) : undefined;
+    const members = empty();
+    if (topic) {
+      const isScience = topic.subjectId.endsWith(':science');
+      for (const exam of sourceExams) {
+        members[exam] = source.questionIdsByExam[exam].filter(id =>
+          !decisions.has(id) && (sourceIds.get(exam)?.has(id)
+          || (isScience && target !== 'NDA' && reviewedScienceTransfers.has(target+':'+id))));
+      }
+    } else if (target !== 'CSE') {
+      const extra = examTopics.find(item=>item.prefix && source.id.startsWith(item.prefix));
+      if (!extra) continue;
+      members[target] = source.questionIdsByExam[target].filter(id=>!decisions.has(id) && sourceIds.get(target)?.has(id));
+      if (!members[target].length) continue;
+      topic = seedExamTopic(extra);
+    } else {
+      continue;
+    }
+    // Retain all reviewed filter definitions, including currently empty topics.
+    const oldChapter = baseNodes.get(source.parentId ?? '');
+    const chapterLabel = concept?.chapter ?? oldChapter?.label;
+    let parentId = topic.id;
+    if (chapterLabel && slug(chapterLabel)!==slug(topic.label)) {
+      parentId = topic.id+'/'+slug(chapterLabel);
+      if (!projected.has(parentId)) {
+        projected.set(parentId,{id:parentId,label:chapterLabel,kind:'topic',subjectId:topic.subjectId,parentId:topic.id,order:oldChapter?.order??100,questionCount:0,examCounts:zero()});
+      }
+    }
+    const id = topic.id+'/'+source.id;
+    projected.set(id,{id,label:source.label,kind:'subtopic',subjectId:topic.subjectId,parentId,order:source.order,questionIdsByExam:members,questionCount:0,examCounts:zero()});
+  }
+
+  const previouslyAllowed = new Set(base.nodes.filter(node=>originalGs.has(node.subjectId))
+    .flatMap(node=>Object.values(node.questionIdsByExam ?? {}).flat()));
+  for (const row of decisions.values()) {
+    const question = questions.get(row.questionId)!;
+    const exam = question.exam;
+    if (exam === 'CAPF' || !sourceIds.get(exam)?.has(question.id) || !previouslyAllowed.has(question.id)) continue;
+    for (const placement of row.placements) {
+      const extra = examTopics.find(item=>slug(item.label)===placement.topicId);
+      const pdfTopic = topicNodes.get(placement.topicId);
+      if (!pdfTopic && !extra) throw new Error('Unknown reviewed PDF topic: '+placement.topicId);
+      const topic = pdfTopic ?? (extra && target===exam && target!=='CSE' ? seedExamTopic(extra) : undefined);
+      if (!topic) continue;
+      const id = topic.id+'/reviewed/'+slug(placement.fineLabel);
+      const node:PracticeInventoryNode = projected.get(id) ?? {id,label:placement.fineLabel,kind:'subtopic',subjectId:topic.subjectId,parentId:topic.id,order:100,examCounts:zero(),questionCount:0,questionIdsByExam:empty()};
+      node.questionIdsByExam![exam].push(question.id);
+      projected.set(id,node);
+    }
+  }
+
+  const parents = new Set([...projected.values()].map(node=>node.parentId));
+  for (const topic of topicNodes.values()) {
+    if (!parents.has(topic.id)) {
+      const id = topic.id+'/scope';
+      projected.set(id,{...topic,id,kind:'subtopic',parentId:topic.id,questionIdsByExam:empty()});
+    }
+  }
+  if (parents.has(examSubjectId)) {
+    publishedSubjects.push({id:examSubjectId,label:target+'-specific topics',questionCount:0,examCounts:zero()});
+  }
+  const addedNodes = [...projected.values()];
+  markCounts(publishedSubjects,addedNodes);
+  return {
+    ...base,
+    taxonomyVersion: base.taxonomyVersion+':'+PDF_GS_VERSION,
+    preparationViews:base.preparationViews.map(view=> view.id===PDF_GS_VIEW[target] ? {...view,subjectIds:publishedSubjects.map(subject=>subject.id)} : view),
+    subjects:[...publishedSubjects,...subjects],
+    nodes:[...addedNodes,...nodes],
+    links:[...addedNodes,...nodes].map(node=>({source:node.parentId!,target:node.id,subjectId:node.subjectId,questionCount:node.questionCount,examCounts:node.examCounts})),
+  };
+}

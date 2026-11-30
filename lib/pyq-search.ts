@@ -2,6 +2,8 @@ import { getQuestionPath, historicalPyqQuestions, type PyqQuestion } from './pyq
 import { questionContentRevision, questionEligible } from './question-review';
 import { PYQ_EXAMS, type PyqExam } from './pyq-exams';
 import { geomorphicReviewPlacements } from './geomorphic-review-placements';
+import {getPreparationInventory, preparationPathResolver} from './preparation-catalog';
+import {isPreparationExam} from './preparation-exams';
 
 export type PyqSearchResult = Pick<PyqQuestion,'id'|'exam'|'year'|'paper'|'questionNumber'|'subject'|'topic'|'subtopic'|'promptLines'|'options'> & { contentRevision:number; syllabus: { subject:string; head:string; chapter:string; subtopic:string; scopeId:string } | null };
 
@@ -20,5 +22,6 @@ export function searchPyqs(rawQuery:string,limit=50){
   return {question,score};
  }).filter((value):value is {question:PyqQuestion;score:number}=>!!value).sort((a,b)=>b.question.year-a.question.year||b.question.paper.localeCompare(a.question.paper,undefined,{numeric:true})||b.score-a.score||a.question.questionNumber-b.question.questionNumber);
  const counts=Object.fromEntries(PYQ_EXAMS.map(exam=>[exam,matches.filter(({question})=>question.exam===exam).length])) as Record<PyqExam,number>;
- return {query:rawQuery.trim(),total:matches.length,counts,results:matches.slice(0,Math.max(1,Math.min(limit,100))).map(({question})=>{const path=getQuestionPath(question);return {id:question.id,exam:question.exam,year:question.year,paper:question.paper,questionNumber:question.questionNumber,subject:question.subject,topic:question.topic,subtopic:question.subtopic,promptLines:question.promptLines,options:question.options,contentRevision:questionContentRevision(question.id),syllabus:path?{subject:path.subject,head:path.head,chapter:path.topic,subtopic:path.subtopic,scopeId:path.subtopicId}:null};})};
+ const resolvers = new Map(PYQ_EXAMS.filter(isPreparationExam).map(exam=>[exam,preparationPathResolver(getPreparationInventory(exam))]));
+ return {query:rawQuery.trim(),total:matches.length,counts,results:matches.slice(0,Math.max(1,Math.min(limit,100))).map(({question})=>{const path=isPreparationExam(question.exam) ? resolvers.get(question.exam)?.(question) : getQuestionPath(question);return {id:question.id,exam:question.exam,year:question.year,paper:question.paper,questionNumber:question.questionNumber,subject:question.subject,topic:question.topic,subtopic:question.subtopic,promptLines:question.promptLines,options:question.options,contentRevision:questionContentRevision(question.id),syllabus:path?{subject:path.subject,head:path.head,chapter:path.topic,subtopic:path.subtopic,scopeId:path.subtopicId}:null};})};
 }

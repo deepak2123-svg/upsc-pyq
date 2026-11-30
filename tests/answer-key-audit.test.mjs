@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
+import {join} from 'node:path';
 
 const read = name => JSON.parse(fs.readFileSync(new URL(`../content/${name}`, import.meta.url), 'utf8'));
 const bank = read('question-bank.json');
@@ -84,7 +85,14 @@ test('complete cohort dispositions do not misrepresent held records or whole-ban
       assert.equal(r.answer.status,'verified',id);
       assert.equal(r.secondPass.status,'verified',id);
     }
-    for(const e of r.evidence) if(e.localPdf) assert.equal(digest(fs.readFileSync(e.localPdf)),e.sha256,id);
+    for (const evidence of r.evidence) {
+      if (!evidence.localPdf) continue;
+      const cache = process.env.UPSC_AUDIT_PDF_CACHE;
+      const file = cache && !fs.existsSync(evidence.localPdf)
+        ? join(cache,evidence.sha256+'.pdf')
+        : evidence.localPdf;
+      assert.equal(digest(fs.readFileSync(file)),evidence.sha256,id);
+    }
     if(r.status==='quarantined') { assert.equal(r.answer.value,null,id); assert.ok(r.reason.length>40,id); }
     if(r.status==='duplicate') assert.ok(questions.has(r.canonicalId),id);
   }

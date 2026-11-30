@@ -379,6 +379,10 @@ export function ArchiveWorkspace({ initialInventory, initialExam }: { initialInv
   const sourceFilterCounts=useMemo(()=>Object.fromEntries(PYQ_EXAMS.map(exam=>{
     if(current)return [exam,current.examCounts[exam]];
     const subjectIds=visibleSubjectIds||workingInventory.subjects.map(subject=>subject.id);
+    const leaves = subjectIds.flatMap(id => index.leavesById.get(id) ?? []);
+    if (leaves.every(leaf=>leaf.questionIdsByExam)) {
+      return [exam,new Set(leaves.flatMap(leaf=>leaf.questionIdsByExam?.[exam] ?? [])).size];
+    }
     return [exam,subjectIds.reduce((sum,id)=>sum+(index.nodesById.get(id)?.examCounts[exam]||0),0)];
   })) as Record<PyqExam,number>,[current,visibleSubjectIds,workingInventory.subjects,index]);
   function changeView(view: PreparationView) {

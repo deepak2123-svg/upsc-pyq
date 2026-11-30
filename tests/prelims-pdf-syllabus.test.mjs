@@ -1,0 +1,101 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import syllabus from '../content/taxonomy/prelims-pdf-v1.json' with {type:'json'};
+import crosswalk from '../content/taxonomy/prelims-pdf-crosswalk.json' with {type:'json'};
+import legacy from '../content/taxonomy/upsc-prelims-v2-draft.json' with {type:'json'};
+
+process.env.UPSC_PDF_GS_PREVIEW = '1';
+const {default:worker} = await import('../dist/server/index.js');
+const runtime = {ASSETS:{fetch: async()=>new Response('',{status:404})}};
+const ctx = {waitUntil(){},passThroughOnException(){}};
+const views = {NDA:'nda-gs',CDS:'cds-gk',CSE:'cse-gs'};
+const inventory = new Map();
+const url = '/api/practice-snapshots';
+
+async function request(path, data) {
+  return worker.fetch(new Request('http://localhost'+path,data ? {
+    method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data),
+  } : {}),runtime,ctx);
+}
+for (const exam of Object.keys(views)) {
+  const response = await request('/api/pyqs/inventory?preparationExam='+exam);
+  assert.equal(response.status,200);
+  inventory.set(exam,await response.json());
+}
+const sources = ['NDA','CDS','CSE','CAPF'];
+const subj = exam => inventory.get(exam).preparationViews.find(view=>view.id===views[exam]).subjectIds;
+const leaves = (exam, topic) => inventory.get(exam).nodes.filter(node=>node.kind==='subtopic'&&node.id.startsWith(topic+'/'));
+
+function recipe(exam, selected, source) {
+  return {
+    version:4,preparationExam:exam,taxonomyVersion:inventory.get(exam).taxonomyVersion,
+    subjectIds:[...new Set(selected.map(node=>node.subjectId))],
+    paths:selected.map(node=>({subtopicId:node.id,exams:[source]})),
+    count:'all',order:'newest',
+  };
+}
+
+test('the seven PDF headings and 183 checklist topics are in document order',()=>{
+  const topics = syllabus.headings.flatMap(heading=>heading.groups.flatMap(group=>group.topics));
+  assert.equal(topics.length,183);
+  const ids = new Set(topics.map(topic=>topic.id));
+  const oldIds = new Set(legacy.nodes.map(node=>node.id));
+  for (const [source,target] of Object.entries(crosswalk)) {
+    assert.ok(oldIds.has(source),source);
+    assert.ok(ids.has(target),target);
+  }
+  for (const [exam,data] of inventory) {
+    const actual = data.subjects.filter(subject=>subj(exam).includes(subject.id));
+    assert.deepEqual(actual.slice(0,7).map(subject=>subject.label),syllabus.headings.map(heading=>heading.label));
+    assert.deepEqual(data.nodes.filter(node=>ids.has(node.id.replace(/^pdf-gs:/,''))).map(node=>node.id),topics.map(topic=>'pdf-gs:'+topic.id));
+    assert.equal(actual.some(subject=>subject.label===exam+'-specific topics'),exam!=='CSE');
+    const ancestors = new Set([...data.subjects,...data.nodes].map(node=>node.id));
+    assert.equal(ancestors.size,data.subjects.length+data.nodes.length);
+    assert.ok(data.nodes.every(node=>ancestors.has(node.parentId)));
+    for (const root of actual) {
+      const rootLeaves = data.nodes.filter(node=>!node.legacyOnly && node.kind==='subtopic' && node.subjectId===root.id);
+      for (const source of sources) assert.equal(root.examCounts[source],new Set(rootLeaves.flatMap(node=>node.questionIdsByExam[source])).size);
+      assert.equal(root.examCounts.CAPF,0);
+    }
+    const physicalKeys = new Set(data.nodes.filter(node=>node.id.startsWith('pdf-gs:') && node.id.includes('/subtopic:geography:physical-geography:'))
+      .map(node=>node.id.slice(node.id.indexOf('/subtopic:')+1)));
+    assert.equal(physicalKeys.size,93,'retain the original 92 Physical Geography filters and the reviewed arid-basin addition');
+  }
+});
+
+test('two PDF placements build one answer-free question with source and year filters',async()=>{
+  const id = 'cse-2013-gs-i-54';
+  const nodes = ['12','13'].map(n=>leaves('CSE','pdf-gs:geography/physical-geography/'+n)
+    .find(node=>node.questionIdsByExam.CSE.includes(id)&&node.id.includes('/reviewed/')));
+  assert.ok(nodes.every(Boolean));
+  const selection = {...recipe('CSE',nodes,'CSE'),yearsByExam:{CSE:[2013]}};
+  const response = await request(url,selection);
+  assert.equal(response.status,201);
+  const snapshot = await response.json();
+  assert.equal(snapshot.matchingCount,1);
+  assert.deepEqual(snapshot.questions.map(q=>[q.id,q.exam,q.year,q.questionNumber]),[[id,'CSE',2013,54]]);
+  assert.ok(snapshot.questions.every(question=>!('answer' in question)&&!('explanation' in question)));
+  const filtered = await request(url,{...selection,yearsByExam:{CSE:[]}});
+  assert.equal(filtered.status,409);
+});
+
+test('NDA GAT GS excludes unapproved science and retains its own World History',async()=>{
+  const science = leaves('NDA','pdf-gs:science/topics/01');
+  assert.ok(science.every(leaf=>!leaf.questionIdsByExam.NDA.includes('nda-2026-i-51')));
+  const world = leaves('NDA','pdf-gs:exam-specific/world-history');
+  assert.ok(world.some(leaf=>leaf.questionIdsByExam.NDA.includes('nda-2024-ii-99')));
+  assert.ok(world.every(leaf=>leaf.questionIdsByExam.CSE.length===0&&leaf.questionIdsByExam.CDS.length===0));
+  assert.ok(!subj('NDA').includes('subject:science'));
+});
+
+test('historical preparation leaves remain selectable with exactly their former membership',async()=>{
+  const nda = inventory.get('NDA');
+  const leaf = nda.nodes.find(node=>node.id==='subtopic:economy:development:development-policy:five-year-plans');
+  assert.ok(leaf.legacyOnly);
+  const before = leaf.questionIdsByExam.NDA;
+  const selection = {...recipe('NDA',[leaf],'NDA'),frozenScopes:[leaf]};
+  const response = await request(url,selection);
+  assert.equal(response.status,201);
+  const result = await response.json();
+  assert.deepEqual(result.questions.map(q=>q.id).sort(),[...before].sort());
+});
