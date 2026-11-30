@@ -1,0 +1,193 @@
+.preparation-navigation {
+  min-width: 0;
+  margin-bottom: 22px;
+}
+
+.preparation-selector-shell {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.preparation-selection {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  text-align: start;
+}
+
+.preparation-selection:hover:not(:disabled),
+.preparation-selection[aria-expanded="true"] {
+  border-color: #b6c7ef;
+  background: #f4f7ff;
+}
+
+.preparation-selection-path {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 7px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.preparation-selection-path strong { color: var(--accent); }
+.preparation-selection-separator { color: var(--muted); }
+
+.preparation-change {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.preparation-chevron {
+  width: 7px;
+  height: 7px;
+  border-inline-end: 1.5px solid currentColor;
+  border-block-end: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.preparation-selection[aria-expanded="true"] .preparation-chevron {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.preparation-selector-options {
+  display: grid;
+  gap: 10px;
+  width: min(420px, calc(100vw - 44px));
+  margin-block-start: 6px;
+  padding: 12px 14px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.preparation-selector-options[hidden] { display: none; }
+
+.library-control-bar .preparation-selector-options {
+  position: absolute;
+  z-index: 30;
+  inset: 100% auto auto 0;
+  max-height: min(28rem, calc(100dvh - 145px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 12px 32px rgb(15 23 42 / 14%);
+}
+
+.preparation-options-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-block-end: 5px;
+  border-bottom: 1px solid var(--line);
+  font-size: 16px;
+}
+
+.preparation-close {
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 22px;
+  line-height: 1;
+}
+
+.preparation-close:hover { background: var(--paper); }
+
+.preparation-choice-row {
+  display: grid;
+  grid-template-columns: 86px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.preparation-choice-label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.preparation-choices {
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+}
+
+.preparation-choices button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 40px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.preparation-choices button:hover:not(:disabled) {
+  border-color: #a4b9ef;
+  background: #f4f7ff;
+}
+
+.preparation-choices button[aria-pressed="true"] {
+  border-color: #91a8ed;
+  background: #edf2ff;
+  color: #1742ad;
+}
+
+.preparation-exam-row .preparation-choices {
+  padding: 3px;
+  border-radius: 10px;
+  background: #edf0f5;
+}
+
+.preparation-exam-row .preparation-choices button {
+  border-color: transparent;
+  background: transparent;
+}
+
+.preparation-exam-row .preparation-choices button[aria-pressed="true"] {
+  border-color: #244fcb;
+  background: #244fcb;
+  color: white;
+}
+
+.preparation-selector-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+@media (max-width: 420px) {
+  .preparation-choice-row { grid-template-columns: 1fr; }
+}
+
+@media (pointer: coarse) {
+  .preparation-navigation button { min-height: 44px; }
+}

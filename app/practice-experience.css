@@ -446,31 +446,6 @@
   .print-answer-key table { font-size: 7.5pt; }
   .print-answer-key th, .print-answer-key td { padding: 2.2mm 2mm; }
 }
-/* Preparation target and source exams are independent controls. */
-.preparation-navigation { margin:0 0 22px; }
-.preparation-selector-shell { position:relative; width:fit-content; max-width:100%; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); }
-.preparation-selector-shell[data-collapsed="true"] { width:max-content; }
-.preparation-selector-options { width:max-content; max-width:100%; padding:10px 12px; }
-.preparation-choice-row { display:flex; align-items:center; flex-wrap:wrap; gap:10px 22px; }
-.preparation-choice-label { min-width:74px; color:var(--muted); font-size:12px; }
-.preparation-choice-row [role="group"] { display:flex; flex-wrap:wrap; gap:4px; }
-.preparation-choice-row button { min-height:34px; padding:6px 10px; border:1px solid transparent; border-radius:8px; color:var(--muted); background:transparent; font-size:13px; transition:background-color 160ms ease,color 160ms ease,border-color 160ms ease; }
-.preparation-choice-row button:hover:not(:disabled) { background:var(--paper); color:var(--ink); }
-.preparation-choice-row button[aria-pressed="true"] { background:var(--accent-soft); color:var(--accent); border-color:color-mix(in srgb,var(--accent) 20%,transparent); font-weight:600; }
-.preparation-choice-divider { margin-top:7px; padding-top:7px; border-top:1px solid var(--line); }
-.preparation-selection { display:flex; align-items:center; justify-content:space-between; gap:18px; width:100%; min-height:42px; padding:9px 12px; border:0; border-radius:11px; background:transparent; color:var(--ink); text-align:left; font-size:13px; }
-.preparation-selection:hover:not(:disabled) { background:var(--paper); }
-.preparation-selection-path { display:flex; align-items:center; gap:9px; flex-wrap:wrap; min-width:0; }
-.preparation-selection-path strong { color:var(--accent); font-weight:600; }
-.preparation-selection-separator { color:var(--muted); }
-.preparation-change { display:flex; align-items:center; gap:8px; white-space:nowrap; color:var(--muted); font-size:12px; }
-.preparation-chevron { width:7px; height:7px; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:rotate(45deg) translateY(-2px); }
-.preparation-selector-note { display:block; margin-top:12px; color:var(--muted); font-size:12px; }
-.preparation-navigation [hidden] { display:none !important; }
-@media(max-width:640px) { .preparation-selector-options { padding:13px; } .preparation-choice-row { gap:7px; } .preparation-choice-label { width:100%; } .preparation-choice-row [aria-label="Preparing for"] { width:100%; } .preparation-choice-row [aria-label="Preparing for"] button { flex:1; padding:8px; } .preparation-selection { gap:12px; padding:12px 13px; } .preparation-selection-path { gap:5px; } }
-@media(pointer:coarse) { .preparation-navigation button { min-height:44px; } }
-@media(prefers-reduced-motion:reduce) { .preparation-choice-row button { transition:none; } }
-
 /* Historical topic-frequency workspace. */
 .trends-page { width:min(1760px,calc(100% - 48px)); margin:0 auto; padding:34px 0 80px; color:var(--ink); }
 .trends-page>.preparation-navigation { display:inline-block; margin-bottom:16px; }
