@@ -1,0 +1,3474 @@
+{
+  "paperId": "cse-2026-gs-i",
+  "sourceRegister": "content/audits/cse-2026-gs-i-paper-register.json",
+  "reviewSignoff": "content/audits/cse-2026-gs-i-source-signoff.json",
+  "expected": 100,
+  "reusedSourceOccurrences": 35,
+  "newSourceOccurrences": 65,
+  "eligible": 99,
+  "withdrawn": [
+    64
+  ],
+  "duplicateAliases": [
+    {
+      "id": "cds-2026-2026-88",
+      "canonicalCandidate": "cse-2026-gs-i-38",
+      "printedQuestionNumber": 38,
+      "evidence": "Historical review policy marks this record duplicate. Both raw records have the same displayed question and options."
+    }
+  ],
+  "questionSlots": [
+    {
+      "printedQuestionNumber": 1,
+      "canonicalQuestionId": "cse-2026-gs-i-1",
+      "sourcePages": [
+        3
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "617a713a336f471432c4b2f1071d68234566941ec75b5f1218ab5f7fc7c3f01a",
+        "optionsHash": "dd4893ed68131296238d8830e491d94a4288a62bde1785ae71a3ba4102ce70ac"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:history/art-culture/music/carnatic-traditions",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "history/medieval-india/10",
+        "rationale": "Identifies the Carnatic raga corresponding to a Hindustani scale.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "Dheera Shankarabharanam"
+      }
+    },
+    {
+      "printedQuestionNumber": 2,
+      "canonicalQuestionId": "cse-2026-gs-i-2",
+      "sourcePages": [
+        3
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "30f419a80ebb29867285fc9900e65bd68ff96ee37199984ad006f608087743fd",
+        "optionsHash": "b4523005a219bcd5dfc0188b0cffae408509f3ac5e9c8ad710a3aad9e6dc5523"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:economy/external-sector/trade-and-exchange-rates/exchange-rate-regimes",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "history/modern-india/03",
+        "rationale": "Explains the fiscal and remittance rationale of a fixed colonial exchange rate.",
+        "additionalIds": [
+          "syllabus:history/modern-india-national-movement/colonial-economy/economic-critics-of-colonialism"
+        ],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "Aiding the flow of remittances from India and maintaining India's creditworthiness"
+      }
+    },
+    {
+      "printedQuestionNumber": 3,
+      "canonicalQuestionId": "cse-2026-gs-i-3",
+      "sourcePages": [
+        3
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "54b3f61263d7bb28aadef120edbefe80801d5c5067e9ac404a923e3f4dd7680d",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:history/ancient-india/mahajanapadas/urbanisation-and-coinage",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "history/ancient-india/03",
+        "rationale": "Connects early coin evidence with urbanisation and monetisation.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Both 1 and 2"
+      }
+    },
+    {
+      "printedQuestionNumber": 4,
+      "canonicalQuestionId": "cse-2026-gs-i-4",
+      "sourcePages": [
+        3
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "8760aee26623bfc9abd25220afea00be21f44d560cf92164de58419a7a9303cf",
+        "optionsHash": "f1de5a0f62b9614830fb6f5c8d1f5d2705f3acdc5638ad08d2293a995403ddde"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:history/art-culture/architecture/nagara-temples",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "history/ancient-india/11",
+        "rationale": "Distinguishes Nagara temple architecture from other styles using named temples.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "2 and 3"
+      }
+    },
+    {
+      "printedQuestionNumber": 5,
+      "canonicalQuestionId": "cse-2026-gs-i-5",
+      "sourcePages": [
+        3
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "2d5cf422e02b87c77b09a2b4b6bf54b4591247b76729afc3841596e2322cf27b",
+        "optionsHash": "47dde345763b58b2cc3f151bb6acea68eccbfa8ed34404963774db4c4b602382"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:history/ancient-india/jainism-and-philosophical-traditions/tirthankaras-and-teachings",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "history/ancient-india/04",
+        "rationale": "Identifies the Jain categories of possible rebirth.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Yaksha (demi-gods)"
+      }
+    },
+    {
+      "printedQuestionNumber": 6,
+      "canonicalQuestionId": "cse-2026-gs-i-6",
+      "sourcePages": [
+        3
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "540cc11b46374f8d423b132fd06cf619bdcd181a683b30606131119ed474e07b",
+        "optionsHash": "cfa77139b8da5e2f3f38bdbdd062d49730bc4d8830e93b0295917a138831505b"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:history/art-culture/painting/murals",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "history/ancient-india/11",
+        "rationale": "Identifies the subject of the Hallisalasya mural at Bagh.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "A joyous folk dance"
+      }
+    },
+    {
+      "printedQuestionNumber": 7,
+      "canonicalQuestionId": "cse-2026-gs-i-7",
+      "sourcePages": [
+        5
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "007d02cdb3cff04b8350de3836639c374983f17689bacaa9218f2c0644ca3dcd",
+        "optionsHash": "dc1db4049fe9c8196d754da1fbc5faa64b14cae740241c8f8f34d87cf353a2b8"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:history/ancient-india/sources-and-chronology/inscriptions-and-coins",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "history/ancient-india/12",
+        "rationale": "Uses the dates and origins of inscriptions as evidence for early place-value notation.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "1, 2 and 3"
+      }
+    },
+    {
+      "printedQuestionNumber": 8,
+      "canonicalQuestionId": "cse-2026-gs-i-8",
+      "sourcePages": [
+        5
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "b8c7a642856bedfd4ec662e609202cd19f006ef37fab5bae4b1a440093be0e82",
+        "optionsHash": "19fa372ca3edc0e07b71067249f2a94cea2ecdb45e70e44a8f2b6983c0fb872d"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:history/ancient-india/indus-valley-civilisation/crafts-and-technology",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "history/ancient-india/01",
+        "rationale": "Interprets archaeological evidence about Harappan spinning and measurements.",
+        "additionalIds": [
+          "syllabus:history/ancient-india/indus-valley-civilisation/town-planning"
+        ],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "1 and 2 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 9,
+      "canonicalQuestionId": "cse-2026-gs-i-9",
+      "sourcePages": [
+        5
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "fba6e53343d232ba9bfa86bf0450a725b20a6706536c40d3fbf15ff4c7f768a5",
+        "optionsHash": "5c97c659aafdcc1670f29653992c04af153cee20f0026555ab16b4a44006b8b7"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:history/modern-india-national-movement/popular-resistance/peasant-movements",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "history/modern-india/12",
+        "rationale": "Compares the causes and settings of the Eka and Bardoli peasant movements.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "The Bardoli Satyagraha was a campaign against the enhancement of land revenue, while the Eka Movement was a protest against excessive extraction of rents."
+      }
+    },
+    {
+      "printedQuestionNumber": 10,
+      "canonicalQuestionId": "cse-2026-gs-i-10",
+      "sourcePages": [
+        5
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "12a3387b2276372bd999899bfd041cd1a47382c12fcd4d891f180deda64f73ed",
+        "optionsHash": "1305a1cafdd500b6f0e9a7a22c9f937d1df0f7b897b9f3257c81852eab21ca47"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:history/ancient-india/vedic-society/economy",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "history/ancient-india/02",
+        "rationale": "Evaluates Rigvedic evidence about agriculture, irrigation and draught animals.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "1 and 3 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 11,
+      "canonicalQuestionId": "cse-2026-gs-i-11",
+      "sourcePages": [
+        7
+      ],
+      "accountingAction": "reused",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "fc03a44428ffc4d970d2fc654f9319e7998ee0468fbe47f7018ea82a19cab89f",
+        "optionsHash": "1fc862bee9cb3942059cc5b128a7f62a9c44b72f52fcc200f1bdeedf832331b8"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:geography/indian-geography/drainage/drainage-evolution",
+        "previousPrimaryId": "syllabus:geography/indian-geography/drainage/drainage-evolution",
+        "previousAdditionalIds": [
+          "syllabus:geography/indian-geography/drainage/himalayan-rivers"
+        ],
+        "projectedTopicId": "geography/indian-geography/02",
+        "rationale": "Evaluates evidence for connected or reorganised Himalayan drainage in the Pleistocene.",
+        "additionalIds": [
+          "syllabus:geography/indian-geography/drainage/himalayan-rivers"
+        ],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "3"
+      }
+    },
+    {
+      "printedQuestionNumber": 12,
+      "canonicalQuestionId": "cse-2026-gs-i-12",
+      "sourcePages": [
+        7
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "98712df82c0c51d5b93774426af754e960cac8707c574bfb5a22134257668557",
+        "optionsHash": "42102369977ba86017de0b1601aa8f5b3490631497cfd37d6fd2162a6c6d0cdb"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:history/art-culture/sculpture-and-iconography/buddhist-jain-and-hindu-iconography",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "history/ancient-india/11",
+        "rationale": "Interprets the empty seat as a symbol in early Buddhist art.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "The meditation of the Buddha"
+      }
+    },
+    {
+      "printedQuestionNumber": 13,
+      "canonicalQuestionId": "cse-2026-gs-i-13",
+      "sourcePages": [
+        7
+      ],
+      "accountingAction": "reused",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "972101d84e935ca29ad97062316d69c0d0a4036605bd426436eb9fd9a26305c2",
+        "optionsHash": "19955c12853b49337cd08fcee96c242a4a73317e69da56bae46766ba47e834be"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:history/ancient-india/sources-and-chronology/historical-geography",
+        "previousPrimaryId": "syllabus:history/ancient-india/sources-and-chronology/historical-geography",
+        "previousAdditionalIds": [
+          "syllabus:geography/indian-geography/drainage/himalayan-rivers"
+        ],
+        "projectedTopicId": "geography/indian-geography/02",
+        "rationale": "Matches ancient river names with their modern equivalents.",
+        "additionalIds": [
+          "syllabus:geography/indian-geography/drainage/himalayan-rivers"
+        ],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "3 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 14,
+      "canonicalQuestionId": "cse-2026-gs-i-14",
+      "sourcePages": [
+        7
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "1011fd3eb18ae9b086ed2cee1849866e9b3040af5fb52b9770aca4d96e9dc304",
+        "optionsHash": "1293940f8b21fcc065b6e61a7968084c89b8eafd1cfceaa4c1401ef768c3b0b1"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:history/art-culture/architecture/stupas-and-monasteries",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "history/ancient-india/11",
+        "rationale": "Tests the setting, scale and artistic influence of the Amaravati Stupa and its reliefs.",
+        "additionalIds": [
+          "syllabus:history/ancient-india/buddhism/monastic-institutions"
+        ],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "1 and 3 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 15,
+      "canonicalQuestionId": "cse-2026-gs-i-15",
+      "sourcePages": [
+        7
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "a0e063aa7a8de74d372d90c3062753455262e53a091f1f7bd1c3c7d4faf38b69",
+        "optionsHash": "eefb59d8d9f8f484b0fe801382958a631ca1a59addd99ffd0f0879b9e786564e"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:history/ancient-india/sangam-age/chiefdoms-and-kingdoms",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "history/ancient-india/07",
+        "rationale": "Matches rulers to the early historical kingdoms of Tamilakam.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "2 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 16,
+      "canonicalQuestionId": "cse-2026-gs-i-16",
+      "sourcePages": [
+        9
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "473ff3ae1789fd4f9e6a52ca8a4db114ed4afa985023d4f9f670a335f6c852a3",
+        "optionsHash": "9b589083521b400beb8e42ff2b6b94474993ef36fea48bd9683c738c68af617e"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:history/modern-india-national-movement/participation-in-nationalism/socialist-and-communist-currents",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "history/modern-india/12",
+        "rationale": "Explains Forward Bloc formation through divisions within Congress and its left currents.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "1, 2 and 4"
+      }
+    },
+    {
+      "printedQuestionNumber": 17,
+      "canonicalQuestionId": "cse-2026-gs-i-17",
+      "sourcePages": [
+        9
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "685f2728c7bcce5d5337f7c4fe049e0e76c117f0e553766ace9df13863ffafa2",
+        "optionsHash": "d0b1ca1af0d207ad49a5af3027031a49806f052774602afdc5a629bed4a78b00"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:history/modern-india-national-movement/colonial-economy/land-revenue-settlements",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "history/modern-india/03",
+        "rationale": "Evaluates land and revenue settlement practices following British annexation of Awadh.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "2 and 3 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 18,
+      "canonicalQuestionId": "cse-2026-gs-i-18",
+      "sourcePages": [
+        9
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "57613ab9676e9f5a30564293c72b83c276a96935a68df9613453a9133a8491ca",
+        "optionsHash": "4656814680bbbe45bc52500fa44316fe880668a40907751e5a783d3265c5a306"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:history/modern-india-national-movement/constitutional-developments/act-of-1919",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "history/modern-india/09",
+        "rationale": "Relates the 1919 constitutional reforms to separate electorates and communal alliances.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "1, 2 and 3"
+      }
+    },
+    {
+      "printedQuestionNumber": 19,
+      "canonicalQuestionId": "cse-2026-gs-i-19",
+      "sourcePages": [
+        9
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "83419a7c167dbacc2d25a77c65ad52dcef1e73815fc20e82f20613e1bfdb7a96",
+        "optionsHash": "0ed6aae6912807ad36e10a7fb207f478476ef578913285e969f7ce89212d5efc"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:history/art-culture/music/hindustani-traditions",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "history/medieval-india/10",
+        "rationale": "Identifies the Hindustani gharana of a classical vocalist.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "Jaipur-Atrauli Gharana"
+      }
+    },
+    {
+      "printedQuestionNumber": 20,
+      "canonicalQuestionId": "cse-2026-gs-i-20",
+      "sourcePages": [
+        9
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "522cddefd8254fbf44e5afc9c820b356ce874c30fc5fedd2fa911e83bf8716d6",
+        "optionsHash": "0e79b40aa7247a5edd7ebf9d122f42040d0d945058856fb9fed327b3af82963d"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:history/ancient-india/vedic-society/vedic-texts-and-rituals",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "history/ancient-india/02",
+        "rationale": "Identifies the Vedic source associated with a term for land and gender.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Atharvaveda"
+      }
+    },
+    {
+      "printedQuestionNumber": 21,
+      "canonicalQuestionId": "cse-2026-gs-i-21",
+      "sourcePages": [
+        11
+      ],
+      "accountingAction": "reused",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "880d4e28bad7861be588df7f51cabd7148d21d22f2ce47e69fccc128c2bd1735",
+        "optionsHash": "6a6a9d1eeb1cd1a69c303e046388cd389b3605318c95d111a0d51e22aa07b188"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:environment-ecology/climate-change/climate-responses/mitigation",
+        "previousPrimaryId": "syllabus:environment-ecology/climate-change/climate-responses/mitigation",
+        "previousAdditionalIds": [
+          "syllabus:environment-ecology/climate-change/climate-science/emissions-accounting",
+          "syllabus:current-affairs/environment-geography/climate-and-conservation-developments/environmental-reports-and-indices"
+        ],
+        "projectedTopicId": "environment/topics/06",
+        "rationale": "Assesses how emissions evidence and time horizons relate to India’s mitigation strategy.",
+        "additionalIds": [
+          "syllabus:environment-ecology/climate-change/climate-science/emissions-accounting",
+          "syllabus:current-affairs/environment-geography/climate-and-conservation-developments/environmental-reports-and-indices"
+        ],
+        "tags": [
+          "Event-based"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "1 and 2"
+      }
+    },
+    {
+      "printedQuestionNumber": 22,
+      "canonicalQuestionId": "cse-2026-gs-i-22",
+      "sourcePages": [
+        11
+      ],
+      "accountingAction": "reused",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "f1566e8cb8b2d5619c7cb846b9de6852815551e65e2a555997adf1457635db72",
+        "optionsHash": "6a6a9d1eeb1cd1a69c303e046388cd389b3605318c95d111a0d51e22aa07b188"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:environment-ecology/biodiversity/species-and-relationships/threat-categories",
+        "previousPrimaryId": "syllabus:environment-ecology/biodiversity/species-and-relationships/threat-categories",
+        "previousAdditionalIds": [
+          "syllabus:environment-ecology/conservation/protected-areas/sanctuaries",
+          "syllabus:science-technology/biology/animal-biology/adaptations-and-behaviour"
+        ],
+        "projectedTopicId": "environment/topics/03",
+        "rationale": "Tests the gibbon’s conservation category and traits relevant to identification.",
+        "additionalIds": [
+          "syllabus:environment-ecology/conservation/protected-areas/sanctuaries",
+          "syllabus:science-technology/biology/animal-biology/adaptations-and-behaviour"
+        ],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "1 and 2"
+      }
+    },
+    {
+      "printedQuestionNumber": 23,
+      "canonicalQuestionId": "cse-2026-gs-i-23",
+      "sourcePages": [
+        11
+      ],
+      "accountingAction": "reused",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "381083152e36c4c6ce8822af97dc5a7741e4fdcc6db45bf4c97731120b715586",
+        "optionsHash": "6a6a9d1eeb1cd1a69c303e046388cd389b3605318c95d111a0d51e22aa07b188"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:environment-ecology/ecology-ecosystems/ecosystems/marine-and-coastal-ecosystems",
+        "previousPrimaryId": "syllabus:environment-ecology/ecology-ecosystems/ecosystems/marine-and-coastal-ecosystems",
+        "previousAdditionalIds": [
+          "syllabus:environment-ecology/biodiversity/biodiversity-foundations/ecosystem-services",
+          "syllabus:environment-ecology/climate-change/climate-responses/adaptation"
+        ],
+        "projectedTopicId": "environment/topics/01",
+        "rationale": "Evaluates mangroves as coastal ecosystems that support climate resilience.",
+        "additionalIds": [
+          "syllabus:environment-ecology/biodiversity/biodiversity-foundations/ecosystem-services",
+          "syllabus:environment-ecology/climate-change/climate-responses/adaptation"
+        ],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "3 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 24,
+      "canonicalQuestionId": "cse-2026-gs-i-24",
+      "sourcePages": [
+        13
+      ],
+      "accountingAction": "reused",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "3d0f9dad3badfa4760d0e76d46b5ce4ca05206269d9e891a0699d34a67b08fec",
+        "optionsHash": "6a6a9d1eeb1cd1a69c303e046388cd389b3605318c95d111a0d51e22aa07b188"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:geography/indian-geography/industry-and-transport/ports-and-waterways",
+        "previousPrimaryId": "syllabus:current-affairs/economy-development/sectoral-developments/infrastructure-projects",
+        "previousAdditionalIds": [
+          "syllabus:geography/indian-geography/industry-and-transport/ports-and-waterways",
+          "syllabus:economy/industry-services-infrastructure/services-and-infrastructure/transport",
+          "syllabus:economy/current-affairs/sectoral-developments/infrastructure-projects"
+        ],
+        "projectedTopicId": "geography/indian-geography/12",
+        "rationale": "Tests how port depth and trans-shipment capacity affect maritime trade and logistics.",
+        "additionalIds": [
+          "syllabus:economy/industry-services-infrastructure/services-and-infrastructure/transport",
+          "syllabus:economy/current-affairs/sectoral-developments/infrastructure-projects"
+        ],
+        "tags": [
+          "Event-based"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "3 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 25,
+      "canonicalQuestionId": "cse-2026-gs-i-25",
+      "sourcePages": [
+        13
+      ],
+      "accountingAction": "reused",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "ada56202e8237fffafe53a0939dce71795414adf07117907422bd0660f5e345d",
+        "optionsHash": "367ffc56964d866283805f330aa6eeaf64b69603f681adb43bde24db4fe028cb"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:geography/indian-geography/drainage/himalayan-rivers",
+        "previousPrimaryId": "syllabus:geography/indian-geography/drainage/himalayan-rivers",
+        "previousAdditionalIds": [
+          "syllabus:geography/indian-geography/drainage/drainage-evolution"
+        ],
+        "projectedTopicId": "geography/indian-geography/02",
+        "rationale": "Identifies a Himalayan river through drainage, origin, course and distributaries.",
+        "additionalIds": [
+          "syllabus:geography/indian-geography/drainage/drainage-evolution"
+        ],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Sutlej"
+      }
+    },
+    {
+      "printedQuestionNumber": 26,
+      "canonicalQuestionId": "cse-2026-gs-i-26",
+      "sourcePages": [
+        13
+      ],
+      "accountingAction": "reused",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "9576cf9045305517d2ab1fafd4664599ecd4e76045d1133017b3c47aa915b756",
+        "optionsHash": "6a6a9d1eeb1cd1a69c303e046388cd389b3605318c95d111a0d51e22aa07b188"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:geography/indian-geography/location-and-extent/states-and-union-territories",
+        "previousPrimaryId": "syllabus:geography/indian-geography/location-and-extent/neighbours-and-boundaries",
+        "previousAdditionalIds": [
+          "syllabus:geography/indian-geography/location-and-extent/states-and-union-territories"
+        ],
+        "projectedTopicId": "geography/indian-geography/18",
+        "rationale": "Compares state boundaries and international-border characteristics.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "2 and 3"
+      }
+    },
+    {
+      "printedQuestionNumber": 27,
+      "canonicalQuestionId": "cse-2026-gs-i-27",
+      "sourcePages": [
+        13
+      ],
+      "accountingAction": "reused",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "b2dd5cb94d6f0fb8b94dbea8ddae20e988d3c6eec860ed20cc5482b35ed088e9",
+        "optionsHash": "6a6a9d1eeb1cd1a69c303e046388cd389b3605318c95d111a0d51e22aa07b188"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:environment-ecology/conservation/conservation-methods/community-conservation",
+        "previousPrimaryId": "syllabus:environment-ecology/conservation/conservation-methods/community-conservation",
+        "previousAdditionalIds": [
+          "syllabus:science-technology/biology/animal-biology/adaptations-and-behaviour"
+        ],
+        "projectedTopicId": "environment/topics/19",
+        "rationale": "Tests how community conservation supports seasonal migratory-bird protection.",
+        "additionalIds": [
+          "syllabus:science-technology/biology/animal-biology/adaptations-and-behaviour"
+        ],
+        "tags": [
+          "Event-based"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "1 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 28,
+      "canonicalQuestionId": "cse-2026-gs-i-28",
+      "sourcePages": [
+        15
+      ],
+      "accountingAction": "reused",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "fabd77ea81251a973e941d59950de9dd266804c9a16434a63c7bbc28d18289ec",
+        "optionsHash": "6a6a9d1eeb1cd1a69c303e046388cd389b3605318c95d111a0d51e22aa07b188"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:economy/current-affairs/sectoral-developments/agricultural-initiatives",
+        "previousPrimaryId": "syllabus:current-affairs/economy-development/sectoral-developments/agricultural-initiatives",
+        "previousAdditionalIds": [
+          "syllabus:geography/human-economic-geography/resources-and-land-use/agricultural-systems",
+          "syllabus:environment-ecology/climate-change/climate-responses/adaptation",
+          "syllabus:economy/current-affairs/sectoral-developments/agricultural-initiatives"
+        ],
+        "projectedTopicId": "development/topics/10",
+        "rationale": "Identifies the objectives of a named rainfed agriculture initiative.",
+        "additionalIds": [
+          "syllabus:geography/human-economic-geography/resources-and-land-use/agricultural-systems",
+          "syllabus:environment-ecology/climate-change/climate-responses/adaptation"
+        ],
+        "tags": [
+          "Event-based"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "3 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 29,
+      "canonicalQuestionId": "cse-2026-gs-i-29",
+      "sourcePages": [
+        15
+      ],
+      "accountingAction": "reused",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "f6b5ed23d58a6ff49a5425579ebb64f3b11ae832bcf5a3e393509dba6bd14005",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:environment-ecology/environmental-governance/corporate-environmental-responsibility/supply-chain-standards",
+        "previousPrimaryId": "syllabus:environment-ecology/environmental-governance/corporate-environmental-responsibility/supply-chain-standards",
+        "previousAdditionalIds": [
+          "syllabus:economy/external-sector/trade-and-exchange-rates/trade-policy"
+        ],
+        "projectedTopicId": "environment/topics/15",
+        "rationale": "Tests market access and environmental supply-chain certification for a textile.",
+        "additionalIds": [
+          "syllabus:economy/external-sector/trade-and-exchange-rates/trade-policy"
+        ],
+        "tags": [
+          "Event-based"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Both 1 and 2"
+      }
+    },
+    {
+      "printedQuestionNumber": 30,
+      "canonicalQuestionId": "cse-2026-gs-i-30",
+      "sourcePages": [
+        15
+      ],
+      "accountingAction": "reused",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "85eb0a6901c8bb67f98e267e7571d773b459abc8a64ca33472d1e49101625a06",
+        "optionsHash": "f30366b327e27fafe5f7be955eb4818ea561e6ddfaf9c180d47f3605eae43ad0"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:geography/world-geography/world-physical-features/seas-and-straits",
+        "previousPrimaryId": "syllabus:geography/world-geography/world-mapping/strategic-waterways",
+        "previousAdditionalIds": [
+          "syllabus:geography/world-geography/world-physical-features/seas-and-straits"
+        ],
+        "projectedTopicId": "geography/world-geography/01",
+        "rationale": "Identifies countries whose shipping route to the Indian Ocean crosses Hormuz.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "1 and 3"
+      }
+    },
+    {
+      "printedQuestionNumber": 31,
+      "canonicalQuestionId": "cse-2026-gs-i-31",
+      "sourcePages": [
+        15
+      ],
+      "accountingAction": "reused",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "a994b3d1775076a46020cbc65d250509308af68852da0b71ef71f8de419b1a46",
+        "optionsHash": "0d62a0bb4a2cd6efe5636459c1f8c1d6ba7bcfddf3730f6e40ad7b4d1c2cd0e1"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:geography/world-geography/world-mapping/places-in-news",
+        "previousPrimaryId": "syllabus:geography/world-geography/world-physical-features/mountains-and-plateaus",
+        "previousAdditionalIds": [
+          "syllabus:current-affairs/environment-geography/disasters-and-places-in-news/geological-developments"
+        ],
+        "projectedTopicId": "geography/world-geography/06",
+        "rationale": "Locates a volcano specified through a recent UNESCO geopark designation.",
+        "additionalIds": [
+          "syllabus:current-affairs/environment-geography/disasters-and-places-in-news/geological-developments"
+        ],
+        "tags": [
+          "Event-based"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "Ecuador"
+      }
+    },
+    {
+      "printedQuestionNumber": 32,
+      "canonicalQuestionId": "cse-2026-gs-i-32",
+      "sourcePages": [
+        15
+      ],
+      "accountingAction": "reused",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "328b8cd2ff36ebc8a25b6c392c1a205574663856ebe7a16f3abd76b1cc56fe30",
+        "optionsHash": "6a6a9d1eeb1cd1a69c303e046388cd389b3605318c95d111a0d51e22aa07b188"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:environment-ecology/conservation/protected-areas/tiger-reserves",
+        "previousPrimaryId": "syllabus:environment-ecology/conservation/protected-areas/tiger-reserves",
+        "previousAdditionalIds": [
+          "syllabus:environment-ecology/conservation/protected-areas/national-parks",
+          "syllabus:environment-ecology/conservation/conservation-programmes/wetland-conservation",
+          "syllabus:current-affairs/environment-geography/species-and-sites-in-news/protected-area-developments"
+        ],
+        "projectedTopicId": "environment/topics/04",
+        "rationale": "Identifies the protection status and location of a tiger reserve and its Ramsar site.",
+        "additionalIds": [
+          "syllabus:environment-ecology/conservation/protected-areas/national-parks",
+          "syllabus:environment-ecology/conservation/conservation-programmes/wetland-conservation",
+          "syllabus:current-affairs/environment-geography/species-and-sites-in-news/protected-area-developments"
+        ],
+        "tags": [
+          "Event-based"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "1 and 2"
+      }
+    },
+    {
+      "printedQuestionNumber": 33,
+      "canonicalQuestionId": "cse-2026-gs-i-33",
+      "sourcePages": [
+        17
+      ],
+      "accountingAction": "reused",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "e530b0bf98dde37177b16f656997e33c20f33f729921ec2f0e6bc0dd361bfc76",
+        "optionsHash": "6a6a9d1eeb1cd1a69c303e046388cd389b3605318c95d111a0d51e22aa07b188"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:geography/indian-geography/climate-and-monsoon/climatic-regions",
+        "previousPrimaryId": "syllabus:geography/indian-geography/climate-and-monsoon/climatic-regions",
+        "previousAdditionalIds": [
+          "syllabus:geography/indian-geography/climate-and-monsoon/rainfall-distribution",
+          "syllabus:geography/indian-geography/physiographic-divisions/islands"
+        ],
+        "projectedTopicId": "geography/indian-geography/03",
+        "rationale": "Assesses territorial climate characteristics, monsoon exposure and seasonal rainfall.",
+        "additionalIds": [
+          "syllabus:geography/indian-geography/climate-and-monsoon/rainfall-distribution",
+          "syllabus:geography/indian-geography/physiographic-divisions/islands"
+        ],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "1 and 2"
+      }
+    },
+    {
+      "printedQuestionNumber": 34,
+      "canonicalQuestionId": "cse-2026-gs-i-34",
+      "sourcePages": [
+        17
+      ],
+      "accountingAction": "reused",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "01f461b21985f9ea616c23f4e46e31d3ea63898efcf41af95b9315bb30d738d0",
+        "optionsHash": "6a6a9d1eeb1cd1a69c303e046388cd389b3605318c95d111a0d51e22aa07b188"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:geography/indian-geography/physiographic-divisions/peninsular-plateau",
+        "previousPrimaryId": "syllabus:geography/indian-geography/physiographic-divisions/peninsular-plateau",
+        "previousAdditionalIds": [
+          "syllabus:geography/physical-geography/geomorphic-processes-and-landforms/fluvial-landforms"
+        ],
+        "projectedTopicId": "geography/indian-geography/01",
+        "rationale": "Identifies landforms and processes associated with the Indian Peninsular Block.",
+        "additionalIds": [
+          "syllabus:geography/physical-geography/geomorphic-processes-and-landforms/fluvial-landforms"
+        ],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "1 and 2"
+      }
+    },
+    {
+      "printedQuestionNumber": 35,
+      "canonicalQuestionId": "cse-2026-gs-i-35",
+      "sourcePages": [
+        17
+      ],
+      "accountingAction": "reused",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "253fd54fff4bef38547210ada2bec40e13db681134426718a3983143d4a5ee96",
+        "optionsHash": "6a6a9d1eeb1cd1a69c303e046388cd389b3605318c95d111a0d51e22aa07b188"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:geography/indian-geography/industry-and-transport/ports-and-waterways",
+        "previousPrimaryId": "syllabus:current-affairs/economy-development/sectoral-developments/infrastructure-projects",
+        "previousAdditionalIds": [
+          "syllabus:economy/industry-services-infrastructure/services-and-infrastructure/transport",
+          "syllabus:geography/indian-geography/industry-and-transport/ports-and-waterways",
+          "syllabus:economy/current-affairs/sectoral-developments/infrastructure-projects"
+        ],
+        "projectedTopicId": "geography/indian-geography/12",
+        "rationale": "Relates aspects of the Sagarmala Programme to port and shipping development.",
+        "additionalIds": [
+          "syllabus:economy/industry-services-infrastructure/services-and-infrastructure/transport",
+          "syllabus:economy/current-affairs/sectoral-developments/infrastructure-projects"
+        ],
+        "tags": [
+          "Event-based"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "1 and 2"
+      }
+    },
+    {
+      "printedQuestionNumber": 36,
+      "canonicalQuestionId": "cse-2026-gs-i-36",
+      "sourcePages": [
+        19
+      ],
+      "accountingAction": "reused",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "5abab346b8dd4faccb40f43fe3826bed8b448cafde10580d66d7762d18b31d15",
+        "optionsHash": "bec6c841071f725612dc1a138891a1b51d52209f24ac84fc77923d5f6ad6990e"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:environment-ecology/biodiversity/biodiversity-foundations/national-and-state-species-symbols",
+        "previousPrimaryId": "syllabus:environment-ecology/biodiversity/species-and-relationships/species-distribution",
+        "previousAdditionalIds": [
+          "syllabus:science-technology/biology/plants-and-microorganisms/plant-morphology"
+        ],
+        "projectedTopicId": "environment/topics/03",
+        "rationale": "Tests an orchid’s status as a state flower and its habitat and range.",
+        "additionalIds": [
+          "syllabus:science-technology/biology/plants-and-microorganisms/plant-morphology"
+        ],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "1 and 3"
+      }
+    },
+    {
+      "printedQuestionNumber": 37,
+      "canonicalQuestionId": "cse-2026-gs-i-37",
+      "sourcePages": [
+        19
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "373e1014cade109d1d6d5b30d58f531e1fc1f6c50634897d612ae09ff1e570ae",
+        "optionsHash": "db6056b737963966160759ba23782c5424bc517b008d727519ae5c91061bd4fd"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:history/medieval-india/regional-kingdoms/assam-and-ahoms",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "history/medieval-india/07",
+        "rationale": "Identifies the historical use of burial sites constructed by the Tai-Ahom kingdom.",
+        "additionalIds": [],
+        "tags": [
+          "Event-based"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "3 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 38,
+      "canonicalQuestionId": "cse-2026-gs-i-38",
+      "sourcePages": [
+        19
+      ],
+      "accountingAction": "reused",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "01c656b258b8871fef705f5f60b5da2b59eb119691f89d3441591b18a1fe22c9",
+        "optionsHash": "35b98e408fbf831500c86aaff9925e94b6aefcc48237e4137c2cc261c1f34963"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:economy/agriculture/allied-activities/fisheries",
+        "previousPrimaryId": "syllabus:current-affairs/international-affairs/summits-and-organisations/summit-outcomes",
+        "previousAdditionalIds": [
+          "syllabus:economy/agriculture/allied-activities/fisheries"
+        ],
+        "projectedTopicId": "development/topics/10",
+        "rationale": "Identifies an FAO framework for sustainable fisheries and aquaculture.",
+        "additionalIds": [],
+        "tags": [
+          "Event-based"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Better production, better nutrition, better environment and better life"
+      }
+    },
+    {
+      "printedQuestionNumber": 39,
+      "canonicalQuestionId": "cse-2026-gs-i-39",
+      "sourcePages": [
+        19
+      ],
+      "accountingAction": "reused",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "2426a09403879d4cb305c0bcfca19fed3f14f95dd771d03edf72e398cc2a2ab3",
+        "optionsHash": "1293940f8b21fcc065b6e61a7968084c89b8eafd1cfceaa4c1401ef768c3b0b1"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:geography/world-geography/world-physical-features/rivers-and-lakes",
+        "previousPrimaryId": "syllabus:geography/world-geography/world-physical-features/rivers-and-lakes",
+        "previousAdditionalIds": [],
+        "projectedTopicId": "geography/world-geography/02",
+        "rationale": "Tests the location, physical setting and distinction of an African lake.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "1 and 3 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 40,
+      "canonicalQuestionId": "cse-2026-gs-i-40",
+      "sourcePages": [
+        19
+      ],
+      "accountingAction": "reused",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "a234695bd43d97188f0b686644dfd04b63ba27ba0dcd960bcc5d7386db081c0f",
+        "optionsHash": "059a171e26251e1e8333bedf7b7d503c8bddfa7612586c8611bdf73041738beb"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:environment-ecology/climate-change/climate-responses/carbon-markets",
+        "previousPrimaryId": "syllabus:current-affairs/environment-geography/climate-and-conservation-developments/conservation-initiatives",
+        "previousAdditionalIds": [
+          "syllabus:environment-ecology/climate-change/climate-responses/carbon-markets"
+        ],
+        "projectedTopicId": "environment/topics/06",
+        "rationale": "Identifies a forest emissions project through its certification.",
+        "additionalIds": [],
+        "tags": [
+          "Event-based"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Khasi Hills Community REDD+ project"
+      }
+    },
+    {
+      "printedQuestionNumber": 41,
+      "canonicalQuestionId": "cse-2026-gs-i-41",
+      "sourcePages": [
+        21
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "64c84431f237fc2f74627b1e660fe46414b4cba7e16c6a60c552fc4248aa5c54",
+        "optionsHash": "4656814680bbbe45bc52500fa44316fe880668a40907751e5a783d3265c5a306"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:science-technology/health-biotechnology/biotechnology/gene-therapy",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "science/topics/03",
+        "rationale": "Tests the basic purpose and delivery of gene-based medicine.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "1 and 2 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 42,
+      "canonicalQuestionId": "cse-2026-gs-i-42",
+      "sourcePages": [
+        21
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "21b8df543571404e1aa5bf63d96fb487dcc6b8f1472cd941883188aca33261e8",
+        "optionsHash": "ff5356fc9cc3c0ff75af4046037383e38e68352e07951d80efa6274dc1e0f0e8"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:science-technology/computing-emerging-technologies/emerging-technologies/artificial-intelligence",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "science/topics/04",
+        "rationale": "Tests general language-model training, prediction and bias.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "1 and 2 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 43,
+      "canonicalQuestionId": "cse-2026-gs-i-43",
+      "sourcePages": [
+        21
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "c2d7aff08a871ffddbb2964d2cc6ae1b09e16800f4dfd3c72ee87507085b502b",
+        "optionsHash": "4656814680bbbe45bc52500fa44316fe880668a40907751e5a783d3265c5a306"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:current-affairs/defence-security/equipment-and-platforms/defence-technology",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "science/topics/08",
+        "rationale": "Tests general properties and detection of low-observable equipment.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "1 and 2 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 44,
+      "canonicalQuestionId": "cse-2026-gs-i-44",
+      "sourcePages": [
+        21
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "3e51e03a48d666cb8a518f1633dba548eed49b1fa0d92cc5691e27af9e6b76a6",
+        "optionsHash": "4656814680bbbe45bc52500fa44316fe880668a40907751e5a783d3265c5a306"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:current-affairs/defence-security/equipment-and-platforms/aircraft",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "science/topics/08",
+        "rationale": "Tests the role, protection and detection of aircraft flight recorders.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "2 and 3 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 45,
+      "canonicalQuestionId": "cse-2026-gs-i-45",
+      "sourcePages": [
+        23
+      ],
+      "accountingAction": "reused",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "9da7634548cff5ee943f75da1b6d28bd4c88d895e40ab17b4730a290a8e6e2d8",
+        "optionsHash": "b472c7ed4126cb5bec5f571fcddde4f3fa98137f8c9463638ae3928d6731e865"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:science-technology/computing-emerging-technologies/emerging-technologies/energy-technologies",
+        "previousPrimaryId": "syllabus:science-technology/computing-emerging-technologies/emerging-technologies/energy-technologies",
+        "previousAdditionalIds": [
+          "syllabus:science-technology/chemistry/matter-and-reactions/electrochemistry",
+          "syllabus:environment-ecology/climate-change/climate-responses/mitigation",
+          "syllabus:current-affairs/economy-development/sectoral-developments/mineral-and-energy-trends",
+          "syllabus:economy/current-affairs/sectoral-developments/mineral-and-energy-trends"
+        ],
+        "projectedTopicId": "science/topics/04",
+        "rationale": "Distinguishes green hydrogen production from other pathways and tests mission goals.",
+        "additionalIds": [
+          "syllabus:science-technology/chemistry/matter-and-reactions/electrochemistry",
+          "syllabus:environment-ecology/climate-change/climate-responses/mitigation",
+          "syllabus:current-affairs/economy-development/sectoral-developments/mineral-and-energy-trends",
+          "syllabus:economy/current-affairs/sectoral-developments/mineral-and-energy-trends"
+        ],
+        "tags": [
+          "Event-based"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "2 and 3 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 46,
+      "canonicalQuestionId": "cse-2026-gs-i-46",
+      "sourcePages": [
+        23
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "3befc60ed0202565f321c53821e8a8cd6946c6dae32928f9797ba152d7296098",
+        "optionsHash": "4656814680bbbe45bc52500fa44316fe880668a40907751e5a783d3265c5a306"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:science-technology/space/space-programmes/space-governance",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "science/topics/05",
+        "rationale": "Tests private participation in space institutions and launch activity in India.",
+        "additionalIds": [],
+        "tags": [
+          "Event-based"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "1 and 2 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 47,
+      "canonicalQuestionId": "cse-2026-gs-i-47",
+      "sourcePages": [
+        23
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "df08014166a0028f12e69b643670213157dd39759bf68ae58e072c6639321c61",
+        "optionsHash": "4656814680bbbe45bc52500fa44316fe880668a40907751e5a783d3265c5a306"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:current-affairs/defence-security/equipment-and-platforms/defence-technology",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "science/topics/08",
+        "rationale": "Tests conceptual properties of coordinated drone systems.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "2 and 3 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 48,
+      "canonicalQuestionId": "cse-2026-gs-i-48",
+      "sourcePages": [
+        23
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "ce5000118acf35156cec29e0afe4d42cf5f744f065b04e6f5ef655589ee130ac",
+        "optionsHash": "4656814680bbbe45bc52500fa44316fe880668a40907751e5a783d3265c5a306"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:science-technology/health-biotechnology/biotechnology/genome-technologies",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "science/topics/03",
+        "rationale": "Tests the sponsor, scope and aim of a national genome catalogue.",
+        "additionalIds": [],
+        "tags": [
+          "Event-based"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "2 and 3 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 49,
+      "canonicalQuestionId": "cse-2026-gs-i-49",
+      "sourcePages": [
+        25
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "e801e5e2c8d4ce2c259328b479a41c191f8a95dbb3abd8f5b6c4b51b3f75bede",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:science-technology/computing-emerging-technologies/emerging-technologies/quantum-technologies",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "science/topics/04",
+        "rationale": "Tests the scope and organisation of India’s quantum research programme.",
+        "additionalIds": [],
+        "tags": [
+          "Event-based"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Both 1 and 2"
+      }
+    },
+    {
+      "printedQuestionNumber": 50,
+      "canonicalQuestionId": "cse-2026-gs-i-50",
+      "sourcePages": [
+        25
+      ],
+      "accountingAction": "reused",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "b63378311f02de0d14b39a14f19bc49eed4b8f51cda40e4dc818790c77926cd9",
+        "optionsHash": "4656814680bbbe45bc52500fa44316fe880668a40907751e5a783d3265c5a306"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:science-technology/research-innovation/research-facilities-and-observation/ocean-observation",
+        "previousPrimaryId": "syllabus:geography/physical-geography/oceanography/marine-deposits-and-resources",
+        "previousAdditionalIds": [],
+        "projectedTopicId": "geography/physical-geography/12",
+        "rationale": "Identifies governance and technical components of an ocean exploration programme.",
+        "additionalIds": [],
+        "tags": [
+          "Event-based"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "2 and 3 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 51,
+      "canonicalQuestionId": "cse-2026-gs-i-51",
+      "sourcePages": [
+        25
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "d615412050028d246ab86ddb85b41fde18d9c1eabb6b9ca1b870fc8a8ccde7a9",
+        "optionsHash": "665f645f29e47baf32117b61e340aecbd4917d5a7477e209d15375422254e64c"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:polity-governance/governance/public-policy-and-administration/civil-services",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "polity/topics/16",
+        "rationale": "Recognises accountability in a civil servant’s reporting and contract oversight.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Accountability"
+      }
+    },
+    {
+      "printedQuestionNumber": 52,
+      "canonicalQuestionId": "cse-2026-gs-i-52",
+      "sourcePages": [
+        27
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "5108145d6e4794a69b7ad8c8c214d4cd3f641796f79b3fd75e7c965fe5bc9ef1",
+        "optionsHash": "4a5027cc8f7db9396953322766ed791b5b8fef204681482758cf5cbd871b80ca"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:polity-governance/governance/public-policy-and-administration/civil-society",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "polity/topics/16",
+        "rationale": "Evaluates stakeholder mediation and transparent assessment in public administration.",
+        "additionalIds": [
+          "syllabus:environment-ecology/environmental-governance/indian-framework/eia"
+        ],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "1, 3 and 4 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 53,
+      "canonicalQuestionId": "cse-2026-gs-i-53",
+      "sourcePages": [
+        27
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "4522d4e2368881d47e152666624c9ef8a13135a7df273b6468382c60baaca905",
+        "optionsHash": "b9d34c6d52aab909c3aea88503ff74ecdb83ede36750d52eb8a768f61e48b777"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:polity-governance/governance/public-policy-and-administration/civil-services",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "polity/topics/16",
+        "rationale": "Evaluates how a civil servant should manage limited disclosure to oversight.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "3 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 54,
+      "canonicalQuestionId": "cse-2026-gs-i-54",
+      "sourcePages": [
+        29
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "143220b590d3d307a668ba2573321e17aa2109335ea73d44316a777cf1fff443",
+        "optionsHash": "3fef76a7a11cb389fd48f837f2076903c7792c33e8f6e40da354f639411b8510"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:polity-governance/rights-principles/fundamental-rights/constitutional-remedies",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "polity/topics/03",
+        "rationale": "Tests the scope of the definition of law under Article 13.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "The view of only 'Y' is correct."
+      }
+    },
+    {
+      "printedQuestionNumber": 55,
+      "canonicalQuestionId": "cse-2026-gs-i-55",
+      "sourcePages": [
+        29
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "68dce7957970256cdb5e3f7600f2a8d1d07180c38d3b5660a72b11b20e474db5",
+        "optionsHash": "3ad5b29dfc897a622ad23af0499d427b4b6fad41a5f43661d4333439cb925942"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:polity-governance/constitutional-foundations/constitutional-structure/salient-features",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "polity/topics/02",
+        "rationale": "Tests constitutional provisions on title, repeal and commencement.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "There is no correct statement."
+      }
+    },
+    {
+      "printedQuestionNumber": 56,
+      "canonicalQuestionId": "cse-2026-gs-i-56",
+      "sourcePages": [
+        29
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "2c16a29e01b7a3d3ec91100665fe8ef9f6b9bba28a11af8b7acadbd2e0ae5f3c",
+        "optionsHash": "80ebaffd58e17086fe0525a60f10543e67a8de4de783ff44d7b11a1ff0900779"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:social-development/vulnerable-groups/equity-and-empowerment/persons-with-disabilities",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "polity/topics/19",
+        "rationale": "Tests disability-related inclusion, statutory protections and accessibility schemes.",
+        "additionalIds": [],
+        "tags": [
+          "Event-based"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "2 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 57,
+      "canonicalQuestionId": "cse-2026-gs-i-57",
+      "sourcePages": [
+        31
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "390b18b84c1bad2c6f252058bc29066c1854bcb30be80dcbac08edb7fa587beb",
+        "optionsHash": "d20bf29dbfd243f689bea35a069d6eaf532f20e6bf37937c9947bc8e215ddea5"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:social-development/vulnerable-groups/equity-and-empowerment/scheduled-tribes",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "polity/topics/17",
+        "rationale": "Tests safeguards and benefits relating to Scheduled Castes and Scheduled Tribes.",
+        "additionalIds": [
+          "syllabus:polity-governance/federalism-local-government/local-government/scheduled-areas"
+        ],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "There are two correct statements, that include statement 2."
+      }
+    },
+    {
+      "printedQuestionNumber": 58,
+      "canonicalQuestionId": "cse-2026-gs-i-58",
+      "sourcePages": [
+        31
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "6cf4d2f1229fac1481b7619ad6fe2b9c074136dfd2d3bf84108745ebbfbfb8c0",
+        "optionsHash": "c37137d46d9dc82f8e3123327dfdf6e111f33182247a10aef9fb95456af4a1c1"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:polity-governance/institutions/parliament/sessions-and-procedures",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "polity/topics/06",
+        "rationale": "Distinguishes starred and unstarred parliamentary questions and supplementary questions.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "There is only one correct statement."
+      }
+    },
+    {
+      "printedQuestionNumber": 59,
+      "canonicalQuestionId": "cse-2026-gs-i-59",
+      "sourcePages": [
+        31
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "b7117d72e7bf006d8ca2d843784e5934e99ac4011704f1990bf08619de0a8e33",
+        "optionsHash": "72624e4b5376809d73be9fb00674f90707bc44f62e8b1adc464cef0dd01c322b"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:polity-governance/institutions/parliament/committees",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "polity/topics/06",
+        "rationale": "Tests the membership and appointment rules of a parliamentary committee.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "There is no correct statement."
+      }
+    },
+    {
+      "printedQuestionNumber": 60,
+      "canonicalQuestionId": "cse-2026-gs-i-60",
+      "sourcePages": [
+        31
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "3eaf7d30c82b38356b9c433dc939709d14d065dfc63eb96bbaa495f52d3eb03d",
+        "optionsHash": "2dcaa1dcf1c288eed5cb3d21c2d5fae0c39d04790f580a3322b9247b787d18b3"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:current-affairs/defence-security/equipment-and-platforms/missiles",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "science/topics/08",
+        "rationale": "Identifies the declared scope of a defence mission.",
+        "additionalIds": [],
+        "tags": [
+          "Event-based"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "1, 2 and 3"
+      }
+    },
+    {
+      "printedQuestionNumber": 61,
+      "canonicalQuestionId": "cse-2026-gs-i-61",
+      "sourcePages": [
+        33
+      ],
+      "accountingAction": "reused",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "10a3ab6b6b976d32804988ed97e5a66e905e61ff49fd48b5c7a5a7cff317b171",
+        "optionsHash": "346398744542a690049dca466b855d4263ed70cf76d6495837e2fd3fe83f8d5f"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:international-relations-organisations/india-s-relations/neighbourhood/connectivity",
+        "previousPrimaryId": "syllabus:international-relations-organisations/india-s-relations/neighbourhood/connectivity",
+        "previousAdditionalIds": [
+          "syllabus:geography/indian-geography/industry-and-transport/trade-corridors"
+        ],
+        "projectedTopicId": "current-events/topics/18",
+        "rationale": "Matches cross-border bridges with neighbouring countries and transport links.",
+        "additionalIds": [
+          "syllabus:geography/indian-geography/industry-and-transport/trade-corridors"
+        ],
+        "tags": [
+          "Event-based"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "3 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 62,
+      "canonicalQuestionId": "cse-2026-gs-i-62",
+      "sourcePages": [
+        33
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "22e72d9ea28885b5eec4276bb1fd6800eb294d858f52e3c5ab1ab8573bf015ad",
+        "optionsHash": "b0e28ee908c8ae7d55212a06c542f53ad2d16f7ec5a17ff3a507b6db0297cc6c"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:polity-governance/governance/accountability-and-transparency/grievance-redressal",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "polity/topics/16",
+        "rationale": "Tests access to police reporting and preliminary inquiry rules under Zero FIR.",
+        "additionalIds": [],
+        "tags": [
+          "Event-based"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "2 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 63,
+      "canonicalQuestionId": "cse-2026-gs-i-63",
+      "sourcePages": [
+        33
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "34e3add09aed0b6e77f71e4c0c7e93a5e6fd7c142878d78ee244bdfd7dd504ce",
+        "optionsHash": "b678731b08a5398dac199e41641cf2ab6650060c2a5722e6df02b81acd9b904d"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:polity-governance/governance/accountability-and-transparency/anti-corruption-institutions",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "polity/topics/16",
+        "rationale": "Matches public enforcement and investigation bodies to mandates and ministries.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "1"
+      }
+    },
+    {
+      "printedQuestionNumber": 64,
+      "canonicalQuestionId": "cse-2026-gs-i-64",
+      "sourcePages": [
+        35
+      ],
+      "accountingAction": "new",
+      "disposition": "withdrawn",
+      "reproduction": {
+        "sourceTextHash": "43645440dd6a662d8bb3bffaf9492d55ecc85dadaed4b921ff66dbfbc55c0292",
+        "optionsHash": "1e8a38c95eac55b026360990befb51802027a6810ec8e185b4617297a072e65a"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:international-relations-organisations/agreements-global-governance/international-cooperation/treaties-and-ratification",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "current-events/topics/08",
+        "rationale": "Tests India’s legal status in relation to five international conventions.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "X",
+        "acceptedOptions": [],
+        "displayedOptionText": null
+      }
+    },
+    {
+      "printedQuestionNumber": 65,
+      "canonicalQuestionId": "cse-2026-gs-i-65",
+      "sourcePages": [
+        35
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "9e87bcb865cddb360ae6973d691a1a29eeabdfecd057f1a63a58e1fa9dbc9761",
+        "optionsHash": "0438cfa19ffbf0c0b68ce37556f37b76adbe50913253a62219cd5dcb1a22e9b6"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:current-affairs/international-affairs/summits-and-organisations/summit-outcomes",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "current-events/topics/07",
+        "rationale": "Tests the framework and outcomes of the 2026 AI Impact Summit.",
+        "additionalIds": [
+          "syllabus:science-technology/computing-emerging-technologies/emerging-technologies/artificial-intelligence"
+        ],
+        "tags": [
+          "Event-based"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "3 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 66,
+      "canonicalQuestionId": "cse-2026-gs-i-66",
+      "sourcePages": [
+        35
+      ],
+      "accountingAction": "reused",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "64078b158b1b4d3334b412aa372ec35a89de8b3f9fd91005a7643af70af55047",
+        "optionsHash": "ab12fd3f7294189eea2d2ab8322d79f02a46ac2ebccf6bfd7ed3d43d9ce28968"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:international-relations-organisations/india-s-relations/bilateral-relations/southeast-and-east-asia",
+        "previousPrimaryId": "syllabus:international-relations-organisations/india-s-relations/neighbourhood/connectivity",
+        "previousAdditionalIds": [
+          "syllabus:international-relations-organisations/india-s-relations/bilateral-relations/southeast-and-east-asia"
+        ],
+        "projectedTopicId": "current-events/topics/18",
+        "rationale": "Identifies regional connectivity projects involving India and ASEAN members.",
+        "additionalIds": [
+          "syllabus:international-relations-organisations/india-s-relations/neighbourhood/connectivity"
+        ],
+        "tags": [
+          "Event-based"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "1 and 2"
+      }
+    },
+    {
+      "printedQuestionNumber": 67,
+      "canonicalQuestionId": "cse-2026-gs-i-67",
+      "sourcePages": [
+        35
+      ],
+      "accountingAction": "reused",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "79f96ad2024c4b9a0782dd013805946cc678e0eb9cc3f832f96ea3570acd364f",
+        "optionsHash": "142648ce2515c3f9a72d6e86633d3ccc1f3e9b683bc5bf0e0c575488c36e6913"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:international-relations-organisations/india-s-relations/neighbourhood/connectivity",
+        "previousPrimaryId": "syllabus:international-relations-organisations/india-s-relations/neighbourhood/regional-cooperation",
+        "previousAdditionalIds": [],
+        "projectedTopicId": "current-events/topics/18",
+        "rationale": "Matches India-supported development projects with neighbouring and partner countries.",
+        "additionalIds": [],
+        "tags": [
+          "Event-based"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "A-3, B-2, C-4, D-1"
+      }
+    },
+    {
+      "printedQuestionNumber": 68,
+      "canonicalQuestionId": "cse-2026-gs-i-68",
+      "sourcePages": [
+        37
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "a99dad3095e7939df05a47f22b669c7b1ceb8493687b95c1b6b9baaef6e689cc",
+        "optionsHash": "716163b675fd73f5eeb95f9713d7a65fa01e4474d7d84cbf0e88f8091ac4ecf3"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:current-affairs/defence-security/defence-cooperation/defence-production",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "science/topics/08",
+        "rationale": "Identifies defence platforms manufactured in India.",
+        "additionalIds": [],
+        "tags": [
+          "Event-based"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "1 and 2"
+      }
+    },
+    {
+      "printedQuestionNumber": 69,
+      "canonicalQuestionId": "cse-2026-gs-i-69",
+      "sourcePages": [
+        37
+      ],
+      "accountingAction": "reused",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "45984e3a5bf9fc560677485c92c06f52bf7d56bfe004108aa32f12a14663d1a9",
+        "optionsHash": "b6b8c0f35423f455b56d37e620864f735bfd8719dba445722558e0e4f93e1625"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:international-relations-organisations/agreements-global-governance/international-cooperation/agreements-and-initiatives-by-mandate",
+        "previousPrimaryId": "syllabus:international-relations-organisations/agreements-global-governance/international-cooperation/agreements-and-initiatives-by-mandate",
+        "previousAdditionalIds": [
+          "syllabus:social-development/population/demography-and-development/migration-and-development"
+        ],
+        "projectedTopicId": "current-events/topics/08",
+        "rationale": "Distinguishes regional and global labour-migration consultation mechanisms.",
+        "additionalIds": [
+          "syllabus:social-development/population/demography-and-development/migration-and-development"
+        ],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "2 and 3 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 70,
+      "canonicalQuestionId": "cse-2026-gs-i-70",
+      "sourcePages": [
+        37
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "d5033ce9656ff9bfa4d05e24639c8b82b44164acbd33d98f03720455a05cf0d3",
+        "optionsHash": "8bd90d3e4bd3614fbb7484b2e7dc20f4d9affd2164763f42f8cf7c8df6cebfc6"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:international-relations-organisations/international-institutions/global-institutions/specialised-agencies",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "current-events/topics/10",
+        "rationale": "Tests which UN-system bodies have received the Nobel Prize twice.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "1"
+      }
+    },
+    {
+      "printedQuestionNumber": 71,
+      "canonicalQuestionId": "cse-2026-gs-i-71",
+      "sourcePages": [
+        37
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "246cbd0d1ffaf4571ac8a0080943cdb5bee6b3ccbf941f220ad9bee6c46e4153",
+        "optionsHash": "36095d4f5a13f2797a2277f0017cf98886f8063b0a5780d7345de245dcdc670d"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:international-relations-organisations/international-institutions/global-institutions/institutional-mandates",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "current-events/topics/17",
+        "rationale": "Matches UN peacekeeping missions with their operating periods.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "A-3, B-1, C-4, D-2"
+      }
+    },
+    {
+      "printedQuestionNumber": 72,
+      "canonicalQuestionId": "cse-2026-gs-i-72",
+      "sourcePages": [
+        39
+      ],
+      "accountingAction": "reused",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "53b974b1bc8513310c7a88058dc71dca777f7bc8cfcfcd04e87c7701658b4223",
+        "optionsHash": "416a0ec430a61e5012978aa78e0f12c2e2c01841454d6186372891ca6a7ab8ac"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:international-relations-organisations/regional-groupings/regional-and-plurilateral-forums/south-asian-forums",
+        "previousPrimaryId": "syllabus:international-relations-organisations/regional-groupings/regional-and-plurilateral-forums/south-asian-forums",
+        "previousAdditionalIds": [],
+        "projectedTopicId": "geography/world-geography/05",
+        "rationale": "Matches BIMSTEC bodies to the cities where they are located.",
+        "additionalIds": [],
+        "tags": [
+          "Event-based"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "A-4, B-2, C-1, D-3"
+      }
+    },
+    {
+      "printedQuestionNumber": 73,
+      "canonicalQuestionId": "cse-2026-gs-i-73",
+      "sourcePages": [
+        39
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "f312980f11e6ad17f8219fe3ffa62fd62f4a927a1dcfbb89f0d25c33a83c27c5",
+        "optionsHash": "4ba90bd26e9a2b1f5757ad3c606d787bd2271e9363c16a60e1a5f41dd304e820"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:current-affairs/defence-security/armed-forces-and-institutions/commands-and-formations",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "science/topics/08",
+        "rationale": "Matches Indian Army corps with their headquarters.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "33 Corps : Srinagar"
+      }
+    },
+    {
+      "printedQuestionNumber": 74,
+      "canonicalQuestionId": "cse-2026-gs-i-74",
+      "sourcePages": [
+        39
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "7ad8270e046b875106c04c34123cb996ed6018f174c1a3d1b347ea2ea834cf9c",
+        "optionsHash": "fb5288732231a4e9e4801d4c38e1440645731035998dae2d614d1c2fc8683c8d"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:polity-governance/federalism-local-government/local-government/panchayats",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "polity/topics/10",
+        "rationale": "Tests Panchayati Raj training and funding under a local government programme.",
+        "additionalIds": [],
+        "tags": [
+          "Event-based"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "2 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 75,
+      "canonicalQuestionId": "cse-2026-gs-i-75",
+      "sourcePages": [
+        39
+      ],
+      "accountingAction": "reused",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "9bca3c6befe02ddd682c8d5af516b5e9d09695053a5975691c440d280aca6d35",
+        "optionsHash": "d61a2e42ddbfe63a68a81ea879fbb3c00ca79c456ceec234375337f1a1932df0"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:international-relations-organisations/regional-groupings/regional-and-plurilateral-forums/regional-economic-blocs",
+        "previousPrimaryId": "syllabus:international-relations-organisations/regional-groupings/regional-and-plurilateral-forums/regional-economic-blocs",
+        "previousAdditionalIds": [],
+        "projectedTopicId": "geography/world-geography/05",
+        "rationale": "Tests membership of the European Union as a regional bloc.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "2 and 3"
+      }
+    },
+    {
+      "printedQuestionNumber": 76,
+      "canonicalQuestionId": "cse-2026-gs-i-76",
+      "sourcePages": [
+        41
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "45c6def3aa9002e6006dfc5152b8a9f9307cc65f195c73ac8eca71cc2ec84aad",
+        "optionsHash": "68462db4a84ca36394b7585610b17a10f346825bf2016c83a42cf7fda4b20931"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:international-relations-organisations/international-institutions/global-institutions/institutional-mandates",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "current-events/topics/08",
+        "rationale": "Matches INTERPOL notices by function.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "A-4, B-2, C-1, D-3"
+      }
+    },
+    {
+      "printedQuestionNumber": 77,
+      "canonicalQuestionId": "cse-2026-gs-i-77",
+      "sourcePages": [
+        41
+      ],
+      "accountingAction": "reused",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "2f2f2ea034b6abae08292de4a456f32758878c6959879bed7ffb22380e52e864",
+        "optionsHash": "8b4e9a6b5968c31545343883f56795e558f0955a7b657c308575d2dc20dfab23"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:environment-ecology/environmental-governance/indian-framework/institutions",
+        "previousPrimaryId": "syllabus:environment-ecology/environmental-governance/indian-framework/institutions",
+        "previousAdditionalIds": [],
+        "projectedTopicId": "environment/topics/17",
+        "rationale": "Tests the member institutions and workstreams of an environmental research platform.",
+        "additionalIds": [],
+        "tags": [
+          "Event-based"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "1 and 3 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 78,
+      "canonicalQuestionId": "cse-2026-gs-i-78",
+      "sourcePages": [
+        43
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "73c3edce58a6fbeb079773bd56267e17876106c71918039ae008e2d60d2d326e",
+        "optionsHash": "c888851f3d024b46a013e84d854f0420c31aa5137f6d331f5715dca15b287e1c"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:current-affairs/international-affairs/events-and-diplomacy/diplomatic-visits",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "current-events/topics/18",
+        "rationale": "Identifies outcomes of the German Chancellor’s January 2026 visit to India.",
+        "additionalIds": [],
+        "tags": [
+          "Event-based"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "1 and 4"
+      }
+    },
+    {
+      "printedQuestionNumber": 79,
+      "canonicalQuestionId": "cse-2026-gs-i-79",
+      "sourcePages": [
+        43
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "07e719aa942be25ed314be77efc567ba4ec9f75b1e5715d316306399a7df0d2a",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:science-technology/physics/modern-physics/semiconductors",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "science/topics/01",
+        "rationale": "Tests the national programme and hardware characteristics of an Indian processor.",
+        "additionalIds": [],
+        "tags": [
+          "Event-based"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Both 1 and 2"
+      }
+    },
+    {
+      "printedQuestionNumber": 80,
+      "canonicalQuestionId": "cse-2026-gs-i-80",
+      "sourcePages": [
+        43
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "59f8c87953e22220f24f7bfbd3c736217c9165b6688a22d2955a389bfe1b0490",
+        "optionsHash": "1f0e4620fdb1f08c81b920591c35f316fdede4fca04ec662058fc3349a801318"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:current-affairs/defence-security/equipment-and-platforms/defence-technology",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "science/topics/08",
+        "rationale": "Identifies the scope and provenance of a national defence equipment standard.",
+        "additionalIds": [],
+        "tags": [
+          "Event-based"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "1 and 2 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 81,
+      "canonicalQuestionId": "cse-2026-gs-i-81",
+      "sourcePages": [
+        43
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "f74ce7ca3054354daa775f51061539ca59f27a862c43877b778725d234bb519d",
+        "optionsHash": "0bbac9ecfa3cc723f1677da9e7499d3071f7505227b34c3d4684fdfef5a263b1"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:current-affairs/sports-culture-recognition/awards-and-honours/international-awards",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "current-events/topics/10",
+        "rationale": "Identifies the 2025 Nobel recipient from biographical clues.",
+        "additionalIds": [],
+        "tags": [
+          "Event-based"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "John Clarke"
+      }
+    },
+    {
+      "printedQuestionNumber": 82,
+      "canonicalQuestionId": "cse-2026-gs-i-82",
+      "sourcePages": [
+        45
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "210d3ed6059dac3f94dc4f6ec4f2c42167973aab7c0e7bd932b792be684c5a81",
+        "optionsHash": "70099ac2888a3f87b9e355c9069c51c206794d169be683d792ddf13722afd072"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:current-affairs/sports-culture-recognition/sports/rules-and-terminology",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "current-events/topics/11",
+        "rationale": "Tests entry, governance and terminology of Grand Slam tennis events.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "1 and 2 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 83,
+      "canonicalQuestionId": "cse-2026-gs-i-83",
+      "sourcePages": [
+        45
+      ],
+      "accountingAction": "reused",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "10b5ec87acba0de05e78c576b31947e9e4bb6064bee7b517ab9d0a3c48261379",
+        "optionsHash": "989dd922c07797cb45e5b83155a8d333dd15e1daac9c0e6b4104727088762167"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:science-technology/physics/modern-physics/semiconductors",
+        "previousPrimaryId": "syllabus:current-affairs/economy-development/sectoral-developments/industrial-developments",
+        "previousAdditionalIds": [
+          "syllabus:geography/indian-geography/industry-and-transport/industrial-location",
+          "syllabus:economy/current-affairs/sectoral-developments/industrial-developments"
+        ],
+        "projectedTopicId": "science/topics/01",
+        "rationale": "Matches semiconductor manufacturing facilities to their states.",
+        "additionalIds": [
+          "syllabus:geography/indian-geography/industry-and-transport/industrial-location",
+          "syllabus:economy/current-affairs/sectoral-developments/industrial-developments"
+        ],
+        "tags": [
+          "Event-based"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "HCL-Foxconn Joint Venture India Chip Ltd. : Madhya Pradesh"
+      }
+    },
+    {
+      "printedQuestionNumber": 84,
+      "canonicalQuestionId": "cse-2026-gs-i-84",
+      "sourcePages": [
+        45
+      ],
+      "accountingAction": "reused",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "8757da62463b5292d0031f4c880c038d0ebc1448b84bb9226736ed398b50fa9f",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:current-affairs/science-technology-health/discoveries-and-innovation/technology-applications",
+        "previousPrimaryId": "syllabus:geography/physical-geography/rocks-and-minerals/minerals",
+        "previousAdditionalIds": [],
+        "projectedTopicId": "current-events/topics/12",
+        "rationale": "Tests local weather forecasting objectives and the organisation behind the model.",
+        "additionalIds": [],
+        "tags": [
+          "Event-based"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "1 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 85,
+      "canonicalQuestionId": "cse-2026-gs-i-85",
+      "sourcePages": [
+        45
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "72f26c75698227e93c38f993c77f0da3c72a755a5b656fe4b4b5c7ec52694c5f",
+        "optionsHash": "b8029a893e065d7d488cfe52a5de240767ccc38ba67573a579dd936afb5b3545"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:current-affairs/sports-culture-recognition/awards-and-honours/arts-recognition",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "current-events/topics/10",
+        "rationale": "Tests recent recognition of an Indian film and attribution of its director.",
+        "additionalIds": [],
+        "tags": [
+          "Event-based"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "1, 2 and 3"
+      }
+    },
+    {
+      "printedQuestionNumber": 86,
+      "canonicalQuestionId": "cse-2026-gs-i-86",
+      "sourcePages": [
+        47
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "2f684e30d036efa06915aac4e3a36225af9e8c01e1354b74589feb0c18163cc7",
+        "optionsHash": "f97e565f46ef18ef888cac6ddb9bf5b6e743054d729ed3803e08109bf09ca316"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:science-technology/computing-emerging-technologies/digital-foundations/blockchain-and-cryptocurrencies",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "science/topics/07",
+        "rationale": "Distinguishes access and record features of blockchain models.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "1, 2 and 4"
+      }
+    },
+    {
+      "printedQuestionNumber": 87,
+      "canonicalQuestionId": "cse-2026-gs-i-87",
+      "sourcePages": [
+        47
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "98b23551b5b715afd49309f590bf1282eb3781e65db4a387b4f224c581da8a99",
+        "optionsHash": "3bb51a244cf4e78f10c2d6b73e9b84f43fd2eca566846e1a5793434783907dc4"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:economy/economic-foundations/core-concepts/markets-and-competition",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "development/topics/11",
+        "rationale": "Identifies the supply and fulfilment structure of a digital commerce revenue model.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "Dropshipping Model"
+      }
+    },
+    {
+      "printedQuestionNumber": 88,
+      "canonicalQuestionId": "cse-2026-gs-i-88",
+      "sourcePages": [
+        47
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "da2f451abdbe77c47ebd7b854cfaa0427a97eb0aef523428dee562caddddfb8a",
+        "optionsHash": "d6551061fd0612c6e116418a81f758327efd7c730353a2e968e83e5fc9b02d30"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:economy/money-banking/financial-inclusion/access-and-objectives",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "development/topics/17",
+        "rationale": "Identifies the measures underlying the RBI Financial Inclusion Index.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Access, Usage, and Quality"
+      }
+    },
+    {
+      "printedQuestionNumber": 89,
+      "canonicalQuestionId": "cse-2026-gs-i-89",
+      "sourcePages": [
+        47
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "4aed6c4baaa2b8078a81969677315075433d32b1cdc3de1245abe2609e72f4b2",
+        "optionsHash": "179f25ab3cdcc2ac1bc3dd5297b2d8beb0fe883be077802137dd862978007359"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:economy/industry-services-infrastructure/industry-and-enterprise/competition",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "development/topics/11",
+        "rationale": "Tests the role of interoperability and competition in a digital commerce initiative.",
+        "additionalIds": [],
+        "tags": [
+          "Event-based"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "To break the dominance of large e-commerce platforms by enabling interoperability across networks"
+      }
+    },
+    {
+      "printedQuestionNumber": 90,
+      "canonicalQuestionId": "cse-2026-gs-i-90",
+      "sourcePages": [
+        47
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "d7b37773d209e4b382d69d66f7c3ec03f11198a5542e1fd7d409db23be4c78be",
+        "optionsHash": "0058131830621edef2e7e11314e692015ae356699e0a195bacdea47ad0207ddc"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:economy/money-banking/financial-inclusion/payments",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "development/topics/17",
+        "rationale": "Distinguishes retail payment settlement, record visibility and liabilities from digital currency.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "In both the cases (UPI and Digital Rupee), the liability lies with the users and their respective banks."
+      }
+    },
+    {
+      "printedQuestionNumber": 91,
+      "canonicalQuestionId": "cse-2026-gs-i-91",
+      "sourcePages": [
+        47
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "2a4078a047b08caa045c59d0a87ec3f5f5e7c8aa44915d5be6afed817a2bd98f",
+        "optionsHash": "4f8db012229109fd0ad7c303ec1ac7a889b37b364399b38fb7b9146e0fa0f0cd"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:economy/money-banking/financial-markets/digital-assets",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "science/topics/07",
+        "rationale": "Tests how real-world assets are represented and traded as digital tokens.",
+        "additionalIds": [
+          "syllabus:science-technology/computing-emerging-technologies/digital-foundations/blockchain-and-cryptocurrencies"
+        ],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "1, 2 and 3"
+      }
+    },
+    {
+      "printedQuestionNumber": 92,
+      "canonicalQuestionId": "cse-2026-gs-i-92",
+      "sourcePages": [
+        49
+      ],
+      "accountingAction": "reused",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "869b55070690908b75ea5f89cd02f4460216f8198f064f4ef6754c72765843c1",
+        "optionsHash": "d311ddab4845fb3b69b2bfc32caffbb5cdd794a1be200cbaf98eeb28d355e2c0"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:economy/money-banking/financial-markets/bonds-and-yields",
+        "previousPrimaryId": "syllabus:economy/money-banking/financial-markets/bonds-and-yields",
+        "previousAdditionalIds": [
+          "syllabus:economy/development/development-policy/sustainable-development"
+        ],
+        "projectedTopicId": "development/topics/18",
+        "rationale": "Classifies a bond by eligible uses of proceeds across environmental and social projects.",
+        "additionalIds": [
+          "syllabus:economy/development/development-policy/sustainable-development"
+        ],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Sustainability Bond"
+      }
+    },
+    {
+      "printedQuestionNumber": 93,
+      "canonicalQuestionId": "cse-2026-gs-i-93",
+      "sourcePages": [
+        49
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "971cb66b230896cc341488ea775f97139aa1e61279b500f1fa809a5a1ca9460c",
+        "optionsHash": "4269fe270a6aa39269b5289b2d8653fe7b2cb15a768f894dca4fcaa28e44946b"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:economy/money-banking/financial-inclusion/credit-access",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "development/topics/17",
+        "rationale": "Tests how an invoice-discounting market helps finance MSMEs.",
+        "additionalIds": [],
+        "tags": [
+          "Event-based"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "2 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 94,
+      "canonicalQuestionId": "cse-2026-gs-i-94",
+      "sourcePages": [
+        49
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "66038209be975d4939a89b35b7bf41ccaaf6bb1edd94fb97f66afb2f95095205",
+        "optionsHash": "d131e15caec9950e2fb1638f11ac0c7980f5d2dfc1c4665ad9fed835a70c00f6"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:economy/public-finance/budget-and-fiscal-policy/deficits",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "development/topics/05",
+        "rationale": "Identifies how deficit financing can displace private investment.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "A situation where Government borrowing leads to higher interest rates, which reduces private investment"
+      }
+    },
+    {
+      "printedQuestionNumber": 95,
+      "canonicalQuestionId": "cse-2026-gs-i-95",
+      "sourcePages": [
+        49
+      ],
+      "accountingAction": "reused",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "8ad6659016f1fe98946596febe8e5531194192a3f036888880599464b89d823d",
+        "optionsHash": "52b41e181cfa46593500483e0bc3331e6f8ab1109841326359ff5fcc49840f64"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:economy/industry-services-infrastructure/industry-and-enterprise/mining-policy-and-regulation",
+        "previousPrimaryId": "syllabus:science-technology/computing-emerging-technologies/emerging-technologies/advanced-materials",
+        "previousAdditionalIds": [
+          "syllabus:geography/world-geography/world-resources/mineral-belts",
+          "syllabus:current-affairs/economy-development/sectoral-developments/mineral-and-energy-trends",
+          "syllabus:economy/current-affairs/sectoral-developments/mineral-and-energy-trends"
+        ],
+        "projectedTopicId": "development/topics/11",
+        "rationale": "Tests critical-mineral applications, supply and India’s minerals policy.",
+        "additionalIds": [
+          "syllabus:geography/world-geography/world-resources/mineral-belts",
+          "syllabus:current-affairs/economy-development/sectoral-developments/mineral-and-energy-trends",
+          "syllabus:economy/current-affairs/sectoral-developments/mineral-and-energy-trends",
+          "syllabus:geography/indian-geography/mineral-and-energy-resources/metallic-minerals"
+        ],
+        "tags": [
+          "Event-based"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "1 and 3 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 96,
+      "canonicalQuestionId": "cse-2026-gs-i-96",
+      "sourcePages": [
+        49
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "c5b23bd4eb828b0c4be50d194b00a827984b18bae877e307383c66319d3ecf0b",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:economy/money-banking/financial-inclusion/insurance",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "development/topics/17",
+        "rationale": "Distinguishes aircraft hull insurance coverage from carrier liability.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Both 1 and 2"
+      }
+    },
+    {
+      "printedQuestionNumber": 97,
+      "canonicalQuestionId": "cse-2026-gs-i-97",
+      "sourcePages": [
+        51
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "782af769804b2c5fc244861b8f4be73d86f12328525ba3598bd350df0b33416c",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:economy/money-banking/financial-inclusion/credit-access",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "development/topics/17",
+        "rationale": "Tests the financing function and practical characteristics of crowdfunding.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Both 1 and 2"
+      }
+    },
+    {
+      "printedQuestionNumber": 98,
+      "canonicalQuestionId": "cse-2026-gs-i-98",
+      "sourcePages": [
+        51
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "439afcb3dd5ece79f183abe620f2286ef652658ca83badd3d25b596d38cd187f",
+        "optionsHash": "cfa5026e578d5629a006b66c364d80b11309c6aad8c206f88f9c065e1f45e085"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:economy/money-banking/financial-markets/financial-regulators",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "development/topics/06",
+        "rationale": "Matches financial policy committees to mandates and institutions.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "2 and 4"
+      }
+    },
+    {
+      "printedQuestionNumber": 99,
+      "canonicalQuestionId": "cse-2026-gs-i-99",
+      "sourcePages": [
+        51
+      ],
+      "accountingAction": "new",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "c7ff3dc111309749715b07072c0c1b5ee35cc5ecccb0e2af287188a90c437e7f",
+        "optionsHash": "fccea57d8260384ef7ba85541fb590d6823257749ee80cfd0fe6a209eaef7945"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:economy/money-banking/banking-system/nbfcs",
+        "previousPrimaryId": null,
+        "previousAdditionalIds": [],
+        "projectedTopicId": "development/topics/06",
+        "rationale": "Tests the powers and safeguards applicable to non-banking financial companies.",
+        "additionalIds": [],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "1 and 4"
+      }
+    },
+    {
+      "printedQuestionNumber": 100,
+      "canonicalQuestionId": "cse-2026-gs-i-100",
+      "sourcePages": [
+        51
+      ],
+      "accountingAction": "reused",
+      "disposition": "official-provisional",
+      "reproduction": {
+        "sourceTextHash": "5b7b9b2c474dbec858c552891bfd8011a7c13ab5d3f06231d1bc1d45828d3ab4",
+        "optionsHash": "735575e02e3b98cfea721e7a1fa97617e14fa637f9b87eef08a568acb7fe4519"
+      },
+      "classification": {
+        "status": "reviewed",
+        "primaryId": "syllabus:social-development/poverty-inclusion/poverty-and-inequality/multidimensional-poverty",
+        "previousPrimaryId": "syllabus:social-development/poverty-inclusion/poverty-and-inequality/multidimensional-poverty",
+        "previousAdditionalIds": [
+          "syllabus:current-affairs/economy-development/economic-reports-and-indices/indicators-and-methodology",
+          "syllabus:economy/current-affairs/economic-reports-and-indices/indicators-and-methodology"
+        ],
+        "projectedTopicId": "development/topics/08",
+        "rationale": "Tests calculation and indicator coverage in multidimensional poverty indexes.",
+        "additionalIds": [
+          "syllabus:current-affairs/economy-development/economic-reports-and-indices/indicators-and-methodology",
+          "syllabus:economy/current-affairs/economic-reports-and-indices/indicators-and-methodology"
+        ],
+        "tags": [
+          "Static"
+        ]
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "1 and 2 only"
+      }
+    }
+  ]
+}

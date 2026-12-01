@@ -3,6 +3,25 @@ import test from "node:test";
 import { formatPracticePrompt, formatPracticeText } from "../lib/practice-prompt.ts";
 import fs from 'node:fs';
 
+test("restores reviewed four-column source tables and keeps the instruction after the rows", () => {
+  const lines = [
+    "Consider the following details:",
+    "No. | Committee | Scope | Institution",
+    "1. | First | Lending | Central bank",
+    "2. | Second | Insurance | Regulator",
+    "Which of the above rows is correctly matched?",
+  ];
+  assert.deepEqual(formatPracticePrompt(lines), [
+    {kind: "text", text: lines[0]},
+    {kind: "data-table", headings: ["No.", "Committee", "Scope", "Institution"], rows: [
+      ["1.", "First", "Lending", "Central bank"],
+      ["2.", "Second", "Insurance", "Regulator"],
+    ]},
+    {kind: "text", text: lines[4]},
+  ]);
+  assert.ok(!formatPracticePrompt(lines.toSpliced(3, 1, "2. | Second | Insurance")).some(block => block.kind === "data-table"));
+});
+
 test("reflows printed-column wraps within a stem and a numbered statement", () => {
   const lines = [
     'With reference to "Coriolis force”, which of the',

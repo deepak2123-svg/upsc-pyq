@@ -1,10 +1,12 @@
 'use client';
 
-import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import Link from 'next/link';
+import { useMemo, useState, type CSSProperties } from 'react';
 import { useRouter } from 'next/navigation';
 import { createLocalAttempt } from '../../lib/practice-store';
 import type { PaperPracticeRow } from '../../lib/paper-practice-catalog';
 import type { PracticeSnapshot } from '../../lib/practice-types';
+import { useHydrated } from '../../lib/use-hydrated';
 
 type DisplayRow = PaperPracticeRow & { attempt: string; paper: string };
 
@@ -21,9 +23,8 @@ export function PaperPracticeWorkspace({ rows, years }: { rows: PaperPracticeRow
   const [selected, setSelected] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const [ready, setReady] = useState(false);
+  const ready = useHydrated();
   const displayYears = useMemo(() => [...years].sort((a, b) => b - a), [years]);
-  useEffect(() => setReady(true), []);
 
   const groups = useMemo(() => {
     const result: Array<{ exam: string; color: string; attempts: Array<{ attempt: string; rows: DisplayRow[] }> }> = [];
@@ -58,10 +59,12 @@ export function PaperPracticeWorkspace({ rows, years }: { rows: PaperPracticeRow
   const selectedPapers = selected.flatMap(key => {
     const year = Number(key.split(':').at(-1));
     const row = rows.map(displayRow).find(item => key === `${item.id}:${year}`);
-    return row ? [{ key, year, row, count: row.counts[year] || 0 }] : [];
+    return row ? [{ key, year, row, count: row.counts[year] || 0, coverage: row.coverage?.[year] }] : [];
   }).sort((a, b) => b.year - a.year || a.row.exam.localeCompare(b.row.exam) || a.row.paper.localeCompare(b.row.paper));
   const expectedQuestions = (row: DisplayRow) => row.exam === 'NDA' ? (/mathemat/i.test(row.paper) ? 120 : 150) : row.exam === 'CDS' ? (/mathemat/i.test(row.paper) ? 100 : 120) : row.exam === 'CAPF' ? 125 : 100;
-  const dropped = selectedPapers[0] ? Math.max(0, expectedQuestions(selectedPapers[0].row) - selectedPapers[0].count) : 0;
+  const selectedPaper = selectedPapers[0];
+  const coverage = selectedPaper?.coverage;
+  const dropped = coverage ? (coverage.withdrawn?.length ?? 0) : selectedPaper ? Math.max(0, expectedQuestions(selectedPaper.row) - selectedPaper.count) : 0;
 
   return <main className="pyq-page paper-practice-page">
     <div className="paper-practice-layout"><section className="source-year-matrix paper-year-matrix" aria-labelledby="paper-grid-title">
@@ -83,6 +86,6 @@ export function PaperPracticeWorkspace({ rows, years }: { rows: PaperPracticeRow
         </div>
       </div>
     </section>
-    <aside className="paper-selection-bar" aria-label="Selected paper"><header className="paper-cart-heading"><h2>Practice paper</h2>{selected.length ? <button type="button" disabled={loading} onClick={() => setSelected([])}>Clear</button> : null}</header><div className="paper-cart-body"><strong>{selected.length ? 'Selected paper' : 'No paper selected'}</strong>{selectedPapers.length ? <ul className="paper-cart-items">{selectedPapers.map(item => <li key={item.key} style={{'--exam-color':item.row.color} as CSSProperties}><i aria-hidden="true"/><div><strong>{item.row.exam} {item.year}{item.row.attempt !== '—' ? ` · Attempt ${item.row.attempt}` : ''}</strong><span>{item.row.paper} · {item.count.toLocaleString('en-IN')} MCQs</span></div><button type="button" disabled={loading} aria-label={`Remove ${item.row.exam} ${item.year} ${item.row.attempt !== '—' ? `Attempt ${item.row.attempt} ` : ''}${item.row.paper}`} onClick={() => toggle(item.key)}>Remove</button></li>)}</ul>:<span>Select one paper-year cell from the table.</span>}{selected.length ? <p className={`paper-cart-availability ${dropped ? 'has-dropped' : ''}`}>{dropped ? <><strong>{dropped} {dropped === 1 ? 'question is' : 'questions are'} dropped</strong><span>This practice will contain the {total.toLocaleString('en-IN')} currently available questions.</span></> : <><strong>Complete paper available</strong><span>All {total.toLocaleString('en-IN')} questions are included.</span></>}</p> : null}</div><footer className="paper-cart-footer"><div><strong>{total.toLocaleString('en-IN')}</strong><span>questions in this practice</span></div><button disabled={!ready || !selected.length || loading} onClick={() => void start()}>{loading ? 'Preparing…' : 'Start selected paper →'}</button></footer>{error ? <p role="alert">{error}</p> : null}</aside></div>
+    <aside className="paper-selection-bar" aria-label="Selected paper"><header className="paper-cart-heading"><h2>Practice paper</h2>{selected.length ? <button type="button" disabled={loading} onClick={() => setSelected([])}>Clear</button> : null}</header><div className="paper-cart-body"><strong>{selected.length ? 'Selected paper' : 'No paper selected'}</strong>{selectedPapers.length ? <ul className="paper-cart-items">{selectedPapers.map(item => <li key={item.key} style={{'--exam-color':item.row.color} as CSSProperties}><i aria-hidden="true"/><div><strong>{item.row.exam} {item.year}{item.row.attempt !== '—' ? ` · Attempt ${item.row.attempt}` : ''}</strong><span>{item.row.paper} · {item.count.toLocaleString('en-IN')} MCQs</span></div><button type="button" disabled={loading} aria-label={`Remove ${item.row.exam} ${item.year} ${item.row.attempt !== '—' ? `Attempt ${item.row.attempt} ` : ''}${item.row.paper}`} onClick={() => toggle(item.key)}>Remove</button></li>)}</ul>:<span>Select one paper-year cell from the table.</span>}{selected.length ? <p className={`paper-cart-availability ${dropped ? 'has-dropped' : ''}`}>{coverage ? <><strong>{coverage.available} available / {coverage.printed} printed</strong><span>{coverage.withdrawn?.length ? `UPSC dropped Q${coverage.withdrawn.join(', Q')}.` : coverage.available < coverage.printed ? 'This release covers part of the source paper.' : 'Complete paper available.'}</span>{coverage.detailsPath && <Link href={coverage.detailsPath}>Paper details and answer key</Link>}</> : dropped ? <><strong>{dropped} {dropped === 1 ? 'question is' : 'questions are'} dropped</strong><span>This practice will contain the {total.toLocaleString('en-IN')} currently available questions.</span></> : <><strong>Complete paper available</strong><span>All {total.toLocaleString('en-IN')} questions are included.</span></>}</p> : null}</div><footer className="paper-cart-footer"><div><strong>{total.toLocaleString('en-IN')}</strong><span>questions in this practice</span></div><button disabled={!ready || !selected.length || loading} onClick={() => void start()}>{loading ? 'Preparing…' : 'Start selected paper →'}</button></footer>{error ? <p role="alert">{error}</p> : null}</aside></div>
   </main>;
 }

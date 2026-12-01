@@ -86,6 +86,8 @@ export type PracticeQuestion = {
   figure?: { src: string; alt: string };
 };
 
+export type PracticeSourceExclusion = { exam: PyqExam; year: number; paper: string; questionNumber: number; reason: string };
+
 export type PracticeSnapshot = {
   id: string;
   contentVersion: string;
@@ -93,6 +95,7 @@ export type PracticeSnapshot = {
   recipe: PracticeRecipe;
   questions: PracticeQuestion[];
   matchingCount?: number;
+  sourceExclusions?: PracticeSourceExclusion[];
   topicAllocations?: CustomPracticeAllocation[];
 };
 

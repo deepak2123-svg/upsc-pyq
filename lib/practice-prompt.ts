@@ -3,6 +3,7 @@ export type PracticePromptBlock =
   | { kind: "statement"; marker: string; text: string }
   | { kind: "error-line"; segments: { marker: string; text: string }[] }
   | { kind: "word-order"; segments: { marker: string; text: string }[] }
+  | { kind: "data-table"; headings: string[]; rows: string[][] }
   | { kind: "pair-table"; leftTitle: string; rightTitle: string; rows: { marker: string; left: string; right: string }[] }
   | {
     kind: "match-table";
@@ -357,6 +358,23 @@ function pairedRowBlocks(lines: string[]): PracticePromptBlock[] | null {
   return null;
 }
 
+/** Recover the contiguous grid in a reviewed pipe-delimited transcription. */
+function dataTableBlocks(lines: string[]): PracticePromptBlock[] | null {
+  const separator = /\s+\|\s+/;
+  const start = lines.findIndex(line => line.split(separator).length >= 3);
+  if (start < 0) return null;
+  let end = start;
+  while (lines[end] && separator.test(lines[end])) end++;
+  if (end === start + 1) return null;
+  const [headings, ...rows] = lines.slice(start, end).map(line => line.split(separator).map(cell => cell.trim()));
+  if (headings.some(cell => !cell) || rows.some(row => row.length !== headings.length || row.some(cell => !cell))) return null;
+  return [
+    ...lines.slice(0, start).map(text => ({ kind: 'text' as const, text })),
+    { kind: 'data-table', headings, rows },
+    ...lines.slice(end).map(text => ({ kind: 'text' as const, text })),
+  ];
+}
+
 /**
  * Reflows printed-column continuations and restores paper-style statement lines.
  * An unlabelled number becomes a marker only in a sequence starting at 1.
@@ -364,6 +382,8 @@ function pairedRowBlocks(lines: string[]): PracticePromptBlock[] | null {
 export function formatPracticePrompt(lines: string[],meta?:{options?:Record<string,string>}): PracticePromptBlock[] {
   const sourceLines = lines.map((line) => formatPracticeText(line).trim());
   const cleanLines = sourceLines.filter(Boolean);
+  const dataTable = dataTableBlocks(cleanLines);
+  if (dataTable) return dataTable;
   const optionErrorLine=optionErrorLineBlocks(cleanLines,meta?.options);
   if(optionErrorLine)return optionErrorLine;
   const errorLine = errorLineBlock(cleanLines);

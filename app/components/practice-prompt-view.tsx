@@ -29,6 +29,15 @@ export function PracticePromptView({ blocks, className, figure, underlined, inte
       if (block.kind === "text") return <p key={index}><PromptText value={block.text} underlined={underlined} interactive={interactive}/></p>;
       if (block.kind === "error-line") return <div className="paper-error-line" key={index}>{block.segments.map(segment=><span className="paper-error-segment" key={segment.marker}><span><PromptText value={segment.text} underlined={underlined} interactive={interactive}/></span><b>{segment.marker}</b></span>)}</div>;
       if (block.kind === "word-order") return <div className="paper-word-order" key={index}>{block.segments.map(segment=><span className="paper-word-order-segment" key={segment.marker}><span><PromptText value={segment.text} interactive={interactive}/></span><b>({segment.marker})</b></span>)}</div>;
+      if (block.kind === "data-table") return <PromptTable interactive={interactive} label="Question table" key={index}>
+        <table className="matching-list-table question-data-table">
+          <caption>Question table</caption>
+          <thead><tr>{block.headings.map((heading, column) => <th scope="col" key={column}><PromptText value={heading} underlined={underlined} interactive={interactive}/></th>)}</tr></thead>
+          <tbody>{block.rows.map((row, rowIndex) => <tr key={rowIndex}>{row.map((cell, column) =>
+            <td key={column}><PromptText value={cell} underlined={underlined} interactive={interactive}/></td>
+          )}</tr>)}</tbody>
+        </table>
+      </PromptTable>;
       if (block.kind === "pair-table") return <PromptTable interactive={interactive} label="Pairs to assess" key={index}>
         <table className="matching-list-table paired-row-table">
           <caption>Pairs to assess</caption>

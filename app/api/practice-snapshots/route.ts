@@ -8,7 +8,7 @@ import { isPreparationExam } from '../../../lib/preparation-exams';
 import { allocateCustomPractice, CUSTOM_PRACTICE_MAX_QUESTIONS, customPracticePool, customPracticeViews } from "../../../lib/custom-practice";
 import { buildSelectionIndex } from "../../../lib/practice-selection";
 import { PYQ_EXAMS, getExamQuestions, getLegacyQuestionPath, getSubjectPracticeInventory, isPyqExam, pyqQuestions, type PracticeInventoryNode, type PyqExam, type PyqQuestion } from "../../../lib/pyq-catalog";
-import {isPaperPracticeKey,resolvePaperKeys} from '../../../lib/paper-practice-catalog';
+import {isPaperPracticeKey,paperSourceExclusions,resolvePaperKeys} from '../../../lib/paper-practice-catalog';
 import type { CustomPracticeAllocation, CustomPracticeQuota, PracticeFrozenScope, PracticePathSelection, PracticeQuestion, PracticeRecipe, PracticeRecipeV2, PracticeRecipeV5, PracticeRecipeV6, PracticeSnapshot } from "../../../lib/practice-types";
 
 function seededShuffle<T>(items: T[], seed: string) {
@@ -371,6 +371,7 @@ export async function POST(request: Request) {
       } : undefined,
     };
   });
-  const snapshot: PracticeSnapshot = { id, contentVersion: "pyq-2026-10-physical-v1.2", createdAt: new Date().toISOString(), recipe, matchingCount, questions, ...(topicAllocations ? { topicAllocations } : {}) };
+  const sourceExclusions = 'version' in recipe && recipe.version === 5 ? paperSourceExclusions(recipe.paperKeys) : [];
+  const snapshot: PracticeSnapshot = { id, contentVersion: "pyq-2026-10-physical-v1.2", createdAt: new Date().toISOString(), recipe, matchingCount, questions, ...(sourceExclusions.length ? {sourceExclusions} : {}), ...(topicAllocations ? { topicAllocations } : {}) };
   return NextResponse.json(snapshot, { status: 201 });
 }

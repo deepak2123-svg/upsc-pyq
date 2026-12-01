@@ -2,6 +2,8 @@ import {combinedQuestions} from './combined-question-bank';
 import {getPreparationInventory} from './preparation-catalog';
 import {PREPARATION_EXAMS,type PreparationExam} from './preparation-exams';
 import {questionEligible} from './question-review';
+import { getQuestionPath, type PyqQuestion } from './pyq-catalog';
+import { csePaperName } from './cse-paper';
 import type {PyqExam} from './pyq-exams';
 
 export type TrendQuestion={exam:PyqExam;paper:string;branch:string;component:string;subcomponent:string;term:string;year:number;subject:string;topic:string;subtopic:string;taxonomyId?:string|null;count:number};
@@ -9,6 +11,8 @@ type ThematicPlacement={paper:string;branch:string;component:string;subcomponent
 
 function thematicPlacements(){
  const placements=new Map<string,ThematicPlacement>();
+ const csePrimary=new Map(combinedQuestions.filter(question=>question.exam==='CSE')
+  .map(question=>[question.id,getQuestionPath(question as PyqQuestion)?.subtopicId]));
  for(const exam of PREPARATION_EXAMS){
   const inventory=getPreparationInventory(exam),nodes=new Map(inventory.nodes.map(node=>[node.id,node]));
   const subjects=new Map(inventory.subjects.map(subject=>[subject.id,subject.label]));
@@ -22,7 +26,11 @@ function thematicPlacements(){
    const component=singleSubject?(path[0]?.label||leaf.label):(subjects.get(leaf.subjectId)||leaf.label);
    const subcomponent=singleSubject?(path[1]?.label||path[0]?.label||leaf.label):(path[0]?.label||leaf.label);
    const placement={paper:view.paper,branch:exam==='NDA'&&view.paper==='GAT'?view.label:'All',component,subcomponent};
-   for(const questionId of leaf.questionIdsByExam?.[exam]||[])if(!placements.has(`${exam}:${questionId}`))placements.set(`${exam}:${questionId}`,placement);
+   for(const questionId of leaf.questionIdsByExam?.[exam]||[]){
+    const key=`${exam}:${questionId}`;
+    const primary=exam==='CSE'?csePrimary.get(questionId):undefined;
+    if(!placements.has(key)||(primary&&(leaf.id===primary||leaf.id.endsWith('/'+primary))))placements.set(key,placement);
+   }
   }
  }
  return placements;
@@ -40,7 +48,7 @@ function paperOf(question:{exam:string;paper:string;subject:string}){
   if(/math/i.test(question.subject))return 'Elementary Mathematics';
   return 'General Knowledge';
  }
- if(question.exam==='CSE')return 'GS Paper I';
+ if(question.exam==='CSE')return csePaperName(question.paper);
  return 'Paper I';
 }
 function branchOf(question:{exam:string;subject:string}){

@@ -1,4 +1,5 @@
 "use client";
+import {csePaperName} from "../../lib/cse-paper";
 import {feedbackAnswerLabel,feedbackAcceptsOption} from '../../lib/answer-options';
 
 import Link from "next/link";
@@ -96,7 +97,7 @@ function officialPaperTitle(questions: PracticeQuestion[]) {
     return `CDS ${first.paper} · ${paperName} · ${first.year}`;
   }
   if (first.exam === "CAPF") return `CAPF · Paper ${first.paper} · ${first.year}`;
-  return `CSE · General Studies · ${first.year}`;
+  return `CSE · ${csePaperName(first.paper)} · ${first.year}`;
 }
 
 function isOfficialPaperSession(attempt: LocalAttempt) {

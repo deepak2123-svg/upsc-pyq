@@ -72,6 +72,8 @@
 .matching-list-table tbody tr:last-child td { border-bottom: 0; }
 .matching-list-table td > b { display: inline-block; width: 27px; color: #2757d3; font-weight: 650; font-variant-numeric: tabular-nums; vertical-align: top; }
 .matching-list-table td > span { display: inline; }
+.question-data-table th { width: auto; }
+.question-data-table th, .question-data-table td { overflow-wrap: anywhere; }
 .question-figure { width: min(100%, 330px); margin: 18px auto 8px; }
 .question-figure img { display: block; width: 100%; height: auto; border: 1px solid #d2d9e3; background: #fff; }
 .question-figure:has(img[src="/figures/nda-2026-i/q73.png"]) { width: min(100%, 600px); }
@@ -408,6 +410,8 @@
 .print-question-prompt .matching-list-table th, .print-question-prompt .matching-list-table td { padding: 5px 7px; }
 .print-question-prompt .matching-list-table th small { font-size: 7px; }
 .print-question-prompt .matching-list-table td > b { width: 20px; color: inherit; }
+.print-question-prompt .question-data-table th, .print-question-prompt .question-data-table td { padding: 3px 4px; }
+.print-question-prompt .question-data-table tr { break-inside: avoid; }
 .print-question-prompt .question-figure { width: min(70%, 42mm); margin: 2mm auto 1.5mm; break-inside: avoid; page-break-inside: avoid; }
 .print-question-prompt .question-figure img { border: .25pt solid #8d96a3; }
 .print-question-prompt .question-figure:has(img[src="/figures/nda-2026-i/q73.png"]) { width: min(100%, 80mm); }

@@ -21,17 +21,29 @@ export function PrintPaperClient({ id }: { id: string }) {
   const [assetsReadyFor, setAssetsReadyFor] = useState<string | null>(null);
 
   useEffect(() => {
-    try {
-      const raw = window.sessionStorage.getItem(`upsc-pyq-print:${id}`);
-      const parsed = raw ? JSON.parse(raw) as PrintPayload : null;
-      if (!parsed?.snapshot || parsed.snapshot.id !== id || !Array.isArray(parsed.snapshot.questions)) throw new Error("This printable paper is no longer available. Return to the builder and export it again.");
-      setPayload(parsed);
-      if (parsed.includeAnswerKey) {
-        void fetch("/api/practice/grade", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ questionIds: parsed.snapshot.questions.map((question) => question.id), answers: {}, contentRevisions: Object.fromEntries(parsed.snapshot.questions.map(question => [question.id, question.contentRevision ?? 0])) }) })
-          .then(async (response) => { const result = await response.json(); if (!response.ok || !result.feedback) throw new Error(result.error || "The answer key could not be prepared."); setFeedback(result.feedback); })
-          .catch((reason) => setError(reason instanceof Error ? reason.message : "The answer key could not be prepared."));
+    const controller = new AbortController();
+    async function loadPaper() {
+      await Promise.resolve();
+      if (controller.signal.aborted) return;
+      try {
+        const raw = window.sessionStorage.getItem(`upsc-pyq-print:${id}`);
+        const parsed = raw ? JSON.parse(raw) as PrintPayload : null;
+        if (!parsed?.snapshot || parsed.snapshot.id !== id || !Array.isArray(parsed.snapshot.questions)) throw new Error("This printable paper is no longer available. Return to the builder and export it again.");
+        setPayload(parsed);
+        if (parsed.includeAnswerKey) {
+          const response = await fetch("/api/practice/grade", { signal: controller.signal, method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ questionIds: parsed.snapshot.questions.map((question) => question.id), answers: {}, contentRevisions: Object.fromEntries(parsed.snapshot.questions.map(question => [question.id, question.contentRevision ?? 0])) }) });
+          const result = await response.json();
+          if (!response.ok || !result.feedback) throw new Error(result.error || "The answer key could not be prepared.");
+          if (!controller.signal.aborted) setFeedback(result.feedback);
+        }
+      } catch (reason) {
+        if (controller.signal.aborted) return;
+        setError(reason instanceof Error ? reason.message : "This printable paper could not be opened.");
+        setPayload(previous => previous ?? null);
       }
-    } catch (reason) { setPayload(null); setError(reason instanceof Error ? reason.message : "This printable paper could not be opened."); }
+    }
+    void loadPaper();
+    return () => controller.abort();
   }, [id]);
 
   const keyReady = Boolean(payload && (!payload.includeAnswerKey || payload.snapshot.questions.every((question) => feedback[question.id])));
@@ -60,6 +72,7 @@ export function PrintPaperClient({ id }: { id: string }) {
   if (payload === undefined) return <main className="print-paper-status">Preparing your paper…</main>;
   if (!payload) return <main className="print-paper-status"><h1>Paper unavailable</h1><p>{error}</p></main>;
   const { snapshot, includeAnswerKey } = payload;
+  const singlePaper = 'version' in snapshot.recipe && snapshot.recipe.version === 5 && snapshot.recipe.paperKeys.length === 1;
   const printReady = keyReady && assetsReadyFor === snapshot.id && !error;
   const duration = isPracticeRecipeV3(snapshot.recipe) ? snapshot.recipe.durationMinutes : null;
   const subjects = [...new Set(snapshot.questions.map((question) => question.subject))].join(" + ");
@@ -81,7 +94,7 @@ export function PrintPaperClient({ id }: { id: string }) {
       <div className="print-title-row"><h1>{payload.paperTitle || 'Previous-Year Questions'}</h1></div>
       <table className="print-paper-summary" aria-label="Paper summary"><thead><tr><th>Syllabus</th><th>MCQs</th>{PYQ_EXAMS.map((exam) => <th key={exam}>{exam}</th>)}<th>Time</th></tr></thead><tbody><tr><td><strong>{primaryCoverage || subjects || "Selected syllabus"}</strong>{!payload.paperTitle && coverage.subparts.length ? <small>{coverage.subparts.join(" · ")}</small> : null}</td><td>{snapshot.questions.length}</td>{PYQ_EXAMS.map((exam) => <td key={exam}>{examCounts[exam] || "—"}</td>)}<td>{duration ? `${duration} min` : "Untimed"}</td></tr></tbody></table>
     </header>
-    <ol className="print-question-list">{snapshot.questions.map((question, index) => <li key={question.id} className={`print-question ${question.figure ? "has-figure" : ""}`} data-question-id={question.id}><div className="print-question-meta"><strong>Question {index + 1}</strong><span>{question.exam} {question.year} · {question.paper} · Q{question.questionNumber}</span></div><PracticePromptView blocks={formatPracticePrompt(printedPrompts.get(question.id)??question.promptLines,{options:question.options})} className="print-question-prompt" figure={question.figure} underlined={question.underlined} /><div className="print-option-list">{Object.entries(question.options).map(([key, option]) => <div key={key} data-option-key={key}><b>{key}.</b><span><MathText value={formatPracticeText(option)}/></span></div>)}</div></li>)}</ol>
-    {includeAnswerKey ? <section className="print-answer-key"><h2>Answer key</h2>{snapshot.questions.some(q=>q.answerKeyStatus==='reasoned-verified') ? <p>‡ Independently verified from primary sources; no matching official key recovered.</p> : null}{snapshot.questions.some(q=>q.answerKeyStatus==='official-provisional') ? <p>† Official provisional key; subject to revision.</p> : null}{Object.values(feedback).some(item => item.disposition === 'excluded') && <p>Excluded questions do not count towards the score.</p>}{error ? <p>{error}</p> : <table><thead><tr><th>Q.</th><th>Ans.</th><th>Original source</th><th>Q.</th><th>Ans.</th><th>Original source</th></tr></thead><tbody>{answerKeyColumns[0].map((left, row) => { const right = answerKeyColumns[1][row]; return <tr key={left.id}><td>{row + 1}</td><td>{keyLabel(feedback[left.id],left.answerKeyStatus==='official-provisional',left.answerKeyStatus==='reasoned-verified')}</td><td>{left.exam} {left.year} · {left.paper} · Q{left.questionNumber}</td>{right ? <><td>{answerKeySplit + row + 1}</td><td>{keyLabel(feedback[right.id],right.answerKeyStatus==='official-provisional',right.answerKeyStatus==='reasoned-verified')}</td><td>{right.exam} {right.year} · {right.paper} · Q{right.questionNumber}</td></> : <td colSpan={3} />}</tr>; })}</tbody></table>}</section> : null}
+    <ol className="print-question-list">{snapshot.questions.map((question, index) => <li key={question.id} className={`print-question ${question.figure ? "has-figure" : ""}`} data-question-id={question.id}><div className="print-question-meta"><strong>Question {singlePaper ? question.questionNumber : index + 1}</strong><span>{question.exam} {question.year} · {question.paper} · Q{question.questionNumber}</span></div><PracticePromptView blocks={formatPracticePrompt(printedPrompts.get(question.id)??question.promptLines,{options:question.options})} className="print-question-prompt" figure={question.figure} underlined={question.underlined} /><div className="print-option-list">{Object.entries(question.options).map(([key, option]) => <div key={key} data-option-key={key}><b>{key}.</b><span><MathText value={formatPracticeText(option)}/></span></div>)}</div></li>)}</ol>
+    {includeAnswerKey ? <section className="print-answer-key"><h2>Answer key</h2>{snapshot.sourceExclusions?.map(item => <p key={`${item.exam}-${item.year}-${item.paper}-${item.questionNumber}`}>{item.exam} {item.year} · {item.paper} · Q{item.questionNumber} · {item.reason}</p>)}{snapshot.questions.some(q=>q.answerKeyStatus==='reasoned-verified') ? <p>‡ Independently verified from primary sources; no matching official key recovered.</p> : null}{snapshot.questions.some(q=>q.answerKeyStatus==='official-provisional') ? <p>† Official provisional key; subject to revision.</p> : null}{Object.values(feedback).some(item => item.disposition === 'excluded') && <p>Excluded questions do not count towards the score.</p>}{error ? <p>{error}</p> : <table><thead><tr><th>Q.</th><th>Ans.</th><th>Original source</th><th>Q.</th><th>Ans.</th><th>Original source</th></tr></thead><tbody>{answerKeyColumns[0].map((left, row) => { const right = answerKeyColumns[1][row]; return <tr key={left.id}><td>{singlePaper ? left.questionNumber : row + 1}</td><td>{keyLabel(feedback[left.id],left.answerKeyStatus==='official-provisional',left.answerKeyStatus==='reasoned-verified')}</td><td>{left.exam} {left.year} · {left.paper} · Q{left.questionNumber}</td>{right ? <><td>{singlePaper ? right.questionNumber : answerKeySplit + row + 1}</td><td>{keyLabel(feedback[right.id],right.answerKeyStatus==='official-provisional',right.answerKeyStatus==='reasoned-verified')}</td><td>{right.exam} {right.year} · {right.paper} · Q{right.questionNumber}</td></> : <td colSpan={3} />}</tr>; })}</tbody></table>}</section> : null}
   </main>;
 }

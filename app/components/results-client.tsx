@@ -1,4 +1,5 @@
 "use client";
+import {isCseCsat} from '../../lib/cse-paper';
 import {feedbackAnswerLabel,feedbackAcceptsOption} from '../../lib/answer-options';
 
 import Link from "next/link";
@@ -36,6 +37,7 @@ function accuracy(value: Performance) { return value.answered ? `${Math.round(va
 function markingRule(question: PracticeQuestion) {
   if (question.exam === "NDA") return question.subject === "Mathematics" ? { positive: 2.5, negative: 2.5 / 3 } : { positive: 4, negative: 4 / 3 };
   if (question.exam === "CDS") return /mathematics/i.test(question.subject) ? { positive: 100 / 120, negative: 100 / 360 } : { positive: 1, negative: 1 / 3 };
+  if (isCseCsat(question)) return { positive: 2.5, negative: question.year === 2013 && question.questionNumber >= 75 ? 0 : 2.5 / 3 };
   return { positive: 2, negative: 2 / 3 };
 }
 function questionMarks(attempt: LocalAttempt, question: PracticeQuestion) {
@@ -80,9 +82,15 @@ export function ResultsClient({ id }: { id: string }) {
   useEffect(() => {
     if (!attempt || status !== "completed" || ready) return;
     let active = true;
-    setGrading(true);
-    setError("");
-    void requestAnswerFeedback(attempt).then(async (feedback) => {
+    async function grade(saved: LocalAttempt) {
+      await Promise.resolve();
+      if (!active) return;
+      setGrading(true);
+      setError("");
+      return requestAnswerFeedback(saved);
+    }
+    void grade(attempt).then(async (feedback) => {
+      if (!feedback) return;
       if (!active) return;
       const next = { ...attempt, feedback };
       try { await putAttempt(next); }
@@ -131,6 +139,9 @@ export function ResultsClient({ id }: { id: string }) {
   const recipe = attempt.snapshot.recipe;
   const customMix = "version" in recipe && recipe.version === 6 ? recipe : null;
   const score = ready ? attempt.snapshot.questions.reduce((total, question) => total + questionMarks(attempt, question), 0) : 0;
+  const completeCsat = attempt.snapshot.recipe && 'version' in attempt.snapshot.recipe && attempt.snapshot.recipe.version === 5
+    && attempt.snapshot.recipe.paperKeys.length === 1 && attempt.snapshot.questions.length === 80
+    && attempt.snapshot.questions.every(question => isCseCsat(question) && question.year >= 2015);
   const maximumScore = attempt.snapshot.questions.reduce((total, question) => questionExclusion(question.id, question.contentRevision ?? 0) ? total : total + markingRule(question).positive, 0);
   return (
     <main className="results-page pyq-page exam-results">
@@ -141,6 +152,8 @@ export function ResultsClient({ id }: { id: string }) {
         <div className="result-numbers"><div><strong>{stats.total.total}</strong><span>Scored questions</span></div><div><strong>{stats.total.answered}</strong><span>Answered</span></div><div><strong>{ready ? stats.total.correct : "—"}</strong><span>Correct</span></div><div><strong>{ready ? stats.total.incorrect : "—"}</strong><span>Incorrect</span></div><div><strong>{stats.total.unattempted}</strong><span>Unattempted</span></div><div><strong>{ready ? accuracy(stats.total) : "—"}</strong><span>Accuracy</span></div></div>
         <p className="result-score-note">Marks use the official positive and negative-marking rule for each question’s source paper. Unattempted and excluded questions receive 0.</p>
         {attempt.snapshot.questions.map((q,index)=>questionCorrectionNotice(q)?<p className="result-score-note" key={q.id}>Saved Q{index+1}: {questionCorrectionNotice(q)}</p>:null)}
+        {completeCsat && ready && <p className="result-score-note">CSAT benchmark 66 / 200 · {score >= 66 ? 'met' : 'below benchmark'}</p>}
+        {attempt.snapshot.sourceExclusions?.map(item => <p key={`${item.exam}-${item.year}-${item.paper}-${item.questionNumber}`} className="result-score-note">Source Q{item.questionNumber} · {item.reason}</p>)}
         {stats.total.excluded > 0 && <p role="status">{stats.total.excluded} question{stats.total.excluded === 1 ? '' : 's'} excluded from score. Totals above include scored questions only; your original answers are preserved.</p>}
         {(grading || !ready) && <div className="result-grading-status result-no-print" role={error ? "alert" : "status"} aria-live="polite"><p>{error || "Your answers are submitted and saved. Loading the answer sheet…"}</p>{error && <button disabled={grading} onClick={() => setRetry((value) => value + 1)}>Retry answers</button>}</div>}
         <div className="result-actions result-no-print"><button disabled={retaking} onClick={() => void retake()}>{retaking ? "Starting…" : "Retake selection"}</button><button className="result-print-button" disabled={!ready} onClick={() => window.print()}>Print result sheet</button><Link href={returnPath}>Choose new PYQs</Link></div>

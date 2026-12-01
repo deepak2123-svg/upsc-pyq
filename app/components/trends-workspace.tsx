@@ -1,8 +1,12 @@
 "use client";
 
-import {Fragment,useEffect,useMemo,useState} from 'react';
+import {Fragment,useMemo,useState} from 'react';
+import Link from 'next/link';
 import type {PreparationExam,PreparationView} from '../../lib/preparation-exams';
 import type {TrendQuestion} from '../../lib/trends-catalog';
+import type {PaperCoverage} from '../../lib/paper-practice-catalog';
+import {CSE_CSAT_PAPER} from '../../lib/cse-paper';
+import {useHydrated} from '../../lib/use-hydrated';
 import {PreparationSelector} from './preparation-selector';
 
 const viewsByExam:Record<PreparationExam,PreparationView[]>={
@@ -26,13 +30,12 @@ const ranges=[5,10,0] as const;
 const format=(value:number)=>new Intl.NumberFormat('en-IN').format(value);
 type TrendRow={component:string;subcomponent:string;subject:string;topic:string;subtopic:string;taxonomyId?:string|null;cells:Record<string,number>;total:number;recent:number};
 
-export function TrendsWorkspace({questions}:{questions:TrendQuestion[]}){
- const [exam,setExam]=useState<PreparationExam>('NDA');
- const [activeView,setActiveView]=useState<PreparationView>(viewsByExam.NDA[0]);
+export function TrendsWorkspace({questions,initialExam,coverage}:{questions:TrendQuestion[];initialExam:PreparationExam;coverage:Record<string,Record<number,PaperCoverage>>}){
+ const [exam,setExam]=useState<PreparationExam>(initialExam);
+ const [activeView,setActiveView]=useState<PreparationView>(viewsByExam[initialExam][0]);
  const [range,setRange]=useState<(typeof ranges)[number]>(10);
  const [expandedComponent,setExpandedComponent]=useState<string|null>(null);
- const [ready,setReady]=useState(false);
- useEffect(()=>setReady(true),[]);
+ const ready=useHydrated();
  const sectioned=exam==='NDA'&&activeView.paper==='GAT';
  const available=useMemo(()=>questions.filter(q=>q.exam===exam&&q.paper===activeView.paper&&(!sectioned||q.branch===activeView.label)),[questions,exam,activeView,sectioned]);
  const years=useMemo(()=>[...new Set(available.map(q=>q.year))].sort((a,b)=>b-a).slice(0,range||undefined),[available,range]);
@@ -70,15 +73,17 @@ export function TrendsWorkspace({questions}:{questions:TrendQuestion[]}){
  },[rows]);
  const selectedTotal=componentRows.reduce((sum,row)=>sum+row.total,0);
  const maxCell=Math.max(1,...componentRows.flatMap(row=>Object.values(row.cells)));
+ const currentCoverage=exam==='CSE'?coverage[activeView.paper===CSE_CSAT_PAPER?'CSE:csat':'CSE:paper']:undefined;
  function chooseExam(next:PreparationExam){setExpandedComponent(null);setExam(next);setActiveView(viewsByExam[next][0]);}
  function chooseView(next:PreparationView){setExpandedComponent(null);setActiveView(next);}
  return <main className="trends-page">
   <PreparationSelector exam={exam} views={viewsByExam[exam]} activeView={activeView} disabled={!ready} onExam={chooseExam} onView={chooseView}/>
   <div className="trends-range" role="group" aria-label="Years">{ranges.map(value=><button key={value} aria-pressed={range===value} onClick={()=>setRange(value)}>{value?`Last ${value}`:'All years'}</button>)}</div>
   <div className="trends-context"><h2 id="trend-summary-title">{exam} · {activeView.paper}{sectioned?` · ${activeView.label}`:''}</h2><span>{componentRows.length?`${format(selectedTotal)} questions · ${format(componentRows.length)} components · ${Math.min(...years)}–${Math.max(...years)}`:'No mapped questions'}</span></div>
+  {currentCoverage && <div className="trends-context"><p>Coverage is shown as available questions / printed questions. Partial coverage affects year-to-year comparisons.</p><Link href="/prepare/CSE">CSE syllabus practice</Link></div>}
   <section className="trends-table-section">
    {!componentRows.length?<div className="trends-empty">No official {exam} {activeView.label} questions have been imported yet.</div>:<div className="trends-table-scroll"><table className="trends-table">
-    <thead><tr><th rowSpan={2}>Rank &amp; component</th>{years.map(year=><th key={year} colSpan={terms.length}>{year}</th>)}<th rowSpan={2}>Total</th><th rowSpan={2}>Share</th></tr><tr>{years.flatMap(year=>terms.map(term=><th key={`${year}:${term}`}>{term==='—'?'Questions':term}</th>))}</tr></thead>
+    <thead><tr><th rowSpan={2}>Rank &amp; component</th>{years.map(year=><th key={year} colSpan={terms.length}>{currentCoverage?.[year]?.detailsPath?<Link href={currentCoverage[year].detailsPath!}>{year}</Link>:year}</th>)}<th rowSpan={2}>Total</th><th rowSpan={2}>Share</th></tr><tr>{years.flatMap(year=>terms.map(term=><th key={`${year}:${term}`}>{currentCoverage?.[year]?`${currentCoverage[year].available} / ${currentCoverage[year].printed}`:term==='—'?'Questions':term}</th>))}</tr></thead>
     <tbody>{componentRows.map((row,index)=>{
      const share=selectedTotal?row.total/selectedTotal*100:0,isExpanded=expandedComponent===row.component,children=subcomponentRows.get(row.component)||[];
      return <Fragment key={row.component}>
