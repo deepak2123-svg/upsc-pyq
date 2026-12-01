@@ -1,6 +1,7 @@
 import {historicalPyqQuestions,type PyqQuestion} from './pyq-catalog';
 import {questionEligible} from './question-review';
 import cse2025Csat from '../content/cse-2025-csat-official-paper.json' with {type:'json'};
+import cse2024Gs from '../content/cse-2024-gs-i-official-paper.json' with {type:'json'};
 import cse2025Gs from '../content/cse-2025-gs-i-official-paper.json' with {type:'json'};
 import cse2026Csat from '../content/cse-2026-csat-official-paper.json' with {type:'json'};
 import cse2026Gs from '../content/cse-2026-gs-i-official-paper.json' with {type:'json'};
@@ -17,13 +18,17 @@ const eligible=historicalPyqQuestions.filter(question=>questionEligible(question
 const byCell=new Map<string,PyqQuestion[]>();
 for(const question of eligible){const key=`${keyFor(question)}:${question.year}`;const list=byCell.get(key)||[];list.push(question);byCell.set(key,list);}
 type ReviewedCseRelease = {paperId:string;source:{year:number;examinationDate:string;originalPdfUrl:string};
-  evidence:{status:string;series:string;url:string;asset:string;sha256:string;droppedQuestions:number[]};questions:readonly unknown[]};
+  evidence:{status:string;series:string;url:string;asset:string;sha256:string;archived?:boolean;droppedQuestions:number[]};questions:readonly {id:string}[]};
 const reviewedCsePapers = new Map<string,{paper:'GS-I'|'GS-II';release:ReviewedCseRelease}>([
   ['CSE:paper:2026', {paper:'GS-I', release:cse2026Gs}],
   ['CSE:csat:2026', {paper:'GS-II', release:cse2026Csat}],
   ['CSE:paper:2025', {paper:'GS-I', release:cse2025Gs}],
   ['CSE:csat:2025', {paper:'GS-II', release:cse2025Csat}],
+  ['CSE:paper:2024', {paper:'GS-I', release:cse2024Gs}],
 ]);
+const reviewedCseQuestionIds = new Set([...reviewedCsePapers.values()].flatMap(({release}) => release.questions.map(question => question.id)));
+export function isReviewedCsePaperQuestion(id:string) { return reviewedCseQuestionIds.has(id); }
+
 export function reviewedCsePaperSlugs() {
   return [...reviewedCsePapers.values()].filter(paper => paper.release.source.year<2026).map(paper=>paper.release.paperId);
 }

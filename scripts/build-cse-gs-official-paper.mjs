@@ -20,6 +20,7 @@ const evidence = {
   status:keyDocument.type, series:source.bookletSeries, url:keyDocument.sourceUrl,
   asset:'/papers/'+paperId+'/official-'+(keyDocument.type==='official-final'?'final':'provisional')+'-key.pdf',
   sha256:keyDocument.downloadedSha256, droppedQuestions:keyDocument.droppedQuestions,
+  ...(keyDocument.archiveVerifiedBy?.length && {archived:true}),
 };
 assert.ok(['official-final','official-provisional'].includes(evidence.status));
 assert.ok([register.paperId,draft.paperId,signoff.paperId,key.paperId].every(id=>id===paperId));
@@ -89,7 +90,7 @@ const questions = draft.records.map((record,index)=>{
   const mirrors=[primaryId,...additionalIds].map(economicMirror).filter(Boolean);
   const paths=[...new Set([...additionalIds,...mirrors])].filter(id=>id!==primaryId).map(placement);
   const previous=oldBank.get(id);
-  const {reproductionRepair}=record.reconciliation;
+  const {reproductionRepair,sourceNumberCorrection,answerKeyCorrection}=record.reconciliation;
   assert.equal(Boolean(previous),slot.accountingAction==='reuse',id);
   const dropped=evidence.droppedQuestions.includes(number);
   const answer=dropped?'':key.options[index];
@@ -97,9 +98,23 @@ const questions = draft.records.map((record,index)=>{
   assert.equal(slot.disposition,status,id);
   if(previous) {
     assert.equal(recordHash(previous),record.reconciliation.expectedBeforeRecordHash,id);
-    assert.deepEqual([previous.exam,previous.year,previous.paper,previous.questionNumber],['CSE',year,'GS-I',number]);
+    assert.deepEqual([previous.exam,previous.year,previous.paper],['CSE',year,'GS-I']);
+    if(sourceNumberCorrection) {
+      assert.equal(sourceNumberCorrection.legacyNumber,previous.questionNumber,id);
+      assert.equal(sourceNumberCorrection.printedNumber,number,id);
+      assert.notEqual(previous.questionNumber,number,id);
+      assert.ok(sourceNumberCorrection.reason.trim(),id);
+    } else assert.equal(previous.questionNumber,number,id);
     baselines[id]={recordHash:recordHash(previous),sourceTextHash:previous.sourceTextHash,
-      answer:previous.answer,...(reproductionRepair&&{beforeOptions:previous.options})};
+      answer:previous.answer,...(reproductionRepair&&{beforeOptions:previous.options}),
+      ...(sourceNumberCorrection&&{beforePrintedNumber:previous.questionNumber})};
+  }
+  if(answerKeyCorrection) {
+    assert.equal(previous.answer,answerKeyCorrection.before,id);
+    assert.equal(answer,answerKeyCorrection.official,id);
+    assert.notEqual(previous.answer,answer,id);
+    assert.deepEqual(previous.options,options,id);
+    assert.ok(answerKeyCorrection.reason.trim(),id);
   }
   if(reproductionRepair) {
     const {option,oldText,officialText,acceptedOptionUnchanged}=reproductionRepair;
@@ -111,7 +126,8 @@ const questions = draft.records.map((record,index)=>{
   const sourceText=previous?.sourceText??promptLines.join('\n');
   policy[id]={status,revision:(oldPolicy[id]?.revision??0)+1,
     contentRevision:(oldPolicy[id]?.contentRevision??0)+Number(Boolean(reproductionRepair)),preparationScope:'gs',
-    ...(oldPolicy[id]?.sourceCorrection&&{sourceCorrection:oldPolicy[id].sourceCorrection})};
+    ...(oldPolicy[id]?.sourceCorrection&&{sourceCorrection:oldPolicy[id].sourceCorrection}),
+    ...(sourceNumberCorrection&&{sourceCorrection:{exam:'CSE',year,paper:'GS-I',questionNumber:number}})};
   return {
     id,origin:'pyq',sourceTextLocked:true,sourceText,sourceTextHash:previous?.sourceTextHash??hash(sourceText),
     exam:'CSE',year,paper:'GS-I',questionNumber:number,preparationScope:'gs',
@@ -129,6 +145,7 @@ const questions = draft.records.map((record,index)=>{
       answerStatus:status,answerSource:evidence.asset,keySha256:evidence.sha256,keyPage:key.keyPage,
       officialAcceptedOptions:dropped?[]:[answer],displayedAcceptedOptions:dropped?[]:[answer],
       optionsReordered:false,...(dropped&&{officialDropMarker:'X'}),classificationRationale:rationale,reviewedAt:signoff.reviewedAt,
+      ...(sourceNumberCorrection&&{sourceNumberCorrection}),...(answerKeyCorrection&&{answerKeyCorrection}),
     },
   };
 });
@@ -144,10 +161,11 @@ const review={
     printedQuestionNumber:question.questionNumber,canonicalQuestionId:question.id,sourcePages:question.source.originalPages,
     accountingAction:register.printedQuestionSlots[index].accountingAction,disposition:policy[question.id].status,
     reproduction:{sourceTextHash:question.sourceTextHash,optionsHash:recordHash(question.options),
-      ...draft.records[index].reconciliation.reproductionRepair},
+      ...draft.records[index].reconciliation.reproductionRepair,
+    ...(question.source.sourceNumberCorrection&&{sourceNumberCorrection:question.source.sourceNumberCorrection})},
     classification:draft.records[index].classification,
     answerEvidence:{keyPage:key.keyPage,keyCell:key.options[index],acceptedOptions:question.acceptedAnswers,
-      displayedOptionText:question.options[question.answer]??null},
+      displayedOptionText:question.options[question.answer]??null,...(question.source.answerKeyCorrection&&{correction:question.source.answerKeyCorrection})},
   })),
 };
 for(const [path,data] of [

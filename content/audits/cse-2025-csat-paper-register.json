@@ -1,7 +1,7 @@
 {
   "templateVersion": 1,
   "paperId": "cse-2025-csat",
-  "workflowState": "eligible-for-release-verification",
+  "workflowState": "live-verified",
   "sourceIdentity": {
     "exam": "CSE",
     "year": 2025,
@@ -1013,5 +1013,16 @@
       "canonicalId": "cse-2025-csat-80",
       "disposition": "official-final"
     }
-  ]
+  ],
+  "productionVerification": {
+    "date": "2026-12-01",
+    "commit": "0757ab5c5cf6174d10f466fc9aa079592bd78747",
+    "url": "https://upscpuraan.vercel.app/papers/cse-2025-csat",
+    "deployment": "https://vercel.com/deepakkarnal321-1406s-projects/upscpuraan/HHfhvXynRQLQqkfSPzC7xxC36t15",
+    "scoreableQuestions": 80,
+    "projectedQuestions": 80,
+    "gradedOptions": 320,
+    "chromiumScenarios": 2,
+    "printedPdfPages": 13
+  }
 }

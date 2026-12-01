@@ -30,3 +30,7 @@ The paper uses 120 minutes, a correct award of 2.5 marks, a wrong-answer penalty
 ## Local release verification
 
 The production build and 316 automated tests passed. Eight Chromium scenarios across the four published or candidate CSE papers passed in the isolated preview, including a timed 2025 CSAT PDF, answer reload, results, coverage and the Trends topic link. The 13-page PDF was visually inspected. Its 80 source headings, 320 option labels and 80 answer-key cells were checked against the reviewed ledger.
+
+## Production verification
+
+Commit 0757ab5c5cf6174d10f466fc9aa079592bd78747 deployed successfully. The live paper returned the 80-question Series A sequence without answers in the practice payload. The official key copy matched its SHA-256, and all 320 grading cases and 80 unique syllabus placements matched the ledger. Both production Chromium scenarios passed, including timed export, reload, results, Papers coverage and the Trends topic link. [Live paper](https://upscpuraan.vercel.app/papers/cse-2025-csat) · [Vercel deployment](https://vercel.com/deepakkarnal321-1406s-projects/upscpuraan/HHfhvXynRQLQqkfSPzC7xxC36t15)

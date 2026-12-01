@@ -126,7 +126,7 @@ function CsePastPaperPage({paper}:{paper:ReviewedCsePaper}) {
  return <><SiteHeader/><main className="original-paper-page">
   <Link href="/papers">← Practice official papers</Link>
   <header>
-   <div className="eyebrow">Official UPSC {keyType} key · Series {evidence.series}</div>
+   <div className="eyebrow">{evidence.archived ? 'Archived official UPSC' : 'Official UPSC'} {keyType} key · Series {evidence.series}</div>
    <h1>{title}</h1>
    <p>{count} scored / {questions.length} printed · {date}</p>
   </header>
@@ -134,7 +134,7 @@ function CsePastPaperPage({paper}:{paper:ReviewedCsePaper}) {
   <OfficialPaperLauncher choices={[{label:'Full '+paperName,count,recipe}]} paperTitle={title} timeLimitLabel={paperName}/>
   <details className="original-paper-provenance">
    <summary>Source and answer evidence</summary>
-   <p><a href={source.originalPdfUrl}>Original bilingual question paper</a> · <a href={evidence.asset}>Preserved {keyType} key</a> · <a href={evidence.url}>Official {keyType} key on UPSC</a></p>
+   <p><a href={source.originalPdfUrl}>Original bilingual question paper</a> · <a href={evidence.asset}>Preserved {keyType} key</a> · <a href={evidence.url}>{evidence.archived ? 'Archived key source' : 'Official '+keyType+' key on UPSC'}</a></p>
    <p>Key SHA-256 <code>{evidence.sha256}</code></p>
   </details>
   <p><Link href={'/prepare/CSE?view='+view}>Practise by syllabus topic</Link> · <Link href={'/trends?exam=CSE&view='+view}>CSE trends</Link></p>

@@ -1,0 +1,81 @@
+import { expect, test } from '@playwright/test';
+
+test('2024 GS retains source numbers, tables and dropped questions through practice and the PDF', async ({page, context}) => {
+  test.setTimeout(90_000);
+  await context.addInitScript(() => {window.print = () => undefined;});
+  await page.goto('/papers/cse-2024-gs-i');
+  await expect(page.getByText(/97 scored \/ 100 printed/)).toBeVisible();
+  await expect(page.getByText('Archived official UPSC final key · Series A')).toBeVisible();
+  const [print] = await Promise.all([
+    page.waitForEvent('popup'),
+    page.getByRole('button',{name:'Offline - PDF paper'}).click(),
+  ]);
+  await expect(print.locator('.print-question')).toHaveCount(97,{timeout:35_000});
+  const ordered = (id:string) => print.locator('[data-question-id="'+id+'"]');
+  await expect(ordered('cse-2024-gs-i-9').getByRole('columnheader')).toHaveCount(4);
+  await expect(ordered('cse-2024-gs-i-9').getByRole('cell',{name:'Gersoppa'})).toBeVisible();
+  await expect(ordered('cse-2024-gs-i-69').getByRole('cell',{name:'Air Commodore'})).toBeVisible();
+  const corrected = ordered('cse-2024-gs-i-95');
+  await expect(corrected).toContainText('Question 96');
+  await expect(corrected).toContainText('Net-Zero Industry Act');
+  await expect(ordered('cse-2024-gs-i-series-a-95')).toContainText('Prorogation');
+  for (const number of [20,52,57]) {
+    await expect(print.locator('.print-answer-key').getByText(new RegExp('Q'+number+' · Dropped'))).toBeVisible();
+  }
+  await expect(print.getByRole('button',{name:'Print / Save as PDF'})).toBeEnabled();
+  await print.emulateMedia({media:'print'});
+  await print.pdf({path:'tmp/cse-2024-gs-i/practice.pdf',format:'A4',printBackground:true});
+  await print.close();
+
+  await page.getByRole('button',{name:'Start 97-question test →'}).click();
+  const choices = page.getByRole('group',{name:'Answer options'});
+  // The practice palette counts visible slots. Source Q45 appears as item 44.
+  await page.getByRole('button',{name:'Question 9, not answered',exact:true}).click();
+  await expect(page.getByRole('table',{name:'Question table'}).getByRole('columnheader')).toHaveCount(4);
+  await choices.getByRole('button',{name:'A Only one',exact:true}).click();
+  await page.getByRole('button',{name:'Question 44, not answered',exact:true}).click();
+  const oldChoice=choices.getByRole('button',{name:'C Only three',exact:true});
+  await oldChoice.click();
+  await expect(oldChoice).toHaveAttribute('aria-pressed','true');
+  await expect(oldChoice).toBeEnabled();
+  await page.reload();
+  await expect(page.getByRole('button',{name:'Question 44, answered',exact:true})).toBeVisible();
+  await page.setViewportSize({width:390,height:844});
+  await expect(page.getByRole('cell',{name:'Mineral exploration'})).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.getByRole('button',{name:'Finish',exact:true}).click();
+  await page.getByRole('button',{name:'Finish and view results',exact:true}).click();
+  await expect(page.locator('.result-final-score')).toContainText('1.33 / 194');
+  for(const number of [20,52,57]) await expect(page.getByText('Source Q'+number+' · Dropped in the UPSC final key')).toBeVisible();
+  await page.getByRole('button',{name:'Review question 44',exact:true}).click();
+  await expect(page.getByRole('table',{name:'Question table'}).getByRole('cell',{name:'Mineral exploration'})).toBeVisible();
+});
+
+test('2024 GS coverage and registered exclusions appear in Papers and Trends', async ({page}) => {
+  await page.goto('/papers');
+  await page.getByRole('button',{name:/CSE · GS Paper I 2024, 97 questions/}).click();
+  await expect(page.getByText('97 available / 100 printed')).toBeVisible();
+  await expect(page.getByRole('link',{name:'Paper details and answer key'})).toHaveAttribute('href','/papers/cse-2024-gs-i');
+  await page.goto('/trends?exam=CSE&view=cse-gs');
+  await expect(page.getByRole('columnheader',{name:/97 \/ 100/})).toBeVisible();
+  await expect(page.getByRole('link',{name:'2024',exact:true})).toHaveAttribute('href','/papers/cse-2024-gs-i');
+});
+
+test('search and legacy question links show the reviewed edition and original PDF page', async ({page}) => {
+  await page.goto('/?q=Air%20Commodore%20Gersoppa');
+  await expect(page.getByText('No reviewed MCQs match this term.')).toBeVisible();
+  await page.goto('/?q=Gersoppa');
+  const geography = page.locator('.pyq-search-card').filter({hasText:'CSE 2024 · GS-I · Q9'});
+  await expect(geography.getByRole('columnheader',{name:'Waterfall'})).toBeVisible();
+  await geography.getByRole('link',{name:'Open question and source'}).click();
+  await expect(page.getByRole('link',{name:'Original question booklet · PDF page 5'})).toHaveAttribute('href',/general-studies-paper-i-4-1\.pdf#page=5$/);
+  await page.goto('/pyqs/CSE/2024/cse-2024-gs-i-95');
+  await expect(page.getByText('CSE 2024 · GS-I · Question 96')).toBeVisible();
+  await expect(page.locator('.pyq-stem')).toContainText('Net-Zero Industry Act');
+  await page.goto('/?q=2025%20degradation%20of%20ecosystems');
+  const csat = page.locator('.pyq-search-card').filter({hasText:'CSE 2025 · GS-II · Q2'});
+  await expect(csat.getByRole('link',{name:/in the CSE syllabus/})).toHaveAttribute('href',/view=cse-csat/);
+  await csat.getByRole('link',{name:'Open question and source'}).click();
+  await expect(page.locator('.pyq-stem')).toContainText('Maintaining an ecosystem just to conserve biodiversity');
+  await expect(page.getByRole('link',{name:'Original question booklet · PDF page 3'})).toHaveAttribute('href',/PAPER-II-26052025-1\.pdf#page=3$/);
+});
