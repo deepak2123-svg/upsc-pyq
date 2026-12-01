@@ -976,13 +976,15 @@
         "optionsHash": "3a5a3f7a5cd430c6ad5b440970a04e5c6d9ab4d414a7aab02da07e3123fa0263"
       },
       "classification": {
-        "primaryId": "syllabus:geography/physical-geography/universe-solar-system-shape-and-size-of-earth/planets",
-        "additionalIds": [],
-        "rationale": "planet",
+        "primaryId": "syllabus:geography/physical-geography/the-atmosphere-insolation-heat-budget-and-temperature/how-the-atmosphere-is-heated-and-cooled",
+        "additionalIds": [
+          "syllabus:geography/physical-geography/the-atmosphere-insolation-heat-budget-and-temperature/greenhouse-effect-and-global-warming"
+        ],
+        "rationale": "Explain how the atmosphere absorbs radiation and regulates Earth’s temperature.",
         "tags": [],
         "secondPass": {
           "status": "approved",
-          "rationale": "planet"
+          "rationale": "The propositions are about terrestrial heat balance and greenhouse-gas absorption."
         }
       },
       "answerEvidence": {

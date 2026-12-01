@@ -1,0 +1,7 @@
+# CSE syllabus and Trends audit, 1 December 2026
+
+The production syllabus inventory was checked against the reviewed question ledgers for both papers in 2024, 2025 and 2026. The live GS Paper I syllabus listed 99 of 99 scored 2026 items, 91 of 100 scored 2025 items and 84 of 97 scored 2024 items. The 22 missing placements had valid original-paper practice records and classifications in the underlying syllabus. The public PDF syllabus projection omitted them when it had no applicable mapping or an older decision set the item aside. All 240 scored CSAT questions appeared at their reviewed leaves.
+
+The correction fills the affected GS placements under existing public syllabus topics, using the established source-hash checks. It also restores direct primary topics for questions that appeared only in a related category. Trends uses the same primary placement as the study and search links. Approved related study locations remain available where applicable. 2025 GS Q29’s canonical placement is now Atmospheric heating, with a related Greenhouse effect placement. A comparison confirmed its paper ID, printed number, wording, choice order, accepted answer, source hash and scoring revision.
+
+The post-correction inventory and Trends checks compare each scored question with its reviewed paper and syllabus group. The audited targets are 99, 100 and 97 GS Paper I questions and 80 per CSAT paper for 2026, 2025 and 2024. Withdrawals are included in printed coverage and excluded from Trends frequencies. Legacy 2023 and earlier papers remain outside this correction.

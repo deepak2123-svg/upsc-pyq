@@ -1,0 +1,82 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import test from 'node:test';
+
+process.env.UPSC_PDF_GS_PREVIEW = '1';
+const worker = import('../dist/server/index.js');
+const read = path => JSON.parse(readFileSync(path,'utf8'));
+const decisions = read('content/taxonomy/prelims-pdf-decisions.json').records;
+const reviewed = new Map(decisions.map(row=>[row.questionId,row]));
+const slug = label => label.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const years = [2026,2025,2024];
+
+async function get(path){
+  const {default:app} = await worker;
+  const response = await app.fetch(new Request('http://localhost'+path),{
+    ASSETS:{fetch:async()=>new Response('',{status:404})},
+  },{waitUntil(){},passThroughOnException(){}});
+  assert.ok(response.ok,path+' returned '+response.status);
+  return response;
+}
+
+test('production CSE syllabus exposes every scored slot in the correct paper group', async()=>{
+  const inventory = await (await get('/api/pyqs/inventory?preparationExam=CSE')).json();
+  const members = new Map(inventory.preparationViews.map(view=>[view.id,new Map()]));
+  const leaves = inventory.nodes.filter(node=>node.kind==='subtopic'&&!node.legacyOnly);
+  for (const view of inventory.preparationViews) {
+    for (const leaf of leaves.filter(leaf=>view.subjectIds.includes(leaf.subjectId))) {
+      const group = members.get(view.id);
+      for (const id of leaf.questionIdsByExam.CSE) group.set(id,[...(group.get(id)??[]),leaf.id]);
+    }
+  }
+  const gs = members.get('cse-gs');
+  const csat = members.get('cse-csat');
+  for (const year of years) {
+    for (const [suffix,view,other] of [['gs-i',gs,csat],['csat',csat,gs]]) {
+      const paperId = 'cse-'+year+'-'+suffix;
+      const {questionSlots:slots} = read('content/audits/'+paperId+'-review.json');
+      for (const slot of slots) {
+        const id = slot.canonicalQuestionId;
+        const placements = view.get(id);
+        assert.ok(!other.has(id),id+' crosses paper groups');
+        if (slot.disposition==='withdrawn') {
+          assert.equal(placements,undefined,id+' is withdrawn');
+          continue;
+        }
+        assert.ok(placements?.length,id+' is missing from the published syllabus');
+        if (view===csat) assert.deepEqual(placements,[slot.classification.primaryId],id);
+        const primary = reviewed.get(id)?.placements.filter(placement=>placement.primary) ?? [];
+        if (primary.length) {
+          assert.equal(primary.length,1,id+' has multiple primary placements');
+          const {topicId,fineLabel} = primary[0];
+          assert.ok(placements.includes('pdf-gs:'+topicId+'/reviewed/'+slug(fineLabel)),id);
+        }
+      }
+    }
+  }
+  for (const id of ['cse-2024-gs-i-5','cse-2024-gs-i-24','cse-2024-gs-i-92','cse-2025-gs-i-40']) {
+    assert.ok(gs.get(id).length>=2,id+' lost a reviewed related placement');
+  }
+});
+
+test('CSE Trends year columns count each scored question once for each paper', async()=>{
+  for (const [view,expected,coverage] of [
+    ['cse-gs',[99,100,97],['99 / 100','100 / 100','97 / 100']],
+    ['cse-csat',[80,80,80],['80 / 80','80 / 80','80 / 80']],
+  ]) {
+    const html = (await (await get('/trends?exam=CSE&view='+view)).text()).replace(/<!--.*?-->/g,'');
+    const table = html.match(/<table class="trends-table">(.*?)<\/table>/s)?.[1];
+    assert.ok(table,view);
+    const header = table.match(/<thead>(.*?)<\/thead>/s)[1];
+    const yearCells = [...header.matchAll(/<a href="\/papers\/cse-(202\d)-(?:gs-i|csat)">(\d+)<\/a>/g)];
+    assert.deepEqual(yearCells.slice(0,3).map(match=>Number(match[2])),years);
+    const coverageCells = [...header.matchAll(/<th>(\d+ \/ \d+)<\/th>/g)];
+    assert.deepEqual(coverageCells.slice(0,3).map(match=>match[1]),coverage);
+    const totals = expected.map(()=>0);
+    for (const row of table.matchAll(/<tr class="trend-component-row">(.*?)<\/tr>/gs)) {
+      const cells = [...row[1].matchAll(/<td(?: [^>]*)?>(\d+|—)<\/td>/g)];
+      for (let index=0;index<totals.length;index++) totals[index]+=Number(cells[index][1])||0;
+    }
+    assert.deepEqual(totals,expected,view);
+  }
+});

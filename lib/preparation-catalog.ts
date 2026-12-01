@@ -41,7 +41,7 @@ import {organiseNdaScience} from './nda-science-syllabus';
 import {migrateNdaMathematicsSubtopicId} from './nda-mathematics-taxonomy.ts';
 import { geomorphicDefenceTransfers, geomorphicReviewPlacements } from './geomorphic-review-placements.ts';
 import {packExplorerInventory} from './preparation-explorer-inventory.ts';
-import {PDF_GS_VERSION, pdfGsSubjectIds, projectPdfGs} from './prelims-pdf-projection.ts';
+import {PDF_GS_VERSION, pdfGsSubjectIds, projectPdfGs, reviewedPdfPrimaryLeaf} from './prelims-pdf-projection.ts';
 
 export type PreparationInventory = SubjectPracticeInventory & { preparationExam: PreparationExam; preparationViews: PreparationView[] };
 const exams: PyqExam[] = ['CSE', 'CAPF', 'CDS', 'NDA'];
@@ -229,7 +229,9 @@ export function preparationPathResolver(inventory?:PreparationInventory){
   const resolvePath = (question:PyqQuestion)=>{
     const path = getQuestionPath(question);
     const placements = pdfLeaves.get(question.id);
-    const pdfLeaf = placements?.find(node=>node.id.endsWith('/'+path?.subtopicId)) ?? placements?.[0];
+    const reviewedPrimary = inventory.preparationExam==='CSE' ? reviewedPdfPrimaryLeaf(question.id) : undefined;
+    const pdfLeaf = placements?.find(node=>node.id===reviewedPrimary)
+      ?? placements?.find(node=>node.id.endsWith('/'+path?.subtopicId)) ?? placements?.[0];
     if (pdfLeaf) {
       const ancestry = [pdfLeaf];
       for (let parent = nodes.get(pdfLeaf.parentId ?? ''); parent; parent = nodes.get(parent.parentId ?? '')) ancestry.unshift(parent);

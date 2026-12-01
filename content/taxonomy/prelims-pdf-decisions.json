@@ -1482,17 +1482,28 @@
       "expectedSourceTextHash": "e2bfbd02d453150b709d6aed1bce307ce9bc6a1dbd798f83b046e90184f1781c",
       "placements": [
         {
+          "topicId": "current-events/topics/17",
+          "fineLabel": "Political developments",
+          "primary": true
+        },
+        {
           "topicId": "geography/world-geography/06",
           "fineLabel": "The Sahel"
         }
       ],
-      "rationale": "Tests the location’s recent security and political context."
+      "rationale": "Tests the link between recent military takeovers and political instability in the Sahel."
     },
     {
       "questionId": "cse-2024-gs-i-97",
       "expectedSourceTextHash": "30e620176e72abc2d6b7c69a23de4bf23752c8f294069488bc693e58f5d03cbd",
-      "placements": [],
-      "rationale": "Tests an overseas economic crisis and recovery outside the PDF’s named economic topics."
+      "placements": [
+        {
+          "topicId": "geography/world-geography/06",
+          "fineLabel": "International economic developments",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests Venezuela’s recent economic crisis and oil-reserve position as a case about a specific country."
     },
     {
       "questionId": "cse-2025-gs-i-6",
@@ -1511,35 +1522,43 @@
       "placements": [
         {
           "topicId": "geography/physical-geography/08",
-          "fineLabel": "Atmospheric heating"
+          "fineLabel": "Atmospheric heating",
+          "primary": true
         },
         {
           "topicId": "environment/topics/07",
           "fineLabel": "Greenhouse effect"
         }
       ],
-      "rationale": "Tests whether atmospheric gases trap and retain heat."
+      "rationale": "Tests atmospheric heating and the greenhouse effect in Earth’s heat balance."
     },
     {
       "questionId": "cse-2025-gs-i-40",
       "expectedSourceTextHash": "cd87fcf6e9526359c1be43fed70bdef3a44855055949b81e77cf1efbf691411e",
       "placements": [
         {
-          "topicId": "environment/topics/01",
-          "fineLabel": "Oxygen production in ecosystems"
+          "topicId": "science/topics/03",
+          "fineLabel": "Photosynthesis",
+          "primary": true
         },
         {
-          "topicId": "science/topics/03",
-          "fineLabel": "Photosynthesis"
+          "topicId": "environment/topics/01",
+          "fineLabel": "Oxygen production in ecosystems"
         }
       ],
-      "rationale": "Tests the role of phytoplankton and forests in global oxygen production."
+      "rationale": "Tests photosynthetic oxygen production in terrestrial and marine organisms and distinguishes production from the concentration of dissolved oxygen."
     },
     {
       "questionId": "cse-2025-gs-i-79",
       "expectedSourceTextHash": "5fc157f7bfb22feef7094b95d357a1c9f954f2bcfbe5006ff4d429a14683d730",
-      "placements": [],
-      "rationale": "Tests distribution of world mineral resources, with no applicable PDF category for static global resource distribution."
+      "placements": [
+        {
+          "topicId": "geography/world-geography/04",
+          "fineLabel": "Mineral belts",
+          "primary": true
+        }
+      ],
+      "rationale": "Matches countries to the minerals for which they are resource-rich."
     },
     {
       "questionId": "cse-2025-gs-i-89",
@@ -3763,11 +3782,16 @@
       "expectedSourceTextHash": "b63378311f02de0d14b39a14f19bc49eed4b8f51cda40e4dc818790c77926cd9",
       "placements": [
         {
+          "topicId": "science/topics/04",
+          "fineLabel": "Ocean observation",
+          "primary": true
+        },
+        {
           "topicId": "geography/physical-geography/12",
           "fineLabel": "Ocean observation"
         }
       ],
-      "rationale": "Identifies governance and technical components of an ocean exploration programme."
+      "rationale": "Tests the implementing ministry, crew capacity and projects of the Deep Ocean Mission. Oceanography remains a related study location."
     },
     {
       "questionId": "cse-2026-gs-i-66",
@@ -3829,11 +3853,12 @@
       "expectedSourceTextHash": "f312980f11e6ad17f8219fe3ffa62fd62f4a927a1dcfbb89f0d25c33a83c27c5",
       "placements": [
         {
-          "topicId": "science/topics/08",
-          "fineLabel": "Commands and formations"
+          "topicId": "polity/topics/16",
+          "fineLabel": "Commands and formations",
+          "primary": true
         }
       ],
-      "rationale": "Matches Indian Army corps with their headquarters."
+      "rationale": "Matches Indian Army corps to headquarters, a question about defence organisation."
     },
     {
       "questionId": "cse-2026-gs-i-76",
@@ -3874,10 +3899,15 @@
       "placements": [
         {
           "topicId": "science/topics/07",
+          "fineLabel": "Digital assets",
+          "primary": true
+        },
+        {
+          "topicId": "development/topics/06",
           "fineLabel": "Digital assets"
         }
       ],
-      "rationale": "Tests how real-world assets are represented and traded as digital tokens."
+      "rationale": "Tests the mechanics of real-world asset tokenization and its use of blockchain. The financial-market application is also relevant."
     },
     {
       "questionId": "cse-2026-gs-i-92",
@@ -3900,6 +3930,357 @@
         }
       ],
       "rationale": "Matches financial policy committees to mandates and institutions."
+    },
+    {
+      "questionId": "cse-2024-gs-i-5",
+      "expectedSourceTextHash": "3cce9f6d74b6ddcdec36e9921f34675a9adb7cdf07ca88ba8550a49557f49079",
+      "retainCrosswalk": true,
+      "placements": [
+        {
+          "topicId": "development/topics/10",
+          "fineLabel": "Agricultural regions",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests world cocoa production by country. The Agriculture topic groups crop-production geography."
+    },
+    {
+      "questionId": "cse-2024-gs-i-24",
+      "expectedSourceTextHash": "0b5c8a79a1a625e40eafe7c658952b9f75a9a5541b029f19a45cad8e54bad196",
+      "retainCrosswalk": true,
+      "placements": [
+        {
+          "topicId": "current-events/topics/08",
+          "fineLabel": "International NGOs",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests the World Toilet Organization’s international institutional mandate and activities. Its sanitation placement also applies."
+    },
+    {
+      "questionId": "cse-2024-gs-i-40",
+      "expectedSourceTextHash": "f723e4c381e93e8ae990632d280c37ffb33fc45bf673d1099df65c9d86fc9f23",
+      "retainCrosswalk": true,
+      "placements": [
+        {
+          "topicId": "development/topics/06",
+          "fineLabel": "Money market",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests collateralised borrowing and lending instruments in the money market."
+    },
+    {
+      "questionId": "cse-2024-gs-i-42",
+      "expectedSourceTextHash": "15b98562de6a129a8bb458ec6de70b9eaefbc3eb1331a2115f916137f3c5e5df",
+      "retainCrosswalk": true,
+      "placements": [
+        {
+          "topicId": "development/topics/06",
+          "fineLabel": "Financial regulators",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests which participants may access central-bank facilities and government securities. The monetary-policy placement covers liquidity operations."
+    },
+    {
+      "questionId": "cse-2024-gs-i-43",
+      "expectedSourceTextHash": "77c3f6491c2fffada006490ed682f7fd2aec8aad8747223560ead715af1a7ba8",
+      "retainCrosswalk": true,
+      "placements": [
+        {
+          "topicId": "development/topics/06",
+          "fineLabel": "Bonds and yields",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests eligible investors in corporate and government debt securities."
+    },
+    {
+      "questionId": "cse-2024-gs-i-44",
+      "expectedSourceTextHash": "11a2d708040f900f1a838c4c5d621d7aa2f0c4c14cf75bcc798530edc2065581",
+      "retainCrosswalk": true,
+      "placements": [
+        {
+          "topicId": "development/topics/06",
+          "fineLabel": "Real and financial sectors",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests identification of ETFs and currency swaps as financial instruments."
+    },
+    {
+      "questionId": "cse-2024-gs-i-47",
+      "expectedSourceTextHash": "b9111b96be9b3fecd7f50e2278ad00d7e054c3380f00d2d1d5ca963cb3ece1f3",
+      "retainCrosswalk": true,
+      "placements": [
+        {
+          "topicId": "development/topics/01",
+          "fineLabel": "Factors of production",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests fixed and working capital as factors of production in the existing economic measurement topic."
+    },
+    {
+      "questionId": "cse-2024-gs-i-55",
+      "expectedSourceTextHash": "8f38ee55268551dcefb06a5f7727fef915a9527ae7a7b07ec8c55910be3cef40",
+      "retainCrosswalk": true,
+      "placements": [
+        {
+          "topicId": "history/ancient-india/14",
+          "fineLabel": "Archaeology and dating",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests archaeological sites and material cultures across periods of early Indian society."
+    },
+    {
+      "questionId": "cse-2024-gs-i-60",
+      "expectedSourceTextHash": "811fc9288b403aa1d2de25e5c9cd074b3901b2f13a35341241547b119461e622",
+      "retainCrosswalk": true,
+      "placements": [
+        {
+          "topicId": "history/medieval-india/10",
+          "fineLabel": "Intangible heritage",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests the date of UNESCO inscription of Indian intangible cultural traditions."
+    },
+    {
+      "questionId": "cse-2024-gs-i-65",
+      "expectedSourceTextHash": "fc643691b6f3dbe3fe34fb339a29aeaa57d9f22562deba3594084fa3315ad8ed",
+      "retainCrosswalk": true,
+      "placements": [
+        {
+          "topicId": "history/medieval-india/10",
+          "fineLabel": "World Heritage criteria",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests dates of UNESCO World Heritage recognition for properties from different periods of Indian art and culture."
+    },
+    {
+      "questionId": "cse-2024-gs-i-69",
+      "expectedSourceTextHash": "df41564c6689d5589aa23b727df2c73addad66de88d993b4772b4508eb70d3ee",
+      "retainCrosswalk": true,
+      "placements": [
+        {
+          "topicId": "polity/topics/16",
+          "fineLabel": "Ranks and organisation",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests the equivalence of ranks across the three services and their organisational structure."
+    },
+    {
+      "questionId": "cse-2024-gs-i-77",
+      "expectedSourceTextHash": "d8654ab383fc1eae5ea62da57fd30dda106c00765952bce5833caf35dd8b813b",
+      "retainCrosswalk": true,
+      "placements": [
+        {
+          "topicId": "polity/topics/16",
+          "fineLabel": "Ranks and organisation",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests the duties and limits of the Chief of Defence Staff’s role in defence administration."
+    },
+    {
+      "questionId": "cse-2024-gs-i-78",
+      "expectedSourceTextHash": "43b7a6dd8b540239dba8cf2bf1b83dfe3c035fae2dfc850a835443706d7af26e",
+      "retainCrosswalk": true,
+      "placements": [
+        {
+          "topicId": "polity/topics/16",
+          "fineLabel": "Operational developments",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests the identity of the Army’s civilian welfare programme in remote areas."
+    },
+    {
+      "questionId": "cse-2024-gs-i-82",
+      "expectedSourceTextHash": "b2cc664d458d32a5e90f2920a62b0571422e091022d6439d4b4ddb9dcf0a18c9",
+      "retainCrosswalk": true,
+      "placements": [
+        {
+          "topicId": "current-events/topics/18",
+          "fineLabel": "Military exercises",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests the partner country, location and aims of a joint military exercise."
+    },
+    {
+      "questionId": "cse-2024-gs-i-86",
+      "expectedSourceTextHash": "4fc38e1d93ce963b0ad2443e32831a37a434686a483de5ec179efc41eb637bba",
+      "retainCrosswalk": true,
+      "placements": [
+        {
+          "topicId": "current-events/topics/18",
+          "fineLabel": "Authors and works",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests authorship of two works about Indian foreign policy and strategic affairs."
+    },
+    {
+      "questionId": "cse-2024-gs-i-88",
+      "expectedSourceTextHash": "e81f4cc27ed0c035cde367f2f806dc7fe36ec6d53a3a4456e0bb8be96782c555",
+      "retainCrosswalk": true,
+      "placements": [
+        {
+          "topicId": "geography/world-geography/01",
+          "fineLabel": "Transport routes",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests the function and route of the SUMED oil pipeline between two seas."
+    },
+    {
+      "questionId": "cse-2024-gs-i-92",
+      "expectedSourceTextHash": "77b76e4c588e403367c2d8ef07d6964e6a1d4c1d3be87b4811ae891acc1c8a47",
+      "retainCrosswalk": true,
+      "placements": [
+        {
+          "topicId": "development/topics/03",
+          "fineLabel": "Trade policy",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests India’s import policy for apples and genetically modified foods. The additional biotechnology placement covers biosafety approval."
+    },
+    {
+      "questionId": "cse-2024-gs-i-95",
+      "expectedSourceTextHash": "c45801b07f631cc509c38f5b1dd2feed25424706a0e13547f19421ebb58b182a",
+      "retainCrosswalk": true,
+      "placements": [
+        {
+          "topicId": "environment/topics/08",
+          "fineLabel": "Environmental policy",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests the scope and procedural status of the EU Net-Zero Industry Act. Climate mitigation remains a relevant study location."
+    },
+    {
+      "questionId": "cse-2025-gs-i-1",
+      "expectedSourceTextHash": "cbf65abfad676287850f7494c7c1fb1436cfb6e08594c08cc70a9a9d58472371",
+      "retainCrosswalk": true,
+      "placements": [
+        {
+          "topicId": "development/topics/06",
+          "fineLabel": "Capital market",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests which investment instruments qualify as alternative investments."
+    },
+    {
+      "questionId": "cse-2025-gs-i-4",
+      "expectedSourceTextHash": "9319db573a8715e5f2930a98096e1343d4d4bee92b466ad6300e8cb21f8d7669",
+      "retainCrosswalk": true,
+      "placements": [
+        {
+          "topicId": "development/topics/06",
+          "fineLabel": "Financial regulators",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests which financial regulator mandates listed-company sustainability disclosures."
+    },
+    {
+      "questionId": "cse-2025-gs-i-7",
+      "expectedSourceTextHash": "a32c958ba05d9a1328acc1c8edc7b564cca5fc6f59b730f8f288d4a4d1515b13",
+      "retainCrosswalk": true,
+      "placements": [
+        {
+          "topicId": "development/topics/06",
+          "fineLabel": "Bonds and yields",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests the relative position of bondholders and stockholders in a company."
+    },
+    {
+      "questionId": "cse-2025-gs-i-8",
+      "expectedSourceTextHash": "41730a2c28f59b358fc5f3ba7b05f84d0defb6cafc42c6c0a644c1a5369e4f0d",
+      "retainCrosswalk": true,
+      "placements": [
+        {
+          "topicId": "development/topics/06",
+          "fineLabel": "Derivatives",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests equity option contracts and retail derivatives regulation."
+    },
+    {
+      "questionId": "cse-2025-gs-i-18",
+      "expectedSourceTextHash": "66b6ee5f63d7bbc27af8f8611deed372da98a306082a81307142ea7d99438bc9",
+      "retainCrosswalk": true,
+      "placements": [
+        {
+          "topicId": "history/medieval-india/10",
+          "fineLabel": "Hindustani traditions",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests the founding location of a Hindustani music school. The existing Art and culture topic houses classical traditions."
+    },
+    {
+      "questionId": "cse-2025-gs-i-67",
+      "expectedSourceTextHash": "9977bbba8a04fe420f2c0ee0c6b22d9f82e07f45ad8012316e2a15621adcdc03",
+      "retainCrosswalk": true,
+      "placements": [
+        {
+          "topicId": "current-events/topics/08",
+          "fineLabel": "Development institutions",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests the mandate and history of the IBRD, an international development institution."
+    },
+    {
+      "questionId": "cse-2025-gs-i-88",
+      "expectedSourceTextHash": "9cedff89f43bf8f5bf8219d4b905b996ab0d4e505d9ede0a3b091e377e4708ab",
+      "retainCrosswalk": true,
+      "placements": [
+        {
+          "topicId": "polity/topics/15",
+          "fineLabel": "Disqualification",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests the grounds and decision-maker for disqualification under the Tenth Schedule."
+    },
+    {
+      "questionId": "cse-2025-gs-i-90",
+      "expectedSourceTextHash": "7a0b40c1152d679841569701d0c31b4a30370b124274e089ec780b5f5aa1ece9",
+      "retainCrosswalk": true,
+      "placements": [
+        {
+          "topicId": "environment/topics/12",
+          "fineLabel": "Environmental policy",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests the EU Nature Restoration Law as conservation policy. The ecosystem-restoration placement captures how the law is applied."
+    },
+    {
+      "questionId": "cse-2025-gs-i-96",
+      "expectedSourceTextHash": "b959b1057b2bbff426a456ec16437fc35518976c1b23e941d319e56ee302d890",
+      "retainCrosswalk": true,
+      "placements": [
+        {
+          "topicId": "current-events/topics/07",
+          "fineLabel": "Significant days and themes",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests designation of international observance years, which are multilateral initiatives."
     }
   ]
 }

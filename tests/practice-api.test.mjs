@@ -152,7 +152,8 @@ test("multi-placement inventory conserves every unique parent and examination co
   projectGeomorphicReview(expectedFirstChapter, 'syllabus:geography/physical-geography/universe-solar-system-shape-and-size-of-earth/');
   assert.equal(byId.get(firstPhysicalChapter).questionCount,expectedFirstChapter.size);
   assert.equal(byId.get(otherGeomorphology).questionCount, 7);
-  assert.equal(byId.get(planets).questionCount, 11); // NDA I 2022 Q117 belongs to Rotation and Time, not Planets.
+  assert.equal(byId.get(planets).questionCount, 10); // CSE 2025 Q29 moved to atmospheric heating.
+  assert.ok(!byId.get(planets).questionIdsByExam.CSE.includes('cse-2025-gs-i-29'));
   assert.ok(byId.get(planets).questionIdsByExam.NDA.includes('nda-2026-i-119'),'Fresh terrestrial-planet placement must reach the live leaf');
   assert.ok(data.legacyQuestionSets[oldEarthInterior].length < 41);
   assert.ok(data.legacyAliases[oldEarthInterior].length > 1);

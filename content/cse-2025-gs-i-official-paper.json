@@ -2666,14 +2666,22 @@
       "questionNumber": 29,
       "preparationScope": "gs",
       "subject": "Geography",
-      "topic": "Universe, Solar System, Shape and Size of Earth",
-      "subtopic": "Planets",
+      "topic": "The Atmosphere, Insolation, Heat Budget and Temperature",
+      "subtopic": "How the Atmosphere Is Heated and Cooled",
       "taxonomyHead": "Physical Geography",
-      "taxonomyChapter": "Universe, Solar System, Shape and Size of Earth",
-      "taxonomySubtopic": "Planets",
-      "taxonomyId": "syllabus:geography/physical-geography/universe-solar-system-shape-and-size-of-earth/planets",
+      "taxonomyChapter": "The Atmosphere, Insolation, Heat Budget and Temperature",
+      "taxonomySubtopic": "How the Atmosphere Is Heated and Cooled",
+      "taxonomyId": "syllabus:geography/physical-geography/the-atmosphere-insolation-heat-budget-and-temperature/how-the-atmosphere-is-heated-and-cooled",
       "taxonomyVersion": "upsc-prelims-v2-draft",
-      "additionalPaths": [],
+      "additionalPaths": [
+        {
+          "subject": "Geography",
+          "head": "Physical Geography",
+          "chapter": "The Atmosphere, Insolation, Heat Budget and Temperature",
+          "subtopic": "Greenhouse Effect and Global Warming",
+          "taxonomyId": "syllabus:geography/physical-geography/the-atmosphere-insolation-heat-budget-and-temperature/greenhouse-effect-and-global-warming"
+        }
+      ],
       "difficulty": "Hard",
       "classificationTags": [],
       "promptLines": [
@@ -2724,7 +2732,7 @@
           "C"
         ],
         "optionsReordered": false,
-        "classificationRationale": "planet",
+        "classificationRationale": "Explain how the atmosphere absorbs radiation and regulates Earth’s temperature.",
         "reviewedAt": "2026-12-01"
       }
     },

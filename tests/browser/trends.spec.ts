@@ -6,10 +6,15 @@ test('PYQ trends filters exam, paper, year and term from real catalogue data',as
  await expect(page.getByRole('heading',{name:'NDA · GAT · English'})).toBeVisible();
  await expect(page.getByText('Historical question analysis')).toBeHidden();
  const table=page.getByRole('table');
+ const picker=page.getByRole('button',{name:'Change preparation selection'});
+ const openPicker=async()=>{
+  if(await picker.getAttribute('aria-expanded')==='false')await picker.click();
+ };
  const expectLevelTwo=async()=>{
   const before=await table.locator('tbody tr').count(),toggle=table.locator('.trend-component-toggle').first();
   await expect(toggle).toHaveAttribute('aria-expanded','false');
-  await toggle.click();
+  await expect(toggle).toBeEnabled();
+  await toggle.press('Space');
   await expect(toggle).toHaveAttribute('aria-expanded','true');
   expect(await table.locator('tbody tr').count()).toBeGreaterThan(before);
  };
@@ -33,7 +38,7 @@ test('PYQ trends filters exam, paper, year and term from real catalogue data',as
  await page.getByRole('button',{name:'Change preparation selection'}).click();
  await page.getByRole('button',{name:'Mathematics',exact:true}).click();
  await expect(page.getByRole('heading',{name:'NDA · Mathematics'})).toBeVisible();
- expect(await table.locator('tbody tr').count()).toBeGreaterThan(1);
+ await expect(table.locator('.trend-component-row')).toHaveCount(1);
  await expectLevelTwo();
  await page.getByRole('button',{name:'Change preparation selection'}).click();
  await page.getByRole('button',{name:'UPSC CDS',exact:true}).click();
@@ -42,6 +47,7 @@ test('PYQ trends filters exam, paper, year and term from real catalogue data',as
  await expectLevelTwo();
  await page.getByRole('button',{name:'Last 5',exact:true}).click();
  await expect(page.getByText('5',{exact:true}).last()).toBeVisible();
+ await openPicker();
  await page.getByRole('button',{name:'English',exact:true}).click();
  await expect(page.getByRole('heading',{name:'CDS · English'})).toBeVisible();
  await expect(page.getByText('No official CDS English questions have been imported yet.')).toBeVisible();
@@ -54,9 +60,12 @@ test('PYQ trends filters exam, paper, year and term from real catalogue data',as
  await expect(page.getByRole('heading',{name:'CSE · GS Paper I'})).toBeVisible();
  expect(await table.locator('tbody tr').count()).toBeGreaterThan(1);
  await expectLevelTwo();
- await expect(table.locator('thead')).toContainText('Questions');
+ await expect(table.locator('thead')).toContainText('99 / 100');
  await expect(table.getByRole('link',{name:'Open in library →'})).toHaveCount(0);
+ await openPicker();
  await page.getByRole('button',{name:'GS Paper II / CSAT',exact:true}).click();
  await expect(page.getByRole('heading',{name:'CSE · GS Paper II / CSAT'})).toBeVisible();
- await expect(page.getByText('No official CSE GS Paper II / CSAT questions have been imported yet.')).toBeVisible();
+ await expect(table.getByRole('link',{name:'2024',exact:true})).toHaveAttribute('href','/papers/cse-2024-csat');
+ expect(await table.getByRole('columnheader',{name:'80 / 80',exact:true}).count()).toBeGreaterThanOrEqual(3);
+ await expectLevelTwo();
 });

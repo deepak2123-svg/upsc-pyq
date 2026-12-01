@@ -1,8 +1,8 @@
 import {combinedQuestions} from './combined-question-bank';
-import {getPreparationInventory} from './preparation-catalog';
+import {getPreparationInventory,preparationPathResolver} from './preparation-catalog';
 import {PREPARATION_EXAMS,type PreparationExam} from './preparation-exams';
 import {questionEligible} from './question-review';
-import { getQuestionPath, type PyqQuestion } from './pyq-catalog';
+import type {PyqQuestion} from './pyq-catalog';
 import { csePaperName } from './cse-paper';
 import type {PyqExam} from './pyq-exams';
 
@@ -11,10 +11,11 @@ type ThematicPlacement={paper:string;branch:string;component:string;subcomponent
 
 function thematicPlacements(){
  const placements=new Map<string,ThematicPlacement>();
- const csePrimary=new Map(combinedQuestions.filter(question=>question.exam==='CSE')
-  .map(question=>[question.id,getQuestionPath(question as PyqQuestion)?.subtopicId]));
  for(const exam of PREPARATION_EXAMS){
   const inventory=getPreparationInventory(exam),nodes=new Map(inventory.nodes.map(node=>[node.id,node]));
+  const resolve=preparationPathResolver(inventory);
+  const csePrimary=exam==='CSE' ? new Map(combinedQuestions.filter(question=>question.exam==='CSE')
+   .map(question=>[question.id,resolve(question as PyqQuestion)?.subtopicId])) : undefined;
   const subjects=new Map(inventory.subjects.map(subject=>[subject.id,subject.label]));
   for(const leaf of inventory.nodes.filter(node=>node.kind==='subtopic')){
    const view=inventory.preparationViews.find(item=>item.subjectIds.includes(leaf.subjectId));
@@ -30,8 +31,7 @@ function thematicPlacements(){
    const placement={paper:view.paper,branch:exam==='NDA'&&view.paper==='GAT'?view.label:'All',component,subcomponent,studyPath};
    for(const questionId of leaf.questionIdsByExam?.[exam]||[]){
     const key=`${exam}:${questionId}`;
-    const primary=exam==='CSE'?csePrimary.get(questionId):undefined;
-    if(!placements.has(key)||(primary&&(leaf.id===primary||leaf.id.endsWith('/'+primary))))placements.set(key,placement);
+    if(!placements.has(key)||leaf.id===csePrimary?.get(questionId))placements.set(key,placement);
    }
   }
  }

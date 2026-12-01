@@ -17,6 +17,15 @@ const sourceExams = ['CSE','CDS','NDA'] as const;
 const zero = (): ExamCounts => ({CSE:0, CAPF:0, CDS:0, NDA:0});
 const empty = (): Record<PyqExam,string[]> => ({CSE:[], CAPF:[], CDS:[], NDA:[]});
 const slug = (value:string) => value.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+type ReviewedPdfPlacement = {topicId:string;fineLabel:string;primary?:boolean};
+type ReviewedPdfDecision = {questionId:string;expectedSourceTextHash:string;placements:ReviewedPdfPlacement[];retainCrosswalk?:boolean};
+const pdfDecisions = new Map((reviewedDecisions.records as ReviewedPdfDecision[]).map(row=>[row.questionId,row]));
+const reviewedLeafId = ({topicId,fineLabel}:ReviewedPdfPlacement) => 'pdf-gs:'+topicId+'/reviewed/'+slug(fineLabel);
+
+export function reviewedPdfPrimaryLeaf(questionId:string) {
+  const primary = pdfDecisions.get(questionId)?.placements.find(placement=>placement.primary);
+  return primary && reviewedLeafId(primary);
+}
 
 function catalogueLeafId(path:typeof prelimsPaths[number]) {
   return ['subtopic',subjectScopeKey(path.subject),slug(path.head),slug(path.chapter),slug(path.subtopic)].join(':');
@@ -105,8 +114,7 @@ export function projectPdfGs(
     }
   }
 
-  const decisions = new Map(reviewedDecisions.records.map(row=>[row.questionId,row]));
-  for (const row of decisions.values()) {
+  for (const row of pdfDecisions.values()) {
     if (questions.get(row.questionId)?.sourceTextHash!==row.expectedSourceTextHash) throw new Error('Source changed for reviewed PDF syllabus placement: '+row.questionId);
   }
   const baseNodes = new Map(base.nodes.map(node=>[node.id,node]));
@@ -125,14 +133,16 @@ export function projectPdfGs(
     if (topic) {
       const isScience = topic.subjectId.endsWith(':science');
       for (const exam of sourceExams) {
-        members[exam] = source.questionIdsByExam[exam].filter(id =>
-          !decisions.has(id) && (sourceIds.get(exam)?.has(id)
-          || (isScience && target !== 'NDA' && reviewedScienceTransfers.has(target+':'+id))));
+        members[exam] = source.questionIdsByExam[exam].filter(id => {
+          const decision = pdfDecisions.get(id);
+          return (!decision || decision.retainCrosswalk) && (sourceIds.get(exam)?.has(id)
+            || (isScience && target !== 'NDA' && reviewedScienceTransfers.has(target+':'+id)));
+        });
       }
     } else if (target !== 'CSE') {
       const extra = examTopics.find(item=>item.prefix && source.id.startsWith(item.prefix));
       if (!extra) continue;
-      members[target] = source.questionIdsByExam[target].filter(id=>!decisions.has(id) && sourceIds.get(target)?.has(id));
+      members[target] = source.questionIdsByExam[target].filter(id=>!pdfDecisions.has(id) && sourceIds.get(target)?.has(id));
       if (!members[target].length) continue;
       topic = seedExamTopic(extra);
     } else {
@@ -154,7 +164,7 @@ export function projectPdfGs(
 
   const previouslyAllowed = new Set(base.nodes.filter(node=>originalGs.has(node.subjectId))
     .flatMap(node=>Object.values(node.questionIdsByExam ?? {}).flat()));
-  for (const row of decisions.values()) {
+  for (const row of pdfDecisions.values()) {
     const question = questions.get(row.questionId)!;
     const exam = question.exam;
     if (exam === 'CAPF' || !sourceIds.get(exam)?.has(question.id) || !previouslyAllowed.has(question.id)) continue;
