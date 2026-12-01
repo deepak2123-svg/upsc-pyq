@@ -41,8 +41,9 @@ test('verified CSE GS paper launches, saves, scores and exports the source table
 test('the Papers grid and CSE Trends show the verified paper and coverage', async ({page}) => {
   await page.goto('/papers');
   await page.getByRole('button',{name:/CSE · GS Paper I 2026, 99 questions/}).click();
-  await expect(page.getByText('99 available / 100 printed')).toBeVisible();
-  await expect(page.getByRole('link',{name:'Paper details and answer key'})).toHaveAttribute('href','/papers/cse-2026-gs-i');
+  const cart = page.getByRole('complementary',{name:'Selected paper'});
+  await expect(cart.locator('.paper-cart-items li > div > span')).toHaveText(['GS Paper I · 99 MCQs', 'UPSC dropped Q64.']);
+  await expect(cart.getByRole('link')).toHaveCount(0);
   await page.goto('/trends?exam=CSE');
   await expect(page.getByRole('columnheader',{name:'99 / 100',exact:true})).toBeVisible();
   await expect(page.getByRole('link',{name:'2026',exact:true})).toHaveAttribute('href','/papers/cse-2026-gs-i');

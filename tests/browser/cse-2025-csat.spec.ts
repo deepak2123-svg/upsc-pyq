@@ -57,8 +57,9 @@ test('2025 CSAT launches and prints Series A, retains shared passages and applie
 test('2025 CSAT coverage appears independently in Papers and Trends', async ({page}) => {
   await page.goto('/papers');
   await page.getByRole('button',{name:/CSE · GS Paper II \/ CSAT 2025, 80 questions/}).click();
-  await expect(page.getByText('80 available / 80 printed')).toBeVisible();
-  await expect(page.getByRole('link',{name:'Paper details and answer key'})).toHaveAttribute('href','/papers/cse-2025-csat');
+  const cart = page.getByRole('complementary',{name:'Selected paper'});
+  await expect(cart.locator('.paper-cart-items li > div > span')).toHaveText(['GS Paper II / CSAT · 80 MCQs']);
+  await expect(cart.getByRole('link')).toHaveCount(0);
   await page.goto('/trends?exam=CSE&view=cse-csat');
   expect(await page.getByRole('columnheader',{name:'80 / 80',exact:true}).count()).toBeGreaterThanOrEqual(2);
   await expect(page.getByText(/\d+ questions · 6 components/)).toBeVisible();

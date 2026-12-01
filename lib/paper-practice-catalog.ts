@@ -1,5 +1,5 @@
 import {historicalPyqQuestions,type PyqQuestion} from './pyq-catalog';
-import {questionEligible} from './question-review';
+import {questionEligible,questionReview} from './question-review';
 import cse2024Csat from '../content/cse-2024-csat-official-paper.json' with {type:'json'};
 import cse2025Csat from '../content/cse-2025-csat-official-paper.json' with {type:'json'};
 import cse2024Gs from '../content/cse-2024-gs-i-official-paper.json' with {type:'json'};
@@ -9,8 +9,8 @@ import cse2026Gs from '../content/cse-2026-gs-i-official-paper.json' with {type:
 import {CSE_CSAT_PAPER,CSE_GS_PAPER,isCseCsat} from './cse-paper';
 import type {PracticeSourceExclusion} from './practice-types';
 export type PaperPracticeExam='CSE'|'CAPF'|'CDS'|'NDA';
-export type PaperCoverage={printed:number;available:number;withdrawn?:number[];detailsPath?:string};
-export type PaperPracticeRow={id:string;exam:PaperPracticeExam;label:string;color:string;counts:Record<number,number>;coverage?:Record<number,PaperCoverage>};
+export type PaperCoverage={printed:number;available:number;detailsPath?:string};
+export type PaperPracticeRow={id:string;exam:PaperPracticeExam;label:string;color:string;counts:Record<number,number>;withdrawnByYear:Record<number,number[]>;coverage?:Record<number,PaperCoverage>};
 const colors={CSE:'#2f67ed',CAPF:'#bd5500',CDS:'#087f78',NDA:'#7437ef'} as const;
 const definitions=[['CSE:paper','CSE','CSE · '+CSE_GS_PAPER],['CSE:csat','CSE','CSE · '+CSE_CSAT_PAPER],['CAPF:paper','CAPF','CAPF · Paper I'],['CDS:I:English','CDS','CDS I · English'],['CDS:I:General Knowledge','CDS','CDS I · General Knowledge'],['CDS:I:Elementary Mathematics','CDS','CDS I · Elementary Mathematics'],['CDS:II:English','CDS','CDS II · English'],['CDS:II:General Knowledge','CDS','CDS II · General Knowledge'],['CDS:II:Elementary Mathematics','CDS','CDS II · Elementary Mathematics'],['NDA:I:Mathematics','NDA','NDA I · Mathematics'],['NDA:I:GAT','NDA','NDA I · GAT'],['NDA:II:Mathematics','NDA','NDA II · Mathematics'],['NDA:II:GAT','NDA','NDA II · GAT']] as const;
 function cdsSubject(question:PyqQuestion){const value=`${question.subject} ${question.topic}`.toLowerCase();if(value.includes('english'))return 'English';if(value.includes('mathemat'))return 'Elementary Mathematics';return 'General Knowledge';}
@@ -18,6 +18,14 @@ function keyFor(question:PyqQuestion){if(question.exam==='CSE')return isCseCsat(
 const eligible=historicalPyqQuestions.filter(question=>questionEligible(question.id));
 const byCell=new Map<string,PyqQuestion[]>();
 for(const question of eligible){const key=`${keyFor(question)}:${question.year}`;const list=byCell.get(key)||[];list.push(question);byCell.set(key,list);}
+const withdrawnByCell = new Map<string,Set<number>>();
+for (const question of historicalPyqQuestions) {
+  if (questionReview(question.id)?.status !== 'withdrawn') continue;
+  const key = `${keyFor(question)}:${question.year}`;
+  const numbers = withdrawnByCell.get(key) ?? new Set<number>();
+  numbers.add(question.questionNumber);
+  withdrawnByCell.set(key,numbers);
+}
 type ReviewedCseRelease = {paperId:string;source:{year:number;examinationDate:string;originalPdfUrl:string};
   evidence:{status:string;series:string;url:string;asset:string;sha256:string;archived?:boolean;droppedQuestions:number[]};questions:readonly {id:string}[]};
 const reviewedCsePapers = new Map<string,{paper:'GS-I'|'GS-II';release:ReviewedCseRelease}>([
@@ -53,13 +61,19 @@ export function getPaperPracticeRows(): PaperPracticeRow[] {
   const years = getPaperPracticeYears();
   return definitions.map(([id,exam,label]) => {
     const counts = Object.fromEntries(years.map(year => [year,byCell.get(`${id}:${year}`)?.length ?? 0]));
-    const row: PaperPracticeRow = { id, exam, label, color: colors[exam], counts };
+    const withdrawnByYear = Object.fromEntries(years.flatMap(year => {
+      const key = `${id}:${year}`;
+      const registered = reviewedCsePapers.get(key)?.release.evidence.droppedQuestions;
+      const numbers = registered ?? [...(withdrawnByCell.get(key) ?? [])].sort((a,b) => a-b);
+      return numbers.length ? [[year,numbers] as const] : [];
+    }));
+    const row: PaperPracticeRow = { id, exam, label, color: colors[exam], counts, withdrawnByYear };
     if (exam === 'CSE') row.coverage = Object.fromEntries(years.map(year => {
       const reviewed = reviewedCsePapers.get(`${id}:${year}`)?.release;
       const printed = reviewed?.questions.length ?? (id === 'CSE:csat' ? 80 : 100);
       return [year, {
         printed, available: counts[year],
-        ...(reviewed ? { withdrawn: reviewed.evidence.droppedQuestions, detailsPath: '/papers/'+reviewed.paperId } : {}),
+        ...(reviewed ? { detailsPath: '/papers/'+reviewed.paperId } : {}),
       }];
     }));
     return row;

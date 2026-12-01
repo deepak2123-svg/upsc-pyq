@@ -54,8 +54,18 @@ test('2024 GS retains source numbers, tables and dropped questions through pract
 test('2024 GS coverage and registered exclusions appear in Papers and Trends', async ({page}) => {
   await page.goto('/papers');
   await page.getByRole('button',{name:/CSE · GS Paper I 2024, 97 questions/}).click();
-  await expect(page.getByText('97 available / 100 printed')).toBeVisible();
-  await expect(page.getByRole('link',{name:'Paper details and answer key'})).toHaveAttribute('href','/papers/cse-2024-gs-i');
+  const cart = page.getByRole('complementary',{name:'Selected paper'});
+  await expect(cart.locator('.paper-cart-items li > div > span')).toHaveText(['GS Paper I · 97 MCQs', 'UPSC dropped Q20, Q52, Q57.']);
+  await expect(cart.getByRole('link')).toHaveCount(0);
+  const sameBodyStyle = () => cart.locator('.paper-cart-items li > div > span').evaluateAll(([count, dropped]) => {
+    const body = getComputedStyle(count);
+    const note = getComputedStyle(dropped);
+    return body.fontSize === note.fontSize && body.color === note.color && body.fontWeight === note.fontWeight;
+  });
+  expect(await sameBodyStyle()).toBe(true);
+  await page.setViewportSize({width:390,height:844});
+  await expect(cart.getByText('UPSC dropped Q20, Q52, Q57.',{exact:true})).toBeVisible();
+  expect(await sameBodyStyle()).toBe(true);
   await page.goto('/trends?exam=CSE&view=cse-gs');
   await expect(page.getByRole('columnheader',{name:/97 \/ 100/})).toBeVisible();
   await expect(page.getByRole('link',{name:'2024',exact:true})).toHaveAttribute('href','/papers/cse-2024-gs-i');

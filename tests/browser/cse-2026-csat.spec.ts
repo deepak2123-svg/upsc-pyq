@@ -51,8 +51,9 @@ test('2026 CSAT launches, restores answers, scores and prints the complete Serie
 test('Papers and Trends expose independent CSAT coverage and topic links', async ({page}) => {
   await page.goto('/papers');
   await page.getByRole('button',{name:/CSE · GS Paper II \/ CSAT 2026, 80 questions/}).click();
-  await expect(page.getByText('80 available / 80 printed')).toBeVisible();
-  await expect(page.getByRole('link',{name:'Paper details and answer key'})).toHaveAttribute('href','/papers/cse-2026-csat');
+  const cart = page.getByRole('complementary',{name:'Selected paper'});
+  await expect(cart.locator('.paper-cart-items li > div > span')).toHaveText(['GS Paper II / CSAT · 80 MCQs']);
+  await expect(cart.getByRole('link')).toHaveCount(0);
   await page.goto('/trends?exam=CSE&view=cse-csat');
   await expect(page.getByRole('columnheader',{name:'80 / 80',exact:true}).last()).toBeVisible();
   await expect(page.getByText(/\d+ questions · 6 components/)).toBeVisible();

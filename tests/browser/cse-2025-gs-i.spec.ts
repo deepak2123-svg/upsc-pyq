@@ -39,8 +39,9 @@ test('the complete 2025 GS paper keeps original numbering, table cells and final
 test('Papers and Trends show complete 2025 GS coverage', async ({page}) => {
   await page.goto('/papers');
   await page.getByRole('button',{name:/CSE · GS Paper I 2025, 100 questions/}).click();
-  await expect(page.getByText('100 available / 100 printed')).toBeVisible();
-  await expect(page.getByRole('link',{name:'Paper details and answer key'})).toHaveAttribute('href','/papers/cse-2025-gs-i');
+  const cart = page.getByRole('complementary',{name:'Selected paper'});
+  await expect(cart.locator('.paper-cart-items li > div > span')).toHaveText(['GS Paper I · 100 MCQs']);
+  await expect(cart.getByRole('link')).toHaveCount(0);
   await page.goto('/trends?exam=CSE');
   await expect(page.getByRole('columnheader',{name:'100 / 100',exact:true})).toBeVisible();
   await expect(page.getByRole('link',{name:'2025',exact:true})).toHaveAttribute('href','/papers/cse-2025-gs-i');
