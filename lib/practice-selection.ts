@@ -286,9 +286,11 @@ export function ancestors(scopeId: string, index: SelectionIndex): ScopeNode[] {
   return result;
 }
 
-/** Number the GS subjects and first-level folders in the order students browse them. */
+/** Number GS folders and CSAT sections in syllabus order. */
 export function prelimsFolderNumber(node: ScopeNode, index: SelectionIndex, subjectIds?: readonly string[]): number | undefined {
-  if (node.legacyOnly || !node.subjectId.startsWith("subject:pdf-gs:")) return undefined;
+  if (node.legacyOnly) return undefined;
+  if (node.kind === "head" && node.subjectId === "subject:csat") return node.order;
+  if (!node.subjectId.startsWith("subject:pdf-gs:")) return undefined;
   const position = node.kind === "head"
     ? index.childrenById.get(node.subjectId)?.filter(sibling=>!sibling.legacyOnly).findIndex(sibling=>sibling.id===node.id)
     : node.kind === "subject" ? subjectIds?.indexOf(node.id) : undefined;

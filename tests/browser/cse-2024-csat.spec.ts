@@ -69,3 +69,25 @@ test('2024 CSAT has its own paper and study-topic links', async ({page}) => {
   await found.getByRole('link',{name:'Open question and source'}).click();
   await expect(page.getByRole('link',{name:'Original question booklet · PDF page 19'})).toHaveAttribute('href',/general-studies-paper-ii-4-1\.pdf#page=19$/);
 });
+
+test('CSAT sections show their syllabus numbers on desktop and mobile', async ({page}) => {
+  await page.goto('/prepare/CSE?view=cse-csat&scope=subject%3Acsat');
+  const library = page.locator('.scope-library-browser');
+  const sections = library.locator('.explorer-folder .scope-syllabus-number');
+  const numbers = ['1.', '2.', '3.', '4.', '5.', '6.'];
+  await expect(sections).toHaveText(numbers);
+  await expect(page.locator('.scope-syllabus-rail .syllabus-sections .scope-syllabus-number')).toHaveText(numbers);
+  await expect(library.getByRole('button',{name:'Open General Mental Ability',exact:true})).toContainText('4. General Mental Ability');
+
+  await page.setViewportSize({width:390,height:844});
+  await expect(sections.first()).toBeVisible();
+  await library.getByRole('button',{name:'Select topics',exact:true}).click();
+  await expect(library.getByRole('checkbox',{name:'Data Interpretation',exact:true})).toContainText('6. Data Interpretation');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+
+  await library.getByRole('button',{name:'Done',exact:true}).click();
+  await library.getByRole('button',{name:'Open General Mental Ability',exact:true}).click();
+  await expect(library.locator('.scope-card-number')).toHaveText('Chapter 1');
+  await library.getByRole('button',{name:'Open Mental ability',exact:true}).click();
+  await expect(library.locator('.scope-card').filter({hasText:'Clocks and calendars'}).locator('.scope-card-number')).toHaveText('1.5');
+});
