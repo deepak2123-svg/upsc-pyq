@@ -1,7 +1,7 @@
 {
   "templateVersion": 1,
   "paperId": "cse-2026-gs-i",
-  "workflowState": "local-verified",
+  "workflowState": "live-verified",
   "sourceIdentity": {
     "exam": "CSE",
     "year": 2026,
@@ -1606,11 +1606,20 @@
   },
   "release": {
     "localVerified": true,
-    "liveVerified": false,
-    "blockers": [
-      "Production verification pending."
-    ],
-    "reportReference": "docs/cse-2026-gs-i-release.md"
+    "liveVerified": true,
+    "blockers": [],
+    "reportReference": "docs/cse-2026-gs-i-release.md",
+    "remoteAndBranchVerified": true,
+    "commit": "1e8cc1ecde0f609c36252198209fdd4f0992bcb9",
+    "deploymentCommit": "1e8cc1ecde0f609c36252198209fdd4f0992bcb9",
+    "deploymentState": "success",
+    "liveUrl": "https://upscpuraan.vercel.app/papers/cse-2026-gs-i",
+    "productionEvidence": [
+      "Exact GitHub commit received Vercel success. The Vercel connector required reauthentication.",
+      "Live GS thematic projection and original paper contain all 99 eligible IDs.",
+      "All 396 option results matched the verified key, Q64 was excluded, and the served key hash matched the archive.",
+      "Both Chromium scenarios passed on production, including grading, reload, mobile, PDF export and Trends."
+    ]
   },
   "reviewGateResults": [
     {

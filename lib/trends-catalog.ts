@@ -6,8 +6,8 @@ import { getQuestionPath, type PyqQuestion } from './pyq-catalog';
 import { csePaperName } from './cse-paper';
 import type {PyqExam} from './pyq-exams';
 
-export type TrendQuestion={exam:PyqExam;paper:string;branch:string;component:string;subcomponent:string;term:string;year:number;subject:string;topic:string;subtopic:string;taxonomyId?:string|null;count:number};
-type ThematicPlacement={paper:string;branch:string;component:string;subcomponent:string};
+export type TrendQuestion={exam:PyqExam;paper:string;branch:string;component:string;subcomponent:string;term:string;year:number;subject:string;topic:string;subtopic:string;taxonomyId?:string|null;studyPath?:string;count:number};
+type ThematicPlacement={paper:string;branch:string;component:string;subcomponent:string;studyPath?:string};
 
 function thematicPlacements(){
  const placements=new Map<string,ThematicPlacement>();
@@ -25,7 +25,9 @@ function thematicPlacements(){
    const singleSubject=view.subjectIds.length===1;
    const component=singleSubject?(path[0]?.label||leaf.label):(subjects.get(leaf.subjectId)||leaf.label);
    const subcomponent=singleSubject?(path[1]?.label||path[0]?.label||leaf.label):(path[0]?.label||leaf.label);
-   const placement={paper:view.paper,branch:exam==='NDA'&&view.paper==='GAT'?view.label:'All',component,subcomponent};
+   const studyNode=singleSubject ? path[1] ?? path[0] : path[0];
+   const studyPath=exam==='CSE'&&studyNode?'/prepare/CSE?view='+view.id+'&scope='+encodeURIComponent(studyNode.id):undefined;
+   const placement={paper:view.paper,branch:exam==='NDA'&&view.paper==='GAT'?view.label:'All',component,subcomponent,studyPath};
    for(const questionId of leaf.questionIdsByExam?.[exam]||[]){
     const key=`${exam}:${questionId}`;
     const primary=exam==='CSE'?csePrimary.get(questionId):undefined;
@@ -67,7 +69,7 @@ export function getTrendQuestions():TrendQuestion[]{
   const row:TrendQuestion={exam:question.exam as PyqExam,paper:placement?.paper||paperOf(question),branch:placement?.branch||branchOf(question),component:placement?.component||question.subject,subcomponent:placement?.subcomponent||question.taxonomyChapter||question.topic||question.subject,term:termOf(question),year:question.year,
    subject:question.subject,topic:question.taxonomyChapter||question.topic||question.subject,
    subtopic:question.taxonomySubtopic||question.subtopic||question.topic||question.subject,
-   taxonomyId:question.taxonomyId,count:1};
+   taxonomyId:question.taxonomyId,studyPath:placement?.studyPath,count:1};
   const key=[row.exam,row.paper,row.branch,row.component,row.subcomponent,row.term,row.year,row.subject,row.topic,row.subtopic].join('\u0000');
   const existing=rows.get(key);if(existing)existing.count++;else rows.set(key,row);
  }

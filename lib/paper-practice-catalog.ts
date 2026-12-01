@@ -1,5 +1,6 @@
 import {historicalPyqQuestions,type PyqQuestion} from './pyq-catalog';
 import {questionEligible} from './question-review';
+import cse2026Csat from '../content/cse-2026-csat-official-paper.json' with {type:'json'};
 import cse2026Gs from '../content/cse-2026-gs-i-official-paper.json' with {type:'json'};
 import {CSE_CSAT_PAPER,CSE_GS_PAPER,isCseCsat} from './cse-paper';
 import type {PracticeSourceExclusion} from './practice-types';
@@ -13,13 +14,19 @@ function keyFor(question:PyqQuestion){if(question.exam==='CSE')return isCseCsat(
 const eligible=historicalPyqQuestions.filter(question=>questionEligible(question.id));
 const byCell=new Map<string,PyqQuestion[]>();
 for(const question of eligible){const key=`${keyFor(question)}:${question.year}`;const list=byCell.get(key)||[];list.push(question);byCell.set(key,list);}
-const cse2026GsKey = 'CSE:paper:2026';
+const reviewedCsePapers = new Map([
+  ['CSE:paper:2026', {paper:'GS-I', release:cse2026Gs}],
+  ['CSE:csat:2026', {paper:'GS-II', release:cse2026Csat}],
+]);
 export function paperSourceExclusions(keys: string[]): PracticeSourceExclusion[] {
-  if (!keys.includes(cse2026GsKey)) return [];
-  return cse2026Gs.evidence.droppedQuestions.map(questionNumber => ({
-    exam: 'CSE', year: 2026, paper: 'GS-I', questionNumber,
-    reason: 'Dropped in the UPSC provisional key',
-  }));
+  return [...new Set(keys)].flatMap(key => {
+    const reviewed = reviewedCsePapers.get(key);
+    if (!reviewed) return [];
+    return reviewed.release.evidence.droppedQuestions.map(questionNumber => ({
+      exam: 'CSE', year: reviewed.release.source.year, paper: reviewed.paper, questionNumber,
+      reason: 'Dropped in the UPSC provisional key',
+    }));
+  });
 }
 
 export function getPaperPracticeRows(): PaperPracticeRow[] {
@@ -28,11 +35,11 @@ export function getPaperPracticeRows(): PaperPracticeRow[] {
     const counts = Object.fromEntries(years.map(year => [year,byCell.get(`${id}:${year}`)?.length ?? 0]));
     const row: PaperPracticeRow = { id, exam, label, color: colors[exam], counts };
     if (exam === 'CSE') row.coverage = Object.fromEntries(years.map(year => {
-      const isReviewedPaper = `${id}:${year}` === cse2026GsKey;
-      const printed = isReviewedPaper ? cse2026Gs.questions.length : id === 'CSE:csat' ? 80 : 100;
+      const reviewed = reviewedCsePapers.get(`${id}:${year}`)?.release;
+      const printed = reviewed?.questions.length ?? (id === 'CSE:csat' ? 80 : 100);
       return [year, {
         printed, available: counts[year],
-        ...(isReviewedPaper ? { withdrawn: cse2026Gs.evidence.droppedQuestions, detailsPath: '/papers/'+cse2026Gs.paperId } : {}),
+        ...(reviewed ? { withdrawn: reviewed.evidence.droppedQuestions, detailsPath: '/papers/'+reviewed.paperId } : {}),
       }];
     }));
     return row;

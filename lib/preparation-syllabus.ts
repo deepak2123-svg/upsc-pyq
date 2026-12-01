@@ -68,8 +68,8 @@ export const ndaMaths: readonly SyllabusSection[] = [
 ];
 export const csatSyllabus: readonly SyllabusSection[] = [
   ['Comprehension and Communication', [
-    ['Reading comprehension', ['Central idea', 'Inference and assumptions', 'Conclusions', 'Tone and purpose']],
-    ['Interpersonal and communication skills', ['Communication principles', 'Interpersonal situations']],
+    ['Reading comprehension', ['Central idea', 'Inference and assumptions', 'Conclusions', 'Tone and purpose', 'Explicit information']],
+    ['Interpersonal and communication skills', ['Communication principles', 'Interpersonal situations', 'Written communication formats']],
   ]],
   ['Logical Reasoning and Analytical Ability', [
     ['Deductive reasoning', ['Statements and conclusions', 'Syllogisms', 'Assumptions and arguments']],
@@ -81,7 +81,11 @@ export const csatSyllabus: readonly SyllabusSection[] = [
   ['General Mental Ability', [
     ['Mental ability', ['Coding and classification', 'Analogies', 'Logical and numerical patterns']],
   ]],
-  ['Basic Numeracy', elementaryMaths[0][1]],
+  ['Basic Numeracy', [
+    ...elementaryMaths[0][1].map(([chapter, leaves]): [string, readonly string[]] => [chapter,
+      chapter === 'Number system' ? [...leaves, 'Counting and arrangements'] : leaves]),
+    ['Expressions and equations', ['Simultaneous equations and inequalities']],
+  ]],
   ['Data Interpretation', [
     ['Interpreting data', ['Tables', 'Bar and line charts', 'Pie charts', 'Graphs and data sufficiency']],
   ]],

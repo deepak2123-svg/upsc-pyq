@@ -2,6 +2,7 @@ import { getSubjectPracticeInventory, getQuestionPath, historicalPyqQuestions, t
 import { questionEligible, questionReview } from './question-review';
 import { PREPARATION_VERSION, type PreparationExam, type PreparationView } from './preparation-exams';
 import { englishSyllabus, elementaryMaths, ndaMaths, csatSyllabus, defenceWorldHistory, type SyllabusSection } from './preparation-syllabus';
+import cse2026CsatPlacements from '../content/cse-2026-csat-preparation-placements.json' with {type:'json'};
 import applicability from '../content/preparation-applicability.json' with { type: 'json' };
 import officialNdaPlacements from '../content/nda-2026-i-preparation-placements.json' with {type:'json'};
 import officialNdaIIPlacements from '../content/nda-2026-ii-preparation-placements.json' with {type:'json'};
@@ -154,10 +155,10 @@ function buildPreparationInventory(target: PreparationExam): PreparationInventor
       { id: 'cse-csat', paper: 'GS Paper II / CSAT', label: 'GS Paper II / CSAT', subjectIds: [csat] },
     ];
   }
-  // Future English/maths/CSAT imports need explicit reviewed concept placements.
+  // English, maths and CSAT use explicitly reviewed concept placements.
   // A historic global "outside GS" decision is not silently removed or promoted.
   const questions = new Map(historicalPyqQuestions.map(q => [q.id, q]));
-for (const row of [...officialNda2023IIMathematicsPlacements,...officialNda2024IIMathematicsPlacements,...officialNda2025IIMathematicsPlacements,...officialNda2025IMathematicsPlacements,...applicability.approvedPlacements,...officialNdaPlacements,...officialNdaIIPlacements,...officialNdaIMathematicsPlacements,...officialNdaIIMathematicsPlacements,...officialNda2025IIPlacements,...officialNda2025IPlacements,...reviewedNda2024IIPlacements,...officialNda2024IPlacements,...officialNda2023IIPlacements,...officialNda2023IPlacements,...officialNda2022IIPlacements,...officialNda2022IPlacements,...officialNda2021IIPlacements,...officialNda2021IPlacements,...officialNda2020CombinedPlacements,...officialNda2019IIPlacements,...officialNda2019IPlacements,...officialNda2018IIPlacements,...officialNda2018IPlacements,...officialNda2017IIPlacements,...officialNda2017IPlacements,...officialNda2016IPlacements,...officialNda2016IIPlacements,...officialNda2015IIPlacements,...officialNda2015IPlacements,...officialNda2014IPlacements,...officialNda2014IIPlacements] as ReviewedPlacement[]) {
+for (const row of [...cse2026CsatPlacements,...officialNda2023IIMathematicsPlacements,...officialNda2024IIMathematicsPlacements,...officialNda2025IIMathematicsPlacements,...officialNda2025IMathematicsPlacements,...applicability.approvedPlacements,...officialNdaPlacements,...officialNdaIIPlacements,...officialNdaIMathematicsPlacements,...officialNdaIIMathematicsPlacements,...officialNda2025IIPlacements,...officialNda2025IPlacements,...reviewedNda2024IIPlacements,...officialNda2024IPlacements,...officialNda2023IIPlacements,...officialNda2023IPlacements,...officialNda2022IIPlacements,...officialNda2022IPlacements,...officialNda2021IIPlacements,...officialNda2021IPlacements,...officialNda2020CombinedPlacements,...officialNda2019IIPlacements,...officialNda2019IPlacements,...officialNda2018IIPlacements,...officialNda2018IPlacements,...officialNda2017IIPlacements,...officialNda2017IPlacements,...officialNda2016IPlacements,...officialNda2016IIPlacements,...officialNda2015IIPlacements,...officialNda2015IPlacements,...officialNda2014IPlacements,...officialNda2014IIPlacements] as ReviewedPlacement[]) {
     if (row.target !== target || row.status !== 'approved' || !row.rationale.trim()) continue;
     const question = questions.get(row.questionId);
     const placementId=row.questionId.includes('-maths-')?migrateNdaMathematicsSubtopicId(row.subtopicId,question):row.subtopicId;

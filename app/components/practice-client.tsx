@@ -463,7 +463,7 @@ function PracticeAttempt({ id }: { id: string }) {
   const locked = busy || saveFailed || pendingSubmit || clock.expired || attempt.status === "completed";
   const isTimed = clock.remainingSeconds !== null;
   const timerValue = isTimed && attempt.status !== "completed" ? clock.remainingSeconds! : clock.elapsedSeconds;
-  const prompt = formatPracticePrompt(question.promptLines,{options:question.options});
+  const prompt = formatPracticePrompt(question.promptLines,{options:question.options,sharedContext:question.sharedContext});
   const originalNumber = Number.isInteger(question.questionNumber) && question.questionNumber > 0
     ? ` · Q${question.questionNumber}` : "";
   const sourceLabel = `${question.exam} · ${question.paper} · ${question.year}${originalNumber}`;

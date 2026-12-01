@@ -379,7 +379,14 @@ function dataTableBlocks(lines: string[]): PracticePromptBlock[] | null {
  * Reflows printed-column continuations and restores paper-style statement lines.
  * An unlabelled number becomes a marker only in a sequence starting at 1.
  */
-export function formatPracticePrompt(lines: string[],meta?:{options?:Record<string,string>}): PracticePromptBlock[] {
+export function formatPracticePrompt(lines: string[],meta?:{options?:Record<string,string>;sharedContext?:{promptLines:string[]}}): PracticePromptBlock[] {
+  const context = meta?.sharedContext?.promptLines;
+  if (context?.length && context.length < lines.length && context.every((line, index) => line === lines[index])) {
+    return [
+      ...context.map(line => ({kind:'text' as const, text:formatPracticeText(line)})),
+      ...formatPracticePrompt(lines.slice(context.length), {options:meta?.options}),
+    ];
+  }
   const sourceLines = lines.map((line) => formatPracticeText(line).trim());
   const cleanLines = sourceLines.filter(Boolean);
   const dataTable = dataTableBlocks(cleanLines);

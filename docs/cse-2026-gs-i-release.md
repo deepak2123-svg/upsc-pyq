@@ -24,4 +24,6 @@ The source and answer comparisons are recorded in the [paper register](../conten
 - The 17-page PDF was rendered and checked. All 99 original question numbers and answer-key cells matched the reference, and Q64 was labelled as dropped. The Q63 and Q98 tables retained four columns.
 - The import builder was rerun with identical results and passed its freshness check. Diff checks passed. Changed-file ESLint reported zero errors and four existing warnings.
 
-The production URL is [CSE Prelims 2026 GS Paper I](https://upscpuraan.vercel.app/papers/cse-2026-gs-i). Live verification follows the existing GitHub deployment workflow.
+## Production verification
+
+Commit `1e8cc1ecde0f609c36252198209fdd4f0992bcb9` received Vercel success via GitHub on 1 December 2026. Live verification covered all 99 scored items, all 396 grading outcomes, the original-key SHA-256, Papers, Trends, the syllabus inventory, and both Chromium tests. GitHub status provided deployment evidence because the Vercel connector required reauthentication. [Live CSE Prelims 2026 GS Paper I](https://upscpuraan.vercel.app/papers/cse-2026-gs-i)

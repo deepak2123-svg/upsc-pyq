@@ -64,7 +64,8 @@ test('2026 GS practice preserves all scored membership, checks every option, and
     for (const id of leaf.questionIdsByExam.CSE) occupied.add(id);
   }
   assert.deepEqual(expected.filter(question=>!occupied.has(question.id)).map(q=>q.id),[]);
-  assert.ok(inventory.nodes.filter(node=>csat.subjectIds.includes(node.subjectId)).every(node=>node.questionCount===0));
+  const csatIds = inventory.nodes.filter(node=>csat.subjectIds.includes(node.subjectId)).flatMap(node=>node.questionIdsByExam?.CSE ?? []);
+  assert.ok(csatIds.every(id=>!occupied.has(id)));
 
   const questionIds = snapshot.questions.map(question=>question.id);
   for (const option of 'ABCD') {

@@ -1,3 +1,4 @@
+import cse2026CsatPolicy from '../content/cse-2026-csat-official-review-policy.json' with {type:'json'};
 import cse2026GsPolicy from '../content/cse-2026-gs-i-official-review-policy.json' with {type:'json'};
 import policy from '../content/question-review-policy.json' with { type: 'json' };
 import importPolicy from '../content/prelims-import-review-policy.json' with { type: 'json' };
@@ -41,7 +42,7 @@ export type QuestionReview = {
   status: string; revision: number; contentRevision: number;
   sourceCorrection?: {exam:string;year:number;paper:string;questionNumber:number};
 };
-const officialPolicies={...cse2026GsPolicy,...officialNda2023IIMathematicsPolicy,...officialNda2024IIMathematicsPolicy,...officialNda2025IIMathematicsPolicy,...officialNda2025IMathematicsPolicy,...officialNdaPolicy,...officialNdaIIPolicy,...officialNdaIMathematicsPolicy,...officialNdaIIMathematicsPolicy,...officialNda2025IIPolicy,...officialNda2025IPolicy,...reviewedNda2024IIPolicy,...officialNda2024IPolicy,...officialNda2023IIPolicy,...officialNda2023IPolicy,...officialNda2022IIPolicy,...officialNda2022IPolicy,...officialNda2021IIPolicy,...officialNda2021IPolicy,...officialNda2020CombinedPolicy,...officialNda2019IIPolicy,...officialNda2019IPolicy,...officialNda2018IIPolicy,...officialNda2018IPolicy,...officialNda2017IIPolicy,...officialNda2017IPolicy,...officialNda2016IPolicy,...officialNda2016IIPolicy,...officialNda2015IIPolicy,...officialNda2015IPolicy,...officialNda2014IPolicy,...officialNda2014IIPolicy};
+const officialPolicies={...cse2026GsPolicy,...cse2026CsatPolicy,...officialNda2023IIMathematicsPolicy,...officialNda2024IIMathematicsPolicy,...officialNda2025IIMathematicsPolicy,...officialNda2025IMathematicsPolicy,...officialNdaPolicy,...officialNdaIIPolicy,...officialNdaIMathematicsPolicy,...officialNdaIIMathematicsPolicy,...officialNda2025IIPolicy,...officialNda2025IPolicy,...reviewedNda2024IIPolicy,...officialNda2024IPolicy,...officialNda2023IIPolicy,...officialNda2023IPolicy,...officialNda2022IIPolicy,...officialNda2022IPolicy,...officialNda2021IIPolicy,...officialNda2021IPolicy,...officialNda2020CombinedPolicy,...officialNda2019IIPolicy,...officialNda2019IPolicy,...officialNda2018IIPolicy,...officialNda2018IPolicy,...officialNda2017IIPolicy,...officialNda2017IPolicy,...officialNda2016IPolicy,...officialNda2016IIPolicy,...officialNda2015IIPolicy,...officialNda2015IPolicy,...officialNda2014IPolicy,...officialNda2014IIPolicy};
 const records: Readonly<Record<string, QuestionReview>> = { ...policy, ...importPolicy, ...aliasPolicy, ...materialRepairPolicy, ...officialPolicies };
 const cleared = new Set(['official-final', 'official-provisional', 'reasoned-verified']);
 export function questionReview(id: string) { return records[id]; }
