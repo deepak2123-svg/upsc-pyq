@@ -19,9 +19,10 @@ const keyDocument = register.officialKeyDocuments[0];
 const evidence = {
   status: keyDocument.type,
   series: source.bookletSeries,
-  url: keyDocument.officialUrl,
+  url: keyDocument.sourceUrl ?? keyDocument.officialUrl,
   asset: '/papers/'+paperId+'/official-final-key.pdf',
   sha256: keyDocument.sha256,
+  ...(keyDocument.archiveVerifiedBy?.length && {archived:true}),
   droppedQuestions: keyDocument.droppedQuestions,
 };
 assert.deepEqual([source.exam, source.year, source.paperNumber], ['CSE', year, 'II']);

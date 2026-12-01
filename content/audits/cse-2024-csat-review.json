@@ -1,0 +1,2503 @@
+{
+  "paperId": "cse-2024-csat",
+  "sourceRegister": "content/audits/cse-2024-csat-paper-register.json",
+  "reviewSignoff": "content/audits/cse-2024-csat-source-signoff.json",
+  "expected": 80,
+  "reusedSourceOccurrences": 0,
+  "newSourceOccurrences": 80,
+  "eligible": 80,
+  "withdrawn": [],
+  "unresolved": [],
+  "questionSlots": [
+    {
+      "printedQuestionNumber": 1,
+      "canonicalQuestionId": "cse-2024-csat-1",
+      "sourcePages": [
+        3
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "f8d44a60c7d64dad87b8739edea6e57b4e6719bbcbff4296dbadb2f347ce8076",
+        "optionsHash": "2a2f09037825cf635a8d011617348946f1d41c9c0449f863ffbebb88eea5fedb",
+        "sharedContextId": "cse-2024-csat-passage-1"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to test inferences about land productivity and the carbon footprint of food loss."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "2 and 3 only"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 2,
+      "canonicalQuestionId": "cse-2024-csat-2",
+      "sourcePages": [
+        3
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "53e1fed03e60096fd2f1d32a9841972bbef881f3e154839651c0d30e26bf8ecc",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "sharedContextId": "cse-2024-csat-passage-1"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to assess assumptions about distribution and responsibility for food waste."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "Both 1 and 2"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 3,
+      "canonicalQuestionId": "cse-2024-csat-3",
+      "sourcePages": [
+        3,
+        5
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "ed2e0178b41dd142f562aa8050df4acb770585306fef5fb13e85a09b37d904d7",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "sharedContextId": "cse-2024-csat-passage-3"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to infer how monetary policy depends on fiscal backing."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "Both 1 and 2"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 4,
+      "canonicalQuestionId": "cse-2024-csat-4",
+      "sourcePages": [
+        3,
+        5
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "b8905e6a0fb35d2da904900ae5bbe35edc5a26221103994c349eaa9bf0da5ab6",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "sharedContextId": "cse-2024-csat-passage-3"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to test assumptions about causes of higher prices and their effect on government bonds."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "Neither 1 nor 2"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 5,
+      "canonicalQuestionId": "cse-2024-csat-5",
+      "sourcePages": [
+        5
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "4d7f3ac8cb1b683b45849ca6e1dc199e226e8931ed5291421cf2288d5279f8e5",
+        "optionsHash": "175646ea554313d0d0349f9af3214761d94e764581f22c4fbadd10a899d78707",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:general-mental-ability:mental-ability:cubes-and-spatial-reasoning",
+        "section": "General Mental Ability",
+        "chapter": "Mental ability",
+        "leaf": "Cubes and spatial reasoning",
+        "rationale": "The item asks the candidate to find the minimum cuts that divide a cube into 64 identical pieces."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "9"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 6,
+      "canonicalQuestionId": "cse-2024-csat-6",
+      "sourcePages": [
+        5
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "a7a1905ed7867282ac32cf5306f190d8d9b2d2e06ab8b0dc7cb8db426a6e7614",
+        "optionsHash": "ec0ed5b5641ac3a87693c39a7a7ca6cab64d50f8f997fdcf7b2258710e112c0c",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:general-mental-ability:mental-ability:logical-and-numerical-patterns",
+        "section": "General Mental Ability",
+        "chapter": "Mental ability",
+        "leaf": "Logical and numerical patterns",
+        "rationale": "The item asks the candidate to assign restricted arithmetic operators to minimize a non-negative expression."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "0"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 7,
+      "canonicalQuestionId": "cse-2024-csat-7",
+      "sourcePages": [
+        7
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "b71b423bac7ea22b92fa55a5f23f8dcd4fa5535c6cab87daf462ed0e2c893ea9",
+        "optionsHash": "a1c6a3fb40557638ea46bd952fe62f8101c95f3de813dd53168d6beb12f9082e",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:applied-arithmetic:time-and-work",
+        "section": "Basic Numeracy",
+        "chapter": "Applied arithmetic",
+        "leaf": "Time and work",
+        "rationale": "The item asks the candidate to calculate the change in workforce needed to shorten a fixed job."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "20%"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 8,
+      "canonicalQuestionId": "cse-2024-csat-8",
+      "sourcePages": [
+        7
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "dfe4e0c0c55dc6b9a3ce1a2cf547a9e7dfa4ea14e6df917e0e9deb08b64f0c42",
+        "optionsHash": "60517567cb734819a1ab490d492dabe1c230661cbc0acd89c65f7d221a4626d0",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:applied-arithmetic:time-and-work",
+        "section": "Basic Numeracy",
+        "chapter": "Applied arithmetic",
+        "leaf": "Time and work",
+        "rationale": "The item asks the candidate to combine work rates under an alternating one-hour schedule."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "6 hours 45 minutes"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 9,
+      "canonicalQuestionId": "cse-2024-csat-9",
+      "sourcePages": [
+        7
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "61f0ac9d172be1ee3db6a1c20c91f1768d4f9737a9ee8bc7259b908174f8c035",
+        "optionsHash": "f29aa6b0c8ce86a6093cfd680fe763d217a42549b7b5639d74760f0b6d2db4e6",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:divisibility",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Divisibility",
+        "rationale": "The item asks the candidate to count terminal zeros by comparing prime-factor multiplicities in the product."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "200"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 10,
+      "canonicalQuestionId": "cse-2024-csat-10",
+      "sourcePages": [
+        7
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "0125422063f37fa9f7c378b809fabab95547b84459b7ae77aa3368b8a3425574",
+        "optionsHash": "4f431ff26ed32b45eec82de21932b7f73ae0e3904baf795aa4c2eaa675a36fb2",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:powers-roots-and-logarithms",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Powers, roots and logarithms",
+        "rationale": "The item asks the candidate to identify when cumulative odd-number savings are both a square and a cube."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "8th January, 2023"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 11,
+      "canonicalQuestionId": "cse-2024-csat-11",
+      "sourcePages": [
+        9
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "cb0aa03152cdc4bf2ba47fae797ce6a39149f7e6c9536b850f44ba3f0d0749b5",
+        "optionsHash": "82def10640b3b26def8bea98a670f9cc2418a0223171a7787a6e94b96a3bc0e1",
+        "sharedContextId": "cse-2024-csat-passage-11"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to infer what the passage implies for the urban planning curriculum."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "Curriculum for urban planning courses should have diverse and interdisciplinary approach."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 12,
+      "canonicalQuestionId": "cse-2024-csat-12",
+      "sourcePages": [
+        9
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "a8984dad798d16d8189bd8d60adc8cd37e8dda816d23eb132856779c3f3805a2",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "sharedContextId": "cse-2024-csat-passage-11"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to test assumptions about training urban professionals in India."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "1 only"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 13,
+      "canonicalQuestionId": "cse-2024-csat-13",
+      "sourcePages": [
+        9,
+        11
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "2891f7f360c6fb2b2c57108b036c3fedfc33d8914e75e63892fd4bc20ddc49dc",
+        "optionsHash": "dc958a815a8ab56b2c8540145f07cdf197829c052271ee290f06f302e1d1adfb",
+        "sharedContextId": "cse-2024-csat-passage-13"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Central idea",
+        "rationale": "The item asks the candidate to identify the central argument about commercial incentives in social media."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "Social media are not ideal or moral institutions but the products built by companies to make profits."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 14,
+      "canonicalQuestionId": "cse-2024-csat-14",
+      "sourcePages": [
+        9,
+        11
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "13ae4911e64f8b5035d96421b808bd43bec4c5400f6dfadc96794dfbf9b8f596",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "sharedContextId": "cse-2024-csat-passage-13"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to test assumptions about access and political effects of the internet."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "Both 1 and 2"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 15,
+      "canonicalQuestionId": "cse-2024-csat-15",
+      "sourcePages": [
+        11
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "b959d436b0c0f0009f59c288e9f899c102910c2935d7081a82c581b1b231cf7d",
+        "optionsHash": "45e846863bcef3db907dc2fa526be86380d6f92bd715b2b36888470f0e81fd68",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:divisibility",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Divisibility",
+        "rationale": "The item asks the candidate to compare parity and common prime factors of two integer powers."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "3 and 37 but not 2"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 16,
+      "canonicalQuestionId": "cse-2024-csat-16",
+      "sourcePages": [
+        11
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "a232796dd634bf014a0aade0d04fde7e414b1f039f13a252c8685a4a8ac5f9bc",
+        "optionsHash": "5d16cd493045237d1d6f216732ba5bb3753744296b863487b8c3872948443816",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:applied-arithmetic:averages-and-mixtures",
+        "section": "Basic Numeracy",
+        "chapter": "Applied arithmetic",
+        "leaf": "Averages and mixtures",
+        "rationale": "The item asks the candidate to find how much water a mixture contains given the selling price and gain."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "20%"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 17,
+      "canonicalQuestionId": "cse-2024-csat-17",
+      "sourcePages": [
+        11
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "c84855bd2adc5a93d46c90648fd68368b66240e82e0f04add1e73cdc6134901f",
+        "optionsHash": "d1d0bb1231f45a623602b64ce499f25789824e861cb1cda16157b68046801958",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:powers-roots-and-logarithms",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Powers, roots and logarithms",
+        "rationale": "The item asks the candidate to find the last nonzero digit using the cycle of powers."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "9"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 18,
+      "canonicalQuestionId": "cse-2024-csat-18",
+      "sourcePages": [
+        11
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "87f6abc66034d77ff05da6d85efc75ecb0649ac5309569422c545727d5afc7d6",
+        "optionsHash": "8bd90d3e4bd3614fbb7484b2e7dc20f4d9affd2164763f42f8cf7c8df6cebfc6",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:hcf-and-lcm",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "HCF and LCM",
+        "rationale": "The item asks the candidate to find admissible common divisors after subtracting a shared remainder."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "3"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 19,
+      "canonicalQuestionId": "cse-2024-csat-19",
+      "sourcePages": [
+        11
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "831c4c1a7b306b678b6758d97763dc2a6edbfc64b5c806b9a42817688fe6b1d5",
+        "optionsHash": "e84a1ef6a098afe0e8d36d70881cce07fb621e37cf30e715502c137a4eb04922",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:hcf-and-lcm",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "HCF and LCM",
+        "rationale": "The item asks the candidate to count container capacities that divide both liquid quantities."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "4"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 20,
+      "canonicalQuestionId": "cse-2024-csat-20",
+      "sourcePages": [
+        11
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "2c60e178c81615d55156cc821c6dcc2e1185ac0f89194fcc66a48b2522c417b3",
+        "optionsHash": "19fa372ca3edc0e07b71067249f2a94cea2ecdb45e70e44a8f2b6983c0fb872d",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Counting and arrangements",
+        "rationale": "The item asks the candidate to enumerate possible unit digits of sums of three distinct single-digit primes."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "1 and 3 only"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 21,
+      "canonicalQuestionId": "cse-2024-csat-21",
+      "sourcePages": [
+        13
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "9f566148c6647c9184ed81265865f4fe98ebe2d482743635bbfb1d7a7d12a131",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "sharedContextId": "cse-2024-csat-passage-21"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to evaluate assumptions about educational roles and uniform curricula."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "Neither 1 nor 2"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 22,
+      "canonicalQuestionId": "cse-2024-csat-22",
+      "sourcePages": [
+        13
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "f53610e7a76c16f6ca9af7359ce80fb074b5980da5282b223fbd01ae2cc394e7",
+        "optionsHash": "40ca2798d387da39dec0f751d2342f2b6800557601b33d9019ba31a3db8012cc",
+        "sharedContextId": "cse-2024-csat-passage-21"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Central idea",
+        "rationale": "The item asks the candidate to identify the passage’s point about students’ competencies and expectations."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "Public policy should ensure that competencies and achievements of young people are aligned with their expectations."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 23,
+      "canonicalQuestionId": "cse-2024-csat-23",
+      "sourcePages": [
+        13,
+        15
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "27f6226e05b418b95a6fc9769013cbaec74b5d61df4d387b93a7fc447f10537d",
+        "optionsHash": "06eb3dbc2a2b065b0af134ea6c89ad0a3526abf16a5c3e205426e9e4c4b7c45c",
+        "sharedContextId": "cse-2024-csat-passage-23"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:tone-and-purpose",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Tone and purpose",
+        "rationale": "The item asks the candidate to identify the author’s view of the social responsibility of science."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "Science must pursue truth but be responsible for social welfare."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 24,
+      "canonicalQuestionId": "cse-2024-csat-24",
+      "sourcePages": [
+        15
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "21ebe762fa99b44a71e4a8e82541fa10ae455bdb97850295092bd013a8320066",
+        "optionsHash": "3923bb99adf873e80be006309f64204a1c5c9d79b99bf802a5881bfd2da8818c",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:sequences-and-patterns",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Sequences and patterns",
+        "rationale": "The item asks the candidate to complete the recurring pattern of letters."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "A, A, C, D"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 25,
+      "canonicalQuestionId": "cse-2024-csat-25",
+      "sourcePages": [
+        15
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "87298ba380ea46529ab95f308b3996eb4bfef7d7899cd183e85ba24f1fc000b7",
+        "optionsHash": "af229fedf86d840edb4e12ec6b096b887fd5e75c31fa2c1a4c7d59f85f3ef2ac",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:commercial-arithmetic:ratio-and-proportion",
+        "section": "Basic Numeracy",
+        "chapter": "Commercial arithmetic",
+        "leaf": "Ratio and proportion",
+        "rationale": "The item asks the candidate to use the ratio of capital multiplied by time to determine a partner’s contribution."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "₹ 30,000"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 26,
+      "canonicalQuestionId": "cse-2024-csat-26",
+      "sourcePages": [
+        15
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "c0e8ee44d4f7827a8104c9ddc5fc15ed8349e180a24c4cbe12e83133a8a90569",
+        "optionsHash": "d1007d56b299a2a91f11f61077e38c1194edc131f605cb8ade4fdf5fe17bd0e9",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:commercial-arithmetic:percentages",
+        "section": "Basic Numeracy",
+        "chapter": "Commercial arithmetic",
+        "leaf": "Percentages",
+        "rationale": "The item asks the candidate to compare salaries after two successive percentage differences."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "56·25%"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 27,
+      "canonicalQuestionId": "cse-2024-csat-27",
+      "sourcePages": [
+        15
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "9347bfb9312bb3a9d27c53b68fe89c569c2fbd166fb523e330c97a8693931978",
+        "optionsHash": "32677c984913ec678f1bb8f47ec6023ba6e8bdaaea5d557ed3fd857d224886e9",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:commercial-arithmetic:percentages",
+        "section": "Basic Numeracy",
+        "chapter": "Commercial arithmetic",
+        "leaf": "Percentages",
+        "rationale": "The item asks the candidate to compute the percentage error from dividing instead of multiplying."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "93·75%"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 28,
+      "canonicalQuestionId": "cse-2024-csat-28",
+      "sourcePages": [
+        15
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "dcb97c78c4bbfbe04d5aa760d0b710d9f04f831870a6029334586c9ea6c24109",
+        "optionsHash": "fcab4c5ccbe2d15065773ee4c29c42bc2fc71061b48602199c0c452dd93961b9",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:commercial-arithmetic:percentages",
+        "section": "Basic Numeracy",
+        "chapter": "Commercial arithmetic",
+        "leaf": "Percentages",
+        "rationale": "The item asks the candidate to derive the share failing exactly one subject using overlapping pass and fail rates."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "20%"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 29,
+      "canonicalQuestionId": "cse-2024-csat-29",
+      "sourcePages": [
+        15
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "fc920297ceb6ce6b19d54bd475705f90c335dcfadd9d23692338b95167382229",
+        "optionsHash": "d4a0fb3b4b84f11afe04011ebd4714417316a823a989d9e69ef79124864c4b66",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:expressions-and-equations:simultaneous-equations-and-inequalities",
+        "section": "Basic Numeracy",
+        "chapter": "Expressions and equations",
+        "leaf": "Simultaneous equations and inequalities",
+        "rationale": "The item asks the candidate to translate the age statements into equations and find the age difference."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "30 years"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 30,
+      "canonicalQuestionId": "cse-2024-csat-30",
+      "sourcePages": [
+        15
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "d3473edcf7b4b1a1b90b824feb637d15521bd9346f2721902f39a7d20f6b12b5",
+        "optionsHash": "19fa372ca3edc0e07b71067249f2a94cea2ecdb45e70e44a8f2b6983c0fb872d",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:measurement:units-and-conversions",
+        "section": "Basic Numeracy",
+        "chapter": "Measurement",
+        "leaf": "Units and conversions",
+        "rationale": "The item asks the candidate to verify conversions across capacity, volume, mass and area."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "1, 2 and 3"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 31,
+      "canonicalQuestionId": "cse-2024-csat-31",
+      "sourcePages": [
+        17
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "1379f61d971c38727e90bd8f9e6487df0dbd36a44946ef07862207e6d70dd4cd",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "sharedContextId": "cse-2024-csat-passage-31"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to decide whether the author makes either sweeping claim about science and mankind."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "Neither 1 nor 2"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 32,
+      "canonicalQuestionId": "cse-2024-csat-32",
+      "sourcePages": [
+        17
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "6eae5858a433cc97f7e5ba51124bf7aadd1d12da09f4452160cfdea306aaebc6",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "sharedContextId": "cse-2024-csat-passage-31"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to test assumptions about science and modern conflict against the passage."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "2 only"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 33,
+      "canonicalQuestionId": "cse-2024-csat-33",
+      "sourcePages": [
+        17
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "2f01bbf6f6fdb1e5f89665f2dc8607c2fc9499a6377236f55d4d3fc4796cd4fa",
+        "optionsHash": "4daa68406db01e014d8c0dba23a5d9de0be4345f910fe76f328573c0815a1b8a",
+        "sharedContextId": "cse-2024-csat-passage-33"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:explicit-information",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Explicit information",
+        "rationale": "The item asks the candidate to identify the contrast between parochial and universal values stated in the passage."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "local values and universal values"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 34,
+      "canonicalQuestionId": "cse-2024-csat-34",
+      "sourcePages": [
+        17,
+        19
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "419b4db32a7de52d36155057e4baf307d507585829d0aa8fe8bcac9d48c754fd",
+        "optionsHash": "19fa372ca3edc0e07b71067249f2a94cea2ecdb45e70e44a8f2b6983c0fb872d",
+        "sharedContextId": "cse-2024-csat-passage-33"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to judge which claims about the benefits of travel the passage supports."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "1 and 2 only"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 35,
+      "canonicalQuestionId": "cse-2024-csat-35",
+      "sourcePages": [
+        19
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "4430dd165fe735dfa6b8f565b35f1b20e2857ed2ad6032601c9cb3ed9ec3cdaf",
+        "optionsHash": "85bb25846e017cd4e1d6263f60a8e42a662999c2d0af11013c9c07da8cc7bdd1",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Counting and arrangements",
+        "rationale": "The item asks the candidate to count two-digit numbers satisfying a constraint on the sum with the reversed number."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "8"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 36,
+      "canonicalQuestionId": "cse-2024-csat-36",
+      "sourcePages": [
+        19
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "d850b8e27f4518cde3a8f92aadfc9a4c1f83f7844f5c5c52bc2f0795dd20b600",
+        "optionsHash": "dcab8d82d213120f29b18f0c5eb755daf260d1198ab582905d0d7dab7c479db6",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:applied-arithmetic:averages-and-mixtures",
+        "section": "Basic Numeracy",
+        "chapter": "Applied arithmetic",
+        "leaf": "Averages and mixtures",
+        "rationale": "The item asks the candidate to convert a total equal weight for two groups into an average per person."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "42 kg"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 37,
+      "canonicalQuestionId": "cse-2024-csat-37",
+      "sourcePages": [
+        19
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "d6caab8a844935178694b1a897a97584cdea72ac171d0373d35cdc7ccf37f0a4",
+        "optionsHash": "63a2b9ecd5f7532a618beb57c38a54498d1aadbc433ced97d276ae305ab323fd",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:general-mental-ability:mental-ability:clocks-and-calendars",
+        "section": "General Mental Ability",
+        "chapter": "Mental ability",
+        "leaf": "Clocks and calendars",
+        "rationale": "The item asks the candidate to count coincidences of the hour and minute hands in a specified interval."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "3 times"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 38,
+      "canonicalQuestionId": "cse-2024-csat-38",
+      "sourcePages": [
+        19
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "8a13dc892ae1068f19f4d6e20abe36883f5faaf8249ea261b47c2bb731315b4d",
+        "optionsHash": "8cab9aa152147844a053f60925f5927419b4af527f5b8b15b0f7d63944a21923",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:general-mental-ability:mental-ability:clocks-and-calendars",
+        "section": "General Mental Ability",
+        "chapter": "Mental ability",
+        "leaf": "Clocks and calendars",
+        "rationale": "The item asks the candidate to match calendars using the same starting weekday and leap-year status."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "2031"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 39,
+      "canonicalQuestionId": "cse-2024-csat-39",
+      "sourcePages": [
+        19
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "e06e382990d023f698645d223cbfbf38e49c3128937cd4255178ed6156f7ec37",
+        "optionsHash": "19fa372ca3edc0e07b71067249f2a94cea2ecdb45e70e44a8f2b6983c0fb872d",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:divisibility",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Divisibility",
+        "rationale": "The item asks the candidate to determine the parity of products and powers from the stated parities."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "1, 2 and 3"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 40,
+      "canonicalQuestionId": "cse-2024-csat-40",
+      "sourcePages": [
+        19
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "725a1f6bcbda88ec0047a0bf20bc496abf18a4b17086794f21a785cccc270c6a",
+        "optionsHash": "57474d76873203ef39bd463ae6eb5a8e02e9c7183582dd2ca8ad53dcf153b766",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:general-mental-ability:mental-ability:clocks-and-calendars",
+        "section": "General Mental Ability",
+        "chapter": "Mental ability",
+        "leaf": "Clocks and calendars",
+        "rationale": "The item asks the candidate to calculate the angle between the hands from their movements over the hour."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "17·5°"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 41,
+      "canonicalQuestionId": "cse-2024-csat-41",
+      "sourcePages": [
+        21
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "a0ca4eee71c09b7dccd36d6697a06dc4b5da1bf047e19857ace78a976f03c83e",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "sharedContextId": "cse-2024-csat-passage-41"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to infer what fixed-duration classrooms imply for learning and differentiation."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "Both 1 and 2"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 42,
+      "canonicalQuestionId": "cse-2024-csat-42",
+      "sourcePages": [
+        21
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "deb72776b3779a92ef6fdca3520e94b54f6974acbc4c22efc59b04140a1ada7c",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "sharedContextId": "cse-2024-csat-passage-41"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to test whether the author assumes existing schooling is sufficient."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "Neither 1 nor 2"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 43,
+      "canonicalQuestionId": "cse-2024-csat-43",
+      "sourcePages": [
+        21,
+        23
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "ec94fd700de3d984c72b94c46b4436d5e16128f8e2251a1fd7e5bfd0059d5a7e",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "sharedContextId": "cse-2024-csat-passage-43"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to assess assumptions about adolescent attitudes and parental behaviour."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "1 only"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 44,
+      "canonicalQuestionId": "cse-2024-csat-44",
+      "sourcePages": [
+        21,
+        23
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "cfbf531899cd05c9a68415613c8fe781c9d2c17910948575237009952a97c271",
+        "optionsHash": "b761e2b3b7d8c5bde99bf83729adf2bc4a62324b0bde491704954830465f0457",
+        "sharedContextId": "cse-2024-csat-passage-43"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Central idea",
+        "rationale": "The item asks the candidate to identify the central point about parental involvement during adolescence."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "Parents in general may not be of much help when children are on their way to becoming adults."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 45,
+      "canonicalQuestionId": "cse-2024-csat-45",
+      "sourcePages": [
+        23
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "0c115f85b24c623660593bd4d39a0f1095a696b0279dc92a8b099a6c2b3d7332",
+        "optionsHash": "3d79c993048007b6dd0ec0d1d378fdfeff68ffb7882a95b10005c7a2b06c7b16",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:integers-and-fractions",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Integers and fractions",
+        "rationale": "The item asks the candidate to count a specified digit across page numbers by place value."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "56"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 46,
+      "canonicalQuestionId": "cse-2024-csat-46",
+      "sourcePages": [
+        23
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "34ec208ba1f337ef356c21a2e40c2265d4e82af1ff1d2c3bf51fad6ddfb63415",
+        "optionsHash": "e90971442ddf451ffd02361d9e188e9cf0efe6092c48066740958164c451daee",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:sequences-and-patterns",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Sequences and patterns",
+        "rationale": "The item asks the candidate to recognize the nested number sequence and sum the requested terms."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "84"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 47,
+      "canonicalQuestionId": "cse-2024-csat-47",
+      "sourcePages": [
+        23
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "55d8537157901b112397b398cd82312565d37cd5822231816c6ef2d73fe6d650",
+        "optionsHash": "4ecc33485e4a5af7c9c78661e9a891ec693c441bbb5df229eacb85d30576a138",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:commercial-arithmetic:percentages",
+        "section": "Basic Numeracy",
+        "chapter": "Commercial arithmetic",
+        "leaf": "Percentages",
+        "rationale": "The item asks the candidate to work backward from the total price through two percentage markups."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "₹ 1,350"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 48,
+      "canonicalQuestionId": "cse-2024-csat-48",
+      "sourcePages": [
+        23
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "1e6b28045c3a392f08f6f08d1b1eeb2673efc5a3c2474eeacf4b724d557ad0f2",
+        "optionsHash": "d821115395b1594b19e1c10f40aac93ab9a7e092d9ce6e035d97e02b73509d51",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Counting and arrangements",
+        "rationale": "The item asks the candidate to test admissible digit assignments in a place-value sum."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "9"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 49,
+      "canonicalQuestionId": "cse-2024-csat-49",
+      "sourcePages": [
+        23
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "3c3c9f450fe2a89ad6d4b372bd47f4c9b1190fb280a4a7cbc161a2c7eb56e10a",
+        "optionsHash": "98f7940be83ee49f419143912af3df822e1140fa219a08c66353f22341125b4b",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Counting and arrangements",
+        "rationale": "The item asks the candidate to enumerate ordered natural-number triplets satisfying chained inequalities."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "Four triplets"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 50,
+      "canonicalQuestionId": "cse-2024-csat-50",
+      "sourcePages": [
+        23
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "909861daed0653e668f5d64d8b03616b8e82e4010e48cd10470b31d6936e6678",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:expressions-and-equations:simultaneous-equations-and-inequalities",
+        "section": "Basic Numeracy",
+        "chapter": "Expressions and equations",
+        "leaf": "Simultaneous equations and inequalities",
+        "rationale": "The item asks the candidate to deduce equivalent cost relations from a linear equation."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "Both 1 and 2"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 51,
+      "canonicalQuestionId": "cse-2024-csat-51",
+      "sourcePages": [
+        25
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "244fcf52888151cc8243e0a7cd7616dc8fe5d94ffa8e389b5659de63a256321f",
+        "optionsHash": "347f6b21ea80e6d76c47249def5e202a7df4d7ead374e919a00235d0d0249806",
+        "sharedContextId": "cse-2024-csat-passage-51"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:conclusions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Conclusions",
+        "rationale": "The item asks the candidate to infer a practical application of converting carbon dioxide to stone."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "This can be used as one of the methods of carbon sequestration."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 52,
+      "canonicalQuestionId": "cse-2024-csat-52",
+      "sourcePages": [
+        25
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "0022893c1b8158eff3f84e8c2c146e3dec7712c80304f83254e57e73ad7e6b5b",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "sharedContextId": "cse-2024-csat-passage-52"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to test claims about iceberg melt and Southern Ocean productivity."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "Both 1 and 2"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 53,
+      "canonicalQuestionId": "cse-2024-csat-53",
+      "sourcePages": [
+        25,
+        27
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "273c7b124d418c5973a85326770c80f93e7e451f0fb80b49cd94b7cba6c2264d",
+        "optionsHash": "a807eca8a35bd8e0787ef2226b2521fe4a7e782a553007179d50c29250a9e824",
+        "sharedContextId": "cse-2024-csat-passage-53"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:conclusions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Conclusions",
+        "rationale": "The item asks the candidate to identify the practical implication the passage supports."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "This finding can help in the development of organic, ecologically sustainable pesticides."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 54,
+      "canonicalQuestionId": "cse-2024-csat-54",
+      "sourcePages": [
+        27
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "25ca627e4e2812f37885b1ba12d5aedb9cf2a5589dcce1153df0ff831c789d37",
+        "optionsHash": "6787e33e1251e259faab5156f9139905c21f857c9dbe5aa27df8bcbd753396d9",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:divisibility",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Divisibility",
+        "rationale": "The item asks the candidate to use congruences of two powers to determine the divisor."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "10"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 55,
+      "canonicalQuestionId": "cse-2024-csat-55",
+      "sourcePages": [
+        27
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "94c8d89b4d6aa02cae0e9c4cc2d21704570838a39d2f27d408626989a2d8470a",
+        "optionsHash": "e84a1ef6a098afe0e8d36d70881cce07fb621e37cf30e715502c137a4eb04922",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Counting and arrangements",
+        "rationale": "The item asks the candidate to find when a fixed sum admits more than one ordered positive integer pair."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "5"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 56,
+      "canonicalQuestionId": "cse-2024-csat-56",
+      "sourcePages": [
+        27
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "e02fda36f0b1fc522f920a3ac80c80e20fb43cf81ab7c55096568479baf12d23",
+        "optionsHash": "e24f12d4baeea03dfefcafc8341252bb4a0cfcaa284c5fe87ec7691b58dfc5f1",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:directions-and-relations",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Directions and relations",
+        "rationale": "The item asks the candidate to reconstruct the initial walking direction from the route and destination."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "South"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 57,
+      "canonicalQuestionId": "cse-2024-csat-57",
+      "sourcePages": [
+        27
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "978b3fd7a1b1515dd127024d6da93e032c17b2ab0da4185dd24af8d0513f001a",
+        "optionsHash": "675cf8b8b3f185a2ffe20374cde03ac282b59499b447c364095e4754684c1320",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:directions-and-relations",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Directions and relations",
+        "rationale": "The item asks the candidate to track heading through a left turn and a 225-degree rotation."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "North-East"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 58,
+      "canonicalQuestionId": "cse-2024-csat-58",
+      "sourcePages": [
+        27
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "56b9f83ed4fc0e377d142f6192fce053e4cc20b0e0dbd78db64a59cceb626c44",
+        "optionsHash": "cbd45d01a36188a412cb08618bb66dde8d87b181bfcb7627fe01817115400b07",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:deductive-reasoning:statements-and-conclusions",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Deductive reasoning",
+        "leaf": "Statements and conclusions",
+        "rationale": "The item asks the candidate to decide whether facts about exports or imports follow from production rank."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "Neither Conclusion–I nor Conclusion–II follows"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 59,
+      "canonicalQuestionId": "cse-2024-csat-59",
+      "sourcePages": [
+        29
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "e7a30a6215cb067f0d725fb78dfcf9625e769167652832095ece910539a6efe4",
+        "optionsHash": "568d52b9bd4f6fe195933a4ac6ef876118f4e89e7a9db21f3ffbe3f6754a6ba7",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:data-sufficiency",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Data sufficiency",
+        "rationale": "The item asks the candidate to test which statements suffice to determine two natural numbers."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "The Question can be answered by using both the Statements together, but cannot be answered using either Statement alone"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 60,
+      "canonicalQuestionId": "cse-2024-csat-60",
+      "sourcePages": [
+        29
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "0510b7fbaab81ccd07142786e0f81916a3566a33545b77d9a8fba4c06b66a83e",
+        "optionsHash": "568d52b9bd4f6fe195933a4ac6ef876118f4e89e7a9db21f3ffbe3f6754a6ba7",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:data-sufficiency",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Data sufficiency",
+        "rationale": "The item asks the candidate to test which data suffice to determine download time."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "The Question can be answered by using both the Statements together, but cannot be answered using either Statement alone"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 61,
+      "canonicalQuestionId": "cse-2024-csat-61",
+      "sourcePages": [
+        31
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "31deb9a77a2174b11ca10aac8fbcdbba8d7f063d2091e119d65e2ac1bcd648ca",
+        "optionsHash": "bbfbdf48548036f153e342319dca6af6155649cd770e4e1c54b777ca37564c60",
+        "sharedContextId": "cse-2024-csat-passage-61"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Central idea",
+        "rationale": "The item asks the candidate to identify the passage’s central point about responsible media and reality."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "Responsible media should not distort the real in an ideal democracy."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 62,
+      "canonicalQuestionId": "cse-2024-csat-62",
+      "sourcePages": [
+        31
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "5a4b5250ae52c37b8f127d966ff17bc19c68d3fc1e8daa70dc6d099d3b529d6e",
+        "optionsHash": "4b993f0024b66383adbc6905f32c4dbad565b9e9b92034ed2554952c6d96fb0f",
+        "sharedContextId": "cse-2024-csat-passage-62"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:conclusions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Conclusions",
+        "rationale": "The item asks the candidate to infer the privacy and security implication of interconnected household devices."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "Interconnected devices can be at security risk and home users may have privacy risk."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 63,
+      "canonicalQuestionId": "cse-2024-csat-63",
+      "sourcePages": [
+        31,
+        33
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "fb6eff1698cf1b5bc3bfe19d6a68c3e011faad61f982cd14577478ee037d2ff9",
+        "optionsHash": "8847fe6caf91eb513b8c4a53d30ab97408460ebc65b36b4cf2275cfb3aa3c180",
+        "sharedContextId": "cse-2024-csat-passage-63"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Central idea",
+        "rationale": "The item asks the candidate to identify the passage’s principal claim about environmental standards and growth."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "Maintaining high environmental standards is now a prerequisite for achieving a steady, sufficient and inclusive growth."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 64,
+      "canonicalQuestionId": "cse-2024-csat-64",
+      "sourcePages": [
+        33
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "67996cd7b50ad4e143d0ca40a1e0c7e5c0e5cffb6e7efaebaa1865ea36033459",
+        "optionsHash": "568d52b9bd4f6fe195933a4ac6ef876118f4e89e7a9db21f3ffbe3f6754a6ba7",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:data-sufficiency",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Data sufficiency",
+        "rationale": "The item asks the candidate to test whether the given product and odd quotient determine distinct natural numbers."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "The Question can be answered by using both the Statements together, but cannot be answered using either Statement alone"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 65,
+      "canonicalQuestionId": "cse-2024-csat-65",
+      "sourcePages": [
+        33
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "df88cdd122e04e61f379fa3d689e4565ac6fbee7c1c61b3d7921449709ab72b4",
+        "optionsHash": "568d52b9bd4f6fe195933a4ac6ef876118f4e89e7a9db21f3ffbe3f6754a6ba7",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:data-sufficiency",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Data sufficiency",
+        "rationale": "The item asks the candidate to test whether stated fractions determine who received the least."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "The Question can be answered by using both the Statements together, but cannot be answered using either Statement alone"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 66,
+      "canonicalQuestionId": "cse-2024-csat-66",
+      "sourcePages": [
+        35
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "5b894fdf067639e9a43bb79b7cf3430ce01ab44ca4de339a246682fe91550d7d",
+        "optionsHash": "568d52b9bd4f6fe195933a4ac6ef876118f4e89e7a9db21f3ffbe3f6754a6ba7",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:data-sufficiency",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Data sufficiency",
+        "rationale": "The item asks the candidate to test whether average and extreme marks determine class size."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "The Question cannot be answered even by using both the Statements together"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 67,
+      "canonicalQuestionId": "cse-2024-csat-67",
+      "sourcePages": [
+        35
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "90c524d041254016ab0f2e0d4733480f614c47b721a6cf1b25fc2a63d0016744",
+        "optionsHash": "568d52b9bd4f6fe195933a4ac6ef876118f4e89e7a9db21f3ffbe3f6754a6ba7",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:data-sufficiency",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Data sufficiency",
+        "rationale": "The item asks the candidate to test whether two conditions uniquely identify a triple of distinct primes."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "The Question can be answered by using one of the Statements alone, but cannot be answered using the other Statement alone"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 68,
+      "canonicalQuestionId": "cse-2024-csat-68",
+      "sourcePages": [
+        35
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "52a0038521ed440559250a129b7bf1bff59b5d390476e73eb508b173c444e439",
+        "optionsHash": "568d52b9bd4f6fe195933a4ac6ef876118f4e89e7a9db21f3ffbe3f6754a6ba7",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:data-sufficiency",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Data sufficiency",
+        "rationale": "The item asks the candidate to test what integrality conditions determine integrality of the sum."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "The Question cannot be answered even by using both the Statements together"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 69,
+      "canonicalQuestionId": "cse-2024-csat-69",
+      "sourcePages": [
+        37
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "b9e684f7e5fc8430d23eec7d9973f5a950c06a59ea884045e9fb4c6bbacf9603",
+        "optionsHash": "568d52b9bd4f6fe195933a4ac6ef876118f4e89e7a9db21f3ffbe3f6754a6ba7",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:data-sufficiency",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Data sufficiency",
+        "rationale": "The item asks the candidate to test which price order statements fix the cost of one article."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "The Question can be answered by using both the Statements together, but cannot be answered using either Statement alone"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 70,
+      "canonicalQuestionId": "cse-2024-csat-70",
+      "sourcePages": [
+        37
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "274af6e748e2b32817ac27018cf9d0af3aac09a99bae4f56bb597a7988468fd0",
+        "optionsHash": "568d52b9bd4f6fe195933a4ac6ef876118f4e89e7a9db21f3ffbe3f6754a6ba7",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:data-sufficiency",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Data sufficiency",
+        "rationale": "The item asks the candidate to test whether equal and unequal sums decide which student scored higher."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "The Question cannot be answered even by using both the Statements together"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 71,
+      "canonicalQuestionId": "cse-2024-csat-71",
+      "sourcePages": [
+        39
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "f00fb1d8309e27a2aa346e072d27db0563126a4a074a7057b4f81bf6dc8e695e",
+        "optionsHash": "220cfb91936880ea25b0435baabcfb0b613239af719bb659a0000476577a7bad",
+        "sharedContextId": "cse-2024-csat-passage-71"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Central idea",
+        "rationale": "The item asks the candidate to identify the central message about poetry and resistance to tyranny."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "In a world of violence, tyranny and bigotry, poetry is a form of dynamic resistance."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 72,
+      "canonicalQuestionId": "cse-2024-csat-72",
+      "sourcePages": [
+        39
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "9989eb6ec7b02e17dcf11d6bf45ccc0d0b02dfb2a30e10867b45c5a4d53a4c42",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "sharedContextId": "cse-2024-csat-passage-72"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to test aesthetic assumptions against the passage’s account of flowers."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "Neither 1 nor 2"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 73,
+      "canonicalQuestionId": "cse-2024-csat-73",
+      "sourcePages": [
+        41
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "f7587c82bdbcb40f2d23ab26b9517a7bcc482cb8c41c4a3b026126cf7a86ebe7",
+        "optionsHash": "568d52b9bd4f6fe195933a4ac6ef876118f4e89e7a9db21f3ffbe3f6754a6ba7",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:data-sufficiency",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Data sufficiency",
+        "rationale": "The item asks the candidate to test whether stated age relations determine the difference between reversed digits."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "The Question can be answered by using one of the Statements alone, but cannot be answered using the other Statement alone"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 74,
+      "canonicalQuestionId": "cse-2024-csat-74",
+      "sourcePages": [
+        41
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "bb23251242d8e43cc4ce3c0698849183d7c0c15a5168221217d365650c9576fc",
+        "optionsHash": "e4f83333c52ec54cc411ecca786cd282304b993874ee9debb90e0ddaa1863434",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:deductive-reasoning:statements-and-conclusions",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Deductive reasoning",
+        "leaf": "Statements and conclusions",
+        "rationale": "The item asks the candidate to test whether ordered statement pairs follow from an either-or premise."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "Both SP and RQ"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 75,
+      "canonicalQuestionId": "cse-2024-csat-75",
+      "sourcePages": [
+        41
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "73a86a7e1d1bd45a8d4d0681903af2695bb050f7418be0c0aa1ab7b757d452d6",
+        "optionsHash": "39e8d5bdc269ddafed6a9ac704c9b42402ef0412c4a3f5db1551cb7f523e6eab",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:general-mental-ability:mental-ability:logical-and-numerical-patterns",
+        "section": "General Mental Ability",
+        "chapter": "Mental ability",
+        "leaf": "Logical and numerical patterns",
+        "rationale": "The item asks the candidate to replace coded arithmetic operations simultaneously and evaluate the expression."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "−25"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 76,
+      "canonicalQuestionId": "cse-2024-csat-76",
+      "sourcePages": [
+        43
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "f1cbf53b21f9711ba329ae96360490c7ccb87eaa47d7eda6c907e94f2ec94e30",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:deductive-reasoning:statements-and-conclusions",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Deductive reasoning",
+        "leaf": "Statements and conclusions",
+        "rationale": "The item asks the candidate to test what follows from coded inequalities and equalities."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "Neither 1 nor 2"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 77,
+      "canonicalQuestionId": "cse-2024-csat-77",
+      "sourcePages": [
+        43
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "afeee2be9e6ef0037cde345721f1d9e2a7271300bb5cd39532ddafcc570c5a7c",
+        "optionsHash": "84428e696ad9fbf0c61f37df71f6ce3bc0dfc4aad8a1954bd76363791bb40466",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:general-mental-ability:mental-ability:coding-and-classification",
+        "section": "General Mental Ability",
+        "chapter": "Mental ability",
+        "leaf": "Coding and classification",
+        "rationale": "The item asks the candidate to infer a numerical code from the positions of letters."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "11880"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 78,
+      "canonicalQuestionId": "cse-2024-csat-78",
+      "sourcePages": [
+        43
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "d7f63f51ef02b58e1ddea512b8d073bc6211790eff5dc1bb113316a472c8f9f6",
+        "optionsHash": "340c58d5b8b749e0b111c20763123a0ec9ddedf647433759eade03ddaf5bdc0e",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:general-mental-ability:mental-ability:coding-and-classification",
+        "section": "General Mental Ability",
+        "chapter": "Mental ability",
+        "leaf": "Coding and classification",
+        "rationale": "The item asks the candidate to extend the printed word transformation to a new word."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "AANERA"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 79,
+      "canonicalQuestionId": "cse-2024-csat-79",
+      "sourcePages": [
+        43
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "89f35c85be2425eb8317e2ec07e492820753e6a8f2c3fecbfb3663a50a3739d6",
+        "optionsHash": "e622ca8357a7b450876c9a635d234eba08cac32ee696e6efd92054ac6a11674b",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:sequences-and-patterns",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Sequences and patterns",
+        "rationale": "The item asks the candidate to identify the rule for the sequence and supply its missing term."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "155"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 80,
+      "canonicalQuestionId": "cse-2024-csat-80",
+      "sourcePages": [
+        43
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "b2df62cfde72672164cfbd9f3944a069755fbd188295ab9ca479ce2af624bd3e",
+        "optionsHash": "079c37df774404db38c2f0fca8b0438a2d514d1db61424dbeb09492269657fd6",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:general-mental-ability:mental-ability:coding-and-classification",
+        "section": "General Mental Ability",
+        "chapter": "Mental ability",
+        "leaf": "Coding and classification",
+        "rationale": "The item asks the candidate to resolve an unknown letter-to-number mapping using the given constraints."
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "2"
+        ]
+      }
+    }
+  ]
+}

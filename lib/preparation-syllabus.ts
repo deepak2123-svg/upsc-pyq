@@ -79,12 +79,13 @@ export const csatSyllabus: readonly SyllabusSection[] = [
     ['Situational problems', ['Evaluating alternatives', 'Public-service decisions', 'Problem-solving strategies']],
   ]],
   ['General Mental Ability', [
-    ['Mental ability', ['Coding and classification', 'Analogies', 'Logical and numerical patterns', 'Cubes and spatial reasoning']],
+    ['Mental ability', ['Coding and classification', 'Analogies', 'Logical and numerical patterns', 'Cubes and spatial reasoning', 'Clocks and calendars']],
   ]],
   ['Basic Numeracy', [
     ...elementaryMaths[0][1].map(([chapter, leaves]): [string, readonly string[]] => [chapter,
       chapter === 'Number system' ? [...leaves, 'Counting and arrangements'] : leaves]),
     ['Expressions and equations', ['Simultaneous equations and inequalities']],
+    ['Measurement', ['Units and conversions']],
   ]],
   ['Data Interpretation', [
     ['Interpreting data', ['Tables', 'Bar and line charts', 'Pie charts', 'Graphs and data sufficiency']],

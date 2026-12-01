@@ -1,7 +1,7 @@
 {
   "templateVersion": 1,
   "paperId": "cse-2024-gs-i",
-  "workflowState": "eligible-for-release-verification",
+  "workflowState": "live-verified",
   "sourceIdentity": {
     "exam": "CSE",
     "year": 2024,
@@ -990,5 +990,16 @@
       "accountingAction": "new",
       "disposition": "official-final"
     }
-  ]
+  ],
+  "productionVerification": {
+    "date": "2026-12-01",
+    "commit": "63ac9d5c2b1c0d83f6c4bf6461d1d3216a8ecc09",
+    "url": "https://upscpuraan.vercel.app/papers/cse-2024-gs-i",
+    "deployment": "https://vercel.com/deepakkarnal321-1406s-projects/upscpuraan/6F34aEYJzMTygRK4vb98Exe6PkqK",
+    "scoreableQuestions": 97,
+    "projectedQuestions": 97,
+    "gradedOptions": 388,
+    "chromiumScenarios": 3,
+    "printedPdfPages": 14
+  }
 }

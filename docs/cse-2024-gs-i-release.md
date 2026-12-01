@@ -24,3 +24,7 @@ The release accounts for 100 printed Series A questions. The final key scores 97
 ## Local release verification
 
 The production build and 318 automated tests passed. All five Chromium scenarios passed, including the 2025 CSAT regression. The 14-page PDF was visually checked. All 97 scored questions, 388 option positions, 97 key entries and three withdrawal notices were confirmed in the export.
+
+## Production verification
+
+Commit 63ac9d5c2b1c0d83f6c4bf6461d1d3216a8ecc09 deployed successfully. Live checks matched the 97-question answer-free roster, 388 grading cases, three exclusions and the preserved key hash. Two production Chromium scenarios passed on the first run. The search and legacy-link scenario passed on retry after a browser network change. [Live paper](https://upscpuraan.vercel.app/papers/cse-2024-gs-i) · [Vercel deployment](https://vercel.com/deepakkarnal321-1406s-projects/upscpuraan/6F34aEYJzMTygRK4vb98Exe6PkqK)

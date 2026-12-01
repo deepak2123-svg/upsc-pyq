@@ -1,5 +1,6 @@
 import {historicalPyqQuestions,type PyqQuestion} from './pyq-catalog';
 import {questionEligible} from './question-review';
+import cse2024Csat from '../content/cse-2024-csat-official-paper.json' with {type:'json'};
 import cse2025Csat from '../content/cse-2025-csat-official-paper.json' with {type:'json'};
 import cse2024Gs from '../content/cse-2024-gs-i-official-paper.json' with {type:'json'};
 import cse2025Gs from '../content/cse-2025-gs-i-official-paper.json' with {type:'json'};
@@ -25,6 +26,7 @@ const reviewedCsePapers = new Map<string,{paper:'GS-I'|'GS-II';release:ReviewedC
   ['CSE:paper:2025', {paper:'GS-I', release:cse2025Gs}],
   ['CSE:csat:2025', {paper:'GS-II', release:cse2025Csat}],
   ['CSE:paper:2024', {paper:'GS-I', release:cse2024Gs}],
+  ['CSE:csat:2024', {paper:'GS-II', release:cse2024Csat}],
 ]);
 const reviewedCseQuestionIds = new Set([...reviewedCsePapers.values()].flatMap(({release}) => release.questions.map(question => question.id)));
 export function isReviewedCsePaperQuestion(id:string) { return reviewedCseQuestionIds.has(id); }
