@@ -32,7 +32,9 @@ import nda2024IIMathematics from '../../../content/nda-2024-ii-mathematics-offic
 import nda2023IIMathematics from '../../../content/nda-2023-ii-mathematics-official-paper.json';
 import {getPreparationInventory} from '../../../lib/preparation-catalog';
 import {questionEligible} from '../../../lib/question-review';
-import type {PracticeRecipeV4} from '../../../lib/practice-types';
+import type {PracticeRecipeV4,PracticeRecipeV5} from '../../../lib/practice-types';
+import {reviewedCsePaperBySlug,reviewedCsePaperSlugs,resolvePaperKeys} from '../../../lib/paper-practice-catalog';
+import {csePaperName} from '../../../lib/cse-paper';
 
 type PaperQuestion={id:string;questionNumber:number;preparationScope:string};
 type PaperData={paperId:string;questions:PaperQuestion[];evidence?:{status:string;series?:string;url?:string;asset?:string|null;sha256?:string|null}};
@@ -67,11 +69,20 @@ const papers:Record<string,{data:PaperData;title:string;summary:string;notice:st
  'nda-2024-ii-gat':{data:nda2024II,title:'NDA II 2024 · GAT',summary:'149 available / 150 source questions · Q123 withdrawn',notice:'The complete archived Series A key marks Q123 withdrawn; the other 149 questions are available for scored practice.'},
 };
 
-export function generateStaticParams(){return Object.keys(papers).map(slug=>({slug}));}
-export async function generateMetadata({params}:{params:Promise<{slug:string}>}){const paper=papers[(await params).slug];return paper?{title:`${paper.title} — full past paper`}:{};}
+export function generateStaticParams(){return [...Object.keys(papers),...reviewedCsePaperSlugs()].map(slug=>({slug}));}
+export async function generateMetadata({params}:{params:Promise<{slug:string}>}){
+ const {slug}=await params;
+ const cse=reviewedCsePaperBySlug(slug);
+ if(cse)return {title:cseTitle(cse)};
+ const paper=papers[slug];
+ return paper?{title:`${paper.title} — full past paper`}:{};
+}
 
 export default async function PastPaperPage({params}:{params:Promise<{slug:string}>}){
- const paper=papers[(await params).slug];
+ const {slug}=await params;
+ const cse=reviewedCsePaperBySlug(slug);
+ if(cse)return <CsePastPaperPage paper={cse}/>;
+ const paper=papers[slug];
  if(!paper)notFound();
  const cds=paper.data.paperId.startsWith('cds-');
  const preparationExam=cds?'CDS':'NDA';
@@ -93,5 +104,39 @@ export default async function PastPaperPage({params}:{params:Promise<{slug:strin
   <p className="original-paper-notice">{paper.notice} Original wording, question numbers and option order are preserved.</p>
   <OfficialPaperLauncher choices={choices} paperTitle={paper.title} timeLimitLabel={cds?'General Knowledge':mathematics?'Mathematics':'GAT'}/>
   <details className="original-paper-provenance"><summary>Source and answer evidence</summary><p>{official?'The available questions use the preserved official UPSC final answer key.':provisional?'The available questions use the preserved official UPSC provisional answer key.':archived?'The complete post-examination key scan covers all four booklet series, records 149 scored questions and marks one withdrawal. Its original issuer URL was not recovered, so it is labelled as an archived final key.':'Available questions were retained after individual review.'}</p>{evidence?.url||evidence?.asset?<p>{evidence.url?<a href={evidence.url} target="_blank" rel="noreferrer">Answer evidence</a>:null}{evidence.url&&evidence.asset?' · ':null}{evidence.asset?<a href={evidence.asset} target="_blank" rel="noreferrer">Preserved copy</a>:null}</p>:null}{evidence?.sha256?<p>Key SHA-256: <code>{evidence.sha256}</code></p>:null}</details>
+ </main></>;
+}
+
+type ReviewedCsePaper = NonNullable<ReturnType<typeof reviewedCsePaperBySlug>>;
+
+function cseTitle(paper:ReviewedCsePaper) {
+ return 'CSE Prelims '+paper.release.source.year+' · '+csePaperName(paper.paper);
+}
+
+function CsePastPaperPage({paper}:{paper:ReviewedCsePaper}) {
+ const {release,paperKey}=paper;
+ const {source,evidence,questions}=release;
+ const title=cseTitle(paper);
+ const paperName=csePaperName(paper.paper);
+ const view=paper.paper==='GS-II'?'cse-csat':'cse-gs';
+ const keyType=evidence.status==='official-final'?'final':'provisional';
+ const count=resolvePaperKeys([paperKey]).length;
+ const recipe:PracticeRecipeV5={version:5,paperKeys:[paperKey],order:'newest',count:'all',durationMinutes:120};
+ const date=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(source.examinationDate));
+ return <><SiteHeader/><main className="original-paper-page">
+  <Link href="/papers">← Practice official papers</Link>
+  <header>
+   <div className="eyebrow">Official UPSC {keyType} key · Series {evidence.series}</div>
+   <h1>{title}</h1>
+   <p>{count} scored / {questions.length} printed · {date}</p>
+  </header>
+  {evidence.droppedQuestions.length>0&&<p className="original-paper-notice">Questions excluded by UPSC are recorded in the answer key and are outside the practice score.</p>}
+  <OfficialPaperLauncher choices={[{label:'Full '+paperName,count,recipe}]} paperTitle={title} timeLimitLabel={paperName}/>
+  <details className="original-paper-provenance">
+   <summary>Source and answer evidence</summary>
+   <p><a href={source.originalPdfUrl}>Original bilingual question paper</a> · <a href={evidence.asset}>Preserved {keyType} key</a> · <a href={evidence.url}>Official {keyType} key on UPSC</a></p>
+   <p>Key SHA-256 <code>{evidence.sha256}</code></p>
+  </details>
+  <p><Link href={'/prepare/CSE?view='+view}>Practise by syllabus topic</Link> · <Link href={'/trends?exam=CSE&view='+view}>CSE trends</Link></p>
  </main></>;
 }

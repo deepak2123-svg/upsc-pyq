@@ -1,7 +1,7 @@
 {
   "templateVersion": 1,
   "paperId": "cse-2026-csat",
-  "workflowState": "local-release-verified",
+  "workflowState": "live-verified",
   "sourceIdentity": {
     "exam": "CSE",
     "year": 2026,
@@ -923,5 +923,16 @@
     "date": "2026-12-01",
     "examinationListing": "https://www.upsc.gov.in/active-examinations/civil-services-preliminary-examination-2026/",
     "finding": "No superseding final key was listed. The 27 May PIB notice announced the provisional key and describes when the final key will be released. The archived direct key link had previously returned HTTP 404."
+  },
+  "productionVerification": {
+    "verifiedAt": "2026-12-01",
+    "commit": "eac8dc0280a6735bfd3731317d88e3ccc342e185",
+    "deployment": "https://vercel.com/deepakkarnal321-1406s-projects/upscpuraan/Bt9pjicAnNPnzPynRkB8wBAMaFHQ",
+    "paperUrl": "https://upscpuraan.vercel.app/papers/cse-2026-csat",
+    "verifiedInventory": 80,
+    "verifiedGradingCases": 320,
+    "verifiedTrendComponents": 6,
+    "browserScenariosPassed": 4,
+    "keySha256": "85913025d2db1b77096489aff6f27a1ba94a81681e3087cc974fdfa1382d004a"
   }
 }

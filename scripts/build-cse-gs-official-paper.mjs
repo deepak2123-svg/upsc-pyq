@@ -1,0 +1,162 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import fs from 'node:fs';
+
+const year = Number(process.argv[2]);
+assert.ok(Number.isInteger(year) && year >= 2013, 'Supply the CSE Prelims examination year.');
+const paperId = 'cse-'+year+'-gs-i';
+const audit = 'content/audits/'+paperId;
+const draftPath = 'content/staging/'+paperId+'-review-draft.json';
+const read = path => JSON.parse(fs.readFileSync(path,'utf8'));
+const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+const recordHash = record => hash(JSON.stringify(record));
+const register = read(audit+'-paper-register.json');
+const draft = read(draftPath);
+const signoff = read(audit+'-source-signoff.json');
+const key = read(audit+'-key-transcriptions.json');
+const source = register.sourceIdentity;
+const keyDocument = register.officialKeyDocuments[0];
+const evidence = {
+  status:keyDocument.type, series:source.bookletSeries, url:keyDocument.sourceUrl,
+  asset:'/papers/'+paperId+'/official-'+(keyDocument.type==='official-final'?'final':'provisional')+'-key.pdf',
+  sha256:keyDocument.downloadedSha256, droppedQuestions:keyDocument.droppedQuestions,
+};
+assert.ok(['official-final','official-provisional'].includes(evidence.status));
+assert.ok([register.paperId,draft.paperId,signoff.paperId,key.paperId].every(id=>id===paperId));
+assert.deepEqual([source.exam,source.year,source.paperNumber,source.session],['CSE',year,'I','Prelims']);
+assert.equal(key.series,source.bookletSeries);
+const expected = Array.from({length:keyDocument.expected},(_,i)=>i+1);
+assert.deepEqual(register.expectedQuestionNumbers,expected);
+assert.deepEqual(register.printedQuestionSlots.map(slot=>slot.number),expected);
+assert.deepEqual(draft.records.map(question=>question.number),expected);
+assert.deepEqual(signoff.reviewedNumbers,expected);
+assert.equal(signoff.questionPaperSha256,source.originalPdfSha256);
+assert.equal(signoff.reviewedDraftSha256,hash(fs.readFileSync(draftPath)));
+assert.equal(signoff.keyPdfSha256,evidence.sha256);
+assert.equal(key.keyPdfSha256,evidence.sha256);
+assert.equal(hash(fs.readFileSync('public'+evidence.asset)),evidence.sha256);
+const [rows,cols] = key.transcriptions;
+assert.deepEqual(Array.from({length:cols.columns.length},(_,i)=>rows.rows.filter(row=>row.length>i).map(row=>row[i])).flat(),key.options);
+assert.deepEqual(cols.columns.flatMap(col=>[...col]),key.options);
+assert.equal(key.options.length,expected.length);
+assert.ok(key.options.every(option=>/^[A-DX]$/.test(option)));
+assert.deepEqual(expected.filter(n=>key.options[n-1]==='X'),evidence.droppedQuestions);
+assert.equal(keyDocument.scored,expected.length-evidence.droppedQuestions.length);
+
+const registry = read('content/taxonomy/upsc-prelims-v2-draft.json');
+const taxonomy = new Map(registry.nodes.map(node=>[node.id,node]));
+function placement(id) {
+  const leaf=taxonomy.get(id);
+  const chapter=taxonomy.get(leaf?.parentId);
+  const section=taxonomy.get(chapter?.parentId);
+  const subject=taxonomy.get(section?.parentId);
+  assert.equal(leaf?.kind,'subpart',id);
+  assert.equal(chapter?.kind,'chapter',id);
+  assert.equal(section?.kind,'section',id);
+  assert.equal(subject?.kind,'subject',id);
+  return {subject:subject.label,head:section.label,chapter:chapter.label,subtopic:leaf.label,taxonomyId:id};
+}
+function economicMirror(id) {
+  const common='syllabus:current-affairs/economy-development/';
+  const economy='syllabus:economy/current-affairs/';
+  if(id.startsWith(common))return id.replace(common,economy);
+  if(id.startsWith(economy))return id.replace(economy,common);
+  return null;
+}
+
+const oldBank = new Map(read('content/question-bank.json').questions.map(question=>[question.id,question]));
+const oldPolicy = read('content/question-review-policy.json');
+const policy = {}, baselines = {};
+for(const alias of register.duplicateAliases) {
+  const previous=oldBank.get(alias.aliasId);
+  assert.equal(recordHash(previous),alias.expectedBeforeRecordHash,alias.aliasId);
+  assert.equal(previous.source.answerStatus,'duplicate',alias.aliasId);
+  policy[alias.aliasId]={status:'duplicate',revision:(oldPolicy[alias.aliasId]?.revision??0)+1,
+    contentRevision:oldPolicy[alias.aliasId]?.contentRevision??0,preparationScope:'gs'};
+}
+const questions = draft.records.map((record,index)=>{
+  const {number,candidateId:id,sourcePages} = record;
+  const {promptLines,options}=record.reproduction;
+  const {primaryId,additionalIds,rationale,tags,secondPass}=record.classification;
+  const slot=register.printedQuestionSlots[index];
+  assert.equal(slot.canonicalId,id);
+  assert.equal(slot.accountingAction,record.reconciliation.candidateAction);
+  assert.ok(sourcePages.includes(slot.pdfStartingPage));
+  assert.deepEqual(Object.keys(options),['A','B','C','D']);
+  assert.ok(promptLines.length&&promptLines.every(Boolean)&&Object.values(options).every(Boolean),id);
+  assert.equal(secondPass.status,'approved',id);
+  const primary=placement(primaryId);
+  const mirrors=[primaryId,...additionalIds].map(economicMirror).filter(Boolean);
+  const paths=[...new Set([...additionalIds,...mirrors])].filter(id=>id!==primaryId).map(placement);
+  const previous=oldBank.get(id);
+  const {reproductionRepair}=record.reconciliation;
+  assert.equal(Boolean(previous),slot.accountingAction==='reuse',id);
+  const dropped=evidence.droppedQuestions.includes(number);
+  const answer=dropped?'':key.options[index];
+  const status=dropped?'withdrawn':evidence.status;
+  assert.equal(slot.disposition,status,id);
+  if(previous) {
+    assert.equal(recordHash(previous),record.reconciliation.expectedBeforeRecordHash,id);
+    assert.deepEqual([previous.exam,previous.year,previous.paper,previous.questionNumber],['CSE',year,'GS-I',number]);
+    baselines[id]={recordHash:recordHash(previous),sourceTextHash:previous.sourceTextHash,
+      answer:previous.answer,...(reproductionRepair&&{beforeOptions:previous.options})};
+  }
+  if(reproductionRepair) {
+    const {option,oldText,officialText,acceptedOptionUnchanged}=reproductionRepair;
+    assert.equal(previous.options[option],oldText,id);
+    assert.equal(options[option],officialText,id);
+    assert.equal(previous.answer,acceptedOptionUnchanged,id);
+    assert.equal(answer,acceptedOptionUnchanged,id);
+  }
+  const sourceText=previous?.sourceText??promptLines.join('\n');
+  policy[id]={status,revision:(oldPolicy[id]?.revision??0)+1,
+    contentRevision:(oldPolicy[id]?.contentRevision??0)+Number(Boolean(reproductionRepair)),preparationScope:'gs',
+    ...(oldPolicy[id]?.sourceCorrection&&{sourceCorrection:oldPolicy[id].sourceCorrection})};
+  return {
+    id,origin:'pyq',sourceTextLocked:true,sourceText,sourceTextHash:previous?.sourceTextHash??hash(sourceText),
+    exam:'CSE',year,paper:'GS-I',questionNumber:number,preparationScope:'gs',
+    subject:primary.subject,topic:primary.chapter,subtopic:primary.subtopic,taxonomyHead:primary.head,
+    taxonomyChapter:primary.chapter,taxonomySubtopic:primary.subtopic,taxonomyId:primaryId,
+    taxonomyVersion:registry.version,additionalPaths:paths,difficulty:previous?.difficulty??'Moderate',classificationTags:tags,
+    promptLines,options,answer,acceptedAnswers:dropped?[]:[answer],
+    explanation:dropped?'UPSC dropped this question from scoring in the Series '+evidence.series+' key.'
+      : 'UPSC’s '+(status==='official-final'?'final':'provisional')+' key accepts option '+answer+' for Series '+evidence.series+' question '+number+'.',
+    requiresFigure:false,figureKey:null,figureAlt:null,
+    source:{
+      exam:'CSE',year,session:'Prelims',paper:'GS-I',questionNumber:number,bookletSeries:source.bookletSeries,
+      bookletCode:source.bookletCode,examinationDate:source.examinationDate,questionPaperUrl:source.originalPdfUrl,
+      originalPdf:source.originalPdfUrl,originalPdfSha256:source.originalPdfSha256,originalPage:sourcePages[0],originalPages:sourcePages,
+      answerStatus:status,answerSource:evidence.asset,keySha256:evidence.sha256,keyPage:key.keyPage,
+      officialAcceptedOptions:dropped?[]:[answer],displayedAcceptedOptions:dropped?[]:[answer],
+      optionsReordered:false,...(dropped&&{officialDropMarker:'X'}),classificationRationale:rationale,reviewedAt:signoff.reviewedAt,
+    },
+  };
+});
+assert.equal(new Set(questions.map(question=>question.id)).size,expected.length);
+assert.equal(Object.keys(baselines).length,register.reconciliation.reused);
+assert.equal(questions.length-Object.keys(baselines).length,register.reconciliation.new);
+const release={version:1,paperId,source,evidence,baselines,questions};
+const review={
+  paperId,sourceRegister:audit+'-paper-register.json',reviewSignoff:audit+'-source-signoff.json',
+  expected:expected.length,reusedSourceOccurrences:register.reconciliation.reused,newSourceOccurrences:register.reconciliation.new,
+  eligible:keyDocument.scored,withdrawn:evidence.droppedQuestions,unresolved:[],duplicateAliases:register.duplicateAliases,
+  questionSlots:questions.map((question,index)=>({
+    printedQuestionNumber:question.questionNumber,canonicalQuestionId:question.id,sourcePages:question.source.originalPages,
+    accountingAction:register.printedQuestionSlots[index].accountingAction,disposition:policy[question.id].status,
+    reproduction:{sourceTextHash:question.sourceTextHash,optionsHash:recordHash(question.options),
+      ...draft.records[index].reconciliation.reproductionRepair},
+    classification:draft.records[index].classification,
+    answerEvidence:{keyPage:key.keyPage,keyCell:key.options[index],acceptedOptions:question.acceptedAnswers,
+      displayedOptionText:question.options[question.answer]??null},
+  })),
+};
+for(const [path,data] of [
+  ['content/'+paperId+'-official-paper.json',release],
+  ['content/'+paperId+'-official-review-policy.json',policy],
+  [audit+'-review.json',review],
+]) {
+  const bytes=JSON.stringify(data,null,2)+'\n';
+  if(process.argv.includes('--check'))assert.equal(fs.readFileSync(path,'utf8'),bytes,'Stale release artifact '+path);
+  else fs.writeFileSync(path,bytes);
+}
+console.log('CSE '+year+' GS Paper I: '+expected.length+' source slots, '+keyDocument.scored+' scored, '+register.reconciliation.reused+' preserved canonical IDs.');

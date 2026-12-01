@@ -25,3 +25,7 @@ Each question has one primary placement in the CSAT group under CSE Prelims. Fou
 - The production build and all 312 automated tests passed. Grading was checked against the provisional key for all 320 displayed choices. The snapshot checks covered answer-free responses, the full paper, shuffled practice and standalone access to a shared passage.
 - Four Chromium scenarios passed for GS and CSAT. They covered paper selection, saved answers after reload, mobile layout, scoring, results, PDF export and CSAT topic links in Trends.
 - All 14 CSAT PDF pages were visually reviewed. The generated file contains 80 original question headings, 320 answer choices, and all 80 matching key cells on its final page.
+
+## Production verification
+
+Commit eac8dc0280a6735bfd3731317d88e3ccc342e185 received Vercel success via GitHub on 1 December 2026. The production check covered all 80 syllabus placements, all 320 grading outcomes, the preserved key hash, the dedicated Trends view, and four Chromium scenarios for GS and CSAT. [Live CSE Prelims 2026 CSAT](https://upscpuraan.vercel.app/papers/cse-2026-csat)

@@ -1,5 +1,6 @@
 import {historicalPyqQuestions,type PyqQuestion} from './pyq-catalog';
 import {questionEligible} from './question-review';
+import cse2025Gs from '../content/cse-2025-gs-i-official-paper.json' with {type:'json'};
 import cse2026Csat from '../content/cse-2026-csat-official-paper.json' with {type:'json'};
 import cse2026Gs from '../content/cse-2026-gs-i-official-paper.json' with {type:'json'};
 import {CSE_CSAT_PAPER,CSE_GS_PAPER,isCseCsat} from './cse-paper';
@@ -14,17 +15,27 @@ function keyFor(question:PyqQuestion){if(question.exam==='CSE')return isCseCsat(
 const eligible=historicalPyqQuestions.filter(question=>questionEligible(question.id));
 const byCell=new Map<string,PyqQuestion[]>();
 for(const question of eligible){const key=`${keyFor(question)}:${question.year}`;const list=byCell.get(key)||[];list.push(question);byCell.set(key,list);}
-const reviewedCsePapers = new Map([
+type ReviewedCseRelease = {paperId:string;source:{year:number;examinationDate:string;originalPdfUrl:string};
+  evidence:{status:string;series:string;url:string;asset:string;sha256:string;droppedQuestions:number[]};questions:readonly unknown[]};
+const reviewedCsePapers = new Map<string,{paper:'GS-I'|'GS-II';release:ReviewedCseRelease}>([
   ['CSE:paper:2026', {paper:'GS-I', release:cse2026Gs}],
   ['CSE:csat:2026', {paper:'GS-II', release:cse2026Csat}],
+  ['CSE:paper:2025', {paper:'GS-I', release:cse2025Gs}],
 ]);
+export function reviewedCsePaperSlugs() {
+  return [...reviewedCsePapers.values()].filter(paper => paper.release.source.year<2026).map(paper=>paper.release.paperId);
+}
+export function reviewedCsePaperBySlug(slug:string) {
+  for(const [paperKey,paper] of reviewedCsePapers) if(paper.release.paperId===slug)return {...paper,paperKey};
+  return undefined;
+}
 export function paperSourceExclusions(keys: string[]): PracticeSourceExclusion[] {
   return [...new Set(keys)].flatMap(key => {
     const reviewed = reviewedCsePapers.get(key);
     if (!reviewed) return [];
     return reviewed.release.evidence.droppedQuestions.map(questionNumber => ({
       exam: 'CSE', year: reviewed.release.source.year, paper: reviewed.paper, questionNumber,
-      reason: 'Dropped in the UPSC provisional key',
+      reason: reviewed.release.evidence.status==='official-final' ? 'Dropped in the UPSC final key' : 'Dropped in the UPSC provisional key',
     }));
   });
 }

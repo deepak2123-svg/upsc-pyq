@@ -1,0 +1,3419 @@
+{
+  "paperId": "cse-2025-gs-i",
+  "sourceRegister": "content/audits/cse-2025-gs-i-paper-register.json",
+  "reviewSignoff": "content/audits/cse-2025-gs-i-source-signoff.json",
+  "expected": 100,
+  "reusedSourceOccurrences": 52,
+  "newSourceOccurrences": 48,
+  "eligible": 100,
+  "withdrawn": [],
+  "unresolved": [],
+  "duplicateAliases": [
+    {
+      "aliasId": "cds-2025-2025-21",
+      "canonicalId": "cse-2025-gs-i-21",
+      "questionNumber": 21,
+      "disposition": "duplicate",
+      "expectedBeforeRecordHash": "7d6f68c65698232196e621921a6a1566821954b4241c76b7c6da3b9b41dfb0e9"
+    },
+    {
+      "aliasId": "cds-2025-2025-52",
+      "canonicalId": "cse-2025-gs-i-52",
+      "questionNumber": 52,
+      "disposition": "duplicate",
+      "expectedBeforeRecordHash": "ce1b2e31b6526e0c3b686c95898048cb78d1b8fa34251f127ef6fb75586d1f77"
+    }
+  ],
+  "questionSlots": [
+    {
+      "printedQuestionNumber": 1,
+      "canonicalQuestionId": "cse-2025-gs-i-1",
+      "sourcePages": [
+        3
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "cbf65abfad676287850f7494c7c1fb1436cfb6e08594c08cc70a9a9d58472371",
+        "optionsHash": "e316fb13541e7ae60188781ba60e93a96022f88aff446c516b1d9bcd7723083a"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/money-banking/financial-markets/capital-market",
+        "additionalIds": [],
+        "rationale": "Classify alternative investment funds among capital-market instruments.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Classify alternative investment funds among capital-market instruments."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Only two"
+      }
+    },
+    {
+      "printedQuestionNumber": 2,
+      "canonicalQuestionId": "cse-2025-gs-i-2",
+      "sourcePages": [
+        3
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "f455aba8c2cd29a082d969b7884dfdb39de954d8bb66957e77596cc627f86367",
+        "optionsHash": "953911171fb3bfb7301e76778d2d137bb5b2ed43acc7328e2b7414d5b5f6d5f5"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/money-banking/money-and-central-banking/rbi-functions",
+        "additionalIds": [],
+        "rationale": "Distinguish the sources of income of the Reserve Bank of India.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Distinguish the sources of income of the Reserve Bank of India."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "I and II only"
+      }
+    },
+    {
+      "printedQuestionNumber": 3,
+      "canonicalQuestionId": "cse-2025-gs-i-3",
+      "sourcePages": [
+        3
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "59ec83bcb5d5d50a877d9520a41d844a7e6b5ac61a2580ca897610758987c195",
+        "optionsHash": "8e58db77369bb4e67c2c6121c6925afb9db6f5020a170e9f6e73901fd1510eb0"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/public-finance/taxation/tax-administration",
+        "additionalIds": [],
+        "rationale": "Connect enforcement and revenue bodies with their jurisdictions, functions and parent departments.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "All rows concern government tax, customs or economic enforcement functions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "Only one"
+      }
+    },
+    {
+      "printedQuestionNumber": 4,
+      "canonicalQuestionId": "cse-2025-gs-i-4",
+      "sourcePages": [
+        3
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "9319db573a8715e5f2930a98096e1343d4d4bee92b466ad6300e8cb21f8d7669",
+        "optionsHash": "b112dec3635064528b9639c6904694eb5baef5a92d58d5f3fa391c8b9c6a7423"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/money-banking/financial-markets/financial-regulators",
+        "additionalIds": [],
+        "rationale": "Assess regulatory responsibility and the reporting requirements for BRSR.",
+        "tags": [
+          "Static-linked current"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Assess regulatory responsibility and the reporting requirements for BRSR."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "II only"
+      }
+    },
+    {
+      "printedQuestionNumber": 5,
+      "canonicalQuestionId": "cse-2025-gs-i-5",
+      "sourcePages": [
+        3
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "02aa17519e91e494ee968150c378f73a31539f692579dc40c805b789ef7b178f",
+        "optionsHash": "253e24973b501329ce98019d2e6be494dc349bc9a5041b157b698538d3730b34"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/public-finance/taxation/direct-taxes",
+        "additionalIds": [],
+        "rationale": "Assess domestic income and capital-asset treatment in agriculture.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Assess domestic income and capital-asset treatment in agriculture."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "Statement I is not correct but Statement II is correct"
+      }
+    },
+    {
+      "printedQuestionNumber": 6,
+      "canonicalQuestionId": "cse-2025-gs-i-6",
+      "sourcePages": [
+        3
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "10aed9d65399473b2967d87b83b7b1da5c03caaf37da06c4c0d23cb30c2ecd08",
+        "optionsHash": "1e104f32b4759f61458bb3e2dd56101660f4bb4582ee1f5a1a4dca47544e4c47"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/industry-services-infrastructure/industry-and-enterprise/mining-policy-and-regulation",
+        "additionalIds": [
+          "syllabus:international-relations-organisations/agreements-global-governance/international-cooperation/agreements-and-initiatives-by-mandate"
+        ],
+        "rationale": "The statements test the Minerals Security Partnership and the statutory allocation of critical-mineral auction powers.",
+        "tags": [
+          "Event-based"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "The statements test the Minerals Security Partnership and the statutory allocation of critical-mineral auction powers."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "I and III only"
+      }
+    },
+    {
+      "printedQuestionNumber": 7,
+      "canonicalQuestionId": "cse-2025-gs-i-7",
+      "sourcePages": [
+        5
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "a32c958ba05d9a1328acc1c8edc7b564cca5fc6f59b730f8f288d4a4d1515b13",
+        "optionsHash": "ea019641432e0f6ecadc8237243d882d58eb5d9e8e709782b2b02db95d8f11bb"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/money-banking/financial-markets/bonds-and-yields",
+        "additionalIds": [
+          "syllabus:economy/money-banking/financial-markets/equity"
+        ],
+        "rationale": "Compare the risk and contractual position of bondholders with equity owners.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Compare the risk and contractual position of bondholders with equity owners."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "Both Statement II and Statement III are correct and both of them explain Statement I"
+      }
+    },
+    {
+      "printedQuestionNumber": 8,
+      "canonicalQuestionId": "cse-2025-gs-i-8",
+      "sourcePages": [
+        5
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "41730a2c28f59b358fc5f3ba7b05f84d0defb6cafc42c6c0a644c1a5369e4f0d",
+        "optionsHash": "1e104f32b4759f61458bb3e2dd56101660f4bb4582ee1f5a1a4dca47544e4c47"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/money-banking/financial-markets/derivatives",
+        "additionalIds": [
+          "syllabus:economy/money-banking/financial-markets/equity"
+        ],
+        "rationale": "Interpret equity options and retail derivatives activity in the Indian securities market.",
+        "tags": [
+          "Event-based"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Interpret equity options and retail derivatives activity in the Indian securities market."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "I and II only"
+      }
+    },
+    {
+      "printedQuestionNumber": 9,
+      "canonicalQuestionId": "cse-2025-gs-i-9",
+      "sourcePages": [
+        5
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "5070aaf0e84d621858213e4ea897569536958488aec5f2dc44ae08094eeda098",
+        "optionsHash": "b4af346b0f58ef3761eedb76333334a1e80a9d2208d7acc63d43db902f5d9961"
+      },
+      "classification": {
+        "primaryId": "syllabus:environment-ecology/pollution/waste-and-control/circular-economy",
+        "additionalIds": [
+          "syllabus:environment-ecology/climate-change/climate-responses/mitigation"
+        ],
+        "rationale": "The assertion-reason alternatives connect circular production, raw-material use and reduced waste to greenhouse emissions.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "The assertion-reason alternatives connect circular production, raw-material use and reduced waste to greenhouse emissions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "Both Statement II and Statement III are correct and both of them explain Statement I"
+      }
+    },
+    {
+      "printedQuestionNumber": 10,
+      "canonicalQuestionId": "cse-2025-gs-i-10",
+      "sourcePages": [
+        5
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "dda598756fffe6d8595659633374e4a78dd963c12451368782444a9be908b543",
+        "optionsHash": "1e104f32b4759f61458bb3e2dd56101660f4bb4582ee1f5a1a4dca47544e4c47"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/public-finance/budget-and-fiscal-policy/receipts-and-expenditure",
+        "additionalIds": [],
+        "rationale": "Separate capital receipts from interest received and classify the relevant budget measures.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Separate capital receipts from interest received and classify the relevant budget measures."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "I and II only"
+      }
+    },
+    {
+      "printedQuestionNumber": 11,
+      "canonicalQuestionId": "cse-2025-gs-i-11",
+      "sourcePages": [
+        7
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "c3bb9ffe9789e9c8dd4dd930f16d45f31dbf49527c916aefaa96b6466403bff1",
+        "optionsHash": "b112dec3635064528b9639c6904694eb5baef5a92d58d5f3fa391c8b9c6a7423"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/modern-india-national-movement/social-and-religious-reform/brahmo-and-prarthana-samaj",
+        "additionalIds": [],
+        "rationale": "Identify the intellectual and social reform positions of Raja Ram Mohan Roy.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Identify the intellectual and social reform positions of Raja Ram Mohan Roy."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Both I and II"
+      }
+    },
+    {
+      "printedQuestionNumber": 12,
+      "canonicalQuestionId": "cse-2025-gs-i-12",
+      "sourcePages": [
+        7
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "b5043fa76026a4b4903c5da106bc23b27c01e10fa070c53b88a5fcccff1bb50a",
+        "optionsHash": "e316fb13541e7ae60188781ba60e93a96022f88aff446c516b1d9bcd7723083a"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/modern-india-national-movement/gandhian-movements/non-cooperation-and-khilafat",
+        "additionalIds": [],
+        "rationale": "Identify the elements of the Non-Cooperation Programme.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Identify the elements of the Non-Cooperation Programme."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Only three"
+      }
+    },
+    {
+      "printedQuestionNumber": 13,
+      "canonicalQuestionId": "cse-2025-gs-i-13",
+      "sourcePages": [
+        7
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "6f014ccdeb0a014d4d042597f3f3b39ad24f1483c5da3b0b32144a6b60885645",
+        "optionsHash": "fad77e9b9f5519a0ccc1ab97cde46d9d03a1a69109a8d53f93d7e9afe288f8e3"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/medieval-india/medieval-society-and-economy/technology",
+        "additionalIds": [
+          "syllabus:geography/indian-geography/agriculture-and-irrigation/irrigation-systems",
+          "syllabus:history/ancient-india/early-medieval-transitions/agrarian-expansion"
+        ],
+        "rationale": "The alternatives distinguish the construction of a historical irrigation wheel from other water-lifting devices.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "The alternatives distinguish the construction of a historical irrigation wheel from other water-lifting devices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "a large wheel with earthen pots tied to the outer ends of its spokes"
+      }
+    },
+    {
+      "printedQuestionNumber": 14,
+      "canonicalQuestionId": "cse-2025-gs-i-14",
+      "sourcePages": [
+        7
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "9895965c6d2f36c1c60ba6934b11ff175d73f2d20f9320e10647a6fb9970e209",
+        "optionsHash": "cb5b22fc6d99e3f66567dedd1df2a943c7b6a622070b70205371566dc971c2d3"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/medieval-india/early-medieval-kingdoms/pallavas",
+        "additionalIds": [],
+        "rationale": "Identify a Pallava ruler from distinctive royal titles.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "The cited titles identify a ruler of the established Pallava topic."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "Mahendravarman I"
+      }
+    },
+    {
+      "printedQuestionNumber": 15,
+      "canonicalQuestionId": "cse-2025-gs-i-15",
+      "sourcePages": [
+        7
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "8633d2b76e8da1b2b597a6e222230c7f61cfea52573994e651fee28aaadab8b0",
+        "optionsHash": "d450da2d2ceea1a75d9cb5146503785455f95e68903729e725fa1fa5a13fb923"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/ancient-india/gupta-and-post-gupta-india/gupta-rulers-and-administration",
+        "additionalIds": [
+          "syllabus:history/ancient-india/sources-and-chronology/foreign-accounts"
+        ],
+        "rationale": "Identify the ruler during the visit of the pilgrim Fa-hien.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Identify the ruler during the visit of the pilgrim Fa-hien."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Chandragupta II"
+      }
+    },
+    {
+      "printedQuestionNumber": 16,
+      "canonicalQuestionId": "cse-2025-gs-i-16",
+      "sourcePages": [
+        9
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "07696dbb3aaac061aecba141c58d7732b12410656c97d6f2f7ba23eb8544cea8",
+        "optionsHash": "e40cdaab2de0442aa65f637104e3fddc6b2430e0343b96273c0776657bcf280e"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/medieval-india/early-medieval-kingdoms/cholas-and-local-administration",
+        "additionalIds": [],
+        "rationale": "Identify the Chola ruler associated with the campaign against Srivijaya.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Identify the Chola ruler associated with the campaign against Srivijaya."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Rajendra I (Chola)"
+      }
+    },
+    {
+      "printedQuestionNumber": 17,
+      "canonicalQuestionId": "cse-2025-gs-i-17",
+      "sourcePages": [
+        9
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "c0fa639e4cd266239826a30d35007f0461d4a0fada7a4601eb90425f175d3232",
+        "optionsHash": "e316fb13541e7ae60188781ba60e93a96022f88aff446c516b1d9bcd7723083a"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/ancient-india/mahajanapadas/sixteen-mahajanapadas",
+        "additionalIds": [
+          "syllabus:history/ancient-india/sources-and-chronology/historical-geography",
+          "syllabus:geography/indian-geography/drainage/peninsular-rivers",
+          "syllabus:geography/indian-geography/drainage/himalayan-rivers"
+        ],
+        "rationale": "The four pairs directly match ancient territorial regions with rivers in the specified period.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "The four pairs directly match ancient territorial regions with rivers in the specified period."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Only two"
+      }
+    },
+    {
+      "printedQuestionNumber": 18,
+      "canonicalQuestionId": "cse-2025-gs-i-18",
+      "sourcePages": [
+        9
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "66b6ee5f63d7bbc27af8f8611deed372da98a306082a81307142ea7d99438bc9",
+        "optionsHash": "a799fc2b036dd2f09c48ef16e1190f28b6ca29d9eb4037e5644ddca3d197647e"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/art-culture/music/hindustani-traditions",
+        "additionalIds": [],
+        "rationale": "Identify the founding location of a school of Hindustani music.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Identify the founding location of a school of Hindustani music."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "Lahore"
+      }
+    },
+    {
+      "printedQuestionNumber": 19,
+      "canonicalQuestionId": "cse-2025-gs-i-19",
+      "sourcePages": [
+        9
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "1c560b1753911599722ff92df6b176798d7b6b110d2b6ac8f05da30483bc870e",
+        "optionsHash": "8dc5ff62189a67d1ac428bb592406740d8c918b7c330ef2870a38b51eecd137e"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/ancient-india/mauryan-empire/administration",
+        "additionalIds": [
+          "syllabus:history/ancient-india/mauryan-empire/inscriptions"
+        ],
+        "rationale": "Identify the administrative level of three Mauryan officers.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Identify the administrative level of three Mauryan officers."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "district-level administration"
+      }
+    },
+    {
+      "printedQuestionNumber": 20,
+      "canonicalQuestionId": "cse-2025-gs-i-20",
+      "sourcePages": [
+        9
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "60da3811a1fde5a5a5db4c0b29f657f389b338f8994ddbc49f956f8586ced048",
+        "optionsHash": "b112dec3635064528b9639c6904694eb5baef5a92d58d5f3fa391c8b9c6a7423"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/modern-india-national-movement/gandhian-movements/non-cooperation-and-khilafat",
+        "additionalIds": [],
+        "rationale": "Assess the Non-Cooperation Movement’s aims, methods and progression.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Assess the Non-Cooperation Movement’s aims, methods and progression."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Both I and II"
+      }
+    },
+    {
+      "printedQuestionNumber": 21,
+      "canonicalQuestionId": "cse-2025-gs-i-21",
+      "sourcePages": [
+        11
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "656ea4ceac238c269713368c8222723875007def3026e5d2b70bb8b7a987eb96",
+        "optionsHash": "b36438698b499d694d8ff089f3b6bc75e7bbd55fa8fdaa26d922f8995d57c84a"
+      },
+      "classification": {
+        "primaryId": "syllabus:international-relations-organisations/regional-groupings/regional-and-plurilateral-forums/euro-atlantic-alliances",
+        "additionalIds": [],
+        "rationale": "Six named countries are evaluated for NATO membership.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Six named countries are evaluated for NATO membership."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Only four"
+      }
+    },
+    {
+      "printedQuestionNumber": 22,
+      "canonicalQuestionId": "cse-2025-gs-i-22",
+      "sourcePages": [
+        11
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "1a68c74c667cb3d239fb9cdd52f3db1b6eb4da7be10cd892b2382979d76d02e3",
+        "optionsHash": "35ef9e39e82f05f0c6f9ec721bc3445ff2b2d046d7c173d369eeec73a029303c"
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/world-geography/world-physical-features/mountains-and-plateaus",
+        "additionalIds": [],
+        "rationale": "The alternatives ask how many listed South American countries the Andes traverse.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "The alternatives ask how many listed South American countries the Andes traverse."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Only four"
+      }
+    },
+    {
+      "printedQuestionNumber": 23,
+      "canonicalQuestionId": "cse-2025-gs-i-23",
+      "sourcePages": [
+        11
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "cc23a236c5a7d943d10ceb4069d4030322ef8f87eab14ac81ef4fae575d83db3",
+        "optionsHash": "8e58db77369bb4e67c2c6121c6925afb9db6f5020a170e9f6e73901fd1510eb0"
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/world-geography/world-physical-features/rivers-and-lakes",
+        "additionalIds": [],
+        "rationale": "The question compares three named water bodies with the equator.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "The question compares three named water bodies with the equator."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "None"
+      }
+    },
+    {
+      "printedQuestionNumber": 24,
+      "canonicalQuestionId": "cse-2025-gs-i-24",
+      "sourcePages": [
+        11
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "1ba59f291c3cda8106cff1202b7a712285d4cff4a3d12a5709f697b50113a4a3",
+        "optionsHash": "1e104f32b4759f61458bb3e2dd56101660f4bb4582ee1f5a1a4dca47544e4c47"
+      },
+      "classification": {
+        "primaryId": "syllabus:current-affairs/economy-development/sectoral-developments/agricultural-trends-and-statistics",
+        "additionalIds": [
+          "syllabus:geography/indian-geography/agriculture-and-irrigation/commercial-crops",
+          "syllabus:economy/current-affairs/sectoral-developments/agricultural-trends-and-statistics"
+        ],
+        "rationale": "Turmeric production, exports, varieties and producing states are evaluated specifically for 2022–23.",
+        "tags": [
+          "Event-based"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Turmeric production, exports, varieties and producing states are evaluated specifically for 2022–23."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "I, II and III"
+      }
+    },
+    {
+      "printedQuestionNumber": 25,
+      "canonicalQuestionId": "cse-2025-gs-i-25",
+      "sourcePages": [
+        11
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "f56ae95e5f4d1b5a321861cfdf5d67256d1a9068aa11740eb0ff056bbdf5772b",
+        "optionsHash": "3a5a3f7a5cd430c6ad5b440970a04e5c6d9ab4d414a7aab02da07e3123fa0263"
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/physical-geography/plate-tectonics-earthquakes-volcanoes-and-mountain-building/continental-drift",
+        "additionalIds": [],
+        "rationale": "continental-drift",
+        "tags": [],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "continental-drift"
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "I, II and III"
+      }
+    },
+    {
+      "printedQuestionNumber": 26,
+      "canonicalQuestionId": "cse-2025-gs-i-26",
+      "sourcePages": [
+        11
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "361e7f143e652dec3ee4aca1d61ee785c93a7ac301fa36afccc1bc63fcb89ad0",
+        "optionsHash": "253e24973b501329ce98019d2e6be494dc349bc9a5041b157b698538d3730b34"
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/physical-geography/geomorphic-processes-and-landforms/major-landform-types",
+        "additionalIds": [],
+        "rationale": "major-landform",
+        "tags": [],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "major-landform"
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Statement I is correct but Statement II is not correct"
+      }
+    },
+    {
+      "printedQuestionNumber": 27,
+      "canonicalQuestionId": "cse-2025-gs-i-27",
+      "sourcePages": [
+        13
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "a023821d7984878743cdf15f41638bd5afe468dbd9172a32824c8b3e57cddddb",
+        "optionsHash": "253e24973b501329ce98019d2e6be494dc349bc9a5041b157b698538d3730b34"
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/physical-geography/the-atmosphere-insolation-heat-budget-and-temperature/temperature-distribution",
+        "additionalIds": [],
+        "rationale": "temperature-distribution",
+        "tags": [],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "temperature-distribution"
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "Both Statement I and Statement II are correct and Statement II explains Statement I"
+      }
+    },
+    {
+      "printedQuestionNumber": 28,
+      "canonicalQuestionId": "cse-2025-gs-i-28",
+      "sourcePages": [
+        13
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "356437eaf7d61bb4190467cbf57ea9a862357e3031d94ff19d1c2de5b0ce981e",
+        "optionsHash": "b4af346b0f58ef3761eedb76333334a1e80a9d2208d7acc63d43db902f5d9961"
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/physical-geography/rocks-and-minerals/rocks-overview",
+        "additionalIds": [],
+        "rationale": "rock-overview",
+        "tags": [],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "rock-overview"
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Only one of the Statements II and III is correct and that explains Statement I"
+      }
+    },
+    {
+      "printedQuestionNumber": 29,
+      "canonicalQuestionId": "cse-2025-gs-i-29",
+      "sourcePages": [
+        13
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "59b243547fa5de43d2352e7b9fdafdda7b32fe167e36000b2ec115399361ddd8",
+        "optionsHash": "3a5a3f7a5cd430c6ad5b440970a04e5c6d9ab4d414a7aab02da07e3123fa0263"
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/physical-geography/universe-solar-system-shape-and-size-of-earth/planets",
+        "additionalIds": [],
+        "rationale": "planet",
+        "tags": [],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "planet"
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "I, II and III"
+      }
+    },
+    {
+      "printedQuestionNumber": 30,
+      "canonicalQuestionId": "cse-2025-gs-i-30",
+      "sourcePages": [
+        13
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "c815c83656eb0c6c81de12f16b2f2cee8faf3363b7595b634c6d71ac79156f81",
+        "optionsHash": "b112dec3635064528b9639c6904694eb5baef5a92d58d5f3fa391c8b9c6a7423"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/agriculture/allied-activities/livestock",
+        "additionalIds": [
+          "syllabus:current-affairs/economy-development/sectoral-developments/agricultural-initiatives",
+          "syllabus:social-development/poverty-inclusion/poverty-and-inequality/inclusive-development",
+          "syllabus:economy/current-affairs/sectoral-developments/agricultural-initiatives"
+        ],
+        "rationale": "The two propositions concern indigenous bovine conservation and the livelihoods of smallholders and landless livestock keepers.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "The two propositions concern indigenous bovine conservation and the livelihoods of smallholders and landless livestock keepers."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Both I and II"
+      }
+    },
+    {
+      "printedQuestionNumber": 31,
+      "canonicalQuestionId": "cse-2025-gs-i-31",
+      "sourcePages": [
+        15
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "2d40d8539529f2af6426c1d565211fa0b18645cafc2ee2462a6f86c492372b52",
+        "optionsHash": "b4af346b0f58ef3761eedb76333334a1e80a9d2208d7acc63d43db902f5d9961"
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/chemistry/materials-and-applications/construction-materials",
+        "additionalIds": [
+          "syllabus:environment-ecology/climate-change/climate-science/greenhouse-gases"
+        ],
+        "rationale": "Cement feedstocks and limestone-to-lime conversion are assessed as explanations of industrial carbon emissions.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Cement feedstocks and limestone-to-lime conversion are assessed as explanations of industrial carbon emissions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Both Statement II and Statement III are correct but only one of them explains Statement I"
+      }
+    },
+    {
+      "printedQuestionNumber": 32,
+      "canonicalQuestionId": "cse-2025-gs-i-32",
+      "sourcePages": [
+        15
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "3e10f43f6f6634f9577a09b798a6e5c4d2d2af7873df8c589e99b699f4bea584",
+        "optionsHash": "b4af346b0f58ef3761eedb76333334a1e80a9d2208d7acc63d43db902f5d9961"
+      },
+      "classification": {
+        "primaryId": "syllabus:current-affairs/environment-geography/climate-and-conservation-developments/climate-negotiations",
+        "additionalIds": [
+          "syllabus:environment-ecology/climate-change/climate-responses/adaptation"
+        ],
+        "rationale": "The named COP28 declaration and India's response are event-based; the statements also explicitly test health-system resilience under climate policy.",
+        "tags": [
+          "Event-based"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "The named COP28 declaration and India's response are event-based; the statements also explicitly test health-system resilience under climate policy."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Only one of the Statements II and III is correct and that explains Statement I"
+      }
+    },
+    {
+      "printedQuestionNumber": 33,
+      "canonicalQuestionId": "cse-2025-gs-i-33",
+      "sourcePages": [
+        15
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "80edea6384090553d5c16bd567d8678c6222ac2a7ae487a091a862f56af7b3ab",
+        "optionsHash": "b4af346b0f58ef3761eedb76333334a1e80a9d2208d7acc63d43db902f5d9961"
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/physical-geography/geomorphic-processes-and-landforms/major-landform-types",
+        "additionalIds": [],
+        "rationale": "major-landform",
+        "tags": [],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "major-landform"
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Both Statement II and Statement III are correct but only one of them explains Statement I"
+      }
+    },
+    {
+      "printedQuestionNumber": 34,
+      "canonicalQuestionId": "cse-2025-gs-i-34",
+      "sourcePages": [
+        17
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "ec6d6aba2d1d73b439ef18e6da5203c0160bec19dca23342a047ba4d2a60604d",
+        "optionsHash": "b4af346b0f58ef3761eedb76333334a1e80a9d2208d7acc63d43db902f5d9961"
+      },
+      "classification": {
+        "primaryId": "syllabus:environment-ecology/climate-change/climate-responses/carbon-markets",
+        "additionalIds": [
+          "syllabus:environment-ecology/environmental-governance/international-framework/climate-conventions"
+        ],
+        "rationale": "The tested propositions concern Article 6 market and non-market mechanisms rather than a dated announcement. Frequent discussion alone does not establish an event date.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "The tested propositions concern Article 6 market and non-market mechanisms rather than a dated announcement. Frequent discussion alone does not establish an event date."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "Both Statement II and Statement III are correct and both of them explain Statement I"
+      }
+    },
+    {
+      "printedQuestionNumber": 35,
+      "canonicalQuestionId": "cse-2025-gs-i-35",
+      "sourcePages": [
+        17
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "bbed5c9a1422bd436e86c22df77cba0c7dacdb704be9bdd124f247c88b58f263",
+        "optionsHash": "510f0c497ffbba31dee8694fffcf59687eabbba075e0949763b03eaefa343a23"
+      },
+      "classification": {
+        "primaryId": "syllabus:current-affairs/economy-development/finance-and-economic-policy/nature-and-climate-finance-initiatives",
+        "additionalIds": [
+          "syllabus:environment-ecology/climate-change/climate-responses/climate-finance",
+          "syllabus:economy/current-affairs/finance-and-economic-policy/nature-and-climate-finance-initiatives"
+        ],
+        "rationale": "Second pass: a newly launched nature-finance hub is not generic financial regulation. Use the new bounded nature/climate-finance initiative leaf; institution names are alternative sponsors, not additional placements.",
+        "tags": [
+          "Event-based"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Second pass: a newly launched nature-finance hub is not generic financial regulation. Use the new bounded nature/climate-finance initiative leaf; institution names are alternative sponsors, not additional placements."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "The Asian Development Bank (ADB)"
+      }
+    },
+    {
+      "printedQuestionNumber": 36,
+      "canonicalQuestionId": "cse-2025-gs-i-36",
+      "sourcePages": [
+        17
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "38e33bf3963b0acc461a392a5838e06a5740fb0e084c47d30fb39aa9d0564ac9",
+        "optionsHash": "43a53252b219f12a7f3a9c4bc6634931d09bfba0b2a61d44d15741fbc24a9acf"
+      },
+      "classification": {
+        "primaryId": "syllabus:environment-ecology/climate-change/climate-responses/carbon-capture-and-storage",
+        "additionalIds": [
+          "syllabus:science-technology/chemistry/materials-and-applications/industrial-chemistry",
+          "syllabus:science-technology/chemistry/materials-and-applications/fuels"
+        ],
+        "rationale": "Direct air capture is tested for sequestration, industrial carbon use and synthetic aviation fuel.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Direct air capture is tested for sequestration, industrial carbon use and synthetic aviation fuel."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "I, II and III"
+      }
+    },
+    {
+      "printedQuestionNumber": 37,
+      "canonicalQuestionId": "cse-2025-gs-i-37",
+      "sourcePages": [
+        17
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "4b168caab1ae372dd0727ea66ddd7f09b95b7f3664e4f1408864d2619541d363",
+        "optionsHash": "08e038441532294efd4ac0f276e204f82d35c0ee17555e1222a693f609ac4d7c"
+      },
+      "classification": {
+        "primaryId": "syllabus:environment-ecology/biodiversity/species-and-relationships/species-distribution",
+        "additionalIds": [
+          "syllabus:science-technology/biology/animal-biology/animal-diversity",
+          "syllabus:science-technology/biology/animal-biology/adaptations-and-behaviour"
+        ],
+        "rationale": "Tarantula classification, restricted forest habitat and arboreal behaviour are tested.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Tarantula classification, restricted forest habitat and arboreal behaviour are tested."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "II and III"
+      }
+    },
+    {
+      "printedQuestionNumber": 38,
+      "canonicalQuestionId": "cse-2025-gs-i-38",
+      "sourcePages": [
+        19
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "6f954a3dc8742411c7dcc02a17fc036a65d6c409356d3c21477da9e356cc6612",
+        "optionsHash": "6b7e12e3c07e0f2b0ff943bc409b275b6ed7610a51dafc6d0bdd810966aafb26"
+      },
+      "classification": {
+        "primaryId": "syllabus:environment-ecology/climate-change/climate-science/emissions-accounting",
+        "additionalIds": [],
+        "rationale": "Per-capita emissions, regional ranking and source-sector shares are compared.",
+        "tags": [
+          "Event-based"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Per-capita emissions, regional ranking and source-sector shares are compared."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "II and III only"
+      }
+    },
+    {
+      "printedQuestionNumber": 39,
+      "canonicalQuestionId": "cse-2025-gs-i-39",
+      "sourcePages": [
+        19
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "1d687063b84f154cffbd61cff6e003a811ab170d2859452f28e5befc6e4a6975",
+        "optionsHash": "b88ca3b572df3279b29353cc150ebd3c3a8bf64fd929fc7d0b1d1fe95ddb5285"
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/biology/plants-and-microorganisms/plant-morphology",
+        "additionalIds": [],
+        "rationale": "Five plants are matched with growth form, including pseudostem and herbaceous climber.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Five plants are matched with growth form, including pseudostem and herbaceous climber."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Only three"
+      }
+    },
+    {
+      "printedQuestionNumber": 40,
+      "canonicalQuestionId": "cse-2025-gs-i-40",
+      "sourcePages": [
+        19
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "cd87fcf6e9526359c1be43fed70bdef3a44855055949b81e77cf1efbf691411e",
+        "optionsHash": "8c50669956415796dec64563d5671dd18a4781be46ff963c25f79f7e47429e98"
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/biology/plants-and-microorganisms/photosynthesis",
+        "additionalIds": [
+          "syllabus:environment-ecology/ecology-ecosystems/ecosystems/marine-and-coastal-ecosystems"
+        ],
+        "rationale": "The statements compare biological oxygen production and oxygen in ocean surface water and air.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "The statements compare biological oxygen production and oxygen in ocean surface water and air."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "II only"
+      }
+    },
+    {
+      "printedQuestionNumber": 41,
+      "canonicalQuestionId": "cse-2025-gs-i-41",
+      "sourcePages": [
+        21
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "03f59abe0a55cc42c646d0b22fae7ad545defd9db7d3284c35023712af450003",
+        "optionsHash": "8e58db77369bb4e67c2c6121c6925afb9db6f5020a170e9f6e73901fd1510eb0"
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/computing-emerging-technologies/emerging-technologies/energy-technologies",
+        "additionalIds": [],
+        "rationale": "Battery, hydrogen fuel-cell and hybrid vehicle powertrains are classified.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Battery, hydrogen fuel-cell and hybrid vehicle powertrains are classified."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "All the three"
+      }
+    },
+    {
+      "printedQuestionNumber": 42,
+      "canonicalQuestionId": "cse-2025-gs-i-42",
+      "sourcePages": [
+        21
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "5d1cd824b618a22d47ce70e6af64ce6877e8721799214b231501fce37495a6c3",
+        "optionsHash": "8e58db77369bb4e67c2c6121c6925afb9db6f5020a170e9f6e73901fd1510eb0"
+      },
+      "classification": {
+        "primaryId": "syllabus:current-affairs/defence-security/equipment-and-platforms/aircraft",
+        "additionalIds": [],
+        "rationale": "Distinguish design and flight capabilities across unmanned aircraft.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "The aerospace platform is the assessed concept. The current Aircraft leaf covers it."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "None"
+      }
+    },
+    {
+      "printedQuestionNumber": 43,
+      "canonicalQuestionId": "cse-2025-gs-i-43",
+      "sourcePages": [
+        21
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "56806b69b6d2d30efcb497425691fe5668d99116dc14af615470c153984ba99b",
+        "optionsHash": "e316fb13541e7ae60188781ba60e93a96022f88aff446c516b1d9bcd7723083a"
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/chemistry/matter-and-reactions/electrochemistry",
+        "additionalIds": [
+          "syllabus:science-technology/computing-emerging-technologies/emerging-technologies/energy-technologies"
+        ],
+        "rationale": "The four listed elements are evaluated specifically as electric-vehicle battery cathode constituents.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "The four listed elements are evaluated specifically as electric-vehicle battery cathode constituents."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Only three"
+      }
+    },
+    {
+      "printedQuestionNumber": 44,
+      "canonicalQuestionId": "cse-2025-gs-i-44",
+      "sourcePages": [
+        21
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "dcce6fc45c5553a648ff5269739ec04713b5759e6fe0594bad5e4acd0b52f4eb",
+        "optionsHash": "8e58db77369bb4e67c2c6121c6925afb9db6f5020a170e9f6e73901fd1510eb0"
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/chemistry/materials-and-applications/polymers",
+        "additionalIds": [],
+        "rationale": "The alternatives test polymer content of three everyday manufactured products.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "The alternatives test polymer content of three everyday manufactured products."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "All the three"
+      }
+    },
+    {
+      "printedQuestionNumber": 45,
+      "canonicalQuestionId": "cse-2025-gs-i-45",
+      "sourcePages": [
+        21
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "05460b9ec5e64c3e998a6cc1c01f886abce9d837b0c02f33526b17d453ad1b68",
+        "optionsHash": "8e58db77369bb4e67c2c6121c6925afb9db6f5020a170e9f6e73901fd1510eb0"
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/chemistry/materials-and-applications/industrial-chemistry",
+        "additionalIds": [
+          "syllabus:science-technology/chemistry/materials-and-applications/fuels"
+        ],
+        "rationale": "The statements ask which chemical products can be made through coal gasification routes.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "The statements ask which chemical products can be made through coal gasification routes."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Only two"
+      }
+    },
+    {
+      "printedQuestionNumber": 46,
+      "canonicalQuestionId": "cse-2025-gs-i-46",
+      "sourcePages": [
+        21
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "3ad01c629bfdff17d871e92c2031758d42d9649c3d275d114a84c6681c4c8cc1",
+        "optionsHash": "b38c2bb7f469e7ed57f70e745c8fb9a322492c68746f3462c893f7f22b132f18"
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/chemistry/materials-and-applications/industrial-chemistry",
+        "additionalIds": [
+          "syllabus:current-affairs/defence-security/equipment-and-platforms/defence-technology"
+        ],
+        "rationale": "Classify the common chemical application of the three named compounds.",
+        "tags": [
+          "Static-linked current"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "The assessed concept is the shared class of materials. The defence placement reflects the application in the alternatives."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "These are explosives in military weapons"
+      }
+    },
+    {
+      "printedQuestionNumber": 47,
+      "canonicalQuestionId": "cse-2025-gs-i-47",
+      "sourcePages": [
+        23
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "d1fc9a26cb5124d38d9611fbcb4e812c62bc38e8592032e1a01bbafddd7140e3",
+        "optionsHash": "1e104f32b4759f61458bb3e2dd56101660f4bb4582ee1f5a1a4dca47544e4c47"
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/computing-emerging-technologies/emerging-technologies/quantum-technologies",
+        "additionalIds": [
+          "syllabus:science-technology/computing-emerging-technologies/emerging-technologies/artificial-intelligence"
+        ],
+        "rationale": "Check claims about the Majorana quantum chip and its developer.",
+        "tags": [
+          "Static-linked current"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Check claims about the Majorana quantum chip and its developer."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "I and III only"
+      }
+    },
+    {
+      "printedQuestionNumber": 48,
+      "canonicalQuestionId": "cse-2025-gs-i-48",
+      "sourcePages": [
+        23
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "11811afe3cf76752a4f6358ac81c83e1dbef19fbbc3055b662e1678a58645b93",
+        "optionsHash": "1e104f32b4759f61458bb3e2dd56101660f4bb4582ee1f5a1a4dca47544e4c47"
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/health-biotechnology/biotechnology/biopharmaceuticals",
+        "additionalIds": [],
+        "rationale": "Recognise the origin, targeting and therapeutic uses of monoclonal antibodies.",
+        "tags": [
+          "Static-linked current"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Recognise the origin, targeting and therapeutic uses of monoclonal antibodies."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "I, II and III"
+      }
+    },
+    {
+      "printedQuestionNumber": 49,
+      "canonicalQuestionId": "cse-2025-gs-i-49",
+      "sourcePages": [
+        23
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "76dc855cc365992cf80f8fa3069bdb888db7c0867b517282a4d658469d3cb884",
+        "optionsHash": "8e58db77369bb4e67c2c6121c6925afb9db6f5020a170e9f6e73901fd1510eb0"
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/biology/plants-and-microorganisms/microorganisms",
+        "additionalIds": [],
+        "rationale": "Recognise the diversity of viruses and their relationships with hosts.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Recognise the diversity of viruses and their relationships with hosts."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "None"
+      }
+    },
+    {
+      "printedQuestionNumber": 50,
+      "canonicalQuestionId": "cse-2025-gs-i-50",
+      "sourcePages": [
+        23
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "96241bf75ea549577baec8dc5465335e2a035a504123250faff98a456dce2324",
+        "optionsHash": "b4af346b0f58ef3761eedb76333334a1e80a9d2208d7acc63d43db902f5d9961"
+      },
+      "classification": {
+        "primaryId": "syllabus:environment-ecology/pollution/waste-and-control/pollution-control-technologies",
+        "additionalIds": [
+          "syllabus:science-technology/chemistry/matter-and-reactions/surface-chemistry-and-adsorption",
+          "syllabus:environment-ecology/pollution/waste-and-control/circular-economy"
+        ],
+        "rationale": "Activated carbon contaminant removal is linked to adsorption area and synthesis from carbon-rich waste.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Activated carbon contaminant removal is linked to adsorption area and synthesis from carbon-rich waste."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "Both Statement II and Statement III are correct and both of them explain Statement I"
+      }
+    },
+    {
+      "printedQuestionNumber": 51,
+      "canonicalQuestionId": "cse-2025-gs-i-51",
+      "sourcePages": [
+        25
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "2b119de0a008d3d86413aa1f27e5577fb600a4985bd1cd741205f766b7fb0e2e",
+        "optionsHash": "1e104f32b4759f61458bb3e2dd56101660f4bb4582ee1f5a1a4dca47544e4c47"
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/institutions/union-executive/president",
+        "additionalIds": [
+          "syllabus:polity-governance/institutions/parliament/legislative-process"
+        ],
+        "rationale": "Assess the scope and legal effect of the President’s ordinance-making power.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Assess the scope and legal effect of the President’s ordinance-making power."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "I and III only"
+      }
+    },
+    {
+      "printedQuestionNumber": 52,
+      "canonicalQuestionId": "cse-2025-gs-i-52",
+      "sourcePages": [
+        25
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "5fa9b936dbeb6975f6377d334a806406ef875a8aaf73314387305c5dfd9aa247",
+        "optionsHash": "8e58db77369bb4e67c2c6121c6925afb9db6f5020a170e9f6e73901fd1510eb0"
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/constitutional-foundations/constitutional-structure/union-and-territory",
+        "additionalIds": [
+          "syllabus:geography/indian-geography/location-and-extent/states-and-union-territories",
+          "syllabus:environment-ecology/conservation/protected-areas/national-parks"
+        ],
+        "rationale": "Three state descriptions combine state formation, territorial status and national-park count.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Three state descriptions combine state formation, territorial status and national-park count."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "All the three"
+      }
+    },
+    {
+      "printedQuestionNumber": 53,
+      "canonicalQuestionId": "cse-2025-gs-i-53",
+      "sourcePages": [
+        25
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "c66585c82caac7021c54070c6aa757d24b87cd47eac14718cda0aa6cafc5a0ee",
+        "optionsHash": "8e58db77369bb4e67c2c6121c6925afb9db6f5020a170e9f6e73901fd1510eb0"
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/federalism-local-government/union-state-relations/interstate-coordination",
+        "additionalIds": [],
+        "rationale": "Distinguish the constitutional basis of coordination and advisory councils.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Distinguish the constitutional basis of coordination and advisory councils."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "Only one"
+      }
+    },
+    {
+      "printedQuestionNumber": 54,
+      "canonicalQuestionId": "cds-2025-2025-54",
+      "sourcePages": [
+        25
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "eec431fc5516a31b336e055e12b040eaa748967a5b8329dad33550f3298b4ede",
+        "optionsHash": "b112dec3635064528b9639c6904694eb5baef5a92d58d5f3fa391c8b9c6a7423"
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/federalism-local-government/state-government/governor",
+        "additionalIds": [
+          "syllabus:polity-governance/federalism-local-government/union-state-relations/legislative-relations"
+        ],
+        "rationale": "Assess gubernatorial discretion and the Governor’s role in reserving a state bill.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Assess gubernatorial discretion and the Governor’s role in reserving a state bill."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "I only"
+      }
+    },
+    {
+      "printedQuestionNumber": 55,
+      "canonicalQuestionId": "cds-2025-2025-55",
+      "sourcePages": [
+        25
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "537a9a1420980b59599952d5c3f42418d2c70f6f73f3db7c417e2544d7b35a59",
+        "optionsHash": "8e58db77369bb4e67c2c6121c6925afb9db6f5020a170e9f6e73901fd1510eb0"
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/constitutional-foundations/constitutional-structure/salient-features",
+        "additionalIds": [],
+        "rationale": "Match constitutional provisions to the respective rights, principles and duties.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "The item spans rights, duties and principles without one of the three predominating, so the general constitutional-structure leaf is used."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "All the three"
+      }
+    },
+    {
+      "printedQuestionNumber": 56,
+      "canonicalQuestionId": "cds-2025-2025-56",
+      "sourcePages": [
+        27
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "460e3dfb00459c39ab42b42ce12e46f91eab84e52bed4690e09cfa583db23358",
+        "optionsHash": "b112dec3635064528b9639c6904694eb5baef5a92d58d5f3fa391c8b9c6a7423"
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/federalism-local-government/local-government/scheduled-areas",
+        "additionalIds": [
+          "syllabus:polity-governance/constitutional-foundations/constitutional-structure/schedules"
+        ],
+        "rationale": "Assess the constitutional allocation of administration in Fifth Schedule areas.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Assess the constitutional allocation of administration in Fifth Schedule areas."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "Neither I nor II"
+      }
+    },
+    {
+      "printedQuestionNumber": 57,
+      "canonicalQuestionId": "cse-2025-gs-i-57",
+      "sourcePages": [
+        27
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "1a9884fa2e35f8f19ad66540b779c556820d8711a264503b4d076eb42fb56b7c",
+        "optionsHash": "8e58db77369bb4e67c2c6121c6925afb9db6f5020a170e9f6e73901fd1510eb0"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/industry-services-infrastructure/industry-and-enterprise/industrial-policy",
+        "additionalIds": [],
+        "rationale": "Match industry and trade-support organisations to their Union ministries.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "The three organisations support industrial activity or trade; the question asks for their institutional homes."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "None"
+      }
+    },
+    {
+      "printedQuestionNumber": 58,
+      "canonicalQuestionId": "cse-2025-gs-i-58",
+      "sourcePages": [
+        27
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "0c7ac29e51792c4b3fd2f4d36cff0f7ba69ebb53b66eecf25b74393ff7532ea5",
+        "optionsHash": "1e104f32b4759f61458bb3e2dd56101660f4bb4582ee1f5a1a4dca47544e4c47"
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/constitutional-foundations/constitutional-structure/amendment-and-basic-structure",
+        "additionalIds": [],
+        "rationale": "Identify subjects whose amendment requires state ratification.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Identify subjects whose amendment requires state ratification."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "I and II only"
+      }
+    },
+    {
+      "printedQuestionNumber": 59,
+      "canonicalQuestionId": "cse-2025-gs-i-59",
+      "sourcePages": [
+        27
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "6888068cf09a426b55cbb7bdd938c97e46396ae3fa1f07571bda69810952a3ae",
+        "optionsHash": "1e104f32b4759f61458bb3e2dd56101660f4bb4582ee1f5a1a4dca47544e4c47"
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/federalism-local-government/state-government/governor",
+        "additionalIds": [],
+        "rationale": "Identify the scope of a Governor’s constitutional protections and immunities.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Identify the scope of a Governor’s constitutional protections and immunities."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "I, II and III"
+      }
+    },
+    {
+      "printedQuestionNumber": 60,
+      "canonicalQuestionId": "cse-2025-gs-i-60",
+      "sourcePages": [
+        27
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "e1b94800c7f9bb61e1e6f14e9cf7e1e3b4d1250d31bb85424dc7d274c3ea8ec2",
+        "optionsHash": "e316fb13541e7ae60188781ba60e93a96022f88aff446c516b1d9bcd7723083a"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/industry-services-infrastructure/services-and-infrastructure/energy",
+        "additionalIds": [
+          "syllabus:polity-governance/institutions/constitutional-and-statutory-bodies/regulators"
+        ],
+        "rationale": "Four petroleum-chain activities are compared with PNGRB regulatory jurisdiction.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Four petroleum-chain activities are compared with PNGRB regulatory jurisdiction."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Only two"
+      }
+    },
+    {
+      "printedQuestionNumber": 61,
+      "canonicalQuestionId": "cse-2025-gs-i-61",
+      "sourcePages": [
+        29
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "ac5449aab557bdaee25caae0c04d3efdffde2e56319c1c0ef2b119d0628b568e",
+        "optionsHash": "1e104f32b4759f61458bb3e2dd56101660f4bb4582ee1f5a1a4dca47544e4c47"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/public-finance/budget-and-fiscal-policy/deficits",
+        "additionalIds": [],
+        "rationale": "Calculate revenue, fiscal and primary deficits from the stated government accounts.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Calculate revenue, fiscal and primary deficits from the stated government accounts."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "I, II and III"
+      }
+    },
+    {
+      "printedQuestionNumber": 62,
+      "canonicalQuestionId": "cse-2025-gs-i-62",
+      "sourcePages": [
+        29
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "19030816dc746c6b4bd032ec01b37b40223143688296a2b8b1a53cc63f16e5dd",
+        "optionsHash": "71ce7ed926c0938f71a4903b403b553aea16791c94f215a33560943149e68ea8",
+        "type": "material-option-wrong-route",
+        "option": "B",
+        "oldText": "India to Central Asia to China",
+        "officialText": "India to Central Asia via China",
+        "sourcePage": 29,
+        "acceptedOptionUnchanged": "A"
+      },
+      "classification": {
+        "primaryId": "syllabus:international-relations-organisations/india-s-relations/neighbourhood/connectivity",
+        "additionalIds": [
+          "syllabus:geography/world-geography/world-resources/transport-routes"
+        ],
+        "rationale": "The alternatives distinguish the international route served by the INSTC multimodal corridor.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "The alternatives distinguish the international route served by the INSTC multimodal corridor."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "India to Central Asia to Europe via Iran"
+      }
+    },
+    {
+      "printedQuestionNumber": 63,
+      "canonicalQuestionId": "cse-2025-gs-i-63",
+      "sourcePages": [
+        29
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "f160c889f98d41bce21ab0ae22f0937b49e86796f044c9926c948e8426f9823c",
+        "optionsHash": "253e24973b501329ce98019d2e6be494dc349bc9a5041b157b698538d3730b34"
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/chemistry/materials-and-applications/fuels",
+        "additionalIds": [
+          "syllabus:geography/world-geography/world-resources/energy-regions",
+          "syllabus:current-affairs/economy-development/sectoral-developments/mineral-and-energy-trends",
+          "syllabus:economy/current-affairs/sectoral-developments/mineral-and-energy-trends"
+        ],
+        "rationale": "Brazil-US ethanol production ranking is evaluated alongside sugarcane and corn feedstocks.",
+        "tags": [
+          "Event-based"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Brazil-US ethanol production ranking is evaluated alongside sugarcane and corn feedstocks."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "Statement I is not correct but Statement II is correct"
+      }
+    },
+    {
+      "printedQuestionNumber": 64,
+      "canonicalQuestionId": "cse-2025-gs-i-64",
+      "sourcePages": [
+        29
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "8235fd5e7be1d30a03f7b490c7c272a6cbf0886aabff9cd94b5a61ca997c990a",
+        "optionsHash": "b112dec3635064528b9639c6904694eb5baef5a92d58d5f3fa391c8b9c6a7423"
+      },
+      "classification": {
+        "primaryId": "syllabus:environment-ecology/climate-change/climate-science/warming-impacts",
+        "additionalIds": [
+          "syllabus:science-technology/physics/heat-and-waves/temperature-and-heat",
+          "syllabus:geography/physical-geography/the-atmosphere-insolation-heat-budget-and-temperature/weather-climate-and-humidity"
+        ],
+        "rationale": "A wet-bulb heat warning is interpreted through perspiration and survival implications.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "A wet-bulb heat warning is interpreted through perspiration and survival implications."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Both I and II"
+      }
+    },
+    {
+      "printedQuestionNumber": 65,
+      "canonicalQuestionId": "cse-2025-gs-i-65",
+      "sourcePages": [
+        29
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "007c88c315cb09a26a609d9515c7e4a5264e4b61010071571449070c439f48b9",
+        "optionsHash": "a0d442ab14e368eb9fcd785102d2a65aa5e7c2c848bb8e34964f27170b75f807"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/public-finance/budget-and-fiscal-policy/deficits",
+        "additionalIds": [],
+        "rationale": "Distinguish the fiscal and primary deficit and identify the relevant interest adjustment.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Distinguish the fiscal and primary deficit and identify the relevant interest adjustment."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "₹ 48,500 crores"
+      }
+    },
+    {
+      "printedQuestionNumber": 66,
+      "canonicalQuestionId": "cds-2025-2025-66",
+      "sourcePages": [
+        31
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "665070bdbda104017f64e6646d8d9b1d71caf7435dfad040c8bfc0533f04ae00",
+        "optionsHash": "98719a3f3c5abaa48469f0215b418385eb2cc49fba67e1418d6428fb715105cc"
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/institutions/constitutional-and-statutory-bodies/finance-commission",
+        "additionalIds": [
+          "syllabus:economy/public-finance/taxation/fiscal-federalism"
+        ],
+        "rationale": "Identify tax devolution and grant recommendations of the Fifteenth Finance Commission.",
+        "tags": [
+          "Static-linked current"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Identify tax devolution and grant recommendations of the Fifteenth Finance Commission."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "I, III and IV"
+      }
+    },
+    {
+      "printedQuestionNumber": 67,
+      "canonicalQuestionId": "cse-2025-gs-i-67",
+      "sourcePages": [
+        31
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "9977bbba8a04fe420f2c0ee0c6b22d9f82e07f45ad8012316e2a15621adcdc03",
+        "optionsHash": "1e104f32b4759f61458bb3e2dd56101660f4bb4582ee1f5a1a4dca47544e4c47"
+      },
+      "classification": {
+        "primaryId": "syllabus:international-relations-organisations/international-institutions/global-institutions/development-institutions",
+        "additionalIds": [],
+        "rationale": "Identify IBRD functions, mandate and institutional origins.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Identify IBRD functions, mandate and institutional origins."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "I and III only"
+      }
+    },
+    {
+      "printedQuestionNumber": 68,
+      "canonicalQuestionId": "cse-2025-gs-i-68",
+      "sourcePages": [
+        31
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "c2e34baaca8d2e84af7782141c7359c108ebc1fb44e23a4d35c30d0ad862f425",
+        "optionsHash": "784943281ed88d9a7cd6a4a6512cbc0aa79bb55201767964069f4c39f67f23b9"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/money-banking/financial-inclusion/payments",
+        "additionalIds": [],
+        "rationale": "Compare the operation, settlement and charges of RTGS and NEFT.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Compare the operation, settlement and charges of RTGS and NEFT."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "I only"
+      }
+    },
+    {
+      "printedQuestionNumber": 69,
+      "canonicalQuestionId": "cse-2025-gs-i-69",
+      "sourcePages": [
+        31
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "967487106388c0d74d2be62e2575ddb61f23f7a487e5f06544d548b2c5387d75",
+        "optionsHash": "b88ca3b572df3279b29353cc150ebd3c3a8bf64fd929fc7d0b1d1fe95ddb5285"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/money-banking/financial-inclusion/payments",
+        "additionalIds": [],
+        "rationale": "Identify the international merchant-payment reach of UPI.",
+        "tags": [
+          "Event-based"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Identify the international merchant-payment reach of UPI."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Only three"
+      }
+    },
+    {
+      "printedQuestionNumber": 70,
+      "canonicalQuestionId": "cse-2025-gs-i-70",
+      "sourcePages": [
+        31
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "fa32eacb814d6c40127aca23d136e6f6d573a57c1cce251f461f0cd1af84edbb",
+        "optionsHash": "f7635610856cbaa64a363f4cee4ee430d1429f95bb4446276611a7e4be991fc5"
+      },
+      "classification": {
+        "primaryId": "syllabus:current-affairs/economy-development/sectoral-developments/infrastructure-projects",
+        "additionalIds": [
+          "syllabus:economy/industry-services-infrastructure/services-and-infrastructure/energy",
+          "syllabus:social-development/employment-skills/work-and-skills/skill-development",
+          "syllabus:economy/current-affairs/sectoral-developments/infrastructure-projects"
+        ],
+        "rationale": "Solar-rooftop programme targets and installation/maintenance workforce training are expressly tested.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Solar-rooftop programme targets and installation/maintenance workforce training are expressly tested."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "I, II and III"
+      }
+    },
+    {
+      "printedQuestionNumber": 71,
+      "canonicalQuestionId": "cse-2025-gs-i-71",
+      "sourcePages": [
+        33
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "c9a6839954c8ee6f6dcae3b932870e449408ad473281b3537bc8caf71fc89f39",
+        "optionsHash": "b8f39c056208ddc4bb7ba9148b3919bfa94f572e56e52fc5c39e6e1b429d2df0"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/modern-india-national-movement/gandhian-movements/civil-disobedience",
+        "additionalIds": [],
+        "rationale": "Identify the action associated with Gandhi’s statement on sedition.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Identify the action associated with Gandhi’s statement on sedition."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "publicly violating Salt Law at Dandi"
+      }
+    },
+    {
+      "printedQuestionNumber": 72,
+      "canonicalQuestionId": "cse-2025-gs-i-72",
+      "sourcePages": [
+        33
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "c9c0a08be5d0fc3558095f7edddda58f9bb4cf54e1c784fb098e3697a7ffe6b9",
+        "optionsHash": "fec9ed93cd1bae55d0d33c429b0d3bd036f46b094624af1760070dedc6766619"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/art-culture/sculpture-and-iconography/harappan-objects",
+        "additionalIds": [
+          "syllabus:history/ancient-india/indus-valley-civilisation/crafts-and-technology"
+        ],
+        "rationale": "Identify the material of a named Harappan sculpture.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Identify the material of a named Harappan sculpture."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "bronze"
+      }
+    },
+    {
+      "printedQuestionNumber": 73,
+      "canonicalQuestionId": "cse-2025-gs-i-73",
+      "sourcePages": [
+        33
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "6394fe3fd899e44e2e46c651297e6e8966ded0bf3043ed21ba0fb8b11a43acde",
+        "optionsHash": "22623e6a811ccd49341c3b9772e3cfd15602d124a458607475e454e7a3041331"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/modern-india-national-movement/gandhian-movements/non-cooperation-and-khilafat",
+        "additionalIds": [],
+        "rationale": "Identify the legal defence associated with the Chauri Chaura episode.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Identify the legal defence associated with the Chauri Chaura episode."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Madan Mohan Malaviya and Krishna Kant"
+      }
+    },
+    {
+      "printedQuestionNumber": 74,
+      "canonicalQuestionId": "cse-2025-gs-i-74",
+      "sourcePages": [
+        33
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "8107cab3e011c3f0efaeba6effa1e7832e4922f6b7427af7338fe11b5ad18ced",
+        "optionsHash": "33fb5117ff02f32021c191387859f2df5064d1b88464ec5bf3b9f138b5ea322e"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/modern-india-national-movement/gandhian-movements/constructive-programmes",
+        "additionalIds": [
+          "syllabus:history/modern-india-national-movement/social-and-religious-reform/anti-caste-movements"
+        ],
+        "rationale": "Identify the event preceding Gandhi’s constructive anti-untouchability programme.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Identify the event preceding Gandhi’s constructive anti-untouchability programme."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "The Poona Pact"
+      }
+    },
+    {
+      "printedQuestionNumber": 75,
+      "canonicalQuestionId": "cse-2025-gs-i-75",
+      "sourcePages": [
+        33
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "32d9c6c1d4153a1a485cda0bd4db0eaa558eb5c46a7daa24f3e0a88290b09913",
+        "optionsHash": "8e58db77369bb4e67c2c6121c6925afb9db6f5020a170e9f6e73901fd1510eb0"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/modern-india-national-movement/european-companies/portuguese",
+        "additionalIds": [],
+        "rationale": "Three fruits are evaluated as Portuguese introductions in the sixteenth and seventeenth centuries.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Three fruits are evaluated as Portuguese introductions in the sixteenth and seventeenth centuries."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "All the three"
+      }
+    },
+    {
+      "printedQuestionNumber": 76,
+      "canonicalQuestionId": "cse-2025-gs-i-76",
+      "sourcePages": [
+        33
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "2b39b1d0f6115b295a74ec4770399d6db76d2cb324b0cc97d6430ef6164f163a",
+        "optionsHash": "95775954cb09c4ff0ee8424c37c5ab41c56ea0daaa63e94a3ae73a5c3c26ffcf"
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/physical-geography/latitudes-longitudes-time-and-motions-of-the-earth/rotation-and-time",
+        "additionalIds": [],
+        "rationale": "rotation-time",
+        "tags": [],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "rotation-time"
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Only four"
+      }
+    },
+    {
+      "printedQuestionNumber": 77,
+      "canonicalQuestionId": "cse-2025-gs-i-77",
+      "sourcePages": [
+        35
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "66947f077298ac809d2fa6165fcb530efd0c3752ff139bc114f6e48608fb8641",
+        "optionsHash": "b112dec3635064528b9639c6904694eb5baef5a92d58d5f3fa391c8b9c6a7423"
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/physical-geography/latitudes-longitudes-time-and-motions-of-the-earth/rotation-and-time",
+        "additionalIds": [],
+        "rationale": "manual-date-line",
+        "tags": [],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "manual-date-line"
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "I only"
+      }
+    },
+    {
+      "printedQuestionNumber": 78,
+      "canonicalQuestionId": "cse-2025-gs-i-78",
+      "sourcePages": [
+        35
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "59116484f94f9e5081c73bde3e3bad7abfff32656ba114b500dd1b7c52ed5d4b",
+        "optionsHash": "93330ac9d79e8d7b4850f8dc3c0408a096a3ba82060b4aa8a149ba3b84f34ee9"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/modern-india-national-movement/social-and-religious-reform/anti-caste-movements",
+        "additionalIds": [],
+        "rationale": "Identify the founder of the Self-Respect Movement.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Identify the founder of the Self-Respect Movement."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "'Periyar' E. V. Ramaswamy Naicker"
+      }
+    },
+    {
+      "printedQuestionNumber": 79,
+      "canonicalQuestionId": "cse-2025-gs-i-79",
+      "sourcePages": [
+        35
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "5fc157f7bfb22feef7094b95d357a1c9f954f2bcfbe5006ff4d429a14683d730",
+        "optionsHash": "8e58db77369bb4e67c2c6121c6925afb9db6f5020a170e9f6e73901fd1510eb0"
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/world-geography/world-resources/mineral-belts",
+        "additionalIds": [],
+        "rationale": "Three countries are matched with major mineral resources.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Three countries are matched with major mineral resources."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "All the three"
+      }
+    },
+    {
+      "printedQuestionNumber": 80,
+      "canonicalQuestionId": "cse-2025-gs-i-80",
+      "sourcePages": [
+        35
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "d64025325df8c58079f73d16db6331216edcfd1693fcf3e8ef75fa92027fa796",
+        "optionsHash": "8e58db77369bb4e67c2c6121c6925afb9db6f5020a170e9f6e73901fd1510eb0"
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/world-geography/world-mapping/regions-and-countries",
+        "additionalIds": [],
+        "rationale": "Mallorca, Normandy and Sardinia are matched with countries.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Mallorca, Normandy and Sardinia are matched with countries."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "None"
+      }
+    },
+    {
+      "printedQuestionNumber": 81,
+      "canonicalQuestionId": "cse-2025-gs-i-81",
+      "sourcePages": [
+        37
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "95c68677a58d20a31c04d5b7e06fd4cc342714256438ffd35cf6eae843fb85dd",
+        "optionsHash": "253e24973b501329ce98019d2e6be494dc349bc9a5041b157b698538d3730b34"
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/computing-emerging-technologies/emerging-technologies/advanced-materials",
+        "additionalIds": [
+          "syllabus:science-technology/physics/light-and-electricity/optics"
+        ],
+        "rationale": "Rare-earth display applications are connected with phosphorescent properties.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Rare-earth display applications are connected with phosphorescent properties."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "Both Statement I and Statement II are correct and Statement II explains Statement I"
+      }
+    },
+    {
+      "printedQuestionNumber": 82,
+      "canonicalQuestionId": "cse-2025-gs-i-82",
+      "sourcePages": [
+        37
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "9c67b50d88006c88edbe4abf67b1d6ebbab53de11793b300b6c998cb03f9f62f",
+        "optionsHash": "1e104f32b4759f61458bb3e2dd56101660f4bb4582ee1f5a1a4dca47544e4c47"
+      },
+      "classification": {
+        "primaryId": "syllabus:current-affairs/economy-development/sectoral-developments/infrastructure-projects",
+        "additionalIds": [
+          "syllabus:science-technology/computing-emerging-technologies/digital-foundations/communication-technologies",
+          "syllabus:economy/current-affairs/sectoral-developments/infrastructure-projects"
+        ],
+        "rationale": "The National Rail Plan and Kavach development/track RFID installation are evaluated.",
+        "tags": [
+          "Event-based"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "The National Rail Plan and Kavach development/track RFID installation are evaluated."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "I and II only"
+      }
+    },
+    {
+      "printedQuestionNumber": 83,
+      "canonicalQuestionId": "cse-2025-gs-i-83",
+      "sourcePages": [
+        37
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "28734a5521647520caf4ac288ee205e7520bbad9ca3773862dfaadcd42b466f3",
+        "optionsHash": "8e58db77369bb4e67c2c6121c6925afb9db6f5020a170e9f6e73901fd1510eb0"
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/space/space-programmes/space-applications",
+        "additionalIds": [
+          "syllabus:current-affairs/science-technology-health/space-developments/missions"
+        ],
+        "rationale": "Identify which named space missions support microgravity research.",
+        "tags": [
+          "Static-linked current"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Identify which named space missions support microgravity research."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Only two"
+      }
+    },
+    {
+      "printedQuestionNumber": 84,
+      "canonicalQuestionId": "cse-2025-gs-i-84",
+      "sourcePages": [
+        37
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "b0a0be49349454d3312548f91d06761a943e1d305f5b0f0ec1c4256d4ede83ab",
+        "optionsHash": "8e58db77369bb4e67c2c6121c6925afb9db6f5020a170e9f6e73901fd1510eb0"
+      },
+      "classification": {
+        "primaryId": "syllabus:current-affairs/defence-security/equipment-and-platforms/aircraft",
+        "additionalIds": [],
+        "rationale": "Match aircraft in Indian service to the roles described in the question.",
+        "tags": [
+          "Static-linked current"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Match aircraft in Indian service to the roles described in the question."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Only two"
+      }
+    },
+    {
+      "printedQuestionNumber": 85,
+      "canonicalQuestionId": "cse-2025-gs-i-85",
+      "sourcePages": [
+        37
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "d90cbf78c6fb10d5e8d034546c00f9b51ca223d5ecb86b88116e625888b3c7f5",
+        "optionsHash": "50bbc2e8097ca5d6f45d66432ded99f6e2dd8a7a1d447ae5277e2cbe05c5e7d2"
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/physical-geography/condensation-clouds-precipitation-air-masses-fronts-and-cyclones/precipitation",
+        "additionalIds": [],
+        "rationale": "precipitation",
+        "tags": [],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "precipitation"
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "silver iodide and potassium iodide"
+      }
+    },
+    {
+      "printedQuestionNumber": 86,
+      "canonicalQuestionId": "cse-2025-gs-i-86",
+      "sourcePages": [
+        37
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "bc9c2dd5156d091c4474e458ac961d9f30ba3119497ef6c8058a9d24e2cf9535",
+        "optionsHash": "b112dec3635064528b9639c6904694eb5baef5a92d58d5f3fa391c8b9c6a7423"
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/institutions/union-executive/president",
+        "additionalIds": [],
+        "rationale": "Determine the role of judicial review and ministerial advice in presidential pardons.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Determine the role of judicial review and ministerial advice in presidential pardons."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "I only"
+      }
+    },
+    {
+      "printedQuestionNumber": 87,
+      "canonicalQuestionId": "cse-2025-gs-i-87",
+      "sourcePages": [
+        39
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "535ca11276a28876860e5c9031259080dc194c4868f99db802a27def5ffcec87",
+        "optionsHash": "1e104f32b4759f61458bb3e2dd56101660f4bb4582ee1f5a1a4dca47544e4c47"
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/institutions/parliament/presiding-officers",
+        "additionalIds": [],
+        "rationale": "Identify when the Lok Sabha Speaker vacates office, rules concerning party membership, and the required vote and notice for removal.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Identify when the Lok Sabha Speaker vacates office, rules concerning party membership, and the required vote and notice for removal."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "I and III only"
+      }
+    },
+    {
+      "printedQuestionNumber": 88,
+      "canonicalQuestionId": "cse-2025-gs-i-88",
+      "sourcePages": [
+        39
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "9cedff89f43bf8f5bf8219d4b905b996ab0d4e505d9ede0a3b091e377e4708ab",
+        "optionsHash": "b112dec3635064528b9639c6904694eb5baef5a92d58d5f3fa391c8b9c6a7423"
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/elections/electoral-system/disqualification",
+        "additionalIds": [],
+        "rationale": "Identify the constitutional scheme for deciding disqualification under the Tenth Schedule.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Identify the constitutional scheme for deciding disqualification under the Tenth Schedule."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "Neither I nor II"
+      }
+    },
+    {
+      "printedQuestionNumber": 89,
+      "canonicalQuestionId": "cse-2025-gs-i-89",
+      "sourcePages": [
+        39
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "e19fd8e3919ff6bfe6c944e8855efcc3b37e8b3efcb1ff9011eb8ba91e39e910",
+        "optionsHash": "253e24973b501329ce98019d2e6be494dc349bc9a5041b157b698538d3730b34"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/industry-services-infrastructure/industry-and-enterprise/mining-policy-and-regulation",
+        "additionalIds": [
+          "syllabus:polity-governance/federalism-local-government/union-state-relations/legislative-relations"
+        ],
+        "rationale": "The statements divide minor-mineral notification and concession-rule powers between governments.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "The statements divide minor-mineral notification and concession-rule powers between governments."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "Statement I is not correct but Statement II is correct"
+      }
+    },
+    {
+      "printedQuestionNumber": 90,
+      "canonicalQuestionId": "cse-2025-gs-i-90",
+      "sourcePages": [
+        39
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "7a0b40c1152d679841569701d0c31b4a30370b124274e089ec780b5f5aa1ece9",
+        "optionsHash": "e81c555e0705bbbcd29be9ddf093c87fd3aee35e5276ac939c7ab6b86e0a3a99"
+      },
+      "classification": {
+        "primaryId": "syllabus:current-affairs/environment-geography/climate-and-conservation-developments/environmental-policy",
+        "additionalIds": [
+          "syllabus:environment-ecology/conservation/conservation-programmes/ecosystem-restoration"
+        ],
+        "rationale": "Second pass: Nature Restoration Law is ecosystem-wide, not exclusively forest restoration. The explicit restoration leaf resolves the first-pass scope defect.",
+        "tags": [
+          "Event-based"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Second pass: Nature Restoration Law is ecosystem-wide, not exclusively forest restoration. The explicit restoration leaf resolves the first-pass scope defect."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "The European Union"
+      }
+    },
+    {
+      "printedQuestionNumber": 91,
+      "canonicalQuestionId": "cse-2025-gs-i-91",
+      "sourcePages": [
+        41
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "1afc3412b43dd4e1d91e0d2ae4462f1269c7bd31bdcad21703508d3b24f4315a",
+        "optionsHash": "1e104f32b4759f61458bb3e2dd56101660f4bb4582ee1f5a1a4dca47544e4c47"
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/federalism-local-government/local-government/panchayats",
+        "additionalIds": [
+          "syllabus:polity-governance/federalism-local-government/local-government/finance-and-devolution"
+        ],
+        "rationale": "Assess the structure, eligibility and finances of intermediate Panchayats.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Assess the structure, eligibility and finances of intermediate Panchayats."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "I, II and III"
+      }
+    },
+    {
+      "printedQuestionNumber": 92,
+      "canonicalQuestionId": "cse-2025-gs-i-92",
+      "sourcePages": [
+        41
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "32be519c4fa87a23cb8045cf7b1a1e5457b28d7d9ec292e24833601b757d6ebd",
+        "optionsHash": "8e175868c7be948b63cdaa6ea4163440f5477d73fd2f67164f85bdbd43b50b0b"
+      },
+      "classification": {
+        "primaryId": "syllabus:international-relations-organisations/regional-groupings/regional-and-plurilateral-forums/south-asian-forums",
+        "additionalIds": [],
+        "rationale": "BIMSTEC membership, establishment, founders and sector leadership are compared.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "BIMSTEC membership, establishment, founders and sector leadership are compared."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "I only"
+      }
+    },
+    {
+      "printedQuestionNumber": 93,
+      "canonicalQuestionId": "cse-2025-gs-i-93",
+      "sourcePages": [
+        41
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "46232d264436a2a45ac18e2291f0aacfb3f49d02989950f026731bc8fe4c84b0",
+        "optionsHash": "08a360411917c592012aaa866256f71d06ebbd4007827b3236b5b314c634245e"
+      },
+      "classification": {
+        "primaryId": "syllabus:current-affairs/sports-culture-recognition/awards-and-honours/recipients-and-institutions",
+        "additionalIds": [],
+        "rationale": "Identify the official composition of the Gandhi Peace Prize jury.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Identify the official composition of the Gandhi Peace Prize jury."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "II, III and IV"
+      }
+    },
+    {
+      "printedQuestionNumber": 94,
+      "canonicalQuestionId": "cse-2025-gs-i-94",
+      "sourcePages": [
+        41
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "e26a9e628b4bdbbe61841ef328d53387d7e5e388240c0d01c8131de6c4b04b93",
+        "optionsHash": "4c63c4c1a4a13f47f8146af864e0ff56a915ceeef435d37d9ab476e544fb3e16"
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/physical-geography/latitudes-longitudes-time-and-motions-of-the-earth/the-grid-latitudes-and-longitudes",
+        "additionalIds": [],
+        "rationale": "grid",
+        "tags": [],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "grid"
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "I and II only"
+      }
+    },
+    {
+      "printedQuestionNumber": 95,
+      "canonicalQuestionId": "cse-2025-gs-i-95",
+      "sourcePages": [
+        41
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "3c78b7e1365474157e80bf615075b9cebdb084239b822ae7c69e60603f903be4",
+        "optionsHash": "b112dec3635064528b9639c6904694eb5baef5a92d58d5f3fa391c8b9c6a7423"
+      },
+      "classification": {
+        "primaryId": "syllabus:current-affairs/international-affairs/summits-and-organisations/summit-outcomes",
+        "additionalIds": [
+          "syllabus:science-technology/computing-emerging-technologies/emerging-technologies/artificial-intelligence"
+        ],
+        "rationale": "Connect the Paris AI Action Summit with its predecessors and declaration.",
+        "tags": [
+          "Event-based"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Connect the Paris AI Action Summit with its predecessors and declaration."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "I only"
+      }
+    },
+    {
+      "printedQuestionNumber": 96,
+      "canonicalQuestionId": "cse-2025-gs-i-96",
+      "sourcePages": [
+        41
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "b959b1057b2bbff426a456ec16437fc35518976c1b23e941d319e56ee302d890",
+        "optionsHash": "e316fb13541e7ae60188781ba60e93a96022f88aff446c516b1d9bcd7723083a"
+      },
+      "classification": {
+        "primaryId": "syllabus:current-affairs/sports-culture-recognition/personalities-and-commemorations/significant-days-and-themes",
+        "additionalIds": [],
+        "rationale": "Match international observance themes with their designated calendar years.",
+        "tags": [
+          "Event-based"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "The stem tests names and years of international observances, which fit the current commemoration leaf."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "All the four"
+      }
+    },
+    {
+      "printedQuestionNumber": 97,
+      "canonicalQuestionId": "cse-2025-gs-i-97",
+      "sourcePages": [
+        43
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "12ab2e5311599ade49680354d6765e75f98234539d29570b03d964a7c81f38d8",
+        "optionsHash": "c2126c540d2aff1156175ae67f7723396a8538dbdf4959e42146ffbf04b9a9ff"
+      },
+      "classification": {
+        "primaryId": "syllabus:international-relations-organisations/regional-groupings/regional-and-plurilateral-forums/brics",
+        "additionalIds": [
+          "syllabus:current-affairs/international-affairs/summits-and-organisations/summit-outcomes",
+          "syllabus:current-affairs/international-affairs/summits-and-organisations/membership-changes"
+        ],
+        "rationale": "The Kazan summit and Indonesia membership are evaluated with a proposed summit theme.",
+        "tags": [
+          "Event-based"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "The Kazan summit and Indonesia membership are evaluated with a proposed summit theme."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "I and II"
+      }
+    },
+    {
+      "printedQuestionNumber": 98,
+      "canonicalQuestionId": "cse-2025-gs-i-98",
+      "sourcePages": [
+        43
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "4654d3435e350b5923da6131ff379e3e2f127d4fa3a3089247a0bf4db5cb0ae5",
+        "optionsHash": "f42f772c540839a47cef571b809c863fa5a839c619fc1a44f4ce3289d43236e6"
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/governance/accountability-and-transparency/anti-corruption-institutions",
+        "additionalIds": [],
+        "rationale": "Assess the Lokpal’s jurisdiction and eligibility of its officeholders.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Assess the Lokpal’s jurisdiction and eligibility of its officeholders."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "III only"
+      }
+    },
+    {
+      "printedQuestionNumber": 99,
+      "canonicalQuestionId": "cse-2025-gs-i-99",
+      "sourcePages": [
+        43
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "7f5f5129a63a4eae2dbdc163bd7d5e329b18e5fcdb1ba6f13ee314523e4e5365",
+        "optionsHash": "4da4f8415966ef7a1622ea83785371c08b000e875615f404233eed94a283d44e"
+      },
+      "classification": {
+        "primaryId": "syllabus:current-affairs/sports-culture-recognition/sports/competitions-and-venues",
+        "additionalIds": [
+          "syllabus:current-affairs/sports-culture-recognition/sports/winners-and-records"
+        ],
+        "rationale": "Identify the venue and final results of the inaugural Kho Kho World Cup.",
+        "tags": [
+          "Event-based"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Identify the venue and final results of the inaugural Kho Kho World Cup."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "I only"
+      }
+    },
+    {
+      "printedQuestionNumber": 100,
+      "canonicalQuestionId": "cse-2025-gs-i-100",
+      "sourcePages": [
+        43
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "6a47480e759189eef5b1239d20a1e7354dbcb359159959d73a5db640361d091c",
+        "optionsHash": "b112dec3635064528b9639c6904694eb5baef5a92d58d5f3fa391c8b9c6a7423"
+      },
+      "classification": {
+        "primaryId": "syllabus:current-affairs/sports-culture-recognition/sports/winners-and-records",
+        "additionalIds": [],
+        "rationale": "Evaluate the claims about recent chess competition and grandmaster records.",
+        "tags": [
+          "Event-based"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "rationale": "Evaluate the claims about recent chess competition and grandmaster records."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "II only"
+      }
+    }
+  ]
+}

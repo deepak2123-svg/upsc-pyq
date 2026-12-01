@@ -13,7 +13,7 @@ export type PracticePromptBlock =
 
 const numberedMarker = /(?<!\S)(\d{1,2})([.)])\s+/g;
 const romanMarker = /(?<!\S)(I|II|III|IV|V|VI|VII|VIII|IX|X)([.)])\s+/gi;
-const instructionMarker = /\s+(?=(?:Select|Choose) the (?:correct )?answer\b|Which of the (?:following|statements|above)\b|How many of the (?:above|following)\b)/i;
+const instructionMarker = /\s+(?=(?:Select|Choose) the (?:correct )?answer\b|Which (?:one )?of the (?:following|statements|above)\b|How many of the (?:above|following)\b)/i;
 const leadingArabicMarker = /^\s*(\d{1,2})([.)])\s+(.+)$/;
 const leadingRomanMarker = /^\s*(I|II|III|IV|V|VI|VII|VIII|IX|X)([.)])\s+(.+)$/i;
 const listOneMarker = /\bList\s*[-–—]?\s*(?:I|1)\s*\(([^)]*)\)/i;
@@ -23,7 +23,7 @@ const errorMarker = /^\(([a-z])\)$/i;
 const inlineErrorMarker = /\(([a-d])\)/gi;
 const inlineWordOrderMarker = /\(([PQRS])\)/g;
 const leadingWordOrderMarker = /^([PQRS])\s*[.:]\s*(.+)$/;
-const labelledStatementMarker = /\bStatement\s*[-–—]?\s*(I|II)\s*:\s*/gi;
+const labelledStatementMarker = /\bStatement\s*[-–—]?\s*([IVX]{1,4})\s*:\s*/gi;
 const errorDirections = /(?:underlined parts? label|spot the error|sentence (?:is )?given in (?:three|four) parts|find out which part .* error)/i;
 const wordOrderDirections = /(?:parts? .*jumbled|jumbled parts?|proper sequence|rearrange .* parts?)/i;
 const sentenceBoundary = /[.!?:;]["'”’)\]]*$/u;
@@ -189,22 +189,21 @@ function sentenceOrderBlocks(lines:string[]):PracticePromptBlock[]|null{
   return blocks.some(block=>block.kind==='statement'&&block.marker==='P')?blocks:null;
 }
 
-/** Keep paired Statement I / Statement II assertions on separate paper lines. */
-function labelledStatementBlocks(lines:string[]):PracticePromptBlock[]|null{
+/** Keep consecutive Statement I, II and later assertions on separate lines. */
+function labelledStatementBlocks(lines:string[]):PracticePromptBlock[]|null {
   const value=lines.join(' ').replace(/\s+/g,' ').trim();
   const matches=[...value.matchAll(labelledStatementMarker)];
-  if(matches.length!==2||matches[0][1].toUpperCase()!=='I'||matches[1][1].toUpperCase()!=='II')return null;
+  if(matches.length<2||matches.some((match,index)=>romanValue(match[1])!==index+1))return null;
   const introduction=value.slice(0,matches[0].index).trim();
-  const first=value.slice(matches[0].index!+matches[0][0].length,matches[1].index).trim();
-  let second=value.slice(matches[1].index!+matches[1][0].length).trim();
-  if(!first||!second)return null;
-  const instructionAt=second.search(instructionMarker);
-  const instruction=instructionAt>=0?second.slice(instructionAt).trim():'';
-  if(instructionAt>=0)second=second.slice(0,instructionAt).trim();
+  const statements=matches.map((match,index)=>value.slice(match.index+match[0].length,matches[index+1]?.index).trim());
+  const last=statements.length-1;
+  const instructionAt=statements[last].search(instructionMarker);
+  const instruction=instructionAt>=0?statements[last].slice(instructionAt).trim():'';
+  if(instructionAt>=0)statements[last]=statements[last].slice(0,instructionAt).trim();
+  if(statements.some(text=>!text))return null;
   return [
     ...(introduction?[{kind:'text' as const,text:introduction}]:[]),
-    {kind:'statement',marker:'Statement I:',text:first},
-    {kind:'statement',marker:'Statement II:',text:second},
+    ...statements.map((text,index)=>({kind:'statement' as const,marker:'Statement '+matches[index][1].toUpperCase()+':',text})),
     ...(instruction?[{kind:'text' as const,text:instruction}]:[]),
   ];
 }
@@ -361,13 +360,15 @@ function pairedRowBlocks(lines: string[]): PracticePromptBlock[] | null {
 /** Recover the contiguous grid in a reviewed pipe-delimited transcription. */
 function dataTableBlocks(lines: string[]): PracticePromptBlock[] | null {
   const separator = /\s+\|\s+/;
-  const start = lines.findIndex(line => line.split(separator).length >= 3);
+  const cells = (line: string) => (line.startsWith('|') && line.endsWith('|')
+    ? line.slice(1, -1).split('|') : line.split(separator)).map(cell => cell.trim());
+  const start = lines.findIndex(line => cells(line).length >= 3);
   if (start < 0) return null;
-  let end = start;
-  while (lines[end] && separator.test(lines[end])) end++;
+  let end = start + 1;
+  while (end < lines.length && cells(lines[end]).length > 1) end++;
   if (end === start + 1) return null;
-  const [headings, ...rows] = lines.slice(start, end).map(line => line.split(separator).map(cell => cell.trim()));
-  if (headings.some(cell => !cell) || rows.some(row => row.length !== headings.length || row.some(cell => !cell))) return null;
+  const [headings, ...rows] = lines.slice(start, end).map(cells);
+  if (headings.slice(1).some(cell => !cell) || rows.some(row => row.length !== headings.length || row.some(cell => !cell))) return null;
   return [
     ...lines.slice(0, start).map(text => ({ kind: 'text' as const, text })),
     { kind: 'data-table', headings, rows },

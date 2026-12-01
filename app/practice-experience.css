@@ -74,6 +74,8 @@
 .matching-list-table td > span { display: inline; }
 .question-data-table th { width: auto; }
 .question-data-table th, .question-data-table td { overflow-wrap: anywhere; }
+.question-data-table.has-row-labels :is(th, td):first-child { width: 1%; white-space: nowrap; }
+.question-data-table.has-row-labels :is(th, td):nth-child(2) { overflow-wrap: normal; }
 .question-figure { width: min(100%, 330px); margin: 18px auto 8px; }
 .question-figure img { display: block; width: 100%; height: auto; border: 1px solid #d2d9e3; background: #fff; }
 .question-figure:has(img[src="/figures/nda-2026-i/q73.png"]) { width: min(100%, 600px); }
@@ -470,7 +472,7 @@
   .print-option-list { font-size: 8pt; }
   .print-answer-key h2 { margin-bottom: 8mm; }
   .print-answer-key table { font-size: 7.5pt; }
-  .print-answer-key th, .print-answer-key td { padding: 1.2mm 2mm; }
+  .print-answer-key th, .print-answer-key td { padding: .9mm 2mm; }
 }
 /* Historical topic-frequency workspace. */
 .trends-page { width:min(1760px,calc(100% - 48px)); margin:0 auto; padding:34px 0 80px; color:var(--ink); }
