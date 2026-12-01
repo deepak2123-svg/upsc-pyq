@@ -51,6 +51,8 @@ export type PracticeRecipeV6 = {
   sources: PyqExam[];
   years?: number[];
   topicQuotas: CustomPracticeQuota[];
+  /** Legacy recipes use the shared pool and retain that behavior when retaken. */
+  topicOverlap?: "reserve-descendants";
   order: PracticeOrder;
   durationMinutes?: number | null;
 };

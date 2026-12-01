@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { allocateCustomPractice, customPracticePool, customPracticeViews } from "../lib/custom-practice.ts";
+import { allocateCustomPractice, customPracticeMix, customPracticePaperFacts, customPracticePool, customPracticeViews } from "../lib/custom-practice.ts";
 
 const examCounts = { CSE: 0, CAPF: 0, CDS: 0, NDA: 0 };
 const leaf = (id, fields) => ({
@@ -46,6 +46,40 @@ test("custom practice candidates respect the selected paper, years, and compatib
   assert.deepEqual(pool.candidateIds("legacy"), []);
   assert.deepEqual(pool.candidateIds("calculus"), []);
   assert.deepEqual(customPracticePool(index, years, view, ["CSE"]).candidateIds("geography"), ["a", "b"]);
+  assert.deepEqual(customPracticePool(index, years, view, []).candidateIds("geography"), []);
+  assert.deepEqual(customPracticePaperFacts(index, years, view), {
+    years: [2025, 2024],
+    sources: ["CSE", "CDS"],
+    sourceCounts: { CSE: 2, CAPF: 0, CDS: 1, NDA: 0 },
+  });
+});
+
+test("the remaining pool reserves nested scopes even before the ancestor is added", () => {
+  const geography = { id: "geography", kind: "subject", subjectId: "geography" };
+  const india = { id: "india", kind: "head", parentId: geography.id, subjectId: "geography" };
+  const rivers = leaf("rivers", { parentId: india.id, questionIdsByExam: { CSE: ["river", "coast"], NDA: ["nda-river"] } });
+  const plateaus = leaf("plateaus", { parentId: india.id, questionIdsByExam: { CSE: ["plateau"] } });
+  const world = leaf("world", { parentId: geography.id, questionIdsByExam: { CSE: ["coast", "mountains"] } });
+  const index = {
+    nodesById: new Map([geography, india, rivers, plateaus, world].map(node => [node.id, node])),
+    leavesById: new Map([
+      [geography.id, [rivers, plateaus, world]],
+      [india.id, [rivers, plateaus]],
+      [rivers.id, [rivers]], [plateaus.id, [plateaus]], [world.id, [world]],
+    ]),
+  };
+  const years = { river: 2025, coast: 2025, plateau: 2025, mountains: 2024, "nda-river": 2025 };
+  const pool = customPracticePool(index, years, { subjectIds: [geography.id] }, ["CSE"], [2025]);
+  const mix = customPracticeMix(pool, index, [rivers.id]);
+  assert.deepEqual(mix.candidateIds(geography.id), ["plateau"]);
+  assert.deepEqual(mix.candidateIds(india.id), ["plateau"]);
+  assert.deepEqual(mix.candidateIds(rivers.id), ["river", "coast"]);
+  assert.deepEqual(mix.candidateIds(world.id), ["coast"]);
+  assert.ok(mix.hasSelectedDescendant(geography.id));
+  assert.ok(mix.hasSelectedDescendant(india.id));
+  assert.equal(mix.hasSelectedDescendant(world.id), false);
+  assert.deepEqual(customPracticeMix(pool, index, [india.id, rivers.id]).candidateIds(geography.id), []);
+  assert.deepEqual(allocateCustomPractice(quotas(geography.id, rivers.id, world.id), mix.candidateIds).shortages, []);
 });
 
 test("custom practice reassigns questions across several overlapping topic quotas", () => {

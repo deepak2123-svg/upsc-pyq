@@ -5,7 +5,7 @@ import { questionContentRevision,questionReview } from '../../../lib/question-re
 import { geomorphicReviewPlacements } from '../../../lib/geomorphic-review-placements';
 import { getPreparationInventory, preparationQuestionIds, getPreparationQuestions, preparationPathResolver } from '../../../lib/preparation-catalog';
 import { isPreparationExam } from '../../../lib/preparation-exams';
-import { allocateCustomPractice, CUSTOM_PRACTICE_MAX_QUESTIONS, customPracticePool, customPracticeViews } from "../../../lib/custom-practice";
+import { allocateCustomPractice, CUSTOM_PRACTICE_MAX_QUESTIONS, customPracticeMix, customPracticePool, customPracticeViews } from "../../../lib/custom-practice";
 import { buildSelectionIndex } from "../../../lib/practice-selection";
 import { PYQ_EXAMS, getExamQuestions, getLegacyQuestionPath, getSubjectPracticeInventory, isPyqExam, pyqQuestions, type PracticeInventoryNode, type PyqExam, type PyqQuestion } from "../../../lib/pyq-catalog";
 import {isPaperPracticeKey,paperSourceExclusions,resolvePaperKeys} from '../../../lib/paper-practice-catalog';
@@ -42,6 +42,10 @@ function customPracticeSelection(input: Record<string, unknown>, order: Practice
     return NextResponse.json({ error: "Choose at least one valid exam source." }, { status: 400 });
   }
   const sources = PYQ_EXAMS.filter(exam => (input.sources as PyqExam[]).includes(exam));
+  const topicOverlap = input.topicOverlap;
+  if (topicOverlap !== undefined && topicOverlap !== "reserve-descendants") {
+    return NextResponse.json({ error: "Choose a supported topic overlap setting." }, { status: 400 });
+  }
   let years: number[] | undefined;
   if (input.years !== undefined) {
     if (!Array.isArray(input.years) || !input.years.length ||
@@ -79,7 +83,8 @@ function customPracticeSelection(input: Record<string, unknown>, order: Practice
   }
   const view = customPracticeViews(input.preparationExam, inventory.preparationViews).find(item => item.id === input.viewId);
   if (!view) return NextResponse.json({ error: "Choose a paper offered for this preparation exam." }, { status: 400 });
-  const pool = customPracticePool(buildSelectionIndex(inventory), inventory.questionYearsById, view, sources, years);
+  const index = buildSelectionIndex(inventory);
+  const pool = customPracticePool(index, inventory.questionYearsById, view, sources, years);
   const eligibleScopes = new Set(pool.eligibleScopeIds);
   if (topicQuotas.some(quota => !eligibleScopes.has(quota.scopeId))) {
     return NextResponse.json({ error: "Choose topics from the confirmed paper’s syllabus." }, { status: 400 });
@@ -89,7 +94,10 @@ function customPracticeSelection(input: Record<string, unknown>, order: Practice
   const ranked = order === "shuffle" ? seededShuffle(newest, id) : newest;
   const ids = ranked.map(question => question.id);
   const published = new Set(ids);
-  const result = allocateCustomPractice(topicQuotas, scopeId => pool.candidateIds(scopeId).filter(id => published.has(id)), ids);
+  const mix = topicOverlap === "reserve-descendants"
+    ? customPracticeMix(pool, index, topicQuotas.map(quota => quota.scopeId))
+    : pool;
+  const result = allocateCustomPractice(topicQuotas, scopeId => mix.candidateIds(scopeId).filter(id => published.has(id)), ids);
   if (result.shortages.length) {
     return NextResponse.json({
       error: "This mix has too few distinct PYQs. Lower a topic count or broaden your filters.",
@@ -107,6 +115,7 @@ function customPracticeSelection(input: Record<string, unknown>, order: Practice
     sources,
     ...(years ? { years } : {}),
     topicQuotas,
+    ...(topicOverlap ? { topicOverlap } : {}),
     order,
     durationMinutes: typeof input.durationMinutes === "number" ? input.durationMinutes : null,
   };

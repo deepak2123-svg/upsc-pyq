@@ -1,7 +1,7 @@
 import type { PreparationExam, PreparationView } from "./preparation-exams";
 import type { SelectionIndex } from "./practice-selection";
 import type { CustomPracticeAllocation, CustomPracticeQuota } from "./practice-types";
-import type { PyqExam } from "./pyq-exams";
+import { PYQ_EXAMS, type PyqExam } from "./pyq-exams.ts";
 
 export const CUSTOM_PRACTICE_MAX_QUESTIONS = 5000;
 
@@ -52,6 +52,66 @@ export function customPracticePool(
   }
 
   return { eligibleScopeIds, candidateIds };
+}
+
+/** The workbench and snapshot API share the same paper, source and year memberships. */
+export function customPracticePaperFacts(
+  index: SelectionIndex,
+  questionYearsById: Readonly<Record<string, number>>,
+  view: PreparationView,
+) {
+  const years = new Set<number>();
+  const sourceCounts = { CSE: 0, CAPF: 0, CDS: 0, NDA: 0 };
+  for (const source of PYQ_EXAMS) {
+    const pool = customPracticePool(index, questionYearsById, view, [source]);
+    const ids = new Set(view.subjectIds.flatMap(scopeId => pool.candidateIds(scopeId)));
+    sourceCounts[source] = ids.size;
+    for (const id of ids) {
+      const year = questionYearsById[id];
+      if (Number.isInteger(year)) years.add(year);
+    }
+  }
+  return {
+    years: [...years].sort((a, b) => b - a),
+    sources: PYQ_EXAMS.filter(source => sourceCounts[source] > 0),
+    sourceCounts,
+  };
+}
+
+/** Reserve the complete matching pool of each selected descendant for its own
+ * quota. An ancestor always draws from the remaining question IDs, even when a
+ * reviewed question appears in both a reserved leaf and a different branch.
+ */
+export function customPracticeMix(
+  pool: ReturnType<typeof customPracticePool>,
+  index: SelectionIndex,
+  selectedScopeIds: readonly string[],
+) {
+  const eligible = new Set(pool.eligibleScopeIds);
+  const descendantsByAncestor = new Map<string, Set<string>>();
+  const cache = new Map<string, string[]>();
+  for (const scopeId of selectedScopeIds) {
+    if (!eligible.has(scopeId)) continue;
+    for (let parentId = index.nodesById.get(scopeId)?.parentId; parentId; parentId = index.nodesById.get(parentId)?.parentId) {
+      const descendants = descendantsByAncestor.get(parentId) ?? new Set<string>();
+      descendants.add(scopeId);
+      descendantsByAncestor.set(parentId, descendants);
+    }
+  }
+
+  function candidateIds(scopeId: string): string[] {
+    const descendants = descendantsByAncestor.get(scopeId);
+    if (!descendants || !eligible.has(scopeId)) return pool.candidateIds(scopeId);
+    const previous = cache.get(scopeId);
+    if (previous) return previous;
+    const reserved = new Set<string>();
+    for (const id of descendants) for (const questionId of pool.candidateIds(id)) reserved.add(questionId);
+    const ids = pool.candidateIds(scopeId).filter(id => !reserved.has(id));
+    cache.set(scopeId, ids);
+    return ids;
+  }
+
+  return { candidateIds, hasSelectedDescendant: (scopeId: string) => descendantsByAncestor.has(scopeId) };
 }
 
 type Shortage = { scopeId: string; requested: number; available: number; assigned: number };

@@ -2,6 +2,9 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import {questionEligible,questionReview} from '../lib/question-review.ts';
+import { customPracticePaperFacts, customPracticePool } from "../lib/custom-practice.ts";
+import { unpackExplorerInventory } from "../lib/preparation-explorer-inventory.ts";
+import { buildSelectionIndex } from "../lib/practice-selection.ts";
 
 // Reuse the application instance, as production does. A unique import URL per
 // request permanently retains another complete bundled catalogue in ESM cache.
@@ -64,6 +67,57 @@ test("custom practice snapshots use the confirmed syllabus, sources, and exact t
   const stale = await create({ ...recipe, taxonomyVersion: "stale" });
   assert.equal(stale.response.status, 409);
   assert.equal(stale.body.code, "catalogue_changed");
+});
+
+test("workbench reserves a subtopic pool and preserves retakes from earlier recipes", async () => {
+  const compact = await workerFetch("/api/pyqs/inventory?preparationExam=CSE&format=compact");
+  assert.equal(compact.status, 200);
+  const data = unpackExplorerInventory(await compact.json());
+  const view = data.preparationViews.find(item => item.id === "cse-gs");
+  const index = buildSelectionIndex(data);
+  const facts = customPracticePaperFacts(index, data.questionYearsById, view);
+  // The PDF syllabus may expose a different set of eligible cross-exam sources.
+  const source = facts.sources.find(exam => exam === "CAPF") ?? "CSE";
+  assert.ok(facts.sourceCounts[source] > 0);
+  const pool = customPracticePool(index, data.questionYearsById, view, [source]);
+  let example;
+  for (const child of data.nodes) {
+    if (child.kind !== "subtopic" || !child.parentId) continue;
+    const ids = pool.candidateIds(child.id);
+    if (ids.length < 2) continue;
+    const reserved = new Set(ids);
+    const remaining = pool.candidateIds(child.parentId).filter(id => !reserved.has(id)).length;
+    if (remaining > 0) {
+      example = { child, reserved, remaining };
+      break;
+    }
+  }
+  assert.ok(example, "Expected a subtopic with overlapping ancestor membership");
+  const { child, reserved, remaining } = example;
+  const recipe = {
+    version: 6, preparationExam: "CSE", viewId: view.id, taxonomyVersion: data.taxonomyVersion,
+    sources: [source], order: "newest", durationMinutes: null,
+    topicQuotas: [{ scopeId: child.parentId, count: remaining + 1 }, { scopeId: child.id, count: 1 }],
+  };
+  const historicalRetake = await create(recipe);
+  assert.equal(historicalRetake.response.status, 201, historicalRetake.body.error);
+  assert.equal(historicalRetake.body.questions.length, remaining + 2);
+
+  const workbenchRecipe = { ...recipe, topicOverlap: "reserve-descendants" };
+  const tooMany = await create(workbenchRecipe);
+  assert.equal(tooMany.response.status, 409);
+  assert.deepEqual(tooMany.body.shortages, [{
+    scopeId: child.parentId, requested: remaining + 1, available: remaining, assigned: remaining,
+  }]);
+
+  const exact = await create({ ...workbenchRecipe, topicQuotas: [{ scopeId: child.parentId, count: remaining }, recipe.topicQuotas[1]] });
+  assert.equal(exact.response.status, 201, exact.body.error);
+  assert.equal(exact.body.recipe.topicOverlap, "reserve-descendants");
+  assert.equal(exact.body.questions.length, remaining + 1);
+  assert.ok(exact.body.questions.every(question => question.exam === source));
+  assert.ok(exact.body.topicAllocations[0].questionIds.every(id => !reserved.has(id)));
+  assert.ok(reserved.has(exact.body.topicAllocations[1].questionIds[0]));
+  assert.equal((await create({ ...recipe, topicOverlap: "invalid" })).response.status, 400);
 });
 
 test('NDA II 2026 original 100 Part B questions reach NDA snapshots including defence World History',async()=>{

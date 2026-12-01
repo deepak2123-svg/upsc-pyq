@@ -12,24 +12,38 @@ const designPath = "/design-test?exam=CSE&view=cse-gs";
 
 const designLink = (page: Page) => page.getByRole("banner").getByRole("link", { name: "Design your own test", exact: true });
 
-async function confirmPaper(page: Page) {
-  await expect(page.getByRole("heading", { name: "Confirm the paper", exact: true })).toBeVisible();
-  await expect(page.getByRole("button", { name: "CSE", exact: true })).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByRole("button", { name: "GS Paper I", exact: true })).toHaveAttribute("aria-pressed", "true");
-  await page.getByRole("button", { name: "Confirm paper", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Build your question mix", exact: true })).toBeVisible();
+const paper = (page: Page) => page.getByRole("combobox", { name: "Paper", exact: true });
+const mix = (page: Page) => page.getByRole("button", { name: /^Mix(?:,|$)/ });
+const reviewButton = (page: Page) => page.getByRole("button", { name: "Preview test", exact: true });
+
+async function chooseExam(page: Page, exam: "CSE" | "CDS" | "NDA", viewId: string) {
+  await expect(page.getByRole("heading", { name: "Choose your exam" })).toBeVisible();
+  await expect(paper(page)).toHaveCount(0);
+  await page.getByRole("button", { name: new RegExp(`^UPSC ${exam}(?:\\s|$)`) }).click();
+  await expect(paper(page)).toHaveValue(viewId);
 }
 
-async function addTopic(page: Page, search: string, name: string) {
-  const picker = page.getByRole("dialog", { name: "Add topics", exact: true });
-  if (!await picker.isVisible()) {
-    await page.getByRole("button", { name: "Add topics", exact: true }).click();
+async function showTopics(page: Page) {
+  const topics = page.getByRole("button", { name: "Topics", exact: true });
+  if (await topics.isVisible()) {
+    await topics.click();
   }
-  await picker.getByRole("searchbox", { name: "Search syllabus", exact: true }).fill(search);
-  await picker.getByRole("button", { name: new RegExp(`^Add ${name}$`) }).click();
 }
 
-const topicCount = (page: Page, name: string) => page.getByLabel(new RegExp(`^Questions from ${name}$`));
+const addTopic = (page: Page, name: string) => page.getByRole("button", { name: new RegExp(`^Add ${name}$`) });
+const topicCount = (page: Page, name: string) => page.getByRole("slider", { name: new RegExp(`^${name} question count$`) });
+
+async function setCount(page: Page, name: string, count: number) {
+  const slider = topicCount(page, name);
+  await slider.press("Home");
+  const floor = Number(await slider.inputValue());
+  for (let value = floor; value < count; value++) await slider.press("ArrowRight");
+  await expect(slider).toHaveValue(String(count));
+}
+
+async function showMix(page: Page) {
+  if (await mix(page).isVisible()) await mix(page).click();
+}
 
 function snapshotResponse(page: Page) {
   return page.waitForResponse(response =>
@@ -51,35 +65,50 @@ function verifyAllocation(snapshot: CustomSnapshot, counts: number[]) {
 }
 
 test.describe("design a test on a phone", () => {
-  test.use({ viewport: { width: 412, height: 840 }, isMobile: true, hasTouch: true, serviceWorkers: "block" });
+  test.use({ viewport: { width: 412, height: 847 }, deviceScaleFactor: 2.625, isMobile: true, hasTouch: true, serviceWorkers: "block" });
 
-  test("the library leads to a confirmed paper and exact topic counts survive review, reload and retake", async ({ page }) => {
+  test("the phone workbench preserves exact topic counts through review, reload and retake", async ({ page }) => {
     await page.goto("/prepare/CSE", { waitUntil: "domcontentloaded" });
     await expect(page.getByRole("link", { name: "Design your own test", exact: true })).toHaveCount(1);
     await expect(designLink(page)).toBeVisible();
     await designLink(page).click();
     await expect(page).toHaveURL(/\/design-test\?exam=CSE&view=cse-gs$/);
-    await confirmPaper(page);
-
-    await addTopic(page, "Geography", geography);
-    await addTopic(page, "History", history);
-    const picker = page.getByRole("dialog", { name: "Add topics", exact: true });
-    if (await picker.isVisible()) await page.keyboard.press("Escape");
-    await topicCount(page, geography).fill("3");
-    await topicCount(page, history).fill("2");
-    const review = page.getByRole("button", { name: "Continue to review", exact: true });
+    await chooseExam(page, "CSE", "cse-gs");
+    const sources = page.getByRole("group", { name: "Question sources", exact: true });
+    const compatibleSources: string[] = [];
+    for (const exam of ["CSE", "CAPF", "CDS", "NDA"]) {
+      const source = sources.getByRole("button", { name: exam, exact: true });
+      await expect(source).toBeVisible();
+      if (await source.isEnabled()) {
+        await expect(source).toHaveAttribute("aria-pressed", "true");
+        compatibleSources.push(exam);
+      } else {
+        await expect(source).toHaveAttribute("aria-pressed", "false");
+      }
+    }
+    expect(compatibleSources.length).toBeGreaterThan(1);
+    await showTopics(page);
+    await addTopic(page, geography).click();
+    await addTopic(page, history).click();
+    await showMix(page);
+    await setCount(page, geography, 3);
+    await setCount(page, history, 2);
+    const review = reviewButton(page);
     await review.click();
     await expect(page.getByRole("heading", { name: "Review your test", exact: true })).toBeVisible();
-    await page.getByRole("button", { name: "Back", exact: true }).click();
+    await page.getByRole("button", { name: /Edit mix/ }).click();
+    await showMix(page);
     await expect(topicCount(page, geography)).toHaveValue("3");
     await page.reload({ waitUntil: "domcontentloaded" });
+    await expect(paper(page)).toHaveValue("cse-gs");
+    await showMix(page);
     await expect(topicCount(page, geography)).toHaveValue("3");
     await expect(topicCount(page, history)).toHaveValue("2");
 
-    for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 844 }, { width: 760, height: 350 }, { width: 412, height: 840 }]) {
+    for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 844 }, { width: 760, height: 350 }, { width: 412, height: 847 }]) {
       await page.setViewportSize(viewport);
       await expect(review).toBeInViewport();
-      expect((await review.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+      expect(Math.round((await review.boundingBox())?.height ?? 0)).toBeGreaterThanOrEqual(44);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
     }
     await review.click();
@@ -89,10 +118,7 @@ test.describe("design a test on a phone", () => {
     expect(response.status()).toBe(201);
     const snapshot = await response.json() as CustomSnapshot;
     verifyAllocation(snapshot, [3, 2]);
-    const compatibleSources = snapshot.recipe.taxonomyVersion.includes(":prelims-pdf-v1")
-      ? ["CDS", "CSE", "NDA"]
-      : ["CAPF", "CDS", "CSE", "NDA"];
-    expect(snapshot.recipe.sources.slice().sort()).toEqual(compatibleSources);
+    expect(snapshot.recipe.sources.slice().sort()).toEqual(compatibleSources.sort());
     expect(snapshot.recipe.years).toBeUndefined();
     await expect(page).toHaveURL(new RegExp(`/practice/${snapshot.id}$`), { timeout: 15_000 });
     await expect(page.locator(".practice-compact-progress")).toHaveText("Q 1 / 5");
@@ -126,9 +152,10 @@ test.describe("design a test on a phone", () => {
     await page.getByRole("button", { name: "Retake selection", exact: true }).click();
     expect((await stale).status()).toBe(409);
     await expect(page.getByRole("heading", { name: "Result sheet", exact: true })).toBeVisible();
-    await expect(page.getByRole("alert")).toContainText("The syllabus has changed.");
+    await expect(page.getByRole("main").getByRole("alert").filter({ hasText: "The syllabus has changed." })).toBeVisible();
     await page.getByRole("button", { name: "Review saved mix", exact: true }).click();
-    await expect(page.getByRole("heading", { name: "Build your question mix", exact: true })).toBeVisible();
+    await expect(paper(page)).toHaveValue("cse-gs");
+    await showMix(page);
     await expect(topicCount(page, geography)).toHaveValue("3");
     await expect(topicCount(page, history)).toHaveValue("2");
   });
@@ -142,29 +169,31 @@ test.describe("design a test on a phone", () => {
     await expect(designLink(page)).toHaveAttribute("href", "/design-test?exam=CSE&view=cse-csat");
     await designLink(page).click();
     await expect(page).toHaveURL(/\/design-test\?exam=CSE&view=cse-csat$/);
-    await expect(page.getByRole("heading", { name: "Confirm the paper", exact: true })).toBeVisible();
-    await expect(page.getByRole("button", { name: "GS Paper II / CSAT", exact: true })).toHaveAttribute("aria-pressed", "true");
+    await chooseExam(page, "CSE", "cse-csat");
   });
 });
 
 test("a shared year range and exact topic count carry through to the printable paper", async ({ page, context }) => {
   await context.addInitScript(() => { window.print = () => undefined; });
   await page.goto(designPath, { waitUntil: "domcontentloaded" });
-  await confirmPaper(page);
-  await addTopic(page, "Geography", geography);
-  const picker = page.getByRole("dialog", { name: "Add topics", exact: true });
-  if (await picker.isVisible()) await page.keyboard.press("Escape");
-  await topicCount(page, geography).fill("2");
-  await page.getByText(/^Years and sources/).click();
+  await chooseExam(page, "CSE", "cse-gs");
+  await addTopic(page, geography).click();
+  await setCount(page, geography, 2);
+  await page.getByRole("button", { name: "All years", exact: true }).click();
   await page.getByRole("button", { name: "Year range", exact: true }).click();
   await page.getByRole("combobox", { name: "From year", exact: true }).selectOption("2024");
   await page.getByRole("combobox", { name: "To year", exact: true }).selectOption("2024");
-  await page.getByRole("group", { name: "Exam sources", exact: true }).getByRole("button", { name: "CSE", exact: true }).click();
-  const review = page.getByRole("button", { name: "Continue to review", exact: true });
-  await topicCount(page, geography).fill("999");
+  const sourceButtons = page.getByRole("group", { name: "Question sources", exact: true }).getByRole("button");
+  const review = reviewButton(page);
+  for (const button of await sourceButtons.all()) {
+    if (await button.isEnabled()) await button.click();
+    await expect(button).toHaveAttribute("aria-pressed", "false");
+  }
   await expect(review).toBeDisabled();
-  await expect(topicCount(page, geography)).toHaveValue("999");
-  await topicCount(page, geography).fill("2");
+  const nda = page.getByRole("group", { name: "Question sources", exact: true }).getByRole("button", { name: "NDA", exact: true });
+  await nda.click();
+  await expect(nda).toHaveAttribute("aria-pressed", "true");
+  await expect(topicCount(page, geography)).toHaveValue("2");
   await review.click();
   const created = snapshotResponse(page);
   const printed = page.waitForEvent("popup");
@@ -174,9 +203,9 @@ test("a shared year range and exact topic count carry through to the printable p
   const snapshot = await response.json() as CustomSnapshot;
   verifyAllocation(snapshot, [2]);
   expect(snapshot.recipe.years).toEqual([2024]);
-  expect(snapshot.recipe.sources).not.toContain("CSE");
+  expect(snapshot.recipe.sources).toEqual(["NDA"]);
   expect(snapshot.questions.every(question => question.year === 2024)).toBe(true);
-  expect(snapshot.questions.every(question => question.exam !== "CSE")).toBe(true);
+  expect(snapshot.questions.every(question => question.exam === "NDA")).toBe(true);
   const paper = await printed;
   await expect(paper).toHaveURL(new RegExp(`/practice/${snapshot.id}/print$`));
   await expect(paper.getByRole("button", { name: "Print / Save as PDF", exact: true })).toBeEnabled();
@@ -185,29 +214,46 @@ test("a shared year range and exact topic count carry through to the printable p
 
 test("NDA Mathematics and the whole GAT keep independent question mixes", async ({ page }) => {
   await page.goto(designPath, { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "NDA", exact: true }).click();
-  const allGat = page.getByRole("button", { name: "GAT · All sections", exact: true });
-  const confirm = page.getByRole("button", { name: "Confirm paper", exact: true });
-  const back = page.getByRole("button", { name: "Back", exact: true });
-  const picker = page.getByRole("dialog", { name: "Add topics", exact: true });
-  await allGat.click();
-  await expect(allGat).toHaveAttribute("aria-pressed", "true");
-  await confirm.click();
-  await addTopic(page, "English", "English");
-  await picker.getByRole("button", { name: "Done", exact: true }).click();
-  await topicCount(page, "English").fill("2");
+  await chooseExam(page, "NDA", "nda-gs");
+  await paper(page).selectOption("nda-gat");
+  await addTopic(page, "English").click();
+  await setCount(page, "English", 2);
 
-  await back.click();
-  await page.getByRole("button", { name: "Mathematics", exact: true }).click();
-  await confirm.click();
-  await addTopic(page, "Mathematics", "Mathematics");
-  await picker.getByRole("button", { name: "Done", exact: true }).click();
+  await paper(page).selectOption("nda-maths");
+  await addTopic(page, "Mathematics").click();
   await expect(topicCount(page, "English")).toHaveCount(0);
-  await topicCount(page, "Mathematics").fill("1");
+  await setCount(page, "Mathematics", 1);
 
-  await back.click();
-  await allGat.click();
-  await confirm.click();
+  await paper(page).selectOption("nda-gat");
   await expect(topicCount(page, "English")).toHaveValue("2");
   await expect(topicCount(page, "Mathematics")).toHaveCount(0);
+});
+
+test("dragging a topic to the board then dragging its question slider changes the mix", async ({ page }) => {
+  await page.goto(designPath, { waitUntil: "domcontentloaded" });
+  await chooseExam(page, "CSE", "cse-gs");
+  const geographyBranch = page.getByRole("button", { name: new RegExp(`^(?:Show|Hide) ${geography} subtopics$`) });
+  const dropTarget = page.locator(".design-target");
+  await expect(dropTarget).toBeVisible();
+  await geographyBranch.dragTo(dropTarget);
+  const slider = topicCount(page, geography);
+  await expect(slider).toHaveValue("5");
+  const box = await slider.boundingBox();
+  expect(box).toBeTruthy();
+  const initial = Number(await slider.inputValue());
+  const bar = box!;
+  await page.mouse.move(bar.x + bar.width * .05, bar.y + bar.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(bar.x + bar.width * .75, bar.y + bar.height / 2, { steps: 10 });
+  await page.mouse.up();
+  await expect.poll(async () => Number(await slider.inputValue())).toBeGreaterThan(initial);
+
+  await geographyBranch.click();
+  await addTopic(page, "Physical Geography").click();
+  await expect(topicCount(page, "Physical Geography")).toBeVisible();
+  const board = page.locator(".design-board");
+  await expect(board.getByText(new RegExp(`^Other ${geography}$`))).toBeVisible();
+  await board.getByRole("button", { name: "Remove Physical Geography", exact: true }).click();
+  await expect(topicCount(page, "Physical Geography")).toHaveCount(0);
+  await expect(board.getByText(new RegExp(`^Other ${geography}$`))).toHaveCount(0);
 });

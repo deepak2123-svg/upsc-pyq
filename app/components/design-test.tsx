@@ -2,15 +2,15 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef, useState, useDeferredValue } from "react";
-import { allocateCustomPractice, customPracticePool, customPracticeViews, CUSTOM_PRACTICE_MAX_QUESTIONS } from "../../lib/custom-practice";
+import { useEffect, useMemo, useRef, useState, useDeferredValue, type CSSProperties, type DragEvent, type MouseEvent } from "react";
+import { allocateCustomPractice, customPracticeMix, customPracticePaperFacts, customPracticePool, customPracticeViews, CUSTOM_PRACTICE_MAX_QUESTIONS } from "../../lib/custom-practice";
 import { designTestDraftKey, designTestHref, designTestLocationKey, readDesignDraft, writeDesignDraft, emptyDesignDraft, type DesignDraft as Draft } from "../../lib/design-test-draft";
 import { PREPARATION_EXAMS, isPreparationExam, type PreparationExam } from "../../lib/preparation-exams";
 import { unpackExplorerInventory, type CompactExplorerInventory } from "../../lib/preparation-explorer-inventory";
 import { ancestors, buildSelectionIndex, type SelectionIndex } from "../../lib/practice-selection";
 import { createLocalAttempt } from "../../lib/practice-store";
 import type { PracticeRecipeV6, PracticeSnapshot } from "../../lib/practice-types";
-import { PYQ_EXAMS, type PyqExam } from "../../lib/pyq-exams";
+import { PYQ_EXAMS } from "../../lib/pyq-exams";
 import "./design-test.css";
 
 const papers = {
@@ -18,10 +18,8 @@ const papers = {
   CDS: [["cds-gk", "General Knowledge"], ["cds-english", "English"], ["cds-maths", "Elementary Mathematics"]],
   NDA: [["nda-gs", "GAT · General Studies"], ["nda-gat", "GAT · All sections"], ["nda-science", "GAT · Science"], ["nda-english", "GAT · English"], ["nda-maths", "Mathematics"]],
 } as const;
-const stepNames = ["Paper", "Topics", "Review"] as const;
-const stepTitles = ["Confirm the paper", "Build your question mix", "Review your test"];
 const format = new Intl.NumberFormat("en-IN");
-type Step = (typeof stepNames)[number];
+type Step = "Paper" | "Topics" | "Review";
 type BuilderLocation = { exam: PreparationExam; viewId: string; step: Step };
 type Inventory = ReturnType<typeof unpackExplorerInventory>;
 type PaperInventory = { inventory?: Inventory; error?: string };
@@ -60,122 +58,183 @@ function readAddress(remember: boolean) {
   return getLocation(params.get("exam"), params.get("view"), params.get("step"));
 }
 
-function TopicPicker({ index, roots, scopeIds, candidateIds, added, onAdd, onClose }: {
-  index: SelectionIndex;
-  roots: string[];
-  scopeIds: Set<string>;
-  candidateIds: (id: string) => string[];
-  added: Set<string>;
-  onAdd: (id: string) => void;
-  onClose: () => void;
-}) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const results = useRef<HTMLDivElement>(null);
-  const [query, setQuery] = useState("");
-  const search = useDeferredValue(query.trim().toLocaleLowerCase());
-  const [folder, setFolder] = useState<string | null>(null);
-  const [limit, setLimit] = useState(40);
-  const path = folder ? ancestors(folder, index) : [];
-  const showIds = useMemo(() => {
-    if (!search) return (folder ? (index.childrenById.get(folder) ?? []).map(node => node.id) : roots).filter(id => scopeIds.has(id));
-    const matches = [...scopeIds].filter(id => index.nodesById.get(id)!.label.toLocaleLowerCase().includes(search));
-    const rank = (id: string) => {
-      const node = index.nodesById.get(id)!;
-      const label = node.label.toLocaleLowerCase();
-      return label === search ? 0 : label.startsWith(search) ? 1 : 2;
-    };
-    return matches.sort((a, b) => rank(a) - rank(b) || index.nodesById.get(a)!.label.localeCompare(index.nodesById.get(b)!.label));
-  }, [search, scopeIds, roots, index, folder]);
-
-  useEffect(() => {
-    if (!dialog.current?.open) dialog.current?.showModal();
-    dialog.current?.querySelector<HTMLButtonElement>(".design-dialog-done")?.focus({ preventScroll: true });
-  }, []);
-
-  function browse(id: string | null) {
-    setFolder(id);
-    setQuery("");
-    setLimit(40);
-    results.current?.scrollTo(0, 0);
-    results.current?.focus({ preventScroll: true });
-  }
-
-  return <dialog ref={dialog} className="design-topics-dialog" aria-labelledby="design-picker-title" onClose={onClose}>
-    <header className="design-dialog-head">
-      <h2 id="design-picker-title">Add topics</h2>
-      <button type="button" className="design-secondary design-dialog-done" onClick={() => dialog.current?.close()}>Done</button>
-    </header>
-    <input type="search" className="design-topic-search" aria-label="Search syllabus" placeholder="Search syllabus" value={query} onChange={event => {
-      setQuery(event.target.value);
-      setLimit(40);
-      results.current?.scrollTo(0, 0);
-    }} />
-    {!search && folder ? <div className="design-topic-location">
-      <button type="button" className="design-secondary" onClick={() => browse(path.at(-2)?.id ?? null)}>← Up</button>
-      <strong>{path.at(-1)?.label}</strong>
-    </div> : null}
-    <div ref={results} tabIndex={-1} className="design-dialog-list" aria-label="Syllabus topics">
-      {showIds.length ? <ul>
-        {showIds.slice(0, limit).map(id => {
-          const node = index.nodesById.get(id)!;
-          const parent = search ? ancestors(id, index).slice(0, -1).map(part => part.label).join(" › ") : "";
-          const children = index.childrenById.get(id)?.some(child => scopeIds.has(child.id));
-          const available = candidateIds(id).length;
-          const selected = added.has(id);
-          return <li key={id} className="design-picker-row">
-            <div>
-              {children ? <button type="button" className="design-picker-open" aria-label={`Browse ${node.label}`} onClick={() => browse(id)}>{node.label} <span aria-hidden="true">›</span></button> : <strong>{node.label}</strong>}
-              {parent ? <small>{parent}</small> : null}
-              <small>{format.format(available)} available</small>
-            </div>
-            <button type="button" className="design-secondary" aria-label={`${selected ? "Added" : "Add"} ${node.label}`} disabled={selected || available === 0} onClick={() => onAdd(id)}>{selected ? "Added" : "Add"}</button>
-          </li>;
-        })}
-      </ul> : <p className="design-empty">No topics match your search. Try a shorter term.</p>}
-      {showIds.length > limit ? <button type="button" className="design-secondary design-more" onClick={() => setLimit(value => value + 40)}>Show more topics</button> : null}
-    </div>
-    <footer className="design-dialog-footer" aria-live="polite">{added.size} {added.size === 1 ? "topic" : "topics"} selected</footer>
-  </dialog>;
-}
-
-function TestFilters({ draft, availableYears, compatible, onChange }: {
+function YearFilters({ draft, availableYears, onChange }: {
   draft: Draft;
   availableYears: number[];
-  compatible: PyqExam[];
   onChange: (changes: Partial<Draft>) => void;
 }) {
-  const { yearMode, chosenYears, sources } = draft;
-  return <details className="design-filters">
-    <summary>Years and sources <span>{yearMode === "all" ? "All years" : "Filtered years"}</span></summary>
-    <fieldset className="design-years">
-      <legend>Years</legend>
-      <p>Apply the same years to every topic.</p>
-      <div className="design-choice-group" role="group" aria-label="Year filter">
-        {([["all", "All years"], ["range", "Year range"], ["individual", "Choose years"]] as const).map(([mode, label]) =>
-          <button type="button" key={mode} aria-pressed={yearMode === mode} onClick={() => onChange({ yearMode: mode })}>{label}</button>)}
+  const { yearMode, chosenYears } = draft;
+  function changeBoundary(boundary: "fromYear" | "toYear", year: number) {
+    const from = draft.fromYear ?? availableYears.at(-1) ?? year;
+    const to = draft.toYear ?? availableYears[0] ?? year;
+    onChange(boundary === "fromYear"
+      ? { fromYear: year, toYear: Math.max(year, to) }
+      : { fromYear: Math.min(year, from), toYear: year });
+  }
+
+  return <fieldset id="design-year-panel" className="design-years">
+    <legend className="design-sr">Question years</legend>
+    <div className="design-choice-group" role="group" aria-label="Year filter">
+      {([["all", "All years"], ["range", "Year range"], ["individual", "Choose years"]] as const).map(([mode, label]) =>
+        <button type="button" key={mode} aria-pressed={yearMode === mode} onClick={() => onChange({ yearMode: mode })}>{label}</button>)}
+    </div>
+    {yearMode === "range" ? <div className="design-filter-range">
+      <label>From year<select value={draft.fromYear ?? availableYears.at(-1) ?? ""}
+        onChange={event => changeBoundary("fromYear", Number(event.target.value))}>
+        {availableYears.map(year => <option key={year}>{year}</option>)}
+      </select></label>
+      <label>To year<select value={draft.toYear ?? availableYears[0] ?? ""}
+        onChange={event => changeBoundary("toYear", Number(event.target.value))}>
+        {availableYears.map(year => <option key={year}>{year}</option>)}
+      </select></label>
+    </div> : null}
+    {yearMode === "individual" ? <div className="design-year-options design-choice-group" role="group" aria-label="Individual years">
+      {availableYears.map(year => <button type="button" key={year} aria-pressed={chosenYears.includes(year)} onClick={() => onChange({
+        chosenYears: chosenYears.includes(year) ? chosenYears.filter(item => item !== year) : [...chosenYears, year],
+      })}>{year}</button>)}
+    </div> : null}
+  </fieldset>;
+}
+
+type TopicTreeProps = {
+  index: SelectionIndex;
+  roots: readonly string[];
+  scopeIds: ReadonlySet<string>;
+  added: ReadonlySet<string>;
+  candidateIds: (id: string) => readonly string[];
+  hasSelectedDescendant: (id: string) => boolean;
+  dragging: string | null;
+  onAdd: (id: string, keyboard: boolean) => void;
+  onDrag: (id: string | null) => void;
+};
+
+function TopicTree({ index, roots, scopeIds, added, candidateIds, hasSelectedDescendant, dragging, onAdd, onDrag }: TopicTreeProps) {
+  const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => new Set());
+  const [visited, setVisited] = useState<ReadonlySet<string>>(() => new Set());
+
+  function toggle(id: string) {
+    setVisited(current => current.has(id) ? current : new Set(current).add(id));
+    setExpanded(current => {
+      const next = new Set(current);
+      if (next.has(id)) next.delete(id);
+      else {
+        const parent = index.nodesById.get(id)?.parentId;
+        const siblings = parent ? index.childrenById.get(parent)?.map(node => node.id) ?? [] : roots;
+        for (const sibling of siblings) next.delete(sibling);
+        next.add(id);
+      }
+      return next;
+    });
+  }
+
+  function renderNode(id: string) {
+    const node = index.nodesById.get(id);
+    if (!node || !scopeIds.has(id)) return null;
+    const children = (index.childrenById.get(id) ?? []).filter(child => scopeIds.has(child.id));
+    const available = candidateIds(id).length;
+    const selected = added.has(id);
+    const enabled = !selected && available > 0;
+    const open = expanded.has(id);
+    const childId = "design-children-" + id;
+    const availabilityId = "design-available-" + id;
+    const label = node.label;
+    const description = selected ? "In your test" : format.format(available) +
+      (hasSelectedDescendant(id) ? " remaining" : " available");
+    const action = selected ? "Added " + label : "Add " + label;
+    const summary = <><span className="design-grip" aria-hidden="true">⠿</span>
+      <span><span className="design-name">{label}</span><span id={availabilityId} className="design-availability">{description}</span></span></>;
+    const addIcon = <span className="design-add-icon" aria-hidden="true">{selected ? "✓" : enabled ? "+" : "−"}</span>;
+    const dragProps = {
+      draggable: enabled,
+      "data-dragging": dragging === id || undefined,
+      onDragStart(event: DragEvent<HTMLButtonElement>) {
+        if (!enabled) return;
+        event.dataTransfer.setData("text/plain", label);
+        event.dataTransfer.effectAllowed = "copy";
+        onDrag(id);
+      },
+      onDragEnd: () => onDrag(null),
+    };
+    const addProps = {
+      disabled: !enabled,
+      "aria-label": action,
+      "aria-describedby": availabilityId,
+      onClick: (event: MouseEvent<HTMLButtonElement>) => onAdd(id, event.detail === 0),
+    };
+    if (!children.length) return <div className="design-branch" key={id}>
+      <button type="button" className="design-topic" {...addProps} {...dragProps}>{summary}{addIcon}</button>
+    </div>;
+
+    return <div className="design-branch" key={id} data-open={open || undefined}>
+      <div className="design-topic-head">
+        <button type="button" className="design-topic design-expand" id={"design-open-" + id} aria-expanded={open}
+          aria-controls={childId} aria-label={(open ? "Hide " : "Show ") + label + " subtopics"} onClick={() => toggle(id)} {...dragProps}>
+          {summary}<span className="design-chevron" aria-hidden="true">›</span>
+        </button>
+        <button type="button" className="design-add" {...addProps}>{addIcon}</button>
       </div>
-      {yearMode === "range" ? <div className="design-filter-range">
-        <label>From year<select value={draft.fromYear ?? availableYears.at(-1) ?? ""} onChange={event => onChange({ fromYear: Number(event.target.value) })}>
-          {availableYears.map(year => <option key={year}>{year}</option>)}
-        </select></label>
-        <label>To year<select value={draft.toYear ?? availableYears[0] ?? ""} onChange={event => onChange({ toYear: Number(event.target.value) })}>
-          {availableYears.map(year => <option key={year}>{year}</option>)}
-        </select></label>
-      </div> : null}
-      {yearMode === "individual" ? <div className="design-year-options design-choice-group" role="group" aria-label="Individual years">{availableYears.map(year =>
-        <button type="button" key={year} aria-pressed={chosenYears.includes(year)} onClick={() => onChange({
-          chosenYears: chosenYears.includes(year) ? chosenYears.filter(item => item !== year) : [...chosenYears, year],
-        })}>{year}</button>)}</div> : null}
-    </fieldset>
-    <fieldset className="design-years">
-      <legend>Exam sources</legend>
-      <div className="design-choice-group" role="group" aria-label="Exam sources">
-        {compatible.map(exam => <button type="button" key={exam} aria-pressed={sources.includes(exam)} onClick={() => onChange({
-          sources: sources.includes(exam) ? sources.filter(source => source !== exam) : [...sources, exam],
-        })}>{exam}</button>)}
+      <div className="design-children" id={childId} inert={!open}>
+        <div className="design-children-window"><div className="design-children-list">
+          {visited.has(id) ? children.map(child => renderNode(child.id)) : null}
+        </div></div>
       </div>
-    </fieldset>
-  </details>;
+    </div>;
+  }
+
+  return <section className="design-tray" id="design-syllabus" aria-labelledby="design-topics-heading">
+    <h3 id="design-topics-heading">Topics</h3>
+    <div className="design-tree">{roots.map(renderNode)}</div>
+  </section>;
+}
+
+function QuestionBar({ id, name, label, detail, tone, count, requested, available, shortage, entering, onCount, onRemove }: {
+  id: string;
+  name: string;
+  label: string;
+  detail: string;
+  tone: string;
+  count: number;
+  requested: number;
+  available: number;
+  shortage: boolean;
+  entering: boolean;
+  onCount: (count: number) => void;
+  onRemove: () => void;
+}) {
+  const [editing, setEditing] = useState<string | null>(null);
+  const max = Math.min(available, CUSTOM_PRACTICE_MAX_QUESTIONS);
+  const noteId = "design-note-" + id;
+  const rangeId = "design-quota-" + id;
+  const level = max > 1 ? (count - 1) / (max - 1) : max > 0 ? 1 : 0;
+
+  function commit() {
+    if (max > 0 && editing !== null && editing.trim() && Number.isSafeInteger(Number(editing))) {
+      onCount(Math.max(1, Math.min(max, Number(editing))));
+    }
+    setEditing(null);
+  }
+
+  return <article className="design-block" data-tone={tone} data-entering={entering || undefined}>
+    <div className="design-block-head">
+      <label htmlFor={rangeId}><strong>{label}</strong>{detail ? <span className="design-parent">{detail}</span> : null}</label>
+      <div className="design-quantity">
+        <input type="number" className="design-exact-count" aria-label={"Questions from " + name} aria-describedby={noteId}
+          inputMode="numeric" disabled={!max} min={1} max={max} step={1} value={editing ?? count}
+          onFocus={() => setEditing(String(count))} onChange={event => setEditing(event.target.value)}
+          onBlur={commit} onKeyDown={event => { if (event.key === "Enter") event.currentTarget.blur(); }} />
+        <span aria-hidden="true"> / {format.format(available)}</span>
+        {requested > count ? <small className="design-requested">{format.format(requested)} requested</small> : null}
+      </div>
+      <button type="button" className="design-remove" aria-label={"Remove " + name} onClick={onRemove}>×</button>
+    </div>
+    <input type="range" className="design-range" id={rangeId} aria-label={name + " question count"} aria-describedby={noteId}
+      aria-invalid={shortage || undefined} disabled={!max} min={max ? 1 : 0} max={max || 1} value={count}
+      style={{ "--design-level": level * 100 + "%" } as CSSProperties}
+      onChange={event => onCount(Number(event.target.value))} />
+    <p className={shortage || !available ? "design-block-note" : "design-sr"} id={noteId}>
+      {shortage ? "Shares questions with another selected topic" : available ? format.format(available) + " available" : "No matching questions in this pool"}
+    </p>
+  </article>;
 }
 
 export function DesignTest({ initialExam, initialView, initialStep }: {
@@ -188,34 +247,41 @@ export function DesignTest({ initialExam, initialView, initialStep }: {
   const [draft, setDraft] = useState(emptyDesignDraft);
   const [ready, setReady] = useState(false);
   const [catalogues, setCatalogues] = useState<Partial<Record<PreparationExam, PaperInventory>>>({});
-  const [pickerOpen, setPickerOpen] = useState(false);
+  const [pane, setPane] = useState<"topics" | "mix">("topics");
+  const [yearOpen, setYearOpen] = useState(false);
+  const [dragging, setDragging] = useState<string | null>(null);
+  const [overBoard, setOverBoard] = useState(false);
+  const [entering, setEntering] = useState<string | null>(null);
+  const [announcement, setAnnouncement] = useState("");
   const [sending, setSending] = useState<"online" | "print" | null>(null);
   const [error, setError] = useState("");
   const [revisionChanged, setRevisionChanged] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
-  const pickerTrigger = useRef<HTMLButtonElement>(null);
+  const paperControl = useRef<HTMLSelectElement>(null);
+  const topicsTab = useRef<HTMLButtonElement>(null);
+  const mixTab = useRef<HTMLButtonElement>(null);
+  const previewTrigger = useRef<HTMLButtonElement>(null);
   const requesting = useRef(false);
   const refreshFocus = useRef(false);
-  const main = useRef<HTMLElement>(null);
   const { exam, viewId, step } = location;
   const record = catalogues[exam];
   const inventory = record?.inventory;
   const paperLabel: string = papers[exam].find(([id]) => id === viewId)?.[1] ?? "";
-  const stepIndex = stepNames.indexOf(step);
 
   useEffect(() => {
     function restore(remember: boolean) {
       const target = readAddress(remember);
       const saved = readDesignDraft(target);
       const actual = target.step === "Review" && !saved.topics.length ? { ...target, step: "Topics" as const } : target;
-      if (remember && !window.location.search) {
-        window.history.replaceState(window.history.state, "", designTestHref(actual, actual.step === "Paper" ? undefined : actual.step === "Topics" ? "topics" : "review"));
+      if (remember && !window.location.search && actual.step !== "Paper") {
+        window.history.replaceState(window.history.state, "", designTestHref(actual, actual.step === "Topics" ? "topics" : "review"));
       }
       setLocation(actual);
       setDraft(saved);
       setError("");
       setRevisionChanged(false);
-      setPickerOpen(false);
+      setPane(actual.step === "Review" ? "mix" : "topics");
+      setYearOpen(false);
       setReady(true);
     }
     const frame = requestAnimationFrame(() => restore(true));
@@ -224,24 +290,6 @@ export function DesignTest({ initialExam, initialView, initialStep }: {
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("popstate", restoreHistory);
-    };
-  }, []);
-
-  useEffect(() => {
-    const viewport = window.visualViewport;
-    const page = main.current;
-    if (!viewport || !page) return;
-    const update = () => {
-      const offset = viewport.scale === 1 ? Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop) : 0;
-      page.style.setProperty("--design-keyboard-inset", `${offset}px`);
-      page.style.setProperty("--design-visual-height", `${viewport.height}px`);
-    };
-    update();
-    viewport.addEventListener("resize", update);
-    viewport.addEventListener("scroll", update);
-    return () => {
-      viewport.removeEventListener("resize", update);
-      viewport.removeEventListener("scroll", update);
     };
   }, []);
 
@@ -262,45 +310,50 @@ export function DesignTest({ initialExam, initialView, initialStep }: {
   }, [ready, step, exam, record]);
 
   useEffect(() => {
-    if (!refreshFocus.current) return;
+    if (!refreshFocus.current || !heading.current) return;
     refreshFocus.current = false;
-    heading.current?.focus();
+    const target = step === "Topics" && pane === "topics" && matchMedia("(max-width: 640px)").matches
+      ? paperControl.current : heading.current;
+    target?.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: "instant" });
-  }, [step]);
+  }, [step, pane, inventory]);
 
   const view = useMemo(() => inventory?.preparationViews ? customPracticeViews(exam, inventory.preparationViews).find(item => item.id === viewId) : undefined, [exam, viewId, inventory]);
   const index = useMemo(() => inventory ? buildSelectionIndex(inventory) : undefined, [inventory]);
-  const paperFacts = useMemo(() => {
-    if (!inventory || !index || !view) return { years: [], sources: [] };
-    const years = new Set<number>();
-    const sources = new Set<PyqExam>();
-    for (const scopeId of view.subjectIds) {
-      for (const leaf of index.leavesById.get(scopeId) ?? []) {
-        for (const exam of PYQ_EXAMS) {
-          for (const id of leaf.questionIdsByExam?.[exam] ?? []) {
-            const year = inventory.questionYearsById[id];
-            if (Number.isInteger(year) && !leaf.legacyOnly) {
-              years.add(year);
-              sources.add(exam);
-            }
-          }
-        }
-      }
-    }
-    return { years: [...years].sort((a, b) => b - a), sources: PYQ_EXAMS.filter(source => sources.has(source)) };
-  }, [inventory, index, view]);
+  const paperFacts = useMemo(() => inventory && index && view
+    ? customPracticePaperFacts(index, inventory.questionYearsById, view)
+    : { years: [], sources: [], sourceCounts: { CSE: 0, CAPF: 0, CDS: 0, NDA: 0 } }, [inventory, index, view]);
   const sources = useMemo(() => paperFacts.sources.filter(source => draft.sources.includes(source)), [paperFacts.sources, draft.sources]);
   const { yearMode, chosenYears, fromYear, toYear } = draft;
   const years = useMemo(() => selectYears({ yearMode, chosenYears, fromYear, toYear }, paperFacts.years), [paperFacts.years, yearMode, chosenYears, fromYear, toYear]);
   const pool = useMemo(() => inventory && index && view ? customPracticePool(index, inventory.questionYearsById, view, sources, years) : undefined, [inventory, index, view, sources, years]);
   const scopeIds = useMemo(() => new Set(pool?.eligibleScopeIds ?? []), [pool]);
-  const addedIds = useMemo(() => new Set(draft.topics.map(topic => topic.scopeId)), [draft.topics]);
-  const topicQuotas = useMemo(() => draft.topics.map(topic => ({ scopeId: topic.scopeId, count: Number(topic.count) })), [draft.topics]);
-  const total = topicQuotas.reduce((sum, topic) => sum + (Number.isSafeInteger(topic.count) && topic.count > 0 ? topic.count : 0), 0);
-  const validCounts = topicQuotas.length > 0 && total <= CUSTOM_PRACTICE_MAX_QUESTIONS && topicQuotas.every(topic => Number.isSafeInteger(topic.count) && topic.count > 0);
-  const allocation = useMemo(() => validCounts && pool ? allocateCustomPractice(topicQuotas, pool.candidateIds) : undefined, [validCounts, pool, topicQuotas]);
-  const shortage = new Set(allocation?.shortages.map(row => row.scopeId));
-  const canReview = Boolean(allocation && !allocation.shortages.length && sources.length && (years === undefined || years.length));
+  const scopeKey = JSON.stringify(draft.topics.map(topic => topic.scopeId));
+  const selectedIds = useMemo(() => JSON.parse(scopeKey) as string[], [scopeKey]);
+  const addedIds = useMemo(() => new Set(selectedIds), [selectedIds]);
+  const mix = useMemo(() => pool && index ? customPracticeMix(pool, index, selectedIds) : undefined, [pool, index, selectedIds]);
+  const rows = useMemo(() => draft.topics.map(({ scopeId, count }) => {
+    const available = mix?.candidateIds(scopeId).length ?? 0;
+    const stored = Number(count);
+    const requested = Number.isSafeInteger(stored) && stored > 0 ? stored : 5;
+    return { scopeId, requested, available, count: Math.min(available, requested, CUSTOM_PRACTICE_MAX_QUESTIONS) };
+  }), [draft.topics, mix]);
+  const topicQuotas = useMemo(() => rows.filter(row => row.count > 0)
+    .map(({ scopeId, count }) => ({ scopeId, count })), [rows]);
+  const total = topicQuotas.reduce((sum, topic) => sum + topic.count, 0);
+  const deferredQuotas = useDeferredValue(topicQuotas);
+  const allocation = useMemo(() => {
+    if (!mix || !deferredQuotas.length || deferredQuotas.reduce((sum, row) => sum + row.count, 0) > CUSTOM_PRACTICE_MAX_QUESTIONS) return undefined;
+    return allocateCustomPractice(deferredQuotas, mix.candidateIds);
+  }, [mix, deferredQuotas]);
+  const allocationCurrent = deferredQuotas === topicQuotas;
+  const shortages = new Set(allocationCurrent ? allocation?.shortages.map(row => row.scopeId) : []);
+  const canReview = allocationCurrent && !!allocation && allocation.shortages.length === 0;
+  const breakdown = new Map<string, number>();
+  if (index) for (const row of topicQuotas) {
+    const subject = index.nodesById.get(row.scopeId)?.subjectId;
+    if (subject) breakdown.set(subject, (breakdown.get(subject) ?? 0) + row.count);
+  }
   const minutes = draft.minutes.trim() ? Number(draft.minutes) : null;
   const validDuration = minutes === null || Number.isInteger(minutes) && minutes >= 1 && minutes <= 720;
 
@@ -308,7 +361,12 @@ export function DesignTest({ initialExam, initialView, initialStep }: {
     setError("");
     setRevisionChanged(false);
     if (target.step !== step) refreshFocus.current = true;
-    if (designTestDraftKey(target) !== designTestDraftKey(location)) setDraft(readDesignDraft(target));
+    if (designTestDraftKey(target) !== designTestDraftKey(location)) {
+      setDraft(readDesignDraft(target));
+      setYearOpen(false);
+    }
+    setDragging(null);
+    setOverBoard(false);
     setLocation(target);
     const url = designTestHref(target, target.step === "Paper" ? undefined : target.step === "Topics" ? "topics" : "review");
     if (target.step === step) window.history.replaceState(window.history.state, "", url);
@@ -321,6 +379,37 @@ export function DesignTest({ initialExam, initialView, initialStep }: {
     setDraft(next);
     try { writeDesignDraft(location, next); } catch { /* Keep the in-memory draft when storage is unavailable. */ }
     setError("");
+  }
+
+  function setDrag(id: string | null) {
+    setDragging(id);
+    if (!id) setOverBoard(false);
+  }
+
+  function addTopic(id: string, keyboard: boolean) {
+    const available = mix?.candidateIds(id).length ?? 0;
+    if (!available || addedIds.has(id)) return;
+    save({ topics: [...draft.topics, { scopeId: id, count: String(Math.min(5, available)) }] });
+    setEntering(id);
+    setAnnouncement((index?.nodesById.get(id)?.label ?? "Topic") + " added to your test.");
+    if (keyboard) requestAnimationFrame(() => {
+      if (matchMedia("(max-width: 640px)").matches) mixTab.current?.focus({ preventScroll: true });
+      else document.getElementById("design-quota-" + id)?.focus({ preventScroll: true });
+    });
+  }
+
+  function updateCount(id: string, count: number) {
+    save({ topics: draft.topics.map(row => row.scopeId === id ? { ...row, count: String(count) } : row) });
+  }
+
+  function removeTopic(id: string) {
+    const name = index?.nodesById.get(id)?.label ?? "Topic";
+    save({ topics: draft.topics.filter(row => row.scopeId !== id) });
+    setAnnouncement(name + " removed.");
+    requestAnimationFrame(() => {
+      const next = document.querySelector<HTMLButtonElement>(".design-block .design-remove");
+      (next ?? (matchMedia("(max-width: 640px)").matches ? mixTab.current : previewTrigger.current))?.focus({ preventScroll: true });
+    });
   }
 
   function reloadSyllabus() {
@@ -345,6 +434,7 @@ export function DesignTest({ initialExam, initialView, initialStep }: {
       preparationExam: exam,
       viewId,
       taxonomyVersion: inventory.taxonomyVersion,
+      topicOverlap: "reserve-descendants",
       sources,
       ...(years ? { years } : {}),
       topicQuotas,
@@ -383,123 +473,188 @@ export function DesignTest({ initialExam, initialView, initialStep }: {
     setSending(null);
   }
 
-  const availabilityIssue = !pool ? "" : !sources.length ? "Choose at least one exam source."
+  const availabilityIssue = !pool ? "" : !sources.length ? "Choose at least one question source."
     : years?.length === 0 ? "Choose at least one available year."
-    : total > CUSTOM_PRACTICE_MAX_QUESTIONS ? `Choose at most ${format.format(CUSTOM_PRACTICE_MAX_QUESTIONS)} questions per test.`
-    : allocation?.shortages.length ? "These topics cannot all reach their counts with unique questions. Lower a marked count or broaden your filters." : "";
+    : total > CUSTOM_PRACTICE_MAX_QUESTIONS ? "Choose at most " + format.format(CUSTOM_PRACTICE_MAX_QUESTIONS) + " questions per test."
+    : shortages.size ? "Some topics share questions. Lower a marked count or broaden your filters."
+    : rows.length && !total ? "No questions match this mix. Broaden your filters or add another topic." : "";
+  const selectedYearsLabel = yearsLabel(draft, years) || "Choose years";
+  const yearButtonLabel = draft.yearMode === "individual" && years && years.length > 2
+    ? format.format(years.length) + " years" : selectedYearsLabel;
+  const build = step === "Topics";
+  const review = step === "Review";
+  const loaded = !!index && !!mix && !!view;
+  const subjectTone = (subject?: string) => {
+    const label = subject ? index?.nodesById.get(subject)?.label.toLowerCase() ?? "" : "";
+    if (label.includes("geography")) return "geography";
+    if (label.includes("history")) return "history";
+    if (label.includes("econom")) return "economy";
+    if (label.includes("environ")) return "environment";
+    if (/science|physics|biology|chemistry/.test(label)) return "science";
+    return "";
+  };
 
-  return <main className="design-test" ref={main}>
-    <Link className="design-back-library" href={`/prepare/${exam}`}>← Question library</Link>
+  function rowLabel(id: string) {
+    const name = index?.nodesById.get(id)?.label ?? "Unavailable topic";
+    return mix?.hasSelectedDescendant(id) ? "Other " + name : name;
+  }
+
+  function dropTopic(event: DragEvent<HTMLDivElement>) {
+    if (!dragging) return;
+    event.preventDefault();
+    addTopic(dragging, false);
+    setDrag(null);
+  }
+
+  return <main className="design-test">
+    <Link className="design-back-library" href={"/prepare/" + exam}>← Question library</Link>
     <h1>Design your own test</h1>
-    <ol className="design-steps" aria-label="Test design progress">
-      {stepNames.map((name, position) => <li key={name} aria-current={step === name ? "step" : undefined} data-complete={position < stepIndex}>
-        <span aria-hidden="true">{position < stepIndex ? "✓" : position + 1}</span>{name}
-      </li>)}
-    </ol>
-    <section className="design-panel" aria-labelledby="design-step-title" aria-busy={step !== "Paper" && !record}>
-      <header className="design-panel-heading">
-        <h2 id="design-step-title" ref={heading} tabIndex={-1}>{stepTitles[stepIndex]}</h2>
-        {step === "Paper" ? <p>Your paper sets the syllabus. Compatible PYQs can come from several exams.</p>
-          : <p className="design-paper-tag">{exam} · {paperLabel}</p>}
-      </header>
-      {step === "Paper" ? <>
-        <fieldset className="design-choice-field">
-          <legend>Exam</legend>
-          <div className="design-choice-group">{PREPARATION_EXAMS.map(target => <button type="button" key={target}
-            disabled={!ready} aria-pressed={exam === target} onClick={() => {
-              if (target !== exam) go(getLocation(target, undefined, undefined));
-            }}>{target}</button>)}</div>
-        </fieldset>
-        <fieldset className="design-choice-field">
-          <legend>Paper</legend>
-          <div className="design-choice-group design-paper-options">{papers[exam].map(([id, label]) => <button type="button" key={id}
-            disabled={!ready} aria-pressed={viewId === id} onClick={() => {
-              if (id !== viewId) go({ ...location, viewId: id });
-            }}>{label}</button>)}</div>
-        </fieldset>
-      </> : null}
-      {step !== "Paper" && !record ? <p role="status" className="design-empty">Loading syllabus…</p> : null}
-      {step !== "Paper" && record && (!inventory || !view || !pool) ? <div className="design-empty">
-        <p role="alert">{record.error ?? "This paper is unavailable. Go back and choose another paper."}</p>
-        {record.error ? <button type="button" className="design-secondary" onClick={reloadSyllabus}>Retry</button> : null}
-      </div> : null}
-      {step === "Topics" && index && pool && view ? <>
-        <div className="design-mix-toolbar">
-          <p>Add topics, then set how many questions you want from each.</p>
-          <button type="button" ref={pickerTrigger} className="design-secondary" aria-haspopup="dialog" onClick={() => setPickerOpen(true)}>Add topics</button>
-        </div>
-        {draft.topics.length ? <ul className="design-topic-list">
-          {draft.topics.map((topic, position) => {
-            const node = index.nodesById.get(topic.scopeId);
-            const name = node?.label ?? "Unavailable topic";
-            const available = pool.candidateIds(topic.scopeId).length;
-            const count = Number(topic.count);
-            const malformed = topic.count !== "" && (!Number.isSafeInteger(count) || count < 1);
-            const invalid = malformed || count > available || shortage.has(topic.scopeId);
-            const availabilityId = `design-topic-available-${position}`;
-            return <li key={topic.scopeId}>
-              <div className="design-topic-name">
-                <strong>{name}</strong>
-                <small id={availabilityId}>{format.format(available)} available
-                  {malformed ? " · enter a positive whole number" : shortage.has(topic.scopeId) && count <= available ? " · overlaps another topic" : ""}</small>
-              </div>
-              <label className="design-topic-count">Questions
-                <input type="number" inputMode="numeric" min={1} step={1} max={available} placeholder="0"
-                  aria-label={`Questions from ${name}`} aria-describedby={availabilityId} aria-invalid={invalid || undefined} value={topic.count}
-                  onChange={event => save({ topics: draft.topics.map(row => row === topic ? { ...row, count: event.target.value } : row) })} />
-              </label>
-              <button type="button" className="design-remove" aria-label={`Remove ${name}`} onClick={() => save({ topics: draft.topics.filter(row => row !== topic) })}>×</button>
-            </li>;
-          })}
-        </ul> : <p className="design-empty">Choose a subject, chapter or subtopic to get started.</p>}
-        <TestFilters draft={draft} compatible={paperFacts.sources} availableYears={paperFacts.years} onChange={save} />
-        {pickerOpen ? <TopicPicker index={index} roots={view.subjectIds} scopeIds={scopeIds} candidateIds={pool.candidateIds}
-          added={addedIds} onAdd={scopeId => save({ topics: [...draft.topics, { scopeId, count: "" }] })}
-          onClose={() => { setPickerOpen(false); pickerTrigger.current?.focus(); }} /> : null}
-      </> : null}
-      {step === "Review" && index && pool ? <>
-        <dl className="design-review-facts">
-          <div><dt>Years</dt><dd>{yearsLabel(draft, years)}</dd></div>
-          <div><dt>Sources</dt><dd>{sources.join(", ") || "None selected"}</dd></div>
-          <div><dt>Time limit</dt><dd>{minutes === null ? "Untimed" : `${minutes} min`}</dd></div>
-        </dl>
-        <ul className="design-review-list" aria-label="Question mix">{topicQuotas.map(topic =>
-          <li key={topic.scopeId}><span>{index.nodesById.get(topic.scopeId)?.label ?? "Unavailable topic"}</span><strong>{topic.count}</strong></li>)}</ul>
-        {!canReview ? <p role="status">Go back to Topics to adjust your question mix.</p> : null}
-        <details className="design-settings"><summary>Test options</summary>
-          <div className="design-filter-range">
-            <label>Question order<select value={draft.order} onChange={event => save({ order: event.target.value === "shuffle" ? "shuffle" : "newest" })}>
-              <option value="newest">Newest first</option><option value="shuffle">Shuffle</option>
-            </select></label>
-            <label>Time limit in minutes<input type="number" inputMode="numeric" min={1} max={720} placeholder="Untimed" value={draft.minutes}
-              onChange={event => save({ minutes: event.target.value })} /></label>
+    {step === "Paper" ? <section className="design-exam-screen" aria-labelledby="design-exam-title">
+      <h2 id="design-exam-title" ref={heading} tabIndex={-1}>Choose your exam</h2>
+      <div className="design-exams">
+        {PREPARATION_EXAMS.map(target => <button key={target} type="button" className="design-exam" disabled={!ready}
+          onClick={() => {
+            setPane("topics");
+            go(target === exam ? { ...location, step: "Topics" } : getLocation(target, undefined, "topics"));
+          }}>
+          <strong>UPSC {target}</strong><span className="design-arrow" aria-hidden="true">→</span>
+          <small>{{ CSE: "GS Paper I · CSAT", CDS: "GK · English · Mathematics", NDA: "GAT · Mathematics" }[target]}</small>
+        </button>)}
+      </div>
+    </section> : null}
+    {(build || review) && !record ? <p role="status" className="design-empty">Loading syllabus…</p> : null}
+    {(build || review) && record && !loaded ? <div className="design-empty">
+      <p role="alert">{record.error ?? "This paper is unavailable. Choose another paper."}</p>
+      {record.error ? <button type="button" className="design-quiet" onClick={reloadSyllabus}>Retry</button> : null}
+      <button type="button" className="design-quiet" onClick={() => go({ ...location, step: "Paper" })}>Change exam</button>
+    </div> : null}
+    {build && index && mix && view ? <section className="design-build-screen" aria-label="Build your test">
+      <div className="design-toolbar">
+        <button type="button" className="design-quiet design-exam-back" aria-label="Change exam" onClick={() => go({ ...location, step: "Paper" })}>‹ {exam}</button>
+        <select ref={paperControl} aria-label="Paper" value={viewId} onChange={event => go({ ...location, viewId: event.target.value })}>
+          {papers[exam].map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+        </select>
+        <button type="button" className="design-quiet design-year-trigger" aria-expanded={yearOpen}
+          aria-controls={yearOpen ? "design-year-panel" : undefined} onClick={() => setYearOpen(open => !open)}>
+          {yearButtonLabel} <span aria-hidden="true">{yearOpen ? "▴" : "▾"}</span>
+        </button>
+      </div>
+      {yearOpen ? <YearFilters draft={draft} availableYears={paperFacts.years} onChange={save} /> : null}
+      <div className="design-sources" role="group" aria-labelledby="design-source-label">
+        <span className="design-source-label" id="design-source-label">Question sources</span>
+        <div className="design-source-pills">{PYQ_EXAMS.map(source => {
+          const compatible = paperFacts.sourceCounts[source] > 0;
+          const selected = sources.includes(source);
+          return <button key={source} type="button" className="design-source" data-source={source} aria-pressed={selected}
+            aria-label={source} disabled={!compatible} aria-description={compatible ? undefined : "No questions for this paper"}
+            title={compatible ? undefined : "No questions for this paper"}
+            onClick={() => {
+              save({ sources: selected ? draft.sources.filter(item => item !== source) : [...draft.sources, source] });
+              setAnnouncement(source + (selected ? " excluded." : " included."));
+            }}>
+            <span className="design-source-mark" aria-hidden="true" />{source}
+          </button>;
+        })}</div>
+        {!sources.length ? <p className="design-source-message">{availabilityIssue}</p> : null}
+      </div>
+      <div className="design-panes" role="group" aria-label="Workbench panels">
+        <button type="button" ref={topicsTab} aria-controls="design-syllabus" aria-pressed={pane === "topics"}
+          onClick={() => setPane("topics")}>Topics</button>
+        <button type="button" ref={mixTab} aria-controls="design-mix" aria-pressed={pane === "mix"}
+          aria-label={"Mix, " + format.format(total) + (total === 1 ? " question" : " questions")}
+          onClick={() => setPane("mix")}>Mix <span className="design-pane-count" aria-hidden="true">{format.format(total)}</span></button>
+      </div>
+      <div className="design-workarea" data-pane={pane} data-switching>
+        <TopicTree key={viewId} index={index} roots={view.subjectIds} scopeIds={scopeIds} added={addedIds}
+          candidateIds={mix.candidateIds} hasSelectedDescendant={mix.hasSelectedDescendant} dragging={dragging} onAdd={addTopic} onDrag={setDrag} />
+        <section className="design-mix" id="design-mix" aria-labelledby="design-mix-title">
+          <header className="design-mix-head">
+            <div><h2 id="design-mix-title" ref={heading} tabIndex={-1}>Your test</h2>
+              <p className="design-count"><strong>{format.format(total)}</strong> {total === 1 ? "question" : "questions"}</p>
+            </div>
+            <button type="button" ref={previewTrigger} className="design-primary" disabled={!canReview}
+              onClick={() => go({ ...location, step: "Review" })}>Preview test <span aria-hidden="true">→</span></button>
+          </header>
+          {breakdown.size > 1 ? <div className="design-composition" aria-hidden="true">
+            {[...breakdown].map(([subject, count]) => <span key={subject} data-tone={subjectTone(subject)} style={{ flexGrow: count }} />)}
+          </div> : null}
+          {sources.length > 0 && availabilityIssue ? <p className="design-mix-message" role="status">{availabilityIssue}</p> : null}
+          <div className="design-board" data-dragging={!!dragging || undefined} data-over={overBoard || undefined}
+            onDragOver={event => {
+              if (!dragging) return;
+              event.preventDefault();
+              event.dataTransfer.dropEffect = "copy";
+              setOverBoard(true);
+            }}
+            onDragLeave={event => {
+              if (!(event.relatedTarget instanceof Node) || !event.currentTarget.contains(event.relatedTarget)) setOverBoard(false);
+            }}
+            onDrop={dropTopic}>
+            {rows.map(row => {
+              const node = index.nodesById.get(row.scopeId);
+              const label = rowLabel(row.scopeId);
+              const detail = node?.parentId ? ancestors(row.scopeId, index).slice(0, -1).map(part => part.label).join(" › ")
+                : mix.hasSelectedDescendant(row.scopeId) ? "Excludes subtopics added separately" : "";
+              return <QuestionBar key={row.scopeId} id={row.scopeId} name={node?.label ?? "Unavailable topic"}
+                label={label} detail={detail} tone={subjectTone(node?.subjectId)} count={row.count} requested={row.requested}
+                available={row.available} shortage={shortages.has(row.scopeId)} entering={entering === row.scopeId}
+                onCount={count => updateCount(row.scopeId, count)} onRemove={() => removeTopic(row.scopeId)} />;
+            })}
+            <div className="design-target">
+              {!rows.length ? <span className="design-target-icon" aria-hidden="true">+</span> : null}
+              <strong className="design-mouse">{overBoard && dragging ? "Add " + rowLabel(dragging) : rows.length ? "Drop another topic here" : "Drag a topic here"}</strong>
+              {!rows.length ? <>
+                <strong className="design-touch">Add a topic to start</strong>
+                <button className="design-quiet design-compact" type="button" onClick={() => {
+                  setPane("topics");
+                  topicsTab.current?.focus({ preventScroll: true });
+                }}>Browse topics</button>
+              </> : null}
+            </div>
           </div>
-          <label className="design-answer-key"><input type="checkbox" checked={draft.includeAnswerKey}
-            onChange={event => save({ includeAnswerKey: event.target.checked })} /> Include an answer key in the PDF</label>
-          {!validDuration ? <p role="status">Enter 1–720 minutes or leave the time blank.</p> : null}
-        </details>
-        <button type="button" className="design-secondary design-print" disabled={!canReview || !validDuration || !!sending} onClick={() => void launch("print")}>
+        </section>
+      </div>
+    </section> : null}
+    {review && index && mix ? <section className="design-preview" aria-labelledby="design-review-title">
+      <button type="button" className="design-quiet design-return" disabled={!!sending} onClick={() => {
+        setPane("mix");
+        go({ ...location, step: "Topics" });
+      }}>← Edit mix</button>
+      <h2 id="design-review-title" ref={heading} tabIndex={-1}>Review your test</h2>
+      <p className="design-paper-tag">{exam} · {paperLabel}</p>
+      <dl className="design-review-facts">
+        <div><dt>Questions</dt><dd>{format.format(total)}</dd></div>
+        <div><dt>Years</dt><dd>{selectedYearsLabel}</dd></div>
+        <div><dt>Sources</dt><dd>{sources.join(", ") || "None selected"}</dd></div>
+        <div><dt>Time limit</dt><dd>{minutes === null ? "Untimed" : minutes + " min"}</dd></div>
+      </dl>
+      <ul className="design-review-list" aria-label="Question mix">{topicQuotas.map(topic =>
+        <li key={topic.scopeId}><span>{rowLabel(topic.scopeId)}</span><strong>{format.format(topic.count)}</strong></li>)}</ul>
+      {availabilityIssue ? <p className="design-error" role="status">{availabilityIssue}</p> : null}
+      <details className="design-settings"><summary>Test options</summary>
+        <div className="design-filter-range">
+          <label>Question order<select value={draft.order} onChange={event => save({ order: event.target.value === "shuffle" ? "shuffle" : "newest" })}>
+            <option value="newest">Newest first</option><option value="shuffle">Shuffle</option>
+          </select></label>
+          <label>Time limit in minutes<input type="number" inputMode="numeric" min={1} max={720} placeholder="Untimed" value={draft.minutes}
+            onChange={event => save({ minutes: event.target.value })} /></label>
+        </div>
+        <label className="design-answer-key"><input type="checkbox" checked={draft.includeAnswerKey}
+          onChange={event => save({ includeAnswerKey: event.target.checked })} /> Include an answer key in the PDF</label>
+        {!validDuration ? <p role="status">Enter 1–720 minutes or leave the time blank.</p> : null}
+      </details>
+      {error ? <div className="design-error" role="alert">{error}
+        {revisionChanged ? <button type="button" className="design-quiet" onClick={reloadSyllabus}>Reload syllabus</button> : null}
+      </div> : null}
+      <div className="design-action-buttons">
+        <button type="button" className="design-quiet design-print" disabled={!canReview || !validDuration || !!sending} onClick={() => void launch("print")}>
           {sending === "print" ? "Preparing PDF…" : "Print / Save as PDF"}
         </button>
-      </> : null}
-      {availabilityIssue && step !== "Paper" ? <p className="design-error" role="status">{availabilityIssue}</p> : null}
-      {error ? <div className="design-error" role="alert">{error}
-        {revisionChanged ? <button type="button" className="design-secondary" onClick={reloadSyllabus}>Reload syllabus</button> : null}
-      </div> : null}
-    </section>
-    <footer className="design-actions">
-      <div className="design-actions-inner">
-        <span className="design-total" aria-live="polite">{step === "Paper" ? <strong>{exam} · {paperLabel}</strong>
-          : <><strong>{format.format(total)}</strong> {total === 1 ? "question" : "questions"}</>}</span>
-        <div className="design-action-buttons">
-          {step !== "Paper" ? <button type="button" className="design-secondary" disabled={!!sending}
-            onClick={() => go({ ...location, step: step === "Review" ? "Topics" : "Paper" })}>Back</button> : null}
-          {step === "Paper" ? <button type="button" className="design-primary" disabled={!ready} onClick={() => go({ ...location, step: "Topics" })}>Confirm paper</button>
-            : step === "Topics" ? <button type="button" className="design-primary" disabled={!canReview} onClick={() => go({ ...location, step: "Review" })}>Continue to review</button>
-              : <button type="button" className="design-primary" disabled={!canReview || !validDuration || !!sending} onClick={() => void launch("online")}>
-                {sending === "online" ? "Starting…" : "Start test"}</button>}
-        </div>
+        <button type="button" className="design-primary" disabled={!canReview || !validDuration || !!sending} onClick={() => void launch("online")}>
+          {sending === "online" ? "Starting…" : "Start test"}
+        </button>
       </div>
-    </footer>
+    </section> : null}
+    <span className="design-sr" role="status">{announcement}</span>
   </main>;
 }
