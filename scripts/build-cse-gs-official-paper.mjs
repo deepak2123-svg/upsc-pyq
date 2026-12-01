@@ -73,7 +73,8 @@ for(const alias of register.duplicateAliases) {
   assert.equal(recordHash(previous),alias.expectedBeforeRecordHash,alias.aliasId);
   assert.equal(previous.source.answerStatus,'duplicate',alias.aliasId);
   policy[alias.aliasId]={status:'duplicate',revision:(oldPolicy[alias.aliasId]?.revision??0)+1,
-    contentRevision:oldPolicy[alias.aliasId]?.contentRevision??0,preparationScope:'gs'};
+    contentRevision:oldPolicy[alias.aliasId]?.contentRevision??0,preparationScope:'gs',
+    ...(alias.sourceCorrection&&{sourceCorrection:alias.sourceCorrection})};
 }
 const questions = draft.records.map((record,index)=>{
   const {number,candidateId:id,sourcePages} = record;

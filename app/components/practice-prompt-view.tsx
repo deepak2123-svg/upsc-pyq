@@ -32,7 +32,7 @@ export function PracticePromptView({ blocks, className, figure, underlined, inte
       if (block.kind === "data-table") return <PromptTable interactive={interactive} label="Question table" key={index}>
         <table className={block.headings[0]?"matching-list-table question-data-table":"matching-list-table question-data-table has-row-labels"}>
           <caption>Question table</caption>
-          <thead><tr>{block.headings.map((heading, column) => <th scope="col" key={column}><PromptText value={heading} underlined={underlined} interactive={interactive}/></th>)}</tr></thead>
+          {block.headings.length > 0 && <thead><tr>{block.headings.map((heading, column) => <th scope="col" key={column}><PromptText value={heading} underlined={underlined} interactive={interactive}/></th>)}</tr></thead>}
           <tbody>{block.rows.map((row, rowIndex) => <tr key={rowIndex}>{row.map((cell, column) =>
             <td key={column}><PromptText value={cell} underlined={underlined} interactive={interactive}/></td>
           )}</tr>)}</tbody>

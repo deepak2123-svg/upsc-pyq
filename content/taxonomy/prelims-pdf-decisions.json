@@ -1422,51 +1422,6 @@
       "rationale": "Tests sea-level change as an explanation for the formation of a named marshland."
     },
     {
-      "questionId": "cse-2023-gs-i-37",
-      "expectedSourceTextHash": "938525f7b67b3b337413710dbc27657ebd53f16690fa3fdd3d25d97d4cc79149",
-      "placements": [
-        {
-          "topicId": "geography/world-geography/06",
-          "fineLabel": "Cobalt production in the news"
-        }
-      ],
-      "rationale": "Identifies the country supplying most of the cobalt in the question’s battery context."
-    },
-    {
-      "questionId": "cse-2023-gs-i-58",
-      "expectedSourceTextHash": "0c280132c93f9e7ceeaaa30b4f972512b319bf956ebc25faad09e9a106101b1d",
-      "placements": [
-        {
-          "topicId": "geography/world-geography/06",
-          "fineLabel": "Countries in the news"
-        }
-      ],
-      "rationale": "Identifies recent political events common to several named countries."
-    },
-    {
-      "questionId": "cse-2023-gs-i-66",
-      "expectedSourceTextHash": "0fc13427e143b8fa0b304733528c50a52f86238e6f878b9d8a1f76e14995d23c",
-      "placements": [],
-      "rationale": "Tests international trade and reserve composition, with no external-sector topic in the PDF."
-    },
-    {
-      "questionId": "cse-2023-gs-i-70",
-      "expectedSourceTextHash": "ef33c4fcbea9729bd9a1b31e462bd977739441dc64de06d4dbf895bec87f1578",
-      "placements": [],
-      "rationale": "Tests a global maritime agreement outside the listed Indian agreements and environmental conventions."
-    },
-    {
-      "questionId": "cse-2023-gs-i-98",
-      "expectedSourceTextHash": "b8da0bac565403106722823adf3f5c1f19eac2616764ab3c35af02e4397ffbe1",
-      "placements": [
-        {
-          "topicId": "geography/world-geography/06",
-          "fineLabel": "Countries in the news"
-        }
-      ],
-      "rationale": "Identifies the country in the news for civil strife and food shortages."
-    },
-    {
       "questionId": "cse-2024-gs-i-1",
       "expectedSourceTextHash": "0dad781e7fd86f9001a86e14f77111531cdcc23aec08026a9ec6df7dabe9230b",
       "placements": [
@@ -4281,6 +4236,252 @@
         }
       ],
       "rationale": "Tests designation of international observance years, which are multilateral initiatives."
+    },
+    {
+      "questionId": "cse-2023-gs-i-37",
+      "expectedSourceTextHash": "938525f7b67b3b337413710dbc27657ebd53f16690fa3fdd3d25d97d4cc79149",
+      "placements": [
+        {
+          "topicId": "geography/world-geography/04",
+          "fineLabel": "Mineral belts",
+          "primary": true
+        }
+      ],
+      "rationale": "Identify the main producing country for cobalt."
+    },
+    {
+      "questionId": "cse-2023-gs-i-series-a-21",
+      "expectedSourceTextHash": "b7dd13b7679706af7fc0b55bb34386175d0b67e62df980b40f1a006005d87850",
+      "placements": [
+        {
+          "topicId": "development/topics/06",
+          "fineLabel": "Capital market",
+          "primary": true
+        },
+        {
+          "topicId": "development/topics/06",
+          "fineLabel": "Financial regulators"
+        }
+      ],
+      "rationale": "Assess taxation and legal status of a pooled infrastructure investment instrument."
+    },
+    {
+      "questionId": "cse-2023-gs-i-series-a-25",
+      "expectedSourceTextHash": "a180c1cf5c13879324f201fa5f2210a724b0c7aea70a649c5aec8695d76e9758",
+      "placements": [
+        {
+          "topicId": "development/topics/06",
+          "fineLabel": "Capital market",
+          "primary": true
+        },
+        {
+          "topicId": "development/topics/06",
+          "fineLabel": "Money market"
+        }
+      ],
+      "rationale": "Distinguish capital market instruments from short-term money market activities."
+    },
+    {
+      "questionId": "cse-2023-gs-i-28",
+      "expectedSourceTextHash": "a1682170bf75a4bf52fc0454ac403214263dd654ed2a7f97d4690e93c9c4445d",
+      "placements": [
+        {
+          "topicId": "development/topics/01",
+          "fineLabel": "Factors of production",
+          "primary": true
+        }
+      ],
+      "rationale": "Identify which expenditures can create intangible capital."
+    },
+    {
+      "questionId": "cse-2023-gs-i-series-a-30",
+      "expectedSourceTextHash": "96322d62d30aa4cb6e69d136f8b45dafb48b112a15629c12dfa98bde12963033",
+      "placements": [
+        {
+          "topicId": "development/topics/12",
+          "fineLabel": "International infrastructure initiatives",
+          "primary": true
+        }
+      ],
+      "rationale": "Identify the infrastructure and service sectors under a UN investment initiative."
+    },
+    {
+      "questionId": "cse-2023-gs-i-series-a-35",
+      "expectedSourceTextHash": "6fe5709747dd3bbbb7f70e8088e6fd6e20eea5c5573e7edc7c70a4e8c8a67561",
+      "placements": [
+        {
+          "topicId": "polity/topics/11",
+          "fineLabel": "Constitutional and statutory bodies",
+          "primary": true
+        },
+        {
+          "topicId": "polity/topics/12",
+          "fineLabel": "Constitutional and statutory bodies"
+        }
+      ],
+      "rationale": "Distinguish statutory commissions from a constitutional commission."
+    },
+    {
+      "questionId": "cse-2023-gs-i-45",
+      "expectedSourceTextHash": "b0974fde45f4ad6f8028b7b1167325d44740fbf07591f9c1ba54901937c790d3",
+      "placements": [
+        {
+          "topicId": "history/medieval-india/01",
+          "fineLabel": "Dynastic chronology",
+          "primary": true
+        }
+      ],
+      "rationale": "Compare the relative chronology of four early medieval dynasties."
+    },
+    {
+      "questionId": "cse-2023-gs-i-series-a-72",
+      "expectedSourceTextHash": "f54e97dddaaaf411a2d28fd73fb1991adf3f48d83ea25b2626421b780241a028",
+      "placements": [
+        {
+          "topicId": "development/topics/04",
+          "fineLabel": "Central bank digital currency",
+          "primary": true
+        }
+      ],
+      "rationale": "Assess the legal and economic characteristics of digital central-bank money."
+    },
+    {
+      "questionId": "cse-2023-gs-i-series-a-73",
+      "expectedSourceTextHash": "b3ba606b22648e686fae72e937aac5e474cce1f91a90b34bd693068ad2228cc9",
+      "placements": [
+        {
+          "topicId": "development/topics/06",
+          "fineLabel": "Equity",
+          "primary": true
+        }
+      ],
+      "rationale": "Identify beta as a measure of a share's risk relative to the market."
+    },
+    {
+      "questionId": "cse-2023-gs-i-98",
+      "expectedSourceTextHash": "b8da0bac565403106722823adf3f5c1f19eac2616764ab3c35af02e4397ffbe1",
+      "retainCrosswalk": true,
+      "placements": [
+        {
+          "topicId": "development/topics/13",
+          "fineLabel": "Food crises and famine",
+          "primary": true
+        },
+        {
+          "topicId": "current-events/topics/17",
+          "fineLabel": "Conflict and humanitarian emergencies"
+        }
+      ],
+      "rationale": "Identify a country facing a famine linked to prolonged conflict and drought."
+    },
+    {
+      "questionId": "cse-2023-gs-i-81",
+      "expectedSourceTextHash": "738444275cfd07f8078ef3da1cb37ac11787a36460983d16f50c7b893d5c7d10",
+      "placements": [
+        {
+          "topicId": "history/ancient-india/11",
+          "fineLabel": "Archaeological institutions",
+          "primary": true
+        }
+      ],
+      "rationale": "Identify the work of early archaeologists in India."
+    },
+    {
+      "questionId": "cse-2023-gs-i-82",
+      "expectedSourceTextHash": "8acdcba5216feaf2c6150da9f5140d265ca6e8f89c95c31fdb7d1d3c6c640edb",
+      "placements": [
+        {
+          "topicId": "history/ancient-india/11",
+          "fineLabel": "Rock-cut architecture",
+          "primary": true
+        }
+      ],
+      "rationale": "Match cave shrines to site and religious affiliation."
+    },
+    {
+      "questionId": "cse-2023-gs-i-83",
+      "expectedSourceTextHash": "8d71a9aa7fc3c7e841f37fff72ec2c313fca5f082f7937a0a4149d0d95758259",
+      "placements": [
+        {
+          "topicId": "history/modern-india/07",
+          "fineLabel": "Significant days and themes",
+          "primary": true
+        }
+      ],
+      "rationale": "Relate National Handloom Day to the launch of the Swadeshi Movement."
+    },
+    {
+      "questionId": "cse-2023-gs-i-84",
+      "expectedSourceTextHash": "f1fad925abb2733d1e730b423326c626945cc0fe963e23354dec46038c77be04",
+      "placements": [
+        {
+          "topicId": "polity/topics/02",
+          "fineLabel": "National symbols",
+          "primary": true
+        }
+      ],
+      "rationale": "Assess national flag dimensions specified in the Flag Code."
+    },
+    {
+      "questionId": "cse-2023-gs-i-66",
+      "expectedSourceTextHash": "0fc13427e143b8fa0b304733528c50a52f86238e6f878b9d8a1f76e14995d23c",
+      "placements": [
+        {
+          "topicId": "geography/world-geography/04",
+          "fineLabel": "Gold trade and reserves",
+          "primary": true
+        }
+      ],
+      "rationale": "Distinguish a country's gold export position from its stock of reserves."
+    },
+    {
+      "questionId": "cse-2023-gs-i-87",
+      "expectedSourceTextHash": "4636761dbfa61e7725148ca9aac5f6a84c98383c72730b699881a97fff88fc02",
+      "placements": [
+        {
+          "topicId": "geography/world-geography/05",
+          "fineLabel": "Trade and technology councils",
+          "primary": true
+        }
+      ],
+      "rationale": "Identify the participants and stated aims of a recently launched trade and technology council."
+    },
+    {
+      "questionId": "cse-2023-gs-i-70",
+      "expectedSourceTextHash": "ef33c4fcbea9729bd9a1b31e462bd977739441dc64de06d4dbf895bec87f1578",
+      "placements": [
+        {
+          "topicId": "current-events/topics/08",
+          "fineLabel": "Agreements and initiatives by mandate",
+          "primary": true
+        }
+      ],
+      "rationale": "Assess adoption, binding status and scope of the Global Compact for Migration."
+    },
+    {
+      "questionId": "cse-2023-gs-i-91",
+      "expectedSourceTextHash": "c5832734e7be23883d1833e2ad982d5696a436f4c29eb7085138b9573d71576b",
+      "placements": [
+        {
+          "topicId": "science/topics/08",
+          "fineLabel": "Security agencies",
+          "primary": true
+        }
+      ],
+      "rationale": "Assess the legal basis and auxiliary responsibilities of the Home Guards."
+    },
+    {
+      "questionId": "cse-2023-gs-i-58",
+      "expectedSourceTextHash": "0c280132c93f9e7ceeaaa30b4f972512b319bf956ebc25faad09e9a106101b1d",
+      "retainCrosswalk": true,
+      "placements": [
+        {
+          "topicId": "current-events/topics/17",
+          "fineLabel": "Political developments",
+          "primary": true
+        }
+      ],
+      "rationale": "Identify the political development common to four African countries in recent years."
     }
   ]
 }

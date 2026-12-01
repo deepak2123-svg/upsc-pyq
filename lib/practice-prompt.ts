@@ -368,10 +368,13 @@ function dataTableBlocks(lines: string[]): PracticePromptBlock[] | null {
   while (end < lines.length && cells(lines[end]).length > 1) end++;
   if (end === start + 1) return null;
   const [headings, ...rows] = lines.slice(start, end).map(cells);
-  if (headings.slice(1).some(cell => !cell) || rows.some(row => row.length !== headings.length || row.some(cell => !cell))) return null;
+  const hasHeadings = headings.some(Boolean);
+  if (hasHeadings && headings.slice(1).some(cell => !cell)) return null;
+  if (!hasHeadings && (rows.length < 2 || !rows.every(([marker], index) => marker === `${index + 1}.`))) return null;
+  if (rows.some(row => row.length !== headings.length || row.some(cell => !cell))) return null;
   return [
     ...lines.slice(0, start).map(text => ({ kind: 'text' as const, text })),
-    { kind: 'data-table', headings, rows },
+    { kind: 'data-table', headings: hasHeadings ? headings : [], rows },
     ...lines.slice(end).map(text => ({ kind: 'text' as const, text })),
   ];
 }

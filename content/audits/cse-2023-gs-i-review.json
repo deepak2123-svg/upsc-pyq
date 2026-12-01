@@ -1,0 +1,3609 @@
+{
+  "paperId": "cse-2023-gs-i",
+  "sourceRegister": "content/audits/cse-2023-gs-i-paper-register.json",
+  "reviewSignoff": "content/audits/cse-2023-gs-i-source-signoff.json",
+  "expected": 100,
+  "reusedSourceOccurrences": 46,
+  "newSourceOccurrences": 54,
+  "eligible": 99,
+  "withdrawn": [
+    34
+  ],
+  "unresolved": [],
+  "duplicateAliases": [
+    {
+      "aliasId": "cds-2023-2023-24",
+      "canonicalId": "cse-2023-gs-i-24",
+      "expectedBeforeRecordHash": "4a93a545f863caa764eb3ae5256966f97fe8f00b044edde6f9e8a1f53a5b6cf2",
+      "sourceCorrection": {
+        "exam": "CSE",
+        "year": 2023,
+        "paper": "GS-I",
+        "questionNumber": 14
+      }
+    }
+  ],
+  "questionSlots": [
+    {
+      "printedQuestionNumber": 1,
+      "canonicalQuestionId": "cse-2023-gs-i-31",
+      "sourcePages": [
+        3
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "7ab16d5b31aa10441eeb8f7816f4e5db23e3157775f6694b48d50a0176fab646",
+        "optionsHash": "6a47b6a309b4cd63889f0ae338bb7cba082820d8fd852b10262aa010a9382f17",
+        "sourceNumberCorrection": {
+          "legacyNumber": 31,
+          "printedNumber": 1,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/indian-geography/drainage/lakes-and-wetlands",
+        "additionalIds": [
+          "syllabus:geography/physical-geography/geomorphic-processes-and-landforms/fluvial-landforms"
+        ],
+        "rationale": "Match three lakes to their river systems and identify a fluvial oxbow lake.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "Only one"
+      }
+    },
+    {
+      "printedQuestionNumber": 2,
+      "canonicalQuestionId": "cse-2023-gs-i-32",
+      "sourcePages": [
+        3
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "7ca79dfbe44253107773b495a541cd9b6b17fd05c54385424259f46d74a6c870",
+        "optionsHash": "16d8ea58d21184e664620d978603d73709b2d0bb3bb06b7da310c87f3692dcd7",
+        "sourceNumberCorrection": {
+          "legacyNumber": 32,
+          "printedNumber": 2,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/indian-geography/industry-and-transport/ports-and-waterways",
+        "additionalIds": [],
+        "rationale": "Identify the ownership and operating distinctions of three Indian ports.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Only two pairs"
+      }
+    },
+    {
+      "printedQuestionNumber": 3,
+      "canonicalQuestionId": "cse-2023-gs-i-33",
+      "sourcePages": [
+        3
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "966463f8649d8f8fda520f40a399fb21a702901b626bf4cba6f6fccdcf45dbea",
+        "optionsHash": "6a47b6a309b4cd63889f0ae338bb7cba082820d8fd852b10262aa010a9382f17",
+        "sourceNumberCorrection": {
+          "legacyNumber": 33,
+          "printedNumber": 3,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/indian-geography/natural-vegetation/forest-types",
+        "additionalIds": [],
+        "rationale": "Distinguish deciduous Indian trees by species.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Only two"
+      }
+    },
+    {
+      "printedQuestionNumber": 4,
+      "canonicalQuestionId": "cse-2023-gs-i-34",
+      "sourcePages": [
+        3
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "adcb5fa05b51db0d5ec804d90f6417472559a45119d6feb3f44d09d72faa7e34",
+        "optionsHash": "6a47b6a309b4cd63889f0ae338bb7cba082820d8fd852b10262aa010a9382f17",
+        "sourceNumberCorrection": {
+          "legacyNumber": 34,
+          "printedNumber": 4,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/agriculture/agricultural-economy/land-and-productivity",
+        "additionalIds": [
+          "syllabus:geography/indian-geography/agriculture-and-irrigation/irrigation-systems"
+        ],
+        "rationale": "Compare arable land, irrigated area and agricultural productivity in India and China.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "Only one"
+      }
+    },
+    {
+      "printedQuestionNumber": 5,
+      "canonicalQuestionId": "cse-2023-gs-i-35",
+      "sourcePages": [
+        3
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "ee4db5b45daa3475173e787029a16cfd741a1b4918c618ea2f9779fdd1f45bab",
+        "optionsHash": "82234143c93974fdfffa9b72751b74888466051f1bfc10f6a80d50180816b427",
+        "sourceNumberCorrection": {
+          "legacyNumber": 35,
+          "printedNumber": 5,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/physical-geography/geomorphic-processes-and-landforms/coastal-landforms",
+        "additionalIds": [],
+        "rationale": "Identify a tidal marsh formed by relative sea-level retreat.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "Rann of Kutch"
+      }
+    },
+    {
+      "printedQuestionNumber": 6,
+      "canonicalQuestionId": "cse-2023-gs-i-36",
+      "sourcePages": [
+        3
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "521a436587d11139f6e40a9c40a917a85aaae6e52e7b90043c6ac1f21671783b",
+        "optionsHash": "03dc30412efaf940c16583c29e3439dea1ffb254bce7c65ed391e1fae702d05c",
+        "sourceNumberCorrection": {
+          "legacyNumber": 36,
+          "printedNumber": 6,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/indian-geography/mineral-and-energy-resources/metallic-minerals",
+        "additionalIds": [],
+        "rationale": "Identify the metal yielded by two Indian coastal placer minerals.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "Titanium"
+      }
+    },
+    {
+      "printedQuestionNumber": 7,
+      "canonicalQuestionId": "cse-2023-gs-i-37",
+      "sourcePages": [
+        3
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "938525f7b67b3b337413710dbc27657ebd53f16690fa3fdd3d25d97d4cc79149",
+        "optionsHash": "0a9abd6b8693deb54c07c239870c06e8be3e0fcbfd595a89ceea4b971caab156",
+        "sourceNumberCorrection": {
+          "legacyNumber": 37,
+          "printedNumber": 7,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/world-geography/world-resources/mineral-belts",
+        "additionalIds": [],
+        "rationale": "Identify the main producing country for cobalt.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "the Democratic Republic of the Congo"
+      }
+    },
+    {
+      "printedQuestionNumber": 8,
+      "canonicalQuestionId": "cse-2023-gs-i-38",
+      "sourcePages": [
+        5
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "6222f628a7872d62faf40590abfc58a93332847ff8bda5dbf3d58c494d3409c0",
+        "optionsHash": "72c8a700450c790ee8704b612c5f68bed0586b17f4e90b8c4657c1678dd30f1f",
+        "sourceNumberCorrection": {
+          "legacyNumber": 38,
+          "printedNumber": 8,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/world-geography/world-physical-features/rivers-and-lakes",
+        "additionalIds": [],
+        "rationale": "Locate a country within the Congo drainage basin.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "Cameroon"
+      }
+    },
+    {
+      "printedQuestionNumber": 9,
+      "canonicalQuestionId": "cse-2023-gs-i-39",
+      "sourcePages": [
+        5
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "5868af152cb5923703064ba495597df0cce20c6b95cd6dd572f7b06fd27fd7d8",
+        "optionsHash": "6a47b6a309b4cd63889f0ae338bb7cba082820d8fd852b10262aa010a9382f17",
+        "sourceNumberCorrection": {
+          "legacyNumber": 39,
+          "printedNumber": 9,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/indian-geography/physiographic-divisions/peninsular-plateau",
+        "additionalIds": [],
+        "rationale": "Locate named hills in the Indian peninsular physiographic divisions.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "None"
+      }
+    },
+    {
+      "printedQuestionNumber": 10,
+      "canonicalQuestionId": "cse-2023-gs-i-40",
+      "sourcePages": [
+        5
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "ce088a21840191d0f59c51827666699d685b71635975dd54d23e5806ec6bea15",
+        "optionsHash": "6a47b6a309b4cd63889f0ae338bb7cba082820d8fd852b10262aa010a9382f17",
+        "sourceNumberCorrection": {
+          "legacyNumber": 40,
+          "printedNumber": 10,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/indian-geography/industry-and-transport/trade-corridors",
+        "additionalIds": [
+          "syllabus:international-relations-organisations/india-s-relations/neighbourhood/connectivity"
+        ],
+        "rationale": "Assess termini for domestic and international connectivity corridors.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "None"
+      }
+    },
+    {
+      "printedQuestionNumber": 11,
+      "canonicalQuestionId": "cse-2023-gs-i-21",
+      "sourcePages": [
+        5
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "2dc1e7d479e4a475d39a4622eae4911ff92938df1fbc7540597f005403a8a517",
+        "optionsHash": "add883c116442a38b6a56e5bbe42ebc95ebb8e1f1c20110fb84998a8452474a7",
+        "sourceNumberCorrection": {
+          "legacyNumber": 21,
+          "printedNumber": 11,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/physics/modern-physics/nuclear-physics",
+        "additionalIds": [
+          "syllabus:geography/indian-geography/mineral-and-energy-resources/atomic-minerals"
+        ],
+        "rationale": "Evaluate the relationship between nuclear fuel requirements and India's electricity mix.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Statement–I is correct but Statement–II is incorrect"
+      }
+    },
+    {
+      "printedQuestionNumber": 12,
+      "canonicalQuestionId": "cse-2023-gs-i-22",
+      "sourcePages": [
+        5
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "f4a2b371844ab2a5b66151a3fe2082e4fac89746485d508ef1543650b7f8c625",
+        "optionsHash": "add883c116442a38b6a56e5bbe42ebc95ebb8e1f1c20110fb84998a8452474a7",
+        "sourceNumberCorrection": {
+          "legacyNumber": 22,
+          "printedNumber": 12,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:environment-ecology/biodiversity/species-and-relationships/species-distribution",
+        "additionalIds": [],
+        "rationale": "Assess the natural range and habitat preferences of marsupials.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Statement–I is correct but Statement–II is incorrect"
+      }
+    },
+    {
+      "printedQuestionNumber": 13,
+      "canonicalQuestionId": "cse-2023-gs-i-23",
+      "sourcePages": [
+        7
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "f8cc6ff33a7c226801c7ed934f619abaa12ee2c365070dc76cfb2b9dd4c7be7b",
+        "optionsHash": "7bf26c0a679a6e1de8cb93e3d429412ae3e05156b18fe98c9a0e1e63cc62c743",
+        "sourceNumberCorrection": {
+          "legacyNumber": 23,
+          "printedNumber": 13,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:environment-ecology/biodiversity/species-and-relationships/invasive-species",
+        "additionalIds": [],
+        "rationale": "Identify the conservation organization that maintains an international invasive species database.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "The International Union for Conservation of Nature"
+      }
+    },
+    {
+      "printedQuestionNumber": 14,
+      "canonicalQuestionId": "cse-2023-gs-i-24",
+      "sourcePages": [
+        7
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "2345fded1df977490bda1d6d7f7e61846e39d2de30f3c942f792e44d2cd084d7",
+        "optionsHash": "6a47b6a309b4cd63889f0ae338bb7cba082820d8fd852b10262aa010a9382f17",
+        "sourceNumberCorrection": {
+          "legacyNumber": 24,
+          "printedNumber": 14,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/biology/animal-biology/adaptations-and-behaviour",
+        "additionalIds": [],
+        "rationale": "Identify which named mammal species are nocturnal.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "Only one"
+      }
+    },
+    {
+      "printedQuestionNumber": 15,
+      "canonicalQuestionId": "cse-2023-gs-i-25",
+      "sourcePages": [
+        7
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "c4388b2d4bba651bfc9acbcba932b0fd66fa2c1ee297bdfef0ddf812f1a66951",
+        "optionsHash": "0ae49a72563584042c137798dc50b089a4cac951a3249bb5fc9ff2836e18c3a8",
+        "sourceNumberCorrection": {
+          "legacyNumber": 25,
+          "printedNumber": 15,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/biology/animal-biology/adaptations-and-behaviour",
+        "additionalIds": [],
+        "rationale": "Identify the insect that communicates the direction and distance of food through a dance.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Honeybees"
+      }
+    },
+    {
+      "printedQuestionNumber": 16,
+      "canonicalQuestionId": "cse-2023-gs-i-16",
+      "sourcePages": [
+        7
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "18052f8767ebedfa105f4c7b3b6a9f5329a687f0a637cf2ceb55b7d7741bde2c",
+        "optionsHash": "a1d69020eb6122c88fb0df00f2b5f461203934a86f98213cab2aeed43e8fee4e"
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/biology/plants-and-microorganisms/microorganisms",
+        "additionalIds": [],
+        "rationale": "Recognize the varied biological properties of fungi.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "All four"
+      }
+    },
+    {
+      "printedQuestionNumber": 17,
+      "canonicalQuestionId": "cse-2023-gs-i-27",
+      "sourcePages": [
+        7
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "c48bf3e67d8e93f16577f8f9b270bf1e515b038b8275c9a81aa79677e277a1ed",
+        "optionsHash": "6a47b6a309b4cd63889f0ae338bb7cba082820d8fd852b10262aa010a9382f17",
+        "sourceNumberCorrection": {
+          "legacyNumber": 27,
+          "printedNumber": 17,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/biology/animal-biology/adaptations-and-behaviour",
+        "additionalIds": [],
+        "rationale": "Assess behaviour, nesting and feeding of Indian squirrels.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Only two"
+      }
+    },
+    {
+      "printedQuestionNumber": 18,
+      "canonicalQuestionId": "cse-2023-gs-i-series-a-18",
+      "sourcePages": [
+        9
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "1ef2127a26c7a8fc11ed1a56acf79b119d88d445ed210a4fbaa52763ec27e5ab",
+        "optionsHash": "6a47b6a309b4cd63889f0ae338bb7cba082820d8fd852b10262aa010a9382f17"
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/biology/plants-and-microorganisms/microorganisms",
+        "additionalIds": [],
+        "rationale": "Recognize that some microorganisms tolerate extreme temperatures and acidity.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "All three"
+      }
+    },
+    {
+      "printedQuestionNumber": 19,
+      "canonicalQuestionId": "cse-2023-gs-i-29",
+      "sourcePages": [
+        9
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "205d1bfa1a36721331e7c56f214253a7e04954f5bdfb88c040c92f0ea47688cd",
+        "optionsHash": "451d5135968ecc2c97fa20c89b4a82128353bf757cd14bc5ebaffa57b57ed8dd",
+        "sourceNumberCorrection": {
+          "legacyNumber": 29,
+          "printedNumber": 19,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/biology/animal-biology/adaptations-and-behaviour",
+        "additionalIds": [],
+        "rationale": "Identify an animal from its tool-using behaviour.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Orangutan"
+      }
+    },
+    {
+      "printedQuestionNumber": 20,
+      "canonicalQuestionId": "cse-2023-gs-i-30",
+      "sourcePages": [
+        9
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "a34dc86c81241185d88317c2113fe87fe5254ec3154195d328a7b3277520bbf1",
+        "optionsHash": "a1d69020eb6122c88fb0df00f2b5f461203934a86f98213cab2aeed43e8fee4e",
+        "sourceNumberCorrection": {
+          "legacyNumber": 30,
+          "printedNumber": 20,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:environment-ecology/climate-change/climate-science/greenhouse-gases",
+        "additionalIds": [],
+        "rationale": "Identify industrial uses of hydrofluorocarbons.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Only three"
+      }
+    },
+    {
+      "printedQuestionNumber": 21,
+      "canonicalQuestionId": "cse-2023-gs-i-series-a-21",
+      "sourcePages": [
+        9
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "b7dd13b7679706af7fc0b55bb34386175d0b67e62df980b40f1a006005d87850",
+        "optionsHash": "add883c116442a38b6a56e5bbe42ebc95ebb8e1f1c20110fb84998a8452474a7"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/money-banking/financial-markets/capital-market",
+        "additionalIds": [
+          "syllabus:economy/money-banking/financial-markets/financial-regulators"
+        ],
+        "rationale": "Assess taxation and legal status of a pooled infrastructure investment instrument.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "Statement–I is incorrect but Statement–II is correct"
+      }
+    },
+    {
+      "printedQuestionNumber": 22,
+      "canonicalQuestionId": "cse-2023-gs-i-series-a-22",
+      "sourcePages": [
+        9
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "57fea38d73c8b45c033616d4a32f9134bce1a862f5197b07b48817346f82a791",
+        "optionsHash": "add883c116442a38b6a56e5bbe42ebc95ebb8e1f1c20110fb84998a8452474a7"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/money-banking/money-and-central-banking/monetary-policy",
+        "additionalIds": [
+          "syllabus:economy/economic-foundations/inflation/policy-responses"
+        ],
+        "rationale": "Relate central bank interest-rate changes to price stability.",
+        "tags": [
+          "Static-linked current"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "Both Statement–I and Statement–II are correct and Statement–II is the correct explanation for Statement–I"
+      }
+    },
+    {
+      "printedQuestionNumber": 23,
+      "canonicalQuestionId": "cse-2023-gs-i-43",
+      "sourcePages": [
+        11
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "2219365081e392dfd7933a963d581f0d55d4bfcd045d536e9621d91e3a4008d1",
+        "optionsHash": "add883c116442a38b6a56e5bbe42ebc95ebb8e1f1c20110fb84998a8452474a7",
+        "sourceNumberCorrection": {
+          "legacyNumber": 43,
+          "printedNumber": 23,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:environment-ecology/climate-change/climate-responses/carbon-markets",
+        "additionalIds": [],
+        "rationale": "Assess the mechanics and purpose of emissions markets.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Both Statement–I and Statement–II are correct and Statement–II is not the correct explanation for Statement–I"
+      }
+    },
+    {
+      "printedQuestionNumber": 24,
+      "canonicalQuestionId": "cse-2023-gs-i-series-a-24",
+      "sourcePages": [
+        11
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "b349f656bd161acf086b01381f2c22e4eefc003ab3aaef60ae1e1c7a26ac8524",
+        "optionsHash": "8c8ffea5fcabe6ba43d1bacd35d98423f3588a41963f9b6bc60f44bfdc56ca10"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/money-banking/money-and-central-banking/liquidity-instruments",
+        "additionalIds": [],
+        "rationale": "Recognize the central bank operation associated with sterilization.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "Conducting ’Open Market Operations’"
+      }
+    },
+    {
+      "printedQuestionNumber": 25,
+      "canonicalQuestionId": "cse-2023-gs-i-series-a-25",
+      "sourcePages": [
+        11
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "a180c1cf5c13879324f201fa5f2210a724b0c7aea70a649c5aec8695d76e9758",
+        "optionsHash": "a1d69020eb6122c88fb0df00f2b5f461203934a86f98213cab2aeed43e8fee4e"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/money-banking/financial-markets/capital-market",
+        "additionalIds": [
+          "syllabus:economy/money-banking/financial-markets/money-market"
+        ],
+        "rationale": "Distinguish capital market instruments from short-term money market activities.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Only two"
+      }
+    },
+    {
+      "printedQuestionNumber": 26,
+      "canonicalQuestionId": "cse-2023-gs-i-46",
+      "sourcePages": [
+        11
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "1f09dc6558358f7ba7d036754550c8b937bac51fba5a80cb65ca7fca3dba8687",
+        "optionsHash": "201c53ec0624919a5f57ec66725077a0f72bb98f8381ff29513841595d721872",
+        "sourceNumberCorrection": {
+          "legacyNumber": 46,
+          "printedNumber": 26,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/agriculture/agricultural-economy/farm-organisation-and-aggregation",
+        "additionalIds": [],
+        "rationale": "Distinguish the Small Farmer Large Field model from contract farming and land pooling.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Many marginal farmers in an area organize themselves into groups and synchronize and harmonize selected agricultural operations"
+      }
+    },
+    {
+      "printedQuestionNumber": 27,
+      "canonicalQuestionId": "cse-2023-gs-i-47",
+      "sourcePages": [
+        11
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "abd68d5eab4c4967d654b5cbeec812d08809476a26f41825bdae82f4415da533",
+        "optionsHash": "6a47b6a309b4cd63889f0ae338bb7cba082820d8fd852b10262aa010a9382f17",
+        "sourceNumberCorrection": {
+          "legacyNumber": 47,
+          "printedNumber": 27,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/agriculture/agricultural-economy/price-support",
+        "additionalIds": [
+          "syllabus:geography/indian-geography/agriculture-and-irrigation/crop-seasons"
+        ],
+        "rationale": "Assess minimum support price coverage and seasonal cultivation of niger seed.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "All three"
+      }
+    },
+    {
+      "printedQuestionNumber": 28,
+      "canonicalQuestionId": "cse-2023-gs-i-28",
+      "sourcePages": [
+        13
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "a1682170bf75a4bf52fc0454ac403214263dd654ed2a7f97d4690e93c9c4445d",
+        "optionsHash": "a1d69020eb6122c88fb0df00f2b5f461203934a86f98213cab2aeed43e8fee4e"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/economic-foundations/core-concepts/factors-of-production",
+        "additionalIds": [],
+        "rationale": "Identify which expenditures can create intangible capital.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Only three"
+      }
+    },
+    {
+      "printedQuestionNumber": 29,
+      "canonicalQuestionId": "cse-2023-gs-i-series-a-29",
+      "sourcePages": [
+        13
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "2e19f545b42146bfa825c9a1e140abc51db8886078c9bfe1e199cc6ac3ad0116",
+        "optionsHash": "54dae66e5cea5e6effc678e9bd5c7a072897409f099de7e01cec81a1a6a89d09"
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/institutions/constitutional-and-statutory-bodies/finance-commission",
+        "additionalIds": [
+          "syllabus:polity-governance/federalism-local-government/union-state-relations/financial-relations"
+        ],
+        "rationale": "Identify the Fifteenth Finance Commission criteria for horizontal tax devolution.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Only three"
+      }
+    },
+    {
+      "printedQuestionNumber": 30,
+      "canonicalQuestionId": "cse-2023-gs-i-series-a-30",
+      "sourcePages": [
+        13
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "96322d62d30aa4cb6e69d136f8b45dafb48b112a15629c12dfa98bde12963033",
+        "optionsHash": "a1d69020eb6122c88fb0df00f2b5f461203934a86f98213cab2aeed43e8fee4e"
+      },
+      "classification": {
+        "primaryId": "syllabus:international-relations-organisations/international-institutions/global-institutions/institutional-mandates",
+        "additionalIds": [],
+        "rationale": "Identify the infrastructure and service sectors under a UN investment initiative.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Only three"
+      }
+    },
+    {
+      "printedQuestionNumber": 31,
+      "canonicalQuestionId": "cse-2023-gs-i-series-a-31",
+      "sourcePages": [
+        13
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "3bec51bd8d3c23ca4e07b866be7432588409993d767a260cb5a3c8bb2de2a2b8",
+        "optionsHash": "34f7bc622f7cede7bdaf3b3f813bc715f40301e239e49f813749d31f2d2de41c"
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/rights-principles/fundamental-rights/life-and-liberty",
+        "additionalIds": [],
+        "rationale": "Interpret due process of law as a constitutional safeguard.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "The principle of natural justice"
+      }
+    },
+    {
+      "printedQuestionNumber": 32,
+      "canonicalQuestionId": "cse-2023-gs-i-series-a-32",
+      "sourcePages": [
+        13
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "6bd81e57594f9af5a22cea1d6bca4961c7b5ff6906bf62af11e992fab7145403",
+        "optionsHash": "add883c116442a38b6a56e5bbe42ebc95ebb8e1f1c20110fb84998a8452474a7"
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/federalism-local-government/union-state-relations/administrative-relations",
+        "additionalIds": [],
+        "rationale": "Assess the federal allocation and legal basis of prison administration.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "Both Statement–I and Statement–II are correct and Statement–II is the correct explanation for Statement–I"
+      }
+    },
+    {
+      "printedQuestionNumber": 33,
+      "canonicalQuestionId": "cds-2023-2023-13",
+      "sourcePages": [
+        13
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "8b88802338e345de8f9212f80410a8ac39e879edbc0a18ad6d50d9b9c313053e",
+        "optionsHash": "41e6394d5f81478208949f6eeba5eac37e46569a6232cca04f6fe3dacece84a1",
+        "sourceNumberCorrection": {
+          "legacyNumber": 13,
+          "printedNumber": 33,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/constitutional-foundations/constitutional-structure/constitutionalism",
+        "additionalIds": [],
+        "rationale": "Identify how a constitution defines and limits government power.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "It defines and limits the powers of government."
+      }
+    },
+    {
+      "printedQuestionNumber": 34,
+      "canonicalQuestionId": "cds-2023-2023-14",
+      "sourcePages": [
+        15
+      ],
+      "accountingAction": "reuse",
+      "disposition": "withdrawn",
+      "reproduction": {
+        "sourceTextHash": "2deda385680fa941030e2ae20fa75afbf2032704785e989ecbc9554d1fe88a75",
+        "optionsHash": "824378c3bc299d3a4adb2a6ae6be3ad20be8a06dc59b7278595664ccc523cac4",
+        "sourceNumberCorrection": {
+          "legacyNumber": 14,
+          "printedNumber": 34,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/constitutional-foundations/constitutional-structure/amendment-and-basic-structure",
+        "additionalIds": [],
+        "rationale": "Identify the amendment associated with a change to the Fundamental Rights chapter.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "X",
+        "acceptedOptions": [],
+        "displayedOptionText": null
+      }
+    },
+    {
+      "printedQuestionNumber": 35,
+      "canonicalQuestionId": "cse-2023-gs-i-series-a-35",
+      "sourcePages": [
+        15
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "6fe5709747dd3bbbb7f70e8088e6fd6e20eea5c5573e7edc7c70a4e8c8a67561",
+        "optionsHash": "a1d69020eb6122c88fb0df00f2b5f461203934a86f98213cab2aeed43e8fee4e"
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/institutions/constitutional-and-statutory-bodies/rights-commissions",
+        "additionalIds": [],
+        "rationale": "Distinguish statutory commissions from a constitutional commission.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "Only one"
+      }
+    },
+    {
+      "printedQuestionNumber": 36,
+      "canonicalQuestionId": "cds-2023-2023-3",
+      "sourcePages": [
+        15
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "4d68371cff3a292afd9d11f28d7f32c18c99080c3fecba887e9bd98fb22fa659",
+        "optionsHash": "6a47b6a309b4cd63889f0ae338bb7cba082820d8fd852b10262aa010a9382f17",
+        "sourceNumberCorrection": {
+          "legacyNumber": 16,
+          "printedNumber": 36,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/institutions/union-executive/president",
+        "additionalIds": [],
+        "rationale": "Assess election validity, election timing and the assent powers of the President.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "None"
+      }
+    },
+    {
+      "printedQuestionNumber": 37,
+      "canonicalQuestionId": "cse-2023-gs-i-series-a-37",
+      "sourcePages": [
+        15
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "273d9ad1646ffac4bb85fb041a65525dea9aacc04bfba0d90d1518755b8daee3",
+        "optionsHash": "6a47b6a309b4cd63889f0ae338bb7cba082820d8fd852b10262aa010a9382f17"
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/institutions/parliament/financial-control",
+        "additionalIds": [],
+        "rationale": "Compare passage of Money Bills and Finance Bills under the Constitution.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Only two"
+      }
+    },
+    {
+      "printedQuestionNumber": 38,
+      "canonicalQuestionId": "cse-2023-gs-i-18",
+      "sourcePages": [
+        15
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "19f3dbfbdf4eb74e410361bd809630a5079f358a4f02d7db4d2351db89aa325b",
+        "optionsHash": "a1d69020eb6122c88fb0df00f2b5f461203934a86f98213cab2aeed43e8fee4e",
+        "sourceNumberCorrection": {
+          "legacyNumber": 18,
+          "printedNumber": 38,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:environment-ecology/conservation/protected-areas/conservation-and-community-reserves",
+        "additionalIds": [],
+        "rationale": "Identify permitted activities in Community Reserves under wildlife law.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Only two"
+      }
+    },
+    {
+      "printedQuestionNumber": 39,
+      "canonicalQuestionId": "cse-2023-gs-i-series-a-39",
+      "sourcePages": [
+        17
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "b004e40d2d47b95b7b16d8f2a4124eafcd4a8343cc50f40f5b0ecc3c218a7705",
+        "optionsHash": "6a47b6a309b4cd63889f0ae338bb7cba082820d8fd852b10262aa010a9382f17"
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/federalism-local-government/local-government/scheduled-areas",
+        "additionalIds": [],
+        "rationale": "Assess authority and procedures for notification and reporting of Scheduled Areas.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Only two"
+      }
+    },
+    {
+      "printedQuestionNumber": 40,
+      "canonicalQuestionId": "cse-2023-gs-i-series-a-40",
+      "sourcePages": [
+        17
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "05cf0e82c7b3102c613ffabbbbc065dc0cdff44b1e7c37c7471185f5b4ba7097",
+        "optionsHash": "add883c116442a38b6a56e5bbe42ebc95ebb8e1f1c20110fb84998a8452474a7"
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/rights-principles/fundamental-rights/equality",
+        "additionalIds": [
+          "syllabus:social-development/vulnerable-groups/equity-and-empowerment/scheduled-castes",
+          "syllabus:social-development/vulnerable-groups/equity-and-empowerment/scheduled-tribes"
+        ],
+        "rationale": "Assess how Articles 16 and 335 govern reservation and efficiency in public employment.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Statement–I is correct but Statement–II is incorrect"
+      }
+    },
+    {
+      "printedQuestionNumber": 41,
+      "canonicalQuestionId": "cse-2023-gs-i-41",
+      "sourcePages": [
+        17
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "d0e90b55bafdb203f540d5112abfc432dde87b733a6c3d263510fb1bc8571d67",
+        "optionsHash": "e669d065d21a665f2940c38744d52f2072041efc5a0925245448df738fed9b3f"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/ancient-india/buddhism/monastic-institutions",
+        "additionalIds": [],
+        "rationale": "Locate the prominent Buddhist centre of Dhanyakataka.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "Andhra"
+      }
+    },
+    {
+      "printedQuestionNumber": 42,
+      "canonicalQuestionId": "cse-2023-gs-i-42",
+      "sourcePages": [
+        17
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "485bfa133668342bded0be561a7d2674bc950d5cde53952667034bfdce344175",
+        "optionsHash": "6a47b6a309b4cd63889f0ae338bb7cba082820d8fd852b10262aa010a9382f17"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/art-culture/architecture/stupas-and-monasteries",
+        "additionalIds": [],
+        "rationale": "Assess the ritual and commemorative functions of stupas.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Only two"
+      }
+    },
+    {
+      "printedQuestionNumber": 43,
+      "canonicalQuestionId": "cse-2023-gs-i-series-a-43",
+      "sourcePages": [
+        17
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "a2ad52d4d4d257a766d1829ce1d717a27e49d11dabaf55581a77fbced8cb1330",
+        "optionsHash": "21ab64aaa9816299c7efb1b5c3c2055ca5c84090a1f32a15de39f6150cad0985"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/ancient-india/sangam-age/ports-and-external-contacts",
+        "additionalIds": [],
+        "rationale": "Recognize the historical character of three South Indian coastal settlements.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "ports"
+      }
+    },
+    {
+      "printedQuestionNumber": 44,
+      "canonicalQuestionId": "cse-2023-gs-i-44",
+      "sourcePages": [
+        19
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "98cf607e68903fa47d2e9bebd8953b7d2728462c69000aa7dd1dbefd878f78b4",
+        "optionsHash": "a659566d0b07d6d4d316ea7066a803a32113526a0abdc48ec406db165f035e7c"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/ancient-india/sangam-age/society-and-economy",
+        "additionalIds": [],
+        "rationale": "Distinguish the meaning of a practice recorded in Sangam poems.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "A king defeated in a battle committing ritual suicide by starving himself to death"
+      }
+    },
+    {
+      "printedQuestionNumber": 45,
+      "canonicalQuestionId": "cse-2023-gs-i-45",
+      "sourcePages": [
+        19
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "b0974fde45f4ad6f8028b7b1167325d44740fbf07591f9c1ba54901937c790d3",
+        "optionsHash": "1775451194befa8f968bc354b3966723294d24dedd60bc4d845908c47af318a8"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/medieval-india/early-medieval-kingdoms/historical-geography",
+        "additionalIds": [],
+        "rationale": "Compare the relative chronology of four early medieval dynasties.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "None"
+      }
+    },
+    {
+      "printedQuestionNumber": 46,
+      "canonicalQuestionId": "cse-2023-gs-i-series-a-46",
+      "sourcePages": [
+        19
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "b0a2e6f46afde1cd0c922dc1e3fdb25440cf37068e2b50f113bc1c2a47d6feba",
+        "optionsHash": "a1d69020eb6122c88fb0df00f2b5f461203934a86f98213cab2aeed43e8fee4e"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/art-culture/literature-and-languages/sanskrit-literature",
+        "additionalIds": [
+          "syllabus:history/art-culture/literature-and-languages/pali-and-prakrit"
+        ],
+        "rationale": "Match classical works to their authors, including Sanskrit and Prakrit texts.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Only two"
+      }
+    },
+    {
+      "printedQuestionNumber": 47,
+      "canonicalQuestionId": "cse-2023-gs-i-series-a-47",
+      "sourcePages": [
+        19
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "bf0dffa82e34c391bb1181aa5b80ba14f01b87c11538f47943029eb8215bc11d",
+        "optionsHash": "12d5bc310a13723ee41b6d76a4f36ce0c70c9f8cf8152de2b0c2b65f63049ad3"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/ancient-india/jainism-and-philosophical-traditions/tirthankaras-and-teachings",
+        "additionalIds": [],
+        "rationale": "Identify the Jain doctrine about life and souls in natural objects.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Jainism"
+      }
+    },
+    {
+      "printedQuestionNumber": 48,
+      "canonicalQuestionId": "cse-2023-gs-i-48",
+      "sourcePages": [
+        19
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "7d36ebaf9e04d95811574550b5f4c033e2888f1bfef96d653580012a7d7936c1",
+        "optionsHash": "750ada0738ecd51ef0b45ac5579f53154b5c6c801117ef8970f7384d647f3ef2"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/medieval-india/regional-kingdoms/vijayanagara",
+        "additionalIds": [],
+        "rationale": "Identify the ruler linked to specified waterworks in Vijayanagara.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "Devaraya I"
+      }
+    },
+    {
+      "printedQuestionNumber": 49,
+      "canonicalQuestionId": "cds-2023-2023-9",
+      "sourcePages": [
+        19
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "85609acc41840e0da22bd1045d4e41608818d1da8d71da52e73f1e2d849a246e",
+        "optionsHash": "e52f455833a952d2b1f0ed76efeb2e2e830288a75e54d93d50811be7caef3a4c",
+        "sourceNumberCorrection": {
+          "legacyNumber": 9,
+          "printedNumber": 49,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:history/modern-india-national-movement/european-companies/portuguese",
+        "additionalIds": [],
+        "rationale": "Identify the Gujarat ruler associated with Portuguese access to Diu.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Bahadur Shah"
+      }
+    },
+    {
+      "printedQuestionNumber": 50,
+      "canonicalQuestionId": "cse-2023-gs-i-50",
+      "sourcePages": [
+        19
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "c77c7d6294748cd479711bcd91949be55958568429bcdd02041eae51af26b942",
+        "optionsHash": "d6a3883dfafd2b7cc5b1dc461429c4df58c375dcdddfd623ceed4407598a1c8a"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/modern-india-national-movement/constitutional-developments/acts-before-1858",
+        "additionalIds": [],
+        "rationale": "Identify when the Governor-General of Bengal was designated Governor-General of India.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "The Charter Act of 1833"
+      }
+    },
+    {
+      "printedQuestionNumber": 51,
+      "canonicalQuestionId": "cse-2023-gs-i-51",
+      "sourcePages": [
+        21
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "d262b5b8020dc2c95469196213f5f4f94b2d71a72f7b82bb4d64df1b41cfa5f7",
+        "optionsHash": "a1d69020eb6122c88fb0df00f2b5f461203934a86f98213cab2aeed43e8fee4e"
+      },
+      "classification": {
+        "primaryId": "syllabus:social-development/health-nutrition/public-health/maternal-and-child-health",
+        "additionalIds": [],
+        "rationale": "Assess eligibility, incentives and service delivery in Janani Suraksha Yojana.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Only two"
+      }
+    },
+    {
+      "printedQuestionNumber": 52,
+      "canonicalQuestionId": "cse-2023-gs-i-52",
+      "sourcePages": [
+        21
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "5031af96f8fc94d74761b0448ce30989ef67683d6fded210c2d63f7218acc0e9",
+        "optionsHash": "a1d69020eb6122c88fb0df00f2b5f461203934a86f98213cab2aeed43e8fee4e"
+      },
+      "classification": {
+        "primaryId": "syllabus:social-development/health-nutrition/nutrition/nutrition-programmes",
+        "additionalIds": [],
+        "rationale": "Recognize the interventions of Anaemia Mukt Bharat.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Only three"
+      }
+    },
+    {
+      "printedQuestionNumber": 53,
+      "canonicalQuestionId": "cse-2023-gs-i-series-a-53",
+      "sourcePages": [
+        21
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "175b88b0b2f476ba90327e4296ca54bd8381832c01477fd114537cb079eb7e63",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0"
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/computing-emerging-technologies/emerging-technologies/advanced-materials",
+        "additionalIds": [],
+        "rationale": "Assess properties and applications of carbon fibres.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "1 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 54,
+      "canonicalQuestionId": "cse-2023-gs-i-54",
+      "sourcePages": [
+        21
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "915f9d94f7c9411ad96b4ce8a013380e4d8592d6401ac8ebe4268e14dc33c72c",
+        "optionsHash": "6a47b6a309b4cd63889f0ae338bb7cba082820d8fd852b10262aa010a9382f17"
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/physics/mechanics/motion",
+        "additionalIds": [],
+        "rationale": "Recognize practical applications of measurements of acceleration.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "All three"
+      }
+    },
+    {
+      "printedQuestionNumber": 55,
+      "canonicalQuestionId": "cse-2023-gs-i-85",
+      "sourcePages": [
+        23
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "e2967d3cea45a29b2cc3e4989234c150f77b8c387a0c1642b033746a189ec534",
+        "optionsHash": "6a47b6a309b4cd63889f0ae338bb7cba082820d8fd852b10262aa010a9382f17",
+        "sourceNumberCorrection": {
+          "legacyNumber": 85,
+          "printedNumber": 55,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/agriculture/allied-activities/fisheries",
+        "additionalIds": [],
+        "rationale": "Assess biological filtration in aquaculture.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Only two"
+      }
+    },
+    {
+      "printedQuestionNumber": 56,
+      "canonicalQuestionId": "cse-2023-gs-i-56",
+      "sourcePages": [
+        23
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "24d061c6a6e682ab00266b11f621274b2d9cf41380fa301c1eea115e8feac15c",
+        "optionsHash": "6a47b6a309b4cd63889f0ae338bb7cba082820d8fd852b10262aa010a9382f17"
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/space/space-science/celestial-observation",
+        "additionalIds": [],
+        "rationale": "Identify stellar remnants and other celestial objects from their descriptions.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "Only one"
+      }
+    },
+    {
+      "printedQuestionNumber": 57,
+      "canonicalQuestionId": "cse-2023-gs-i-series-a-57",
+      "sourcePages": [
+        23
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "1bb3749d2a3d21863216db070ef36ae8174280621b5b25502151bf2c17982ee7",
+        "optionsHash": "441beb552c5d37c9eddcca355c8d82e9a3e2761f02f89c10167616a62338bc8f"
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/space/space-programmes/navigation-systems",
+        "additionalIds": [],
+        "rationale": "Identify the country with its own satellite navigation system.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "Japan"
+      }
+    },
+    {
+      "printedQuestionNumber": 58,
+      "canonicalQuestionId": "cse-2023-gs-i-series-a-58",
+      "sourcePages": [
+        23
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "9d80c013cb4557a254db82fefc51ec4713874fad8f0403b24be7bee3118d1123",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0"
+      },
+      "classification": {
+        "primaryId": "syllabus:current-affairs/defence-security/equipment-and-platforms/missiles",
+        "additionalIds": [],
+        "rationale": "Distinguish broad missile classes and identify two named Indian systems.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "Neither 1 nor 2"
+      }
+    },
+    {
+      "printedQuestionNumber": 59,
+      "canonicalQuestionId": "cse-2023-gs-i-89",
+      "sourcePages": [
+        25
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "411ce34971c92455e12e2080b690f654ef8ced8da25b1077a15516c458859177",
+        "optionsHash": "6a47b6a309b4cd63889f0ae338bb7cba082820d8fd852b10262aa010a9382f17",
+        "sourceNumberCorrection": {
+          "legacyNumber": 89,
+          "printedNumber": 59,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:environment-ecology/pollution/pollutants-and-impacts/toxic-metals",
+        "additionalIds": [],
+        "rationale": "Identify exposure and accumulation of mercury in the environment.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Only two"
+      }
+    },
+    {
+      "printedQuestionNumber": 60,
+      "canonicalQuestionId": "cse-2023-gs-i-90",
+      "sourcePages": [
+        25
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "674b10cbfca3d7e628df15b164b8b84c116404a533504b299f359e787a244fe9",
+        "optionsHash": "6a47b6a309b4cd63889f0ae338bb7cba082820d8fd852b10262aa010a9382f17",
+        "sourceNumberCorrection": {
+          "legacyNumber": 90,
+          "printedNumber": 60,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/computing-emerging-technologies/emerging-technologies/energy-technologies",
+        "additionalIds": [],
+        "rationale": "Assess hydrogen use in energy, transport and industrial production.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "All three"
+      }
+    },
+    {
+      "printedQuestionNumber": 61,
+      "canonicalQuestionId": "cse-2023-gs-i-71",
+      "sourcePages": [
+        25
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "fe6173458930ae92345a8409ff891916e94c1119a1e10fadeea28e57decede10",
+        "optionsHash": "35ef9e39e82f05f0c6f9ec721bc3445ff2b2d046d7c173d369eeec73a029303c",
+        "sourceNumberCorrection": {
+          "legacyNumber": 71,
+          "printedNumber": 61,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/world-geography/continents-and-regions/europe",
+        "additionalIds": [],
+        "rationale": "Identify countries that share a land boundary with Ukraine.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "Only two"
+      }
+    },
+    {
+      "printedQuestionNumber": 62,
+      "canonicalQuestionId": "cse-2023-gs-i-72",
+      "sourcePages": [
+        25
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "2538047e0a53363b71228a5766beadafeafe4432c41ed876b11ec2b535b55421",
+        "optionsHash": "3a3b13b839c15387cd5276f645425b0b35a58da01b7023b53bb3808faeec33f6",
+        "sourceNumberCorrection": {
+          "legacyNumber": 72,
+          "printedNumber": 62,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/physical-geography/the-atmosphere-insolation-heat-budget-and-temperature/how-the-atmosphere-is-heated-and-cooled",
+        "additionalIds": [
+          "syllabus:geography/physical-geography/the-atmosphere-insolation-heat-budget-and-temperature/solar-radiation-and-insolation"
+        ],
+        "rationale": "Assess the relationship between insolation and absorption of terrestrial radiation.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Infrared waves are largely absorbed by water vapour that is concentrated in the lower atmosphere."
+      }
+    },
+    {
+      "printedQuestionNumber": 63,
+      "canonicalQuestionId": "cse-2023-gs-i-73",
+      "sourcePages": [
+        27
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "193c06b27fba6d83838ea18e32549dccf54e088ebb3f46ef62f615cad2b0a6ef",
+        "optionsHash": "add883c116442a38b6a56e5bbe42ebc95ebb8e1f1c20110fb84998a8452474a7",
+        "sourceNumberCorrection": {
+          "legacyNumber": 73,
+          "printedNumber": 63,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/world-geography/world-physical-features/soil-forming-regimes",
+        "additionalIds": [],
+        "rationale": "Relate tropical rainforest soils to climate, decomposition and nutrient cycling.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "Statement–I is incorrect but Statement–II is correct"
+      }
+    },
+    {
+      "printedQuestionNumber": 64,
+      "canonicalQuestionId": "cse-2023-gs-i-74",
+      "sourcePages": [
+        27
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "e72f74dcad2c6fcfaf1538f6394bb8b9f81dd8740bae11010b96176f64778f31",
+        "optionsHash": "add883c116442a38b6a56e5bbe42ebc95ebb8e1f1c20110fb84998a8452474a7",
+        "sourceNumberCorrection": {
+          "legacyNumber": 74,
+          "printedNumber": 64,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/physical-geography/the-atmosphere-insolation-heat-budget-and-temperature/temperature-distribution",
+        "additionalIds": [
+          "syllabus:science-technology/physics/heat-and-waves/temperature-and-heat"
+        ],
+        "rationale": "Explain summer land and sea temperature differences through specific heat.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "Statement–I is incorrect but Statement–II is correct"
+      }
+    },
+    {
+      "printedQuestionNumber": 65,
+      "canonicalQuestionId": "cse-2023-gs-i-75",
+      "sourcePages": [
+        27
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "a4e15448dc6dc5b2b61ba3ac5eca31849deca12e5c91a5c782bb6f8e46e58514",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "sourceNumberCorrection": {
+          "legacyNumber": 75,
+          "printedNumber": 65,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/physical-geography/interior-of-the-earth/seismic-waves-and-what-they-reveal",
+        "additionalIds": [],
+        "rationale": "Distinguish the speed and motion of primary and secondary earthquake waves.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Both 1 and 2"
+      }
+    },
+    {
+      "printedQuestionNumber": 66,
+      "canonicalQuestionId": "cse-2023-gs-i-76",
+      "sourcePages": [
+        27
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "f4b93e66286b96228943a7a6f57756229fb753a4bd13e5095f55342292abaf64",
+        "optionsHash": "6a47b6a309b4cd63889f0ae338bb7cba082820d8fd852b10262aa010a9382f17",
+        "sourceNumberCorrection": {
+          "legacyNumber": 76,
+          "printedNumber": 66,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/industry-services-infrastructure/services-and-infrastructure/energy",
+        "additionalIds": [],
+        "rationale": "Match thermal power facilities to ownership and water supply.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "None"
+      }
+    },
+    {
+      "printedQuestionNumber": 67,
+      "canonicalQuestionId": "cse-2023-gs-i-67",
+      "sourcePages": [
+        27
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "056fcbb518b86ac2785c84f976c096037d0c8657b8854ce7875bad2459de952d",
+        "optionsHash": "68d6a823f76fa5ac1b56cac402dece60bbb6bb662aa4ff8367ca4c69f6321631"
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/health-biotechnology/medical-technologies/public-health-technology",
+        "additionalIds": [],
+        "rationale": "Recognize the public-health application of Wolbachia in mosquito-borne disease control.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "Controlling the viral diseases spread by mosquitoes"
+      }
+    },
+    {
+      "printedQuestionNumber": 68,
+      "canonicalQuestionId": "cse-2023-gs-i-78",
+      "sourcePages": [
+        29
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "d6fc780adaed4776c9de83726cf4ccf34c3f9441bfea15168650e7618b4976fc",
+        "optionsHash": "6a47b6a309b4cd63889f0ae338bb7cba082820d8fd852b10262aa010a9382f17",
+        "sourceNumberCorrection": {
+          "legacyNumber": 78,
+          "printedNumber": 68,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:environment-ecology/climate-change/climate-responses/carbon-capture-and-storage",
+        "additionalIds": [],
+        "rationale": "Assess proposed emissions-reduction mechanisms involving carbon capture.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "All three"
+      }
+    },
+    {
+      "printedQuestionNumber": 69,
+      "canonicalQuestionId": "cse-2023-gs-i-69",
+      "sourcePages": [
+        29
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "ca11930f24a0be7ea4c05a303af65b728c8374d8178e6b3006339f43cdd47699",
+        "optionsHash": "60e8c8bc2925cca665c6dec3eef62708c7cd6088d640103740a132e39d4cb871"
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/health-biotechnology/biotechnology/genome-technologies",
+        "additionalIds": [],
+        "rationale": "Identify the research purpose of aerial metagenomics.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "Collecting DNA samples from air in a habitat at one go"
+      }
+    },
+    {
+      "printedQuestionNumber": 70,
+      "canonicalQuestionId": "cse-2023-gs-i-series-a-70",
+      "sourcePages": [
+        29
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "3726dbd84e7af42f368c18bb409de3c4472697244ab00f9466ae0e7db2783f02",
+        "optionsHash": "983bc1537d0b0347fb393b4a3ffd456333d5ebc1fb8e8662c7f4fa2cec4b2397"
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/biology/cell-and-genetics/evolution",
+        "additionalIds": [],
+        "rationale": "Recognize a genetic marker used to infer evolutionary relationships.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "Studying the evolutionary relationships among various species of fauna"
+      }
+    },
+    {
+      "printedQuestionNumber": 71,
+      "canonicalQuestionId": "cse-2023-gs-i-series-a-71",
+      "sourcePages": [
+        29
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "64dffc683a15a6de2f942aa448e668a37358cc2a2647666522714da384f7e7af",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/money-banking/banking-system/prudential-norms",
+        "additionalIds": [
+          "syllabus:economy/money-banking/financial-inclusion/credit-access"
+        ],
+        "rationale": "Assess targeted lending requirements and enterprise criteria for MSMEs.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "2 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 72,
+      "canonicalQuestionId": "cse-2023-gs-i-series-a-72",
+      "sourcePages": [
+        29
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "f54e97dddaaaf411a2d28fd73fb1991adf3f48d83ea25b2626421b780241a028",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/money-banking/money-and-central-banking/money-functions",
+        "additionalIds": [
+          "syllabus:economy/money-banking/financial-inclusion/digital-finance"
+        ],
+        "rationale": "Assess the legal and economic characteristics of digital central-bank money.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Both 1 and 2"
+      }
+    },
+    {
+      "printedQuestionNumber": 73,
+      "canonicalQuestionId": "cse-2023-gs-i-series-a-73",
+      "sourcePages": [
+        29
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "b3ba606b22648e686fae72e937aac5e474cce1f91a90b34bd693068ad2228cc9",
+        "optionsHash": "5a4730cfda0926c9c65090af9c357845363320de7abb541591c6b1ddb86ce7de"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/money-banking/financial-markets/equity",
+        "additionalIds": [],
+        "rationale": "Identify beta as a measure of a share's risk relative to the market.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "a numeric value that measures the fluctuations of a stock to changes in the overall stock market"
+      }
+    },
+    {
+      "printedQuestionNumber": 74,
+      "canonicalQuestionId": "cse-2023-gs-i-series-a-74",
+      "sourcePages": [
+        31
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "95952d201f7a247ef0e27d643cee9322547603b2fc636daaa1d500f70e319bce",
+        "optionsHash": "6a47b6a309b4cd63889f0ae338bb7cba082820d8fd852b10262aa010a9382f17"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/money-banking/financial-inclusion/credit-access",
+        "additionalIds": [],
+        "rationale": "Assess the organization and financing role of self-help groups.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Only two"
+      }
+    },
+    {
+      "printedQuestionNumber": 75,
+      "canonicalQuestionId": "cse-2023-gs-i-series-a-75",
+      "sourcePages": [
+        31
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "8ca2f580b42a6e79f9fe3dd5c6ac023fdd3837d01011f9b7f7d19381a4765ebf",
+        "optionsHash": "add883c116442a38b6a56e5bbe42ebc95ebb8e1f1c20110fb84998a8452474a7"
+      },
+      "classification": {
+        "primaryId": "syllabus:social-development/health-nutrition/public-health/health-systems",
+        "additionalIds": [],
+        "rationale": "Distinguish responsibility for public health and medical education.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Both Statement–I and Statement–II are correct and Statement–II is not the correct explanation for Statement–I"
+      }
+    },
+    {
+      "printedQuestionNumber": 76,
+      "canonicalQuestionId": "cse-2023-gs-i-96",
+      "sourcePages": [
+        31
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "9583d0503c3e63fc8adfba859da717871abfa42b5319479edafd82133066f14f",
+        "optionsHash": "add883c116442a38b6a56e5bbe42ebc95ebb8e1f1c20110fb84998a8452474a7",
+        "sourceNumberCorrection": {
+          "legacyNumber": 96,
+          "printedNumber": 76,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/indian-geography/drainage/groundwater-resources",
+        "additionalIds": [
+          "syllabus:current-affairs/environment-geography/climate-and-conservation-developments/environmental-reports-and-indices"
+        ],
+        "rationale": "Assess withdrawals and agricultural dependence reported in the World Water Development Report 2022.",
+        "tags": [
+          "Static-linked current"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Statement–I is correct but Statement–II is incorrect"
+      }
+    },
+    {
+      "printedQuestionNumber": 77,
+      "canonicalQuestionId": "cse-2023-gs-i-77",
+      "sourcePages": [
+        31
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "1c17b886551ed34a51f01b4e44ed828217fb75e9d0c1b06df5f5fed1d36869bb",
+        "optionsHash": "6a47b6a309b4cd63889f0ae338bb7cba082820d8fd852b10262aa010a9382f17"
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/rights-principles/fundamental-rights/life-and-liberty",
+        "additionalIds": [],
+        "rationale": "Assess the constitutional allocation of preventive detention and its implications for rights.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Only two"
+      }
+    },
+    {
+      "printedQuestionNumber": 78,
+      "canonicalQuestionId": "cse-2023-gs-i-98",
+      "sourcePages": [
+        33
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "b8da0bac565403106722823adf3f5c1f19eac2616764ab3c35af02e4397ffbe1",
+        "optionsHash": "27504f985e6aea093dd5dd5e3d7a59963a465d75101da9ce847cd9d302e57fe1",
+        "sourceNumberCorrection": {
+          "legacyNumber": 98,
+          "printedNumber": 78,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:social-development/health-nutrition/nutrition/food-crises-and-famine",
+        "additionalIds": [
+          "syllabus:current-affairs/international-affairs/events-and-diplomacy/international-emergencies"
+        ],
+        "rationale": "Identify a country facing a famine linked to prolonged conflict and drought.",
+        "tags": [
+          "Event-based"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "Somalia"
+      }
+    },
+    {
+      "printedQuestionNumber": 79,
+      "canonicalQuestionId": "cse-2023-gs-i-99",
+      "sourcePages": [
+        33
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "32a2f8f885d68ec9981ded167ea2fafc526eff7c30bb0518f1b1d51a009b4b48",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "sourceNumberCorrection": {
+          "legacyNumber": 99,
+          "printedNumber": 79,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:environment-ecology/environmental-governance/international-framework/biodiversity-conventions",
+        "additionalIds": [
+          "syllabus:environment-ecology/environmental-governance/indian-framework/biodiversity-governance"
+        ],
+        "rationale": "Assess benefit-sharing obligations and statutory functions of Biodiversity Management Committees.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Both 1 and 2"
+      }
+    },
+    {
+      "printedQuestionNumber": 80,
+      "canonicalQuestionId": "cse-2023-gs-i-80",
+      "sourcePages": [
+        33
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "ebeece506c69a37735115545b8664bc1bd160c67d75c35db01fc3277e8456c27",
+        "optionsHash": "a1d69020eb6122c88fb0df00f2b5f461203934a86f98213cab2aeed43e8fee4e"
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/institutions/union-executive/president",
+        "additionalIds": [],
+        "rationale": "Determine the composition and vote weighting of India's presidential Electoral College.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "Only one"
+      }
+    },
+    {
+      "printedQuestionNumber": 81,
+      "canonicalQuestionId": "cse-2023-gs-i-81",
+      "sourcePages": [
+        35
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "738444275cfd07f8078ef3da1cb37ac11787a36460983d16f50c7b893d5c7d10",
+        "optionsHash": "aceee00efd0d968a056ddc55902c4e395fae97933e3d76bb4cf3760c9af105c1"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/art-culture/heritage-preservation/archaeological-institutions",
+        "additionalIds": [],
+        "rationale": "Identify the work of early archaeologists in India.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "archaeological excavations"
+      }
+    },
+    {
+      "printedQuestionNumber": 82,
+      "canonicalQuestionId": "cse-2023-gs-i-82",
+      "sourcePages": [
+        35
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "8acdcba5216feaf2c6150da9f5140d265ca6e8f89c95c31fdb7d1d3c6c640edb",
+        "optionsHash": "6a47b6a309b4cd63889f0ae338bb7cba082820d8fd852b10262aa010a9382f17"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/art-culture/architecture/rock-cut-architecture",
+        "additionalIds": [],
+        "rationale": "Match cave shrines to site and religious affiliation.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Only two"
+      }
+    },
+    {
+      "printedQuestionNumber": 83,
+      "canonicalQuestionId": "cse-2023-gs-i-83",
+      "sourcePages": [
+        35
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "8d71a9aa7fc3c7e841f37fff72ec2c313fca5f082f7937a0a4149d0d95758259",
+        "optionsHash": "add883c116442a38b6a56e5bbe42ebc95ebb8e1f1c20110fb84998a8452474a7"
+      },
+      "classification": {
+        "primaryId": "syllabus:current-affairs/sports-culture-recognition/personalities-and-commemorations/significant-days-and-themes",
+        "additionalIds": [
+          "syllabus:history/modern-india-national-movement/early-nationalism/swadeshi-movement"
+        ],
+        "rationale": "Relate National Handloom Day to the launch of the Swadeshi Movement.",
+        "tags": [
+          "Static-linked current"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "Both Statement–I and Statement–II are correct and Statement–II is the correct explanation for Statement–I"
+      }
+    },
+    {
+      "printedQuestionNumber": 84,
+      "canonicalQuestionId": "cse-2023-gs-i-84",
+      "sourcePages": [
+        35
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "f1fad925abb2733d1e730b423326c626945cc0fe963e23354dec46038c77be04",
+        "optionsHash": "add883c116442a38b6a56e5bbe42ebc95ebb8e1f1c20110fb84998a8452474a7"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/art-culture/living-heritage/symbols-and-regalia",
+        "additionalIds": [],
+        "rationale": "Assess national flag dimensions specified in the Flag Code.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "Statement–I is incorrect but Statement–II is correct"
+      }
+    },
+    {
+      "printedQuestionNumber": 85,
+      "canonicalQuestionId": "cse-2023-gs-i-series-a-85",
+      "sourcePages": [
+        37
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "f0eb2273603c034ebb7c4130dd901fccd79e610032e4519992b190a15c9a0662",
+        "optionsHash": "add883c116442a38b6a56e5bbe42ebc95ebb8e1f1c20110fb84998a8452474a7"
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/constitutional-foundations/making-of-the-constitution/adoption-and-commencement",
+        "additionalIds": [],
+        "rationale": "Distinguish Constitution Day and adoption from drafting events of the Constituent Assembly.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Statement–I is correct but Statement–II is incorrect"
+      }
+    },
+    {
+      "printedQuestionNumber": 86,
+      "canonicalQuestionId": "cse-2023-gs-i-66",
+      "sourcePages": [
+        37
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "0fc13427e143b8fa0b304733528c50a52f86238e6f878b9d8a1f76e14995d23c",
+        "optionsHash": "add883c116442a38b6a56e5bbe42ebc95ebb8e1f1c20110fb84998a8452474a7",
+        "sourceNumberCorrection": {
+          "legacyNumber": 66,
+          "printedNumber": 86,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/human-economic-geography/transport-and-trade/international-trade-patterns",
+        "additionalIds": [],
+        "rationale": "Distinguish a country's gold export position from its stock of reserves.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Statement–I is correct but Statement–II is incorrect"
+      }
+    },
+    {
+      "printedQuestionNumber": 87,
+      "canonicalQuestionId": "cse-2023-gs-i-87",
+      "sourcePages": [
+        37
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "4636761dbfa61e7725148ca9aac5f6a84c98383c72730b699881a97fff88fc02",
+        "optionsHash": "add883c116442a38b6a56e5bbe42ebc95ebb8e1f1c20110fb84998a8452474a7"
+      },
+      "classification": {
+        "primaryId": "syllabus:current-affairs/international-affairs/events-and-diplomacy/bilateral-developments",
+        "additionalIds": [
+          "syllabus:international-relations-organisations/regional-groupings/regional-and-plurilateral-forums/regional-economic-blocs"
+        ],
+        "rationale": "Identify the participants and stated aims of a recently launched trade and technology council.",
+        "tags": [
+          "Event-based"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Statement–I is correct but Statement–II is incorrect"
+      }
+    },
+    {
+      "printedQuestionNumber": 88,
+      "canonicalQuestionId": "cse-2023-gs-i-88",
+      "sourcePages": [
+        37
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "df912c404381190a3e620d4e77f630ea9ce7eb8f6b26af9400d0684b7ab55445",
+        "optionsHash": "add883c116442a38b6a56e5bbe42ebc95ebb8e1f1c20110fb84998a8452474a7"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/industry-services-infrastructure/industry-and-enterprise/industrial-policy",
+        "additionalIds": [
+          "syllabus:current-affairs/economy-development/sectoral-developments/industrial-developments"
+        ],
+        "rationale": "Assess manufacturing incentive uptake and a claim about India's share of world goods exports.",
+        "tags": [
+          "Static-linked current"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "Statement–I is incorrect but Statement–II is correct"
+      }
+    },
+    {
+      "printedQuestionNumber": 89,
+      "canonicalQuestionId": "cse-2023-gs-i-series-a-89",
+      "sourcePages": [
+        39
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "bcec933726a609fe7a91c0e50786dd9f02a6552cf7279313c82f1554b395830a",
+        "optionsHash": "6a47b6a309b4cd63889f0ae338bb7cba082820d8fd852b10262aa010a9382f17"
+      },
+      "classification": {
+        "primaryId": "syllabus:international-relations-organisations/regional-groupings/regional-and-plurilateral-forums/regional-economic-blocs",
+        "additionalIds": [],
+        "rationale": "Identify the purpose of a common European Union fiscal discipline agreement.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "Only one"
+      }
+    },
+    {
+      "printedQuestionNumber": 90,
+      "canonicalQuestionId": "cse-2023-gs-i-70",
+      "sourcePages": [
+        39
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "ef33c4fcbea9729bd9a1b31e462bd977739441dc64de06d4dbf895bec87f1578",
+        "optionsHash": "6a47b6a309b4cd63889f0ae338bb7cba082820d8fd852b10262aa010a9382f17",
+        "sourceNumberCorrection": {
+          "legacyNumber": 70,
+          "printedNumber": 90,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:international-relations-organisations/agreements-global-governance/international-cooperation/agreements-and-initiatives-by-mandate",
+        "additionalIds": [],
+        "rationale": "Assess adoption, binding status and scope of the Global Compact for Migration.",
+        "tags": [
+          "Static-linked current"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "None"
+      }
+    },
+    {
+      "printedQuestionNumber": 91,
+      "canonicalQuestionId": "cse-2023-gs-i-91",
+      "sourcePages": [
+        39
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "c5832734e7be23883d1833e2ad982d5696a436f4c29eb7085138b9573d71576b",
+        "optionsHash": "6a47b6a309b4cd63889f0ae338bb7cba082820d8fd852b10262aa010a9382f17"
+      },
+      "classification": {
+        "primaryId": "syllabus:current-affairs/defence-security/internal-and-maritime-security/security-agencies",
+        "additionalIds": [],
+        "rationale": "Assess the legal basis and auxiliary responsibilities of the Home Guards.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Only two"
+      }
+    },
+    {
+      "printedQuestionNumber": 92,
+      "canonicalQuestionId": "cse-2023-gs-i-92",
+      "sourcePages": [
+        39
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "e4dd11abbdb5da23022d999a8e7d39c6204108d82e2a0e3ff5b9e6fcfe94dfde",
+        "optionsHash": "6a47b6a309b4cd63889f0ae338bb7cba082820d8fd852b10262aa010a9382f17"
+      },
+      "classification": {
+        "primaryId": "syllabus:current-affairs/national-affairs/policy-and-legislation/new-laws",
+        "additionalIds": [],
+        "rationale": "Match listed actions to the applicable Indian statutes.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Only two"
+      }
+    },
+    {
+      "printedQuestionNumber": 93,
+      "canonicalQuestionId": "cse-2023-gs-i-53",
+      "sourcePages": [
+        41
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "95bf6606887719783bdfc1036968a5680de91ec336ebe5aa4ce730f97d847be6",
+        "optionsHash": "6a47b6a309b4cd63889f0ae338bb7cba082820d8fd852b10262aa010a9382f17",
+        "sourceNumberCorrection": {
+          "legacyNumber": 53,
+          "printedNumber": 93,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:current-affairs/international-affairs/events-and-diplomacy/conflicts-and-peace-processes",
+        "additionalIds": [
+          "syllabus:current-affairs/environment-geography/disasters-and-places-in-news/significant-locations"
+        ],
+        "rationale": "Match conflict regions to the developments that brought them into the news.",
+        "tags": [
+          "Event-based"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "None"
+      }
+    },
+    {
+      "printedQuestionNumber": 94,
+      "canonicalQuestionId": "cds-2023-2023-54",
+      "sourcePages": [
+        41
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "6e2294ccf76ae2df1a0a645adebc36f697b221f2b1f2b82b706583be2aed633f",
+        "optionsHash": "add883c116442a38b6a56e5bbe42ebc95ebb8e1f1c20110fb84998a8452474a7",
+        "sourceNumberCorrection": {
+          "legacyNumber": 54,
+          "printedNumber": 94,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:current-affairs/international-affairs/events-and-diplomacy/conflicts-and-peace-processes",
+        "additionalIds": [],
+        "rationale": "Assess the role of the Arab Peace Initiative in regional diplomatic relations.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Statement–I is correct but Statement–II is incorrect"
+      }
+    },
+    {
+      "printedQuestionNumber": 95,
+      "canonicalQuestionId": "cse-2023-gs-i-95",
+      "sourcePages": [
+        41
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "363c31039d54217edaeebd6d0ec8d70d5d438a3142df395e120539aeb87becfe",
+        "optionsHash": "a1d69020eb6122c88fb0df00f2b5f461203934a86f98213cab2aeed43e8fee4e"
+      },
+      "classification": {
+        "primaryId": "syllabus:current-affairs/sports-culture-recognition/awards-and-honours/recipients-and-institutions",
+        "additionalIds": [],
+        "rationale": "Distinguish the intended recipient categories of Indian sports awards.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Only two"
+      }
+    },
+    {
+      "printedQuestionNumber": 96,
+      "canonicalQuestionId": "cse-2023-gs-i-series-a-96",
+      "sourcePages": [
+        41
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "b6991751053dd124ca352c986955cce7818ebf2b7ef760ff2551358d759e5d8c",
+        "optionsHash": "a1d69020eb6122c88fb0df00f2b5f461203934a86f98213cab2aeed43e8fee4e"
+      },
+      "classification": {
+        "primaryId": "syllabus:current-affairs/sports-culture-recognition/sports/competitions-and-venues",
+        "additionalIds": [],
+        "rationale": "Identify the host, mascot and trophies of the 2022 Chess Olympiad.",
+        "tags": [
+          "Event-based"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Only two"
+      }
+    },
+    {
+      "printedQuestionNumber": 97,
+      "canonicalQuestionId": "cse-2023-gs-i-57",
+      "sourcePages": [
+        43
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "637916a30faef230ff31a3112e2ab44927633e20458a014fbdcd8e0c659d7d36",
+        "optionsHash": "6a47b6a309b4cd63889f0ae338bb7cba082820d8fd852b10262aa010a9382f17",
+        "sourceNumberCorrection": {
+          "legacyNumber": 57,
+          "printedNumber": 97,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:current-affairs/environment-geography/disasters-and-places-in-news/significant-locations",
+        "additionalIds": [
+          "syllabus:current-affairs/international-affairs/events-and-diplomacy/conflicts-and-peace-processes"
+        ],
+        "rationale": "Match three regions in the news to their countries.",
+        "tags": [
+          "Static-linked current"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "None"
+      }
+    },
+    {
+      "printedQuestionNumber": 98,
+      "canonicalQuestionId": "cse-2023-gs-i-58",
+      "sourcePages": [
+        43
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "0c280132c93f9e7ceeaaa30b4f972512b319bf956ebc25faad09e9a106101b1d",
+        "optionsHash": "070ee1ffb727cfd20e2d5451243102f7c3c955a75b808f0cb0645871159803d2",
+        "sourceNumberCorrection": {
+          "legacyNumber": 58,
+          "printedNumber": 98,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:current-affairs/international-affairs/events-and-diplomacy/political-developments",
+        "additionalIds": [
+          "syllabus:geography/world-geography/continents-and-regions/africa"
+        ],
+        "rationale": "Identify the political development common to four African countries in recent years.",
+        "tags": [
+          "Event-based"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "Successful coups"
+      }
+    },
+    {
+      "printedQuestionNumber": 99,
+      "canonicalQuestionId": "cse-2023-gs-i-59",
+      "sourcePages": [
+        43
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "0828d3926f06beab2c91a40c74825539e15c622ce45c431289e01268f3ad5e55",
+        "optionsHash": "6a47b6a309b4cd63889f0ae338bb7cba082820d8fd852b10262aa010a9382f17",
+        "sourceNumberCorrection": {
+          "legacyNumber": 59,
+          "printedNumber": 99,
+          "reason": "The stem and all four options match this printed Series A question. The previous number corresponds to Series B."
+        }
+      },
+      "classification": {
+        "primaryId": "syllabus:environment-ecology/climate-change/climate-responses/mitigation",
+        "additionalIds": [
+          "syllabus:science-technology/computing-emerging-technologies/emerging-technologies/energy-technologies"
+        ],
+        "rationale": "Recognize industrial applications of green hydrogen for decarbonization.",
+        "tags": [
+          "Static"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "All three"
+      }
+    },
+    {
+      "printedQuestionNumber": 100,
+      "canonicalQuestionId": "cse-2023-gs-i-100",
+      "sourcePages": [
+        43
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "72b7e35b2e7201ee10111cb18250595c705f06526c41cd4b1a93e0e1601f13da",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0"
+      },
+      "classification": {
+        "primaryId": "syllabus:international-relations-organisations/regional-groupings/regional-and-plurilateral-forums/g20-and-g7",
+        "additionalIds": [
+          "syllabus:current-affairs/international-affairs/summits-and-organisations/summit-identity-and-purpose"
+        ],
+        "rationale": "Identify the G20's original ministerial role and India's priorities.",
+        "tags": [
+          "Static-linked current"
+        ],
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question wording against the existing GS syllabus leaf and each additional tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Both 1 and 2"
+      }
+    }
+  ]
+}

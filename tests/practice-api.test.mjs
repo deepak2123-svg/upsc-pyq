@@ -103,7 +103,7 @@ function pathsFor(nodes) {
 test("multi-placement inventory conserves every unique parent and examination count", async () => {
   const data = await inventory();
   assert.equal(data.version, 4);
-  assert.equal(data.totalCount, 2804); // Includes 51 newly eligible 2024 CSE GS questions.
+  assert.equal(data.totalCount, 2858); // Includes 54 newly eligible 2023 CSE GS questions.
   assert.equal(data.mappedCount + data.unmappedCount, data.totalCount);
   assert.ok(data.mappedCount >= 1208, 'Reviewed mappings must not disappear');
   assert.equal(new Set(data.nodes.map((node) => node.id)).size, data.nodes.length);
@@ -120,6 +120,7 @@ test("multi-placement inventory conserves every unique parent and examination co
   latestPaper.questions.unshift(...JSON.parse(await readFile(new URL('../content/cse-2026-gs-i-official-paper.json',import.meta.url),'utf8')).questions);
   latestPaper.questions.unshift(...JSON.parse(await readFile(new URL('../content/cse-2025-gs-i-official-paper.json',import.meta.url),'utf8')).questions);
   latestPaper.questions.unshift(...JSON.parse(await readFile(new URL('../content/cse-2024-gs-i-official-paper.json',import.meta.url),'utf8')).questions);
+  latestPaper.questions.unshift(...JSON.parse(await readFile(new URL('../content/cse-2023-gs-i-official-paper.json',import.meta.url),'utf8')).questions);
   // The reviewed paper overlay supersedes old placements (not raw records).
   // Q79 geological eras and Q124 Indian soils leave their former Physical homes.
   for(const q of latestPaper.questions){expectedPhysical.delete(q.id);if(questionEligible(q.id)&&[{subject:q.subject,head:q.taxonomyHead},...q.additionalPaths].some(p=>p.subject==='Geography'&&p.head==='Physical Geography'))expectedPhysical.add(q.id);}
@@ -152,7 +153,7 @@ test("multi-placement inventory conserves every unique parent and examination co
   projectGeomorphicReview(expectedFirstChapter, 'syllabus:geography/physical-geography/universe-solar-system-shape-and-size-of-earth/');
   assert.equal(byId.get(firstPhysicalChapter).questionCount,expectedFirstChapter.size);
   assert.equal(byId.get(otherGeomorphology).questionCount, 7);
-  assert.equal(byId.get(planets).questionCount, 10); // CSE 2025 Q29 moved to atmospheric heating.
+  assert.equal(byId.get(planets).questionCount, 9); // CSE 2023 Q56 tests stellar remnants, outside the Planets leaf.
   assert.ok(!byId.get(planets).questionIdsByExam.CSE.includes('cse-2025-gs-i-29'));
   assert.ok(byId.get(planets).questionIdsByExam.NDA.includes('nda-2026-i-119'),'Fresh terrestrial-planet placement must reach the live leaf');
   assert.ok(data.legacyQuestionSets[oldEarthInterior].length < 41);
@@ -695,13 +696,13 @@ test('V4 History overlap retains each canonical question once while V3 semantics
   const data = await inventory();
   const leaves = data.nodes.filter(node => node.kind === 'subtopic' && node.subjectId === 'subject:history'&&!node.legacyOnly&&node.questionIdsByExam.CSE.includes('cse-2013-gs-i-4'));
   assert.equal(leaves.length, 2);
-  assert.deepEqual(leaves.map(leaf=>leaf.questionCount).sort((a,b)=>a-b),[2,4]);
+  assert.deepEqual(leaves.map(leaf=>leaf.questionCount).sort((a,b)=>a-b),[2,5]);
   const recipe = { version: 4, taxonomyVersion:data.taxonomyVersion, subjectIds: ['subject:history'], paths: leaves.map(leaf => ({subtopicId:leaf.id, exams:['CSE']})), count:'all', order:'newest', durationMinutes:30 };
   const {response, body} = await create(recipe);
   assert.equal(response.status,201);
   assert.equal(body.recipe.version,4);
-  assert.equal(body.matchingCount,4);
-  assert.deepEqual(body.questions.map(q=>q.id).sort(),['cse-2013-gs-i-36','cse-2013-gs-i-4','cse-2015-gs-i-54','cse-2016-gs-i-65'].sort());
+  assert.equal(body.matchingCount,5);
+  assert.deepEqual(body.questions.map(q=>q.id).sort(),['cse-2013-gs-i-36','cse-2013-gs-i-4','cse-2015-gs-i-54','cse-2016-gs-i-65','cse-2023-gs-i-82'].sort());
   assert.ok(!('answer' in body.questions[0]));
   const ancient = leaves.find(leaf => leaf.id.includes('ancient-india'));
   const old = await create({...recipe, version:3, paths:[{subtopicId:ancient.id,exams:['CSE']}]});
@@ -769,9 +770,10 @@ test("mixed subjects and duplicate paths use a unique union of question records"
   const data = await inventory();
   const selectedSubjects = [geo, "subject:environment"];
   const paths = pathsFor(data.nodes.filter((node) => node.kind === "subtopic" && !node.legacyOnly&&node.questionCount>0&&selectedSubjects.includes(node.subjectId)));
-  paths.push({ subtopicId: planets, exams: ["CSE", "CSE"] });
+  const duplicate = paths.find(path=>path.exams.includes("CSE"));
+  paths.push({ subtopicId: duplicate.subtopicId, exams: ["CSE", "CSE"] });
   const { response, body } = await create(recipeFor(paths, { version:4,taxonomyVersion:data.taxonomyVersion,subjectIds: [geo, geo, "subject:environment"] }));
-  assert.equal(response.status, 201);
+  assert.equal(response.status, 201, JSON.stringify(body));
   const expected = new Set(paths.flatMap(path=>path.exams.flatMap(exam=>data.nodes.find(n=>n.id===path.subtopicId).questionIdsByExam[exam]))).size;
   assert.equal(body.matchingCount, expected);
   assert.equal(body.questions.length, expected);
