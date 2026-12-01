@@ -79,7 +79,7 @@ export const csatSyllabus: readonly SyllabusSection[] = [
     ['Situational problems', ['Evaluating alternatives', 'Public-service decisions', 'Problem-solving strategies']],
   ]],
   ['General Mental Ability', [
-    ['Mental ability', ['Coding and classification', 'Analogies', 'Logical and numerical patterns']],
+    ['Mental ability', ['Coding and classification', 'Analogies', 'Logical and numerical patterns', 'Cubes and spatial reasoning']],
   ]],
   ['Basic Numeracy', [
     ...elementaryMaths[0][1].map(([chapter, leaves]): [string, readonly string[]] => [chapter,

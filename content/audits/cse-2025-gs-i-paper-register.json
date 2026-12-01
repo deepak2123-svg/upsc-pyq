@@ -1,7 +1,7 @@
 {
   "templateVersion": 1,
   "paperId": "cse-2025-gs-i",
-  "workflowState": "local-release-verified",
+  "workflowState": "live-verified",
   "sourceIdentity": {
     "exam": "CSE",
     "year": 2025,
@@ -1331,5 +1331,16 @@
     "passOne": "English question pages 3–43 checked in paper order with column OCR and comparison draft.",
     "passTwo": "Checked the source images in reverse order, including the bottom continuations, exact options and punctuation inside coded items.",
     "classification": "Existing reviewed primary placements reused for 48 candidates. The other 52 primary placements and their justified additional placements were reviewed against the established registry."
+  },
+  "productionVerification": {
+    "verifiedAt": "2026-12-01",
+    "commit": "21a10fd33770b0f7fe78a8a465830cac8113eae1",
+    "deployment": "https://vercel.com/deepakkarnal321-1406s-projects/upscpuraan/CG4HzMgMA3jFL6Arun4CamSM8xoz",
+    "paperUrl": "https://upscpuraan.vercel.app/papers/cse-2025-gs-i",
+    "verifiedInventory": 100,
+    "verifiedGradingCases": 400,
+    "verifiedHistoricalExclusions": 3,
+    "browserScenariosPassed": 6,
+    "keySha256": "38ff7113344aadc2b2e4391f6a46309dea539a2cfe65cd9a2b5a27fc01f430e2"
   }
 }

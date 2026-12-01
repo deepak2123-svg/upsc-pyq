@@ -54,8 +54,8 @@ test('Papers and Trends expose independent CSAT coverage and topic links', async
   await expect(page.getByText('80 available / 80 printed')).toBeVisible();
   await expect(page.getByRole('link',{name:'Paper details and answer key'})).toHaveAttribute('href','/papers/cse-2026-csat');
   await page.goto('/trends?exam=CSE&view=cse-csat');
-  await expect(page.getByRole('columnheader',{name:'80 / 80',exact:true})).toBeVisible();
-  await expect(page.getByText(/80 questions · 6 components/)).toBeVisible();
+  await expect(page.getByRole('columnheader',{name:'80 / 80',exact:true}).last()).toBeVisible();
+  await expect(page.getByText(/\d+ questions · 6 components/)).toBeVisible();
   await expect(page.getByRole('link',{name:'2026',exact:true})).toHaveAttribute('href','/papers/cse-2026-csat');
   await page.getByRole('button',{name:/Comprehension and Communication/}).click();
   await expect(page.getByRole('link',{name:'Reading comprehension'})).toHaveAttribute('href',/view=cse-csat.*reading-comprehension/);

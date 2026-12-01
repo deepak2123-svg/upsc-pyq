@@ -62,7 +62,7 @@ test('paper snapshots expose no answers, retain context, and distinguish CSAT fr
 
   const inventory = await (await send('/api/pyqs/inventory?preparationExam=CSE')).json();
   const csat = inventory.nodes.filter(node=>node.subjectId==='subject:csat' && node.kind==='subtopic');
-  assert.deepEqual(csat.flatMap(node=>node.questionIdsByExam.CSE).sort(),[...ids].sort());
+  assert.deepEqual(csat.flatMap(node=>node.questionIdsByExam.CSE).filter(id=>id.startsWith('cse-2026-csat-')).sort(),[...ids].sort());
   for (const placement of placements) {
     assert.ok(csat.find(node=>node.id===placement.subtopicId)?.questionIdsByExam.CSE.includes(placement.questionId));
   }

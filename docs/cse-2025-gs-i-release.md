@@ -20,3 +20,7 @@ All GS placements use existing syllabus leaves. The nine structured tables prese
 ## Local release verification
 
 The production build passed with all 314 automated tests. The tests checked all 400 scoring outcomes, answer-free practice, canonical and duplicate IDs, syllabus placement, and the historical Q62 exclusion. Six Chromium scenarios passed for the released 2025 and 2026 papers. Each of the 15 exported PDF pages was visually checked, and all 100 question numbers, 400 option markers and 100 final-key entries were verified.
+
+## Production verification
+
+Commit 21a10fd33770b0f7fe78a8a465830cac8113eae1 received Vercel success via GitHub on 1 December 2026. Live API verification covered 100 placements, all 400 grading results, the final key hash, and three expected historical exclusions. All six Chromium scenarios passed across the production run and the retry. The initial 2025 PDF check timed out during rollout and passed on the subsequent run. [Live CSE Prelims 2025 GS Paper I](https://upscpuraan.vercel.app/papers/cse-2025-gs-i)
