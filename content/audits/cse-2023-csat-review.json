@@ -1,0 +1,2828 @@
+{
+  "paperId": "cse-2023-csat",
+  "sourceRegister": "content/audits/cse-2023-csat-paper-register.json",
+  "reviewSignoff": "content/audits/cse-2023-csat-source-signoff.json",
+  "expected": 80,
+  "reusedSourceOccurrences": 0,
+  "newSourceOccurrences": 80,
+  "eligible": 80,
+  "withdrawn": [],
+  "unresolved": [],
+  "questionSlots": [
+    {
+      "printedQuestionNumber": 1,
+      "canonicalQuestionId": "cse-2023-csat-1",
+      "sourcePages": [
+        3
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "f897ae13a687eb93e444354bf6d3c0ec13f43ac7acc412dac43e4d4ae3a123cb",
+        "optionsHash": "65a3c164ebe6e15cdac6396a0575742ef992499cd56a2b8fcfe5783110219aa1",
+        "sharedContextId": "cse-2023-csat-passage-1"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:conclusions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Conclusions",
+        "rationale": "The item asks the candidate to choose a practical water-allocation measure supported by the passage.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "A national, pragmatic, legal and policy framework for water allocation should be made."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 2,
+      "canonicalQuestionId": "cse-2023-csat-2",
+      "sourcePages": [
+        3
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "84e3f91ccba68b5c5d08825dfb590ba7dab9b09e98dd1ea9dd5f9ed04328ed72",
+        "optionsHash": "cce178fb3db0ed23b49c138d4c955184c4b8ca285ecc43fd185b799e76e085a1",
+        "sharedContextId": "cse-2023-csat-passage-2"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to infer how health and nutrition affect the productivity implied by the passage.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "For rapid economic growth as envisaged by us, attention should be paid to health and nutrition of the people."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 3,
+      "canonicalQuestionId": "cse-2023-csat-3",
+      "sourcePages": [
+        3,
+        5
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "05754cfb553b1499f6c930308787bf55e2f63ae8e0e7bca66ea715297cfaad23",
+        "optionsHash": "d7751bdbf02bcbac056bbcf4791f86121ee690c039a9b48dc36676a2b860fa93",
+        "sharedContextId": "cse-2023-csat-passage-3"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Central idea",
+        "rationale": "The item asks the candidate to identify the author's central point about farmers' perceptions and adaptation.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "Risk perceptions of farmers are important for motivating them for taking adaptation decisions."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 4,
+      "canonicalQuestionId": "cse-2023-csat-4",
+      "sourcePages": [
+        5
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "b371b50ae3e5f91a30b1a8f5cbbfbed02ab5bb0eba40dfb66dcd373190f880ee",
+        "optionsHash": "f1e019a7c99d886551746d7981ba3dd5ee4bec81949916d24ad34333c412dfb0",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Counting and arrangements",
+        "rationale": "The item asks the candidate to calculate the worst-case number of draws before a red pair is guaranteed.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "45"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 5,
+      "canonicalQuestionId": "cse-2023-csat-5",
+      "sourcePages": [
+        5
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "5bafd7d95d8783d61f1f834bfdc463e4507fc70d8498eadebb3df3f27f882f5c",
+        "optionsHash": "863318353f06e90907486281d1a10ed0f5f9d36f56138a67d2f30647afac565e",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Counting and arrangements",
+        "rationale": "The item asks the candidate to count scoring combinations when ordering the shots does not matter.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "19"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 6,
+      "canonicalQuestionId": "cse-2023-csat-6",
+      "sourcePages": [
+        5
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "734add35464663cc54d1e8163b0a59c4f2267cff547238080352b61d2621eae7",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Counting and arrangements",
+        "rationale": "The item asks the candidate to evaluate arrangements of letters in envelopes with a specified number of correct matches.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "2 only"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 7,
+      "canonicalQuestionId": "cse-2023-csat-7",
+      "sourcePages": [
+        7
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "5c33de53dbf01433f1358c77079c161c78fe7951cb5cf4676758870396529944",
+        "optionsHash": "5f6a2050765718e46991dea8135bce6b0429935d75d451e6a903751398f924d9",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:divisibility",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Divisibility",
+        "rationale": "The item asks the candidate to find the remainder of a product modulo 100.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "0"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 8,
+      "canonicalQuestionId": "cse-2023-csat-8",
+      "sourcePages": [
+        7
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "8c50a4cfa71c9e7f604d300c27cd175572df9d5072189c2799c84e917eaf55b5",
+        "optionsHash": "85bb25846e017cd4e1d6263f60a8e42a662999c2d0af11013c9c07da8cc7bdd1",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:powers-roots-and-logarithms",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Powers, roots and logarithms",
+        "rationale": "The item asks the candidate to find the units digit of a power from its repeating last-digit cycle.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "2"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 9,
+      "canonicalQuestionId": "cse-2023-csat-9",
+      "sourcePages": [
+        7
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "abb06ad5756e9979f214fa6d4528daef6f04fb62d4c8077b7565f0275a16dfb0",
+        "optionsHash": "d12cacbf66377987a17fe329904f4eb63e690a29a50782b04e200a939fd47d9a",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:integers-and-fractions",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Integers and fractions",
+        "rationale": "The item asks the candidate to relate the sum of digits to carries in an addition of two three-digit numbers.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "31"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 10,
+      "canonicalQuestionId": "cse-2023-csat-10",
+      "sourcePages": [
+        7
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "f1da4afe5805b4172d4c849785c398b257215081564fa912cb9c514efd14bf5c",
+        "optionsHash": "7bf986519a13eb99332e6dfa9f7a5c44c580b57662e6adc2545359eed2c28959",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:integers-and-fractions",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Integers and fractions",
+        "rationale": "The item asks the candidate to use place-value constraints to minimize the ratio of a number to its digit sum.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "8"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 11,
+      "canonicalQuestionId": "cse-2023-csat-11",
+      "sourcePages": [
+        7
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "1dcecb32f4f9c3c6b8bbb2a094ce6929b31124541931eb5e6dfdb71b4f4a699f",
+        "optionsHash": "850da7a189c32686bd1c8f6be66af06a3f67cefdad47f28e880112eed4643371",
+        "sharedContextId": "cse-2023-csat-passage-11"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Central idea",
+        "rationale": "The item asks the candidate to identify the author's central argument about delaying action on emissions.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "Waiting to deal with carbon emissions until technology improves is not a wise strategy."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 12,
+      "canonicalQuestionId": "cse-2023-csat-12",
+      "sourcePages": [
+        7,
+        9
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "ed4ca7bec37a3b3a446c960a5dc72302ed1902d69b277b19f1e753265ec6f584",
+        "optionsHash": "2daea5ba839bce6514aafecfdbe0052d11e8125e5fbe9f7516487055ed09bf15",
+        "sharedContextId": "cse-2023-csat-passage-12"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to evaluate the assumption supported by the discussion of health choices and inertia.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "We are likely to spend more money on cure than prevention."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 13,
+      "canonicalQuestionId": "cse-2023-csat-13",
+      "sourcePages": [
+        7,
+        9
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "512d7ca31b076b7bd4dc68f0cdf93267250e7747853f9549fef273031ddd69f4",
+        "optionsHash": "e2e50da6e829e9011fc54957e3505fd1209c8c6b5f8476e9e3e513f4a2adfaca",
+        "sharedContextId": "cse-2023-csat-passage-13"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Central idea",
+        "rationale": "The item asks the candidate to identify the central message about food-based nutrition.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "We must place food-based nutrition at the centre of our policy debate."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 14,
+      "canonicalQuestionId": "cse-2023-csat-14",
+      "sourcePages": [
+        11
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "95e758ad14457eceef22c11df4c45025ddfc21e358867e72319e88cd03085456",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:integers-and-fractions",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Integers and fractions",
+        "rationale": "The item asks the candidate to determine how addition and subtraction change the parity of five integers.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "1 only"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 15,
+      "canonicalQuestionId": "cse-2023-csat-15",
+      "sourcePages": [
+        11
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "c5c36241b3dd8d1101fdfa953f5fec1610b14fcfecb55dbfffd85b3bbd5b17fc",
+        "optionsHash": "19fa372ca3edc0e07b71067249f2a94cea2ecdb45e70e44a8f2b6983c0fb872d",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:divisibility",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Divisibility",
+        "rationale": "The item asks the candidate to test parity and divisibility assertions for prime and composite integers.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "1, 2 and 3"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 16,
+      "canonicalQuestionId": "cse-2023-csat-16",
+      "sourcePages": [
+        11
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "c2494c54341ae8245b3e5500f8e3b03c5e7e573fbdcbda5e578157219b215c72",
+        "optionsHash": "36c2985623423b64aebde2e2b4091a697c209c83074282f3eb0dc96ccd508d8d",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:integers-and-fractions",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Integers and fractions",
+        "rationale": "The item asks the candidate to infer the digits in a multiplication from place value and repeated digits.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "18"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 17,
+      "canonicalQuestionId": "cse-2023-csat-17",
+      "sourcePages": [
+        11
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "22bb7523f8a11f49904173d5c927e6243ece5daf93b0d5514b6a1b629fb1cfd5",
+        "optionsHash": "c7c31849936fd4d31e3787a98626aa0a94c923b3864e0e4e0084f6837289121a",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:divisibility",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Divisibility",
+        "rationale": "The item asks the candidate to test common divisors of a six-digit number formed by repeating a three-digit block.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "7, 11 and 13"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 18,
+      "canonicalQuestionId": "cse-2023-csat-18",
+      "sourcePages": [
+        11
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "1ca0041a4f2d6216e1fcc6bfe7954abe72d34b4b686b3c8bd7639587c02cc904",
+        "optionsHash": "3497845b903c6f3abe7bdb1e6caab4a92922adc36b2e2bbe06c82db7039eaf67",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:general-mental-ability:mental-ability:cubes-and-spatial-reasoning",
+        "section": "General Mental Ability",
+        "chapter": "Mental ability",
+        "leaf": "Cubes and spatial reasoning",
+        "rationale": "The item asks the candidate to count the interior cubes in a three-dimensional block.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "27"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 19,
+      "canonicalQuestionId": "cse-2023-csat-19",
+      "sourcePages": [
+        11
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "e2f4b91950c12d600511703979093527e185107f9380636fc64f168d4a1f1043",
+        "optionsHash": "11e454ea43d1cdef8a0c7c3addd36f0ebc02faad1b2330391582517569897980",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Counting and arrangements",
+        "rationale": "The item asks the candidate to count digit permutations subject to parity restrictions on positions.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "36"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 20,
+      "canonicalQuestionId": "cse-2023-csat-20",
+      "sourcePages": [
+        11
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "5abbdd7df0f726161c0aba82ea9e62cc23fa6df8c271164fa6e47e643f123b63",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:applied-arithmetic:time-and-work",
+        "section": "Basic Numeracy",
+        "chapter": "Applied arithmetic",
+        "leaf": "Time and work",
+        "rationale": "The item asks the candidate to calculate completion time for a job performed by workers on a repeating schedule.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "1 only"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 21,
+      "canonicalQuestionId": "cse-2023-csat-21",
+      "sourcePages": [
+        13
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "bb018e5bc3a349bd7bbcda492c68a98590a813a886f3dbe68ece2fa7aeb40a0d",
+        "optionsHash": "382b6af15498cdb5a4f23acfc97525b8fd08b2461fcc6e14f9f64b919e313819",
+        "sharedContextId": "cse-2023-csat-passage-21"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to infer the passage's implication for pollution-control measures.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "Knee-jerk reactions cannot solve the problem of pollution but an evidence-based approach will be more effective."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 22,
+      "canonicalQuestionId": "cse-2023-csat-22",
+      "sourcePages": [
+        13
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "a31cbfa39f77dd7aa887084fe9d8117f16ae8236da2faec8983ea11bf6f09f54",
+        "optionsHash": "17625667ff7f50fc397be2da6b52054f48a4b4342eda16f8aea182638be3b23f",
+        "sharedContextId": "cse-2023-csat-passage-22"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to infer the effect of corporate governance on firms' credibility.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "Good corporate governance improves the credibility of the firms."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 23,
+      "canonicalQuestionId": "cse-2023-csat-23",
+      "sourcePages": [
+        13,
+        15
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "8429fd7a040f62796200aa7a0362c19002b8910f17ea5b946b91ae242652f006",
+        "optionsHash": "96dafc3198b3c202a64bc0e020deac51559223c4a2db5d0dbe9e80e831650a90",
+        "sharedContextId": "cse-2023-csat-passage-23"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to infer elephants' ecological role from the examples provided.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "Elephants are the keystone species and they benefit the biodiversity."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 24,
+      "canonicalQuestionId": "cse-2023-csat-24",
+      "sourcePages": [
+        15
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "4841aae5440b870b9cd41138f6b24a3889cbdabf4f7ee22e80c7bbb1c9619ee0",
+        "optionsHash": "3fa89fbc30fd625e67297ab9e043c5db234bf8d2e7c502c24973de776be39165",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:sequences-and-patterns",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Sequences and patterns",
+        "rationale": "The item asks the candidate to infer an operation rule from three instances and apply it to new numbers.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "6"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 25,
+      "canonicalQuestionId": "cse-2023-csat-25",
+      "sourcePages": [
+        15
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "a9632e4bec7ae9a6c98ce68151eb383b8a410c22ee38d0ea521b77e485262680",
+        "optionsHash": "b20b5674ecae25e61c5fdcfa78b39d8289a7168e686c734130bbfe32b2726e78",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:divisibility",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Divisibility",
+        "rationale": "The item asks the candidate to count positive divisors satisfying a linear divisibility condition.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "12"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 26,
+      "canonicalQuestionId": "cse-2023-csat-26",
+      "sourcePages": [
+        15
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "51a7b87ea850308077faae31985d1327890e5ebe911f1bf20ce315021df0bc95",
+        "optionsHash": "0154f282858fb16c239b18585175bd2c3b1b0100aa170e5fb7b8c03410970fae",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:integers-and-fractions",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Integers and fractions",
+        "rationale": "The item asks the candidate to maximize the product of two pair sums formed from distinct digits.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "225"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 27,
+      "canonicalQuestionId": "cse-2023-csat-27",
+      "sourcePages": [
+        15
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "e59c436196c00ce697f29383213a7a33014ba93806fda5ee0725a2e4aa1ca654",
+        "optionsHash": "3f96f9482ae1ee2a0744fa635890109470e3202b50409f403a8d8bb990a64527",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:divisibility",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Divisibility",
+        "rationale": "The item asks the candidate to use a remainder cycle for a number with repeated digits.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "11"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 28,
+      "canonicalQuestionId": "cse-2023-csat-28",
+      "sourcePages": [
+        15
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "64d11ffd25cb375caf7a2bfb1271ae89d2d19933b25055d0bb1a4b4b666d3bb4",
+        "optionsHash": "715fa833001fc195f69456a860e5794d3ca6b8501bb7f1834585b87a176b26a2",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:integers-and-fractions",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Integers and fractions",
+        "rationale": "The item asks the candidate to find a digit sum after multiplying a number made of repeated ones.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "81"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 29,
+      "canonicalQuestionId": "cse-2023-csat-29",
+      "sourcePages": [
+        15
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "8093c4789ccbaa21831392f17c568c6160fed1c099a088acdfeace9e3868f304",
+        "optionsHash": "2f92406d791d333b4e7bfcc1525a4830c63c788a8b4f32ddf1caa38f3ffd0644",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:integers-and-fractions",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Integers and fractions",
+        "rationale": "The item asks the candidate to use place-value counts to sum digits across an integer range.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "856"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 30,
+      "canonicalQuestionId": "cse-2023-csat-30",
+      "sourcePages": [
+        15
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "bba9b04be16cbe9517e79d157cacd238f214d480a4f903a342effa09993e72db",
+        "optionsHash": "33515c81816c3c80b0e0b6cb81734f09091a47700d7163f421afc8bb521d4531",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Counting and arrangements",
+        "rationale": "The item asks the candidate to count triples of vertices that can form distinct triangles.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "20"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 31,
+      "canonicalQuestionId": "cse-2023-csat-31",
+      "sourcePages": [
+        17
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "243a3f4b8f10db0f155b7ebc17cb908882487738bb356bb2119844ccc158e6c0",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "sharedContextId": "cse-2023-csat-passage-31"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to test two proposed assumptions about responsibility for processing municipal waste.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "Neither 1 nor 2"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 32,
+      "canonicalQuestionId": "cse-2023-csat-32",
+      "sourcePages": [
+        17
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "5c990de5d0b46382aeaea14b081badaf13553761d863f776dff1c9bab2d042f1",
+        "optionsHash": "138eb9323e478a2cd0b4c75ed81972820fb7577de6eb5cd23574d3a00e6853aa",
+        "sharedContextId": "cse-2023-csat-passage-31"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Central idea",
+        "rationale": "The item asks the candidate to identify the crux of the passage on waste segregation.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "Segregation of municipal solid waste is the first step in ensuring the success of waste-to-energy plants."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 33,
+      "canonicalQuestionId": "cse-2023-csat-33",
+      "sourcePages": [
+        17,
+        19
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "2677460f77027ca7c4466ade50fc4a1caa600f9430cbce0c204d5cddc4a60ed8",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "sharedContextId": "cse-2023-csat-passage-33"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to test assumptions about the safety and handling of organic farming inputs.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "2 only"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 34,
+      "canonicalQuestionId": "cse-2023-csat-34",
+      "sourcePages": [
+        17,
+        19
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "b5702c871eea0a6e256ceeda72b31de1175777babc5e7cdf0f6d4d2da066e656",
+        "optionsHash": "ee8f19cd9cf264ce62da21c084d82b5e6ba64c9990e2761ec68745f57730eccc",
+        "sharedContextId": "cse-2023-csat-passage-33"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:conclusions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Conclusions",
+        "rationale": "The item asks the candidate to select the practical conclusion supported by the discussion of organic farming.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "In India, farmers need to be guided and helped to make their organic farming sustainable."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 35,
+      "canonicalQuestionId": "cse-2023-csat-35",
+      "sourcePages": [
+        17,
+        19
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "888b825fac418c25a4b0d6f6c5cec147da00e23b8353ab5a8eb7d7b0778c9737",
+        "optionsHash": "39a8616b604e8bf78f8f5143865aae8e23a9e230f321b8380d9e96d1f58d6991",
+        "sharedContextId": "cse-2023-csat-passage-35"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to verify the assumptions that follow from the passage about crop diversity and nutritional security.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "2 and 3 only"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 36,
+      "canonicalQuestionId": "cse-2023-csat-36",
+      "sourcePages": [
+        21
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "c020a63e4e530a3f8fbe6ecdb9b9d74f3c187b8b4de75e43e33cfb387f552e0e",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Counting and arrangements",
+        "rationale": "The item asks the candidate to identify guaranteed outcomes by counting the most adverse selections across colour groups.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "Both 1 and 2"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 37,
+      "canonicalQuestionId": "cse-2023-csat-37",
+      "sourcePages": [
+        21
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "b960debdcd80ade76053f3eb3c397c51530b4e1c1f5b994778d9baec2ec30a87",
+        "optionsHash": "cb88cf75a498b744e9cb29059c00f9cbd94f0a4d249275860624da5377cff481",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:general-mental-ability:mental-ability:coding-and-classification",
+        "section": "General Mental Ability",
+        "chapter": "Mental ability",
+        "leaf": "Coding and classification",
+        "rationale": "The item asks the candidate to infer a letter-shift code and apply it to a new word.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "SODBHU"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 38,
+      "canonicalQuestionId": "cse-2023-csat-38",
+      "sourcePages": [
+        21
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "237e6b385d77f28f843465192aab6a37fefd6d3492da3b05a557ddb012fb2bfa",
+        "optionsHash": "54dae66e5cea5e6effc678e9bd5c7a072897409f099de7e01cec81a1a6a89d09",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:data-sufficiency",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Data sufficiency",
+        "rationale": "The item asks the candidate to decide how many age-comparison statements are needed to establish the oldest people.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "All five"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 39,
+      "canonicalQuestionId": "cse-2023-csat-39",
+      "sourcePages": [
+        21
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "211f36bce1be4e384d726890a9ae8a27fa0d901dadddaa98edee10fd013f8c89",
+        "optionsHash": "91301515e799cecb6fb97bfddc09f9a88cc1cd39c487f1568a45752373c8232c",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:data-sufficiency",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Data sufficiency",
+        "rationale": "The item asks the candidate to decide which given statements suffice to infer a family relationship.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "All four statements together are sufficient to answer the Question."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 40,
+      "canonicalQuestionId": "cse-2023-csat-40",
+      "sourcePages": [
+        21
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "316b3acdcc34af55e367e0c46b592f3c94dbd13b4a611a327891c598894e9f0d",
+        "optionsHash": "fc5f1a9c49c83d7225d2dd419a32756733101538f116f2617c74dcedb4f3fa02",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:divisibility",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Divisibility",
+        "rationale": "The item asks the candidate to identify the group that breaks the shared primality property.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "83, 89, 91, 97"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 41,
+      "canonicalQuestionId": "cse-2023-csat-41",
+      "sourcePages": [
+        23
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "fa927d295c94fdf74bd188ed774da97e14d3f525f40393ca6778b5889d6588f7",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "sharedContextId": "cse-2023-csat-passage-41"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to test assumptions about longer spring periods and bird populations.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "1 only"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 42,
+      "canonicalQuestionId": "cse-2023-csat-42",
+      "sourcePages": [
+        23
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "4673ec6e1f9f34d888490ec10cc5a2c27945f4a8abb861aa0ba5e0f2234bfd91",
+        "optionsHash": "967adbb28cbcf681591288f66b0e0f6d2bfc672e48bd6192b9e613cf98b2dd66",
+        "sharedContextId": "cse-2023-csat-passage-42"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Central idea",
+        "rationale": "The item asks the candidate to identify the central message about nitrogen-use efficiency.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "An enhanced efficiency of use of nitrogen is imperative for both food production and environment."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 43,
+      "canonicalQuestionId": "cse-2023-csat-43",
+      "sourcePages": [
+        23,
+        25
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "89ea7748e44b7ff3124ad926d17cf0829b014f64221e3d4f544f9e8487ca780d",
+        "optionsHash": "ab3ae7574d85a934624e2cd68ca4354d342cf1713548a2820c8bb75dd496c024",
+        "sharedContextId": "cse-2023-csat-passage-43"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Central idea",
+        "rationale": "The item asks the candidate to identify the author's main message about climate justice.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "Climate justice should be ingrained in detail in the rules of all the new climate compacts/agreements."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 44,
+      "canonicalQuestionId": "cse-2023-csat-44",
+      "sourcePages": [
+        25
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "06b309eb83d5ec4d00e1ef45a4d2362b7423593f2eccc65a1096cb946393b2a2",
+        "optionsHash": "0cd391b6f228a64178ea82a846acab09e3ee8810e513a5d6581164cf046c9173",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:commercial-arithmetic:simple-and-compound-interest",
+        "section": "Basic Numeracy",
+        "chapter": "Commercial arithmetic",
+        "leaf": "Simple and compound interest",
+        "rationale": "The item asks the candidate to compare compound interest rates with different compounding frequencies at equal maturity values.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "R < S"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 45,
+      "canonicalQuestionId": "cse-2023-csat-45",
+      "sourcePages": [
+        25
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "df658ce8dc8e9eba31d8198c2f46ace404b5d3f7b261b8ffd3d144b3edea9329",
+        "optionsHash": "2e7a9994d94d10b3fbb6e164e329b4975db18506605f0cc1583727823d66232a",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:divisibility",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Divisibility",
+        "rationale": "The item asks the candidate to count the natural divisors that produce a specified remainder.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "9"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 46,
+      "canonicalQuestionId": "cse-2023-csat-46",
+      "sourcePages": [
+        25
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "2cceb61d187b54551250dd4b24e212908dfb0b7916ed8e332bccce7bbd6a9c13",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:integers-and-fractions",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Integers and fractions",
+        "rationale": "The item asks the candidate to evaluate the possible digits in a sum of repeated-digit numbers with an ordering constraint.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "Both 1 and 2"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 47,
+      "canonicalQuestionId": "cse-2023-csat-47",
+      "sourcePages": [
+        27
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "178e529411bb2cb29c1ae1fccc38dd5af32d08595923352f90982875bd4cac12",
+        "optionsHash": "17ced12600a18a939d8178476aec3060a1dd00f8a4a2c74623dfd8395cc7ec4f",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Counting and arrangements",
+        "rationale": "The item asks the candidate to sum arrangements of digits under a place-value restriction.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "7998"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 48,
+      "canonicalQuestionId": "cse-2023-csat-48",
+      "sourcePages": [
+        27
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "5a6adfdca752e37e017d02a2887ee1508710311ecaca138f1c0ae3e2f1b64017",
+        "optionsHash": "ae7c10bc6b4492d0da65e8d02db9bf9bb13e6b605db37fa4f016b490853c5e08",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Counting and arrangements",
+        "rationale": "The item asks the candidate to count distinct consecutive selections around a circle.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "12"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 49,
+      "canonicalQuestionId": "cse-2023-csat-49",
+      "sourcePages": [
+        27
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "5769b06928eaaee827055500c690d36736d98e8254bbf2dd029dc1e0e2caf4d0",
+        "optionsHash": "e5783fbcc044d02b1fde94f269e124fcf0d35b883f4199ebab2097fbe219d94d",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:general-mental-ability:mental-ability:clocks-and-calendars",
+        "section": "General Mental Ability",
+        "chapter": "Mental ability",
+        "leaf": "Clocks and calendars",
+        "rationale": "The item asks the candidate to advance weekdays by reducing a very large day count modulo seven.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "Wednesday"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 50,
+      "canonicalQuestionId": "cse-2023-csat-50",
+      "sourcePages": [
+        27
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "8bab5996487a7edbe0851fe24a647662d5273158ee8dafb869d7a53566aaa693",
+        "optionsHash": "c3fe117c9e12ab86709ff081a1fab9ce1c8543a02eaacd112800d2352f67bb4a",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:hcf-and-lcm",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "HCF and LCM",
+        "rationale": "The item asks the candidate to find when three periodic signals next coincide using their full cycle lengths.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "4:10 p.m."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 51,
+      "canonicalQuestionId": "cse-2023-csat-51",
+      "sourcePages": [
+        27
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "71c42ea27f2a2821f902d26322c4f8ba75bc94c367fc66bf7e3e19d0ffe67084",
+        "optionsHash": "7c251628b8cf7a52803bd61b78d404a684e963d2ceb4b75e498cf13f10324071",
+        "sharedContextId": "cse-2023-csat-passage-51"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Central idea",
+        "rationale": "The item asks the candidate to identify the author's central recommendation for integrating food sources.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "Agroecosystems should be developed in addition to or along with conventional agriculture."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 52,
+      "canonicalQuestionId": "cse-2023-csat-52",
+      "sourcePages": [
+        27,
+        29
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "211d76d5e643b7f1337e2c1499d84782f416bd9647d1d6c999767a942b08791c",
+        "optionsHash": "d9303fb49d5091330cca940633c3264410f873e134f27ee736325448bf40d8a3",
+        "sharedContextId": "cse-2023-csat-passage-52"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:conclusions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Conclusions",
+        "rationale": "The item asks the candidate to infer a practical response to the environmental issue described in the passage.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "It is necessary to put proper effluent treatment protocols in place."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 53,
+      "canonicalQuestionId": "cse-2023-csat-53",
+      "sourcePages": [
+        27,
+        29
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "a1d619d1ca92f4384b9ac1f25c25ab52bb9ff2f6ba1c48940f8158d193e110ee",
+        "optionsHash": "d0a6e25e407e93d78c904cf158677007c3e6ad98d9e6864d68a2bee14d2d6609",
+        "sharedContextId": "cse-2023-csat-passage-53"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Central idea",
+        "rationale": "The item asks the candidate to identify the central claim about the role of foundational education.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "To become a global power, India needs to invest in universal quality education."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 54,
+      "canonicalQuestionId": "cse-2023-csat-54",
+      "sourcePages": [
+        31
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "b90dda7497d870096bf2f0abae3588e813f7c99bd78a6d6564afe80e4d0ef5fd",
+        "optionsHash": "e943b7ffa986adfdf050893f3682a0e2f61718a6b18f369d6b006c35ecf03a80",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:sequences-and-patterns",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Sequences and patterns",
+        "rationale": "The item asks the candidate to follow an increasing-step sequence around a circle until it returns to its start.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "15"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 55,
+      "canonicalQuestionId": "cse-2023-csat-55",
+      "sourcePages": [
+        31
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "fb9119e3cfb3444d8833cdb0524bf488f5534ebbf0b7f2dd456026204f9306cb",
+        "optionsHash": "c48383afafbad6fbe4aa45bb2c3ff83b3710fb77e0f2f311fffc9ee5edfabbd0",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:sequences-and-patterns",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Sequences and patterns",
+        "rationale": "The item asks the candidate to locate the middle term of a sequence with growing repeated-letter blocks.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "I"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 56,
+      "canonicalQuestionId": "cse-2023-csat-56",
+      "sourcePages": [
+        31
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "8245b916dacd01218ead68b1a90e872fc7a2baa7bf81ccd040f426c9cdfee6e7",
+        "optionsHash": "394c6309e2bca341a0fb377d55192c0512449f38bd5fa2bfbd6f3e0858fa5675",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:data-sufficiency",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Data sufficiency",
+        "rationale": "The item asks the candidate to determine whether sign and square comparisons resolve the order of two numbers.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "The Question cannot be answered even by using both the Statements together."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 57,
+      "canonicalQuestionId": "cse-2023-csat-57",
+      "sourcePages": [
+        31
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "03b704bd16ff8f2ab1ada58c9e723b829c8cc4d3106ba2d85c5a7d6286306733",
+        "optionsHash": "394c6309e2bca341a0fb377d55192c0512449f38bd5fa2bfbd6f3e0858fa5675",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:data-sufficiency",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Data sufficiency",
+        "rationale": "The item asks the candidate to determine which inequalities establish the comparison between two expressions.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "The Question can be answered by using both the Statements together, but cannot be answered using either Statement alone."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 58,
+      "canonicalQuestionId": "cse-2023-csat-58",
+      "sourcePages": [
+        31
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "a343b7880ac7f9ca0452b78e0caaaacdafc56b230640b73615d63cb88b8a87ae",
+        "optionsHash": "394c6309e2bca341a0fb377d55192c0512449f38bd5fa2bfbd6f3e0858fa5675",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:data-sufficiency",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Data sufficiency",
+        "rationale": "The item asks the candidate to determine which attendance information resolves the size of overlapping groups.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "The Question can be answered by using one of the Statements alone, but cannot be answered using the other Statement alone."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 59,
+      "canonicalQuestionId": "cse-2023-csat-59",
+      "sourcePages": [
+        33
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "5ed85be5f251b40c3e940001906c57952806d44d6c1d9f40bc64ce1bd87e67d8",
+        "optionsHash": "394c6309e2bca341a0fb377d55192c0512449f38bd5fa2bfbd6f3e0858fa5675",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:data-sufficiency",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Data sufficiency",
+        "rationale": "The item asks the candidate to judge whether divisibility and digit-sum statements determine a unique number.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "The Question cannot be answered even by using both the Statements together."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 60,
+      "canonicalQuestionId": "cse-2023-csat-60",
+      "sourcePages": [
+        33
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "a69b606a0447a1840be38110f4550d8576945dc3add01cab45266f469077f38a",
+        "optionsHash": "394c6309e2bca341a0fb377d55192c0512449f38bd5fa2bfbd6f3e0858fa5675",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:data-sufficiency",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Data sufficiency",
+        "rationale": "The item asks the candidate to determine whether either age condition establishes the youngest child's age.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "The Question can be answered by using either Statement alone."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 61,
+      "canonicalQuestionId": "cse-2023-csat-61",
+      "sourcePages": [
+        33
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "8f52f21df0802dc9ca2a8df1631e58a5e2d2a6e99853bcff3122ad93be2abeba",
+        "optionsHash": "cae680648b585e07a7af8c66a15ce6a9bb4244bc13de75fd9a57a9c358aefe6a",
+        "sharedContextId": "cse-2023-csat-passage-61"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to infer the passage's implication about the number of choices available.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "In our lives, having too few choices may not be a good thing, but having too many can be equally as difficult."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 62,
+      "canonicalQuestionId": "cse-2023-csat-62",
+      "sourcePages": [
+        33,
+        35
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "27b88e582711f09bef25a5e5a05c367483a8654b6f9e2523f10222f6e88d0cab",
+        "optionsHash": "19fa372ca3edc0e07b71067249f2a94cea2ecdb45e70e44a8f2b6983c0fb872d",
+        "sharedContextId": "cse-2023-csat-passage-62"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to identify approaches implied by the stated barriers to household financialization.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "1, 2 and 3"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 63,
+      "canonicalQuestionId": "cse-2023-csat-63",
+      "sourcePages": [
+        33,
+        35
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "b63359b18c30219069ea6233708424aad16bbe3dc75601e521693855241a6674",
+        "optionsHash": "5412848d7d041509171dcc74723f9992b4f67f8463cbbf38fa64a305fe0142ea",
+        "sharedContextId": "cse-2023-csat-passage-63"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to test proposed assumptions about patented medicines and public access.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "1 and 4"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 64,
+      "canonicalQuestionId": "cse-2023-csat-64",
+      "sourcePages": [
+        33,
+        37
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "dff40caa713be22831a370afd652359113a1d5699f5eb7c7d7bf2d352b7a2bb7",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "sharedContextId": "cse-2023-csat-passage-64"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to test assumptions about the connection between privacy and innovation.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "Both 1 and 2"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 65,
+      "canonicalQuestionId": "cse-2023-csat-65",
+      "sourcePages": [
+        37
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "b4bd56c34ae785701c2ca993c020d024c4d46dd1285ad120f1b2a4e6c7c4f04a",
+        "optionsHash": "e472267ca49ef6cca1ee066e1731f7d843b29c1221cff60d05c7f9797be114d3",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Counting and arrangements",
+        "rationale": "The item asks the candidate to count ways of distributing a fixed total marks deficit across four papers.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "35"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 66,
+      "canonicalQuestionId": "cse-2023-csat-66",
+      "sourcePages": [
+        37
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "72989d319ee54e83535804953df6d274b38032de1810704bdf95749768334164",
+        "optionsHash": "d495d0ad558e92c1d1b83114b16c778434cb6987e835e2c5e11c00d12fe9ec8c",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Counting and arrangements",
+        "rationale": "The item asks the candidate to count colourings of four ordered stripes with an adjacency restriction.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "24"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 67,
+      "canonicalQuestionId": "cse-2023-csat-67",
+      "sourcePages": [
+        37
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "44d6870852a45413acd58734a90ded7ecf20f01effca35357bd99c2309a29980",
+        "optionsHash": "2e7a9994d94d10b3fbb6e164e329b4975db18506605f0cc1583727823d66232a",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:measurement:area-and-tiling",
+        "section": "Basic Numeracy",
+        "chapter": "Measurement",
+        "leaf": "Area and tiling",
+        "rationale": "The item asks the candidate to find the maximum number of axis-aligned rectangular tiles that fit a fixed floor without overlap.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "9"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 68,
+      "canonicalQuestionId": "cse-2023-csat-68",
+      "sourcePages": [
+        37
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "8c9db7694658eac9995b72ee4bd0251239d1b809de406d60cf4f00fb1c2462b1",
+        "optionsHash": "c8138b3ec983331c69ecdc4ddd2c67403c2ab4cfd006e0a0cd4e365afaf220fa",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Counting and arrangements",
+        "rationale": "The item asks the candidate to count one-to-one task assignments under two restrictions.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "24"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 69,
+      "canonicalQuestionId": "cse-2023-csat-69",
+      "sourcePages": [
+        39
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "ffa4b039dcea64e678239d5fb6536dbf31e0f4c14f3a2f6d9b297676be46c731",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:integers-and-fractions",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Integers and fractions",
+        "rationale": "The item asks the candidate to compare positive and signed combinations of integer coin weights.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "Both 1 and 2"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 70,
+      "canonicalQuestionId": "cse-2023-csat-70",
+      "sourcePages": [
+        39
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "a3a06bc128673c6a3622cbfbb2afeca7c90d820271eb4f5e63bd8757417f76ed",
+        "optionsHash": "761c387fdf51dedd6e14e12f709a939f520f386e127a08f9abd86dda1bb1bbf3",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:deductive-reasoning:statements-and-conclusions",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Deductive reasoning",
+        "leaf": "Statements and conclusions",
+        "rationale": "The item asks the candidate to translate coded inequalities and evaluate two conclusions.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "Only Conclusion-2 follows from the Statement."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 71,
+      "canonicalQuestionId": "cse-2023-csat-71",
+      "sourcePages": [
+        39
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "89bd8efab3ee84796633fc34c5a835b79c0b81de89aa4515034401456a4eab9f",
+        "optionsHash": "3f289ac75bf524d15f9eddc04a08224a3694d37fb1b384aad692d3f4635dbe6d",
+        "sharedContextId": "cse-2023-csat-passage-71"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Central idea",
+        "rationale": "The item asks the candidate to identify the author's main point about education and the reported unemployment rate.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "Unemployment must be seen as a function of rising education and aspirations of young Indians."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 72,
+      "canonicalQuestionId": "cse-2023-csat-72",
+      "sourcePages": [
+        39,
+        41
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "aa511d6cca0affd813f1fe9e8aa794cfc5607414413061b7882bfc909f5c760f",
+        "optionsHash": "b448321c37894b4e4b2a29322d98456c733e829dc1a7d588693dbd68133f1ef0",
+        "sharedContextId": "cse-2023-csat-passage-72"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:conclusions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Conclusions",
+        "rationale": "The item asks the candidate to select a practical conclusion from the argument about philosophy, science and government.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "It is not desirable to have Governments managed by empirical statesmen unless well mixed with others who are grounded in learning and reflect wisdom."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 73,
+      "canonicalQuestionId": "cse-2023-csat-73",
+      "sourcePages": [
+        39,
+        41
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "ba395c4b4c317043e7b1a8c20814f3c9573748ee212b5fae9feefbfab5672599",
+        "optionsHash": "aeec9965f16e2b39215e1df980eb2ed83335c8b8964245174c40c6c36bc1b105",
+        "sharedContextId": "cse-2023-csat-passage-73"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Central idea",
+        "rationale": "The item asks the candidate to identify the central goal of the state described in the passage.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "Liberty"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 74,
+      "canonicalQuestionId": "cse-2023-csat-74",
+      "sourcePages": [
+        41
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "936ffb0b3c3a0b99bd155ed7db4413856252645a56c3793ed13c37a396ce5661",
+        "optionsHash": "5f6a2050765718e46991dea8135bce6b0429935d75d451e6a903751398f924d9",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:divisibility",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Divisibility",
+        "rationale": "The item asks the candidate to use modular powers to find a remainder.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "4"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 75,
+      "canonicalQuestionId": "cse-2023-csat-75",
+      "sourcePages": [
+        41
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "ca4fd7ab06c9024e2d8f1f74b260061ad120d0f98c9bfb013f80ffa1796dc8bd",
+        "optionsHash": "355653fbcd3b25d035212d055e543f9b673e0d0f410cd23361bfb51751fb3a79",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:sequences-and-patterns",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Sequences and patterns",
+        "rationale": "The item asks the candidate to infer the repeating letter pattern to fill blanks.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "DDCA"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 76,
+      "canonicalQuestionId": "cse-2023-csat-76",
+      "sourcePages": [
+        43
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "1ff5a1445bbfde00c48551da356143b8def3b2920df9f550d11feddc3a5ce72e",
+        "optionsHash": "2e7a9994d94d10b3fbb6e164e329b4975db18506605f0cc1583727823d66232a",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:integers-and-fractions",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Integers and fractions",
+        "rationale": "The item asks the candidate to reconstruct digits in connected multiplication and addition statements.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "6"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 77,
+      "canonicalQuestionId": "cse-2023-csat-77",
+      "sourcePages": [
+        43
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "72a3120869603a38476ed482346a154decdd07e2ff7afb4446f8db1cd443c53c",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:deductive-reasoning:statements-and-conclusions",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Deductive reasoning",
+        "leaf": "Statements and conclusions",
+        "rationale": "The item asks the candidate to test conclusions from explicitly true and false selection statements.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "Neither 1 nor 2"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 78,
+      "canonicalQuestionId": "cse-2023-csat-78",
+      "sourcePages": [
+        43
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "f2dae548f6ed878029f9e8dea1ff61dd79d4c094a70870181f1b654210d755e7",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:deductive-reasoning:statements-and-conclusions",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Deductive reasoning",
+        "leaf": "Statements and conclusions",
+        "rationale": "The item asks the candidate to deduce valid consequences from conditional propositions.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "1 only"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 79,
+      "canonicalQuestionId": "cse-2023-csat-79",
+      "sourcePages": [
+        43
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "fbb5941ba423fb9cae3e5f07fb2bd8d1e7ca9ed280387af92080289aec34c049",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:general-mental-ability:mental-ability:cubes-and-spatial-reasoning",
+        "section": "General Mental Ability",
+        "chapter": "Mental ability",
+        "leaf": "Cubes and spatial reasoning",
+        "rationale": "The item asks the candidate to count unpainted cubes and cubes with specified painted faces.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "1 only"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 80,
+      "canonicalQuestionId": "cse-2023-csat-80",
+      "sourcePages": [
+        43
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "62b4de93eb13418b3268b04d8aa8c4fd95384ff351aaa28f09c1e4c6cc82b2d8",
+        "optionsHash": "83e4db05a2b2f7e4f6083d708f4b30d6911f77737e6fdceb19bc41ed0fd597f7",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:general-mental-ability:mental-ability:coding-and-classification",
+        "section": "General Mental Ability",
+        "chapter": "Mental ability",
+        "leaf": "Coding and classification",
+        "rationale": "The item asks the candidate to reorder letters alphabetically and identify positions that remain fixed.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "Two"
+        ]
+      }
+    }
+  ]
+}
