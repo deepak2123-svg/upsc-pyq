@@ -1,0 +1,2834 @@
+{
+  "paperId": "cse-2020-csat",
+  "sourceRegister": "content/audits/cse-2020-csat-paper-register.json",
+  "reviewSignoff": "content/audits/cse-2020-csat-source-signoff.json",
+  "expected": 80,
+  "reusedSourceOccurrences": 0,
+  "newSourceOccurrences": 80,
+  "eligible": 80,
+  "withdrawn": [],
+  "unresolved": [],
+  "questionSlots": [
+    {
+      "printedQuestionNumber": 1,
+      "canonicalQuestionId": "cse-2020-csat-1",
+      "sourcePages": [
+        3
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "9b36411ca03aa1cebd3eea9119ba83adeebe34f8f7d6d96ba056be208fcc6635",
+        "optionsHash": "2e689320bd9605ca84d40ee5a2e0a09dc89a6f6de97c245ed04512495bddbd18",
+        "sharedContextId": "cse-2020-csat-passage-1"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to infer which kind of spending addresses the remaining jobs gap described in the passage.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "Increased social sector spending is imperative for large-scale job creation."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 2,
+      "canonicalQuestionId": "cse-2020-csat-2",
+      "sourcePages": [
+        3
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "f378434dc63bf5faebf8395b7edeef5f4635cfcd85ee2f5a93da0db4b98103cc",
+        "optionsHash": "3c3f49d71c6d29c0601fd4eba89305eab9871859a2cc97923dc0b6285510c0cd",
+        "sharedContextId": "cse-2020-csat-passage-2"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to evaluate assumptions about the state's responsibility for digital privacy.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "1 and 2"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 3,
+      "canonicalQuestionId": "cse-2020-csat-3",
+      "sourcePages": [
+        3,
+        5
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "20ebfdbd381e5ea34f453f1213f8b7448b7fba5184de33b86e4bfaf7c47ad968",
+        "optionsHash": "b74269c3e41fcdd86fe3bcbc427c579149dcc7f6d76685669f09aba5c089140d",
+        "sharedContextId": "cse-2020-csat-passage-3"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to infer how the passage views wetlands in relation to engineered water systems.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "Wetlands need to be reinforced as more than just open sources of water."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 4,
+      "canonicalQuestionId": "cse-2020-csat-4",
+      "sourcePages": [
+        3,
+        5
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "19b7c905d538f1cb904276f9b2358b2c6c207c78297ce774bf26e5c95f57da2f",
+        "optionsHash": "06a7eb37ac97963708615fba31e1a6729d27371e137d8d53d170bcb01bb1ebd4",
+        "sharedContextId": "cse-2020-csat-passage-4"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:conclusions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Conclusions",
+        "rationale": "The item asks the candidate to derive the investment practice implied by the passage's discussion of risk.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "Distribute your wealth across different kinds of assets so that your risks would be minimized."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 5,
+      "canonicalQuestionId": "cse-2020-csat-5",
+      "sourcePages": [
+        3,
+        7
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "7efd06fb83973a780e0f712b4ce84f8723319c46789e48939c686f14f13b2cf8",
+        "optionsHash": "ad87462b3d3621e2d9d1e029ac392c41589231a89176ea814ecd751cf38ea860",
+        "sharedContextId": "cse-2020-csat-passage-5"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to identify the assumptions supported by the passage about biotechnology regulation.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "1 and 3 only"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 6,
+      "canonicalQuestionId": "cse-2020-csat-6",
+      "sourcePages": [
+        3,
+        7
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "132cb701ceed98912f300b810257bcb82e839302c756fe4be7907c1956883244",
+        "optionsHash": "0bce54b82c1196291a136827091d4720d2832db35c3b63283b1e0615f6116f05",
+        "sharedContextId": "cse-2020-csat-passage-5"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Central idea",
+        "rationale": "The item asks the candidate to identify the central argument about the breadth of biotechnology's role.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "Biotechnology’s role is not confined to the current priorities of developing GM crops."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 7,
+      "canonicalQuestionId": "cse-2020-csat-7",
+      "sourcePages": [
+        7
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "7af2787ce6a15bacdffdbf7d50a33566350f817048f4f490378e5493685dccdf",
+        "optionsHash": "afcc924778bd3419e69c03278f7e71381512370f346efe489d93592632006644",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:divisibility",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Divisibility",
+        "rationale": "The item asks the candidate to count the factors that produce terminal zeroes in a product.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "10"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 8,
+      "canonicalQuestionId": "cse-2020-csat-8",
+      "sourcePages": [
+        7
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "25a4536d5532749a290b0906d541b6aa5026e70b90e242b50ae2dc66ce5d23b9",
+        "optionsHash": "c939490bd5294fed60064accb83e6bb6677a73b8ac2f7e6a68612f06e458ddc1",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:divisibility",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Divisibility",
+        "rationale": "The item asks the candidate to test the divisibility of the sum of three cyclic permutations.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "9"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 9,
+      "canonicalQuestionId": "cse-2020-csat-9",
+      "sourcePages": [
+        7
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "f5487b871e6119458b9f5192296a5e1ba8a724e71daa5114499f538039c968bf",
+        "optionsHash": "f9449738137b00f175dec406b17d0baa64868a8fa67ebd68c18c3992cd55b200",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:expressions-and-equations:simultaneous-equations-and-inequalities",
+        "section": "Basic Numeracy",
+        "chapter": "Expressions and equations",
+        "leaf": "Simultaneous equations and inequalities",
+        "rationale": "The item asks the candidate to order the four numbers from their equal shifted values.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "r"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 10,
+      "canonicalQuestionId": "cse-2020-csat-10",
+      "sourcePages": [
+        7
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "14bafc2778cb73d4cebe7c199c8b5c42db3d71ea67735eb16ee2233e26f5f71f",
+        "optionsHash": "c1d83a093544232ccaae4ac430d2bc77c91af7ecddf58f33ea6ecf2a05a1600e",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:divisibility",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Divisibility",
+        "rationale": "The item asks the candidate to use the digit sum to test whether any permutation can be prime.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "Zero"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 11,
+      "canonicalQuestionId": "cse-2020-csat-11",
+      "sourcePages": [
+        9
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "58c4c28ab01d7742bc8576fdabc1d562256aa1f1b6bd73a87886461637cfa329",
+        "optionsHash": "272c5e395973f4ec34fb3a3bd38b0f7bd8e530495206ad7417f28e165eb1a1d6",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:integers-and-fractions",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Integers and fractions",
+        "rationale": "The item asks the candidate to use place value to recover a digit used throughout an addition.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "3"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 12,
+      "canonicalQuestionId": "cse-2020-csat-12",
+      "sourcePages": [
+        9
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "183517cf221ac3d86dcf08483b790bd81e9d4b84ea756d76577ac3618b7061f7",
+        "optionsHash": "9d44a91b4b34a6f0bdabe910d629e06b18c5a39691a94b1d96633be6822b9a51",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:hcf-and-lcm",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "HCF and LCM",
+        "rationale": "The item asks the candidate to find the smallest common increment obtainable from two fractional lengths.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "0·25 foot"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 13,
+      "canonicalQuestionId": "cse-2020-csat-13",
+      "sourcePages": [
+        9
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "15d1a27ae020219e05542460397090ab6726161c80ddbeeefc904425bb620ff8",
+        "optionsHash": "c878afeae735d4cfa225f3df6d8d6edd2a8bbedf59fd2440b651ad2fbc46895f",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:sequences-and-patterns",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Sequences and patterns",
+        "rationale": "The item asks the candidate to infer the transformation linking successive terms to prime numbers.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "38"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 14,
+      "canonicalQuestionId": "cse-2020-csat-14",
+      "sourcePages": [
+        9
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "6e955993ad65c7ea299177833e961e8bfcfa4009d8f386785ebb3e8f6b1f6cd1",
+        "optionsHash": "f1cb34d94ea087777c835952edf36a64f75a91e2e7703fdfb3d2a09985721082",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:expressions-and-equations:simultaneous-equations-and-inequalities",
+        "section": "Basic Numeracy",
+        "chapter": "Expressions and equations",
+        "leaf": "Simultaneous equations and inequalities",
+        "rationale": "The item asks the candidate to use consecutive leaf numbers and the page-number sum to find the missing pair.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "7, 8"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 15,
+      "canonicalQuestionId": "cse-2020-csat-15",
+      "sourcePages": [
+        9
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "798c10c3ec12503a558c4ada83b66148a8955379e4bba561f4e40cfd29d78680",
+        "optionsHash": "3b083851edd16f5b04a4999eee0dd1ec6c76cc5b74d5944a5b35e5535f93e34f",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:sequences-and-patterns",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Sequences and patterns",
+        "rationale": "The item asks the candidate to complete the repeating letter blocks in an arrangement.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "a, c, c, e"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 16,
+      "canonicalQuestionId": "cse-2020-csat-16",
+      "sourcePages": [
+        9
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "366131f0e45ffbc5721cb9b430f80c4a8ea2dcc8c11b6f71dd84a6bdfe3631cb",
+        "optionsHash": "8bd90d3e4bd3614fbb7484b2e7dc20f4d9affd2164763f42f8cf7c8df6cebfc6",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:integers-and-fractions",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Integers and fractions",
+        "rationale": "The item asks the candidate to apply column arithmetic and distinct-digit constraints.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "3"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 17,
+      "canonicalQuestionId": "cse-2020-csat-17",
+      "sourcePages": [
+        11
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "893b9400bc17ff190a48bc4dffda1e431e8a373aa4946c858ed0c2d8fd71208d",
+        "optionsHash": "b9dd9864049e4d12e87681788776cfe316ee89d49a902439b0219b933659aa07",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:data-sufficiency",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Data sufficiency",
+        "rationale": "The item asks the candidate to test whether upper and lower per-page limits establish the figure count.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "S1 and S2 together are not sufficient to answer the Question."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 18,
+      "canonicalQuestionId": "cse-2020-csat-18",
+      "sourcePages": [
+        11
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "474e6ed5e38576aad8f1d0a90b7ead3cbffe77cd7b23b2276419adb0ea2f5415",
+        "optionsHash": "d83758e541c04c9d5ac062510d2e2454281545764109f2354c0c25ffa4f9c8c8",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:data-interpretation:interpreting-data:tables",
+        "section": "Data Interpretation",
+        "chapter": "Interpreting data",
+        "leaf": "Tables",
+        "rationale": "The item asks the candidate to infer group weights from the English column and transfer them to the Hindi column.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "7·8"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 19,
+      "canonicalQuestionId": "cse-2020-csat-19",
+      "sourcePages": [
+        11
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "d16270b7f1c1ea702bd5544cfb3a18ffe8e26ef160ab652ba36ad8134f02d898",
+        "optionsHash": "fb76572ace66f648ce91c9c9fed2f726cb69231658df92be86fc84037051efb6",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:directions-and-relations",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Directions and relations",
+        "rationale": "The item asks the candidate to infer family relationships from the two generations and marital constraints.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "R is S’s wife."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 20,
+      "canonicalQuestionId": "cse-2020-csat-20",
+      "sourcePages": [
+        11
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "5e99ef078044b30a17d2370d4eab3a1817ff432cd257d06cceff39b3e7ea81b8",
+        "optionsHash": "85fa881ad8c57a77b65df96118e883defb69345e7f5dac7fd77bb180077f4819",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:general-mental-ability:mental-ability:clocks-and-calendars",
+        "section": "General Mental Ability",
+        "chapter": "Mental ability",
+        "leaf": "Clocks and calendars",
+        "rationale": "The item asks the candidate to use weekday offsets in leap and ordinary years to test the alternatives.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "12th July is a Sunday if the year is a leap year."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 21,
+      "canonicalQuestionId": "cse-2020-csat-21",
+      "sourcePages": [
+        13
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "9ca2234a9679726e05cd110754fa1779bbee55584ac95d2d5c907dcd7d793915",
+        "optionsHash": "541a8e3993dd293235f16fa79c3c9bf26b02ca9e65117d47d9abcc9c14064dad",
+        "sharedContextId": "cse-2020-csat-passage-21"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to evaluate assumptions about foreign private investment and public spending.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "1, 3 and 5"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 22,
+      "canonicalQuestionId": "cse-2020-csat-22",
+      "sourcePages": [
+        13,
+        15
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "968f140e482713fbc5e48fd41cc6bbe3d7ec26a28043a92caeb58b019f864ec2",
+        "optionsHash": "e710856923a8686b5032def06b5de9de0ad1c88bba011bf07eb55c35177ac571",
+        "sharedContextId": "cse-2020-csat-passage-22"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:conclusions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Conclusions",
+        "rationale": "The item asks the candidate to identify the proposed water-management responses implied by the passage.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "1 and 2"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 23,
+      "canonicalQuestionId": "cse-2020-csat-23",
+      "sourcePages": [
+        13,
+        15
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "1e61ec94a4ad9f54285320abd2f587e6d2e56e092239de811a26682f56793598",
+        "optionsHash": "0235ceaed033bd62bfb3eced8b444d881c46a0087cfaaef5e5b5cf02662b8149",
+        "sharedContextId": "cse-2020-csat-passage-23"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to identify the supported connection between economic freedom and human capital.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "3 only"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 24,
+      "canonicalQuestionId": "cse-2020-csat-24",
+      "sourcePages": [
+        13,
+        15,
+        17
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "b1ccd5c074b24e71d231b60befbe827e568f4d4ec5e5e2944ce3fb877b34a32b",
+        "optionsHash": "9521a3998188154a66302fde641a175c8b0cbfd4cc2c150bba409e9a8fb02064",
+        "sharedContextId": "cse-2020-csat-passage-24"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Central idea",
+        "rationale": "The item asks the candidate to identify the central claim about financing urban water services.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "Urban local bodies must recover costs through user charges."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 25,
+      "canonicalQuestionId": "cse-2020-csat-25",
+      "sourcePages": [
+        13,
+        15,
+        17
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "b3cbcd5f8f8d3206010e31f4f45c5c6bd760286333f8be6b791ef3aa3d0ce6e5",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "sharedContextId": "cse-2020-csat-passage-24"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to evaluate what the financing argument assumes about sustainable water delivery.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "2 only"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 26,
+      "canonicalQuestionId": "cse-2020-csat-26",
+      "sourcePages": [
+        13,
+        17
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "960fcdb1adf5c2bb8b05b85049a05331c7999a8f3d7cb8cec8818f27ad8125c6",
+        "optionsHash": "270549841d41c787809270312b482a72623247f7953ac2e0cbf1655c2c8270ad",
+        "sharedContextId": "cse-2020-csat-passage-26"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to identify assumptions supported by the account of farm investment and poverty reduction.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "2 and 3"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 27,
+      "canonicalQuestionId": "cse-2020-csat-27",
+      "sourcePages": [
+        13,
+        17,
+        19
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "7189c3de269aacf686314cdccca98af46d6d8d7386245451027e3577b4e9288d",
+        "optionsHash": "ca83b21f17ed537575b14911f51977a0df59449accd607bf9922571b73127aa8",
+        "sharedContextId": "cse-2020-csat-passage-26"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Central idea",
+        "rationale": "The item asks the candidate to identify the main message of the passage about inclusive agricultural growth.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "Inclusive agricultural growth is key to reduce poverty in the near future."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 28,
+      "canonicalQuestionId": "cse-2020-csat-28",
+      "sourcePages": [
+        19
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "0da30f2d57939068f19a351ea2488fdedced51425fa90d35d4288c1342e1747b",
+        "optionsHash": "2703549c48173b06b51deb88a7f9cc3438d9d97db0af0455e83be868cb396af9",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:data-sufficiency",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Data sufficiency",
+        "rationale": "The item asks the candidate to test whether two ordering statements establish the largest value.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "S1 and S2 together are sufficient to answer the Question, but neither S1 alone nor S2 alone is sufficient to answer the Question."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 29,
+      "canonicalQuestionId": "cse-2020-csat-29",
+      "sourcePages": [
+        19
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "9d789e1a774bc429acec1e72ebe82aa9575d607eccf2be2ae39f9e1c44fc5f76",
+        "optionsHash": "2703549c48173b06b51deb88a7f9cc3438d9d97db0af0455e83be868cb396af9",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:data-sufficiency",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Data sufficiency",
+        "rationale": "The item asks the candidate to test whether the two clues isolate a unique number in the given interval.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "S1 and S2 together are not sufficient to answer the Question."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 30,
+      "canonicalQuestionId": "cse-2020-csat-30",
+      "sourcePages": [
+        19
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "dd32f7fd1350190985cdd46375e9830402849ba116b799cff6858513343e6b7f",
+        "optionsHash": "2703549c48173b06b51deb88a7f9cc3438d9d97db0af0455e83be868cb396af9",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:data-sufficiency",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Data sufficiency",
+        "rationale": "The item asks the candidate to test which clues establish a pair with a given sum and product.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "S1 and S2 together are sufficient to answer the Question, but neither S1 alone nor S2 alone is sufficient to answer the Question."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 31,
+      "canonicalQuestionId": "cse-2020-csat-31",
+      "sourcePages": [
+        21
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "0e0719ec115f851a88c1a7e6a662b01ef65943ab974a28869d2d8730f1f103e5",
+        "optionsHash": "aedd461bc94c973ab08d482b9d7ed992f52f841a3468ad8093bb22ef10f88644",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:directions-and-relations",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Directions and relations",
+        "rationale": "The item asks the candidate to combine turns and displacements to identify the final direction.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "North-West"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 32,
+      "canonicalQuestionId": "cse-2020-csat-32",
+      "sourcePages": [
+        21
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "1c945dbcbc0d412af8a664e543638b70ac8ea205ea5846b5b8485e8c0c677b03",
+        "optionsHash": "0db73bbd333bd819a2dbc446c8f7c8c7748235eeca469f60f309f3a6c22e9832",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:deductive-reasoning:statements-and-conclusions",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Deductive reasoning",
+        "leaf": "Statements and conclusions",
+        "rationale": "The item asks the candidate to determine which numerical conclusion must follow from the two premises.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "Only Conclusion–I"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 33,
+      "canonicalQuestionId": "cse-2020-csat-33",
+      "sourcePages": [
+        21
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "209117d5f98ebee8357ad713a651e26d90ce1787e936f1ec07b3d2285fabd436",
+        "optionsHash": "0db73bbd333bd819a2dbc446c8f7c8c7748235eeca469f60f309f3a6c22e9832",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:deductive-reasoning:syllogisms",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Deductive reasoning",
+        "leaf": "Syllogisms",
+        "rationale": "The item asks the candidate to evaluate categorical conclusions about two overlapping sets.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "Neither Conclusion–I nor Conclusion–II"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 34,
+      "canonicalQuestionId": "cse-2020-csat-34",
+      "sourcePages": [
+        21
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "cba4e9f9c3fd9d0f3ec26691d412a204d0de335c20064a71a32545e9e80002e7",
+        "optionsHash": "74cc0d16d1c1256824094c88f8d7868564eab2bce50a79aec5e0262b76e4a179",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:sequences-and-patterns",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Sequences and patterns",
+        "rationale": "The item asks the candidate to count adjacent odd-number pairs in the printed sequence.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "6"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 35,
+      "canonicalQuestionId": "cse-2020-csat-35",
+      "sourcePages": [
+        23
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "0951bba9b225114f9b3ad677780e04974821fd6fdd5b17f396248f1eb2200cf1",
+        "optionsHash": "607e3a495b8760044902afcdc8d453ee4c8cf158e35f3096d642ea9367adc60c",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:arrangements-and-puzzles",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Arrangements and puzzles",
+        "rationale": "The item asks the candidate to use left and right positions and relative spacing to recover row length.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "41"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 36,
+      "canonicalQuestionId": "cse-2020-csat-36",
+      "sourcePages": [
+        23
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "f480cd469b14d2a5b33dbee548e0d654d24a01839e22843ad29194a4bf012e46",
+        "optionsHash": "aa75b74f6137385a3638eafb9ccc3014d41a3fdcb658194aafe57820eff32931",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:data-sufficiency",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Data sufficiency",
+        "rationale": "The item asks the candidate to identify the statements that suffice to establish the youngest person.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "S1 and S3 together are sufficient to answer the Question."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 37,
+      "canonicalQuestionId": "cse-2020-csat-37",
+      "sourcePages": [
+        23
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "91b14e8fc8c22684f7d7b2f747e487181d1c8f1753e7c7ec9e12490cc9c73d01",
+        "optionsHash": "e19873aba679cec4881e22612d8d82506358d2fe62110e0bf17e092a0deebd27",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:divisibility",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Divisibility",
+        "rationale": "The item asks the candidate to use the digit-four constraint and the divisibility rule for four.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "12"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 38,
+      "canonicalQuestionId": "cse-2020-csat-38",
+      "sourcePages": [
+        23
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "86528ecd2649e2c3441f1395f36d65309559292f4ffc2c72ea31deb5700495bb",
+        "optionsHash": "82e52835d4f42c53c530f9e5aeeeac919b973e33c032ce5a8ee8413f49a1dab1",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:commercial-arithmetic:ratio-and-proportion",
+        "section": "Basic Numeracy",
+        "chapter": "Commercial arithmetic",
+        "leaf": "Ratio and proportion",
+        "rationale": "The item asks the candidate to scale mass and volume to compare the mass-to-volume ratios.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "u = 4v"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 39,
+      "canonicalQuestionId": "cse-2020-csat-39",
+      "sourcePages": [
+        23
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "16cde36b600aa96afd767f150beb77b33cee602c085d10bc51c18701cf27cc79",
+        "optionsHash": "169f5cd7cf4f34d0352eebb705c0884b995c5c6aff70300606cd3778e796d2b6",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:applied-arithmetic:averages-and-mixtures",
+        "section": "Basic Numeracy",
+        "chapter": "Applied arithmetic",
+        "leaf": "Averages and mixtures",
+        "rationale": "The item asks the candidate to recover the teacher's age from the group's average and a common age difference.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "35 years"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 40,
+      "canonicalQuestionId": "cse-2020-csat-40",
+      "sourcePages": [
+        23
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "f81e05c9b30de1b07fb1dc69bfbc0dc168315d6bb075b6d62f8acdeb1207d051",
+        "optionsHash": "9c2c26625e75749b9b936c80cc2495c321c547a7cb021cebfe72296b6e7df796",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:commercial-arithmetic:profit-and-loss",
+        "section": "Basic Numeracy",
+        "chapter": "Commercial arithmetic",
+        "leaf": "Profit and loss",
+        "rationale": "The item asks the candidate to recover the purchase price from a known loss percentage.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "₹ 3,75,000"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 41,
+      "canonicalQuestionId": "cse-2020-csat-41",
+      "sourcePages": [
+        25
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "c095103bcb5464a47abfee5d1dc8075129ac58538faadfdc9ee849c54f5c3b54",
+        "optionsHash": "2c19a8cc2a0d70ecc5baa493e1119e650ec62e516a7ebfdf0c4c7a0111220419",
+        "sharedContextId": "cse-2020-csat-passage-41"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Central idea",
+        "rationale": "The item asks the candidate to identify the main warning conveyed by the account of a single food staple.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "Relying on a homogeneous food source is not desirable."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 42,
+      "canonicalQuestionId": "cse-2020-csat-42",
+      "sourcePages": [
+        25
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "4eb68f957de51fb97f8baf54dc034e58bced82fa7146edb78edddccd3d361a7d",
+        "optionsHash": "87eb525ad7e1c9d8836966581a3ca07785b92ffcadb64afe7a8a6d39d20a7d09",
+        "sharedContextId": "cse-2020-csat-passage-42"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:conclusions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Conclusions",
+        "rationale": "The item asks the candidate to identify the practical responses supported by the passage on child undernutrition.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "2, 3, 4 and 5"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 43,
+      "canonicalQuestionId": "cse-2020-csat-43",
+      "sourcePages": [
+        25,
+        27
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "b2087a1f38cf69cc50a0cd26f8391a34c0925a002b44790607ff5fe1e619c113",
+        "optionsHash": "0fc8f2f8ad451fd23d52bbf92b25de3479ebc87ddaee05a26855d17c667d3ab1",
+        "sharedContextId": "cse-2020-csat-passage-43"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to distinguish supported conclusions about pulse cultivation and crop residue from unsupported claims.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "2 and 3 only"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 44,
+      "canonicalQuestionId": "cse-2020-csat-44",
+      "sourcePages": [
+        25,
+        27
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "67c7c09b57624326d76820099c66910afeb5da023e3808586caba53fa4fb5fd4",
+        "optionsHash": "b74e65ca5bef2e4eab60a5e60fd2c71e275073142eb9e704b73d1d08cd1ee8f4",
+        "sharedContextId": "cse-2020-csat-passage-44"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to identify the supported assumption about reservoir levels during monsoon.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "1, 2 and 3"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 45,
+      "canonicalQuestionId": "cse-2020-csat-45",
+      "sourcePages": [
+        25,
+        29
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "1bbd716bcd965734b9ed05d04acfc7053a90b8f3dcbea7191b7b5b0c6efdaa70",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "sharedContextId": "cse-2020-csat-passage-45"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to identify implications of the passage's assessment of economic liberalisation.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "Both 1 and 2"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 46,
+      "canonicalQuestionId": "cse-2020-csat-46",
+      "sourcePages": [
+        25,
+        29
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "36e367fe76a82db98849881aaa48e3eb2cff03bba4c996329fd70bde76415b6d",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "sharedContextId": "cse-2020-csat-passage-45"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to test assumptions about employment, growth and economic integration against the passage.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "Neither 1 nor 2"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 47,
+      "canonicalQuestionId": "cse-2020-csat-47",
+      "sourcePages": [
+        31
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "20232c6cd270d3bdba3b773849db469e789344e00a79df8f4a5482175ce7c315",
+        "optionsHash": "b212caae533801b850a0e912ef708b05a82c6fc7cb6474fb1442befd47ea62f3",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:commercial-arithmetic:percentages",
+        "section": "Basic Numeracy",
+        "chapter": "Commercial arithmetic",
+        "leaf": "Percentages",
+        "rationale": "The item asks the candidate to compare successive percentage discounts and a tax under different orders.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "All the options are equally good for the customer."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 48,
+      "canonicalQuestionId": "cse-2020-csat-48",
+      "sourcePages": [
+        31
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "97f3ac39d3a6fac7c09f45c890e8f0f2ea06fd37e1e85ab6881d52911f1073b5",
+        "optionsHash": "80f50a6cecfeafdb4f90508d4e33331ca093c70f90a878e04ea9afd00cb48e36",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:general-mental-ability:mental-ability:coding-and-classification",
+        "section": "General Mental Ability",
+        "chapter": "Mental ability",
+        "leaf": "Coding and classification",
+        "rationale": "The item asks the candidate to recover a letter-to-number calculation and apply it to another group.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "246"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 49,
+      "canonicalQuestionId": "cse-2020-csat-49",
+      "sourcePages": [
+        31
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "fc575b1bd4867f8dd7cc15ed04f9b876e48fa77864f6e0c69790b1f7403fe78d",
+        "optionsHash": "226a43c6251a2f2b2004e4f133bbdcbb1c158ec307bd1ecb44d03d6c49d2cf80",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:general-mental-ability:mental-ability:analogies",
+        "section": "General Mental Ability",
+        "chapter": "Mental ability",
+        "leaf": "Analogies",
+        "rationale": "The item asks the candidate to apply the letter shifts from one analogy pair to the other.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "NPJM"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 50,
+      "canonicalQuestionId": "cse-2020-csat-50",
+      "sourcePages": [
+        31
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "3241420efd11780784b5c8c59e08d9a7c63aa49bca3f1e4400ccb7ac87d0b0aa",
+        "optionsHash": "c8de63bcbe2442150c418d13ffe0891f7ce8152d419eb2449900fdf6ecd78388",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:powers-roots-and-logarithms",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Powers, roots and logarithms",
+        "rationale": "The item asks the candidate to compare negative powers of fractional bases.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "\\(\\left(\\dfrac{1}{3}\\right)^{-4}\\)"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 51,
+      "canonicalQuestionId": "cse-2020-csat-51",
+      "sourcePages": [
+        33
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "001312d62cd0786d65291698f3ac76ae5a1d4ab7e9dc9800a5de689a6157ea63",
+        "optionsHash": "bfbfc016e475a615dde00dc445ee07c559bb9c7e283186811fb61d26fbc1e9a6",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:hcf-and-lcm",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "HCF and LCM",
+        "rationale": "The item asks the candidate to compute the greatest common measure of two mixed-number lengths.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "1 \\(\\dfrac{3}{4}\\) m"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 52,
+      "canonicalQuestionId": "cse-2020-csat-52",
+      "sourcePages": [
+        33
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "87d8f0ca88997ebb39ecba231d4278b2ed75b740b910fddf5c20f386620864bf",
+        "optionsHash": "6c6b3be96c1c6e29f0bcefa19869b72f60e8f197bcfcf663943609f64b4eea2d",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:data-interpretation:interpreting-data:tables",
+        "section": "Data Interpretation",
+        "chapter": "Interpreting data",
+        "leaf": "Tables",
+        "rationale": "The item asks the candidate to compare the birth-rate and death-rate differences across census periods.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "1971–1981"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 53,
+      "canonicalQuestionId": "cse-2020-csat-53",
+      "sourcePages": [
+        33
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "0983616ce51bb1e99e64cc473081eac4a650c79fb48de8719ec61e714942d023",
+        "optionsHash": "df29320f0e12f84988fc76165c54fcc720736d224b0e3ae6a44230ccf5ff2d55",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:integers-and-fractions",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Integers and fractions",
+        "rationale": "The item asks the candidate to convert the recurring decimal into its equivalent fraction.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "14/11"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 54,
+      "canonicalQuestionId": "cse-2020-csat-54",
+      "sourcePages": [
+        33
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "5267e11694ca72b39ade9bee465c7a0dac87e1a8f5e6728068123feff7f1df43",
+        "optionsHash": "1f838facc40580b1fe1d0241ff8b6d1a953545b9e8778468671ee6e9aacc12dc",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:hcf-and-lcm",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "HCF and LCM",
+        "rationale": "The item asks the candidate to find the first eligible multiple of the common divisor and add the shared remainder.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "1022"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 55,
+      "canonicalQuestionId": "cse-2020-csat-55",
+      "sourcePages": [
+        33
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "d10c2f4682e8d913b6edf9980805405e433913dccbc85aa3c18b755be2325fb7",
+        "optionsHash": "398587efd38b7a7e46db0bbc30ab8250f23a63db1191c61e8ac3b5f6ae897674",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:commercial-arithmetic:percentages",
+        "section": "Basic Numeracy",
+        "chapter": "Commercial arithmetic",
+        "leaf": "Percentages",
+        "rationale": "The item asks the candidate to reconcile the two married proportions using the equal count of married men and women.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "34 \\(\\dfrac{2}{7}\\)%"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 56,
+      "canonicalQuestionId": "cse-2020-csat-56",
+      "sourcePages": [
+        35
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "582f47da320ff6eeff2246f33c77d1b505d35014bc9a57a2ae226d6643c668f0",
+        "optionsHash": "71cf12171ed2b62750ea3bedffc22f70eb2df494eaf7b367373b381f428a8d52",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:divisibility",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Divisibility",
+        "rationale": "The item asks the candidate to use products modulo 100 to recover the remainder.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "50"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 57,
+      "canonicalQuestionId": "cse-2020-csat-57",
+      "sourcePages": [
+        35
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "9f31d67e371eb62267a01225c93e972d7da9ce59d44d3d2300ec6c92f2a99c22",
+        "optionsHash": "0784d49b7eda4d6fbd1070ef334746102b5d2e97f3db348e52b6224f9a9b1864",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:commercial-arithmetic:ratio-and-proportion",
+        "section": "Basic Numeracy",
+        "chapter": "Commercial arithmetic",
+        "leaf": "Ratio and proportion",
+        "rationale": "The item asks the candidate to normalise the three fractional weights and compare the largest and smallest shares.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "₹ 400"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 58,
+      "canonicalQuestionId": "cse-2020-csat-58",
+      "sourcePages": [
+        35
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "5766a22ee4c2a89c19f06a6c96515e101f7288b6c3ee3a42c20200fcdd0d7d30",
+        "optionsHash": "02cba5c65491333b7b4867f2da03f0001b64ff2588dfd2f0d399f620c7bca3f6",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:powers-roots-and-logarithms",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Powers, roots and logarithms",
+        "rationale": "The item asks the candidate to determine which exponents of ten yield the required digit sum.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "For any whole number n"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 59,
+      "canonicalQuestionId": "cse-2020-csat-59",
+      "sourcePages": [
+        35
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "c48c81c4fd6ac9d3bb22ea1f28fdc817bfcb4fbca7a629d75ef6aef27a047512",
+        "optionsHash": "a05cd5d3084d3557dac80bb5d37a2cb44de5c00d04b4d0ae37db9e90721dc30d",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:applied-arithmetic:averages-and-mixtures",
+        "section": "Basic Numeracy",
+        "chapter": "Applied arithmetic",
+        "leaf": "Averages and mixtures",
+        "rationale": "The item asks the candidate to recognise that moving students between groups does not affect the overall mean.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "It remains the same."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 60,
+      "canonicalQuestionId": "cse-2020-csat-60",
+      "sourcePages": [
+        35
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "582090c59c37e86abfaaaccf32498456a93350c93e673cf6c9755bffcd507a97",
+        "optionsHash": "c8ce76e8d4ff62d41e4de21fea3e180381ed4856ff058d8aca59e86c8de7ffc0",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Counting and arrangements",
+        "rationale": "The item asks the candidate to count combinations of at least three distinct denominations.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "16"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 61,
+      "canonicalQuestionId": "cse-2020-csat-61",
+      "sourcePages": [
+        37
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "fd114e81a92d9bee0b23cb3ce2734bd80795d47d4e87389e6387da6c0f4d901d",
+        "optionsHash": "1cfa8fc7bf5d99398d0ac26879e27494becbf342c5e1a1bac5c7a8d64dcdf65b",
+        "sharedContextId": "cse-2020-csat-passage-61"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to infer the institutional gap indicated by the passage on weak banks.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "India lacks the institutional mechanism to deal with the failure of banks."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 62,
+      "canonicalQuestionId": "cse-2020-csat-62",
+      "sourcePages": [
+        37
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "a0a806f2c8430d08bce3e8a831680f7380d4c67fbc6ccd1ae38cbf50694eedad",
+        "optionsHash": "832f7148bdf01a8764a5b5ee55ef3e483672d455e080b5af581a270f7284e11c",
+        "sharedContextId": "cse-2020-csat-passage-62"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to infer what the passage implies about the timing and costs of renewable investment.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "Getting renewable resources to market too soon may be costly."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 63,
+      "canonicalQuestionId": "cse-2020-csat-63",
+      "sourcePages": [
+        37
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "cd0a8ef07b6ef3e9f5a46f87ee81de426534a0393527be6501807763f8135406",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "sharedContextId": "cse-2020-csat-passage-62"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to evaluate assumptions about technology subsidies and the emissions target.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "1 only"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 64,
+      "canonicalQuestionId": "cse-2020-csat-64",
+      "sourcePages": [
+        37,
+        39
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "280ad621d2a9678e073b6e2a6567a4dc046877270a50be284f9c09c4db55c551",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "sharedContextId": "cse-2020-csat-passage-64"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to identify the claims about genome editing supported by the passage.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "Both 1 and 2"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 65,
+      "canonicalQuestionId": "cse-2020-csat-65",
+      "sourcePages": [
+        37,
+        39
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "36e9ec02da75fb75d201fdb59fe9a1d658a342e5bab687589fd5efe64010f75e",
+        "optionsHash": "9a6adf709d68ffd55d9e044df138312ea704ca497d0ae359bbda8a754ffcf39f",
+        "sharedContextId": "cse-2020-csat-passage-65"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Central idea",
+        "rationale": "The item asks the candidate to identify the central argument connecting drainage, solid waste and public health.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "Solid waste management should be integrated with the maintenance of drainage and sewerage networks."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 66,
+      "canonicalQuestionId": "cse-2020-csat-66",
+      "sourcePages": [
+        37,
+        39,
+        41
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "9be077bd2146c5d90fc34ee92ec9b7cd2020daf509a2323a4a7d7eb0b12f66db",
+        "optionsHash": "0329d15a0b1c4ff0a921c00bcae090227f8aae1b039b7e9e5bcd277009cbeb19",
+        "sharedContextId": "cse-2020-csat-passage-66"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to infer the constitutional limits on religious freedom from the passage.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "Religious freedom under the Constitution is open to State intervention."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 67,
+      "canonicalQuestionId": "cse-2020-csat-67",
+      "sourcePages": [
+        41
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "4bbd94a6c91ecb1ad6a35f5c0eb73ae1345d3bf4c9ce643c8ebe22ea9e2c1f12",
+        "optionsHash": "c03a882078e91b904e59238dfe953dd56374bfff0a6521c5dd363b38eec6468a",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Counting and arrangements",
+        "rationale": "The item asks the candidate to count permutations of three middle letters with fixed endpoints.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "6"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 68,
+      "canonicalQuestionId": "cse-2020-csat-68",
+      "sourcePages": [
+        41
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "b4094d36fb3a9b0531a7a2f00bbbe0f0ac251dce3de99bc4e369f2c789cfe6d1",
+        "optionsHash": "9321b58b4f9b638bdc043d32ab0ce827e9834b514d594880c39b319f4acbd919",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:applied-arithmetic:averages-and-mixtures",
+        "section": "Basic Numeracy",
+        "chapter": "Applied arithmetic",
+        "leaf": "Averages and mixtures",
+        "rationale": "The item asks the candidate to apply the concentration change across two identical removal and refill steps.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "16 : 9"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 69,
+      "canonicalQuestionId": "cse-2020-csat-69",
+      "sourcePages": [
+        41
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "cbd366bcce1bae4578e59e1d39a751ce5776d5f18f2624e199f816fc264bbb43",
+        "optionsHash": "c5dff28a40855db6da3d7576dc971e470d58f4496779088b6eb4938ce65743b4",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:applied-arithmetic:averages-and-mixtures",
+        "section": "Basic Numeracy",
+        "chapter": "Applied arithmetic",
+        "leaf": "Averages and mixtures",
+        "rationale": "The item asks the candidate to recover the total runs added from successive batting averages.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "62"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 70,
+      "canonicalQuestionId": "cse-2020-csat-70",
+      "sourcePages": [
+        41
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "3e597a8832721fcd96dc11bbf098a69fc3ba06d378ce0e4efa7f7a13554f200c",
+        "optionsHash": "5911460b12de2322159c77871e5d759cf97a70636413c3992a303d7c7ab8ad2d",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:commercial-arithmetic:percentages",
+        "section": "Basic Numeracy",
+        "chapter": "Commercial arithmetic",
+        "leaf": "Percentages",
+        "rationale": "The item asks the candidate to use the relation between price and quantity at fixed expenditure.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "₹ 40"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 71,
+      "canonicalQuestionId": "cse-2020-csat-71",
+      "sourcePages": [
+        43
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "ee669693eead718f6e4b20540568a564eb91399786fd881eb97274f046d58c92",
+        "optionsHash": "b3ac9c6573ed58d22203cc3bb5001a94763c39ff5598c4937457759eba4bbae8",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:applied-arithmetic:time-and-work",
+        "section": "Basic Numeracy",
+        "chapter": "Applied arithmetic",
+        "leaf": "Time and work",
+        "rationale": "The item asks the candidate to combine two work rates and find the time for the required fraction of the job.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "6"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 72,
+      "canonicalQuestionId": "cse-2020-csat-72",
+      "sourcePages": [
+        43
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "58901541c2a0d12a711c87ba0321df9bfc874619c4038cdba648c7a3d66b2df4",
+        "optionsHash": "a73b4d7e052cd85f3686ddc804ba2ba187674a7b4c85c54f76a342305604f06a",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:applied-arithmetic:speed-time-and-distance",
+        "section": "Basic Numeracy",
+        "chapter": "Applied arithmetic",
+        "leaf": "Speed, time and distance",
+        "rationale": "The item asks the candidate to calculate average speed from four equal-distance trips at different speeds.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "lies between v and 2v km/hr"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 73,
+      "canonicalQuestionId": "cse-2020-csat-73",
+      "sourcePages": [
+        43
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "ce9334fd49ff70a173676ca28004920373e3908ec56a295ba714270f8f51f196",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:general-mental-ability:mental-ability:cubes-and-spatial-reasoning",
+        "section": "General Mental Ability",
+        "chapter": "Mental ability",
+        "leaf": "Cubes and spatial reasoning",
+        "rationale": "The item asks the candidate to reason about the possible intersection counts when a square and a circle overlap.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "2 only"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 74,
+      "canonicalQuestionId": "cse-2020-csat-74",
+      "sourcePages": [
+        43
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "0de253ab811aac0b26b8813f076a1f638d3bb8374c62d025e221aa0fc06e4737",
+        "optionsHash": "4570389d9b15dc5d71040fd50867f6ff4bbaef366172e861516aae758fbd1564",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:applied-arithmetic:speed-time-and-distance",
+        "section": "Basic Numeracy",
+        "chapter": "Applied arithmetic",
+        "leaf": "Speed, time and distance",
+        "rationale": "The item asks the candidate to compare equal-distance travel times upstream and downstream.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "3 : 1"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 75,
+      "canonicalQuestionId": "cse-2020-csat-75",
+      "sourcePages": [
+        43
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "e2c2ba1358de48002a91d364d4844fb7b419c5a8b0f5d066a4f8af1be8f2bacd",
+        "optionsHash": "3c1c6172a8cc06f848aa01c6d7676eac1eedefef15d35298c3c4669b2a42bb08",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:integers-and-fractions",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Integers and fractions",
+        "rationale": "The item asks the candidate to factor a difference of squares to identify the pairs of natural numbers.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "3"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 76,
+      "canonicalQuestionId": "cse-2020-csat-76",
+      "sourcePages": [
+        43
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "12e86a111fc4e8b7a3d4e3761fffacae031220ba09cbb0963faadbba79dbf89e",
+        "optionsHash": "01b4b8d928b31f8235d78dd7067480b956fa2b19d30f2af2c60e4172139e0ea9",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:integers-and-fractions",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Integers and fractions",
+        "rationale": "The item asks the candidate to compare changes to fractions when both terms increase by the same amount.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "5/6"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 77,
+      "canonicalQuestionId": "cse-2020-csat-77",
+      "sourcePages": [
+        43
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "508e6a024c22b1e94216834e33aebbb6e6a5f5a082257a6bf491cd9d1c438525",
+        "optionsHash": "ed45c89606f0c57215597c085e7d57fb1b8cd7e6dfb5c06ee8d7ceeeb8777f50",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:divisibility",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Divisibility",
+        "rationale": "The item asks the candidate to recover the only qualifying digit and test multiples of four.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "3n + 1"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 78,
+      "canonicalQuestionId": "cse-2020-csat-78",
+      "sourcePages": [
+        43
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "e233e0f956b44666cfeececccf48429ac46fe0b780a305242810b3b94469fee0",
+        "optionsHash": "6bffc5704c2ebc9ec8475769f40089630d149dcf6cb5e55242f084a66d4a2918",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:measurement:units-and-conversions",
+        "section": "Basic Numeracy",
+        "chapter": "Measurement",
+        "leaf": "Units and conversions",
+        "rationale": "The item asks the candidate to convert mass and volume units using the stated water equivalence.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "100"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 79,
+      "canonicalQuestionId": "cse-2020-csat-79",
+      "sourcePages": [
+        43
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "4a20441c6b833398cac414b3ccbc5a9f8ea9f6bd21fb5cef85ed8a0f77891580",
+        "optionsHash": "953b7f4b7369bfa0df9c2fdab74236cf55b98b773956921f55f57541e970ef7f",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:expressions-and-equations:simultaneous-equations-and-inequalities",
+        "section": "Basic Numeracy",
+        "chapter": "Expressions and equations",
+        "leaf": "Simultaneous equations and inequalities",
+        "rationale": "The item asks the candidate to recover the empty vessel's mass from two fill levels.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "10 kg"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 80,
+      "canonicalQuestionId": "cse-2020-csat-80",
+      "sourcePages": [
+        43
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "684f621b67dfc1cc62bdf8df20e755985f8df6fa72b8666ff66fa8c67bb87df5",
+        "optionsHash": "d12cacbf66377987a17fe329904f4eb63e690a29a50782b04e200a939fd47d9a",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:integers-and-fractions",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Integers and fractions",
+        "rationale": "The item asks the candidate to combine repeated net progress with the final jump out of the well.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the exact skill asked and compared it with the existing CSAT leaf descriptions."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "29"
+        ]
+      }
+    }
+  ]
+}

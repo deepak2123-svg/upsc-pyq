@@ -58,7 +58,7 @@ test('2023 CSAT is separately listed and links to the reviewed CSAT subtopic and
   await expect(cart.locator('.paper-cart-items li > div > span')).toHaveText(['GS Paper II / CSAT · 80 MCQs']);
   await expect(cart.getByRole('link')).toHaveCount(0);
   await page.goto('/trends?exam=CSE&view=cse-csat');
-  await expect(page.getByText('479 questions · 6 components')).toBeVisible();
+  await expect(page.getByText('559 questions · 6 components')).toBeVisible();
   await expect(page.getByRole('link',{name:'2023',exact:true})).toHaveAttribute('href','/papers/cse-2023-csat');
   await page.getByRole('button',{name:/Basic Numeracy/}).click();
   await expect(page.getByRole('link',{name:'Measurement',exact:true})).toHaveAttribute('href',/view=cse-csat.*measurement/);

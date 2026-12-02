@@ -43,8 +43,11 @@ assert.equal(key.keyPdfSha256, evidence.sha256);
 assert.equal(hash(fs.readFileSync('public'+evidence.asset)), evidence.sha256);
 
 const [rowPass, columnPass] = key.transcriptions;
-assert.equal(new Set(columnPass.columns.map(column => column.length)).size,1);
-const byRow = Array.from({length:columnPass.columns.length}, (_, column) => rowPass.rows.map(row => row[column])).flat();
+assert.deepEqual(rowPass.rows.map(row => row.length), Array.from(
+  {length: Math.max(...columnPass.columns.map(column => column.length))},
+  (_, row) => columnPass.columns.filter(column => row < column.length).length,
+));
+const byRow = columnPass.columns.flatMap((column, index) => rowPass.rows.slice(0,column.length).map(row => row[index]));
 assert.deepEqual(byRow, key.options);
 assert.deepEqual(columnPass.columns.flatMap(column => [...column]), key.options);
 assert.equal(key.options.length, expectedNumbers.length);

@@ -58,7 +58,7 @@ test('2022 CSAT stays separate from GS in Papers, Trends and the PYQ search',asy
   await expect(cart.locator('.paper-cart-items li > div > span')).toHaveText(['GS Paper II / CSAT · 79 MCQs','UPSC dropped Q36.']);
   await expect(cart.getByRole('link')).toHaveCount(0);
   await page.goto('/trends?exam=CSE&view=cse-csat');
-  await expect(page.getByText('479 questions · 6 components')).toBeVisible();
+  await expect(page.getByText('559 questions · 6 components')).toBeVisible();
   await expect(page.getByRole('link',{name:'2022',exact:true})).toHaveAttribute('href','/papers/cse-2022-csat');
   await expect(page.getByRole('columnheader',{name:'79 / 80'})).toBeVisible();
   await page.goto('/?q=2022%20deforestation%20and%20denudation');

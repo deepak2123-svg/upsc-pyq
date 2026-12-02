@@ -33,7 +33,6 @@ test('production CSE syllabus exposes every scored slot in the correct paper gro
   const csat = members.get('cse-csat');
   for (const year of years) {
     for (const [suffix,view,other] of [['gs-i',gs,csat],['csat',csat,gs]]) {
-      if (year===2020 && suffix==='csat') continue;
       const paperId = 'cse-'+year+'-'+suffix;
       const {questionSlots:slots} = read('content/audits/'+paperId+'-review.json');
       for (const slot of slots) {
@@ -63,7 +62,7 @@ test('production CSE syllabus exposes every scored slot in the correct paper gro
 test('CSE Trends year columns count each scored question once for each paper', async()=>{
   for (const [view,expected,coverage] of [
     ['cse-gs',[99,100,97,99,99,99,98],['99 / 100','100 / 100','97 / 100','99 / 100','99 / 100','99 / 100','98 / 100']],
-    ['cse-csat',[80,80,80,80,79,80],['80 / 80','80 / 80','80 / 80','80 / 80','79 / 80','80 / 80']],
+    ['cse-csat',[80,80,80,80,79,80,80],['80 / 80','80 / 80','80 / 80','80 / 80','79 / 80','80 / 80','80 / 80']],
   ]) {
     const html = (await (await get('/trends?exam=CSE&view='+view)).text()).replace(/<!--.*?-->/g,'');
     const table = html.match(/<table class="trends-table">(.*?)<\/table>/s)?.[1];
