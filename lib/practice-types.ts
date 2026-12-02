@@ -66,6 +66,8 @@ export function isPracticeRecipeV3(recipe: PracticeRecipe): recipe is PracticeRe
   return "version" in recipe && (recipe.version === 3 || recipe.version === 4 || recipe.version === 5 || recipe.version === 6);
 }
 
+export type PracticeQuestionFigure = {src:string;alt:string;after?:string};
+
 export type PracticeQuestion = {
   id: string;
   exam: PyqExam;
@@ -85,7 +87,8 @@ export type PracticeQuestion = {
   /** Evidence label only; never exposes the accepted answer. */
   answerKeyStatus?: 'official-provisional' | 'reasoned-verified';
   contentRevision?: number;
-  figure?: { src: string; alt: string };
+  figure?: PracticeQuestionFigure;
+  optionFigures?: Record<string, string>;
 };
 
 export type PracticeSourceExclusion = { exam: PyqExam; year: number; paper: string; questionNumber: number; reason: string };

@@ -64,13 +64,18 @@ assert.ok(!oldBank.some(question => {
 const contexts = new Map(draft.sharedContexts.map(context => [context.id, context]));
 assert.equal(contexts.size, draft.sharedContexts.length);
 assert.ok(draft.sharedContexts.every(context => context.promptLines.length && context.promptLines.every(Boolean)));
+const figureAssets = new Map((register.originalFigureAssets ?? []).map(asset => [asset.asset, asset]));
+for (const asset of figureAssets.values()) {
+  assert.ok(asset.asset.startsWith('/question-figures/'+paperId+'/'));
+  assert.equal(hash(fs.readFileSync('public'+asset.asset)),asset.sha256);
+}
 
 const policy = {};
 const placements = [];
 const questions = draft.records.map((record, index) => {
   const {number, candidateId:id, sourcePages, questionPage} = record;
   const slot = register.printedQuestionSlots[index];
-  const {promptLines:questionLines, options, sharedContextId} = record.reproduction;
+  const {promptLines:questionLines, options, sharedContextId, figure, optionFigures} = record.reproduction;
   const {primaryId, section, chapter, leaf, rationale} = record.classification;
   const acceptedAnswers = key.options[index]==='-' ? [] : [...key.options[index]];
   assert.ok(acceptedAnswers.every(answer => /^[A-D]$/.test(answer)));
@@ -95,6 +100,16 @@ const questions = draft.records.map((record, index) => {
   if (context) assert.ok(context.pages.every(page => sourcePages.includes(page)));
   const sharedContext = context && {id:context.id,label:context.label,promptLines:context.promptLines};
   const promptLines = [...(sharedContext?.promptLines ?? []),...questionLines];
+  if (figure) {
+    assert.ok(figure.alt && promptLines.includes(figure.after),id+' figure placement');
+    assert.ok(sourcePages.includes(figureAssets.get(figure.src)?.pdfPage),id+' figure page');
+  }
+  if (optionFigures) {
+    assert.deepEqual(Object.keys(optionFigures),Object.keys(options));
+    for (const asset of Object.values(optionFigures)) {
+      assert.ok(sourcePages.includes(figureAssets.get(asset)?.pdfPage),id+' option figure page');
+    }
+  }
   const sourceText = promptLines.join('\n');
   policy[id] = {status,revision:1,contentRevision:0,preparationScope:'csat'};
   if (answer) placements.push({questionId:id,target:'CSE',status:'approved',subtopicId:primaryId,rationale});
@@ -107,7 +122,9 @@ const questions = draft.records.map((record, index) => {
     subject:'CSAT',topic:chapter,subtopic:leaf,taxonomyHead:section,taxonomyChapter:chapter,
     taxonomySubtopic:leaf,additionalPaths:[],difficulty:'Moderate',
     promptLines,options,...(sharedContext && {sharedContext}),answer,acceptedAnswers,explanation,
-    requiresFigure:false,figureKey:null,figureAlt:null,
+    requiresFigure:Boolean(figure),figureKey:figure?.src ?? null,figureAlt:figure?.alt ?? null,
+    ...(figure && {figureAfter:figure.after}),
+    ...(optionFigures && {optionFigures}),
     source: {
       exam:'CSE',year,session:'Prelims',paper:'GS-II',questionNumber:number,
       bookletSeries:source.bookletSeries,bookletCode:source.bookletCode,examinationDate:source.examinationDate,
@@ -130,6 +147,9 @@ const review = {
     printedQuestionNumber:question.questionNumber,canonicalQuestionId:question.id,
     sourcePages:question.source.originalPages,accountingAction:'new',disposition:question.source.answerStatus,
     reproduction:{sourceTextHash:question.sourceTextHash,optionsHash:hash(JSON.stringify(question.options)),
+      ...(question.requiresFigure && {figure:figureAssets.get(question.figureKey)}),
+      ...(question.optionFigures && {optionFigures:Object.fromEntries(Object.entries(question.optionFigures)
+        .map(([letter,asset])=>[letter,figureAssets.get(asset)]))}),
       sharedContextId:question.sharedContext?.id ?? null},
     classification:draft.records[index].classification,
     answerEvidence:{keyPage:key.keyPage,keyCell:key.options[index],acceptedOptions:question.acceptedAnswers,

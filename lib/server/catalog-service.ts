@@ -4,6 +4,7 @@ import { questions } from "../../db/schema";
 import { questionEligible,questionInGsScope } from '../question-review';
 import bank from '../combined-question-bank';
 import {isReviewedCsePaperQuestion} from '../paper-practice-catalog';
+import {practiceQuestionMedia} from '../practice-question-media';
 
 export async function getPublishedQuestion(exam: string, year: number, slug: string) {
   if (!questionEligible(slug)) return null;
@@ -14,7 +15,7 @@ export async function getPublishedQuestion(exam: string, year: number, slug: str
       sourceQuestionNumber:String(question.questionNumber),subject:question.subject,topic:question.topic,
       subtopic:question.subtopic,stem:question.sourceText,promptLines:question.promptLines,options:question.options,
       correctOption:question.answer,explanation:question.explanation,source:question.source,
-      sharedContext:question.sharedContext,underlined:question.underlined};
+      sharedContext:question.sharedContext,underlined:question.underlined,...practiceQuestionMedia(question)};
   }
   if (!questionInGsScope(slug)) return null;
   if (!isDatabaseConfigured()) return null;
@@ -26,6 +27,6 @@ export async function getPublishedQuestion(exam: string, year: number, slug: str
   )))[0];
   if(!row) return null;
   const q=bank.questions.find(q=>q.id===row.id);
-  const corrected=q?{...row,exam:q.exam,year:q.year,paper:q.paper,sourceQuestionNumber:String(q.questionNumber),subject:q.subject,topic:q.topic,subtopic:q.subtopic,stem:q.sourceText,promptLines:q.promptLines,options:q.options,correctOption:q.answer,explanation:q.explanation,source:q.source,sharedContext:q.sharedContext,underlined:q.underlined}:{...row,sharedContext:undefined,underlined:undefined};
+  const corrected=q?{...row,exam:q.exam,year:q.year,paper:q.paper,sourceQuestionNumber:String(q.questionNumber),subject:q.subject,topic:q.topic,subtopic:q.subtopic,stem:q.sourceText,promptLines:q.promptLines,options:q.options,correctOption:q.answer,explanation:q.explanation,source:q.source,sharedContext:q.sharedContext,underlined:q.underlined,...practiceQuestionMedia(q)}:{...row,sharedContext:undefined,underlined:undefined,figure:undefined,optionFigures:undefined};
   return corrected.exam===exam&&corrected.year===year?corrected:null;
 }

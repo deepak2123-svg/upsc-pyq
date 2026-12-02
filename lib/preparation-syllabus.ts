@@ -73,7 +73,7 @@ export const csatSyllabus: readonly SyllabusSection[] = [
   ]],
   ['Logical Reasoning and Analytical Ability', [
     ['Deductive reasoning', ['Statements and conclusions', 'Syllogisms', 'Assumptions and arguments']],
-    ['Analytical reasoning', ['Arrangements and puzzles', 'Directions and relations', 'Sequences and patterns', 'Data sufficiency']],
+    ['Analytical reasoning', ['Arrangements and puzzles', 'Directions and relations', 'Sequences and patterns', 'Data sufficiency', 'Sets and Venn diagrams']],
   ]],
   ['Decision Making and Problem Solving', [
     ['Situational problems', ['Evaluating alternatives', 'Public-service decisions', 'Problem-solving strategies']],
@@ -83,7 +83,8 @@ export const csatSyllabus: readonly SyllabusSection[] = [
   ]],
   ['Basic Numeracy', [
     ...elementaryMaths[0][1].map(([chapter, leaves]): [string, readonly string[]] => [chapter,
-      chapter === 'Number system' ? [...leaves, 'Counting and arrangements'] : leaves]),
+      chapter === 'Number system' ? [...leaves, 'Counting and arrangements']
+        : chapter === 'Applied arithmetic' ? [...leaves, 'Probability'] : leaves]),
     ['Expressions and equations', ['Simultaneous equations and inequalities']],
     ['Measurement', ['Units and conversions', 'Area and tiling']],
   ]],

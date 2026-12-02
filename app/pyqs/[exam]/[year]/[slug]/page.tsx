@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { getPublishedQuestion } from "../../../../../lib/server/catalog-service";
 import { SiteHeader } from "../../../../components/site-header";
-import {MathText} from '../../../../components/math-text';
+import {PracticeOptionContent} from '../../../../components/practice-option-content';
 import {PracticePromptView} from '../../../../components/practice-prompt-view';
 import {formatPracticePrompt} from '../../../../../lib/practice-prompt';
 
@@ -24,5 +24,5 @@ export default async function PublishedPyqPage({ params }: { params: Promise<{ e
   const originalPage=question.source.originalPage;
   const sourceHref=typeof originalPdf==='string'&&originalPdf.startsWith('https://')
     ? originalPdf+(typeof originalPage==='number'?'#page='+originalPage:'') : undefined;
-  return <><SiteHeader /><main className="public-article"><div className="eyebrow">{question.exam} {question.year} · {question.paper} · Question {question.sourceQuestionNumber}</div><h1>{question.subject} PYQ</h1><PracticePromptView blocks={formatPracticePrompt(question.promptLines,{options,sharedContext:question.sharedContext})} className="pyq-stem" underlined={question.underlined}/><div className="pyq-options">{Object.entries(options).map(([key, value]) => <div className="option" key={key}><span className="option-key">{key}</span><span><MathText value={value}/></span></div>)}</div>{question.explanation && !/pending editorial review/i.test(question.explanation) && <><h2>Explanation</h2><p>{question.explanation}</p></>}{sourceHref&&<p><a href={sourceHref}>Original question booklet{typeof originalPage==='number'?' · PDF page '+originalPage:''}</a></p>}<p><Link href={"/exams/" + question.exam}>More {question.exam} PYQs →</Link></p></main></>;
+  return <><SiteHeader /><main className="public-article"><div className="eyebrow">{question.exam} {question.year} · {question.paper} · Question {question.sourceQuestionNumber}</div><h1>{question.subject} PYQ</h1><PracticePromptView blocks={formatPracticePrompt(question.promptLines,{options,sharedContext:question.sharedContext})} className="pyq-stem" figure={question.figure} underlined={question.underlined}/><div className="pyq-options">{Object.entries(options).map(([key, value]) => <div className="option" key={key}><span className="option-key">{key}</span><span><PracticeOptionContent value={value} src={question.optionFigures?.[key]}/></span></div>)}</div>{question.explanation && !/pending editorial review/i.test(question.explanation) && <><h2>Explanation</h2><p>{question.explanation}</p></>}{sourceHref&&<p><a href={sourceHref}>Original question booklet{typeof originalPage==='number'?' · PDF page '+originalPage:''}</a></p>}<p><Link href={"/exams/" + question.exam}>More {question.exam} PYQs →</Link></p></main></>;
 }

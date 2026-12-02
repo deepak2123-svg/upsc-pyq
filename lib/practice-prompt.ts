@@ -388,7 +388,7 @@ export function formatPracticePrompt(lines: string[],meta?:{options?:Record<stri
   const context = meta?.sharedContext?.promptLines;
   if (context?.length && context.length < lines.length && context.every((line, index) => line === lines[index])) {
     return [
-      ...context.map(line => ({kind:'text' as const, text:formatPracticeText(line)})),
+      ...(dataTableBlocks(context.map(formatPracticeText)) ?? context.map(line => ({kind:'text' as const, text:formatPracticeText(line)}))),
       ...formatPracticePrompt(lines.slice(context.length), {options:meta?.options}),
     ];
   }

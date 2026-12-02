@@ -1,0 +1,3152 @@
+{
+  "paperId": "cse-2018-csat",
+  "sourceRegister": "content/audits/cse-2018-csat-paper-register.json",
+  "reviewSignoff": "content/audits/cse-2018-csat-source-signoff.json",
+  "expected": 80,
+  "reusedSourceOccurrences": 0,
+  "newSourceOccurrences": 80,
+  "eligible": 80,
+  "withdrawn": [],
+  "unresolved": [],
+  "questionSlots": [
+    {
+      "printedQuestionNumber": 1,
+      "canonicalQuestionId": "cse-2018-csat-1",
+      "sourcePages": [
+        3
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "ba735d4274363f5d4b6c8e6b62a663f174b57ef1f7d8023cca865f977788ea16",
+        "optionsHash": "5f5f7ad161b58e55c028fcbbf8d30a71432ab18ee5459630f8e90f227cab2be0",
+        "figure": {
+          "asset": "/question-figures/cse-2018-csat/q1.png",
+          "pdfPage": 3,
+          "crop": [
+            0.15244025157232705,
+            0.1317543859649123,
+            0.370503144654088,
+            0.3045614035087719
+          ],
+          "sha256": "a52b3ddd0a86140e79e7aad16d73401c8dd1b6fa2b76a73125e8acb1cb2731b3"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:general-mental-ability:mental-ability:cubes-and-spatial-reasoning",
+        "section": "General Mental Ability",
+        "chapter": "Mental ability",
+        "leaf": "Cubes and spatial reasoning",
+        "rationale": "The item asks the candidate to count triangles from the original solid and its drawn edges.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "20"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 2,
+      "canonicalQuestionId": "cse-2018-csat-2",
+      "sourcePages": [
+        3
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "3fabc2f48024687e585e72bbb481e7f5bc80601cf26e4d3c85ef8a6a531ec4ca",
+        "optionsHash": "73b9a8f744837ccb7795bf7c9b975fee882a9a0fbf43371dadc435c80df97f1a",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:integers-and-fractions",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Integers and fractions",
+        "rationale": "The item asks the candidate to recover a repeated digit from its place values in a sum.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "8"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 3,
+      "canonicalQuestionId": "cse-2018-csat-3",
+      "sourcePages": [
+        3
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "a8018c5f34425c3da5fe711f22cd32872b20b56b466b662d2ac54beef22a2d50",
+        "optionsHash": "0782648fa88f8bd8610230c0fccf8a9bfe5f630637e476efe4675a0150ba8224",
+        "figure": {
+          "asset": "/question-figures/cse-2018-csat/q3.png",
+          "pdfPage": 3,
+          "crop": [
+            0.1400503144654088,
+            0.6440350877192983,
+            0.3804150943396227,
+            0.7387719298245614
+          ],
+          "sha256": "c1fede3eeca44d6cb038d0cc39526def289574046862a9aa63cf4f8bc49bb026"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:general-mental-ability:mental-ability:logical-and-numerical-patterns",
+        "section": "General Mental Ability",
+        "chapter": "Mental ability",
+        "leaf": "Logical and numerical patterns",
+        "rationale": "The item asks the candidate to infer the rule connecting the four columns of digits.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "17"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 4,
+      "canonicalQuestionId": "cse-2018-csat-4",
+      "sourcePages": [
+        3
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "556432e3cf7544e6478926d8ad979706a5e85e66258f81a108c8077756b87dcc",
+        "optionsHash": "141af0ff4fd4f8bc50b20c8445238cfb2e6610e382f55aa6cb2d8b7cb7aaa9a4",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Counting and arrangements",
+        "rationale": "The item asks the candidate to count distinct non-edge vertex pairs in an octagon.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "20"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 5,
+      "canonicalQuestionId": "cse-2018-csat-5",
+      "sourcePages": [
+        3
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "d176af41ea72417afb9599b5c939e7a899ba7bb58c51ea0cfaa0e613979256e0",
+        "optionsHash": "87d6b44bb75513538ac50cb9919df4bebdeeb38bcc47d110d785029fe1136aa6",
+        "figure": {
+          "asset": "/question-figures/cse-2018-csat/q5.png",
+          "pdfPage": 3,
+          "crop": [
+            0.5898050314465408,
+            0.41157894736842104,
+            0.9491132075471698,
+            0.5607017543859649
+          ],
+          "sha256": "c4eda8be43cc3b9c9a4d03a70d6da32804cb99a302b6d95053f44365eea68a00"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:data-interpretation:interpreting-data:bar-and-line-charts",
+        "section": "Data Interpretation",
+        "chapter": "Interpreting data",
+        "leaf": "Bar and line charts",
+        "rationale": "The item asks the candidate to compare distances using the velocity–time plots.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "3: 4"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 6,
+      "canonicalQuestionId": "cse-2018-csat-6",
+      "sourcePages": [
+        3
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "e2ef2e5270f8be33e13b2f79c13adb44ec8d1e2c683bf6599499f620d34772cb",
+        "optionsHash": "82a77e7a47bb326f9d96702fdac306faf03e90bc53c49e7131bd9c496048488a",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:applied-arithmetic:speed-time-and-distance",
+        "section": "Basic Numeracy",
+        "chapter": "Applied arithmetic",
+        "leaf": "Speed, time and distance",
+        "rationale": "The item asks the candidate to convert the train speed and use its length to find crossing time.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "18"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 7,
+      "canonicalQuestionId": "cse-2018-csat-7",
+      "sourcePages": [
+        5
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "6490bf32e795de486ad2c4d050677de792d78f82779ee09bd0e0b02ac3ac822d",
+        "optionsHash": "33dc7f337816c501a0bcc16b8c2a100a2aa9f74dfe8c46ba4daf450200df98a2",
+        "sharedContextId": "cse-2018-csat-passage-7"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to infer what the population projections imply for Indian agriculture.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "Prosperity of agriculture sector is of critical importance to India."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 8,
+      "canonicalQuestionId": "cse-2018-csat-8",
+      "sourcePages": [
+        5
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "837e195c2aacdd47307da2fc9d58f97d81e7f416f0015c73380afaaa857dd424",
+        "optionsHash": "430fc1f772121bc2626cfcc2e09d0f45940c8713f6a4db03c54511b5c4d56cac",
+        "sharedContextId": "cse-2018-csat-passage-8"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to infer an implication of more globalized food supply.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "With more options for food come more risks."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 9,
+      "canonicalQuestionId": "cse-2018-csat-9",
+      "sourcePages": [
+        5,
+        7
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "c534679b5ff313e5a6032af415ab5bfe1adeaac2a2856fb8a44a182b45e63179",
+        "optionsHash": "d065ab12f714ab3e9b5880994e469811352d9aaa77dac3571b595915742331ed",
+        "sharedContextId": "cse-2018-csat-passage-9"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to infer the relationship between faith and science in the passage.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "Science and faith can be mutually complementary if their proper domains are understood."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 10,
+      "canonicalQuestionId": "cse-2018-csat-10",
+      "sourcePages": [
+        5,
+        7
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "da15e5a02a3a2aab27d1daa0c1c51baf177e677665bd4c685b49584ee2326e3b",
+        "optionsHash": "e76c1d515b1b132eddd5aa61b5eea87ef1fc123b0999d408b894acde4d06fba9",
+        "sharedContextId": "cse-2018-csat-passage-10"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:explicit-information",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Explicit information",
+        "rationale": "The item asks the candidate to identify the stated reason for rejecting restrictive customs.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "they obstruct her physical and spiritual growth"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 11,
+      "canonicalQuestionId": "cse-2018-csat-11",
+      "sourcePages": [
+        7
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "2f22124407fa2f547ef570cd0c76b6191b09aa42f964783fb486033e5d215413",
+        "optionsHash": "f7e7b9605a325f3ffbe3964317c416206c41c43041a1890f8c710726be1bd3f8",
+        "figure": {
+          "asset": "/question-figures/cse-2018-csat/q11-13.png",
+          "pdfPage": 7,
+          "crop": [
+            0.5216603773584906,
+            0.21421052631578946,
+            0.968937106918239,
+            0.3940350877192983
+          ],
+          "sha256": "d84b6bfa7f111f4d830293c2b10bde6f1ca02cd1792967225348f5d409f6ca40"
+        },
+        "sharedContextId": "cse-2018-csat-context-11"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:data-interpretation:interpreting-data:bar-and-line-charts",
+        "section": "Data Interpretation",
+        "chapter": "Interpreting data",
+        "leaf": "Bar and line charts",
+        "rationale": "The item asks the candidate to subtract two series in the grouped steel-import chart.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "19"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 12,
+      "canonicalQuestionId": "cse-2018-csat-12",
+      "sourcePages": [
+        7
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "0933c10247f784051842448155881e8408a93d95073b1febe5017c4bc14e12ab",
+        "optionsHash": "0af529a2a497d8314a44f4cc27f781825bb58a98bfa3a3c0829ac592c2942a4e",
+        "figure": {
+          "asset": "/question-figures/cse-2018-csat/q11-13.png",
+          "pdfPage": 7,
+          "crop": [
+            0.5216603773584906,
+            0.21421052631578946,
+            0.968937106918239,
+            0.3940350877192983
+          ],
+          "sha256": "d84b6bfa7f111f4d830293c2b10bde6f1ca02cd1792967225348f5d409f6ca40"
+        },
+        "sharedContextId": "cse-2018-csat-context-11"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:data-interpretation:interpreting-data:bar-and-line-charts",
+        "section": "Data Interpretation",
+        "chapter": "Interpreting data",
+        "leaf": "Bar and line charts",
+        "rationale": "The item asks the candidate to derive the value of sheet-steel imports from plotted volumes and the unit price.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "55,550"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 13,
+      "canonicalQuestionId": "cse-2018-csat-13",
+      "sourcePages": [
+        7
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "008a51f0cd146778e800e92ba71ed103e5a2ef9470312b4b995b50a2221d8559",
+        "optionsHash": "40caa0a25b828aaa77e5ec22d5e79eaa08e66ec96a3c73dddeb13198b31ae407",
+        "figure": {
+          "asset": "/question-figures/cse-2018-csat/q11-13.png",
+          "pdfPage": 7,
+          "crop": [
+            0.5216603773584906,
+            0.21421052631578946,
+            0.968937106918239,
+            0.3940350877192983
+          ],
+          "sha256": "d84b6bfa7f111f4d830293c2b10bde6f1ca02cd1792967225348f5d409f6ca40"
+        },
+        "sharedContextId": "cse-2018-csat-context-11"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:data-interpretation:interpreting-data:bar-and-line-charts",
+        "section": "Data Interpretation",
+        "chapter": "Interpreting data",
+        "leaf": "Bar and line charts",
+        "rationale": "The item asks the candidate to compare the aggregate import volumes of two plotted series.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "1·2: 1"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 14,
+      "canonicalQuestionId": "cse-2018-csat-14",
+      "sourcePages": [
+        9
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "788e4ff9fc08c6b45afa1dac7d1e4cd5c8082fa19b61c5f591e69eb0ae202313",
+        "optionsHash": "bc26a9a4e6aa856d69d583c5edc823714ce6975798d733d728d2b6d0081d4c34",
+        "figure": {
+          "asset": "/question-figures/cse-2018-csat/q14-16.png",
+          "pdfPage": 9,
+          "crop": [
+            0.06571069182389937,
+            0.20982456140350877,
+            0.4510377358490566,
+            0.2957894736842105
+          ],
+          "sha256": "19b868f2d070e8965d663c6f02a4a975b436d8d38e9b5300986a481a1a971053"
+        },
+        "sharedContextId": "cse-2018-csat-context-14"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:general-mental-ability:mental-ability:cubes-and-spatial-reasoning",
+        "section": "General Mental Ability",
+        "chapter": "Mental ability",
+        "leaf": "Cubes and spatial reasoning",
+        "rationale": "The item asks the candidate to infer the opposite face of a cube from its rotated views.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "Three dots"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 15,
+      "canonicalQuestionId": "cse-2018-csat-15",
+      "sourcePages": [
+        9
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "e31666fb87f7f4d08556cdaeed014128a9be80d3b9308c0d0435def70ce92f58",
+        "optionsHash": "b15e8b942404634b16dec852fae6d63804917da156ad031302f4292b5ebc7133",
+        "figure": {
+          "asset": "/question-figures/cse-2018-csat/q14-16.png",
+          "pdfPage": 9,
+          "crop": [
+            0.06571069182389937,
+            0.20982456140350877,
+            0.4510377358490566,
+            0.2957894736842105
+          ],
+          "sha256": "19b868f2d070e8965d663c6f02a4a975b436d8d38e9b5300986a481a1a971053"
+        },
+        "sharedContextId": "cse-2018-csat-context-14"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:general-mental-ability:mental-ability:cubes-and-spatial-reasoning",
+        "section": "General Mental Ability",
+        "chapter": "Mental ability",
+        "leaf": "Cubes and spatial reasoning",
+        "rationale": "The item asks the candidate to identify an opposite face by tracking the two-dot face across rotations.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "Four dots"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 16,
+      "canonicalQuestionId": "cse-2018-csat-16",
+      "sourcePages": [
+        9
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "fee4b4ac8902aa3b2a05213e2d64b35c364970b38c5cc357e307f2626caf041a",
+        "optionsHash": "0f1819a6a9f98d63fc3403f64b8310c0190ec711c8fe6eab95e16f3bd0158ff5",
+        "figure": {
+          "asset": "/question-figures/cse-2018-csat/q14-16.png",
+          "pdfPage": 9,
+          "crop": [
+            0.06571069182389937,
+            0.20982456140350877,
+            0.4510377358490566,
+            0.2957894736842105
+          ],
+          "sha256": "19b868f2d070e8965d663c6f02a4a975b436d8d38e9b5300986a481a1a971053"
+        },
+        "sharedContextId": "cse-2018-csat-context-14"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:general-mental-ability:mental-ability:cubes-and-spatial-reasoning",
+        "section": "General Mental Ability",
+        "chapter": "Mental ability",
+        "leaf": "Cubes and spatial reasoning",
+        "rationale": "The item asks the candidate to identify the face opposite the cross using the same cube rotations.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "Line"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 17,
+      "canonicalQuestionId": "cse-2018-csat-17",
+      "sourcePages": [
+        9,
+        11
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "42323ba19421c1fb830cc12bb42a3d77024f64a8d34d0862ebce9d6c5709f23b",
+        "optionsHash": "1569c0a4221e4df42eed69303b4b769ca2863b2e66c40b775ae59df4b5d68f65",
+        "sharedContextId": "cse-2018-csat-passage-17"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:explicit-information",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Explicit information",
+        "rationale": "The item asks the candidate to identify the education reforms the passage expressly treats as essential.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "3 only"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 18,
+      "canonicalQuestionId": "cse-2018-csat-18",
+      "sourcePages": [
+        9,
+        11
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "7fde053ebf67dddee2b13a08ed85bb57ba5aff1fd1d2fd1c1ab51fb4a967838b",
+        "optionsHash": "a7ec7e8163cc07e9ae17aa1183d534e0ceffd70523a9dadf55a38e39ed702490",
+        "sharedContextId": "cse-2018-csat-passage-17"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to distinguish assumptions about the education law from what the passage supports.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "1 only"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 19,
+      "canonicalQuestionId": "cse-2018-csat-19",
+      "sourcePages": [
+        9,
+        11
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "af6ff53e35d141c42ed29ab6ee84a642b7717499c1f7b44762c2639def43d860",
+        "optionsHash": "3cbec838859327fdd834c2ee2c1bd374a5e88f79270fd1d9e760bf72664c59f4",
+        "sharedContextId": "cse-2018-csat-passage-17"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:explicit-information",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Explicit information",
+        "rationale": "The item asks the candidate to identify the explicit teaching approach connected to the quality of learning.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "Inculcating learning through activities and discovery"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 20,
+      "canonicalQuestionId": "cse-2018-csat-20",
+      "sourcePages": [
+        9,
+        11
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "dc714650a67f9a6f6b7387f97d6922afb72fb6ab5c1104b3074731b736883752",
+        "optionsHash": "11683c54e6febf2facbf743cea99f7e8bca7ca55b3690a68c7322a5e76757174",
+        "sharedContextId": "cse-2018-csat-passage-17"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Central idea",
+        "rationale": "The item asks the candidate to identify the passage’s main point about the right to education.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "The Right to Free and Compulsory Education should include quality education for all."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 21,
+      "canonicalQuestionId": "cse-2018-csat-21",
+      "sourcePages": [
+        13
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "06eef9e14646cf7b008bcd91404b26c110c907b99f4f00f9c8ade9bf5b571e37",
+        "optionsHash": "131f4e7cc5fd280f2dae1aa1b4840a23ced70aa75f76fe4c33391364c8a19c3a",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:general-mental-ability:mental-ability:coding-and-classification",
+        "section": "General Mental Ability",
+        "chapter": "Mental ability",
+        "leaf": "Coding and classification",
+        "rationale": "The item asks the candidate to apply the letter substitution to another city name.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "CCIDD"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 22,
+      "canonicalQuestionId": "cse-2018-csat-22",
+      "sourcePages": [
+        13
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "984838b97ba1f312412e320c314ab24b0ab7e7fab8b32e59877433e6e9e9e659",
+        "optionsHash": "952481d48a3f7885627a13ee4d6e258a00de9eef462d5289904471e35be72426",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:general-mental-ability:mental-ability:coding-and-classification",
+        "section": "General Mental Ability",
+        "chapter": "Mental ability",
+        "leaf": "Coding and classification",
+        "rationale": "The item asks the candidate to apply a letter-to-digit substitution to a new word.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "92323"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 23,
+      "canonicalQuestionId": "cse-2018-csat-23",
+      "sourcePages": [
+        13
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "fa74a68118f239576c4896090012d659d4d7c0cf4e0859f022744c751fa215c7",
+        "optionsHash": "e7f34f239de55d4829d22638320582a07562ac489ece8c00b66d4b0aa4ce38c2",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:powers-roots-and-logarithms",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Powers, roots and logarithms",
+        "rationale": "The item asks the candidate to bound the difference between squared quantities using the given ranges.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "0 and 9"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 24,
+      "canonicalQuestionId": "cse-2018-csat-24",
+      "sourcePages": [
+        13
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "f659d93188cd7463bc3010e651ffc2a25fcf101dd00c6b48d81b9e1780a941e8",
+        "optionsHash": "2097d77a981be435957adaad3134afab595309e4af55ace44547aa953a7a8006",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:integers-and-fractions",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Integers and fractions",
+        "rationale": "The item asks the candidate to compare products and fractions of two ordered natural numbers.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "XY"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 25,
+      "canonicalQuestionId": "cse-2018-csat-25",
+      "sourcePages": [
+        13
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "08c129292764d571a1b70f1b2d7036e887332997da854fc92eb6b9ea8ae60efd",
+        "optionsHash": "4e7f251abcae5ab92d0b36f8b7c2a10f774beb6efbe68098865770393e49b1e5",
+        "sharedContextId": "cse-2018-csat-context-25"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:arrangements-and-puzzles",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Arrangements and puzzles",
+        "rationale": "The item asks the candidate to reconstruct the office layout and infer a relative location.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "C"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 26,
+      "canonicalQuestionId": "cse-2018-csat-26",
+      "sourcePages": [
+        13
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "4174d669d9741f7d74ecfc55f3cdb12ca27a5315bdb776a73a946b618420284a",
+        "optionsHash": "c15aa0185fe5a821bcc1c3906f4d2ac8882b622a5186bf39aec8c3166a823742",
+        "sharedContextId": "cse-2018-csat-context-25"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:arrangements-and-puzzles",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Arrangements and puzzles",
+        "rationale": "The item asks the candidate to use the office layout to determine immediate neighbours.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "A only"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 27,
+      "canonicalQuestionId": "cse-2018-csat-27",
+      "sourcePages": [
+        13,
+        15
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "2ad36f1576328bfe065f876e360d358d4f905def0239b8ef3d28e6505d08d50d",
+        "optionsHash": "073a0518a148bbca11504739a125ccb9c71398a4314570ef9ad5a9d2981d7fa5",
+        "sharedContextId": "cse-2018-csat-passage-27"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:explicit-information",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Explicit information",
+        "rationale": "The item asks the candidate to recover listed consequences of declining forest cover.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "1, 2, 3 and 4"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 28,
+      "canonicalQuestionId": "cse-2018-csat-28",
+      "sourcePages": [
+        13,
+        15
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "bb99fb14eae72557ffdb53e0f926868d13e7c62f06bbc43a16ac2304acef22bf",
+        "optionsHash": "9d5bb0f61da8327328ad29370ff02705fbe83e79d3e926c1b9cd31603dc54c23",
+        "sharedContextId": "cse-2018-csat-passage-27"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to check which inference about land degradation follows from the passage.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "1 only"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 29,
+      "canonicalQuestionId": "cse-2018-csat-29",
+      "sourcePages": [
+        13,
+        15
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "aa850f9878def96cbbb26a039a9c93a7a5ce0ea42133288181afb569e7a93fb4",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "sharedContextId": "cse-2018-csat-passage-27"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to evaluate the proposed assumptions about desertification.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "Neither 1 nor 2"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 30,
+      "canonicalQuestionId": "cse-2018-csat-30",
+      "sourcePages": [
+        13,
+        17
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "bead77ed672d2c35314820bfe42f182c1e9cdf5b31d2639938adb1a3e5d82b14",
+        "optionsHash": "6a8135dc22d8d19c7954115504b6cde87e5840f5d0695ac94b422f09e04653ba",
+        "sharedContextId": "cse-2018-csat-passage-30"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:explicit-information",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Explicit information",
+        "rationale": "The item asks the candidate to identify the adaptation measures the passage lists.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "1, 2 and 4 only"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 31,
+      "canonicalQuestionId": "cse-2018-csat-31",
+      "sourcePages": [
+        13,
+        17
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "966ad493f5e800e471576e73c4dce70302e2d00c36bab842b5e80f274e6cb717",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "sharedContextId": "cse-2018-csat-passage-30"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to check assumptions about livelihoods and crop diversity.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "Both 1 and 2"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 32,
+      "canonicalQuestionId": "cse-2018-csat-32",
+      "sourcePages": [
+        13,
+        17
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "ce0c6f8bb5ea5573206ce82df1f3aef452e6fda15bd23d3828392c1095b12984",
+        "optionsHash": "c5acfa003f4ea7b13421d61820a2932d0c5cabbe374bc87045d5eb0fbc2f60ee",
+        "sharedContextId": "cse-2018-csat-passage-32"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to infer what the author advocates in response to consumerism.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "Reducing our consumerism is very much in our own interest."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 33,
+      "canonicalQuestionId": "cse-2018-csat-33",
+      "sourcePages": [
+        13,
+        19
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "e5726042c02dba36e8f9ff41a59e24d9cf8bf87180c9d6d606084d917888383a",
+        "optionsHash": "750779c606021a5a797f2096ca6382b23ea34d2b50687bf28372c33974ae9b32",
+        "sharedContextId": "cse-2018-csat-passage-33"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:explicit-information",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Explicit information",
+        "rationale": "The item asks the candidate to identify the author’s stated view on acquiring leadership.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "leadership can be acquired as well as taught"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 34,
+      "canonicalQuestionId": "cse-2018-csat-34",
+      "sourcePages": [
+        19
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "dbcfbe6ee4608b1adabd106f2869a0fb7a2079516aa0a50008ae6fe497edfa45",
+        "optionsHash": "8bd90d3e4bd3614fbb7484b2e7dc20f4d9affd2164763f42f8cf7c8df6cebfc6",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:integers-and-fractions",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Integers and fractions",
+        "rationale": "The item asks the candidate to use place value and a reversed integer to recover a digit difference.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "2"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 35,
+      "canonicalQuestionId": "cse-2018-csat-35",
+      "sourcePages": [
+        19
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "800d8c7741621235f1587d69476bed48e1ca2d2faae620951f2d479ef0c9ce63",
+        "optionsHash": "a8c69cf8d966070c74c26eef6e37c0a966501727e30d8c0e7331d6184120ecbb",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:general-mental-ability:mental-ability:cubes-and-spatial-reasoning",
+        "section": "General Mental Ability",
+        "chapter": "Mental ability",
+        "leaf": "Cubes and spatial reasoning",
+        "rationale": "The item asks the candidate to count small edge cubes with precisely two painted faces.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "12"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 36,
+      "canonicalQuestionId": "cse-2018-csat-36",
+      "sourcePages": [
+        19
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "039fd9b072def8c00bdccf8d4a781a031aa044c7e365f100d86afc0801383488",
+        "optionsHash": "005fa8d58b60a5e9950a91c47240aad2339a02b45063a56e98b76a064f030946",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Counting and arrangements",
+        "rationale": "The item asks the candidate to count digit selections subject to a strict ordering constraint.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "85"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 37,
+      "canonicalQuestionId": "cse-2018-csat-37",
+      "sourcePages": [
+        19
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "d67a84f13d8f72c8720a1f106e9ee8db4b75fd289161d25c8369cbd0657de903",
+        "optionsHash": "a2127600169f28de0bbaa43e3077de34dce07003af6b9b5698d3b43c64d1c5be",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:deductive-reasoning:statements-and-conclusions",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Deductive reasoning",
+        "leaf": "Statements and conclusions",
+        "rationale": "The item asks the candidate to derive an order relation that follows from the given comparisons.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "Pen < Book"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 38,
+      "canonicalQuestionId": "cse-2018-csat-38",
+      "sourcePages": [
+        21
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "e7b4dafd0c80e74b3646db33b41b7c081f0f7718ad97ccce2257b238968772ad",
+        "optionsHash": "dcfc801e7aa128624832990a3f1337843dffc47769c3808222714388c6798304",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:expressions-and-equations:simultaneous-equations-and-inequalities",
+        "section": "Basic Numeracy",
+        "chapter": "Expressions and equations",
+        "leaf": "Simultaneous equations and inequalities",
+        "rationale": "The item asks the candidate to expand and simplify a sale value expressed using two variables.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "3ax + 8"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 39,
+      "canonicalQuestionId": "cse-2018-csat-39",
+      "sourcePages": [
+        21
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "3d5d3a307566baaf82dfc054a9ba3da7352ef708ee9a8bce7e7a3643ca5032e0",
+        "optionsHash": "0164843c9606c66e831c7db02f1107fddcb4a4bc4c9a4ab8bee848845bcad26e",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:applied-arithmetic:probability",
+        "section": "Basic Numeracy",
+        "chapter": "Applied arithmetic",
+        "leaf": "Probability",
+        "rationale": "The item asks the candidate to compute the probability of either of two mutually exclusive winning draws.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "\\(\\dfrac{4}{7}\\)"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 40,
+      "canonicalQuestionId": "cse-2018-csat-40",
+      "sourcePages": [
+        21
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "85dee7efaadafca56ac98fa59d032151b7907d6e7b252e436eaa2b5a9b80bb0a",
+        "optionsHash": "26227be09c78715f3660880ebaabcb6108dbd053650cb7d24d51418d789e54bf",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:applied-arithmetic:speed-time-and-distance",
+        "section": "Basic Numeracy",
+        "chapter": "Applied arithmetic",
+        "leaf": "Speed, time and distance",
+        "rationale": "The item asks the candidate to derive a speed ratio by comparing arcs traversed in equal time.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "6: 5"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 41,
+      "canonicalQuestionId": "cse-2018-csat-41",
+      "sourcePages": [
+        21
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "7c06679f2a7d943e940b55afc0d8fa269bb106400dc4efca36ee0a5633d7736a",
+        "optionsHash": "39b09987d79ec024a01d9d2bb8f5fd3db1338c565ab33fe5c8dad87342e0e951",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:commercial-arithmetic:percentages",
+        "section": "Basic Numeracy",
+        "chapter": "Commercial arithmetic",
+        "leaf": "Percentages",
+        "rationale": "The item asks the candidate to find the total marks from the percentage threshold and shortfall.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "150"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 42,
+      "canonicalQuestionId": "cse-2018-csat-42",
+      "sourcePages": [
+        21
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "722a58147b1aeea4423366060e88704a6bbbacc0be270be128dae6234ba73368",
+        "optionsHash": "81c1c6b72cb3aed4e194c629b4876b47d380ae8173c7abb3bdc26da618b34a39",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:sets-and-venn-diagrams",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Sets and Venn diagrams",
+        "rationale": "The item asks the candidate to derive the intersection of two sets from their totals and union.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "6"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 43,
+      "canonicalQuestionId": "cse-2018-csat-43",
+      "sourcePages": [
+        21
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "dce82c66658338523bb5b80b58ef0df1bed02ad018d265d2b5727e3399765cab",
+        "optionsHash": "ebb66390a4570bdb466c8d553dea16a22cff7984e2653831a1529d42cf9479f7",
+        "sharedContextId": "cse-2018-csat-context-43"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:arrangements-and-puzzles",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Arrangements and puzzles",
+        "rationale": "The item asks the candidate to match students, colleges, cities, and states using the given constraints.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "Gujarat"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 44,
+      "canonicalQuestionId": "cse-2018-csat-44",
+      "sourcePages": [
+        21,
+        23
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "3715b08c398dd7ad4db219fb26c94dcb191252dd2fe1e42d8acc13ac24152cb2",
+        "optionsHash": "bf791ce5f90c745c18b2bfcea9fc903a75922501dc0cc50fa027ba089fd37866",
+        "sharedContextId": "cse-2018-csat-context-43"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:arrangements-and-puzzles",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Arrangements and puzzles",
+        "rationale": "The item asks the candidate to match the science college to a city using the shared puzzle.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "city Q"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 45,
+      "canonicalQuestionId": "cse-2018-csat-45",
+      "sourcePages": [
+        21,
+        23
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "b6197dda7aa58a334f92711edb00d9472c9ee7f21eaba5dd384e64a0f141e4e1",
+        "optionsHash": "b80dad2255c8d939855e500a1f886e14c55979d7ea14599d7fec4cc821c1cd00",
+        "sharedContextId": "cse-2018-csat-context-43"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:arrangements-and-puzzles",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Arrangements and puzzles",
+        "rationale": "The item asks the candidate to deduce the placement of student C from the shared puzzle.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "Rajasthan"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 46,
+      "canonicalQuestionId": "cse-2018-csat-46",
+      "sourcePages": [
+        21,
+        23
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "0f22b488272e58586bc76cd0c370fef187e8eadbf6c3cabf2d841fe3b00a2b70",
+        "optionsHash": "fa2f7adb7a76491a0734f14c59da11b3cdd931463fca324757d7c845f110d102",
+        "sharedContextId": "cse-2018-csat-context-43"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:arrangements-and-puzzles",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Arrangements and puzzles",
+        "rationale": "The item asks the candidate to test a proposed placement against the complete college arrangement.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "D is not studying in city S."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 47,
+      "canonicalQuestionId": "cse-2018-csat-47",
+      "sourcePages": [
+        21,
+        23
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "f9145fafe785735acfb7eb4c50e819d30324b7133e5d1fc06811fdff7976a24d",
+        "optionsHash": "5ff6ac19db5934f95f0f63d8120f6a3e666a92e48f1d34c96f3c8c6b79314208",
+        "sharedContextId": "cse-2018-csat-context-43"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:arrangements-and-puzzles",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Arrangements and puzzles",
+        "rationale": "The item asks the candidate to identify a supported placement for the engineering college.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "D is studying there."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 48,
+      "canonicalQuestionId": "cse-2018-csat-48",
+      "sourcePages": [
+        21,
+        23
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "0f22b488272e58586bc76cd0c370fef187e8eadbf6c3cabf2d841fe3b00a2b70",
+        "optionsHash": "32f33c8a37a6c2aa774e2b87ab3948f85a52d18df4b5bee4264703d294a1ac9b",
+        "sharedContextId": "cse-2018-csat-context-43"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:arrangements-and-puzzles",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Arrangements and puzzles",
+        "rationale": "The item asks the candidate to test the stated student or institution locations against the arrangement.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "Engineering college is located in Assam."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 49,
+      "canonicalQuestionId": "cse-2018-csat-49",
+      "sourcePages": [
+        23
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "42bc5bbd2aecd521ac98b8a25bbd0a1fe9b6043d880ce6f5e4dcac207306e71e",
+        "optionsHash": "b9d34c6d52aab909c3aea88503ff74ecdb83ede36750d52eb8a768f61e48b777",
+        "sharedContextId": "cse-2018-csat-passage-49"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to evaluate assumptions about climate adaptation and development finance.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "2 and 3 only"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 50,
+      "canonicalQuestionId": "cse-2018-csat-50",
+      "sourcePages": [
+        23,
+        25
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "c72190a2d134da5217bbae7debeece3d01924d5e59f0c0c6c3087babbcb6eb8a",
+        "optionsHash": "cceb7ee032fcc859bdc365f0c4bf8c0e5ea8d68ce1ccb19540a7d771f5030db3",
+        "sharedContextId": "cse-2018-csat-passage-50"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to infer a health consequence of access to clean cooking fuel.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "Access to cooking gas can reduce premature deaths in poor households."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 51,
+      "canonicalQuestionId": "cse-2018-csat-51",
+      "sourcePages": [
+        23,
+        25
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "fbbb8e8eb63216440039728504627e9e012d75cd3dffcf0b00029038dd94187f",
+        "optionsHash": "907e930a43f35971271c6d086b08d38b657db919a7ec656079cd58041040dbd0",
+        "sharedContextId": "cse-2018-csat-passage-51"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to infer the implication of the author’s account of scientific knowledge.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "A happy world is a dream of science."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 52,
+      "canonicalQuestionId": "cse-2018-csat-52",
+      "sourcePages": [
+        23,
+        25
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "d553e6208f86c898df291b5f6760e8f2e38973ac4adf93f1b32d221034fcbccb",
+        "optionsHash": "4b17b73121912410b09c4ec41e9f5edd3a874ce9d15d8069c4e9dd62f1eb1171",
+        "sharedContextId": "cse-2018-csat-passage-52"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to infer what Arctic melting implies about competing geopolitical interests.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "Melting of summer ice in the Arctic leads to changes in the geopolitics."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 53,
+      "canonicalQuestionId": "cse-2018-csat-53",
+      "sourcePages": [
+        23,
+        27
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "50707d40678134b3885744ce813bd3cde11a5ea75e227212dda1257d3c014514",
+        "optionsHash": "19b42f627f82e74a1769628e3fb166503945664a2c22f74fa505ffde612ef419",
+        "sharedContextId": "cse-2018-csat-passage-53"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Central idea",
+        "rationale": "The item asks the candidate to identify the main point about the conflict between food security and trade.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "For India, food security collides with trade."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 54,
+      "canonicalQuestionId": "cse-2018-csat-54",
+      "sourcePages": [
+        23,
+        27
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "6d635e7fb08d57d99c1c7996f33e34f93d33e05c6fcf8cf494d82e2c423506f1",
+        "optionsHash": "4bb7bc31d4d567a0a6201e46fa840c3710d5c29740225e922bc90f201308ee4b",
+        "sharedContextId": "cse-2018-csat-passage-54"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to evaluate assumptions about education in a changing economy.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "2 only"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 55,
+      "canonicalQuestionId": "cse-2018-csat-55",
+      "sourcePages": [
+        23,
+        27,
+        29
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "cfc22163ea42851d6b8a2107a69fbab1e864f74833f22a2a8bbbce57e41ee1fe",
+        "optionsHash": "a1cc6d111845a8761627048450a21be94b21f68742480223dad054ef8bade9bb",
+        "sharedContextId": "cse-2018-csat-passage-55"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to infer the significance of differences in dietary responses.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "There is no perfect diet or one solution for obesity."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 56,
+      "canonicalQuestionId": "cse-2018-csat-56",
+      "sourcePages": [
+        23,
+        29
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "343d74fc37d2adeb4da0bc6081415d2e9a824f6c90855c9bca978d2738fcde4a",
+        "optionsHash": "3fbffe34d6c58b3c857cef0dbc5bb5518d501454058e31472d3932ff21dbf10c",
+        "sharedContextId": "cse-2018-csat-passage-56"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Central idea",
+        "rationale": "The item asks the candidate to identify the passage’s main message about climate risk and genetic diversity.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "Preserving crop genetic diversity is an insurance against the effects of climate change."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 57,
+      "canonicalQuestionId": "cse-2018-csat-57",
+      "sourcePages": [
+        29
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "87078a3fbdf3398a2aca69fbfa2cddc3a9e3a7d27d1275f2536a10d534e20991",
+        "optionsHash": "368dae69be92b5b11a7275b4943841ea3d28d978b752d7b1ed5c9ab2b636be74",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:commercial-arithmetic:profit-and-loss",
+        "section": "Basic Numeracy",
+        "chapter": "Commercial arithmetic",
+        "leaf": "Profit and loss",
+        "rationale": "The item asks the candidate to derive original cost from equal rates of profit and loss.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "₹ 30"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 58,
+      "canonicalQuestionId": "cse-2018-csat-58",
+      "sourcePages": [
+        29
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "006cfae76099c22ee2c32a92e093a2768eb0b0baa0d3a82e5b3b6fe9a2412240",
+        "optionsHash": "f3e5b80820162773c8fb073890d1d416f817ca17f85c654665ac0001dda4ce5f",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Counting and arrangements",
+        "rationale": "The item asks the candidate to count distinct sets of three equally spaced circle vertices.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "8"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 59,
+      "canonicalQuestionId": "cse-2018-csat-59",
+      "sourcePages": [
+        29
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "c382f6b31b4be9439af85ef252e6fa378052b97b5eef27d3aaf2587098db8eb8",
+        "optionsHash": "0ca3ccebbec34285542842bed197743ec142642bc6a1a42d5d18216b5a8e0feb",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:general-mental-ability:mental-ability:clocks-and-calendars",
+        "section": "General Mental Ability",
+        "chapter": "Mental ability",
+        "leaf": "Clocks and calendars",
+        "rationale": "The item asks the candidate to extend a date sequence through the 1996 leap-year calendar.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "25/3/96"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 60,
+      "canonicalQuestionId": "cse-2018-csat-60",
+      "sourcePages": [
+        29
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "e345da050b9817be08e8ad5dfc6658fe413a15778ea3afed900227e43b6a2f3e",
+        "optionsHash": "f5e26fda1379f906f2ae5987607beb8b71b30690eee8f0ed07d9097bc16ee783",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:measurement:area-and-tiling",
+        "section": "Basic Numeracy",
+        "chapter": "Measurement",
+        "leaf": "Area and tiling",
+        "rationale": "The item asks the candidate to derive a square’s area from a rectangular grid and its diagonal.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "1 sq cm"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 61,
+      "canonicalQuestionId": "cse-2018-csat-61",
+      "sourcePages": [
+        31
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "b571c9306364eccc4a247c9d6b332f3e78e8f7dc84986975b2027c80e5817efb",
+        "optionsHash": "0fae15587668b6dfb6085e88e43e2f2e81769e13ca3972d1460f0323255c5958",
+        "figure": {
+          "asset": "/question-figures/cse-2018-csat/q61.png",
+          "pdfPage": 31,
+          "crop": [
+            0.06075471698113207,
+            0.1256140350877193,
+            0.4931635220125786,
+            0.2914035087719298
+          ],
+          "sha256": "482efc1691af3fe11a06092290857c006bc587fa7c7c467fbe8527cd632dbea8"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:data-interpretation:interpreting-data:bar-and-line-charts",
+        "section": "Data Interpretation",
+        "chapter": "Interpreting data",
+        "leaf": "Bar and line charts",
+        "rationale": "The item asks the candidate to compare actual and expected work progress on a line chart.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "During the period from 1st April to 1st September, at no time was the actual progress more than the expected progress."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 62,
+      "canonicalQuestionId": "cse-2018-csat-62",
+      "sourcePages": [
+        31
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "35c35b9b87e828d19a929e726d0fa8e785ff77a408f4798ea4ba77bb4b929ed1",
+        "optionsHash": "7629b568dc196a3450f14fd4cc3db2109247a3e845356cf663151593ae72d5c6",
+        "figure": {
+          "asset": "/question-figures/cse-2018-csat/q62.png",
+          "pdfPage": 31,
+          "crop": [
+            0.1648301886792453,
+            0.6194736842105263,
+            0.4151069182389937,
+            0.7036842105263158
+          ],
+          "sha256": "5d66b35ef8539c75a41e6788cb819990e8a4857614d353ee4c2e1f22c34ba7b8"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Counting and arrangements",
+        "rationale": "The item asks the candidate to count ordered selections of three distinct colours.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "120"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 63,
+      "canonicalQuestionId": "cse-2018-csat-63",
+      "sourcePages": [
+        31
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "85c69eff465a51c331f81ef01631d77cfab2cf4e8846b74b093db3f5066e428d",
+        "optionsHash": "e1ba92e8141b453c9d3c4f077fa397ac5f03199bbc6c4eea3093f6067e8ef6b1",
+        "figure": {
+          "asset": "/question-figures/cse-2018-csat/q63-64.png",
+          "pdfPage": 31,
+          "crop": [
+            0.5340503144654088,
+            0.17298245614035088,
+            0.982566037735849,
+            0.41157894736842104
+          ],
+          "sha256": "35254b7a037ec9364c79ab4134a5cac61b0c1a2d5d88b25811eb774f933cc68e"
+        },
+        "sharedContextId": "cse-2018-csat-context-63"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:data-interpretation:interpreting-data:bar-and-line-charts",
+        "section": "Data Interpretation",
+        "chapter": "Interpreting data",
+        "leaf": "Bar and line charts",
+        "rationale": "The item asks the candidate to infer a population-growth trend from the difference between plotted rates.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "population growth rate shows no trend"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 64,
+      "canonicalQuestionId": "cse-2018-csat-64",
+      "sourcePages": [
+        31
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "53f5249e4eaae29f6d4039bf9da999900d15a8c17590bd8b9b5c0fd43c29e246",
+        "optionsHash": "35584a4eb71c82609638a54d53bf0626c94c030d78cae01e0cad34a944b0cfa0",
+        "figure": {
+          "asset": "/question-figures/cse-2018-csat/q63-64.png",
+          "pdfPage": 31,
+          "crop": [
+            0.5340503144654088,
+            0.17298245614035088,
+            0.982566037735849,
+            0.41157894736842104
+          ],
+          "sha256": "35254b7a037ec9364c79ab4134a5cac61b0c1a2d5d88b25811eb774f933cc68e"
+        },
+        "sharedContextId": "cse-2018-csat-context-63"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:data-interpretation:interpreting-data:bar-and-line-charts",
+        "section": "Data Interpretation",
+        "chapter": "Interpreting data",
+        "leaf": "Bar and line charts",
+        "rationale": "The item asks the candidate to test the proposed population statements against the birth and death rate graph.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "2 and 4"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 65,
+      "canonicalQuestionId": "cse-2018-csat-65",
+      "sourcePages": [
+        33
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "75c7458f64c33b02e89beb31e146598efe4281885aab77f44e717380445acb32",
+        "optionsHash": "3e6fe1fc35d2af76d18d580a24eacc49d4f997b3fcc0f51be5207e9185761856",
+        "figure": {
+          "asset": "/question-figures/cse-2018-csat/q65.png",
+          "pdfPage": 33,
+          "crop": [
+            0.10164150943396227,
+            0.17736842105263156,
+            0.4758176100628931,
+            0.6001754385964913
+          ],
+          "sha256": "9a3779504d0f506fa8a46df1aa25b3f5d992559f0103484afabf16843c37ee5a"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:data-interpretation:interpreting-data:bar-and-line-charts",
+        "section": "Data Interpretation",
+        "chapter": "Interpreting data",
+        "leaf": "Bar and line charts",
+        "rationale": "The item asks the candidate to compare ranges and rates using two scales for earnings data.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "slopes of the graphs are same"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 66,
+      "canonicalQuestionId": "cse-2018-csat-66",
+      "sourcePages": [
+        33
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "86ff9d162cbd95b4262c1c82083e14cfff09da0c107947935a9f0c9da35a0bc5",
+        "optionsHash": "308c07ad24b96a03f4e035ad0f7cae986c8d601602cb76002d5dd01b220ba341",
+        "figure": {
+          "asset": "/question-figures/cse-2018-csat/q66.png",
+          "pdfPage": 33,
+          "crop": [
+            0.5588301886792453,
+            0.14491228070175438,
+            0.9354842767295598,
+            0.3966666666666666
+          ],
+          "sha256": "9a85e0abe47afaca703ce2ccb99d9db2554c7ea7f5c8d538fc2154a35c0ac6f4"
+        },
+        "optionFigures": {
+          "A": {
+            "asset": "/question-figures/cse-2018-csat/q66-a.png",
+            "pdfPage": 33,
+            "crop": [
+              0.6443207547169811,
+              0.53,
+              0.7260943396226415,
+              0.5642105263157895
+            ],
+            "sha256": "fd0e9c3202e1a9a0febca533fb83a34760115f03e9d13fd3733fdf097ee908e7"
+          },
+          "B": {
+            "asset": "/question-figures/cse-2018-csat/q66-b.png",
+            "pdfPage": 33,
+            "crop": [
+              0.6443207547169811,
+              0.6185964912280703,
+              0.722377358490566,
+              0.6501754385964913
+            ],
+            "sha256": "485f518d8f193386e9f4bebf8bb31b8ba0591e3790f9487c8c989bcf81456b98"
+          },
+          "C": {
+            "asset": "/question-figures/cse-2018-csat/q66-c.png",
+            "pdfPage": 33,
+            "crop": [
+              0.6443207547169811,
+              0.7019298245614035,
+              0.7310503144654088,
+              0.7466666666666667
+            ],
+            "sha256": "0fbec411c26b30a590125d99ff2b90a6a7c2875bf0be561b24e1c2dab07e645a"
+          },
+          "D": {
+            "asset": "/question-figures/cse-2018-csat/q66-d.png",
+            "pdfPage": 33,
+            "crop": [
+              0.6443207547169811,
+              0.8036842105263159,
+              0.7248553459119497,
+              0.8370175438596491
+            ],
+            "sha256": "f78882ae6bfe12899fd5dfd071666e931493863325394576ab1be2f8f91ea64d"
+          }
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:general-mental-ability:mental-ability:cubes-and-spatial-reasoning",
+        "section": "General Mental Ability",
+        "chapter": "Mental ability",
+        "leaf": "Cubes and spatial reasoning",
+        "rationale": "The item asks the candidate to complete a figure matrix using recurring shapes and orientations.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "Straight line with a filled square at its left end and two hooked strokes hanging below"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 67,
+      "canonicalQuestionId": "cse-2018-csat-67",
+      "sourcePages": [
+        35
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "8a9462ebb0c4254e1bcad598e985dc01505abd6344c8d9baf921425cf8446f89",
+        "optionsHash": "dc8f7288bde54f01b09a853c8eaf7fbad9bcd855a6f63ef18102f58b75dfd5bd",
+        "figure": {
+          "asset": "/question-figures/cse-2018-csat/q67.png",
+          "pdfPage": 35,
+          "crop": [
+            0.10164150943396227,
+            0.11245614035087718,
+            0.4398867924528302,
+            0.5729824561403509
+          ],
+          "sha256": "f29743310963928b798c9262a2038374027d07471a8df9eae120a728dcb8d1ce"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:data-interpretation:interpreting-data:bar-and-line-charts",
+        "section": "Data Interpretation",
+        "chapter": "Interpreting data",
+        "leaf": "Bar and line charts",
+        "rationale": "The item asks the candidate to combine cost and sales-price graphs to determine the break-even quantity.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "2000"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 68,
+      "canonicalQuestionId": "cse-2018-csat-68",
+      "sourcePages": [
+        35
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "7b2fdaf1e60e22980e93c9a9053070852b0e5a3e0b2407f986f28df00ad4ec2d",
+        "optionsHash": "97688fee5db3d43e468970bc0da9289fa5b6b24b868e0b3de5ce8dffd1456e84",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:commercial-arithmetic:ratio-and-proportion",
+        "section": "Basic Numeracy",
+        "chapter": "Commercial arithmetic",
+        "leaf": "Ratio and proportion",
+        "rationale": "The item asks the candidate to use the equivalent adult and child capacities to find remaining space.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "10"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 69,
+      "canonicalQuestionId": "cse-2018-csat-69",
+      "sourcePages": [
+        35
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "ce5578d1ceaca9abd8e6d4bf6137c16fc886f4092214a2081822f2aa04216551",
+        "optionsHash": "946afa42e96f66a234c5f6a7f32f811421cc988e6d1337c014466838dc3da67b",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:commercial-arithmetic:simple-and-compound-interest",
+        "section": "Basic Numeracy",
+        "chapter": "Commercial arithmetic",
+        "leaf": "Simple and compound interest",
+        "rationale": "The item asks the candidate to apply annual compounding and sequential repayments to a balance.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "₹ 11,250"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 70,
+      "canonicalQuestionId": "cse-2018-csat-70",
+      "sourcePages": [
+        35
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "9320163a1cde7f9954d29720fec6888a2ce7023ff28990a6816a6fbc69346233",
+        "optionsHash": "ff8bf4b5e9480f09f570b008561f3a3657620fca4974c7369f815ae8b4eb166c",
+        "figure": {
+          "asset": "/question-figures/cse-2018-csat/q70.png",
+          "pdfPage": 35,
+          "crop": [
+            0.574937106918239,
+            0.3712280701754386,
+            0.982566037735849,
+            0.5677192982456141
+          ],
+          "sha256": "9ce4761147db9ae486242dc99d8183c071687a5311e53dd21ed70328503c1d79"
+        },
+        "optionFigures": {
+          "A": {
+            "asset": "/question-figures/cse-2018-csat/q70-a.png",
+            "pdfPage": 35,
+            "crop": [
+              0.6554716981132075,
+              0.6940350877192982,
+              0.7620251572327045,
+              0.7659649122807018
+            ],
+            "sha256": "cc7bceac095abec5cbbaf45628a23006bb0f15b7b6722c147bf69b3009a8acef"
+          },
+          "B": {
+            "asset": "/question-figures/cse-2018-csat/q70-b.png",
+            "pdfPage": 35,
+            "crop": [
+              0.8797295597484277,
+              0.6914035087719299,
+              0.982566037735849,
+              0.7633333333333333
+            ],
+            "sha256": "f940411d2838b4eb31f7c9509a91cba1c54b318eae09f53f745fa75fa228e510"
+          },
+          "C": {
+            "asset": "/question-figures/cse-2018-csat/q70-c.png",
+            "pdfPage": 35,
+            "crop": [
+              0.6567106918238993,
+              0.7747368421052632,
+              0.7632641509433963,
+              0.8475438596491228
+            ],
+            "sha256": "bfa740e193beddd53e71cc60eb86017960a31d145bd2bd8b2c7e0eec8828c977"
+          },
+          "D": {
+            "asset": "/question-figures/cse-2018-csat/q70-d.png",
+            "pdfPage": 35,
+            "crop": [
+              0.8809685534591195,
+              0.772982456140351,
+              0.982566037735849,
+              0.8457894736842105
+            ],
+            "sha256": "947fb29387b758a170af00856a159238a4d93f9c8fda9ac184e0e8438572f7b0"
+          }
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:general-mental-ability:mental-ability:cubes-and-spatial-reasoning",
+        "section": "General Mental Ability",
+        "chapter": "Mental ability",
+        "leaf": "Cubes and spatial reasoning",
+        "rationale": "The item asks the candidate to track movement through sectors to extend a diagram sequence.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "Square in top sector, triangle in lower-left sector"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 71,
+      "canonicalQuestionId": "cse-2018-csat-71",
+      "sourcePages": [
+        37
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "1f310f8248372475be23026d6a1626f0ac68f75549b2b6ebfa6c5c6fd1482eca",
+        "optionsHash": "19fa372ca3edc0e07b71067249f2a94cea2ecdb45e70e44a8f2b6983c0fb872d",
+        "figure": {
+          "asset": "/question-figures/cse-2018-csat/q71.png",
+          "pdfPage": 37,
+          "crop": [
+            0.03845283018867924,
+            0.1931578947368421,
+            0.4820125786163522,
+            0.6326315789473685
+          ],
+          "sha256": "878872001a0e875ee0b01c9b48ac01f5152dffe3658bd7bea289a441d068bd57"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:data-interpretation:interpreting-data:bar-and-line-charts",
+        "section": "Data Interpretation",
+        "chapter": "Interpreting data",
+        "leaf": "Bar and line charts",
+        "rationale": "The item asks the candidate to use two countries’ plotted age profiles to compare dependency ratios.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "1 and 3 only"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 72,
+      "canonicalQuestionId": "cse-2018-csat-72",
+      "sourcePages": [
+        37
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "469d76f75f8b30cf235685a9588421feb52dbae7c2a102eccaa844e70020a4c3",
+        "optionsHash": "f4b3fe2f2784ece8a8765109154824e6bfd291692bd08142569e927b84fafad3",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:arrangements-and-puzzles",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Arrangements and puzzles",
+        "rationale": "The item asks the candidate to infer a player’s performance rank from the positions in a doubles game.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "Her brother"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 73,
+      "canonicalQuestionId": "cse-2018-csat-73",
+      "sourcePages": [
+        39
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "3e84a06bb23243d1a33f7e94f04e0840674d8e8852ff9b8bb132ab4d6097d0a9",
+        "optionsHash": "4e7126935f4cb6aa39fc21cc602c36a83a5558d706ab452bef7bd331541ae61f",
+        "figure": {
+          "asset": "/question-figures/cse-2018-csat/q73.png",
+          "pdfPage": 39,
+          "crop": [
+            0.039691823899371065,
+            0.18614035087719297,
+            0.4882075471698113,
+            0.4571929824561404
+          ],
+          "sha256": "524a8b32ae6ebd9e741caf18c23c255756f4ec4ff89c436c4e54e0bb85f26886"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:data-interpretation:interpreting-data:bar-and-line-charts",
+        "section": "Data Interpretation",
+        "chapter": "Interpreting data",
+        "leaf": "Bar and line charts",
+        "rationale": "The item asks the candidate to infer the reason for coordinated policy-rate changes from the plotted trends.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "Anti-inflationary stance"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 74,
+      "canonicalQuestionId": "cse-2018-csat-74",
+      "sourcePages": [
+        39
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "6934679223e8e104148d9a08d87cca049a39252a5ff5ac91fe318cab8ba74906",
+        "optionsHash": "efe65559144ddb184ccf7908bf24ee56634a4669372b7f88507080b95162204a",
+        "sharedContextId": "cse-2018-csat-context-74"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:data-interpretation:interpreting-data:tables",
+        "section": "Data Interpretation",
+        "chapter": "Interpreting data",
+        "leaf": "Tables",
+        "rationale": "The item asks the candidate to check proposed relationships among three variables in a table of States.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": [
+          "1 and 3"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 75,
+      "canonicalQuestionId": "cse-2018-csat-75",
+      "sourcePages": [
+        39,
+        41
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "1b38afae36b3b1a6257b35ba34ec176ffe7f7fe21e3da69edcb37f01f87b6a89",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "sharedContextId": "cse-2018-csat-context-74"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:data-interpretation:interpreting-data:tables",
+        "section": "Data Interpretation",
+        "chapter": "Interpreting data",
+        "leaf": "Tables",
+        "rationale": "The item asks the candidate to distinguish warranted conclusions from unsupported assumptions about the State figures.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "Neither 1 nor 2"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 76,
+      "canonicalQuestionId": "cse-2018-csat-76",
+      "sourcePages": [
+        41
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "3a9d46fecf0c36e61fd76c0c7b7173dc4ee77704bf56968312d655e797bcd030",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "figure": {
+          "asset": "/question-figures/cse-2018-csat/q76.png",
+          "pdfPage": 41,
+          "crop": [
+            0.045886792452830186,
+            0.5440350877192983,
+            0.4882075471698113,
+            0.7782456140350877
+          ],
+          "sha256": "851c3b59fc93101a044bc07bff3ab23306ed139583c0e7151ed99a710f4f59c9"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:data-interpretation:interpreting-data:bar-and-line-charts",
+        "section": "Data Interpretation",
+        "chapter": "Interpreting data",
+        "leaf": "Bar and line charts",
+        "rationale": "The item asks the candidate to infer changes in revenue composition from the plotted tax shares.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "1 only"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 77,
+      "canonicalQuestionId": "cse-2018-csat-77",
+      "sourcePages": [
+        41
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "6a3e5f21ae64a9bdde605a8f40f387ce9da29706bc08bde39e93a816dcd17db0",
+        "optionsHash": "a0052baa47cb5412ce43c60bcd3449a4e77a0dd06f00dc1d4211258b1b054b08",
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:expressions-and-equations:simultaneous-equations-and-inequalities",
+        "section": "Basic Numeracy",
+        "chapter": "Expressions and equations",
+        "leaf": "Simultaneous equations and inequalities",
+        "rationale": "The item asks the candidate to test sign restrictions on variables in a linear relationship.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "Neither 1 nor 2 nor 3"
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 78,
+      "canonicalQuestionId": "cse-2018-csat-78",
+      "sourcePages": [
+        43
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "8b6b14c0150ee8265b5759eaca53d933ecb3dfc96b038d0f656a349827530d1b",
+        "optionsHash": "792a855e13453ccd2bfd99b20e7d5ae477cfed4789f855a1052be8770453b0d1",
+        "sharedContextId": "cse-2018-csat-passage-78"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Central idea",
+        "rationale": "The item asks the candidate to identify the passage’s main message about the environmental costs of meat.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": [
+          "Environmental cost of meat production is unsustainable when it is produced through industrial farming."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 79,
+      "canonicalQuestionId": "cse-2018-csat-79",
+      "sourcePages": [
+        43
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "17d3c1b99f330c4cf0ae5430fdd48cfb313ce51ddbc6057029288d031f4d6387",
+        "optionsHash": "d5bca2586f851b80ff14e593ed26ce9513508df1227ada79a39f5ee73f675d85",
+        "sharedContextId": "cse-2018-csat-passage-79"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Central idea",
+        "rationale": "The item asks the candidate to identify the passage’s main point about safe wildlife corridors.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": [
+          "Safe wildlife corridors between protected areas is an essential aspect of conservation efforts."
+        ]
+      }
+    },
+    {
+      "printedQuestionNumber": 80,
+      "canonicalQuestionId": "cse-2018-csat-80",
+      "sourcePages": [
+        43
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "100993600cbc6215fa992d92c397c4281c09503d0949968685b5500328663d37",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+        "sharedContextId": "cse-2018-csat-passage-79"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to evaluate assumptions about relocating wildlife and conservation programmes.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the existing CSAT leaf definitions and the printed context. Probability and set overlap have defined leaves."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": [
+          "1 only"
+        ]
+      }
+    }
+  ]
+}

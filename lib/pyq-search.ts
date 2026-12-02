@@ -5,8 +5,10 @@ import { geomorphicReviewPlacements } from './geomorphic-review-placements';
 import {getPreparationInventory, preparationPathResolver} from './preparation-catalog';
 import {isPreparationExam} from './preparation-exams';
 import {isReviewedCsePaperQuestion} from './paper-practice-catalog';
+import {practiceQuestionMedia} from './practice-question-media';
+import type {PracticeQuestion} from './practice-types';
 
-export type PyqSearchResult = Pick<PyqQuestion,'id'|'exam'|'year'|'paper'|'questionNumber'|'subject'|'topic'|'subtopic'|'promptLines'|'options'|'sharedContext'|'underlined'> & { detailsPath?:string; contentRevision:number; syllabus: { subject:string; head:string; chapter:string; subtopic:string; scopeId:string } | null };
+export type PyqSearchResult = Pick<PyqQuestion,'id'|'exam'|'year'|'paper'|'questionNumber'|'subject'|'topic'|'subtopic'|'promptLines'|'options'|'sharedContext'|'underlined'> & Pick<PracticeQuestion,'figure'|'optionFigures'> & { detailsPath?:string; contentRevision:number; syllabus: { subject:string; head:string; chapter:string; subtopic:string; scopeId:string } | null };
 
 const normalize=(value:string)=>value.toLocaleLowerCase('en-IN').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();
 
@@ -24,5 +26,5 @@ export function searchPyqs(rawQuery:string,limit=50){
  }).filter((value):value is {question:PyqQuestion;score:number}=>!!value).sort((a,b)=>b.question.year-a.question.year||b.question.paper.localeCompare(a.question.paper,undefined,{numeric:true})||b.score-a.score||a.question.questionNumber-b.question.questionNumber);
  const counts=Object.fromEntries(PYQ_EXAMS.map(exam=>[exam,matches.filter(({question})=>question.exam===exam).length])) as Record<PyqExam,number>;
  const resolvers = new Map(PYQ_EXAMS.filter(isPreparationExam).map(exam=>[exam,preparationPathResolver(getPreparationInventory(exam))]));
- return {query:rawQuery.trim(),total:matches.length,counts,results:matches.slice(0,Math.max(1,Math.min(limit,100))).map(({question})=>{const path=isPreparationExam(question.exam) ? resolvers.get(question.exam)?.(question) : getQuestionPath(question);return {id:question.id,exam:question.exam,year:question.year,paper:question.paper,questionNumber:question.questionNumber,subject:question.subject,topic:question.topic,subtopic:question.subtopic,promptLines:question.promptLines,options:question.options,sharedContext:question.sharedContext,underlined:question.underlined,detailsPath:isReviewedCsePaperQuestion(question.id)?'/pyqs/CSE/'+question.year+'/'+question.id:undefined,contentRevision:questionContentRevision(question.id),syllabus:path?{subject:path.subject,head:path.head,chapter:path.topic,subtopic:path.subtopic,scopeId:path.subtopicId}:null};})};
+ return {query:rawQuery.trim(),total:matches.length,counts,results:matches.slice(0,Math.max(1,Math.min(limit,100))).map(({question})=>{const path=isPreparationExam(question.exam) ? resolvers.get(question.exam)?.(question) : getQuestionPath(question);return {id:question.id,exam:question.exam,year:question.year,paper:question.paper,questionNumber:question.questionNumber,subject:question.subject,topic:question.topic,subtopic:question.subtopic,promptLines:question.promptLines,options:question.options,sharedContext:question.sharedContext,underlined:question.underlined,...practiceQuestionMedia(question),detailsPath:isReviewedCsePaperQuestion(question.id)?'/pyqs/CSE/'+question.year+'/'+question.id:undefined,contentRevision:questionContentRevision(question.id),syllabus:path?{subject:path.subject,head:path.head,chapter:path.topic,subtopic:path.subtopic,scopeId:path.subtopicId}:null};})};
 }

@@ -9,6 +9,7 @@ import { allocateCustomPractice, CUSTOM_PRACTICE_MAX_QUESTIONS, customPracticeMi
 import { buildSelectionIndex } from "../../../lib/practice-selection";
 import { PYQ_EXAMS, getExamQuestions, getLegacyQuestionPath, getSubjectPracticeInventory, isPyqExam, pyqQuestions, type PracticeInventoryNode, type PyqExam, type PyqQuestion } from "../../../lib/pyq-catalog";
 import {isPaperPracticeKey,paperSourceExclusions,resolvePaperKeys} from '../../../lib/paper-practice-catalog';
+import { practiceQuestionMedia } from '../../../lib/practice-question-media';
 import type { CustomPracticeAllocation, CustomPracticeQuota, PracticeFrozenScope, PracticePathSelection, PracticeQuestion, PracticeRecipe, PracticeRecipeV2, PracticeRecipeV5, PracticeRecipeV6, PracticeSnapshot } from "../../../lib/practice-types";
 
 function seededShuffle<T>(items: T[], seed: string) {
@@ -374,10 +375,7 @@ export async function POST(request: Request) {
       sourceTextHash: question.sourceTextHash,
       contentRevision: questionContentRevision(question.id),
       ...(['official-provisional','reasoned-verified'].includes(questionReview(question.id)?.status??'')?{answerKeyStatus:questionReview(question.id)!.status as 'official-provisional'|'reasoned-verified'}:{}),
-      figure: question.requiresFigure && question.figureKey ? {
-        src: question.figureKey,
-        alt: question.figureAlt || "Original figure supplied with this question",
-      } : undefined,
+      ...practiceQuestionMedia(question),
     };
   });
   const sourceExclusions = 'version' in recipe && recipe.version === 5 ? paperSourceExclusions(recipe.paperKeys) : [];

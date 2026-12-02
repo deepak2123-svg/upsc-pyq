@@ -1,5 +1,6 @@
 import type { ReactNode, Ref } from "react";
-import type { PracticePromptBlock } from "../../lib/practice-prompt";
+import {formatPracticeText,type PracticePromptBlock} from "../../lib/practice-prompt";
+import type {PracticeQuestionFigure} from '../../lib/practice-types';
 import {MathText} from './math-text';
 import { PracticeFigure, PracticeTable } from "./practice-media";
 
@@ -17,14 +18,13 @@ function PromptTable({ interactive, label, children }: { interactive: boolean; l
 export function PracticePromptView({ blocks, className, figure, underlined, interactive = false, containerRef, accessibleName }: {
   blocks: PracticePromptBlock[];
   className: string;
-  figure?: { src: string; alt: string };
+  figure?: PracticeQuestionFigure;
   underlined?: string[];
   interactive?: boolean;
   containerRef?: Ref<HTMLDivElement>;
   accessibleName?: string;
 }) {
-  return <div className={className} ref={containerRef} tabIndex={-1} role={accessibleName ? "group" : undefined} aria-label={accessibleName}>
-    {blocks.map((block, index) => {
+  const content = blocks.map((block, index) => {
       if (block.kind === "statement") return <p className={block.marker.length>5?"paper-statement paper-statement-labelled":"paper-statement"} key={index}><b>{block.marker}</b><span><PromptText value={block.text} underlined={underlined} interactive={interactive}/></span></p>;
       if (block.kind === "text") return <p key={index}><PromptText value={block.text} underlined={underlined} interactive={interactive}/></p>;
       if (block.kind === "error-line") return <div className="paper-error-line" key={index}>{block.segments.map(segment=><span className="paper-error-segment" key={segment.marker}><span><PromptText value={segment.text} underlined={underlined} interactive={interactive}/></span><b>{segment.marker}</b></span>)}</div>;
@@ -65,7 +65,16 @@ export function PracticePromptView({ blocks, className, figure, underlined, inte
           })}</tbody>
         </table>
       </PromptTable>;
-    })}
-    {figure && (interactive ? <PracticeFigure {...figure}/> : <figure className="question-figure"><img src={figure.src} alt={figure.alt} /><figcaption>Figure supplied with the original question</figcaption></figure>)}
+  });
+  if (figure) {
+    const anchor = figure.after && formatPracticeText(figure.after).trim();
+    const anchorIndex = blocks.findIndex(block => block.kind === 'text' && block.text === anchor);
+    const figureContent = interactive
+      ? <PracticeFigure key="source-figure" src={figure.src} alt={figure.alt}/>
+      : <figure className="question-figure" key="source-figure"><img src={figure.src} alt={figure.alt}/><figcaption>Figure supplied with the original question</figcaption></figure>;
+    content.splice(anchorIndex < 0 ? content.length : anchorIndex + 1, 0, figureContent);
+  }
+  return <div className={className} ref={containerRef} tabIndex={-1} role={accessibleName ? "group" : undefined} aria-label={accessibleName}>
+    {content}
   </div>;
 }

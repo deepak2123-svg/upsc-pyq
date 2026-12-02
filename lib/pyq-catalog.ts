@@ -33,6 +33,8 @@ export type PyqQuestion = {
   requiresFigure?: boolean;
   figureKey?: string | null;
   figureAlt?: string | null;
+  figureAfter?: string;
+  optionFigures?: Record<string, string>;
   additionalPaths?: { subject: string; head: string; chapter: string; subtopic: string; taxonomyId?:string }[];
 };
 
