@@ -34,7 +34,7 @@ import {getPreparationInventory} from '../../../lib/preparation-catalog';
 import {questionEligible} from '../../../lib/question-review';
 import type {PracticeRecipeV4,PracticeRecipeV5} from '../../../lib/practice-types';
 import {reviewedCsePaperBySlug,reviewedCsePaperSlugs,resolvePaperKeys} from '../../../lib/paper-practice-catalog';
-import {csePaperName} from '../../../lib/cse-paper';
+import {csePaperName,paperScoringExclusionNotice} from '../../../lib/cse-paper';
 
 type PaperQuestion={id:string;questionNumber:number;preparationScope:string};
 type PaperData={paperId:string;questions:PaperQuestion[];evidence?:{status:string;series?:string;url?:string;asset?:string|null;sha256?:string|null}};
@@ -131,10 +131,12 @@ function CsePastPaperPage({paper}:{paper:ReviewedCsePaper}) {
    <p>{count} scored / {questions.length} printed · {date}</p>
   </header>
   {evidence.droppedQuestions.length>0&&<p className="original-paper-notice">Questions excluded by UPSC are recorded in the answer key and are outside the practice score.</p>}
+  {evidence.scoringExclusion ? <p className="original-paper-notice">{paperScoringExclusionNotice(evidence.scoringExclusion)}</p> : null}
   <OfficialPaperLauncher choices={[{label:'Full '+paperName,count,recipe}]} paperTitle={title} timeLimitLabel={paperName}/>
   <details className="original-paper-provenance">
    <summary>Source and answer evidence</summary>
    <p><a href={source.originalPdfUrl}>Original bilingual question paper</a> · <a href={evidence.asset}>Preserved {keyType} key</a> · <a href={evidence.url}>{evidence.archived ? 'Archived key source' : 'Official '+keyType+' key on UPSC'}</a></p>
+   {evidence.scoringExclusion ? <p><a href={evidence.scoringExclusion.sourceUrl}>Official scoring instructions</a></p> : null}
    <p>Key SHA-256 <code>{evidence.sha256}</code></p>
   </details>
   <p><Link href={'/prepare/CSE?view='+view}>Practise by syllabus topic</Link> · <Link href={'/trends?exam=CSE&view='+view}>CSE trends</Link></p>

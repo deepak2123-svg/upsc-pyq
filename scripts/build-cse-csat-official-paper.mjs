@@ -16,6 +16,7 @@ const signoff = readJson(auditPath+'-source-signoff.json');
 const key = readJson(auditPath+'-key-transcriptions.json');
 const source = register.sourceIdentity;
 const keyDocument = register.officialKeyDocuments[0];
+const scoringExclusion = keyDocument.scoringExclusion;
 const evidence = {
   status: keyDocument.type,
   series: source.bookletSeries,
@@ -24,6 +25,7 @@ const evidence = {
   sha256: keyDocument.sha256,
   ...(keyDocument.archiveVerifiedBy?.length && {archived:true}),
   droppedQuestions: keyDocument.droppedQuestions,
+  ...(scoringExclusion && {scoringExclusion}),
 };
 assert.deepEqual([source.exam, source.year, source.paperNumber], ['CSE', year, 'II']);
 assert.equal(evidence.status,'official-final');
@@ -52,7 +54,9 @@ assert.deepEqual(byRow, key.options);
 assert.deepEqual(columnPass.columns.flatMap(column => [...column]), key.options);
 assert.equal(key.options.length, expectedNumbers.length);
 assert.deepEqual(expectedNumbers.filter(number => key.options[number-1]==='-'), evidence.droppedQuestions);
-assert.equal(keyDocument.scored,expectedNumbers.length-evidence.droppedQuestions.length);
+assert.deepEqual(expectedNumbers.filter(number => key.options[number-1]===''), scoringExclusion?.questionNumbers ?? []);
+assert.ok(!scoringExclusion || (scoringExclusion.reason.trim() && new URL(scoringExclusion.sourceUrl).protocol==='https:'));
+assert.equal(keyDocument.scored,expectedNumbers.length-evidence.droppedQuestions.length-(scoringExclusion?.questionNumbers.length??0));
 
 const oldBank = readJson('content/question-bank.json').questions;
 const previousIds = new Set(oldBank.map(question => question.id));
@@ -77,9 +81,10 @@ const questions = draft.records.map((record, index) => {
   const slot = register.printedQuestionSlots[index];
   const {promptLines:questionLines, options, sharedContextId, figure, optionFigures} = record.reproduction;
   const {primaryId, section, chapter, leaf, rationale} = record.classification;
-  const acceptedAnswers = key.options[index]==='-' ? [] : [...key.options[index]];
+  const excludedByRule = scoringExclusion?.questionNumbers.includes(number);
+  const acceptedAnswers = excludedByRule || key.options[index]==='-' ? [] : [...key.options[index]];
   assert.ok(acceptedAnswers.every(answer => /^[A-D]$/.test(answer)));
-  assert.ok(acceptedAnswers.length || evidence.droppedQuestions.includes(number));
+  assert.ok(acceptedAnswers.length || excludedByRule || evidence.droppedQuestions.includes(number));
   assert.equal(new Set(acceptedAnswers).size,acceptedAnswers.length);
   const answer = acceptedAnswers[0] ?? null;
   const status = answer ? evidence.status : 'withdrawn';
@@ -111,11 +116,13 @@ const questions = draft.records.map((record, index) => {
     }
   }
   const sourceText = promptLines.join('\n');
-  policy[id] = {status,revision:1,contentRevision:0,preparationScope:'csat'};
+  policy[id] = {status,revision:1,contentRevision:0,preparationScope:'csat',
+    ...(excludedByRule && {exclusionReason:scoringExclusion.reason+'.'}),
+  };
   if (answer) placements.push({questionId:id,target:'CSE',status:'approved',subtopicId:primaryId,rationale});
   const explanation = answer
     ? 'UPSC’s final key accepts '+acceptedAnswers.join(' or ')+' for Series '+evidence.series+' question '+number+'.'
-    : 'UPSC excluded this question from scoring in the final key.';
+    : excludedByRule ? scoringExclusion.reason+'.' : 'UPSC excluded this question from scoring in the final key.';
   return {
     id,exam:'CSE',year,paper:'GS-II',questionNumber:number,origin:'pyq',
     sourceText,sourceTextHash:hash(sourceText),sourceTextLocked:true,preparationScope:'csat',
@@ -143,6 +150,7 @@ const review = {
   paperId,sourceRegister:auditPath+'-paper-register.json',reviewSignoff:auditPath+'-source-signoff.json',
   expected:expectedNumbers.length,reusedSourceOccurrences:0,newSourceOccurrences:questions.length,
   eligible:placements.length,withdrawn:evidence.droppedQuestions,unresolved:[],
+  ...(scoringExclusion && {scoringExclusion}),
   questionSlots:questions.map((question,index) => ({
     printedQuestionNumber:question.questionNumber,canonicalQuestionId:question.id,
     sourcePages:question.source.originalPages,accountingAction:'new',disposition:question.source.answerStatus,

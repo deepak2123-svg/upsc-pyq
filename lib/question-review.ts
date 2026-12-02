@@ -13,6 +13,7 @@ import cse2016CsatPolicy from '../content/cse-2016-csat-official-review-policy.j
 import cse2015GsPolicy from '../content/cse-2015-gs-i-official-review-policy.json' with {type:'json'};
 import cse2015CsatPolicy from '../content/cse-2015-csat-official-review-policy.json' with {type:'json'};
 import cse2014GsPolicy from '../content/cse-2014-gs-i-official-review-policy.json' with {type:'json'};
+import cse2014CsatPolicy from '../content/cse-2014-csat-official-review-policy.json' with {type:'json'};
 import cse2023CsatPolicy from '../content/cse-2023-csat-official-review-policy.json' with {type:'json'};
 import cse2024CsatPolicy from '../content/cse-2024-csat-official-review-policy.json' with {type:'json'};
 import cse2025CsatPolicy from '../content/cse-2025-csat-official-review-policy.json' with {type:'json'};
@@ -64,8 +65,9 @@ import officialNda2017IIPolicy from '../content/nda-2017-ii-official-review-poli
 export type QuestionReview = {
   status: string; revision: number; contentRevision: number;
   sourceCorrection?: {exam:string;year:number;paper:string;questionNumber:number};
+  exclusionReason?: string;
 };
-const officialPolicies={...cse2026GsPolicy,...cse2026CsatPolicy,...cse2025GsPolicy,...cse2025CsatPolicy,...cse2024GsPolicy,...cse2024CsatPolicy,...cse2023GsPolicy,...cse2023CsatPolicy,...cse2022GsPolicy,...cse2022CsatPolicy,...cse2014GsPolicy,...cse2015CsatPolicy,...cse2015GsPolicy,...cse2016CsatPolicy,...cse2016GsPolicy,...cse2017CsatPolicy,...cse2017GsPolicy,...cse2018CsatPolicy,...cse2018GsPolicy,...cse2019CsatPolicy,...cse2019GsPolicy,...cse2020CsatPolicy,...cse2020GsPolicy,...cse2021CsatPolicy,...cse2021GsPolicy,...officialNda2023IIMathematicsPolicy,...officialNda2024IIMathematicsPolicy,...officialNda2025IIMathematicsPolicy,...officialNda2025IMathematicsPolicy,...officialNdaPolicy,...officialNdaIIPolicy,...officialNdaIMathematicsPolicy,...officialNdaIIMathematicsPolicy,...officialNda2025IIPolicy,...officialNda2025IPolicy,...reviewedNda2024IIPolicy,...officialNda2024IPolicy,...officialNda2023IIPolicy,...officialNda2023IPolicy,...officialNda2022IIPolicy,...officialNda2022IPolicy,...officialNda2021IIPolicy,...officialNda2021IPolicy,...officialNda2020CombinedPolicy,...officialNda2019IIPolicy,...officialNda2019IPolicy,...officialNda2018IIPolicy,...officialNda2018IPolicy,...officialNda2017IIPolicy,...officialNda2017IPolicy,...officialNda2016IPolicy,...officialNda2016IIPolicy,...officialNda2015IIPolicy,...officialNda2015IPolicy,...officialNda2014IPolicy,...officialNda2014IIPolicy};
+const officialPolicies={...cse2026GsPolicy,...cse2026CsatPolicy,...cse2025GsPolicy,...cse2025CsatPolicy,...cse2024GsPolicy,...cse2024CsatPolicy,...cse2023GsPolicy,...cse2023CsatPolicy,...cse2022GsPolicy,...cse2022CsatPolicy,...cse2014CsatPolicy,...cse2014GsPolicy,...cse2015CsatPolicy,...cse2015GsPolicy,...cse2016CsatPolicy,...cse2016GsPolicy,...cse2017CsatPolicy,...cse2017GsPolicy,...cse2018CsatPolicy,...cse2018GsPolicy,...cse2019CsatPolicy,...cse2019GsPolicy,...cse2020CsatPolicy,...cse2020GsPolicy,...cse2021CsatPolicy,...cse2021GsPolicy,...officialNda2023IIMathematicsPolicy,...officialNda2024IIMathematicsPolicy,...officialNda2025IIMathematicsPolicy,...officialNda2025IMathematicsPolicy,...officialNdaPolicy,...officialNdaIIPolicy,...officialNdaIMathematicsPolicy,...officialNdaIIMathematicsPolicy,...officialNda2025IIPolicy,...officialNda2025IPolicy,...reviewedNda2024IIPolicy,...officialNda2024IPolicy,...officialNda2023IIPolicy,...officialNda2023IPolicy,...officialNda2022IIPolicy,...officialNda2022IPolicy,...officialNda2021IIPolicy,...officialNda2021IPolicy,...officialNda2020CombinedPolicy,...officialNda2019IIPolicy,...officialNda2019IPolicy,...officialNda2018IIPolicy,...officialNda2018IPolicy,...officialNda2017IIPolicy,...officialNda2017IPolicy,...officialNda2016IPolicy,...officialNda2016IIPolicy,...officialNda2015IIPolicy,...officialNda2015IPolicy,...officialNda2014IPolicy,...officialNda2014IIPolicy};
 const records: Readonly<Record<string, QuestionReview>> = { ...policy, ...importPolicy, ...aliasPolicy, ...materialRepairPolicy, ...officialPolicies };
 const cleared = new Set(['official-final', 'official-provisional', 'reasoned-verified']);
 export function questionReview(id: string) { return records[id]; }
@@ -95,7 +97,7 @@ export function questionExclusion(id: string, snapshotRevision = 0): string | nu
   const row = records[id];
   if (!row) return null;
   if (!cleared.has(row.status)) {
-    if (row.status === 'withdrawn') return 'Withdrawn in the official answer key. Excluded from score.';
+    if (row.status === 'withdrawn') return row.exclusionReason ?? 'Withdrawn in the official answer key. Excluded from score.';
     if (row.status === 'duplicate') return 'Duplicate source question. Excluded from score.';
     if (row.status === 'quarantined') return 'Unresolved wording or evidence conflict. Excluded from score.';
     return 'Verification pending. Excluded from score.';

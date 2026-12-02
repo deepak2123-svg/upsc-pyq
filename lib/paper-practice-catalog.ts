@@ -15,6 +15,7 @@ import cse2016Csat from '../content/cse-2016-csat-official-paper.json' with {typ
 import cse2015Gs from '../content/cse-2015-gs-i-official-paper.json' with {type:'json'};
 import cse2015Csat from '../content/cse-2015-csat-official-paper.json' with {type:'json'};
 import cse2014Gs from '../content/cse-2014-gs-i-official-paper.json' with {type:'json'};
+import cse2014Csat from '../content/cse-2014-csat-official-paper.json' with {type:'json'};
 import cse2023Csat from '../content/cse-2023-csat-official-paper.json' with {type:'json'};
 import cse2024Csat from '../content/cse-2024-csat-official-paper.json' with {type:'json'};
 import cse2025Csat from '../content/cse-2025-csat-official-paper.json' with {type:'json'};
@@ -25,10 +26,10 @@ import cse2024Gs from '../content/cse-2024-gs-i-official-paper.json' with {type:
 import cse2025Gs from '../content/cse-2025-gs-i-official-paper.json' with {type:'json'};
 import cse2026Csat from '../content/cse-2026-csat-official-paper.json' with {type:'json'};
 import cse2026Gs from '../content/cse-2026-gs-i-official-paper.json' with {type:'json'};
-import {CSE_CSAT_PAPER,CSE_GS_PAPER,isCseCsat} from './cse-paper';
+import {CSE_CSAT_PAPER,CSE_GS_PAPER,isCseCsat,type PaperScoringExclusion} from './cse-paper';
 import type {PracticeSourceExclusion} from './practice-types';
 export type PaperPracticeExam='CSE'|'CAPF'|'CDS'|'NDA';
-export type PaperCoverage={printed:number;available:number;detailsPath?:string};
+export type PaperCoverage={printed:number;available:number;detailsPath?:string;scoringExclusion?:PaperScoringExclusion};
 export type PaperPracticeRow={id:string;exam:PaperPracticeExam;label:string;color:string;counts:Record<number,number>;withdrawnByYear:Record<number,number[]>;coverage?:Record<number,PaperCoverage>};
 const colors={CSE:'#2f67ed',CAPF:'#bd5500',CDS:'#087f78',NDA:'#7437ef'} as const;
 const definitions=[['CSE:paper','CSE','CSE · '+CSE_GS_PAPER],['CSE:csat','CSE','CSE · '+CSE_CSAT_PAPER],['CAPF:paper','CAPF','CAPF · Paper I'],['CDS:I:English','CDS','CDS I · English'],['CDS:I:General Knowledge','CDS','CDS I · General Knowledge'],['CDS:I:Elementary Mathematics','CDS','CDS I · Elementary Mathematics'],['CDS:II:English','CDS','CDS II · English'],['CDS:II:General Knowledge','CDS','CDS II · General Knowledge'],['CDS:II:Elementary Mathematics','CDS','CDS II · Elementary Mathematics'],['NDA:I:Mathematics','NDA','NDA I · Mathematics'],['NDA:I:GAT','NDA','NDA I · GAT'],['NDA:II:Mathematics','NDA','NDA II · Mathematics'],['NDA:II:GAT','NDA','NDA II · GAT']] as const;
@@ -46,7 +47,7 @@ for (const question of historicalPyqQuestions) {
   withdrawnByCell.set(key,numbers);
 }
 type ReviewedCseRelease = {paperId:string;source:{year:number;examinationDate:string;originalPdfUrl:string};
-  evidence:{status:string;series:string;url:string;asset:string;sha256:string;archived?:boolean;droppedQuestions:number[]};questions:readonly {id:string}[]};
+  evidence:{status:string;series:string;url:string;asset:string;sha256:string;archived?:boolean;droppedQuestions:number[];scoringExclusion?:PaperScoringExclusion};questions:readonly {id:string}[]};
 const reviewedCsePapers = new Map<string,{paper:'GS-I'|'GS-II';release:ReviewedCseRelease}>([
   ['CSE:paper:2026', {paper:'GS-I', release:cse2026Gs}],
   ['CSE:csat:2026', {paper:'GS-II', release:cse2026Csat}],
@@ -58,6 +59,7 @@ const reviewedCsePapers = new Map<string,{paper:'GS-I'|'GS-II';release:ReviewedC
   ['CSE:csat:2023', {paper:'GS-II', release:cse2023Csat}],
   ['CSE:paper:2022', {paper:'GS-I', release:cse2022Gs}],
   ['CSE:csat:2022', {paper:'GS-II', release:cse2022Csat}],
+  ['CSE:csat:2014', {paper:'GS-II', release:cse2014Csat}],
   ['CSE:paper:2014', {paper:'GS-I', release:cse2014Gs}],
   ['CSE:csat:2015', {paper:'GS-II', release:cse2015Csat}],
   ['CSE:paper:2015', {paper:'GS-I', release:cse2015Gs}],
@@ -88,10 +90,14 @@ export function paperSourceExclusions(keys: string[]): PracticeSourceExclusion[]
   return [...new Set(keys)].flatMap(key => {
     const reviewed = reviewedCsePapers.get(key);
     if (!reviewed) return [];
-    return reviewed.release.evidence.droppedQuestions.map(questionNumber => ({
-      exam: 'CSE', year: reviewed.release.source.year, paper: reviewed.paper, questionNumber,
-      reason: reviewed.release.evidence.status==='official-final' ? 'Dropped in the UPSC final key' : 'Dropped in the UPSC provisional key',
-    }));
+    const {evidence,source} = reviewed.release;
+    const identity = {exam:'CSE' as const, year:source.year, paper:reviewed.paper};
+    const dropReason = evidence.status==='official-final' ? 'Dropped in the UPSC final key' : 'Dropped in the UPSC provisional key';
+    const scoring = evidence.scoringExclusion;
+    return [
+      ...evidence.droppedQuestions.map(questionNumber => ({...identity,questionNumber,reason:dropReason})),
+      ...(scoring?.questionNumbers.map(questionNumber => ({...identity,questionNumber,reason:scoring.reason})) ?? []),
+    ].sort((a,b) => a.questionNumber-b.questionNumber);
   });
 }
 
@@ -112,6 +118,7 @@ export function getPaperPracticeRows(): PaperPracticeRow[] {
       return [year, {
         printed, available: counts[year],
         ...(reviewed ? { detailsPath: '/papers/'+reviewed.paperId } : {}),
+        ...(reviewed?.evidence.scoringExclusion && {scoringExclusion:reviewed.evidence.scoringExclusion}),
       }];
     }));
     return row;

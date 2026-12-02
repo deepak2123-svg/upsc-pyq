@@ -3,6 +3,7 @@
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useRouter } from 'next/navigation';
 import { createLocalAttempt } from '../../lib/practice-store';
+import { paperScoringExclusionNotice } from '../../lib/cse-paper';
 import type { PaperPracticeRow } from '../../lib/paper-practice-catalog';
 import type { PracticeSnapshot } from '../../lib/practice-types';
 import { useHydrated } from '../../lib/use-hydrated';
@@ -53,7 +54,7 @@ export function PaperPracticeWorkspace({ rows, years }: { rows: PaperPracticeRow
   const selectedPapers = selected.flatMap(key => {
     const year = Number(key.split(':').at(-1));
     const row = rows.map(displayRow).find(item => key === `${item.id}:${year}`);
-    return row ? [{ key, year, row, count: row.counts[year] || 0, withdrawn: row.withdrawnByYear[year] ?? [] }] : [];
+    return row ? [{ key, year, row, count: row.counts[year] || 0, withdrawn: row.withdrawnByYear[year] ?? [], scoringExclusion: row.coverage?.[year]?.scoringExclusion }] : [];
   }).sort((a, b) => b.year - a.year || a.row.exam.localeCompare(b.row.exam) || a.row.paper.localeCompare(b.row.paper));
   const total = selectedPapers.reduce((sum,item) => sum+item.count,0);
 
@@ -90,6 +91,7 @@ export function PaperPracticeWorkspace({ rows, years }: { rows: PaperPracticeRow
             <strong>{item.row.exam} {item.year}{item.row.attempt !== '—' ? ` · Attempt ${item.row.attempt}` : ''}</strong>
             <span>{item.row.paper} · {item.count.toLocaleString('en-IN')} MCQs</span>
             {item.withdrawn.length ? <span>UPSC dropped Q{item.withdrawn.join(', Q')}.</span> : null}
+            {item.scoringExclusion ? <span>{paperScoringExclusionNotice(item.scoringExclusion)}</span> : null}
           </div>
           <button type="button" disabled={loading} aria-label={`Remove ${item.row.exam} ${item.year} ${item.row.attempt !== '—' ? `Attempt ${item.row.attempt} ` : ''}${item.row.paper}`} onClick={() => toggle(item.key)}>Remove</button>
         </li>)}</ul> : <span>Select one paper-year cell from the table.</span>}
