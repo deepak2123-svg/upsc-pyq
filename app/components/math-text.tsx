@@ -4,6 +4,7 @@ import { PracticeFormula } from "./practice-media";
 
 const accentToken = /([A-Za-z](?:\u20d7|\u0302)|[îĵ])/gu;
 const latexToken = /(\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])/g;
+const proseEmphasis = /^\\\(\\textbf\{\\textit\{([^{}\\]*\s[^{}\\]*)\}\}\\\)$/;
 const latexHtml = new Map<string,string>();
 
 function parts(token:string) {
@@ -36,9 +37,11 @@ function LatexMath({value,interactive}:{value:string;interactive:boolean}) {
 
 /** Render delimited LaTeX plus imported Unicode accents without changing source text. */
 export function MathText({value,interactive=false}:{value:string;interactive?:boolean}) {
-  return <>{normalizeMathDelimiters(value).split(latexToken).map((token,index)=>
-    /^(?:\\\([\s\S]*\\\)|\\\[[\s\S]*\\\])$/.test(token)
+  return <>{normalizeMathDelimiters(value).split(latexToken).map((token,index)=>{
+    const emphasis = token.match(proseEmphasis);
+    if (emphasis) return <strong key={index}><em>{emphasis[1]}</em></strong>;
+    return /^(?:\\\([\s\S]*\\\)|\\\[[\s\S]*\\\])$/.test(token)
       ? <LatexMath value={token} interactive={interactive} key={index}/>
-      : <UnicodeMathText value={token} key={index}/>
-  )}</>;
+      : <UnicodeMathText value={token} key={index}/>;
+  })}</>;
 }

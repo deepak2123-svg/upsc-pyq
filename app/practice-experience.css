@@ -404,7 +404,7 @@
 .print-question-meta span { color: #5b6471; text-align: right; }
 .print-question-meta, .print-question-prompt p, .print-option-list > div { break-inside: avoid; page-break-inside: avoid; }
 .print-question-meta { break-after: avoid; page-break-after: avoid; }
-.print-question-prompt { display: grid; gap: 4px; break-after: avoid; page-break-after: avoid; font-family: var(--font-reading), Georgia, serif; font-size: 11.5px; line-height: 1.36; }
+.print-question-prompt { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; break-after: avoid; page-break-after: avoid; font-family: var(--font-reading), Georgia, serif; font-size: 11.5px; line-height: 1.36; }
 .print-question-prompt p { margin: 0; white-space: pre-wrap; orphans: 2; widows: 2; }
 .print-question-prompt .paper-statement { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 4px; padding-left: 4px; }
 .exam-experience .practice-prompt .paper-statement-labelled,

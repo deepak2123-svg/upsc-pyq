@@ -370,7 +370,8 @@ function dataTableBlocks(lines: string[]): PracticePromptBlock[] | null {
   const [headings, ...rows] = lines.slice(start, end).map(cells);
   const hasHeadings = headings.some(Boolean);
   if (hasHeadings && headings.slice(1).some(cell => !cell)) return null;
-  if (!hasHeadings && (rows.length < 2 || !rows.every(([marker], index) => marker === `${index + 1}.`))) return null;
+  const explicitGrid = lines.slice(start, end).every(line => line.startsWith('|') && line.endsWith('|'));
+  if (!hasHeadings && (rows.length < 2 || (!explicitGrid && !rows.every(([marker], index) => marker === `${index + 1}.`)))) return null;
   if (rows.some(row => row.length !== headings.length || row.some(cell => !cell))) return null;
   return [
     ...lines.slice(0, start).map(text => ({ kind: 'text' as const, text })),
