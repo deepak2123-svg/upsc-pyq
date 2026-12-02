@@ -754,8 +754,14 @@
     {
       "questionId": "cse-2013-gs-i-83",
       "expectedSourceTextHash": "be65d5a927c52fbcfc67466e0e59fea36c27aff40f810faf1a8cccf617dfbc39",
-      "placements": [],
-      "rationale": "Tests a financial market, institution or external-sector topic outside the named PDF checklist topics."
+      "placements": [
+        {
+          "topicId": "development/topics/04",
+          "fineLabel": "Exchange rates and foreign exchange reserves",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests which assets the monetary authority counts in its foreign-exchange reserves."
     },
     {
       "questionId": "cse-2014-gs-i-8",
@@ -766,14 +772,26 @@
     {
       "questionId": "cse-2014-gs-i-28",
       "expectedSourceTextHash": "4aeb80d94c8fc68bb1be28ba7077b386908a7f66b6cfaa204816c74f1ec15fe4",
-      "placements": [],
-      "rationale": "Tests a financial market, institution or external-sector topic outside the named PDF checklist topics."
+      "placements": [
+        {
+          "topicId": "development/topics/06",
+          "fineLabel": "Capital market",
+          "primary": true
+        }
+      ],
+      "rationale": "Defines venture capital as equity financing for new businesses."
     },
     {
       "questionId": "cse-2014-gs-i-30",
       "expectedSourceTextHash": "f15538bf1ec554aa591c047530787b8f5eb82e366b66f54e3ef6659acd846718",
-      "placements": [],
-      "rationale": "Tests a financial market, institution or external-sector topic outside the named PDF checklist topics."
+      "placements": [
+        {
+          "topicId": "development/topics/03",
+          "fineLabel": "Current account",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests which balance-of-payments transactions are recorded in the current account."
     },
     {
       "questionId": "cse-2014-gs-i-34",
@@ -948,8 +966,14 @@
     {
       "questionId": "cse-2015-gs-i-34",
       "expectedSourceTextHash": "1f6038e0635c1bfeba92ca16a69d5b801df77c69d3972f2beaa3f208d8934455",
-      "placements": [],
-      "rationale": "Tests a financial market, institution or external-sector topic outside the named PDF checklist topics."
+      "placements": [
+        {
+          "topicId": "development/topics/04",
+          "fineLabel": "Currency convertibility",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests what the ability to exchange the rupee for foreign currency means."
     },
     {
       "questionId": "cse-2015-gs-i-53",
@@ -1005,8 +1029,14 @@
     {
       "questionId": "cse-2015-gs-i-94",
       "expectedSourceTextHash": "fdb3c293024e124882832099d5e40d31c19afc705c619189120393ef1146a47c",
-      "placements": [],
-      "rationale": "Tests a financial market, institution or external-sector topic outside the named PDF checklist topics."
+      "placements": [
+        {
+          "topicId": "development/topics/04",
+          "fineLabel": "Exchange rates and foreign exchange reserves",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests the link between international liquidity and the availability of reserve currencies."
     },
     {
       "questionId": "cse-2015-gs-i-96",
@@ -1043,8 +1073,14 @@
     {
       "questionId": "cse-2016-gs-i-8",
       "expectedSourceTextHash": "a1f20272a785094d35798e0122594cd5420e384e75d5521001c4bca53618f1fc",
-      "placements": [],
-      "rationale": "Tests a financial market, institution or external-sector topic outside the named PDF checklist topics."
+      "placements": [
+        {
+          "topicId": "development/topics/06",
+          "fineLabel": "Bonds and yields",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests the issuer, currency and debt structure of IFC Masala bonds."
     },
     {
       "questionId": "cse-2016-gs-i-11",
@@ -1060,14 +1096,26 @@
     {
       "questionId": "cse-2016-gs-i-14",
       "expectedSourceTextHash": "4a935cbc902cb605fc3d82dc268fa04ca2e529adc3dbc93d6ae856cbb40e60e4",
-      "placements": [],
-      "rationale": "Tests a financial market, institution or external-sector topic outside the named PDF checklist topics."
+      "placements": [
+        {
+          "topicId": "development/topics/06",
+          "fineLabel": "International financial institutions",
+          "primary": true
+        }
+      ],
+      "rationale": "Identifies the currency proposed for the IMF’s Special Drawing Rights basket."
     },
     {
       "questionId": "cse-2016-gs-i-15",
       "expectedSourceTextHash": "4eb6af341b8965a9cc737f9004eacb62dfbe14850fa0d76761a816e2db14c71c",
-      "placements": [],
-      "rationale": "Tests a financial market, institution or external-sector topic outside the named PDF checklist topics."
+      "placements": [
+        {
+          "topicId": "development/topics/06",
+          "fineLabel": "International financial institutions",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests the function and relationship of the IMFC to the IMF."
     },
     {
       "questionId": "cse-2016-gs-i-16",
@@ -1083,8 +1131,14 @@
     {
       "questionId": "cse-2016-gs-i-18",
       "expectedSourceTextHash": "c007d6e3258661974b37824291973738897db1755fbf60bfaaff7d76dbbd76b8",
-      "placements": [],
-      "rationale": "Tests a financial market, institution or external-sector topic outside the named PDF checklist topics."
+      "placements": [
+        {
+          "topicId": "development/topics/04",
+          "fineLabel": "Exchange rates and foreign exchange reserves",
+          "primary": true
+        }
+      ],
+      "rationale": "Defines the duration of imports covered by the country’s foreign-exchange reserves."
     },
     {
       "questionId": "cse-2016-gs-i-20",
@@ -1446,7 +1500,8 @@
       "placements": [
         {
           "topicId": "geography/indian-geography/02",
-          "fineLabel": "Rivers and lakes"
+          "fineLabel": "Rivers and lakes",
+          "primary": true
         }
       ],
       "rationale": "Tests how rivers feed, cross or create particular lakes."
@@ -1457,7 +1512,8 @@
       "placements": [
         {
           "topicId": "geography/physical-geography/04",
-          "fineLabel": "Coastal landform evolution"
+          "fineLabel": "Coastal landform evolution",
+          "primary": true
         },
         {
           "topicId": "environment/topics/13",
@@ -1472,7 +1528,8 @@
       "placements": [
         {
           "topicId": "geography/physical-geography/08",
-          "fineLabel": "Atmospheric heating"
+          "fineLabel": "Atmospheric heating",
+          "primary": true
         }
       ],
       "rationale": "Tests the processes and spectral bands by which the atmosphere is heated."
@@ -1511,7 +1568,8 @@
       "placements": [
         {
           "topicId": "geography/indian-geography/07",
-          "fineLabel": "Mineral supply and critical minerals"
+          "fineLabel": "Mineral supply and critical minerals",
+          "primary": true
         }
       ],
       "rationale": "Tests India’s mineral partnership and domestic presence of critical minerals."
@@ -1566,7 +1624,8 @@
       "placements": [
         {
           "topicId": "geography/indian-geography/07",
-          "fineLabel": "Indian minerals and mining policy"
+          "fineLabel": "Indian minerals and mining policy",
+          "primary": true
         }
       ],
       "rationale": "Tests mineral classification, distribution or mining policy."
@@ -1577,7 +1636,8 @@
       "placements": [
         {
           "topicId": "environment/topics/19",
-          "fineLabel": "Community conservation and migratory birds"
+          "fineLabel": "Community conservation and migratory birds",
+          "primary": true
         }
       ],
       "rationale": "Tests how local conservation contributes to the protection of migratory birds."
@@ -1587,11 +1647,16 @@
       "expectedSourceTextHash": "f6b5ed23d58a6ff49a5425579ebb64f3b11ae832bcf5a3e393509dba6bd14005",
       "placements": [
         {
+          "topicId": "environment/topics/15",
+          "fineLabel": "Environmental claims",
+          "primary": true
+        },
+        {
           "topicId": "development/topics/11",
           "fineLabel": "Textile industry certification"
         }
       ],
-      "rationale": "Tests what environmental certification implies for an industry product."
+      "rationale": "Tests the implications of an environmental supply-chain certification. The original industry placement remains relevant because an option tests textile market access."
     },
     {
       "questionId": "cse-2026-gs-i-67",
@@ -1599,7 +1664,8 @@
       "placements": [
         {
           "topicId": "current-events/topics/18",
-          "fineLabel": "Neighbourhood development cooperation"
+          "fineLabel": "Neighbourhood development cooperation",
+          "primary": true
         }
       ],
       "rationale": "Matches bilateral development projects to partner countries."
@@ -3695,7 +3761,8 @@
       "placements": [
         {
           "topicId": "history/medieval-india/10",
-          "fineLabel": "Carnatic traditions"
+          "fineLabel": "Carnatic traditions",
+          "primary": true
         }
       ],
       "rationale": "Identifies the Carnatic raga corresponding to a Hindustani scale."
@@ -3706,7 +3773,8 @@
       "placements": [
         {
           "topicId": "history/modern-india/03",
-          "fineLabel": "Exchange-rate regimes"
+          "fineLabel": "Exchange-rate regimes",
+          "primary": true
         }
       ],
       "rationale": "Explains the fiscal and remittance rationale of a fixed colonial exchange rate."
@@ -3717,7 +3785,8 @@
       "placements": [
         {
           "topicId": "history/ancient-india/11",
-          "fineLabel": "Nagara temples"
+          "fineLabel": "Nagara temples",
+          "primary": true
         }
       ],
       "rationale": "Distinguishes Nagara temple architecture from other styles using named temples."
@@ -3728,7 +3797,8 @@
       "placements": [
         {
           "topicId": "history/ancient-india/11",
-          "fineLabel": "Murals"
+          "fineLabel": "Murals",
+          "primary": true
         }
       ],
       "rationale": "Identifies the subject of the Hallisalasya mural at Bagh."
@@ -3739,7 +3809,8 @@
       "placements": [
         {
           "topicId": "history/ancient-india/12",
-          "fineLabel": "Inscriptions and coins"
+          "fineLabel": "Inscriptions and coins",
+          "primary": true
         }
       ],
       "rationale": "Uses the dates and origins of inscriptions as evidence for early place-value notation."
@@ -3750,7 +3821,8 @@
       "placements": [
         {
           "topicId": "history/ancient-india/11",
-          "fineLabel": "Buddhist Jain and Hindu iconography"
+          "fineLabel": "Buddhist Jain and Hindu iconography",
+          "primary": true
         }
       ],
       "rationale": "Interprets the empty seat as a symbol in early Buddhist art."
@@ -3761,7 +3833,8 @@
       "placements": [
         {
           "topicId": "geography/indian-geography/02",
-          "fineLabel": "Historical geography"
+          "fineLabel": "Historical geography",
+          "primary": true
         }
       ],
       "rationale": "Matches ancient river names with their modern equivalents."
@@ -3772,7 +3845,8 @@
       "placements": [
         {
           "topicId": "history/medieval-india/10",
-          "fineLabel": "Hindustani traditions"
+          "fineLabel": "Hindustani traditions",
+          "primary": true
         }
       ],
       "rationale": "Identifies the Hindustani gharana of a classical vocalist."
@@ -3799,7 +3873,8 @@
       "placements": [
         {
           "topicId": "current-events/topics/18",
-          "fineLabel": "Southeast and East Asia"
+          "fineLabel": "Southeast and East Asia",
+          "primary": true
         }
       ],
       "rationale": "Identifies regional connectivity projects involving India and ASEAN members."
@@ -3810,7 +3885,8 @@
       "placements": [
         {
           "topicId": "science/topics/08",
-          "fineLabel": "Defence production"
+          "fineLabel": "Defence production",
+          "primary": true
         }
       ],
       "rationale": "Identifies defence platforms manufactured in India."
@@ -3821,7 +3897,8 @@
       "placements": [
         {
           "topicId": "current-events/topics/08",
-          "fineLabel": "Agreements and initiatives by mandate"
+          "fineLabel": "Agreements and initiatives by mandate",
+          "primary": true
         }
       ],
       "rationale": "Distinguishes regional and global labour-migration consultation mechanisms."
@@ -3832,7 +3909,8 @@
       "placements": [
         {
           "topicId": "current-events/topics/10",
-          "fineLabel": "Specialised agencies"
+          "fineLabel": "Specialised agencies",
+          "primary": true
         }
       ],
       "rationale": "Tests which UN-system bodies have received the Nobel Prize twice."
@@ -3843,7 +3921,8 @@
       "placements": [
         {
           "topicId": "current-events/topics/17",
-          "fineLabel": "Institutional mandates"
+          "fineLabel": "Institutional mandates",
+          "primary": true
         }
       ],
       "rationale": "Matches UN peacekeeping missions with their operating periods."
@@ -3866,7 +3945,8 @@
       "placements": [
         {
           "topicId": "current-events/topics/08",
-          "fineLabel": "Institutional mandates"
+          "fineLabel": "Institutional mandates",
+          "primary": true
         }
       ],
       "rationale": "Matches INTERPOL notices by function."
@@ -3877,7 +3957,8 @@
       "placements": [
         {
           "topicId": "current-events/topics/11",
-          "fineLabel": "Rules and terminology"
+          "fineLabel": "Rules and terminology",
+          "primary": true
         }
       ],
       "rationale": "Tests entry, governance and terminology of Grand Slam tennis events."
@@ -3888,7 +3969,8 @@
       "placements": [
         {
           "topicId": "development/topics/11",
-          "fineLabel": "Markets and competition"
+          "fineLabel": "Markets and competition",
+          "primary": true
         }
       ],
       "rationale": "Identifies the supply and fulfilment structure of a digital commerce revenue model."
@@ -3915,7 +3997,8 @@
       "placements": [
         {
           "topicId": "development/topics/18",
-          "fineLabel": "Bonds and yields"
+          "fineLabel": "Bonds and yields",
+          "primary": true
         }
       ],
       "rationale": "Classifies a bond by eligible uses of proceeds across environmental and social projects."
@@ -3926,7 +4009,8 @@
       "placements": [
         {
           "topicId": "development/topics/06",
-          "fineLabel": "Financial regulators"
+          "fineLabel": "Financial regulators",
+          "primary": true
         }
       ],
       "rationale": "Matches financial policy committees to mandates and institutions."

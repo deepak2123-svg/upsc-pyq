@@ -80,3 +80,26 @@ test('CSE Trends year columns count each scored question once for each paper', a
     assert.deepEqual(totals,expected,view);
   }
 });
+
+test('CSE exposes reviewed legacy finance placements and the GS certification primary', async()=>{
+  const inventory = await (await get('/api/pyqs/inventory?preparationExam=CSE')).json();
+  const nodes = new Map(inventory.nodes.map(node=>[node.id,node]));
+  const finance = [
+    ['development/topics/04','exchange-rates-and-foreign-exchange-reserves',['cse-2013-gs-i-83','cse-2015-gs-i-94','cse-2016-gs-i-18']],
+    ['development/topics/06','capital-market',['cse-2014-gs-i-28']],
+    ['development/topics/03','current-account',['cse-2014-gs-i-30']],
+    ['development/topics/04','currency-convertibility',['cse-2015-gs-i-34']],
+    ['development/topics/06','bonds-and-yields',['cse-2016-gs-i-8']],
+    ['development/topics/06','international-financial-institutions',['cse-2016-gs-i-14','cse-2016-gs-i-15']],
+  ];
+  for (const [topic,leaf,ids] of finance){
+    const node = nodes.get('pdf-gs:'+topic+'/reviewed/'+leaf);
+    for (const id of ids) assert.ok(node?.questionIdsByExam.CSE.includes(id),id);
+  }
+  const certification = 'cse-2026-gs-i-29';
+  const primary = nodes.get('pdf-gs:environment/topics/15/reviewed/environmental-claims');
+  const related = nodes.get('pdf-gs:development/topics/11/reviewed/textile-industry-certification');
+  assert.ok(primary?.questionIdsByExam.CSE.includes(certification));
+  assert.ok(related?.questionIdsByExam.CSE.includes(certification));
+  assert.equal(reviewed.get(certification).placements.filter(placement=>placement.primary)[0].topicId,'environment/topics/15');
+});
