@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { memo, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import type { Bookmark, LocalAttempt, PracticeQuestion } from "../../lib/practice-types";
-import { DROPPED_BY_UPSC } from "../../lib/cse-paper";
+import { csePaperExclusionLabel } from "../../lib/cse-paper";
 import { deleteBookmark, getAttempt, listBookmarks, putAttempt, saveBookmark } from "../../lib/practice-store";
 import { attemptClock, attemptReturnPath, completeAttempt, formatPracticeTime, hasCompleteFeedback, requestAnswerFeedback } from "../../lib/practice-session";
 import { formatPracticePrompt } from "../../lib/practice-prompt";
@@ -470,11 +470,11 @@ function PracticeAttempt({ id }: { id: string }) {
   const sourceLabel = `${question.exam} · ${question.paper} · ${question.year}${originalNumber}`;
   const officialPaper = isOfficialPaperSession(attempt);
   const paperTitle = officialPaper ? officialPaperTitle(attempt.snapshot.questions) : "Practice session";
-  const dropped = question.answerKeyStatus === 'dropped';
-  const scoredQuestions = attempt.snapshot.questions.filter(item => item.answerKeyStatus !== 'dropped');
+  const exclusionLabel = csePaperExclusionLabel(question.answerKeyStatus);
+  const scoredQuestions = attempt.snapshot.questions.filter(item => !csePaperExclusionLabel(item.answerKeyStatus));
   const answeredCount = scoredQuestions.filter(item => attempt.answers[item.id]).length;
   const unattemptedCount = scoredQuestions.length - answeredCount;
-  const hasDropped = scoredQuestions.length !== attempt.snapshot.questions.length;
+  const hasUnscored = scoredQuestions.length !== attempt.snapshot.questions.length;
   const questionPosition = `Question ${attempt.currentIndex + 1} of ${attempt.snapshot.questions.length}`;
   const navigationDisabled = busy || pendingSubmit;
   const paletteProps = {
@@ -518,7 +518,7 @@ function PracticeAttempt({ id }: { id: string }) {
       </div>
       <dialog ref={finishDialog} className="finish-confirm-dialog" aria-labelledby="finish-confirm-title" onClose={() => finishOpener.current?.focus({ preventScroll: true })}>
         <h2 id="finish-confirm-title">Finish this test?</h2>
-        <p>You have answered <strong>{answeredCount}</strong> of <strong>{scoredQuestions.length}</strong> {hasDropped ? 'scored questions' : 'questions'}. {unattemptedCount > 0 ? `${unattemptedCount} will remain unattempted.` : hasDropped ? "Every scored question has an answer." : "Every question has an answer."}</p>
+        <p>You have answered <strong>{answeredCount}</strong> of <strong>{scoredQuestions.length}</strong> {hasUnscored ? 'scored questions' : 'questions'}. {unattemptedCount > 0 ? `${unattemptedCount} will remain unattempted.` : hasUnscored ? "Every scored question has an answer." : "Every question has an answer."}</p>
         <div><button type="button" className="continue-practice" onClick={() => finishDialog.current?.close()}>Continue test</button><button type="button" className="confirm-finish" onClick={() => { finishDialog.current?.close(); void finish(); }}>Finish and view results</button></div>
       </dialog>
       {error && <div className="practice-save-error" role="alert"><p>{error}</p>{saveFailed && !pendingSubmit && <button onClick={() => { const value = current.current; if (value) void saveChange(value); }}>Retry saving</button>}</div>}
@@ -532,7 +532,7 @@ function PracticeAttempt({ id }: { id: string }) {
           </div>
           <div className="question-copy">
             <div className="question-paper">
-              {dropped && <p className="question-origin"><strong>{DROPPED_BY_UPSC}</strong> · Does not count toward your score.</p>}
+              {exclusionLabel && <p className="question-origin"><strong>{exclusionLabel}</strong> · Does not count toward your score.</p>}
               <PracticePromptView blocks={prompt} className="practice-prompt" figure={question.figure} underlined={question.underlined} containerRef={promptRef} accessibleName={questionPosition} interactive />
               <p className="question-origin"><span aria-hidden="true" style={{ background: PYQ_EXAM_COLORS[question.exam] }} />First appeared: <strong>{sourceLabel}</strong></p>
               {questionCorrectionNotice(question) && <p className="question-origin">{questionCorrectionNotice(question)}</p>}
@@ -550,7 +550,7 @@ function PracticeAttempt({ id }: { id: string }) {
             </div>
           </div>
           {attempt.status === "completed" && !feedback && <div className="practice-answer-hint" role="status"><p>{gradeError || "Loading your submitted answer sheet…"}</p>{gradeError && <button onClick={() => setGradeRetry((value) => value + 1)}>Retry answers</button>}</div>}
-          {feedback && !(dropped && feedback.disposition === 'excluded') && <section className={`answer-feedback ${feedback.disposition === 'excluded' ? 'is-excluded' : !selectedAnswer ? "is-unattempted" : feedback.correct ? "is-correct" : "is-incorrect"}`}><div><strong>{feedback.disposition === 'excluded' ? 'Excluded from score' : !selectedAnswer ? `Unattempted · Correct answer: ${feedbackAnswerLabel(feedback)}` : feedback.correct ? `Correct · Answer ${feedbackAnswerLabel(feedback)}` : `Correct answer: ${feedbackAnswerLabel(feedback)} · Your answer: ${selectedAnswer}`}</strong></div>{feedback.explanation ? <p><MathText value={feedback.explanation}/></p> : <p className="explanation-unavailable">No published explanation is available for this question.</p>}</section>}
+          {feedback && !(exclusionLabel && feedback.disposition === 'excluded') && <section className={`answer-feedback ${feedback.disposition === 'excluded' ? 'is-excluded' : !selectedAnswer ? "is-unattempted" : feedback.correct ? "is-correct" : "is-incorrect"}`}><div><strong>{feedback.disposition === 'excluded' ? 'Excluded from score' : !selectedAnswer ? `Unattempted · Correct answer: ${feedbackAnswerLabel(feedback)}` : feedback.correct ? `Correct · Answer ${feedbackAnswerLabel(feedback)}` : `Correct answer: ${feedbackAnswerLabel(feedback)} · Your answer: ${selectedAnswer}`}</strong></div>{feedback.explanation ? <p><MathText value={feedback.explanation}/></p> : <p className="explanation-unavailable">No published explanation is available for this question.</p>}</section>}
           <nav className="question-navigation" aria-label="Question navigation">
             <button disabled={navigationDisabled || attempt.currentIndex === 0} onClick={() => void navigate(attempt.currentIndex - 1)}>← Previous</button>
             <div className="practice-desktop-bookmark">{bookmarkButton}</div>

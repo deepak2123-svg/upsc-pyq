@@ -42,27 +42,35 @@ test('2014 CSAT reproduces all 80 slots and preserves the language section and o
   for(const n of [39,40,43,45])assert.deepEqual(Object.keys(question(n).optionFigures),['A','B','C','D']);
 });
 
-test('2014 CSAT excludes only the unscored language section and accepts every official choice',async()=>{
+test('2014 CSAT includes the full language section and grades only the 74 keyed questions',async()=>{
   const {questionNumbers,reason}=evidence.scoringExclusion;
   const scored=questions.filter(q=>q.acceptedAnswers.length);
-  const ids=scored.map(q=>q.id);
+  const questionIds=questions.map(q=>q.id);
   const snapshot=await post('/api/practice-snapshots',recipe);
-  assert.equal(snapshot.matchingCount,74);
-  assert.deepEqual(snapshot.questions.map(q=>q.id),ids);
-  assert.deepEqual(snapshot.sourceExclusions.map(({questionNumber})=>questionNumber),questionNumbers);
-  assert.ok(snapshot.sourceExclusions.every(row=>row.reason===reason));
+  assert.equal(snapshot.matchingCount,80);
+  assert.deepEqual(snapshot.questions.map(q=>q.id),questionIds);
+  assert.deepEqual(snapshot.questions.filter(q=>q.answerKeyStatus==='excluded-by-rule').map(q=>q.questionNumber),questionNumbers);
+  assert.deepEqual(snapshot.sourceExclusions??[],[]);
   const shuffled=await post('/api/practice-snapshots',{...recipe,order:'shuffle'});
-  assert.deepEqual(shuffled.questions.map(q=>q.id).sort(),[...ids].sort());
+  assert.deepEqual(shuffled.questions.map(q=>q.id).sort(),[...questionIds].sort());
   assert.ok(shuffled.questions.every(q=>!('answer' in q)&&!('acceptedAnswers' in q)&&!('explanation' in q)));
   assert.equal(shuffled.questions.find(q=>q.questionNumber===37).figure.src,question(37).figureKey);
+  for(const n of questionNumbers){
+    const actual=shuffled.questions.find(q=>q.questionNumber===n);
+    assert.deepEqual(actual.sharedContext,question(n).sharedContext);
+    assert.deepEqual(actual.promptLines,question(n).promptLines);
+    assert.deepEqual(actual.options,question(n).options);
+  }
   assert.deepEqual(question(6).acceptedAnswers,['B','C']);
   assert.deepEqual(question(42).acceptedAnswers,['B','D']);
-  const questionIds=questions.map(q=>q.id);
-  for(const option of 'ABCD'){
-    const result=await post('/api/practice/grade',{questionIds,answers:Object.fromEntries(questionIds.map(id=>[id,option]))});
+  for(const option of ['A','B','C','D',null]){
+    const answers=option===null ? {} : Object.fromEntries(questionIds.map(id=>[id,option]));
+    const result=await post('/api/practice/grade',{questionIds,answers});
     assert.equal(result.scored,74);
     assert.equal(result.excluded,6);
+    assert.equal(result.unattempted,option===null?74:0);
     for(const n of questionNumbers){
+      assert.equal(result.feedback[question(n).id].correct,null);
       assert.equal(result.feedback[question(n).id].correctAnswer,null);
       assert.equal(result.feedback[question(n).id].exclusionReason,reason+'.');
     }

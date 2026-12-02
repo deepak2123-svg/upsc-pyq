@@ -8,7 +8,7 @@ import { isPreparationExam } from '../../../lib/preparation-exams';
 import { allocateCustomPractice, CUSTOM_PRACTICE_MAX_QUESTIONS, customPracticeMix, customPracticePool, customPracticeViews } from "../../../lib/custom-practice";
 import { buildSelectionIndex } from "../../../lib/practice-selection";
 import { PYQ_EXAMS, getExamQuestions, getLegacyQuestionPath, getSubjectPracticeInventory, isPyqExam, pyqQuestions, type PracticeInventoryNode, type PyqExam, type PyqQuestion } from "../../../lib/pyq-catalog";
-import {isDroppedCsePaperQuestion,isPaperPracticeKey,paperSourceExclusions,resolvePaperKeys} from '../../../lib/paper-practice-catalog';
+import {csePaperExclusionStatus,isPaperPracticeKey,resolvePaperKeys} from '../../../lib/paper-practice-catalog';
 import { practiceQuestionMedia } from '../../../lib/practice-question-media';
 import type { CustomPracticeAllocation, CustomPracticeQuota, PracticeFrozenScope, PracticePathSelection, PracticeQuestion, PracticeRecipe, PracticeRecipeV2, PracticeRecipeV5, PracticeRecipeV6, PracticeSnapshot } from "../../../lib/practice-types";
 
@@ -359,8 +359,8 @@ export async function POST(request: Request) {
   const questions: PracticeQuestion[] = eligible.map((question) => {
     const path = resolvePath(question);
     const reviewStatus = questionReview(question.id)?.status;
-    const answerKeyStatus = isDroppedCsePaperQuestion(question.id) ? 'dropped'
-      : reviewStatus === 'official-provisional' || reviewStatus === 'reasoned-verified' ? reviewStatus : undefined;
+    const answerKeyStatus = csePaperExclusionStatus(question.id)
+      ?? (reviewStatus === 'official-provisional' || reviewStatus === 'reasoned-verified' ? reviewStatus : undefined);
     return {
       id: question.id,
       exam: question.exam,
@@ -381,7 +381,6 @@ export async function POST(request: Request) {
       ...practiceQuestionMedia(question),
     };
   });
-  const sourceExclusions = 'version' in recipe && recipe.version === 5 ? paperSourceExclusions(recipe.paperKeys) : [];
-  const snapshot: PracticeSnapshot = { id, contentVersion: "pyq-2026-10-physical-v1.2", createdAt: new Date().toISOString(), recipe, matchingCount, questions, ...(sourceExclusions.length ? {sourceExclusions} : {}), ...(topicAllocations ? { topicAllocations } : {}) };
+  const snapshot: PracticeSnapshot = { id, contentVersion: "pyq-2026-10-physical-v1.2", createdAt: new Date().toISOString(), recipe, matchingCount, questions, ...(topicAllocations ? { topicAllocations } : {}) };
   return NextResponse.json(snapshot, { status: 201 });
 }

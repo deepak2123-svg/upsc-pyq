@@ -3,7 +3,7 @@ import {feedbackAnswerLabel} from '../../lib/answer-options';
 
 import { useEffect, useRef, useState } from "react";
 import type { AnswerFeedback, PracticeQuestion, PracticeSnapshot } from "../../lib/practice-types";
-import { DROPPED_BY_UPSC } from "../../lib/cse-paper";
+import { csePaperExclusionLabel } from "../../lib/cse-paper";
 import { isPracticeRecipeV3 } from "../../lib/practice-types";
 import { formatPracticePrompt } from "../../lib/practice-prompt";
 import {printPromptLines} from '../../lib/print-shared-context';
@@ -102,6 +102,7 @@ export function PrintPaperClient({ id }: { id: string }) {
     <ol className="print-question-list">{snapshot.questions.map((question, index) => {
       const prompt = printedPrompts.get(question.id) ?? question.promptLines;
       const options = Object.entries(question.options);
+      const exclusionLabel = csePaperExclusionLabel(question.answerKeyStatus);
       const anchor = question.figure?.after;
       const sharedFigure = anchor && question.sharedContext?.promptLines.includes(anchor);
       const figure = sharedFigure && !prompt.includes(anchor) ? undefined : question.figure;
@@ -113,7 +114,7 @@ export function PrintPaperClient({ id }: { id: string }) {
           <strong>Question {singlePaper ? question.questionNumber : index + 1}</strong>
           <span>{question.exam} {question.year} · {question.paper} · Q{question.questionNumber}</span>
         </div>
-        {question.answerKeyStatus === 'dropped' && <p className="print-drop-note">{DROPPED_BY_UPSC} · No marks</p>}
+        {exclusionLabel && <p className="print-drop-note">{exclusionLabel} · No marks</p>}
         <PracticePromptView blocks={formatPracticePrompt(prompt, { options: question.options, sharedContext: question.sharedContext })}
           className="print-question-prompt" figure={figure} underlined={question.underlined} />
         <div className="print-option-list">{options.map(([key, option]) =>

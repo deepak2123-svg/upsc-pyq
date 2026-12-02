@@ -1,5 +1,6 @@
 import type { PyqExam } from "./pyq-catalog";
 import type { PreparationExam } from './preparation-exams';
+import type { CsePaperExclusionStatus } from './cse-paper';
 
 export type PracticeOrder = "newest" | "shuffle";
 export type LegacyPracticeRecipe = {
@@ -85,7 +86,7 @@ export type PracticeQuestion = {
   options: Record<string, string>;
   sourceTextHash: string;
   /** Evidence label only; never exposes the accepted answer. */
-  answerKeyStatus?: 'official-provisional' | 'reasoned-verified' | 'dropped';
+  answerKeyStatus?: 'official-provisional' | 'reasoned-verified' | CsePaperExclusionStatus;
   contentRevision?: number;
   figure?: PracticeQuestionFigure;
   optionFigures?: Record<string, string>;

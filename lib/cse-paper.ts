@@ -1,6 +1,11 @@
 export const CSE_GS_PAPER = 'GS Paper I';
 export const CSE_CSAT_PAPER = 'GS Paper II / CSAT';
-export const DROPPED_BY_UPSC = 'Dropped by UPSC';
+export type CsePaperExclusionStatus = 'dropped' | 'excluded-by-rule';
+
+export function csePaperExclusionLabel(status?: string) {
+  if (status === 'dropped') return 'Dropped by UPSC';
+  if (status === 'excluded-by-rule') return 'Excluded by exam rules';
+}
 
 export type PaperScoringExclusion = { questionNumbers: number[]; reason: string; sourceUrl: string };
 
