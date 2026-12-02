@@ -70,8 +70,19 @@ function economicMirror(id) {
   return null;
 }
 
-const oldBank = new Map(read('content/question-bank.json').questions.map(question=>[question.id,question]));
-const oldPolicy = read('content/question-review-policy.json');
+const importPolicy = read('content/prelims-import-review-policy.json');
+const approvedImportStatuses = new Set(['official-final', 'official-provisional', 'reasoned-verified']);
+const approvedImports = read('content/reviewed-prelims-imports.json').questions.filter(
+  question => approvedImportStatuses.has(importPolicy[question.id]?.status),
+);
+const oldBank = new Map([...read('content/question-bank.json').questions, ...approvedImports].map(question=>[question.id,question]));
+const oldPolicy = {
+  ...read('content/question-review-policy.json'),
+  ...importPolicy,
+  ...read('content/prelims-question-alias-policy.json'),
+  ...read('content/prelims-material-source-repair-policy.json'),
+};
+const reproductionOverrides = read('content/prelims-reproduction-overrides.json');
 const policy = {}, baselines = {};
 for(const alias of register.duplicateAliases) {
   const previous=oldBank.get(alias.aliasId);
@@ -129,13 +140,14 @@ const questions = draft.records.map((record,index)=>{
     assert.equal(previous.answer,acceptedOptionUnchanged,id);
     assert.equal(answer,acceptedOptionUnchanged,id);
   }
-  const sourceText=previous?.sourceText??promptLines.join('\n');
+  const reviewedSource=reproductionOverrides[id]??previous;
+  const sourceText=reviewedSource?.sourceText??promptLines.join('\n');
   policy[id]={status,revision:(oldPolicy[id]?.revision??0)+1,
     contentRevision:(oldPolicy[id]?.contentRevision??0)+Number(Boolean(reproductionRepair)),preparationScope:'gs',
     ...(oldPolicy[id]?.sourceCorrection&&{sourceCorrection:oldPolicy[id].sourceCorrection}),
     ...(sourceNumberCorrection&&{sourceCorrection:{exam:'CSE',year,paper:'GS-I',questionNumber:number}})};
   return {
-    id,origin:'pyq',sourceTextLocked:true,sourceText,sourceTextHash:previous?.sourceTextHash??hash(sourceText),
+    id,origin:'pyq',sourceTextLocked:true,sourceText,sourceTextHash:reviewedSource?.sourceTextHash??hash(sourceText),
     exam:'CSE',year,paper:'GS-I',questionNumber:number,preparationScope:'gs',
     subject:primary.subject,topic:primary.chapter,subtopic:primary.subtopic,taxonomyHead:primary.head,
     taxonomyChapter:primary.chapter,taxonomySubtopic:primary.subtopic,taxonomyId:primaryId,

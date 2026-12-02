@@ -65,7 +65,7 @@ test('Economy Current Affairs mirrors every approved economic current-affairs le
   const ids=result.body.questions.map(q=>q.id);
   assert.equal(new Set(ids).size,ids.length);
   assert.equal(ids.length,selectionCounts(sourcePaths,index).matchingCount);
-  assert.equal(data.totalCount,3275,'Shared categories preserve the unique eligible GS roster');
+  assert.equal(data.totalCount,3279,'Shared categories preserve the unique eligible GS roster');
 });
 
 test('older V4 and V3 scopes retain frozen membership after a question moves to another subject',async()=>{

@@ -157,7 +157,7 @@ function pathsFor(nodes) {
 test("multi-placement inventory conserves every unique parent and examination count", async () => {
   const data = await inventory();
   assert.equal(data.version, 4);
-  assert.equal(data.totalCount, 3275); // Includes 73 newly eligible 2017 CSE GS questions.
+  assert.equal(data.totalCount, 3279); // Includes the four newly eligible 2016 CSE GS questions.
   assert.equal(data.mappedCount + data.unmappedCount, data.totalCount);
   assert.ok(data.mappedCount >= 1208, 'Reviewed mappings must not disappear');
   assert.equal(new Set(data.nodes.map((node) => node.id)).size, data.nodes.length);
@@ -716,7 +716,7 @@ test('CSE 2016 Q70-Q75 imports preserve negative membership and gold mobilisatio
   assert.equal(result.response.status,201,JSON.stringify(result.body));
   for(const id of ids)assert.equal(result.body.questions.filter(q=>q.id===id).length,1);
   const current=new Map(result.body.questions.map(q=>[q.id,q]));
-  assert.ok(current.get('cse-2016-gs-i-70').promptLines[0].includes('not a member'));
+  assert.ok(current.get('cse-2016-gs-i-70').promptLines[0].includes('\\(\\textbf{\\textit{not}}\\) a member'));
   assert.ok(current.get('cse-2016-gs-i-71').promptLines.includes('2. To promote FDI in the gold and jewellery sector'));
   const graded=await grade({questionIds:ids,answers});assert.equal(graded.body.correct,4);assert.equal(graded.body.excluded,0);
   for(const [id,answer]of Object.entries(answers))assert.equal(graded.body.feedback[id].correctAnswer,answer);
@@ -733,7 +733,7 @@ test('CSE 2016 Q76-Q80 preserve pension, appliance and historical matching claim
   const current=new Map(result.body.questions.map(q=>[q.id,q]));
   assert.ok(current.get('cse-2016-gs-i-76').promptLines.includes('2. Only one member of a family can join the scheme.'));
   assert.equal(current.get('cse-2016-gs-i-78').options.D,'1, 2 and 3');
-  assert.ok(current.get('cse-2016-gs-i-80').promptLines.some(line=>line.includes('Taniyurs : Villages donated to a single Brahmin')));
+  assert.ok(current.get('cse-2016-gs-i-80').promptLines.some(line=>line.includes('Taniyurs | Villages donated to a single Brahmin')));
   const graded=await grade({questionIds:ids,answers});assert.equal(graded.body.correct,4);assert.equal(graded.body.excluded,0);
   for(const [id,answer]of Object.entries(answers))assert.equal(graded.body.feedback[id].correctAnswer,answer);
 });

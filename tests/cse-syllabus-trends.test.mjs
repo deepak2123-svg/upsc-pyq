@@ -31,8 +31,9 @@ test('production CSE syllabus exposes every scored slot in the correct paper gro
   }
   const gs = members.get('cse-gs');
   const csat = members.get('cse-csat');
-  for (const year of years) {
+  for (const year of [...years, 2016]) {
     for (const [suffix,view,other] of [['gs-i',gs,csat],['csat',csat,gs]]) {
+      if (year===2016 && suffix==='csat') continue;
       const paperId = 'cse-'+year+'-'+suffix;
       const {questionSlots:slots} = read('content/audits/'+paperId+'-review.json');
       for (const slot of slots) {

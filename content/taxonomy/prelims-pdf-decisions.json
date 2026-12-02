@@ -173,8 +173,15 @@
     {
       "questionId": "cds-2016-2016-51",
       "expectedSourceTextHash": "74e00077d43eb853073cd56d5fb7c8e565598bbf8b474354e1b9943d1458529c",
-      "placements": [],
-      "rationale": "Tests the role of an international medical NGO without testing disease, vaccination or a specified emergency."
+      "placements": [
+        {
+          "topicId": "current-events/topics/17",
+          "fineLabel": "Institutional mandates",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests the role of an international medical NGO without testing disease, vaccination or a specified emergency.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cds-2017-1-20",
@@ -1088,11 +1095,17 @@
       "expectedSourceTextHash": "b5a28df5e19c8879b0f54334c14082f3e122f1b3752e09ba7fd1a3fc56ef7e46",
       "placements": [
         {
+          "topicId": "development/topics/03",
+          "fineLabel": "WTO agricultural subsidies",
+          "primary": true
+        },
+        {
           "topicId": "development/topics/10",
           "fineLabel": "Agricultural subsidies"
         }
       ],
-      "rationale": "Tests the trade terminology used to classify agricultural support."
+      "rationale": "Tests the trade terminology used to classify agricultural support.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2016-gs-i-14",
@@ -1124,10 +1137,12 @@
       "placements": [
         {
           "topicId": "development/topics/19",
-          "fineLabel": "Rehabilitation schemes"
+          "fineLabel": "Rehabilitation schemes",
+          "primary": true
         }
       ],
-      "rationale": "Tests the objective of a named rehabilitation programme."
+      "rationale": "Tests the objective of a named rehabilitation programme.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2016-gs-i-18",
@@ -1144,19 +1159,32 @@
     {
       "questionId": "cse-2016-gs-i-20",
       "expectedSourceTextHash": "d33b05295583bd9abf2c1e259303cf1f41603fa8710797f889236e913dd4b468",
-      "placements": [],
-      "rationale": "Tests the mandate of the chemical weapons convention organisation, a topic outside the checklist."
+      "placements": [
+        {
+          "topicId": "current-events/topics/17",
+          "fineLabel": "Institutional mandates",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests the international organisation’s mandate and the assistance it provides to member states.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2016-gs-i-56",
       "expectedSourceTextHash": "61728562d464f7daca6c7d2438cd27a56db28a444d1aba89a90e6f98014f667a",
       "placements": [
         {
+          "topicId": "development/topics/06",
+          "fineLabel": "Financial regulators",
+          "primary": true
+        },
+        {
           "topicId": "polity/topics/16",
           "fineLabel": "Regulatory coordination"
         }
       ],
-      "rationale": "Tests the remit and institutional status of the Financial Stability and Development Council."
+      "rationale": "Tests the remit and institutional status of the Financial Stability and Development Council.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2016-gs-i-62",
@@ -1175,10 +1203,12 @@
       "placements": [
         {
           "topicId": "history/ancient-india/11",
-          "fineLabel": "Rock-cut architecture"
+          "fineLabel": "Rock-cut architecture",
+          "primary": true
         }
       ],
-      "rationale": "Tests what Ajanta and Mahabalipuram have in common as architectural sites."
+      "rationale": "Tests what Ajanta and Mahabalipuram have in common as architectural sites.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2016-gs-i-66",
@@ -1196,22 +1226,34 @@
       "expectedSourceTextHash": "ffd1b7de0b833ff0340ceece50bf8adc763f1a774bc9404ffbe99b605e0a6eed",
       "placements": [
         {
+          "topicId": "development/topics/06",
+          "fineLabel": "International financial institutions",
+          "primary": true
+        },
+        {
           "topicId": "geography/world-geography/05",
           "fineLabel": "BRICS institutions"
         }
       ],
-      "rationale": "Tests the group behind the New Development Bank and its location."
+      "rationale": "Tests the group behind the New Development Bank and its location.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2016-gs-i-72",
       "expectedSourceTextHash": "2eecbbdea62877867f0a930d3587a2bf343286a5cbd365b5d556547d5ca22b4e",
       "placements": [
         {
+          "topicId": "current-events/topics/18",
+          "fineLabel": "Southeast and East Asia",
+          "primary": true
+        },
+        {
           "topicId": "geography/world-geography/05",
           "fineLabel": "Chinese regional connectivity"
         }
       ],
-      "rationale": "Tests the country associated with the Belt and Road Initiative."
+      "rationale": "Tests the country associated with the Belt and Road Initiative.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2016-gs-i-76",
@@ -1229,11 +1271,17 @@
       "expectedSourceTextHash": "f02db1a2b0220a4505c64748e6d65d2b91df069f456e407debe58484d69cc632",
       "placements": [
         {
+          "topicId": "development/topics/06",
+          "fineLabel": "International financial institutions",
+          "primary": true
+        },
+        {
           "topicId": "geography/world-geography/05",
           "fineLabel": "European Union institutions"
         }
       ],
-      "rationale": "Tests the function and affiliation of a European financial institution."
+      "rationale": "Tests the function and affiliation of a European financial institution.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2016-gs-i-89",
@@ -1241,10 +1289,12 @@
       "placements": [
         {
           "topicId": "history/ancient-india/13",
-          "fineLabel": "Oral histories and epic traditions"
+          "fineLabel": "Oral histories and epic traditions",
+          "primary": true
         }
       ],
-      "rationale": "Tests the practitioners who memorised ancient narrative and epic traditions."
+      "rationale": "Tests the practitioners who memorised ancient narrative and epic traditions.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2017-gs-i-58",
@@ -6221,6 +6271,45 @@
         }
       ],
       "rationale": "Tests India's ratification and the WTO Trade Facilitation Agreement's timing."
+    },
+    {
+      "questionId": "cse-2016-gs-i-71",
+      "expectedSourceTextHash": "715bf7f15213e59e0464ef3f60e5fa7c3b8f353e299aed313010bb6b0a70e71f",
+      "placements": [
+        {
+          "topicId": "development/topics/06",
+          "fineLabel": "Government securities",
+          "primary": true
+        }
+      ],
+      "retainCrosswalk": true,
+      "rationale": "The common purpose of two gold-mobilisation schemes is assessed, not bond yields alone. Share with the named government-initiative home without inferring a launch date."
+    },
+    {
+      "questionId": "cse-2016-gs-i-81",
+      "expectedSourceTextHash": "b367f7b4212c396d0d581b3b01478c71fdc0b5b3da2032c61f16f3621c9ef8a3",
+      "placements": [
+        {
+          "topicId": "current-events/topics/07",
+          "fineLabel": "International Solar Alliance",
+          "primary": true
+        }
+      ],
+      "retainCrosswalk": true,
+      "rationale": "ISA launch at the 2015 climate conference and proposed membership coverage are separately tested."
+    },
+    {
+      "questionId": "cse-2016-gs-i-99",
+      "expectedSourceTextHash": "58e8b7cdb0afdde7cea89dec4a41f53d51ddda19af66feadce3e7de4dd035720",
+      "placements": [
+        {
+          "topicId": "current-events/topics/12",
+          "fineLabel": "Scientists and mathematicians",
+          "primary": true
+        }
+      ],
+      "retainCrosswalk": true,
+      "rationale": "Identifies the mathematician portrayed in the biographical film named in the paper."
     }
   ]
 }
