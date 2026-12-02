@@ -5,7 +5,6 @@ import type { SubjectPracticeInventory } from "../../lib/pyq-catalog";
 import { PYQ_EXAMS, PYQ_EXAM_COLORS, type PyqExam } from "../../lib/pyq-exams";
 import {
   buildSelectionIndex,
-  prelimsFolderNumber,
   scopeDisplayNumber,
   scopeMetrics,
   ancestors,
@@ -125,7 +124,6 @@ export function ScopeFlow({ inventory, paths, focusId, preferredExam, enabledExa
     </nav> : null}
     <header className="scope-cards-heading">
       <div>
-        {focus&&!isNdaMathRoot ? <small>{scopeDisplayNumber(focus.id, index)}</small> : null}
         <h3 tabIndex={-1} data-folder-heading>{isNdaMathRoot?subjectLabel:focus?.label || "Subjects"}</h3>
         {focus ? <span>{number(focusAvailable)} MCQs</span> : null}
         {isNdaScience ? <p>NCERT-style chapter order · class labels omitted</p> : null}
@@ -149,9 +147,8 @@ export function ScopeFlow({ inventory, paths, focusId, preferredExam, enabledExa
       {cards.map((node) => {
         const metrics = cardMetrics(node, paths, index, preferredExam,enabledExams);
         const availableCount = activeExams.reduce((sum,exam)=>sum+node.examCounts[exam],0);
-        const displayNumber = scopeDisplayNumber(node.id, index);
-        const folderNumber = prelimsFolderNumber(node, index, visibleSubjectIds);
-        const numberPrefix = folderNumber === undefined ? null : <span className="scope-syllabus-number" aria-hidden="true">{folderNumber}. </span>;
+        const displayNumber = scopeDisplayNumber(node.id, index, visibleSubjectIds);
+        const numberPrefix = displayNumber ? <span className="scope-syllabus-number" aria-hidden="true">{displayNumber} </span> : null;
         const countText = `${number(availableCount)} questions`;
         const eligibleLeaves = selecting ? (index.leavesById.get(node.id) || []).filter((leaf) => activeExams.some((exam) => leaf.examCounts[exam] > 0)) : [];
         const selectedLeaves = eligibleLeaves.filter((leaf) => paths[leaf.id]?.length).length;
@@ -168,8 +165,7 @@ export function ScopeFlow({ inventory, paths, focusId, preferredExam, enabledExa
           <div className="scope-card-body">
             <div className="scope-card-main">
               <div className="scope-card-copy">
-                {displayNumber ? <div className="scope-card-meta"><span className="scope-card-number">{displayNumber}</span></div> : null}
-                <h4><button type="button" className="explorer-folder" disabled={disabled} aria-label={`Open ${node.label}`} onClick={() => onBrowse(node.id)}><span>{numberPrefix ?? (node.kind === "head" && subjectLabel === "Geography" ? <span className="scope-folder-order">{node.order}. </span> : null)}{node.label}</span><span aria-hidden="true">›</span></button></h4>
+                <h4><button type="button" className="explorer-folder" disabled={disabled} aria-label={`Open ${node.label}`} onClick={() => onBrowse(node.id)}><span>{numberPrefix}{node.label}</span><span aria-hidden="true">›</span></button></h4>
                 <p>{countText}</p>
                 {metrics.state !== "none" ? <small className="explorer-added">{metrics.state === "all" ? "Added" : "Partly added"}</small> : null}
               </div>

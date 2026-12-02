@@ -8,11 +8,11 @@ test('NDA Science displays numbered chapters and subtopics without extra horizon
   await expect(middle.getByText('NCERT-style chapter order · class labels omitted',{exact:true})).toBeVisible();
   await expect(page.locator('.syllabus-chapters-panel').getByRole('heading',{name:'NCERT-style chapters & topics',exact:true})).toBeVisible();
   await expect(middle.locator('.scope-card')).toHaveCount(count);
-  await expect(middle.locator('.scope-card-number')).toHaveText(Array.from({length:count},(_,i)=>`Chapter ${i+1}`));
+  await expect(middle.locator('.explorer-folder .scope-syllabus-number')).toHaveText(Array.from({length:count},(_,i)=>`${i+1}.`));
   if(subject==='Physics'){
    await middle.getByRole('button',{name:'Open Light and Optics',exact:true}).click();
    await expect(middle.getByRole('heading',{name:'Topics',exact:true})).toBeVisible();
-   await expect(middle.locator('.scope-card-number')).toHaveText(['12.1','12.2','12.3','12.4','12.5','12.6']);
+   await expect(middle.locator('.explorer-folder .scope-syllabus-number')).toHaveText(['12.1','12.2','12.3','12.4','12.5','12.6']);
    await middle.getByRole('button',{name:'Physics',exact:true}).click();
   }
   await middle.getByRole('button',{name:'Science & Technology',exact:true}).click();

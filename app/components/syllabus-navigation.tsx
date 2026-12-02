@@ -3,7 +3,6 @@
 import type { CSSProperties } from "react";
 import type { PyqExam } from "../../lib/pyq-exams";
 import {
-  prelimsFolderNumber,
   scopeDisplayNumber,
   type ScopeNode,
   type SelectionIndex,
@@ -48,8 +47,8 @@ export function SyllabusNavigation({
     .filter((node) => node.kind === "subject" && !node.legacyOnly && (!visibleSubjectIds || visibleSubjectIds.includes(node.id)));
 
   function folderLabel(node: ScopeNode) {
-    const number = prelimsFolderNumber(node, index, visibleSubjectIds);
-    return <>{number === undefined ? null : <span className="scope-syllabus-number" aria-hidden="true">{number}. </span>}{node.label}</>;
+    const number = scopeDisplayNumber(node.id, index, visibleSubjectIds);
+    return <>{number ? <span className="scope-syllabus-number" aria-hidden="true">{number} </span> : null}{node.label}</>;
   }
 
   function renderNode(node: ScopeNode, depth: number) {
@@ -59,7 +58,6 @@ export function SyllabusNavigation({
     const isCurrent = node.id === activeId;
     const isOnPath = activePathIds.has(node.id);
     const isExpanded = expanded.has(node.id);
-    const displayNumber = scopeDisplayNumber(node.id, index);
 
     return <li key={node.id}>
       <div
@@ -78,7 +76,7 @@ export function SyllabusNavigation({
           aria-current={isCurrent ? "location" : undefined}
           onClick={() => onBrowse(node.id)}
         >
-          <span data-numbered={Boolean(displayNumber)}>{displayNumber ? <small>{displayNumber.replace(/^Chapter\s+/i, "")}</small> : null}<span className="syllabus-node-label">{node.label}</span></span>
+          <span className="syllabus-node-label">{folderLabel(node)}</span>
         </button>
         <span className="scope-syllabus-count">{format(nodeCount(node, preferredExam))}</span>
       </div>
@@ -93,7 +91,7 @@ export function SyllabusNavigation({
     </button>
     {subject ? <>
       <button type="button" className="syllabus-subject" disabled={disabled} aria-label={subject.label} aria-current={activeId === subject.id ? "location" : undefined} onClick={() => onBrowse(subject.id)}><strong>{folderLabel(subject)}</strong><span>{format(nodeCount(subject, preferredExam))}</span></button>
-      <ul className="syllabus-sections">{(index.childrenById.get(subject.id) || []).filter((node) => subject.legacyOnly||!node.legacyOnly).map((node) => <li key={node.id}><button type="button" disabled={disabled} aria-label={node.label} aria-current={node.id === activeId ? "location" : undefined} data-active={section?.id === node.id} onClick={() => onBrowse(node.id)}><span>{node.kind === "head" && subject.label === "Mathematics" ? `${scopeDisplayNumber(node.id,index)} · ` : node.kind === "head" && subject.label === "Geography" ? `${node.order}. ` : null}{folderLabel(node)}</span><small>{format(nodeCount(node, preferredExam))}</small></button></li>)}</ul>
+      <ul className="syllabus-sections">{(index.childrenById.get(subject.id) || []).filter((node) => subject.legacyOnly||!node.legacyOnly).map((node) => <li key={node.id}><button type="button" disabled={disabled} aria-label={node.label} aria-current={node.id === activeId ? "location" : undefined} data-active={section?.id === node.id} onClick={() => onBrowse(node.id)}><span>{folderLabel(node)}</span><small>{format(nodeCount(node, preferredExam))}</small></button></li>)}</ul>
     </> : <ul className="syllabus-sections">{subjects.map((node) => <li key={node.id}><button type="button" disabled={disabled} aria-label={node.label} onClick={() => onBrowse(node.id)}><strong>{folderLabel(node)}</strong><small>{format(nodeCount(node, preferredExam))}</small></button></li>)}</ul>}
     </section>
     {section ? <section className="syllabus-chapters-panel" aria-labelledby="syllabus-chapters-title"><header><small>{section.label}</small><h3 id="syllabus-chapters-title">{isNdaScience ? "NCERT-style chapters & topics" : "Chapters & subchapters"}</h3>{isNdaScience ? <p>Arranged for progressive study without class labels.</p> : null}</header><ul className="scope-syllabus-tree">{(index.childrenById.get(section.id) || []).filter((node) => section.legacyOnly||!node.legacyOnly).map((node) => renderNode(node, 0))}</ul></section> : null}

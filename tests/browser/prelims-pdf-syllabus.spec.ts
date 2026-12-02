@@ -72,7 +72,7 @@ test('the compact explorer restores the exact IDs of an older saved draft',async
   expect(snapshot.questions.map((question:{id:string})=>question.id).sort()).toEqual(expected.sort());
 });
 
-test('desktop GS subjects and sections are numbered, with Geography and History first', async({page})=>{
+test('desktop GS subjects, sections and chapters use inline syllabus numbering', async({page})=>{
   await page.setViewportSize({width:1440,height:900});
   await page.goto('/prepare/NDA?view=nda-gs');
   const library = page.locator('.scope-library-browser');
@@ -105,6 +105,12 @@ test('desktop GS subjects and sections are numbered, with Geography and History 
     await expect(row.locator('.scope-syllabus-number')).toHaveText((index+1)+'.');
     await expect(sidebar.getByRole('button',{name:section,exact:true}).locator('.scope-syllabus-number')).toHaveText((index+1)+'.');
   }
+  await library.getByRole('button',{name:'Open Physical Geography',exact:true}).click();
+  for (const [index,chapter] of ['Earth’s structure','Plate tectonics and continental drift','Geomorphic processes','Landforms'].entries()) {
+    const label = `${index + 1}. ${chapter}`;
+    await expect(library.getByRole('button',{name:`Open ${chapter}`,exact:true})).toContainText(label);
+    await expect(sidebar.getByRole('button',{name:chapter,exact:true})).toContainText(label);
+  }
 });
 
 test('GS numbering is visible on phones when browsing and selecting', async({page})=>{
@@ -122,4 +128,9 @@ test('GS numbering is visible on phones when browsing and selecting', async({pag
   const section = library.getByRole('checkbox',{name:'World Geography',exact:true});
   await expect(section.locator('.scope-syllabus-number')).toBeVisible();
   await expect(section.locator('.scope-syllabus-number')).toHaveText('3.');
+  await library.getByRole('button',{name:'Done',exact:true}).click();
+  await library.getByRole('button',{name:'Open Physical Geography',exact:true}).click();
+  const chapter = library.getByRole('button',{name:'Open Earth’s structure',exact:true});
+  await expect(chapter.locator('.scope-syllabus-number')).toBeVisible();
+  await expect(chapter).toContainText('1. Earth’s structure');
 });

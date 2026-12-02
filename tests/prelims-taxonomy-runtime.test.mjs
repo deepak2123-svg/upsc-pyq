@@ -14,7 +14,7 @@ async function inventory(){return(await fetchWorker('/api/pyqs/inventory')).json
 test('every syllabus chapter and subpart has stable section-local display numbering',async()=>{
  const data=await inventory(), index=buildSelectionIndex(data);
  for(const node of data.nodes.filter(n=>!n.legacyOnly)){
-  if(node.kind==='topic')assert.equal(scopeDisplayNumber(node.id,index),`Chapter ${node.order}`);
+  if(node.kind==='topic')assert.equal(scopeDisplayNumber(node.id,index),`${node.order}.`);
   if(node.kind==='subtopic')assert.equal(scopeDisplayNumber(node.id,index),`${index.nodesById.get(node.parentId).order}.${node.order}`);
  }
 });

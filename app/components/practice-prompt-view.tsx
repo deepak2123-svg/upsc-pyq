@@ -71,7 +71,7 @@ export function PracticePromptView({ blocks, className, figure, underlined, inte
     const anchorIndex = blocks.findIndex(block => block.kind === 'text' && block.text === anchor);
     const figureContent = interactive
       ? <PracticeFigure key="source-figure" src={figure.src} alt={figure.alt}/>
-      : <figure className="question-figure" key="source-figure"><img src={figure.src} alt={figure.alt}/><figcaption>Figure supplied with the original question</figcaption></figure>;
+      : <figure className="question-figure" key="source-figure"><img src={figure.src} alt={figure.alt}/></figure>;
     content.splice(anchorIndex < 0 ? content.length : anchorIndex + 1, 0, figureContent);
   }
   return <div className={className} ref={containerRef} tabIndex={-1} role={accessibleName ? "group" : undefined} aria-label={accessibleName}>

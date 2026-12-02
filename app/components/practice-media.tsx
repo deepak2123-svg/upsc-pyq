@@ -57,7 +57,6 @@ export function PracticeFigure({ src, alt }: { src: string; alt: string }) {
   return <>
     <figure className="question-figure">
       <img src={src} alt={alt}/>
-      <figcaption>Figure supplied with the original question</figcaption>
       <button ref={opener} className="practice-figure-open" type="button" aria-haspopup="dialog" disabled={!ready} onClick={() => {
         setOpen(true);
         dialog.current?.showModal();

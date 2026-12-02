@@ -88,7 +88,7 @@ test('CSAT sections show their syllabus numbers on desktop and mobile', async ({
 
   await library.getByRole('button',{name:'Done',exact:true}).click();
   await library.getByRole('button',{name:'Open General Mental Ability',exact:true}).click();
-  await expect(library.locator('.scope-card-number')).toHaveText('Chapter 1');
+  await expect(library.getByRole('button',{name:'Open Mental ability',exact:true})).toContainText('1. Mental ability');
   await library.getByRole('button',{name:'Open Mental ability',exact:true}).click();
-  await expect(library.locator('.scope-card').filter({hasText:'Clocks and calendars'}).locator('.scope-card-number')).toHaveText('1.5');
+  await expect(library.locator('.scope-card').filter({hasText:'Clocks and calendars'}).locator('.explorer-folder .scope-syllabus-number')).toHaveText('1.5');
 });

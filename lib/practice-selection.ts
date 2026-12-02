@@ -287,7 +287,7 @@ export function ancestors(scopeId: string, index: SelectionIndex): ScopeNode[] {
 }
 
 /** Number GS folders and CSAT sections in syllabus order. */
-export function prelimsFolderNumber(node: ScopeNode, index: SelectionIndex, subjectIds?: readonly string[]): number | undefined {
+function prelimsFolderNumber(node: ScopeNode, index: SelectionIndex, subjectIds?: readonly string[]): number | undefined {
   if (node.legacyOnly) return undefined;
   if (node.kind === "head" && node.subjectId === "subject:csat") return node.order;
   if (!node.subjectId.startsWith("subject:pdf-gs:")) return undefined;
@@ -298,16 +298,20 @@ export function prelimsFolderNumber(node: ScopeNode, index: SelectionIndex, subj
   return position < 0 ? undefined : position + 1;
 }
 
-/** Stable section (NDA maths), chapter and subpart display numbering. */
-export function scopeDisplayNumber(scopeId: string, index: SelectionIndex): string | undefined {
-  const path = ancestors(scopeId, index);
-  const topic = path.find((node):node is PracticeInventoryNode => node.kind === "topic");
+/** Inline syllabus numbering, retaining decimal numbers for subparts. */
+export function scopeDisplayNumber(scopeId: string, index: SelectionIndex, subjectIds?: readonly string[]): string | undefined {
   const node = index.nodesById.get(scopeId);
-  if (node?.kind === 'head' && index.nodesById.get(node.subjectId)?.label === 'Mathematics') return `Section ${node.order}`;
-  if (!topic || !node) return undefined;
-  if (node.kind === "topic") return `Chapter ${topic.order}`;
-  if (node.kind === "subtopic") return `${topic.order}.${node.order}`;
-  return undefined;
+  if (!node) return undefined;
+  const folderNumber = prelimsFolderNumber(node, index, subjectIds);
+  if (folderNumber !== undefined) return `${folderNumber}.`;
+  if (node.kind === "topic") return `${node.order}.`;
+  if (node.kind === "head") {
+    const subject = index.nodesById.get(node.subjectId)?.label;
+    return subject === "Mathematics" || subject === "Geography" ? `${node.order}.` : undefined;
+  }
+  if (node.kind !== "subtopic") return undefined;
+  const topic = ancestors(scopeId, index).find((parent): parent is PracticeInventoryNode => parent.kind === "topic");
+  return topic ? `${topic.order}.${node.order}` : undefined;
 }
 
 export function addedQuestionCount(

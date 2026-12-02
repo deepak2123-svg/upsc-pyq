@@ -171,8 +171,6 @@
     min-width: 0;
   }
 
-  .library-workspace .scope-cards .scope-card-meta,
-  .library-workspace .scope-cards .scope-folder-order,
   .library-workspace .scope-cards .scope-card-main > .explorer-add,
   .library-workspace .scope-cards[data-selecting="true"] .scope-card-copy {
     display: none;

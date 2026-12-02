@@ -214,6 +214,7 @@ test("original matching tables reflow on a phone and figures open in a keyboard-
   const figureIndex = figures.questions.findIndex(question => question.questionNumber === 73 && question.figure);
   expect(figureIndex).toBeGreaterThanOrEqual(0);
   await openAttempt(page, figures, figureIndex);
+  await expect(page.getByText("Figure supplied with the original question", { exact: true })).toHaveCount(0);
   const enlarge = page.getByRole("button", { name: "Enlarge figure", exact: true });
   await enlarge.tap();
   const viewer = page.getByRole("dialog", { name: "Question figure", exact: true });

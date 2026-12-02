@@ -95,11 +95,11 @@ test("Physical Geography chapter cards follow the canonical PDF order", async ({
     "Oceanography",
   ];
   await expect(scope(page).locator(".scope-card h4")).toHaveText(expected);
-  await expect(scope(page).locator(".scope-card-number")).toHaveText(expected.map((_, index) => `Chapter ${index + 1}`));
+  await expect(scope(page).locator(".explorer-folder .scope-syllabus-number")).toHaveText(expected.map((_, index) => `${index + 1}.`));
   await scope(page).getByRole("button", { name: /^Open Oceanography subparts without changing your selection$/ }).click();
   await matching(page, 363);
   await expect(page.getByRole("navigation", { name: "Current syllabus path" })).toContainText("Oceanography");
-  await expect(scope(page).locator(".scope-card-number").first()).toHaveText(/^11\.\d+$/);
+  await expect(scope(page).locator(".explorer-folder .scope-syllabus-number").first()).toHaveText(/^11\.\d+$/);
 });
 
 test("source filtering gives 5 CSE questions, retains scope, and leaves geometry unchanged", async ({ page }) => {

@@ -8,7 +8,7 @@ import { PYQ_EXAMS, PYQ_EXAM_COLORS, type PyqExam } from "../../lib/pyq-exams";
 import type { PracticeInventoryNode, SubjectPracticeInventory } from "../../lib/pyq-catalog";
 import type { PracticeOrder, PracticeRecipeV3, PracticeRecipeV4, PracticeSnapshot } from "../../lib/practice-types";
 import { createLocalAttempt } from "../../lib/practice-store";
-import { addScope, ancestors, buildSelectionIndex, defaultSources, removeScope, restoreVersionedPaths, scopeDisplayNumber, selectedScopeIds, selectionCounts, selectionCountsByYears, type SelectionPaths } from "../../lib/practice-selection";
+import { addScope, ancestors, buildSelectionIndex, defaultSources, removeScope, restoreVersionedPaths, selectedScopeIds, selectionCounts, selectionCountsByYears, type SelectionPaths } from "../../lib/practice-selection";
 import {coalesceCoveredDraftScopes,freezeSelectionMembership,restoreFrozenSelection} from '../../lib/practice-draft-membership';
 import {unpackExplorerInventory, type CompactExplorerInventory} from '../../lib/preparation-explorer-inventory';
 import { ScopeFlow } from "./scope-flow";
@@ -214,6 +214,7 @@ export function ArchiveWorkspace({ initialInventory: encodedInventory, initialEx
   const libraryDrawer = useRef<HTMLDivElement>(null);
   const syllabusTrigger = useRef<HTMLButtonElement>(null);
   const testDrawer = useRef<HTMLElement>(null);
+  const testCloseButton = useRef<HTMLButtonElement>(null);
   const libraryBrowser = useRef<HTMLElement>(null);
   const restoreFolderPosition = useRef<{ scrollY?: number; rowId?: string } | null>(null);
   const draftKey = preparationExam ? preparationDraftKey(preparationExam) : "upsc-pyq-builder:v3:" + (initialExam || "all");
@@ -522,10 +523,12 @@ export function ArchiveWorkspace({ initialInventory: encodedInventory, initialEx
   }
   function clearSelection() {
     if (loading || !restored) return;
+    if (testPanelOpen) testCloseButton.current?.focus({ preventScroll: true });
     setPaths({}); setError(""); setNotice("Selection cleared.");
   }
   function remove(id: string) {
     if (loading || exporting || !restored) return;
+    if (testPanelOpen) testCloseButton.current?.focus({ preventScroll: true });
     setPaths((existing) => removeScope(existing, id, index)); setError("");
   }
   function openSetup(event: MouseEvent<HTMLButtonElement>) {
@@ -596,7 +599,6 @@ export function ArchiveWorkspace({ initialInventory: encodedInventory, initialEx
     <div className={`scope-library-layout explorer-layout ${selectedIds.length ? "has-selection" : "no-selection"}`}>
       <h2 className="library-column-label library-column-label-left">Library</h2>
       <h2 className="library-column-label library-column-label-middle">{current ? ({subject:"Sections",head:"Chapters",topic:"Subparts",subtopic:"Subpart"} as const)[current.kind] : "Subjects"}</h2>
-      <h2 className="library-column-label library-column-label-right" id="practice-summary-title">Test</h2>
       <aside className="scope-syllabus-rail">
           <div ref={libraryDrawer} id="scope-syllabus-content" className="scope-syllabus-content" data-mobile-open={syllabusOpen ? "true" : "false"} role={syllabusOpen ? "dialog" : undefined} aria-modal={syllabusOpen || undefined} aria-label={syllabusOpen ? "Library" : undefined}>
             <button type="button" className="explorer-drawer-close" onClick={() => setSyllabusOpen(false)}>Close library ×</button>
@@ -611,16 +613,33 @@ export function ArchiveWorkspace({ initialInventory: encodedInventory, initialEx
       </section>
 
       <aside ref={testDrawer} className="selection-dock scope-dock scope-test-summary" data-mobile-open={testPanelOpen} role={testPanelOpen ? "dialog" : undefined} aria-modal={testPanelOpen || undefined} aria-labelledby="practice-summary-title">
-        <div className="scope-dock-body"><div className="explorer-test-heading"><button type="button" className="explorer-drawer-close" onClick={() => setTestPanelOpen(false)}>Close ×</button>{hasExplicitSelection ? <button type="button" className="explorer-clear" disabled={loading} onClick={clearSelection}>Clear all</button> : null}</div>
-          <div className="scope-test-context" data-testid="test-scope-label"><strong>{hasExplicitSelection ? `${selectedIds.length} added ${selectedIds.length === 1 ? "part" : "parts"}` : "No questions added"}</strong></div>
-          {hasExplicitSelection ? <ul className="explorer-test-items">{selectedIds.map((id) => {
+        <div className="explorer-test-heading">
+          <div className="test-cart-title">
+            <h2 id="practice-summary-title">Your test</h2>
+            {hasExplicitSelection ? <span className="test-cart-parts" data-testid="test-scope-label">{format(selectedIds.length)} {selectedIds.length === 1 ? "part" : "parts"}</span> : null}
+          </div>
+          <button ref={testCloseButton} type="button" className="explorer-drawer-close" aria-label="Close test panel" onClick={() => setTestPanelOpen(false)}>×</button>
+          {hasExplicitSelection ? <button type="button" className="explorer-clear" disabled={loading} onClick={clearSelection}>Clear all</button> : null}
+        </div>
+        <div className="scope-dock-body">
+          {hasExplicitSelection ? <ol className="explorer-test-items" role="list">{selectedIds.map((id, position) => {
             const node = index.nodesById.get(id)!;
             const context = ancestors(id, index).slice(0, -1).map((parent) => parent.label).join(" › ");
             const leaves = index.leavesById.get(id) || [];
             const selectedPaths = Object.fromEntries(leaves.filter(leaf => Object.hasOwn(filteredPaths, leaf.id)).map(leaf => [leaf.id, filteredPaths[leaf.id]]));
             const metric = selectionCountsByYears(selectedPaths, index, workingInventory.questionYearsById, selectedYearsByExam);
-            return <li key={id}><div><strong>{scopeDisplayNumber(id, index)} {node.label}</strong>{context ? <small className="test-item-path">{context}</small> : null}</div><div className="test-item-actions"><span>{format(metric.matchingCount)} MCQs</span><button type="button" disabled={loading} aria-label={`Remove ${node.label} from test`} onClick={() => remove(id)}>Remove</button></div></li>;
-          })}</ul> : null}
+            return <li key={id}>
+              <span className="test-item-number" aria-hidden="true">{format(position + 1)}</span>
+              <div className="test-item-copy">
+                <strong>{node.label}</strong>
+                {context ? <small className="test-item-path">{context}</small> : null}
+              </div>
+              <div className="test-item-count"><strong>{format(metric.matchingCount)}</strong><small>MCQs</small></div>
+              <button type="button" className="test-item-remove" disabled={loading} aria-label={`Remove ${node.label} from test`} onClick={() => remove(id)}>
+                <span className="test-item-bin" aria-hidden="true" />
+              </button>
+            </li>;
+          })}</ol> : <p className="test-cart-empty" data-testid="test-scope-label">No questions added</p>}
         </div>
         <div className="scope-dock-footer"><div className="scope-matching test-cart-total" data-testid="matching-count"><strong>{format(totals.matchingCount)}</strong><span>unique MCQs</span></div><button type="button" className="start-practice" disabled={!restored || totals.matchingCount === 0 || loading} onClick={openSetup}>{summaryActionLabel}</button>{draftWarning ? <p className="scope-shortage">{draftWarning}</p> : null}</div>
       </aside>

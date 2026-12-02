@@ -102,10 +102,11 @@ test('subject cards show proportional exam strips and independent add actions',a
   await page.screenshot({path:'tmp/subject-overview-mobile.png',fullPage:true});
 });
 
-test('column labels sit outside aligned panels and the middle label follows the level',async({page})=>{
+test('library panels stay aligned and the middle label follows the level',async({page})=>{
   await expect(page.locator('.library-column-label-left')).toHaveText('Library');
   await expect(page.locator('.library-column-label-middle')).toHaveText('Subjects');
-  await expect(page.locator('.library-column-label-right')).toHaveText('Test');
+  await expect(summary(page).getByRole('heading',{name:'Your test',exact:true})).toBeVisible();
+  await expect(page.locator('.library-column-label-right')).toHaveCount(0);
   const aligned=async()=>{
     const tops=await Promise.all([
       page.locator('.syllabus-context-panel'),
@@ -265,12 +266,15 @@ test("adding parts is cumulative and keeps the folder open", async ({ page }, te
   await add(page, "Interior of the Earth");
   await expect(count(page)).toHaveText(String(combinedCount));
   await expect(page.locator(".explorer-test-items li")).toHaveCount(2);
+  await expect(summary(page).getByTestId('test-scope-label')).toHaveText('2 parts');
+  await expect(summary(page).locator('.test-item-number')).toHaveText(['1','2']);
   await expect(summary(page).locator('.test-item-path').first()).toHaveText('Geography › Physical Geography');
   await expect(summary(page).locator('.test-item-exams')).toHaveCount(0);
   const footer=summary(page).locator('.scope-dock-footer');
   const totalBounds=await footer.getByTestId('matching-count').boundingBox();
   const actionBounds=await footer.getByRole('button',{name:'Finalise test'}).boundingBox();
-  expect(Math.abs(totalBounds!.y-actionBounds!.y)).toBeLessThan(10);
+  expect(actionBounds!.y).toBeGreaterThanOrEqual(totalBounds!.y+totalBounds!.height);
+  expect(actionBounds!.width).toBeCloseTo(totalBounds!.width,0);
   await page.screenshot({path:'tmp/test-cart-desktop.png',fullPage:true});
   await page.screenshot({ path: testInfo.outputPath("explorer-desktop.png"), fullPage: true });
   await open(page, "Rocks and Minerals");
@@ -408,7 +412,9 @@ test("mobile library drawer and test panel remain independently usable", async (
   await page.screenshot({ path: 'tmp/test-cart-mobile.png', fullPage: true });
   await summary(page).getByRole("button", { name: "Clear all", exact: true }).click();
   await expect(heading(page)).toHaveText("Geography");
-  await summary(page).getByRole("button", { name: "Close ×", exact: true }).click();
+  const closeTestPanel=summary(page).getByRole("button", { name: "Close test panel", exact: true });
+  await expect(closeTestPanel).toBeFocused();
+  await closeTestPanel.click();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await expect(page.locator(".scope-mobile-bar").getByRole("button", { name: "Finalise test" })).toBeDisabled();
   await expect(physicalGeography).not.toBeChecked();

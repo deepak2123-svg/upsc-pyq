@@ -33,6 +33,7 @@ test('printing waits for a delayed original diagram, not a fixed font timer',asy
   await expect(page.getByRole('button',{name:'Print / Save as PDF',exact:true})).toBeEnabled();
   await expect.poll(()=>page.evaluate(()=>window.printCalls)).toBe(1);
   await expect.poll(()=>page.locator('.question-figure img').evaluate((img:HTMLImageElement)=>img.complete&&img.naturalWidth>0)).toBe(true);
+  await expect(page.getByText('Figure supplied with the original question',{exact:true})).toHaveCount(0);
  }finally{release();}
 });
 
