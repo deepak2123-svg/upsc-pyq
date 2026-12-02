@@ -6,6 +6,13 @@ type ExplorerInventory = SubjectPracticeInventory & {
   preparationViews?: PreparationView[];
 };
 
+export function preparationExplorerHref(exam: PreparationExam, viewId: string, revision?: string, refresh = false) {
+  const params = new URLSearchParams({ preparationExam: exam, format: "compact", viewId });
+  if (revision) params.set("rev", revision);
+  if (refresh) params.set("refresh", "1");
+  return "/api/pyqs/inventory?" + params.toString();
+}
+
 const kinds = ['head','topic','subtopic'] as const;
 type Counts = [cse:number,capf:number,cds:number,nda:number];
 type Members = [cse:string[],capf:string[],cds:string[],nda:string[]];

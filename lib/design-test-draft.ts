@@ -1,10 +1,22 @@
-import type { PreparationExam } from "./preparation-exams";
+import { isPreparationExam, type PreparationExam } from "./preparation-exams";
 import type { PracticeRecipeV6 } from "./practice-types";
 import { PYQ_EXAMS, type PyqExam } from "./pyq-exams";
 
 const draftPrefix = "upsc-design-test:v1:";
 export const designTestLocationKey = draftPrefix + "location";
 export type DesignPaper = { exam: PreparationExam; viewId: string };
+export const designTestPapers = {
+  CSE: [["cse-gs", "GS Paper I"], ["cse-csat", "GS Paper II / CSAT"]],
+  CDS: [["cds-gk", "General Knowledge"], ["cds-english", "English"], ["cds-maths", "Elementary Mathematics"]],
+  NDA: [["nda-gs", "GAT · General Studies"], ["nda-gat", "GAT · All sections"], ["nda-science", "GAT · Science"], ["nda-english", "GAT · English"], ["nda-maths", "Mathematics"]],
+} as const;
+
+export function getDesignPaper(exam: unknown, viewId: unknown): DesignPaper {
+  const target = isPreparationExam(exam) ? exam : "CSE";
+  const papers = designTestPapers[target];
+  return { exam: target, viewId: papers.find(([id]) => id === viewId)?.[0] ?? papers[0][0] };
+}
+
 export type DesignDraft = {
   topics: { scopeId: string; count: string }[];
   sources: PyqExam[];

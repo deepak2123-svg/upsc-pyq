@@ -42,6 +42,7 @@ import {organiseNdaScience} from './nda-science-syllabus';
 import {migrateNdaMathematicsSubtopicId} from './nda-mathematics-taxonomy.ts';
 import { geomorphicDefenceTransfers, geomorphicReviewPlacements } from './geomorphic-review-placements.ts';
 import {packExplorerInventory} from './preparation-explorer-inventory.ts';
+import {customPracticeViews} from './custom-practice';
 import {PDF_GS_VERSION, pdfGsSubjectIds, projectPdfGs, reviewedPdfPrimaryLeaf} from './prelims-pdf-projection.ts';
 
 export type PreparationInventory = SubjectPracticeInventory & { preparationExam: PreparationExam; preparationViews: PreparationView[] };
@@ -103,6 +104,34 @@ export function getPreparationInventory(target: PreparationExam): PreparationInv
 export function getPreparationExplorerInventory(target:PreparationExam) {
   const inventory = {...getPreparationInventory(target),links:[]};
   return inventory.taxonomyVersion?.endsWith(':'+PDF_GS_VERSION) ? packExplorerInventory(inventory) : inventory;
+}
+
+const paperExplorerInventories = new WeakMap<PreparationInventory, Map<string, ReturnType<typeof getPreparationExplorerInventory>>>();
+
+/** The workbench needs exact membership and years for the selected paper only. */
+export function getPreparationPaperExplorerInventory(target: PreparationExam, viewId: string) {
+  const inventory = getPreparationInventory(target);
+  const cached = paperExplorerInventories.get(inventory);
+  const previous = cached?.get(viewId);
+  if (previous) return previous;
+
+  const view = customPracticeViews(target, inventory.preparationViews).find(item => item.id === viewId);
+  if (!view) return undefined;
+
+  const subjectIds = new Set(view.subjectIds);
+  const subjects = inventory.subjects.filter(subject => subjectIds.has(subject.id));
+  const nodes = inventory.nodes.filter(node => subjectIds.has(node.subjectId));
+  const questionIds = preparationQuestionIds({ ...inventory, nodes });
+  const questionYearsById = Object.fromEntries([...questionIds]
+    .map(id => [id, inventory.questionYearsById[id]] as const)
+    .filter(([, year]) => Number.isInteger(year)));
+  const scoped = {
+    ...inventory, subjects, nodes, links: [], questionYearsById, totalCount: questionIds.size, mappedCount: questionIds.size,
+  };
+  const compact = scoped.taxonomyVersion?.endsWith(':'+PDF_GS_VERSION) ? packExplorerInventory(scoped) : scoped;
+  if (cached) cached.set(viewId, compact);
+  else paperExplorerInventories.set(inventory, new Map([[viewId, compact]]));
+  return compact;
 }
 
 function buildPreparationInventory(target: PreparationExam): PreparationInventory {

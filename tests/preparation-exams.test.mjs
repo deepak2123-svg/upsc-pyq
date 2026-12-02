@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { customPracticeViews } from '../lib/custom-practice.ts';
+import { unpackExplorerInventory } from '../lib/preparation-explorer-inventory.ts';
 
 const workerModule = import(new URL('../dist/server/index.js', import.meta.url).href);
 async function fetchApp(path, body) {
@@ -20,6 +22,42 @@ test('lean explorer omits graph edges without changing the public inventory cont
  assert.ok(Buffer.byteLength(text)<900000,'explorer payload must stay below its old 1.06 MB size after the 24-chapter Mathematics expansion');
  const repeat=await inventory('NDA');
  assert.deepEqual(repeat,full,'rendering must not mutate cached eligibility or membership');
+});
+
+test('paper-scoped inventories preserve memberships, years and empty topics for the chosen paper', async () => {
+  for (const [target, viewIds] of [['CSE', ['cse-gs', 'cse-csat']], ['NDA', ['nda-gat', 'nda-maths']]]) {
+    const full = await inventory(target);
+    const explorer = unpackExplorerInventory(await (await fetchApp(`/api/pyqs/inventory?preparationExam=${target}&format=compact`)).json());
+    for (const viewId of viewIds) {
+      const response = await fetchApp(`/api/pyqs/inventory?preparationExam=${target}&format=compact&viewId=${viewId}`);
+      assert.equal(response.status, 200);
+      const packed = await response.json();
+      const scoped = unpackExplorerInventory(packed);
+      const view = customPracticeViews(target, full.preparationViews).find(view => view.id === viewId);
+      assert.equal(scoped.taxonomyVersion, full.taxonomyVersion);
+      assert.deepEqual(scoped.preparationViews, full.preparationViews);
+      assert.deepEqual(scoped.subjects, full.subjects.filter(subject => view.subjectIds.includes(subject.id)));
+      const expectedNodes = explorer.nodes.filter(node => view.subjectIds.includes(node.subjectId));
+      assert.deepEqual(scoped.nodes, expectedNodes);
+      assert.deepEqual(scoped.links, []);
+      const ids = new Set(expectedNodes.flatMap(node => sources.flatMap(source => node.questionIdsByExam?.[source] ?? [])));
+      assert.equal(scoped.totalCount, ids.size);
+      assert.deepEqual(scoped.questionYearsById, Object.fromEntries([...ids].map(id => [id, full.questionYearsById[id]])));
+      if (viewId === 'cse-csat') {
+        assert.ok(JSON.stringify(packed).length < JSON.stringify(full).length / 4);
+        const leaf = scoped.nodes.find(node => node.questionIdsByExam?.CSE.length);
+        const launch = await fetchApp('/api/practice-snapshots', {
+          version: 6, preparationExam: target, viewId, taxonomyVersion: scoped.taxonomyVersion,
+          sources: ['CSE'], topicQuotas: [{ scopeId: leaf.id, count: 1 }], order: 'newest',
+        });
+        assert.equal(launch.status, 201);
+        assert.ok(leaf.questionIdsByExam.CSE.includes((await launch.json()).questions[0].id));
+      }
+    }
+  }
+  const invalid = await fetchApp('/api/pyqs/inventory?preparationExam=CSE&format=compact&viewId=nda-gat');
+  assert.equal(invalid.status, 400);
+  assert.equal(invalid.headers.get('Cache-Control'), 'no-store');
 });
 
 test('NDA Science has detailed section-local chapters with immutable concept membership',async()=>{

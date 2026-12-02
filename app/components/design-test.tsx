@@ -4,31 +4,24 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useDeferredValue, type CSSProperties, type DragEvent, type MouseEvent } from "react";
 import { allocateCustomPractice, customPracticeMix, customPracticePaperFacts, customPracticePool, customPracticeViews, CUSTOM_PRACTICE_MAX_QUESTIONS } from "../../lib/custom-practice";
-import { designTestDraftKey, designTestHref, designTestLocationKey, readDesignDraft, writeDesignDraft, emptyDesignDraft, type DesignDraft as Draft } from "../../lib/design-test-draft";
-import { PREPARATION_EXAMS, isPreparationExam, type PreparationExam } from "../../lib/preparation-exams";
-import { unpackExplorerInventory, type CompactExplorerInventory } from "../../lib/preparation-explorer-inventory";
+import { designTestDraftKey, designTestHref, designTestLocationKey, designTestPapers as papers, getDesignPaper, readDesignDraft, writeDesignDraft, emptyDesignDraft, type DesignDraft as Draft, type DesignPaper } from "../../lib/design-test-draft";
+import { PREPARATION_EXAMS } from "../../lib/preparation-exams";
+import { preparationExplorerHref, unpackExplorerInventory, type CompactExplorerInventory } from "../../lib/preparation-explorer-inventory";
 import { ancestors, buildSelectionIndex, type SelectionIndex } from "../../lib/practice-selection";
 import { createLocalAttempt } from "../../lib/practice-store";
 import type { PracticeRecipeV6, PracticeSnapshot } from "../../lib/practice-types";
 import { PYQ_EXAMS } from "../../lib/pyq-exams";
 import "./design-test.css";
 
-const papers = {
-  CSE: [["cse-gs", "GS Paper I"], ["cse-csat", "GS Paper II / CSAT"]],
-  CDS: [["cds-gk", "General Knowledge"], ["cds-english", "English"], ["cds-maths", "Elementary Mathematics"]],
-  NDA: [["nda-gs", "GAT · General Studies"], ["nda-gat", "GAT · All sections"], ["nda-science", "GAT · Science"], ["nda-english", "GAT · English"], ["nda-maths", "Mathematics"]],
-} as const;
 const format = new Intl.NumberFormat("en-IN");
 type Step = "Paper" | "Topics" | "Review";
-type BuilderLocation = { exam: PreparationExam; viewId: string; step: Step };
+type BuilderLocation = DesignPaper & { step: Step };
 type Inventory = ReturnType<typeof unpackExplorerInventory>;
 type PaperInventory = { inventory?: Inventory; error?: string };
 
 function getLocation(exam: unknown, viewId: unknown, step: unknown): BuilderLocation {
-  const target = isPreparationExam(exam) ? exam : "CSE";
   return {
-    exam: target,
-    viewId: papers[target].find(([id]) => id === viewId)?.[0] ?? papers[target][0][0],
+    ...getDesignPaper(exam, viewId),
     step: step === "topics" ? "Topics" : step === "review" ? "Review" : "Paper",
   };
 }
@@ -237,16 +230,17 @@ function QuestionBar({ id, name, label, detail, tone, count, requested, availabl
   </article>;
 }
 
-export function DesignTest({ initialExam, initialView, initialStep }: {
+export function DesignTest({ initialExam, initialView, initialStep, catalogueRevision }: {
   initialExam?: string;
   initialView?: string;
   initialStep?: string;
+  catalogueRevision?: string;
 }) {
   const router = useRouter();
   const [location, setLocation] = useState(() => getLocation(initialExam, initialView, initialStep));
   const [draft, setDraft] = useState(emptyDesignDraft);
   const [ready, setReady] = useState(false);
-  const [catalogues, setCatalogues] = useState<Partial<Record<PreparationExam, PaperInventory>>>({});
+  const [catalogues, setCatalogues] = useState<Partial<Record<string, PaperInventory>>>({});
   const [pane, setPane] = useState<"topics" | "mix">("topics");
   const [yearOpen, setYearOpen] = useState(false);
   const [dragging, setDragging] = useState<string | null>(null);
@@ -262,9 +256,10 @@ export function DesignTest({ initialExam, initialView, initialStep }: {
   const mixTab = useRef<HTMLButtonElement>(null);
   const previewTrigger = useRef<HTMLButtonElement>(null);
   const requesting = useRef(false);
+  const refreshCatalogues = useRef(new Set<string>());
   const refreshFocus = useRef(false);
   const { exam, viewId, step } = location;
-  const record = catalogues[exam];
+  const record = catalogues[viewId];
   const inventory = record?.inventory;
   const paperLabel: string = papers[exam].find(([id]) => id === viewId)?.[1] ?? "";
 
@@ -296,25 +291,45 @@ export function DesignTest({ initialExam, initialView, initialStep }: {
   useEffect(() => {
     if (!ready || step === "Paper" || record) return;
     const controller = new AbortController();
-    void fetch(`/api/pyqs/inventory?preparationExam=${exam}&format=compact`, { signal: controller.signal, cache: "no-store" })
+    const refreshing = refreshCatalogues.current.has(viewId);
+    const timeout = window.setTimeout(() => controller.abort(), 15_000);
+    let active = true;
+    void fetch(preparationExplorerHref(exam, viewId, catalogueRevision, refreshing), {
+      signal: controller.signal,
+      ...(refreshing ? { cache: "no-store" } : {}),
+    })
       .then(async response => {
         if (!response.ok) throw new Error();
         const inventory = unpackExplorerInventory(await response.json() as CompactExplorerInventory | Inventory);
-        if (inventory.preparationExam !== exam) throw new Error();
-        if (!controller.signal.aborted) setCatalogues(current => ({ ...current, [exam]: { inventory } }));
+        if (inventory.preparationExam !== exam || !inventory.preparationViews ||
+          !customPracticeViews(exam, inventory.preparationViews).some(view => view.id === viewId)) throw new Error();
+        if (active) {
+          refreshCatalogues.current.delete(viewId);
+          setCatalogues(current => ({ ...current, [viewId]: { inventory } }));
+        }
       })
       .catch(() => {
-        if (!controller.signal.aborted) setCatalogues(current => ({ ...current, [exam]: { error: "Could not load this syllabus. Try again." } }));
-      });
-    return () => controller.abort();
-  }, [ready, step, exam, record]);
+        if (!active) return;
+        const error = controller.signal.aborted
+          ? "The syllabus is taking longer than expected. Try again."
+          : "Could not load this syllabus. Try again.";
+        setCatalogues(current => ({ ...current, [viewId]: { error } }));
+      })
+      .finally(() => window.clearTimeout(timeout));
+    return () => {
+      active = false;
+      window.clearTimeout(timeout);
+      controller.abort();
+    };
+  }, [ready, step, exam, viewId, record, catalogueRevision]);
 
   useEffect(() => {
-    if (!refreshFocus.current || !heading.current) return;
-    refreshFocus.current = false;
-    const target = step === "Topics" && pane === "topics" && matchMedia("(max-width: 640px)").matches
+    if (!refreshFocus.current) return;
+    const target = step === "Topics" && (!heading.current || pane === "topics" && matchMedia("(max-width: 640px)").matches)
       ? paperControl.current : heading.current;
-    target?.focus({ preventScroll: true });
+    if (!target) return;
+    refreshFocus.current = false;
+    target.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [step, pane, inventory]);
 
@@ -413,7 +428,8 @@ export function DesignTest({ initialExam, initialView, initialStep }: {
   }
 
   function reloadSyllabus() {
-    setCatalogues(current => ({ ...current, [exam]: undefined }));
+    refreshCatalogues.current.add(viewId);
+    setCatalogues(current => ({ ...current, [viewId]: undefined }));
     go({ ...location, step: "Topics" });
   }
 
@@ -522,23 +538,29 @@ export function DesignTest({ initialExam, initialView, initialStep }: {
         </button>)}
       </div>
     </section> : null}
-    {(build || review) && !record ? <p role="status" className="design-empty">Loading syllabus…</p> : null}
-    {(build || review) && record && !loaded ? <div className="design-empty">
+    {review && !record ? <p role="status" className="design-empty">Loading syllabus…</p> : null}
+    {review && record && !loaded ? <div className="design-empty">
       <p role="alert">{record.error ?? "This paper is unavailable. Choose another paper."}</p>
       {record.error ? <button type="button" className="design-quiet" onClick={reloadSyllabus}>Retry</button> : null}
       <button type="button" className="design-quiet" onClick={() => go({ ...location, step: "Paper" })}>Change exam</button>
     </div> : null}
-    {build && index && mix && view ? <section className="design-build-screen" aria-label="Build your test">
+    {build ? <section className="design-build-screen" aria-label="Build your test">
       <div className="design-toolbar">
         <button type="button" className="design-quiet design-exam-back" aria-label="Change exam" onClick={() => go({ ...location, step: "Paper" })}>‹ {exam}</button>
         <select ref={paperControl} aria-label="Paper" value={viewId} onChange={event => go({ ...location, viewId: event.target.value })}>
           {papers[exam].map(([id, label]) => <option key={id} value={id}>{label}</option>)}
         </select>
-        <button type="button" className="design-quiet design-year-trigger" aria-expanded={yearOpen}
+        <button type="button" className="design-quiet design-year-trigger" disabled={!loaded} aria-expanded={yearOpen}
           aria-controls={yearOpen ? "design-year-panel" : undefined} onClick={() => setYearOpen(open => !open)}>
           {yearButtonLabel} <span aria-hidden="true">{yearOpen ? "▴" : "▾"}</span>
         </button>
       </div>
+      {!record ? <p className="design-empty" role="status">Loading syllabus…</p> : null}
+      {record && !loaded ? <div className="design-empty">
+        <p role="alert">{record.error ?? "This paper is unavailable. Choose another paper."}</p>
+        {record.error ? <button type="button" className="design-quiet" onClick={reloadSyllabus}>Retry</button> : null}
+      </div> : null}
+      {index && mix && view ? <>
       {yearOpen ? <YearFilters draft={draft} availableYears={paperFacts.years} onChange={save} /> : null}
       <div className="design-sources" role="group" aria-labelledby="design-source-label">
         <span className="design-source-label" id="design-source-label">Question sources</span>
@@ -614,6 +636,7 @@ export function DesignTest({ initialExam, initialView, initialStep }: {
           </div>
         </section>
       </div>
+      </> : null}
     </section> : null}
     {review && index && mix ? <section className="design-preview" aria-labelledby="design-review-title">
       <button type="button" className="design-quiet design-return" disabled={!!sending} onClick={() => {

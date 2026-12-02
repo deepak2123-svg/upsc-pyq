@@ -42,7 +42,7 @@ async function setCount(page: Page, name: string, count: number) {
 }
 
 async function showMix(page: Page) {
-  if (await mix(page).isVisible()) await mix(page).click();
+  if (await page.evaluate(() => matchMedia("(max-width: 640px)").matches)) await mix(page).click();
 }
 
 function snapshotResponse(page: Page) {
@@ -170,6 +170,67 @@ test.describe("design a test on a phone", () => {
     await designLink(page).click();
     await expect(page).toHaveURL(/\/design-test\?exam=CSE&view=cse-csat$/);
     await chooseExam(page, "CSE", "cse-csat");
+  });
+
+  test("paper and exam controls stay usable during syllabus loading and Retry refreshes the active paper", async ({ page }) => {
+    const compactInventory = (url: URL) => url.pathname === "/api/pyqs/inventory" && url.searchParams.get("format") === "compact";
+    const examInventory = (url: URL, exam: string) => compactInventory(url) && url.searchParams.get("preparationExam") === exam;
+    let releaseCse!: () => void;
+    const heldCse = new Promise<void>(resolve => { releaseCse = resolve; });
+    let completeCse!: () => void;
+    const cseSettled = new Promise<void>(resolve => { completeCse = resolve; });
+    let failNda = true;
+    await page.route(compactInventory, async route => {
+      const url = new URL(route.request().url());
+      if (examInventory(url, "CSE")) {
+        try {
+          await heldCse;
+          await route.continue();
+        } finally {
+          completeCse();
+        }
+      } else if (examInventory(url, "NDA") && url.searchParams.get("viewId") === "nda-maths" && failNda) {
+        failNda = false;
+        await route.abort("failed");
+      } else {
+        await route.continue();
+      }
+    });
+
+    try {
+      const cseRequest = page.waitForRequest(request => examInventory(new URL(request.url()), "CSE"));
+      await page.goto(designPath, { waitUntil: "domcontentloaded" });
+      await chooseExam(page, "CSE", "cse-gs");
+      await cseRequest;
+      const workbench = page.getByRole("main");
+      await expect(workbench.getByRole("status").filter({ hasText: /Loading syllabus/i })).toBeVisible();
+
+      await paper(page).selectOption("cse-csat");
+      await expect(paper(page)).toHaveValue("cse-csat");
+      await workbench.getByRole("button", { name: "Change exam", exact: true }).click();
+      await chooseExam(page, "NDA", "nda-gs");
+      await paper(page).selectOption("nda-maths");
+      await expect(workbench.getByRole("alert").filter({ hasText: /could not load this syllabus/i })).toBeVisible();
+      const refreshed = page.waitForResponse(response => {
+        const url = new URL(response.url());
+        return examInventory(url, "NDA") && url.searchParams.get("viewId") === "nda-maths";
+      });
+      await workbench.getByRole("button", { name: "Retry", exact: true }).click();
+      const response = await refreshed;
+      expect(new URL(response.url()).searchParams.get("refresh")).toBe("1");
+      expect(response.status()).toBe(200);
+      await expect(addTopic(page, "Mathematics")).toBeEnabled();
+      await expect(workbench.getByRole("status").filter({ hasText: /Loading syllabus/i })).toBeHidden();
+
+      releaseCse();
+      await cseSettled;
+      await expect(paper(page)).toHaveValue("nda-maths");
+      await expect(addTopic(page, "Mathematics")).toBeEnabled();
+      await expect(addTopic(page, geography)).toHaveCount(0);
+      await expect(addTopic(page, "CSAT")).toHaveCount(0);
+    } finally {
+      releaseCse();
+    }
   });
 });
 
