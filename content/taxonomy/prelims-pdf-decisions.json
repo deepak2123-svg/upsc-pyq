@@ -1273,10 +1273,11 @@
       "placements": [
         {
           "topicId": "environment/topics/02",
-          "fineLabel": "Trophic roles"
+          "fineLabel": "Trophic roles",
+          "primary": true
         }
       ],
-      "rationale": "Tests what ecological role named organisms play in a food chain."
+      "rationale": "Identifies the photosynthetic producers in ocean food chains."
     },
     {
       "questionId": "cse-2021-gs-i-28",
@@ -1284,21 +1285,23 @@
       "placements": [
         {
           "topicId": "environment/topics/02",
-          "fineLabel": "Trophic roles"
+          "fineLabel": "Trophic roles",
+          "primary": true
         }
       ],
-      "rationale": "Tests what ecological role named organisms play in a food chain."
+      "rationale": "Identifies animals that consume detritus."
     },
     {
       "questionId": "cse-2021-gs-i-54",
       "expectedSourceTextHash": "c65e639e6f9ff89e8d19f973476c1a2e392a162f18cbf6e023e4b1fc40647690",
       "placements": [
         {
-          "topicId": "geography/indian-geography/01",
-          "fineLabel": "Types of lakes"
+          "topicId": "geography/indian-geography/18",
+          "fineLabel": "Lakes and their locations",
+          "primary": true
         }
       ],
-      "rationale": "Tests how particular lakes formed or which lake type they represent."
+      "rationale": "Identifies named inland saline lakes."
     },
     {
       "questionId": "cse-2022-gs-i-7",
@@ -4825,6 +4828,322 @@
         }
       ],
       "rationale": "Assess Somnath's sacred status, written record and modern consecration."
+    },
+    {
+      "questionId": "cse-2021-gs-i-2",
+      "expectedSourceTextHash": "413d50f63771734ce8ca3d79feb0daf991ea169e8da49eb4a91b57d39a06f354",
+      "placements": [
+        {
+          "topicId": "development/topics/16",
+          "fineLabel": "Labour welfare",
+          "primary": true
+        },
+        {
+          "topicId": "development/topics/13",
+          "fineLabel": "Wage protections"
+        }
+      ],
+      "rationale": "Tests provident fund, overtime and wage-payment protections for casual workers."
+    },
+    {
+      "questionId": "cse-2021-gs-i-4",
+      "expectedSourceTextHash": "b8a07abb5c3e151e82b06f39e0a7aaf8ceedb9f1fe96a8c0ed6d727d843426a9",
+      "placements": [
+        {
+          "topicId": "development/topics/01",
+          "fineLabel": "Demand and supply",
+          "primary": true
+        }
+      ],
+      "rationale": "Distinguishes price, substitute, complement and income effects on demand."
+    },
+    {
+      "questionId": "cse-2021-gs-i-6",
+      "expectedSourceTextHash": "9609e588915a92f3739929aee864d274297320ce2be55c6b42c83687469b43b2",
+      "placements": [
+        {
+          "topicId": "development/topics/06",
+          "fineLabel": "Bonds and yields",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests rate, inflation and central-bank influences on sovereign bond yields."
+    },
+    {
+      "questionId": "cse-2021-gs-i-7",
+      "expectedSourceTextHash": "64ac3e94bfe68db6e5a1b66b331ca8a05051d1d6ccbfcf4e3689781d978554a7",
+      "placements": [
+        {
+          "topicId": "development/topics/03",
+          "fineLabel": "Foreign investment",
+          "primary": true
+        }
+      ],
+      "rationale": "Distinguishes foreign direct investments from other capital inflow instruments."
+    },
+    {
+      "questionId": "cse-2021-gs-i-8",
+      "expectedSourceTextHash": "24fbe0df661e77dd00b6184c3d20ec58245afbfa6cae39d63c8fb71bb50a6616",
+      "placements": [
+        {
+          "topicId": "development/topics/04",
+          "fineLabel": "Depreciation and appreciation",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests devaluation and the resulting competitiveness of exports."
+    },
+    {
+      "questionId": "cse-2021-gs-i-24",
+      "expectedSourceTextHash": "a55c61594b1f9095a1ffa402c3c6789dfcdec5243efc62a15f77591dfb3c3f63",
+      "placements": [
+        {
+          "topicId": "environment/topics/09",
+          "fineLabel": "Forest conservation commitments",
+          "primary": true
+        },
+        {
+          "topicId": "environment/topics/17",
+          "fineLabel": "Environmental declarations and initiatives"
+        }
+      ],
+      "rationale": "Tests the provenance, commitments and participants of the New York Declaration on Forests."
+    },
+    {
+      "questionId": "cse-2021-gs-i-31",
+      "expectedSourceTextHash": "8cdf814f42d592afbe30767b3fd5ee0ae8f414717b0fdbe11206e0e63aca5b14",
+      "placements": [
+        {
+          "topicId": "history/medieval-india/10",
+          "fineLabel": "Regional temple architecture",
+          "primary": true
+        },
+        {
+          "topicId": "history/medieval-india/07",
+          "fineLabel": "Rajput dynasties"
+        }
+      ],
+      "rationale": "Tests the design, patronage and cult of the Morena Chausath Yogini Temple."
+    },
+    {
+      "questionId": "cse-2021-gs-i-34",
+      "expectedSourceTextHash": "67e01e57462c7f6d7b1393927be2707d37240ba2cedcad49c471e39114fc0ac5",
+      "placements": [
+        {
+          "topicId": "history/ancient-india/09",
+          "fineLabel": "Post-Gupta regional powers",
+          "primary": true
+        }
+      ],
+      "rationale": "Identifies dynasties in northern India between Gupta decline and Harsha."
+    },
+    {
+      "questionId": "cse-2021-gs-i-36",
+      "expectedSourceTextHash": "d9ae4b9f2e978c57cd2fd5ccc40f1300ea3ad590ba697adc7085bef01cf8b398",
+      "placements": [
+        {
+          "topicId": "history/modern-india/16",
+          "fineLabel": "National anthem and its history",
+          "primary": true
+        }
+      ],
+      "rationale": "Identifies the translation of the national anthem associated with Madanapalle."
+    },
+    {
+      "questionId": "cse-2021-gs-i-37",
+      "expectedSourceTextHash": "b5e260baf6aa071ba5ab0a362eb4400c6aecbb8383d841df33850fea0e7c21fa",
+      "placements": [
+        {
+          "topicId": "history/ancient-india/19",
+          "fineLabel": "Archaeological sites and crafts",
+          "primary": true
+        }
+      ],
+      "rationale": "Matches archaeological sites with their material or structural finds."
+    },
+    {
+      "questionId": "cse-2021-gs-i-39",
+      "expectedSourceTextHash": "76bbac5c0bba164d0c382ff57b8dae306ce45816f54bc159b6d13e1311e3325a",
+      "placements": [
+        {
+          "topicId": "history/medieval-india/11",
+          "fineLabel": "Christian missions and observances",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests the Jesuit association and religious observance of Francis Xavier."
+    },
+    {
+      "questionId": "cse-2021-gs-i-40",
+      "expectedSourceTextHash": "61c543f67b43dea9d8f0e6a7173a1cf84f2beccdea9d67eaa3ae1c11e26846d8",
+      "placements": [
+        {
+          "topicId": "history/ancient-india/14",
+          "fineLabel": "Inheritance and family property",
+          "primary": true
+        }
+      ],
+      "rationale": "Distinguishes Mitakshara and Dayabhaga rules of family property and inheritance."
+    },
+    {
+      "questionId": "cse-2021-gs-i-41",
+      "expectedSourceTextHash": "8af5f656ed50de03c2f369a62a2351528435b2b194097581025bedd4fc91349c",
+      "placements": [
+        {
+          "topicId": "history/ancient-india/13",
+          "fineLabel": "Sanskrit drama",
+          "primary": true
+        }
+      ],
+      "rationale": "Identifies the writers by their contribution to Sanskrit drama."
+    },
+    {
+      "questionId": "cse-2021-gs-i-44",
+      "expectedSourceTextHash": "4322ceea9e9631b52aa4c09fa38770d2f6dca92961854cb4dc676d9f18130b28",
+      "placements": [
+        {
+          "topicId": "history/modern-india/10",
+          "fineLabel": "Gandhi’s writings",
+          "primary": true
+        }
+      ],
+      "rationale": "Identifies the translator of Songs from Prison."
+    },
+    {
+      "questionId": "cse-2021-gs-i-49",
+      "expectedSourceTextHash": "03a98f981d4ab442e0bf391c5a688208130699e894d1f56f268db37e6698635e",
+      "placements": [
+        {
+          "topicId": "history/ancient-india/11",
+          "fineLabel": "Rock-cut and Buddhist sites",
+          "primary": true
+        }
+      ],
+      "rationale": "Locates the Ajanta cave site by its river gorge."
+    },
+    {
+      "questionId": "cse-2021-gs-i-50",
+      "expectedSourceTextHash": "8f5bffad86279a0172493fc3906c14fe4cc28b3feec297a65c619bcf93107d01",
+      "placements": [
+        {
+          "topicId": "current-events/topics/14",
+          "fineLabel": "Languages and international observances",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests the date, sponsor and background of International Mother Language Day."
+    },
+    {
+      "questionId": "cse-2021-gs-i-78",
+      "expectedSourceTextHash": "552f2e000baa556a30720efe4df3f9a9b2120c736def859adb889b08870e8749",
+      "placements": [
+        {
+          "topicId": "polity/topics/16",
+          "fineLabel": "Administrative reform",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests the committee recommendations behind Union administrative reform."
+    },
+    {
+      "questionId": "cse-2021-gs-i-81",
+      "expectedSourceTextHash": "5251e4d2caee9c7a87a0a3b68741327f3e4c0b45abec04fabcaa3a0d60bdb5fc",
+      "placements": [
+        {
+          "topicId": "geography/indian-geography/13",
+          "fineLabel": "Urban rights and planning",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests the legal status and scope of the Right to the City in urban planning."
+    },
+    {
+      "questionId": "cse-2021-gs-i-83",
+      "expectedSourceTextHash": "58074492ecc4ea71742e225990c54a37abd6524e860edc5a115f6bdaa12572dc",
+      "placements": [
+        {
+          "topicId": "polity/topics/19",
+          "fineLabel": "Parole and prisoners’ rights",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests parole entitlement and the regulatory role of state governments."
+    },
+    {
+      "questionId": "cse-2021-gs-i-86",
+      "expectedSourceTextHash": "d98083102049ef3c51467ca01f97cdbc3e23ea1308a9814593cdbd15c13db033",
+      "placements": [
+        {
+          "topicId": "polity/topics/08",
+          "fineLabel": "Federal safeguards",
+          "primary": true
+        },
+        {
+          "topicId": "polity/topics/07",
+          "fineLabel": "Judicial independence"
+        }
+      ],
+      "rationale": "Identifies judicial independence as a safeguard of federalism."
+    },
+    {
+      "questionId": "cse-2021-gs-i-87",
+      "expectedSourceTextHash": "c57af8efa0d4f510d10ae6fc76689660e1c7598d3397d8de37fb8c088c8a403f",
+      "placements": [
+        {
+          "topicId": "polity/topics/02",
+          "fineLabel": "State and sovereignty",
+          "primary": true
+        }
+      ],
+      "rationale": "Distinguishes the elements of a State from related political communities."
+    },
+    {
+      "questionId": "cse-2021-gs-i-90",
+      "expectedSourceTextHash": "e6741c08b7767ea107a3931983ef3da9dd2b78d055a00ef191e53a721e8239f4",
+      "placements": [
+        {
+          "topicId": "polity/topics/02",
+          "fineLabel": "Separation of powers",
+          "primary": true
+        }
+      ],
+      "rationale": "Identifies separation of powers as a safeguard of liberty."
+    },
+    {
+      "questionId": "cse-2021-gs-i-95",
+      "expectedSourceTextHash": "98a1b60eedc35f1a7d61abdbe128b603bee2f4568f105880405e0614a57769c9",
+      "placements": [
+        {
+          "topicId": "history/ancient-india/13",
+          "fineLabel": "Indian languages",
+          "primary": true
+        }
+      ],
+      "rationale": "Identifies Halbi, Ho and Kui as tribal languages."
+    },
+    {
+      "questionId": "cse-2021-gs-i-100",
+      "expectedSourceTextHash": "a5c247231123471e7c0b4911269dae45e2d436796808b9e33e846e997c383e09",
+      "placements": [
+        {
+          "topicId": "current-events/topics/11",
+          "fineLabel": "Sports rules and qualification",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests qualification and ranking in the ICC World Test Championship."
+    },
+    {
+      "questionId": "cse-2021-gs-i-13",
+      "expectedSourceTextHash": "04c9300ff6fa8e31259c1aaf45f8109bb328dcdf1a48a654609edf44b0c80b5c",
+      "placements": [
+        {
+          "topicId": "development/topics/06",
+          "fineLabel": "Government securities",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests access to and platforms for trading government securities."
     }
   ]
 }

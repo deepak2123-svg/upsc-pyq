@@ -157,7 +157,7 @@ function pathsFor(nodes) {
 test("multi-placement inventory conserves every unique parent and examination count", async () => {
   const data = await inventory();
   assert.equal(data.version, 4);
-  assert.equal(data.totalCount, 2917); // Includes 59 newly eligible 2022 CSE GS questions.
+  assert.equal(data.totalCount, 2984); // Includes 67 newly eligible 2021 CSE GS questions.
   assert.equal(data.mappedCount + data.unmappedCount, data.totalCount);
   assert.ok(data.mappedCount >= 1208, 'Reviewed mappings must not disappear');
   assert.equal(new Set(data.nodes.map((node) => node.id)).size, data.nodes.length);
@@ -176,6 +176,7 @@ test("multi-placement inventory conserves every unique parent and examination co
   latestPaper.questions.unshift(...JSON.parse(await readFile(new URL('../content/cse-2024-gs-i-official-paper.json',import.meta.url),'utf8')).questions);
   latestPaper.questions.unshift(...JSON.parse(await readFile(new URL('../content/cse-2023-gs-i-official-paper.json',import.meta.url),'utf8')).questions);
   latestPaper.questions.unshift(...JSON.parse(await readFile(new URL('../content/cse-2022-gs-i-official-paper.json',import.meta.url),'utf8')).questions);
+  latestPaper.questions.unshift(...JSON.parse(await readFile(new URL('../content/cse-2021-gs-i-official-paper.json',import.meta.url),'utf8')).questions);
   // The reviewed paper overlay supersedes old placements (not raw records).
   // Q79 geological eras and Q124 Indian soils leave their former Physical homes.
   for(const q of latestPaper.questions){expectedPhysical.delete(q.id);if(questionEligible(q.id)&&[{subject:q.subject,head:q.taxonomyHead},...q.additionalPaths].some(p=>p.subject==='Geography'&&p.head==='Physical Geography'))expectedPhysical.add(q.id);}
@@ -751,13 +752,13 @@ test('V4 History overlap retains each canonical question once while V3 semantics
   const data = await inventory();
   const leaves = data.nodes.filter(node => node.kind === 'subtopic' && node.subjectId === 'subject:history'&&!node.legacyOnly&&node.questionIdsByExam.CSE.includes('cse-2013-gs-i-4'));
   assert.equal(leaves.length, 2);
-  assert.deepEqual(leaves.map(leaf=>leaf.questionCount).sort((a,b)=>a-b),[2,5]);
+  assert.deepEqual(leaves.map(leaf=>leaf.questionCount).sort((a,b)=>a-b),[2,6]);
   const recipe = { version: 4, taxonomyVersion:data.taxonomyVersion, subjectIds: ['subject:history'], paths: leaves.map(leaf => ({subtopicId:leaf.id, exams:['CSE']})), count:'all', order:'newest', durationMinutes:30 };
   const {response, body} = await create(recipe);
   assert.equal(response.status,201);
   assert.equal(body.recipe.version,4);
-  assert.equal(body.matchingCount,5);
-  assert.deepEqual(body.questions.map(q=>q.id).sort(),['cse-2013-gs-i-36','cse-2013-gs-i-4','cse-2015-gs-i-54','cse-2016-gs-i-65','cse-2023-gs-i-82'].sort());
+  assert.equal(body.matchingCount,6);
+  assert.deepEqual(body.questions.map(q=>q.id).sort(),['cse-2013-gs-i-36','cse-2013-gs-i-4','cse-2015-gs-i-54','cse-2016-gs-i-65','cse-2021-gs-i-49','cse-2023-gs-i-82'].sort());
   assert.ok(!('answer' in body.questions[0]));
   const ancient = leaves.find(leaf => leaf.id.includes('ancient-india'));
   const old = await create({...recipe, version:3, paths:[{subtopicId:ancient.id,exams:['CSE']}]});

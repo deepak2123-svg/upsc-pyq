@@ -1,0 +1,3459 @@
+{
+  "paperId": "cse-2021-gs-i",
+  "sourceRegister": "content/audits/cse-2021-gs-i-paper-register.json",
+  "reviewSignoff": "content/audits/cse-2021-gs-i-source-signoff.json",
+  "expected": 100,
+  "reusedSourceOccurrences": 32,
+  "newSourceOccurrences": 68,
+  "eligible": 99,
+  "withdrawn": [
+    80
+  ],
+  "unresolved": [],
+  "duplicateAliases": [
+    {
+      "aliasId": "cds-2021-2021-97",
+      "canonicalId": "cse-2021-gs-i-97",
+      "reason": "Previously reviewed alias of the same Series A Q97 occurrence.",
+      "expectedBeforeRecordHash": "5c94661ca5738048ab6cbb4843026740187235818da9b4468b72baeb1c1b56d9",
+      "sourceCorrection": {
+        "exam": "CSE",
+        "year": 2021,
+        "paper": "GS-I",
+        "questionNumber": 97
+      }
+    }
+  ],
+  "questionSlots": [
+    {
+      "printedQuestionNumber": 1,
+      "canonicalQuestionId": "cse-2021-gs-i-1",
+      "sourcePages": [
+        3
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "2d3d0b2a03fb10de072145e9d828f7b72b8ef9b2cb569b4b863f32cbd5c3dcbb",
+        "optionsHash": "19fa372ca3edc0e07b71067249f2a94cea2ecdb45e70e44a8f2b6983c0fb872d"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/money-banking/money-and-central-banking/rbi-functions",
+        "additionalIds": [],
+        "rationale": "Identifies appointment, powers and legal framework of the RBI Governor.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "1 and 3 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 2,
+      "canonicalQuestionId": "cse-2021-gs-i-2",
+      "sourcePages": [
+        3
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "413d50f63771734ce8ca3d79feb0daf991ea169e8da49eb4a91b57d39a06f354",
+        "optionsHash": "19fa372ca3edc0e07b71067249f2a94cea2ecdb45e70e44a8f2b6983c0fb872d"
+      },
+      "classification": {
+        "primaryId": "syllabus:social-development/employment-skills/work-and-skills/labour-welfare",
+        "additionalIds": [
+          "syllabus:economy/development/labour-and-distribution/wages"
+        ],
+        "rationale": "Tests provident fund, overtime and wage-payment protections for casual workers.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "2 and 3 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 3,
+      "canonicalQuestionId": "cse-2021-gs-i-3",
+      "sourcePages": [
+        3
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "5c454cadfdea7a7b7cea6f721110185ef7f9ffc0f9b5e691c9c63e94b76a500f",
+        "optionsHash": "a90805d8a59217daeb6d282cffe8a9caee0474acf6170ad80f2a376ab8c4a14f"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/public-finance/budget-and-fiscal-policy/receipts-and-expenditure",
+        "additionalIds": [],
+        "rationale": "Tests countercyclical public expenditure during a recession.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Increase in expenditure on public projects"
+      }
+    },
+    {
+      "printedQuestionNumber": 4,
+      "canonicalQuestionId": "cse-2021-gs-i-4",
+      "sourcePages": [
+        3
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "b8a07abb5c3e151e82b06f39e0a7aaf8ceedb9f1fe96a8c0ed6d727d843426a9",
+        "optionsHash": "755c717544ddfb7400f5feccf9e681f2951e2e3d0e14cae3e2d2e876cba7bd8c"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/economic-foundations/core-concepts/demand-and-supply",
+        "additionalIds": [],
+        "rationale": "Distinguishes price, substitute, complement and income effects on demand.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "1 and 4 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 5,
+      "canonicalQuestionId": "cse-2021-gs-i-5",
+      "sourcePages": [
+        5
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "df2fc894f974548667588773a5330f0e1452c53f049aa760b28ab85dd58f2778",
+        "optionsHash": "77ea6f0f6292789a12f2ac5083ea4fec5c6bd7c342b8a0e8a19a314062497c37"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/money-banking/banking-system/cooperatives",
+        "additionalIds": [],
+        "rationale": "Tests the powers and regulation of urban cooperative banks.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "2 and 3 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 6,
+      "canonicalQuestionId": "cse-2021-gs-i-6",
+      "sourcePages": [
+        5
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "9609e588915a92f3739929aee864d274297320ce2be55c6b42c83687469b43b2",
+        "optionsHash": "b74e65ca5bef2e4eab60a5e60fd2c71e275073142eb9e704b73d1d08cd1ee8f4"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/money-banking/financial-markets/bonds-and-yields",
+        "additionalIds": [],
+        "rationale": "Tests rate, inflation and central-bank influences on sovereign bond yields.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "1, 2 and 3"
+      }
+    },
+    {
+      "printedQuestionNumber": 7,
+      "canonicalQuestionId": "cse-2021-gs-i-7",
+      "sourcePages": [
+        5
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "64ac3e94bfe68db6e5a1b66b331ca8a05051d1d6ccbfcf4e3689781d978554a7",
+        "optionsHash": "c4a5f11debcf12a3c19d4ae534be63138eb41815a339b2b960519adb3a8bc3b5"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/external-sector/trade-and-exchange-rates/foreign-investment",
+        "additionalIds": [],
+        "rationale": "Distinguishes foreign direct investments from other capital inflow instruments.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "1, 2 and 3"
+      }
+    },
+    {
+      "printedQuestionNumber": 8,
+      "canonicalQuestionId": "cse-2021-gs-i-8",
+      "sourcePages": [
+        5
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "24fbe0df661e77dd00b6184c3d20ec58245afbfa6cae39d63c8fb71bb50a6616",
+        "optionsHash": "f00a9cc424f82f051a9ca9c0b36df6935cab2f087cd9ce90da67849d07a9d7e8"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/external-sector/trade-and-exchange-rates/depreciation-and-appreciation",
+        "additionalIds": [],
+        "rationale": "Tests devaluation and the resulting competitiveness of exports.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "1 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 9,
+      "canonicalQuestionId": "cse-2021-gs-i-9",
+      "sourcePages": [
+        7
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "11e1b0f05393fc2aa1531a5a5da8c6c091a724cb3274a5e05fea2424996786bd",
+        "optionsHash": "6f3f14c6037df75931260c93d9ea85c51618a9c0fafc0952e84182570fa7a7d6"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/public-finance/taxation/direct-taxes",
+        "additionalIds": [],
+        "rationale": "Identifies the public revenue impact of income hidden from tax authorities.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "Loss of revenue to the State Exchequer due to tax evasion"
+      }
+    },
+    {
+      "printedQuestionNumber": 10,
+      "canonicalQuestionId": "cse-2021-gs-i-10",
+      "sourcePages": [
+        7
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "9a524cb152de718dd8a153249633b18871e7ae50fba5a4cc5d065c6d24164788",
+        "optionsHash": "43c07f2a2408ddcdbb9570b54d83fe91cf77608cca32b8c84a8c51712086c435"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/public-finance/budget-and-fiscal-policy/deficits",
+        "additionalIds": [
+          "syllabus:economy/economic-foundations/inflation/causes"
+        ],
+        "rationale": "Compares the inflationary effect of methods of financing a budget deficit.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "Creation of new money to finance a budget deficit"
+      }
+    },
+    {
+      "printedQuestionNumber": 11,
+      "canonicalQuestionId": "cse-2021-gs-i-11",
+      "sourcePages": [
+        7
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "d8fc923eb12c934cb73d547a511fd781a1286fa86f708e8312b5cf7b7b902147",
+        "optionsHash": "51967bec9cd125fbd2a3059561e3ae4bea1047cfffc91283b6efd5409f52c456"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/money-banking/money-and-central-banking/monetary-aggregates",
+        "additionalIds": [],
+        "rationale": "Tests banking habits, reserve ratios and the money multiplier.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Increase in the banking habit of the people"
+      }
+    },
+    {
+      "printedQuestionNumber": 12,
+      "canonicalQuestionId": "cse-2021-gs-i-12",
+      "sourcePages": [
+        7
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "173d9e07c7b5d9c27dc837ac3a27415b1433c296f1efae2455e7ac933f57456c",
+        "optionsHash": "e97cd8112efbddc86012988f5def84c72d97987ef249867e3842d8ca902c202c"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/economic-foundations/inflation/causes",
+        "additionalIds": [],
+        "rationale": "Distinguishes demand-pull inflation drivers.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "1, 2 and 4 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 13,
+      "canonicalQuestionId": "cse-2021-gs-i-13",
+      "sourcePages": [
+        9
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "04c9300ff6fa8e31259c1aaf45f8109bb328dcdf1a48a654609edf44b0c80b5c",
+        "optionsHash": "f00a9cc424f82f051a9ca9c0b36df6935cab2f087cd9ce90da67849d07a9d7e8"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/money-banking/financial-markets/bonds-and-yields",
+        "additionalIds": [],
+        "rationale": "Tests access to and platforms for trading government securities.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "1 and 2"
+      }
+    },
+    {
+      "printedQuestionNumber": 14,
+      "canonicalQuestionId": "cse-2021-gs-i-14",
+      "sourcePages": [
+        9
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "6f57946c0df94acd8a0f5aa361083c5ea92061a2186f537a54911fe38e2b3521",
+        "optionsHash": "19fa372ca3edc0e07b71067249f2a94cea2ecdb45e70e44a8f2b6983c0fb872d"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/money-banking/financial-inclusion/credit-access",
+        "additionalIds": [],
+        "rationale": "Identifies a microfinance initiative for household water and sanitation.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "1 and 3 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 15,
+      "canonicalQuestionId": "cse-2021-gs-i-15",
+      "sourcePages": [
+        9
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "845062a030bb011f365dfa32c83ad83f3f11ac87f5513985de84ef3203c05c78",
+        "optionsHash": "3b0781fdbff937ca21cf0fa7e16fa0dd078ad06e7603a427922e921f18d8d02c"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/money-banking/money-and-central-banking/rbi-functions",
+        "additionalIds": [],
+        "rationale": "Distinguishes central-bank emergency liquidity from direct business or budget finance.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "2 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 16,
+      "canonicalQuestionId": "cse-2021-gs-i-16",
+      "sourcePages": [
+        9
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "b99e5155374fe0b9a61efb3b56bb30f29f5420053f9afa3a4a9cd2a6d10c4c9d",
+        "optionsHash": "b8fa219a97fc837b22e72ad7500051ffee220709d422587b2b68154d73edda60"
+      },
+      "classification": {
+        "primaryId": "syllabus:environment-ecology/pollution/waste-and-control/e-waste",
+        "additionalIds": [],
+        "rationale": "Identifies an electronics recycling code.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "environmentally responsible practices in electronics recycling industry"
+      }
+    },
+    {
+      "printedQuestionNumber": 17,
+      "canonicalQuestionId": "cse-2021-gs-i-17",
+      "sourcePages": [
+        11
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "778ea9bc70db1ff64de57c072770eb1746a089da52a49c1afecf69fff228a0a7",
+        "optionsHash": "19fa372ca3edc0e07b71067249f2a94cea2ecdb45e70e44a8f2b6983c0fb872d"
+      },
+      "classification": {
+        "primaryId": "syllabus:environment-ecology/pollution/pollutants-and-impacts/toxic-metals",
+        "additionalIds": [
+          "syllabus:environment-ecology/pollution/pollutants-and-impacts/air-pollution"
+        ],
+        "rationale": "Tests environmental risks of copper smelting and slag.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "2 and 3 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 18,
+      "canonicalQuestionId": "cse-2021-gs-i-18",
+      "sourcePages": [
+        11
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "0abb16e2f9d2c8509c12d0d03b0a6c0acc94b806bb10d7b8245d4adb15f09829",
+        "optionsHash": "19fa372ca3edc0e07b71067249f2a94cea2ecdb45e70e44a8f2b6983c0fb872d"
+      },
+      "classification": {
+        "primaryId": "syllabus:environment-ecology/pollution/pollutants-and-impacts/air-pollution",
+        "additionalIds": [],
+        "rationale": "Tests emissions and origins of industrial furnace oil.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "1, 2 and 3"
+      }
+    },
+    {
+      "printedQuestionNumber": 19,
+      "canonicalQuestionId": "cse-2021-gs-i-19",
+      "sourcePages": [
+        11
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "6cb53804e95969d68efaafca8aea664ad9cdf0483cf690b1d60542a2ee855a1f",
+        "optionsHash": "7374eb4de2d22434faea2689650be56aedec7eccfad2c78bd9917f6fcdf91739"
+      },
+      "classification": {
+        "primaryId": "syllabus:environment-ecology/climate-change/climate-science/carbon-cycle",
+        "additionalIds": [
+          "syllabus:environment-ecology/ecology-ecosystems/ecosystems/marine-and-coastal-ecosystems"
+        ],
+        "rationale": "Identifies blue carbon stored by marine and coastal ecosystems.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "Carbon captured by oceans and coastal ecosystems"
+      }
+    },
+    {
+      "printedQuestionNumber": 20,
+      "canonicalQuestionId": "cse-2021-gs-i-20",
+      "sourcePages": [
+        11
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "b3047347eba18a75ad8dbcf50055bd25416e085d1f1e09af5dfeaff500da08c9",
+        "optionsHash": "63bea7230598d10f3421435789cad19adce0b2597405b12dfe143ca7f39af4b9"
+      },
+      "classification": {
+        "primaryId": "syllabus:environment-ecology/ecology-ecosystems/ecological-principles/succession",
+        "additionalIds": [],
+        "rationale": "Distinguishes organisms that can grow on bare surfaces without soil.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "2 and 3"
+      }
+    },
+    {
+      "printedQuestionNumber": 21,
+      "canonicalQuestionId": "cse-2021-gs-i-21",
+      "sourcePages": [
+        13
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "009ba4ff3caba429f7ca5ee5dfbe95abe5332e34fc3ab2fe87b223b4e10f99de",
+        "optionsHash": "d7c0baa7dd76dc9e0236c842f292b2576992b1359c456e3b7350eef4e8eab5eb"
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/biology/plants-and-microorganisms/economic-uses-of-plants",
+        "additionalIds": [],
+        "rationale": "Identifies a plant used for a natural repellent.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Lemongrass"
+      }
+    },
+    {
+      "printedQuestionNumber": 22,
+      "canonicalQuestionId": "cse-2021-gs-i-22",
+      "sourcePages": [
+        13
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "02b87d7812c0d6f99f18ec2d0cd34e9f6b14fa0708024e4a01b25b9e435b2e6c",
+        "optionsHash": "fd92c740e093e8bcad38f2a2760b73e6233d082469543182eaa171aa91f08b1a"
+      },
+      "classification": {
+        "primaryId": "syllabus:environment-ecology/ecology-ecosystems/ecological-principles/food-chains-and-webs",
+        "additionalIds": [],
+        "rationale": "Identifies the photosynthetic producers in ocean food chains.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "2 and 3"
+      }
+    },
+    {
+      "printedQuestionNumber": 23,
+      "canonicalQuestionId": "cse-2021-gs-i-23",
+      "sourcePages": [
+        13
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "fdbb0c0c8ac69d688b652b316c2695eb167b417f3089b978d000a33fa075753a",
+        "optionsHash": "69c4cb9de3b186cac265da724923da2d1d88a84b4a38e561ed67c342e5242ca8"
+      },
+      "classification": {
+        "primaryId": "syllabus:environment-ecology/biodiversity/species-and-relationships/adaptations",
+        "additionalIds": [],
+        "rationale": "Distinguishes defensive behaviour among hedgehogs, marmots and pangolins.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "1 and 3"
+      }
+    },
+    {
+      "printedQuestionNumber": 24,
+      "canonicalQuestionId": "cse-2021-gs-i-24",
+      "sourcePages": [
+        13
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "a55c61594b1f9095a1ffa402c3c6789dfcdec5243efc62a15f77591dfb3c3f63",
+        "optionsHash": "361b8ae2f166aec85bb960e9cd919aea2516e2758bb4ec42b84799dbe6fd94d9"
+      },
+      "classification": {
+        "primaryId": "syllabus:environment-ecology/environmental-governance/international-framework/environmental-organisations-and-initiatives",
+        "additionalIds": [],
+        "rationale": "Tests the provenance, commitments and participants of the New York Declaration on Forests.",
+        "tags": [
+          "Event-based"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "1, 2 and 4"
+      }
+    },
+    {
+      "printedQuestionNumber": 25,
+      "canonicalQuestionId": "cse-2021-gs-i-25",
+      "sourcePages": [
+        13
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "d4ca10c84fabc241f3d5912ba0588136b014634c86f92dfbb117c94b013f4fb4",
+        "optionsHash": "ef4f11611a97418efdd7a6229a9b25061f777837a7ecc7ad11cb4441ceb0d325"
+      },
+      "classification": {
+        "primaryId": "syllabus:environment-ecology/pollution/pollutants-and-impacts/air-pollution",
+        "additionalIds": [],
+        "rationale": "Identifies vehicular and industrial sources of airborne magnetite particles.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "1, 2 and 4 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 26,
+      "canonicalQuestionId": "cse-2021-gs-i-26",
+      "sourcePages": [
+        15
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "bfca56918b0f4228dab547b2512e28d28127128c1c38e8a2fd43ca8ae095e655",
+        "optionsHash": "1b262271d432516bc4f77885e67c6faa967407465eedd6ad4c764f83dc124757"
+      },
+      "classification": {
+        "primaryId": "syllabus:environment-ecology/ecology-ecosystems/ecological-principles/aquatic-life-form-groups",
+        "additionalIds": [],
+        "rationale": "Identifies the filter-feeding aquatic animal.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Oyster"
+      }
+    },
+    {
+      "printedQuestionNumber": 27,
+      "canonicalQuestionId": "cse-2021-gs-i-27",
+      "sourcePages": [
+        15
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "a8a1d78f938937ce42daf3ecc5b740f88155398c67f7f4c52cade069b4386e49",
+        "optionsHash": "3a0513dc5981c62708a4a7346de49f7fefce05669fd4e78ee739ec33a4e3ff88"
+      },
+      "classification": {
+        "primaryId": "syllabus:environment-ecology/ecology-ecosystems/ecological-principles/nutrient-cycles",
+        "additionalIds": [],
+        "rationale": "Identifies the phosphorus cycle by its rock-weathering input.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Phosphorus cycle"
+      }
+    },
+    {
+      "printedQuestionNumber": 28,
+      "canonicalQuestionId": "cse-2021-gs-i-28",
+      "sourcePages": [
+        15
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "df31a825d5c719213b00e395c6c106cd255586e26766642093fff77c189b5720",
+        "optionsHash": "1c7a1b5792fd61fade78d3b0d34eefdb30eeec7d5af441dc8e411e38407f28e7"
+      },
+      "classification": {
+        "primaryId": "syllabus:environment-ecology/ecology-ecosystems/ecological-principles/food-chains-and-webs",
+        "additionalIds": [],
+        "rationale": "Identifies animals that consume detritus.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "1, 3 and 5 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 29,
+      "canonicalQuestionId": "cse-2021-gs-i-29",
+      "sourcePages": [
+        15
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "d036b00f6ac2e12b19570337a677aceaeedd7159eed4b1433b0e8334e299552c",
+        "optionsHash": "b41e187ddc39d12d560d6b2b4a33b4f0f123c5986f9167c4aea085d18936b680"
+      },
+      "classification": {
+        "primaryId": "syllabus:environment-ecology/climate-change/climate-science/emissions-accounting",
+        "additionalIds": [],
+        "rationale": "Identifies what UNEP's Common Carbon Metric measures.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "assessing the carbon footprint of building operations around the world"
+      }
+    },
+    {
+      "printedQuestionNumber": 30,
+      "canonicalQuestionId": "cse-2021-gs-i-30",
+      "sourcePages": [
+        15
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "0a4d6b85990ff29b7c224f7458c9bd9ef14f37da4e7813720b5724de2fd96794",
+        "optionsHash": "19fa372ca3edc0e07b71067249f2a94cea2ecdb45e70e44a8f2b6983c0fb872d"
+      },
+      "classification": {
+        "primaryId": "syllabus:environment-ecology/biodiversity/species-and-relationships/species-interactions",
+        "additionalIds": [],
+        "rationale": "Recognises categories of organisms that form symbioses.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "1, 2 and 3"
+      }
+    },
+    {
+      "printedQuestionNumber": 31,
+      "canonicalQuestionId": "cse-2021-gs-i-31",
+      "sourcePages": [
+        17
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "8cdf814f42d592afbe30767b3fd5ee0ae8f414717b0fdbe11206e0e63aca5b14",
+        "optionsHash": "d40d94875e532c207933a7ef451ee6262fbff2549497ce202c84577e8459f02b"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/art-culture/architecture/vesara-and-regional-temples",
+        "additionalIds": [
+          "syllabus:history/medieval-india/regional-kingdoms/rajput-states"
+        ],
+        "rationale": "Tests the design, patronage and cult of the Morena Chausath Yogini Temple.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "1 and 4"
+      }
+    },
+    {
+      "printedQuestionNumber": 32,
+      "canonicalQuestionId": "cse-2021-gs-i-32",
+      "sourcePages": [
+        17
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "6027217403eaf0754c3ed36d8ae16ab2574c43a169fdf260b9f292c59093f7cb",
+        "optionsHash": "1b3f3e1197c1f4956c30279112842b1e100a3b61f2dedb971c49972df4eb8c40"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/ancient-india/indus-valley-civilisation/town-planning",
+        "additionalIds": [],
+        "rationale": "Identifies the Harappan settlement with linked water-harvesting reservoirs.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "Dholavira"
+      }
+    },
+    {
+      "printedQuestionNumber": 33,
+      "canonicalQuestionId": "cse-2021-gs-i-33",
+      "sourcePages": [
+        17
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "230607584693dbbb8a01c776bd226797d9d40e00857bd65727dd81563c293128",
+        "optionsHash": "f00a9cc424f82f051a9ca9c0b36df6935cab2f087cd9ce90da67849d07a9d7e8"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/modern-india-national-movement/european-companies/factories-and-trading-networks",
+        "additionalIds": [],
+        "rationale": "Reconstructs the early English East India Company factory network.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "1 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 34,
+      "canonicalQuestionId": "cse-2021-gs-i-34",
+      "sourcePages": [
+        17
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "67e01e57462c7f6d7b1393927be2707d37240ba2cedcad49c471e39114fc0ac5",
+        "optionsHash": "e0d186b4a2b2fe821ff0bbe542413d0c8742df83d54bc7fc01ad124718c1933f"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/ancient-india/gupta-and-post-gupta-india/regional-powers",
+        "additionalIds": [],
+        "rationale": "Identifies dynasties in northern India between Gupta decline and Harsha.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "1, 3, 4 and 6"
+      }
+    },
+    {
+      "printedQuestionNumber": 35,
+      "canonicalQuestionId": "cse-2021-gs-i-35",
+      "sourcePages": [
+        19
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "b4eca8f526797f2e7cff73471718dbaa68a7cabbf53debe1b5adfde0a6231924",
+        "optionsHash": "4eae17d28794daf0886e9e2f82cb49bf13c63e763da672ddaaa2b184582448c3"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/medieval-india/regional-kingdoms/vijayanagara",
+        "additionalIds": [
+          "syllabus:history/medieval-india/medieval-society-and-economy/women-and-social-structures"
+        ],
+        "rationale": "Interprets Nuniz's description of women's roles under Vijayanagara.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "1, 2, 3 and 4"
+      }
+    },
+    {
+      "printedQuestionNumber": 36,
+      "canonicalQuestionId": "cse-2021-gs-i-36",
+      "sourcePages": [
+        19
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "d9ae4b9f2e978c57cd2fd5ccc40f1300ea3ad590ba697adc7085bef01cf8b398",
+        "optionsHash": "250de2ed26f77f9ce643bf8cde92b0d41db3f9ba1b7c4b6eeebe0fedf58bd5a3"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/art-culture/living-heritage/symbols-and-regalia",
+        "additionalIds": [],
+        "rationale": "Identifies the translation of the national anthem associated with Madanapalle.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Rabindranath Tagore translated the National Anthem from Bengali to English here."
+      }
+    },
+    {
+      "printedQuestionNumber": 37,
+      "canonicalQuestionId": "cse-2021-gs-i-37",
+      "sourcePages": [
+        19
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "b5e260baf6aa071ba5ab0a362eb4400c6aecbb8383d841df33850fea0e7c21fa",
+        "optionsHash": "f00a9cc424f82f051a9ca9c0b36df6935cab2f087cd9ce90da67849d07a9d7e8"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/ancient-india/sources-and-chronology/archaeology-and-dating",
+        "additionalIds": [],
+        "rationale": "Matches archaeological sites with their material or structural finds.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "2 and 3"
+      }
+    },
+    {
+      "printedQuestionNumber": 38,
+      "canonicalQuestionId": "cse-2021-gs-i-38",
+      "sourcePages": [
+        19
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "cd187df82f8b3d489bd3881ab9b95eaf783572456dd57994a565bfcc61c895f3",
+        "optionsHash": "f00a9cc424f82f051a9ca9c0b36df6935cab2f087cd9ce90da67849d07a9d7e8"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/medieval-india/delhi-sultanate/slave-dynasty",
+        "additionalIds": [],
+        "rationale": "Places the Mongol approach to the Indus in the chronology of the Delhi Sultanate.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "1 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 39,
+      "canonicalQuestionId": "cse-2021-gs-i-39",
+      "sourcePages": [
+        21
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "76bbac5c0bba164d0c382ff57b8dae306ce45816f54bc159b6d13e1311e3325a",
+        "optionsHash": "19fa372ca3edc0e07b71067249f2a94cea2ecdb45e70e44a8f2b6983c0fb872d"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/art-culture/living-heritage/religious-and-philosophical-traditions",
+        "additionalIds": [],
+        "rationale": "Tests the Jesuit association and religious observance of Francis Xavier.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "1 and 3 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 40,
+      "canonicalQuestionId": "cse-2021-gs-i-40",
+      "sourcePages": [
+        21
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "61c543f67b43dea9d8f0e6a7173a1cf84f2beccdea9d67eaa3ae1c11e26846d8",
+        "optionsHash": "eefb59d8d9f8f484b0fe801382958a631ca1a59addd99ffd0f0879b9e786564e"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/ancient-india/early-medieval-transitions/social-change",
+        "additionalIds": [],
+        "rationale": "Distinguishes Mitakshara and Dayabhaga rules of family property and inheritance.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "2 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 41,
+      "canonicalQuestionId": "cse-2021-gs-i-41",
+      "sourcePages": [
+        21
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "8af5f656ed50de03c2f369a62a2351528435b2b194097581025bedd4fc91349c",
+        "optionsHash": "6ebbe4a0c4e47d120c6f3d4594e6cd5e08ee2e6093e2c96d56f8896bc5ce4111"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/art-culture/literature-and-languages/sanskrit-literature",
+        "additionalIds": [
+          "syllabus:history/art-culture/dance-and-performance/theatre"
+        ],
+        "rationale": "Identifies the writers by their contribution to Sanskrit drama.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "playwrights"
+      }
+    },
+    {
+      "printedQuestionNumber": 42,
+      "canonicalQuestionId": "cse-2021-gs-i-42",
+      "sourcePages": [
+        21
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "16e9d4f19082e18c4463062e79a595b667f7f7ad2f10cf1132e3210f37072152",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/modern-india-national-movement/constitutional-developments/act-of-1935",
+        "additionalIds": [
+          "syllabus:history/modern-india-national-movement/constitutional-developments/act-of-1919"
+        ],
+        "rationale": "Tests colonial constitutional provisions concerning women's representation.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "2 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 43,
+      "canonicalQuestionId": "cse-2021-gs-i-43",
+      "sourcePages": [
+        21
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "35cf87599c8b82e39d74aadd878ded966dcc5783b10bc9fb9da70b180155e9af",
+        "optionsHash": "e870f1fbed73a2d5be3d4c89e9025e6f87625bf97310d47d47164106fd3f6769"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/modern-india-national-movement/gandhian-movements/quit-india",
+        "additionalIds": [],
+        "rationale": "Identifies the decision taken by the AICC on 8 August 1942.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "The Quit India Resolution was adopted by the AICC."
+      }
+    },
+    {
+      "printedQuestionNumber": 44,
+      "canonicalQuestionId": "cse-2021-gs-i-44",
+      "sourcePages": [
+        23
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "4322ceea9e9631b52aa4c09fa38770d2f6dca92961854cb4dc676d9f18130b28",
+        "optionsHash": "c476a820bd53db4eecadf16624f0705bb95eb654f7a0e0ca721a445bbb45af21"
+      },
+      "classification": {
+        "primaryId": "syllabus:current-affairs/sports-culture-recognition/books-and-authors/authors-and-works",
+        "additionalIds": [],
+        "rationale": "Identifies the translator of Songs from Prison.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Mohandas Karamchand Gandhi"
+      }
+    },
+    {
+      "printedQuestionNumber": 45,
+      "canonicalQuestionId": "cse-2021-gs-i-45",
+      "sourcePages": [
+        23
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "3335b6f53452338ba6a6a3cb2f5d5a7ca2e1f82175f1529b5b89d94d4e4ce7f7",
+        "optionsHash": "c94c7500b9b4bc2654c143fdbbf4ec6fd36ceebc087d2ff5b0b404de95d148be"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/medieval-india/mughal-empire/revenue-administration",
+        "additionalIds": [],
+        "rationale": "Orders suba, sarkar and paragana by administrative scale.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "Paragana—Sarkar—Suba"
+      }
+    },
+    {
+      "printedQuestionNumber": 46,
+      "canonicalQuestionId": "cse-2021-gs-i-46",
+      "sourcePages": [
+        23
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "f819f1cfb06e963b9a085a430e161ad0ab8495b1a230b9a271aa46f9c00865e3",
+        "optionsHash": "ed72b3fab7696b3a5ff4c5cbd6901ea1f2187059398bb47c985b1a62ae7ee194"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/modern-india-national-movement/social-and-religious-reform/women-and-reform",
+        "additionalIds": [],
+        "rationale": "Identifies the reformer linked to the early Bethune school.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Ishwar Chandra Vidyasagar"
+      }
+    },
+    {
+      "printedQuestionNumber": 47,
+      "canonicalQuestionId": "cds-2021-2021-47",
+      "sourcePages": [
+        23
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "97e3e903eddd2c5d4c777a3b04185c995f83c0e5c2a3b947c4875ab544ad70e5",
+        "optionsHash": "22ac865e97b063d76a7daaaad407f3bf3a9bc961d5a5686a6760616341a4a9c1"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/modern-india-national-movement/revolutionary-and-overseas-movements/ina-and-subhas-bose",
+        "additionalIds": [],
+        "rationale": "Identifies INA officers in the anticolonial movement.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "officers of the Indian National Army"
+      }
+    },
+    {
+      "printedQuestionNumber": 48,
+      "canonicalQuestionId": "cse-2021-gs-i-48",
+      "sourcePages": [
+        23
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "8b90663d23ff957468e37b4c73be9a4d9f78005890ab37417df1e45c4c77df90",
+        "optionsHash": "3b0781fdbff937ca21cf0fa7e16fa0dd078ad06e7603a427922e921f18d8d02c"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/medieval-india/marathas-and-regional-powers/mysore",
+        "additionalIds": [
+          "syllabus:history/medieval-india/marathas-and-regional-powers/awadh-and-hyderabad"
+        ],
+        "rationale": "Tests the origins of successor states including Mysore after Vijayanagara.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "2 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 49,
+      "canonicalQuestionId": "cse-2021-gs-i-49",
+      "sourcePages": [
+        23
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "03a98f981d4ab442e0bf391c5a688208130699e894d1f56f268db37e6698635e",
+        "optionsHash": "a8cb91fb0acbff093355d7a9e2d17a4531a25589c01fd99ca139fc9621642834"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/art-culture/architecture/rock-cut-architecture",
+        "additionalIds": [
+          "syllabus:history/ancient-india/sources-and-chronology/archaeology-and-dating"
+        ],
+        "rationale": "Locates the Ajanta cave site by its river gorge.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "Ajanta Caves lie in the gorge of Waghora river."
+      }
+    },
+    {
+      "printedQuestionNumber": 50,
+      "canonicalQuestionId": "cse-2021-gs-i-50",
+      "sourcePages": [
+        23
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "8f5bffad86279a0172493fc3906c14fe4cc28b3feec297a65c619bcf93107d01",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0"
+      },
+      "classification": {
+        "primaryId": "syllabus:current-affairs/sports-culture-recognition/personalities-and-commemorations/significant-days-and-themes",
+        "additionalIds": [],
+        "rationale": "Tests the date, sponsor and background of International Mother Language Day.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "2 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 51,
+      "canonicalQuestionId": "cse-2021-gs-i-51",
+      "sourcePages": [
+        25
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "8dbdf6772a4da75a5573d757e5fad4f6643e0e3000735b54d90a4a9f4857b389",
+        "optionsHash": "4343170fb9d6ada516457bdb6019b2c1c1aff02f0346af56734829642e0229c6"
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/indian-geography/agriculture-and-irrigation/cropping-patterns",
+        "additionalIds": [],
+        "rationale": "Compares diversified cultivation, mulching and salinity in permaculture and conventional farming.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "1, 2 and 4"
+      }
+    },
+    {
+      "printedQuestionNumber": 52,
+      "canonicalQuestionId": "cse-2021-gs-i-52",
+      "sourcePages": [
+        25
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "c8ddecf8d082e32daf6dd7420790ca99d8ab864df873d80caf4b69ce0fafbc82",
+        "optionsHash": "19fa372ca3edc0e07b71067249f2a94cea2ecdb45e70e44a8f2b6983c0fb872d"
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/indian-geography/agriculture-and-irrigation/commercial-crops",
+        "additionalIds": [],
+        "rationale": "Tests the origin and industrial uses of the oil palm.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "2 and 3 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 53,
+      "canonicalQuestionId": "cse-2021-gs-i-53",
+      "sourcePages": [
+        25
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "8d6025084cfee2fd537d33c52c073f64d402e0307ade545bad0459a1b9c82131",
+        "optionsHash": "940c44ea203d382dcded6c06b95e6b4682ac70fbe3d6d22c1f5a9fafbf401dee"
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/indian-geography/drainage/himalayan-rivers",
+        "additionalIds": [],
+        "rationale": "Traces the tributaries of the Indus river system.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "Sutlej"
+      }
+    },
+    {
+      "printedQuestionNumber": 54,
+      "canonicalQuestionId": "cse-2021-gs-i-54",
+      "sourcePages": [
+        25
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "c65e639e6f9ff89e8d19f973476c1a2e392a162f18cbf6e023e4b1fc40647690",
+        "optionsHash": "56a9bd19585cc7dc8edd6f8f1af1eada89aadcee3b0792477bb44ccb92789d90"
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/indian-geography/drainage/lakes-and-wetlands",
+        "additionalIds": [],
+        "rationale": "Identifies named inland saline lakes.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "saline lakes"
+      }
+    },
+    {
+      "printedQuestionNumber": 55,
+      "canonicalQuestionId": "cse-2021-gs-i-55",
+      "sourcePages": [
+        25
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "93e6ac40d2a47b7e2b1a2c097256cb207df3a19ad54c9c73e71644148b327c28",
+        "optionsHash": "8f9e8b88db90e0b93f03660e428f067040923dc6ab052c5e2fa124e489b091e5"
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/indian-geography/drainage/peninsular-rivers",
+        "additionalIds": [],
+        "rationale": "Identifies river sources in the Eastern Ghats.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "2 and 4"
+      }
+    },
+    {
+      "printedQuestionNumber": 56,
+      "canonicalQuestionId": "cse-2021-gs-i-56",
+      "sourcePages": [
+        27
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "fd1b94154399c8804b49a7662a26013fc3019972dc8137d3aa21066825021526",
+        "optionsHash": "19fa372ca3edc0e07b71067249f2a94cea2ecdb45e70e44a8f2b6983c0fb872d"
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/physical-geography/oceanography/marine-deposits-and-resources",
+        "additionalIds": [],
+        "rationale": "Tests seabed minerals and international licensing regimes.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "2 and 3 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 57,
+      "canonicalQuestionId": "cse-2021-gs-i-57",
+      "sourcePages": [
+        27
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "2fa44acdf948c9faf77c907a09c31952d7b1c4e60af0a291d027e9b0ad3a4a2e",
+        "optionsHash": "cabf247f35e38d430b1744d28d46e76d74ea7e7f072c25428a8e32d67ab574c3"
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/indian-geography/agriculture-and-irrigation/irrigation-systems",
+        "additionalIds": [],
+        "rationale": "Compares water demand among Indian crops.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "Sugarcane"
+      }
+    },
+    {
+      "printedQuestionNumber": 58,
+      "canonicalQuestionId": "cse-2021-gs-i-58",
+      "sourcePages": [
+        27
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "23777019845dfd8119051ef66a1700c00140408c737e1eab3575c307cb7fe6f9",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0"
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/physical-geography/oceanography/ocean-currents",
+        "additionalIds": [],
+        "rationale": "Tests wind-driven contrasts between eastern and western ocean temperatures.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Both 1 and 2"
+      }
+    },
+    {
+      "printedQuestionNumber": 59,
+      "canonicalQuestionId": "cse-2021-gs-i-59",
+      "sourcePages": [
+        27
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "00aea4c92e188e3c815a5b004e217ecc2fbf3ea7b0c7af9c389b83d000465ba4",
+        "optionsHash": "19fa372ca3edc0e07b71067249f2a94cea2ecdb45e70e44a8f2b6983c0fb872d"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/agriculture/agricultural-economy/research-and-extension",
+        "additionalIds": [],
+        "rationale": "Tests research organisations and the Climate-Smart Village programme.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "1, 2 and 3"
+      }
+    },
+    {
+      "printedQuestionNumber": 60,
+      "canonicalQuestionId": "cse-2021-gs-i-60",
+      "sourcePages": [
+        27
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "399b2f7f0f18f9ea4ba5396e426d3d007a4b0b242f208cafc25219dcef2702dc",
+        "optionsHash": "3efb5c668ea0c71544e43b0d410fc83256ee42ba5862861acc48a99befea1085"
+      },
+      "classification": {
+        "primaryId": "syllabus:environment-ecology/ecology-ecosystems/ecosystems/forests",
+        "additionalIds": [],
+        "rationale": "Identifies the tropical rainforest biome by decomposition and canopy vegetation.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "tropical rain forest"
+      }
+    },
+    {
+      "printedQuestionNumber": 61,
+      "canonicalQuestionId": "cse-2021-gs-i-61",
+      "sourcePages": [
+        29
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "7b43fd0b9649aac1e0c374b3d79e86fbec7fcbc03ee2e59ad8fe36223a4be985",
+        "optionsHash": "465cd8de38695a1d248835a1d8035eee1dfcc3685ddaeeb0d0a0450c89d283cb"
+      },
+      "classification": {
+        "primaryId": "syllabus:environment-ecology/ecology-ecosystems/ecosystems/grasslands",
+        "additionalIds": [],
+        "rationale": "Identifies controls on tree cover in savannah grasslands.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "2, 3 and 4"
+      }
+    },
+    {
+      "printedQuestionNumber": 62,
+      "canonicalQuestionId": "cse-2021-gs-i-62",
+      "sourcePages": [
+        29
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "ee2c6708b6eca2f8d2974f9968d4ee7677daa7b4d19ee4e5f0229181abce7467",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0"
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/physical-geography/oceanography/distribution-of-oceans-and-seas",
+        "additionalIds": [],
+        "rationale": "Compares Earth's water stores in surface water, groundwater and ice.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "2 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 63,
+      "canonicalQuestionId": "cse-2021-gs-i-63",
+      "sourcePages": [
+        29
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "81438713b632c30163808f0b486e2391f6eb81ed8933801d77d8a1fe93c2884d",
+        "optionsHash": "42e73305598ca79174556e9a757f4636aeaa7b3868e161b589716abb4d66db66"
+      },
+      "classification": {
+        "primaryId": "syllabus:economy/agriculture/allied-activities/forestry-economy",
+        "additionalIds": [
+          "syllabus:science-technology/biology/plants-and-microorganisms/economic-uses-of-plants"
+        ],
+        "rationale": "Tests the origins, minor forest produce status and uses of moringa and tamarind.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "3, 4 and 5"
+      }
+    },
+    {
+      "printedQuestionNumber": 64,
+      "canonicalQuestionId": "cse-2021-gs-i-64",
+      "sourcePages": [
+        29
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "545968d5327e56212ebb864ff46853b23085935a914ab5311083c9d1c6b3e1e3",
+        "optionsHash": "2fe52e515530fa44b5c0e3879271e285fbd120a604eb736b2b0922474de55d13"
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/indian-geography/soils/soil-formation-processes",
+        "additionalIds": [],
+        "rationale": "Identifies the parent material of Indian black cotton soils.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "fissure volcanic rock"
+      }
+    },
+    {
+      "printedQuestionNumber": 65,
+      "canonicalQuestionId": "cse-2021-gs-i-65",
+      "sourcePages": [
+        31
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "5f57ca1f6f813c4ccc13b07a57d4176015ccd4fbd33f143797f6d78a1f696225",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0"
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/health-biotechnology/disease-and-immunity/vaccines",
+        "additionalIds": [],
+        "rationale": "Distinguishes recombinant vector vaccines by their general principles.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Both 1 and 2"
+      }
+    },
+    {
+      "printedQuestionNumber": 66,
+      "canonicalQuestionId": "cse-2021-gs-i-66",
+      "sourcePages": [
+        31
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "ae3c2bee9c5dfc5e61587fca7402628ce1032225afe59b471670b53ec63e7b3e",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0"
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/biology/cell-and-genetics/heredity",
+        "additionalIds": [],
+        "rationale": "Tests maternal mitochondrial inheritance and the purpose of replacement therapy.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Both 1 and 2"
+      }
+    },
+    {
+      "printedQuestionNumber": 67,
+      "canonicalQuestionId": "cse-2021-gs-i-67",
+      "sourcePages": [
+        31
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "84a6e68ef69590a83542260a53c9839a109a172a6ebacd750fdecd61ac0cf57a",
+        "optionsHash": "81ab71a5438e3233e3cb2fb2c1aae3b0a983169c02c3cf166511707195decea6"
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/health-biotechnology/biotechnology/genetic-engineering",
+        "additionalIds": [],
+        "rationale": "Identifies crop genetic engineering as the application of Bollgard technologies.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "developing genetically modified crop plants"
+      }
+    },
+    {
+      "printedQuestionNumber": 68,
+      "canonicalQuestionId": "cse-2021-gs-i-68",
+      "sourcePages": [
+        31
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "ce1df45ca701e096b3e249dd97f661dabe7e6f8092de57f36adf50023ee5aef6",
+        "optionsHash": "19fa372ca3edc0e07b71067249f2a94cea2ecdb45e70e44a8f2b6983c0fb872d"
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/physics/heat-and-waves/thermodynamics",
+        "additionalIds": [],
+        "rationale": "Links pressure cooker operating conditions to cooking temperature.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "1 and 3 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 69,
+      "canonicalQuestionId": "cse-2021-gs-i-69",
+      "sourcePages": [
+        31
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "d55ba2054df91f435e4e7dfe1cf7954c33029a8033f619a318dcaaa1761d0b62",
+        "optionsHash": "19fa372ca3edc0e07b71067249f2a94cea2ecdb45e70e44a8f2b6983c0fb872d"
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/biology/plants-and-microorganisms/microorganisms",
+        "additionalIds": [],
+        "rationale": "Distinguishes broad microorganism groups by their growth requirements.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "1 and 2 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 70,
+      "canonicalQuestionId": "cse-2021-gs-i-70",
+      "sourcePages": [
+        31
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "7935a9ec82d9e6d53b6d397550def3ae5b8c81c179b293efcbfd6dad841cad72",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0"
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/health-biotechnology/disease-and-immunity/pathogens",
+        "additionalIds": [],
+        "rationale": "Distinguishes viral groups by genome claims and associated diseases.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "2 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 71,
+      "canonicalQuestionId": "cse-2021-gs-i-71",
+      "sourcePages": [
+        33
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "427df18ba3bdf376a8ed03ba240ea1a5b223abe7ec11bb6b3feb47902afc9c0f",
+        "optionsHash": "41ddf88901d8fb29c719336fd81bde1f8f751e0a6ad4c85c14a5a7a0e250e82e"
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/chemistry/matter-and-reactions/chemical-bonding",
+        "additionalIds": [],
+        "rationale": "Links water's solvent behaviour to molecular polarity.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "it is dipolar in nature"
+      }
+    },
+    {
+      "printedQuestionNumber": 72,
+      "canonicalQuestionId": "cse-2021-gs-i-72",
+      "sourcePages": [
+        33
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "bcd8279255f7e7b4cc6a05cc70143f0022ad138a8eacb33c5b00fba7095971c2",
+        "optionsHash": "9f52203ff4a6fcd4a06ab434517f7bd189e6618e1ad088e576b212e7251609a1"
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/physics/light-and-electricity/optics",
+        "additionalIds": [],
+        "rationale": "Compares spectrum and light distribution in sodium and LED lamps.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "1 and 3 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 73,
+      "canonicalQuestionId": "cse-2021-gs-i-73",
+      "sourcePages": [
+        33
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "45e73c9b2b0691f99ce58e527bd7f25ee729b596ca0e7b9afa230e877a2d50e5",
+        "optionsHash": "23a0fffcae969bb5c14694ed1f25cee7cba8094b404a62ed5e23dad60c8953ee"
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/health-biotechnology/disease-and-immunity/transmission",
+        "additionalIds": [],
+        "rationale": "Identifies the general infectious-disease context of the ACE2 receptor.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "spread of viral diseases"
+      }
+    },
+    {
+      "printedQuestionNumber": 74,
+      "canonicalQuestionId": "cse-2021-gs-i-74",
+      "sourcePages": [
+        33
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "3806da4e2d50939128d5304b9fab730dc9de4a151a978f0b2337d16cce2b53b5",
+        "optionsHash": "baa8bbd83b6dc6d7101c39e84de66c6eefa9b38228cef5aaeffdb0c90367a123"
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/chemistry/materials-and-applications/polymers",
+        "additionalIds": [],
+        "rationale": "Identifies the plastic associated with bisphenol A.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Polycarbonate"
+      }
+    },
+    {
+      "printedQuestionNumber": 75,
+      "canonicalQuestionId": "cse-2021-gs-i-75",
+      "sourcePages": [
+        33
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "3392a4b701301afa439af30babe92e0708a3c6a2f436fe3d8bd0712f82f43c1b",
+        "optionsHash": "33058dd017a798fc56d3d21d62e46847b35d81284738b063093128b3fa34dd69"
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/chemistry/materials-and-applications/industrial-chemistry",
+        "additionalIds": [],
+        "rationale": "Identifies the consumer-product category associated with triclosan.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "Toiletries"
+      }
+    },
+    {
+      "printedQuestionNumber": 76,
+      "canonicalQuestionId": "cse-2021-gs-i-76",
+      "sourcePages": [
+        33
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "88661e147ea71a9842581747589defee5515d201840da55b1d091025928e5966",
+        "optionsHash": "92bf1a120d0cc1e53ef22fbd9fa35769b8172e08fe5e8ce9bad48460990cca94"
+      },
+      "classification": {
+        "primaryId": "syllabus:science-technology/physics/modern-physics/measurement-and-units",
+        "additionalIds": [],
+        "rationale": "Explains use of the light-year as a unit of astronomical distance.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "Speed of light is always same."
+      }
+    },
+    {
+      "printedQuestionNumber": 77,
+      "canonicalQuestionId": "cse-2021-gs-i-77",
+      "sourcePages": [
+        35
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "97cc143bfa25c7110a488d68eec945426b632b7bffa516c69071502a4574d1ea",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0"
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/constitutional-foundations/constitutional-structure/salient-features",
+        "additionalIds": [
+          "syllabus:polity-governance/institutions/judiciary/judicial-review"
+        ],
+        "rationale": "Compares parliamentary authority under the British and Indian constitutional systems.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Both 1 and 2"
+      }
+    },
+    {
+      "printedQuestionNumber": 78,
+      "canonicalQuestionId": "cse-2021-gs-i-78",
+      "sourcePages": [
+        35
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "552f2e000baa556a30720efe4df3f9a9b2120c736def859adb889b08870e8749",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0"
+      },
+      "classification": {
+        "primaryId": "syllabus:current-affairs/national-affairs/national-and-state-developments/public-administration-developments",
+        "additionalIds": [],
+        "rationale": "Tests the committee recommendations behind Union administrative reform.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "2 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 79,
+      "canonicalQuestionId": "cse-2021-gs-i-79",
+      "sourcePages": [
+        35
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "31d3d0b543eca50e5a7ef4a0535693a7e27748d043e4177ff8d1c537e9918b44",
+        "optionsHash": "90bdfb6162ea36fe1f7d1f5a5f2367e8ced5ca475732af6b8bd3dac13bd1cc21"
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/rights-principles/fundamental-rights/life-and-liberty",
+        "additionalIds": [],
+        "rationale": "Identifies the constitutional basis of the right to privacy.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "Article 21"
+      }
+    },
+    {
+      "printedQuestionNumber": 80,
+      "canonicalQuestionId": "cse-2021-gs-i-80",
+      "sourcePages": [
+        35
+      ],
+      "accountingAction": "new",
+      "disposition": "withdrawn",
+      "reproduction": {
+        "sourceTextHash": "a9c69f4bc1565e953a79f0e1c87e7554bb35526eee21742cc62727110bbc98a5",
+        "optionsHash": "ae9ae814b7b18f886aaaf8fcdc0e385d518320b5c546f265bb06f5264bd562c6"
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/elections/electoral-system/electoral-reforms",
+        "additionalIds": [],
+        "rationale": "Tests rules and proposals on candidates contesting multiple constituencies.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "X",
+        "acceptedOptions": [],
+        "displayedOptionText": null
+      }
+    },
+    {
+      "printedQuestionNumber": 81,
+      "canonicalQuestionId": "cse-2021-gs-i-81",
+      "sourcePages": [
+        37
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "5251e4d2caee9c7a87a0a3b68741327f3e4c0b45abec04fabcaa3a0d60bdb5fc",
+        "optionsHash": "04473257b940ed6441a4ea93bd6574ca52477c9d9b653602e2aede605a400c34"
+      },
+      "classification": {
+        "primaryId": "syllabus:geography/human-economic-geography/settlements/planning-challenges",
+        "additionalIds": [],
+        "rationale": "Tests the legal status and scope of the Right to the City in urban planning.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "2 and 3"
+      }
+    },
+    {
+      "printedQuestionNumber": 82,
+      "canonicalQuestionId": "cse-2021-gs-i-82",
+      "sourcePages": [
+        37
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "e2202094def0ec47392a8d7381d61ff0106e8db351dd0ce999d63f5d1661b658",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0"
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/institutions/judiciary/subordinate-courts",
+        "additionalIds": [],
+        "rationale": "Distinguishes judicial custody and the court's role in interrogation.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "2 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 83,
+      "canonicalQuestionId": "cse-2021-gs-i-83",
+      "sourcePages": [
+        37
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "58074492ecc4ea71742e225990c54a37abd6524e860edc5a115f6bdaa12572dc",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0"
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/federalism-local-government/union-state-relations/administrative-relations",
+        "additionalIds": [],
+        "rationale": "Tests parole entitlement and the regulatory role of state governments.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "2 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 84,
+      "canonicalQuestionId": "cse-2021-gs-i-84",
+      "sourcePages": [
+        37
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "aaa70b5773706e683a534f4dd36c0243f31befc774da438decbcfd92c97a78fe",
+        "optionsHash": "6004e87c3d6d0adf4d3b847c6b5dc3ba814764212a6efdf45f33a6b144c9e720"
+      },
+      "classification": {
+        "primaryId": "syllabus:environment-ecology/environmental-governance/indian-framework/forest-governance",
+        "additionalIds": [],
+        "rationale": "Identifies the nodal ministry for the Forest Rights Act.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "Ministry of Tribal Affairs"
+      }
+    },
+    {
+      "printedQuestionNumber": 85,
+      "canonicalQuestionId": "cse-2021-gs-i-85",
+      "sourcePages": [
+        37
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "f60c4ab9af25d4034a1d4e1fd95eaa9d141f48b0962054eed37bbd4bd8dcc919",
+        "optionsHash": "e94091d959b05ac4cba78290997f86c51f8a01191214abc4e7e1d3f865681c79"
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/rights-principles/fundamental-rights/equality",
+        "additionalIds": [],
+        "rationale": "Recognises the constitutional equality problem with unguided discretionary power.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "Article 14"
+      }
+    },
+    {
+      "printedQuestionNumber": 86,
+      "canonicalQuestionId": "cse-2021-gs-i-86",
+      "sourcePages": [
+        39
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "d98083102049ef3c51467ca01f97cdbc3e23ea1308a9814593cdbd15c13db033",
+        "optionsHash": "39b0dcf97e67cd7a9f88cf300d869af8f75e774452325d92d82d3264e6f0d4a2"
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/institutions/judiciary/judicial-independence",
+        "additionalIds": [
+          "syllabus:polity-governance/federalism-local-government/union-state-relations/legislative-relations"
+        ],
+        "rationale": "Identifies judicial independence as a safeguard of federalism.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "The independence of judiciary is safeguarded."
+      }
+    },
+    {
+      "printedQuestionNumber": 87,
+      "canonicalQuestionId": "cse-2021-gs-i-87",
+      "sourcePages": [
+        39
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "c57af8efa0d4f510d10ae6fc76689660e1c7598d3397d8de37fb8c088c8a403f",
+        "optionsHash": "ac3fc31fad130f0a2032e6548f6ce81c4ce986bf99ef889dde16197e629d7fb1"
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/constitutional-foundations/political-concepts/state-and-sovereignty",
+        "additionalIds": [],
+        "rationale": "Distinguishes the elements of a State from related political communities.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "A community of persons permanently occupying a definite territory independent of external control and possessing an organized government"
+      }
+    },
+    {
+      "printedQuestionNumber": 88,
+      "canonicalQuestionId": "cse-2021-gs-i-88",
+      "sourcePages": [
+        39
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "f3dd89c37352a0a7e9f36199a369f372a91d422d2678f39981201b0502ea7303",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0"
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/institutions/judiciary/supreme-court",
+        "additionalIds": [
+          "syllabus:polity-governance/institutions/judiciary/high-courts"
+        ],
+        "rationale": "Tests appointment of retired Supreme Court judges and High Court review.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "1 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 89,
+      "canonicalQuestionId": "cds-2021-2021-89",
+      "sourcePages": [
+        39
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "637b341b5ade560e57f76ed3e0830ff2491c750e0cece7320eae661b644b8518",
+        "optionsHash": "ae9ae814b7b18f886aaaf8fcdc0e385d518320b5c546f265bb06f5264bd562c6"
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/constitutional-foundations/constitutional-structure/citizenship",
+        "additionalIds": [],
+        "rationale": "Tests single citizenship, eligibility and loss of citizenship.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "A",
+        "acceptedOptions": [
+          "A"
+        ],
+        "displayedOptionText": "1 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 90,
+      "canonicalQuestionId": "cse-2021-gs-i-90",
+      "sourcePages": [
+        39
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "e6741c08b7767ea107a3931983ef3da9dd2b78d055a00ef191e53a721e8239f4",
+        "optionsHash": "a503c22308c9a61d35d3bd5b0ad3fcb754b4ac38e3451f0ffd27fd5840e60f85"
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/constitutional-foundations/political-concepts/separation-of-powers",
+        "additionalIds": [],
+        "rationale": "Identifies separation of powers as a safeguard of liberty.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "Separation of powers"
+      }
+    },
+    {
+      "printedQuestionNumber": 91,
+      "canonicalQuestionId": "cse-2021-gs-i-91",
+      "sourcePages": [
+        41
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "7b70a8f67ec31bab36856be48ee2f742f693bae2acc1a024803b6cb8bf62e691",
+        "optionsHash": "4ac902a7c5d3b3f38da655612f467c271e0d9507c4565b4de733ea23b526627e"
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/rights-principles/directive-principles-and-duties/social-justice-directives",
+        "additionalIds": [],
+        "rationale": "Links concentration of wealth to the distributive objectives of the directive principles.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "the Directive Principles of State Policy"
+      }
+    },
+    {
+      "printedQuestionNumber": 92,
+      "canonicalQuestionId": "cse-2021-gs-i-92",
+      "sourcePages": [
+        41
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "85d2ff84aded01adf1cfd9654eb504a7cd3546cb4ea12c679aeddda02c0e3745",
+        "optionsHash": "37f82f5eb8d6088e575d77898fbbbd0327fe339fdc6a550d544b07030dc89f3d"
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/rights-principles/fundamental-rights/availability-of-rights",
+        "additionalIds": [],
+        "rationale": "Distinguishes the legal right to property from fundamental rights.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "Legal right available to any person"
+      }
+    },
+    {
+      "printedQuestionNumber": 93,
+      "canonicalQuestionId": "cse-2021-gs-i-93",
+      "sourcePages": [
+        41
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "4729b3206b45b03f1dad2cc5d36a14dd76cc8360de941e042a915f4b1e4347e6",
+        "optionsHash": "03f5bcbb7de6b7409ce5aeb74fb8bea6661fdb505caa60219ab091dca94d8dbe"
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/constitutional-foundations/constitutional-structure/preamble",
+        "additionalIds": [],
+        "rationale": "Identifies the terms of constitutional status in force on 26 January 1950.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "A Sovereign Democratic Republic"
+      }
+    },
+    {
+      "printedQuestionNumber": 94,
+      "canonicalQuestionId": "cse-2021-gs-i-94",
+      "sourcePages": [
+        41
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "7c9eb60be33559266cf96b705b3c339f61b9f01fa89c65276d08096d2943a738",
+        "optionsHash": "dd901e4ad97f15949ba18d29f0736681592bb96d2efa67b909186dfe555c4f40"
+      },
+      "classification": {
+        "primaryId": "syllabus:polity-governance/constitutional-foundations/constitutional-structure/constitutionalism",
+        "additionalIds": [],
+        "rationale": "Identifies limits on government as the central feature of constitutional government.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "a government limited by the terms of the Constitution"
+      }
+    },
+    {
+      "printedQuestionNumber": 95,
+      "canonicalQuestionId": "cse-2021-gs-i-95",
+      "sourcePages": [
+        41
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "98a1b60eedc35f1a7d61abdbe128b603bee2f4568f105880405e0614a57769c9",
+        "optionsHash": "f25575218022b3132e4fa7e81ef6d14cfde1ca4a60ff27c8737a1f712d4fa505"
+      },
+      "classification": {
+        "primaryId": "syllabus:history/art-culture/literature-and-languages/regional-literature",
+        "additionalIds": [],
+        "rationale": "Identifies Halbi, Ho and Kui as tribal languages.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "tribal languages"
+      }
+    },
+    {
+      "printedQuestionNumber": 96,
+      "canonicalQuestionId": "cse-2021-gs-i-96",
+      "sourcePages": [
+        41
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "b2a51de91ff078dbd56af8ee512ecf7a5b18ea37d0edb8e36a49e673fea2da17",
+        "optionsHash": "19fa372ca3edc0e07b71067249f2a94cea2ecdb45e70e44a8f2b6983c0fb872d"
+      },
+      "classification": {
+        "primaryId": "syllabus:current-affairs/sports-culture-recognition/awards-and-honours/civilian-honours",
+        "additionalIds": [
+          "syllabus:polity-governance/rights-principles/fundamental-rights/equality"
+        ],
+        "rationale": "Tests constitutional status and rules of Bharat Ratna and Padma Awards.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "1, 2 and 3"
+      }
+    },
+    {
+      "printedQuestionNumber": 97,
+      "canonicalQuestionId": "cse-2021-gs-i-97",
+      "sourcePages": [
+        43
+      ],
+      "accountingAction": "reuse",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "69f92c57e026ecc82e279f505d8367600515dc62f36f0c922c0e84dae53ee570",
+        "optionsHash": "755566ae1be3c0a62e652e008f918d344172e54534638912093a85205a5295e4"
+      },
+      "classification": {
+        "primaryId": "syllabus:current-affairs/environment-geography/species-and-sites-in-news/urban-environmental-recognition",
+        "additionalIds": [
+          "syllabus:environment-ecology/conservation/conservation-programmes/afforestation-and-urban-forestry"
+        ],
+        "rationale": "Tests the recognition for Hyderabad's urban forests and the awarding bodies.",
+        "tags": [
+          "Event-based"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "Statement 1 is not correct but Statement 2 is correct"
+      }
+    },
+    {
+      "printedQuestionNumber": 98,
+      "canonicalQuestionId": "cse-2021-gs-i-98",
+      "sourcePages": [
+        43
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "8e231249e487187efd4a88ca3d8099cb6aacd4e492b827d8942492847b4e51ab",
+        "optionsHash": "19fa372ca3edc0e07b71067249f2a94cea2ecdb45e70e44a8f2b6983c0fb872d"
+      },
+      "classification": {
+        "primaryId": "syllabus:current-affairs/sports-culture-recognition/awards-and-honours/international-awards",
+        "additionalIds": [],
+        "rationale": "Tests the recipients and history of the Laureus sports award.",
+        "tags": [
+          "Static"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "C",
+        "acceptedOptions": [
+          "C"
+        ],
+        "displayedOptionText": "1 and 3 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 99,
+      "canonicalQuestionId": "cse-2021-gs-i-99",
+      "sourcePages": [
+        43
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "981b33914dc03e70620d8406b4a9692110e5c8597f02142c0ad9451023419a31",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0"
+      },
+      "classification": {
+        "primaryId": "syllabus:current-affairs/sports-culture-recognition/sports/competitions-and-venues",
+        "additionalIds": [],
+        "rationale": "Tests the motto and sports introduced in the 32nd Summer Olympics.",
+        "tags": [
+          "Event-based"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "B",
+        "acceptedOptions": [
+          "B"
+        ],
+        "displayedOptionText": "2 only"
+      }
+    },
+    {
+      "printedQuestionNumber": 100,
+      "canonicalQuestionId": "cse-2021-gs-i-100",
+      "sourcePages": [
+        43
+      ],
+      "accountingAction": "new",
+      "disposition": "official-final",
+      "reproduction": {
+        "sourceTextHash": "a5c247231123471e7c0b4911269dae45e2d436796808b9e33e846e997c383e09",
+        "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0"
+      },
+      "classification": {
+        "primaryId": "syllabus:current-affairs/sports-culture-recognition/sports/rules-and-terminology",
+        "additionalIds": [],
+        "rationale": "Tests qualification and ranking in the ICC World Test Championship.",
+        "tags": [
+          "Event-based"
+        ],
+        "version": "upsc-prelims-v2",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the question and options against the existing GS syllabus and any additional materially tested concept."
+        }
+      },
+      "answerEvidence": {
+        "keyPage": 1,
+        "keyCell": "D",
+        "acceptedOptions": [
+          "D"
+        ],
+        "displayedOptionText": "Neither 1 nor 2"
+      }
+    }
+  ]
+}
