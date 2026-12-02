@@ -5,6 +5,7 @@ import { questionContentRevision,questionReview } from '../../../lib/question-re
 import { geomorphicReviewPlacements } from '../../../lib/geomorphic-review-placements';
 import { getPreparationInventory, preparationQuestionIds, getPreparationQuestions, preparationPathResolver } from '../../../lib/preparation-catalog';
 import { isPreparationExam } from '../../../lib/preparation-exams';
+import { wasCseGsPlacementSubject } from '../../../lib/prelims-pdf-projection';
 import { allocateCustomPractice, CUSTOM_PRACTICE_MAX_QUESTIONS, customPracticeMix, customPracticePool, customPracticeViews } from "../../../lib/custom-practice";
 import { buildSelectionIndex } from "../../../lib/practice-selection";
 import { PYQ_EXAMS, getExamQuestions, getLegacyQuestionPath, getSubjectPracticeInventory, isPyqExam, pyqQuestions, type PracticeInventoryNode, type PyqExam, type PyqQuestion } from "../../../lib/pyq-catalog";
@@ -218,7 +219,8 @@ export async function POST(request: Request) {
           if(question.exam!==exam)return NextResponse.json({error:'A saved question has a different examination source.'},{status:400});
           const movedFromGeography = scope.subjectId === 'subject:geography'
             && geomorphicReviewPlacements.get(id)?.scope === 'prelims';
-          if (preparationExam && !preparationSubjectIds.get(scope.subjectId)?.has(id) && !movedFromGeography) {
+          const movedFromCseGs = preparationExam === 'CSE' && wasCseGsPlacementSubject(id, scope.subjectId);
+          if (preparationExam && !preparationSubjectIds.get(scope.subjectId)?.has(id) && !movedFromGeography && !movedFromCseGs) {
             return NextResponse.json({ error: 'A saved question does not belong to this preparation subject.' }, { status: 400 });
           }
         }
@@ -355,9 +357,13 @@ export async function POST(request: Request) {
     if (requestedCount !== "all") eligible = eligible.slice(0, requestedCount);
   }
 
-  const resolvePath=preparationPathResolver(preparationExam?getPreparationInventory(preparationExam):undefined);
+  const version = 'version' in recipe ? recipe.version : undefined;
+  const selectedPreparation = 'version' in recipe && recipe.version === 6 ? recipe.preparationExam : preparationExam;
+  const resolvePath=preparationPathResolver(selectedPreparation?getPreparationInventory(selectedPreparation):undefined);
+  const resolveCsePaperPath = version === 5 && eligible.some(question => question.exam === 'CSE')
+    ? preparationPathResolver(getPreparationInventory('CSE')) : undefined;
   const questions: PracticeQuestion[] = eligible.map((question) => {
-    const path = resolvePath(question);
+    const path = question.exam === 'CSE' && resolveCsePaperPath ? resolveCsePaperPath(question) : resolvePath(question);
     const reviewStatus = questionReview(question.id)?.status;
     const answerKeyStatus = csePaperExclusionStatus(question.id)
       ?? (reviewStatus === 'official-provisional' || reviewStatus === 'reasoned-verified' ? reviewStatus : undefined);

@@ -171,8 +171,8 @@
     "questionId": "cse-2024-csat-25",
     "target": "CSE",
     "status": "approved",
-    "subtopicId": "subtopic:csat:basic-numeracy:commercial-arithmetic:ratio-and-proportion",
-    "rationale": "The item asks the candidate to use the ratio of capital multiplied by time to determine a partner’s contribution."
+    "subtopicId": "subtopic:csat:basic-numeracy:commercial-arithmetic:partnership",
+    "rationale": "The profit-share relationship depends on capital times duration. Page 16 lists Partnership separately; the ratio leaf is valid but broader than the specific skill."
   },
   {
     "questionId": "cse-2024-csat-26",
@@ -192,8 +192,8 @@
     "questionId": "cse-2024-csat-28",
     "target": "CSE",
     "status": "approved",
-    "subtopicId": "subtopic:csat:basic-numeracy:commercial-arithmetic:percentages",
-    "rationale": "The item asks the candidate to derive the share failing exactly one subject using overlapping pass and fail rates."
+    "subtopicId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:sets-and-venn-diagrams",
+    "rationale": "The deciding operation is inclusion–exclusion over overlapping pass and fail groups. Percentages are the representation of set sizes. The PDF allows Venn diagram problems in both reasoning and numeracy."
   },
   {
     "questionId": "cse-2024-csat-29",
@@ -311,8 +311,8 @@
     "questionId": "cse-2024-csat-45",
     "target": "CSE",
     "status": "approved",
-    "subtopicId": "subtopic:csat:basic-numeracy:number-system:integers-and-fractions",
-    "rationale": "The item asks the candidate to count a specified digit across page numbers by place value."
+    "subtopicId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+    "rationale": "The question counts occurrences of a digit by place across a range. It matches 2026 CSAT Q49, already filed in Counting and arrangements."
   },
   {
     "questionId": "cse-2024-csat-46",
@@ -332,8 +332,8 @@
     "questionId": "cse-2024-csat-48",
     "target": "CSE",
     "status": "approved",
-    "subtopicId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
-    "rationale": "The item asks the candidate to test admissible digit assignments in a place-value sum."
+    "subtopicId": "subtopic:csat:basic-numeracy:number-system:place-value-and-digit-constraints",
+    "rationale": "The task finds one digit from the carry in a column addition. It does not count the number of arrangements. Group with 2023 CSAT Q76."
   },
   {
     "questionId": "cse-2024-csat-49",
@@ -521,8 +521,8 @@
     "questionId": "cse-2024-csat-75",
     "target": "CSE",
     "status": "approved",
-    "subtopicId": "subtopic:csat:general-mental-ability:mental-ability:logical-and-numerical-patterns",
-    "rationale": "The item asks the candidate to replace coded arithmetic operations simultaneously and evaluate the expression."
+    "subtopicId": "subtopic:csat:general-mental-ability:mental-ability:mathematical-operations",
+    "rationale": "The PDF explicitly lists mathematical operations. The stem supplies the operator substitutions. It tests evaluating the resulting expression rather than finding a pattern."
   },
   {
     "questionId": "cse-2024-csat-76",
@@ -556,7 +556,7 @@
     "questionId": "cse-2024-csat-80",
     "target": "CSE",
     "status": "approved",
-    "subtopicId": "subtopic:csat:general-mental-ability:mental-ability:coding-and-classification",
-    "rationale": "The item asks the candidate to resolve an unknown letter-to-number mapping using the given constraints."
+    "subtopicId": "subtopic:csat:basic-numeracy:expressions-and-equations:simultaneous-equations-and-inequalities",
+    "rationale": "The letters denote unknown numeric values drawn from a given set. The linear constraints do the work. No encoding pattern or classification needs to be discovered."
   }
 ]

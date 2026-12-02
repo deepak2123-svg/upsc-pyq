@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 
@@ -7,17 +8,69 @@ const worker = import('../dist/server/index.js');
 const read = path => JSON.parse(readFileSync(path,'utf8'));
 const decisions = read('content/taxonomy/prelims-pdf-decisions.json').records;
 const reviewed = new Map(decisions.map(row=>[row.questionId,row]));
+const gsCorrections = read('content/taxonomy/cse-gs-placement-corrections.json').records;
+const csatCorrections = read('content/taxonomy/cse-csat-placement-corrections.json').records;
 const slug = label => label.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const years = [2026,2025,2024,2023,2022,2021,2020,2019,2018,2017];
 
-async function get(path){
+async function get(path,body){
   const {default:app} = await worker;
-  const response = await app.fetch(new Request('http://localhost'+path),{
+  const response = await app.fetch(new Request('http://localhost'+path,body ? {
+    method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),
+  } : undefined),{
     ASSETS:{fetch:async()=>new Response('',{status:404})},
   },{waitUntil(){},passThroughOnException(){}});
   assert.ok(response.ok,path+' returned '+response.status);
   return response;
 }
+
+test('reviewed CSE corrections use the same placement in topic practice and new paper snapshots', async()=>{
+  const inventory = await (await get('/api/pyqs/inventory?preparationExam=CSE')).json();
+  const nodes = new Map(inventory.nodes.map(node=>[node.id,node]));
+  for (const year of [...years,2016,2015,2014,2013]) {
+    for (const [suffix,bank] of [['gs-i',gsCorrections],['csat',csatCorrections]]) {
+      const source = read('content/cse-'+year+'-'+suffix+'-official-paper.json');
+      const snapshot = await (await get('/api/practice-snapshots',{
+        version:5,paperKeys:['CSE:'+(suffix==='csat'?'csat':'paper')+':'+year],count:'all',order:'newest',
+      })).json();
+      assert.deepEqual(snapshot.questions.map(question=>question.id),source.questions.map(question=>question.id));
+      for (const question of source.questions) {
+        const correction = bank[question.id];
+        if (!correction) continue;
+        assert.equal(question.sourceTextHash,correction.expectedSourceTextHash);
+        assert.equal(createHash('sha256').update(JSON.stringify(question.options)).digest('hex'),correction.expectedOptionsHash);
+        const leafId = suffix==='csat'
+          ? 'subtopic:csat:'+correction.destination.map(slug).join(':')
+          : correction.leafId ?? 'pdf-gs:'+correction.topicId+'/reviewed/'+slug(correction.fineLabel);
+        const leaf = nodes.get(leafId);
+        assert.ok(leaf?.questionIdsByExam.CSE.includes(question.id),question.id+' misses '+leafId);
+        if (correction.previousLeafId && !correction.retainPrevious) {
+          assert.ok(!nodes.get(correction.previousLeafId)?.questionIdsByExam.CSE.includes(question.id),question.id+' still in prior placement');
+        }
+        const practice = snapshot.questions[question.questionNumber-1];
+        assert.equal(practice.subtopic,leaf.label,question.id);
+        assert.equal(practice.sourceTextHash,question.sourceTextHash);
+        assert.deepEqual(practice.options,question.options);
+        assert.ok(!('answer' in practice) && !('acceptedAnswers' in practice) && !('explanation' in practice));
+      }
+    }
+  }
+});
+
+test('a frozen CSE topic selection still launches after its question moves to another subject', async()=>{
+  const id = 'cse-2026-gs-i-83';
+  const inventory = await (await get('/api/pyqs/inventory?preparationExam=CSE')).json();
+  const previousLeaf = inventory.nodes.find(node=>node.id===gsCorrections[id].previousLeafId);
+  assert.equal(previousLeaf.subjectId,'subject:pdf-gs:science');
+  assert.ok(!inventory.nodes.some(node=>node.subjectId===previousLeaf.subjectId && node.questionIdsByExam?.CSE.includes(id)));
+  const saved = {id:previousLeaf.id,subjectId:previousLeaf.subjectId,parentId:previousLeaf.parentId,
+    label:previousLeaf.label,order:previousLeaf.order,questionIdsByExam:{CSE:[id],CDS:[],NDA:[],CAPF:[]}};
+  const response = await (await get('/api/practice-snapshots',{
+    version:4,preparationExam:'CSE',subjectIds:[saved.subjectId],
+    paths:[{subtopicId:saved.id,exams:['CSE']}],frozenScopes:[saved],count:'all',order:'newest',
+  })).json();
+  assert.deepEqual(response.questions.map(question=>[question.id,question.subtopic]),[[id,'Industrial location']]);
+});
 
 test('production CSE syllabus exposes every scored slot in the correct paper group', async()=>{
   const inventory = await (await get('/api/pyqs/inventory?preparationExam=CSE')).json();
@@ -46,7 +99,7 @@ test('production CSE syllabus exposes every scored slot in the correct paper gro
         assert.ok(placements?.length,id+' is missing from the published syllabus');
         if (view===csat) assert.deepEqual(placements,[slot.classification.primaryId],id);
         const primary = reviewed.get(id)?.placements.filter(placement=>placement.primary) ?? [];
-        if (primary.length) {
+        if (primary.length && !gsCorrections[id]) {
           assert.equal(primary.length,1,id+' has multiple primary placements');
           const {topicId,fineLabel} = primary[0];
           assert.ok(placements.includes('pdf-gs:'+topicId+'/reviewed/'+slug(fineLabel)),id);

@@ -758,10 +758,10 @@
       "preparationScope": "csat",
       "subject": "CSAT",
       "topic": "Number system",
-      "subtopic": "Integers and fractions",
+      "subtopic": "Place value and digit constraints",
       "taxonomyHead": "Basic Numeracy",
       "taxonomyChapter": "Number system",
-      "taxonomySubtopic": "Integers and fractions",
+      "taxonomySubtopic": "Place value and digit constraints",
       "additionalPaths": [],
       "difficulty": "Moderate",
       "promptLines": [
@@ -808,7 +808,7 @@
           "D"
         ],
         "optionsReordered": false,
-        "classificationRationale": "The item asks the candidate to relate the sum of digits to carries in an addition of two three-digit numbers.",
+        "classificationRationale": "The repeated carry into the hundreds and thousands governs the sum of the six digits.",
         "reviewedAt": "2026-12-01"
       }
     },
@@ -1859,11 +1859,11 @@
       "sourceTextLocked": true,
       "preparationScope": "csat",
       "subject": "CSAT",
-      "topic": "Analytical reasoning",
-      "subtopic": "Sequences and patterns",
-      "taxonomyHead": "Logical Reasoning and Analytical Ability",
-      "taxonomyChapter": "Analytical reasoning",
-      "taxonomySubtopic": "Sequences and patterns",
+      "topic": "Mental ability",
+      "subtopic": "Mathematical operations",
+      "taxonomyHead": "General Mental Ability",
+      "taxonomyChapter": "Mental ability",
+      "taxonomySubtopic": "Mathematical operations",
       "additionalPaths": [],
       "difficulty": "Moderate",
       "promptLines": [
@@ -1910,7 +1910,7 @@
           "A"
         ],
         "optionsReordered": false,
-        "classificationRationale": "The item asks the candidate to infer an operation rule from three instances and apply it to new numbers.",
+        "classificationRationale": "Three expressions define one unknown operation on triples. The task infers that operation and applies it to a fresh triple. It does not extend a sequence of terms. The PDF explicitly lists mathematical operations on p. 16.",
         "reviewedAt": "2026-12-01"
       }
     },
@@ -5158,10 +5158,10 @@
       "preparationScope": "csat",
       "subject": "CSAT",
       "topic": "Number system",
-      "subtopic": "Integers and fractions",
+      "subtopic": "Counting and arrangements",
       "taxonomyHead": "Basic Numeracy",
       "taxonomyChapter": "Number system",
-      "taxonomySubtopic": "Integers and fractions",
+      "taxonomySubtopic": "Counting and arrangements",
       "additionalPaths": [],
       "difficulty": "Moderate",
       "promptLines": [
@@ -5211,7 +5211,7 @@
           "C"
         ],
         "optionsReordered": false,
-        "classificationRationale": "The item asks the candidate to compare positive and signed combinations of integer coin weights.",
+        "classificationRationale": "Both statements minimise the number of denominations needed, with a choice of using the two sides of a scale. The existing Counting and arrangements leaf is closer than Integers and fractions, consistent with 2026 CSAT Q22 and Q23.",
         "reviewedAt": "2026-12-01"
       }
     },
@@ -5686,10 +5686,10 @@
       "preparationScope": "csat",
       "subject": "CSAT",
       "topic": "Number system",
-      "subtopic": "Integers and fractions",
+      "subtopic": "Place value and digit constraints",
       "taxonomyHead": "Basic Numeracy",
       "taxonomyChapter": "Number system",
-      "taxonomySubtopic": "Integers and fractions",
+      "taxonomySubtopic": "Place value and digit constraints",
       "additionalPaths": [],
       "difficulty": "Moderate",
       "promptLines": [
@@ -5736,7 +5736,7 @@
           "A"
         ],
         "optionsReordered": false,
-        "classificationRationale": "The item asks the candidate to reconstruct digits in connected multiplication and addition statements.",
+        "classificationRationale": "Column arithmetic and distinct-digit conditions are central. Group this with 2024 CSAT Q48 and 2025 CSAT Q29 under a common place-value leaf.",
         "reviewedAt": "2026-12-01"
       }
     },
@@ -5969,11 +5969,11 @@
       "sourceTextLocked": true,
       "preparationScope": "csat",
       "subject": "CSAT",
-      "topic": "Mental ability",
-      "subtopic": "Coding and classification",
-      "taxonomyHead": "General Mental Ability",
-      "taxonomyChapter": "Mental ability",
-      "taxonomySubtopic": "Coding and classification",
+      "topic": "Analytical reasoning",
+      "subtopic": "Ranking and order",
+      "taxonomyHead": "Logical Reasoning and Analytical Ability",
+      "taxonomyChapter": "Analytical reasoning",
+      "taxonomySubtopic": "Ranking and order",
       "additionalPaths": [],
       "difficulty": "Moderate",
       "promptLines": [
@@ -6020,7 +6020,7 @@
           "C"
         ],
         "optionsReordered": false,
-        "classificationRationale": "The item asks the candidate to reorder letters alphabetically and identify positions that remain fixed.",
+        "classificationRationale": "The rule is given directly as reverse alphabetical ordering. It does not involve discovering a code. Treat under logical ordering or a specific ordering child if similar items recur.",
         "reviewedAt": "2026-12-01"
       }
     }

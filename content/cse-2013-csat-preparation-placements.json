@@ -66,36 +66,36 @@
     "questionId": "cse-2013-csat-10",
     "target": "CSE",
     "status": "approved",
-    "subtopicId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:arrangements-and-puzzles",
-    "rationale": "The item asks the candidate to order the four amounts using pairwise numerical comparisons."
+    "subtopicId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:ranking-and-order",
+    "rationale": "The task is ordering four constrained values to find the lowest one."
   },
   {
     "questionId": "cse-2013-csat-11",
     "target": "CSE",
     "status": "approved",
-    "subtopicId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:directions-and-relations",
-    "rationale": "The item asks the candidate to trace a route that uses the same transport mode throughout."
+    "subtopicId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:arrangements-and-puzzles",
+    "rationale": "This uses permitted connections by transport mode. It does not require compass bearings or family relationships."
   },
   {
     "questionId": "cse-2013-csat-12",
     "target": "CSE",
     "status": "approved",
-    "subtopicId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:directions-and-relations",
-    "rationale": "The item asks the candidate to determine which city a closed route must visit twice."
+    "subtopicId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:arrangements-and-puzzles",
+    "rationale": "The shared route problem asks which node a circuit must revisit."
   },
   {
     "questionId": "cse-2013-csat-13",
     "target": "CSE",
     "status": "approved",
-    "subtopicId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:directions-and-relations",
-    "rationale": "The item asks the candidate to identify a direct link in the given city network."
+    "subtopicId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:arrangements-and-puzzles",
+    "rationale": "A named direct connection is inferred from the network."
   },
   {
     "questionId": "cse-2013-csat-14",
     "target": "CSE",
     "status": "approved",
-    "subtopicId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:directions-and-relations",
-    "rationale": "The item asks the candidate to compare the available links between pairs of cities."
+    "subtopicId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:arrangements-and-puzzles",
+    "rationale": "The relevant information is which transport links are available between pairs."
   },
   {
     "questionId": "cse-2013-csat-15",
@@ -234,8 +234,8 @@
     "questionId": "cse-2013-csat-34",
     "target": "CSE",
     "status": "approved",
-    "subtopicId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:arrangements-and-puzzles",
-    "rationale": "The item asks the candidate to convert an updated rank into a position counted from the end."
+    "subtopicId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:ranking-and-order",
+    "rationale": "It recomputes rank after the list grows, then counts from the other end."
   },
   {
     "questionId": "cse-2013-csat-35",
@@ -304,22 +304,22 @@
     "questionId": "cse-2013-csat-44",
     "target": "CSE",
     "status": "approved",
-    "subtopicId": "subtopic:csat:general-mental-ability:mental-ability:cubes-and-spatial-reasoning",
-    "rationale": "The item asks the candidate to follow the positions of two symbols across a visual sequence."
+    "subtopicId": "subtopic:csat:general-mental-ability:mental-ability:figure-series-and-pattern-recognition",
+    "rationale": "The question extends the ordered movement of two symbols across figures."
   },
   {
     "questionId": "cse-2013-csat-45",
     "target": "CSE",
     "status": "approved",
-    "subtopicId": "subtopic:csat:general-mental-ability:mental-ability:cubes-and-spatial-reasoning",
-    "rationale": "The item asks the candidate to follow the rotation and arrow direction in linked figures."
+    "subtopicId": "subtopic:csat:general-mental-ability:mental-ability:figure-series-and-pattern-recognition",
+    "rationale": "The shared directions explicitly say to extend a sequence of two-dimensional figures."
   },
   {
     "questionId": "cse-2013-csat-46",
     "target": "CSE",
     "status": "approved",
-    "subtopicId": "subtopic:csat:general-mental-ability:mental-ability:cubes-and-spatial-reasoning",
-    "rationale": "The item asks the candidate to follow arrow and line changes through a sequence of circles."
+    "subtopicId": "subtopic:csat:general-mental-ability:mental-ability:figure-series-and-pattern-recognition",
+    "rationale": "The question extends the visual sequence under the same instructions as Q45."
   },
   {
     "questionId": "cse-2013-csat-47",
@@ -360,8 +360,8 @@
     "questionId": "cse-2013-csat-52",
     "target": "CSE",
     "status": "approved",
-    "subtopicId": "subtopic:csat:data-interpretation:interpreting-data:pie-charts",
-    "rationale": "The item asks the candidate to apply the pie-chart age share to the Physics total in the bar chart."
+    "subtopicId": "subtopic:csat:data-interpretation:interpreting-data:mixed-graphs",
+    "rationale": "Both the Physics total from the bar chart and the age share from the pie chart are required. Mixed graphs is explicitly listed on p. 17."
   },
   {
     "questionId": "cse-2013-csat-53",
@@ -381,8 +381,8 @@
     "questionId": "cse-2013-csat-55",
     "target": "CSE",
     "status": "approved",
-    "subtopicId": "subtopic:csat:data-interpretation:interpreting-data:pie-charts",
-    "rationale": "The item asks the candidate to combine a pie-chart age share with the stated female percentage and Physics total."
+    "subtopicId": "subtopic:csat:data-interpretation:interpreting-data:mixed-graphs",
+    "rationale": "The necessary inputs are the bar-chart total, the pie-chart share and the stated female percentage."
   },
   {
     "questionId": "cse-2013-csat-56",
@@ -395,8 +395,8 @@
     "questionId": "cse-2013-csat-57",
     "target": "CSE",
     "status": "approved",
-    "subtopicId": "subtopic:csat:general-mental-ability:mental-ability:cubes-and-spatial-reasoning",
-    "rationale": "The item asks the candidate to extend a visual sequence by tracking arrows and central shapes."
+    "subtopicId": "subtopic:csat:general-mental-ability:mental-ability:figure-series-and-pattern-recognition",
+    "rationale": "The stem asks which figure comes seventh. No cube or three-dimensional view is involved."
   },
   {
     "questionId": "cse-2013-csat-58",

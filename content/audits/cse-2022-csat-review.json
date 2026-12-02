@@ -903,14 +903,15 @@
         "sharedContextId": null
       },
       "classification": {
-        "primaryId": "subtopic:csat:basic-numeracy:measurement:units-and-conversions",
+        "primaryId": "subtopic:csat:basic-numeracy:measurement:lengths-and-volumes",
         "section": "Basic Numeracy",
         "chapter": "Measurement",
-        "leaf": "Units and conversions",
-        "rationale": "The item asks the candidate to convert total road length to metres and count intervals between consecutive plants.",
+        "leaf": "Lengths and volumes",
+        "rationale": "The decisive step is counting the equal gaps between plants along a length. Converting kilometres to metres is a supporting arithmetic step. The existing length leaf is a more useful primary.",
         "secondPass": {
           "status": "approved",
-          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+          "reviewedAt": "2026-12-02",
+          "assessment": "Rechecked the question and choices against the supplied CSAT syllabus and equivalent questions across years."
         }
       },
       "answerEvidence": {
@@ -2303,14 +2304,15 @@
         "sharedContextId": null
       },
       "classification": {
-        "primaryId": "subtopic:csat:basic-numeracy:number-system:divisibility",
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:place-value-and-digit-constraints",
         "section": "Basic Numeracy",
         "chapter": "Number system",
-        "leaf": "Divisibility",
-        "rationale": "The item asks the candidate to identify the product’s factor pair constrained by reversed digits.",
+        "leaf": "Place value and digit constraints",
+        "rationale": "Integer factor pairs are a valid primary approach. If the suite uses a distinct place-value and digit-constraint leaf, review this item alongside 2023 CSAT Q76 and 2024 CSAT Q48.",
         "secondPass": {
           "status": "approved",
-          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+          "reviewedAt": "2026-12-02",
+          "assessment": "Rechecked the question and choices against the supplied CSAT syllabus and equivalent questions across years."
         }
       },
       "answerEvidence": {

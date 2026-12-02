@@ -38,8 +38,8 @@
     "questionId": "cse-2014-csat-6",
     "target": "CSE",
     "status": "approved",
-    "subtopicId": "subtopic:csat:basic-numeracy:number-system:divisibility",
-    "rationale": "The item asks the candidate to use a common multiple of the five intervals."
+    "subtopicId": "subtopic:csat:basic-numeracy:number-system:hcf-and-lcm",
+    "rationale": "The common event interval is the least common multiple of five numbers."
   },
   {
     "questionId": "cse-2014-csat-7",
@@ -52,15 +52,15 @@
     "questionId": "cse-2014-csat-8",
     "target": "CSE",
     "status": "approved",
-    "subtopicId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:arrangements-and-puzzles",
-    "rationale": "The item asks the candidate to reconstruct a complete ladder order from positional constraints."
+    "subtopicId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:ranking-and-order",
+    "rationale": "All rules define relative positions on a single ordered ladder."
   },
   {
     "questionId": "cse-2014-csat-9",
     "target": "CSE",
     "status": "approved",
-    "subtopicId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:directions-and-relations",
-    "rationale": "The item asks the candidate to order five people by relative heights."
+    "subtopicId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:ranking-and-order",
+    "rationale": "This uses four height comparisons to find the middle-ranked person. No direction or kinship is involved."
   },
   {
     "questionId": "cse-2014-csat-10",
@@ -262,29 +262,29 @@
     "questionId": "cse-2014-csat-38",
     "target": "CSE",
     "status": "approved",
-    "subtopicId": "subtopic:csat:data-interpretation:interpreting-data:summary-statistics-and-distributions",
-    "rationale": "The item asks the candidate to compute aggregate percentages from the marks and maximum marks."
+    "subtopicId": "subtopic:csat:data-interpretation:interpreting-data:tables",
+    "rationale": "The tested exercise combines scores and maxima from a table to compare percentages. No distribution or summary statistic beyond the score calculation is given."
   },
   {
     "questionId": "cse-2014-csat-39",
     "target": "CSE",
     "status": "approved",
-    "subtopicId": "subtopic:csat:general-mental-ability:mental-ability:cubes-and-spatial-reasoning",
-    "rationale": "The item asks the candidate to recognize a figure embedded in a more complicated pattern."
+    "subtopicId": "subtopic:csat:general-mental-ability:mental-ability:embedded-figures",
+    "rationale": "The stem explicitly asks where an image is embedded. Embedded figures is a separate p. 16 skill."
   },
   {
     "questionId": "cse-2014-csat-40",
     "target": "CSE",
     "status": "approved",
-    "subtopicId": "subtopic:csat:general-mental-ability:mental-ability:cubes-and-spatial-reasoning",
-    "rationale": "The item asks the candidate to infer the arrow configuration that completes a visual matrix."
+    "subtopicId": "subtopic:csat:general-mental-ability:mental-ability:figure-series-and-pattern-recognition",
+    "rationale": "A two-dimensional arrow matrix needs a missing entry. Its pattern completion is the explicit skill."
   },
   {
     "questionId": "cse-2014-csat-41",
     "target": "CSE",
     "status": "approved",
-    "subtopicId": "subtopic:csat:data-interpretation:interpreting-data:summary-statistics-and-distributions",
-    "rationale": "The item asks the candidate to compare the derived per-capita incomes and growth rates."
+    "subtopicId": "subtopic:csat:data-interpretation:interpreting-data:tables",
+    "rationale": "The input is a population and income table. The tasks compare ratios and yearly increases directly from it."
   },
   {
     "questionId": "cse-2014-csat-42",
@@ -297,8 +297,8 @@
     "questionId": "cse-2014-csat-43",
     "target": "CSE",
     "status": "approved",
-    "subtopicId": "subtopic:csat:general-mental-ability:mental-ability:cubes-and-spatial-reasoning",
-    "rationale": "The item asks the candidate to infer the arrangement of symbols in the missing block."
+    "subtopicId": "subtopic:csat:general-mental-ability:mental-ability:figure-series-and-pattern-recognition",
+    "rationale": "The blank is filled by detecting the recurring rules across a figure matrix."
   },
   {
     "questionId": "cse-2014-csat-44",
@@ -311,15 +311,15 @@
     "questionId": "cse-2014-csat-45",
     "target": "CSE",
     "status": "approved",
-    "subtopicId": "subtopic:csat:general-mental-ability:mental-ability:cubes-and-spatial-reasoning",
-    "rationale": "The item asks the candidate to identify a visual pattern of changing bead orientations."
+    "subtopicId": "subtopic:csat:general-mental-ability:mental-ability:figure-series-and-pattern-recognition",
+    "rationale": "The stem asks for the fifth figure in a repeating visual sequence."
   },
   {
     "questionId": "cse-2014-csat-46",
     "target": "CSE",
     "status": "approved",
-    "subtopicId": "subtopic:csat:basic-numeracy:number-system:divisibility",
-    "rationale": "The item asks the candidate to find the next common time using the least common multiple."
+    "subtopicId": "subtopic:csat:basic-numeracy:number-system:hcf-and-lcm",
+    "rationale": "This is the common recurrence of the three given intervals, as in 2016 CSAT Q13 and 2019 CSAT Q35."
   },
   {
     "questionId": "cse-2014-csat-47",
@@ -465,15 +465,15 @@
     "questionId": "cse-2014-csat-67",
     "target": "CSE",
     "status": "approved",
-    "subtopicId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:arrangements-and-puzzles",
-    "rationale": "The item asks the candidate to recover a row length from before-and-after position information."
+    "subtopicId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:ranking-and-order",
+    "rationale": "This uses positions from both ends of one row. The PDF names ranking and order explicitly."
   },
   {
     "questionId": "cse-2014-csat-68",
     "target": "CSE",
     "status": "approved",
-    "subtopicId": "subtopic:csat:basic-numeracy:measurement:lengths-and-volumes",
-    "rationale": "The item asks the candidate to find the hypotenuse formed by two perpendicular displacements."
+    "subtopicId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:directions-and-relations",
+    "rationale": "The compass positions establish the triangle. This aligns with 2016 CSAT Q49 and Q58."
   },
   {
     "questionId": "cse-2014-csat-69",

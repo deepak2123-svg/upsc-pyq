@@ -772,11 +772,16 @@
         "sharedContextId": null
       },
       "classification": {
-        "primaryId": "subtopic:csat:basic-numeracy:commercial-arithmetic:ratio-and-proportion",
+        "primaryId": "subtopic:csat:basic-numeracy:commercial-arithmetic:partnership",
         "section": "Basic Numeracy",
         "chapter": "Commercial arithmetic",
-        "leaf": "Ratio and proportion",
-        "rationale": "The item asks the candidate to use the ratio of capital multiplied by time to determine a partner’s contribution."
+        "leaf": "Partnership",
+        "rationale": "The profit-share relationship depends on capital times duration. Page 16 lists Partnership separately; the ratio leaf is valid but broader than the specific skill.",
+        "secondPass": {
+          "status": "approved",
+          "reviewedAt": "2026-12-02",
+          "assessment": "Rechecked the question and choices against the supplied CSAT syllabus and equivalent questions across years."
+        }
       },
       "answerEvidence": {
         "keyPage": 1,
@@ -865,11 +870,16 @@
         "sharedContextId": null
       },
       "classification": {
-        "primaryId": "subtopic:csat:basic-numeracy:commercial-arithmetic:percentages",
-        "section": "Basic Numeracy",
-        "chapter": "Commercial arithmetic",
-        "leaf": "Percentages",
-        "rationale": "The item asks the candidate to derive the share failing exactly one subject using overlapping pass and fail rates."
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:sets-and-venn-diagrams",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Sets and Venn diagrams",
+        "rationale": "The deciding operation is inclusion–exclusion over overlapping pass and fail groups. Percentages are the representation of set sizes. The PDF allows Venn diagram problems in both reasoning and numeracy.",
+        "secondPass": {
+          "status": "approved",
+          "reviewedAt": "2026-12-02",
+          "assessment": "Rechecked the question and choices against the supplied CSAT syllabus and equivalent questions across years."
+        }
       },
       "answerEvidence": {
         "keyPage": 1,
@@ -1395,11 +1405,16 @@
         "sharedContextId": null
       },
       "classification": {
-        "primaryId": "subtopic:csat:basic-numeracy:number-system:integers-and-fractions",
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
         "section": "Basic Numeracy",
         "chapter": "Number system",
-        "leaf": "Integers and fractions",
-        "rationale": "The item asks the candidate to count a specified digit across page numbers by place value."
+        "leaf": "Counting and arrangements",
+        "rationale": "The question counts occurrences of a digit by place across a range. It matches 2026 CSAT Q49, already filed in Counting and arrangements.",
+        "secondPass": {
+          "status": "approved",
+          "reviewedAt": "2026-12-02",
+          "assessment": "Rechecked the question and choices against the supplied CSAT syllabus and equivalent questions across years."
+        }
       },
       "answerEvidence": {
         "keyPage": 1,
@@ -1488,11 +1503,16 @@
         "sharedContextId": null
       },
       "classification": {
-        "primaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:place-value-and-digit-constraints",
         "section": "Basic Numeracy",
         "chapter": "Number system",
-        "leaf": "Counting and arrangements",
-        "rationale": "The item asks the candidate to test admissible digit assignments in a place-value sum."
+        "leaf": "Place value and digit constraints",
+        "rationale": "The task finds one digit from the carry in a column addition. It does not count the number of arrangements. Group with 2023 CSAT Q76.",
+        "secondPass": {
+          "status": "approved",
+          "reviewedAt": "2026-12-02",
+          "assessment": "Rechecked the question and choices against the supplied CSAT syllabus and equivalent questions across years."
+        }
       },
       "answerEvidence": {
         "keyPage": 1,
@@ -2327,11 +2347,16 @@
         "sharedContextId": null
       },
       "classification": {
-        "primaryId": "subtopic:csat:general-mental-ability:mental-ability:logical-and-numerical-patterns",
+        "primaryId": "subtopic:csat:general-mental-ability:mental-ability:mathematical-operations",
         "section": "General Mental Ability",
         "chapter": "Mental ability",
-        "leaf": "Logical and numerical patterns",
-        "rationale": "The item asks the candidate to replace coded arithmetic operations simultaneously and evaluate the expression."
+        "leaf": "Mathematical operations",
+        "rationale": "The PDF explicitly lists mathematical operations. The stem supplies the operator substitutions. It tests evaluating the resulting expression rather than finding a pattern.",
+        "secondPass": {
+          "status": "approved",
+          "reviewedAt": "2026-12-02",
+          "assessment": "Rechecked the question and choices against the supplied CSAT syllabus and equivalent questions across years."
+        }
       },
       "answerEvidence": {
         "keyPage": 1,
@@ -2482,11 +2507,16 @@
         "sharedContextId": null
       },
       "classification": {
-        "primaryId": "subtopic:csat:general-mental-ability:mental-ability:coding-and-classification",
-        "section": "General Mental Ability",
-        "chapter": "Mental ability",
-        "leaf": "Coding and classification",
-        "rationale": "The item asks the candidate to resolve an unknown letter-to-number mapping using the given constraints."
+        "primaryId": "subtopic:csat:basic-numeracy:expressions-and-equations:simultaneous-equations-and-inequalities",
+        "section": "Basic Numeracy",
+        "chapter": "Expressions and equations",
+        "leaf": "Simultaneous equations and inequalities",
+        "rationale": "The letters denote unknown numeric values drawn from a given set. The linear constraints do the work. No encoding pattern or classification needs to be discovered.",
+        "secondPass": {
+          "status": "approved",
+          "reviewedAt": "2026-12-02",
+          "assessment": "Rechecked the question and choices against the supplied CSAT syllabus and equivalent questions across years."
+        }
       },
       "answerEvidence": {
         "keyPage": 1,

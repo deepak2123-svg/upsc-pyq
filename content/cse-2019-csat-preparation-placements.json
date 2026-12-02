@@ -136,8 +136,8 @@
     "questionId": "cse-2019-csat-20",
     "target": "CSE",
     "status": "approved",
-    "subtopicId": "subtopic:csat:logical-reasoning-and-analytical-ability:deductive-reasoning:statements-and-conclusions",
-    "rationale": "The item asks the candidate to deduce lower bounds for two overlapping groups."
+    "subtopicId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:sets-and-venn-diagrams",
+    "rationale": "Both claims require upper or lower bounds on intersections of sets."
   },
   {
     "questionId": "cse-2019-csat-21",
@@ -213,8 +213,8 @@
     "questionId": "cse-2019-csat-31",
     "target": "CSE",
     "status": "approved",
-    "subtopicId": "subtopic:csat:logical-reasoning-and-analytical-ability:deductive-reasoning:statements-and-conclusions",
-    "rationale": "The item asks the candidate to derive overlap and shopping-only counts from group percentages."
+    "subtopicId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:sets-and-venn-diagrams",
+    "rationale": "The overlap and shopping-only group are found by inclusion–exclusion with a known complement."
   },
   {
     "questionId": "cse-2019-csat-32",
@@ -269,8 +269,8 @@
     "questionId": "cse-2019-csat-39",
     "target": "CSE",
     "status": "approved",
-    "subtopicId": "subtopic:csat:basic-numeracy:commercial-arithmetic:profit-and-loss",
-    "rationale": "The item asks the candidate to calculate the discount implied by the change in affordable quantity."
+    "subtopicId": "subtopic:csat:basic-numeracy:commercial-arithmetic:discount",
+    "rationale": "The PDF distinguishes Discount and Profit and loss on p. 16. No seller margin is tested."
   },
   {
     "questionId": "cse-2019-csat-40",
@@ -360,8 +360,8 @@
     "questionId": "cse-2019-csat-52",
     "target": "CSE",
     "status": "approved",
-    "subtopicId": "subtopic:csat:logical-reasoning-and-analytical-ability:deductive-reasoning:statements-and-conclusions",
-    "rationale": "The item asks the candidate to deduce the size of exactly one language group from its overlap."
+    "subtopicId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:sets-and-venn-diagrams",
+    "rationale": "The task is counting the symmetric difference from two sets and their complement."
   },
   {
     "questionId": "cse-2019-csat-53",
@@ -514,8 +514,8 @@
     "questionId": "cse-2019-csat-74",
     "target": "CSE",
     "status": "approved",
-    "subtopicId": "subtopic:csat:general-mental-ability:mental-ability:coding-and-classification",
-    "rationale": "The item asks the candidate to decode three mathematical operators before evaluating the expression."
+    "subtopicId": "subtopic:csat:general-mental-ability:mental-ability:mathematical-operations",
+    "rationale": "The inserted characters are operators. The task is to substitute and evaluate the arithmetic expression."
   },
   {
     "questionId": "cse-2019-csat-75",
@@ -528,22 +528,22 @@
     "questionId": "cse-2019-csat-76",
     "target": "CSE",
     "status": "approved",
-    "subtopicId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:arrangements-and-puzzles",
-    "rationale": "The item asks the candidate to deduce one student’s position under a specified ranking."
+    "subtopicId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:ranking-and-order",
+    "rationale": "The shared set Q76–78 asks numerical rank questions under fixed comparison constraints."
   },
   {
     "questionId": "cse-2019-csat-77",
     "target": "CSE",
     "status": "approved",
-    "subtopicId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:arrangements-and-puzzles",
-    "rationale": "The item asks the candidate to determine the possible ranks consistent with one student finishing last."
+    "subtopicId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:ranking-and-order",
+    "rationale": "The shared set tests ranking cases with a specified last-place student."
   },
   {
     "questionId": "cse-2019-csat-78",
     "target": "CSE",
     "status": "approved",
-    "subtopicId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:arrangements-and-puzzles",
-    "rationale": "The item asks the candidate to test which ranking statement follows when one student is third."
+    "subtopicId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:ranking-and-order",
+    "rationale": "The fixed third-place rank constrains the ordering to test."
   },
   {
     "questionId": "cse-2019-csat-79",

@@ -617,11 +617,16 @@
         "sharedContextId": null
       },
       "classification": {
-        "primaryId": "subtopic:csat:basic-numeracy:number-system:divisibility",
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:place-value-and-digit-constraints",
         "section": "Basic Numeracy",
         "chapter": "Number system",
-        "leaf": "Divisibility",
-        "rationale": "The item asks the candidate to infer the last digit of a product of odd numbers."
+        "leaf": "Place value and digit constraints",
+        "rationale": "The task concerns a product’s units digit. Divisibility by 5 is a valid route, but an explicit units-digit leaf would be more consistent with similar power and digit questions.",
+        "secondPass": {
+          "status": "approved",
+          "reviewedAt": "2026-12-02",
+          "assessment": "Rechecked the question and choices against the supplied CSAT syllabus and equivalent questions across years."
+        }
       },
       "answerEvidence": {
         "keyPage": 1,
@@ -898,11 +903,16 @@
         "sharedContextId": null
       },
       "classification": {
-        "primaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:place-value-and-digit-constraints",
         "section": "Basic Numeracy",
         "chapter": "Number system",
-        "leaf": "Counting and arrangements",
-        "rationale": "The item asks the candidate to count digit assignments satisfying a place-value subtraction and the given bounds."
+        "leaf": "Place value and digit constraints",
+        "rationale": "The item counts possible ordered digit pairs, and column subtraction imposes the decisive constraints. The closest common family is place value and digit constraints.",
+        "secondPass": {
+          "status": "approved",
+          "reviewedAt": "2026-12-02",
+          "assessment": "Rechecked the question and choices against the supplied CSAT syllabus and equivalent questions across years."
+        }
       },
       "answerEvidence": {
         "keyPage": 1,
@@ -1399,11 +1409,16 @@
         "sharedContextId": null
       },
       "classification": {
-        "primaryId": "subtopic:csat:basic-numeracy:applied-arithmetic:time-and-work",
+        "primaryId": "subtopic:csat:basic-numeracy:applied-arithmetic:pipes-and-cisterns",
         "section": "Basic Numeracy",
         "chapter": "Applied arithmetic",
-        "leaf": "Time and work",
-        "rationale": "The item asks the candidate to combine the fill and drain rates of partially open pipe sets."
+        "leaf": "Pipes and cisterns",
+        "rationale": "The work-rate parent is conceptually sound. The PDF separately lists Pipes and cisterns and the live tree rolls these questions into Time and work.",
+        "secondPass": {
+          "status": "approved",
+          "reviewedAt": "2026-12-02",
+          "assessment": "Rechecked the question and choices against the supplied CSAT syllabus and equivalent questions across years."
+        }
       },
       "answerEvidence": {
         "keyPage": 1,
@@ -1960,11 +1975,16 @@
         "sharedContextId": "cse-2025-csat-passage-63"
       },
       "classification": {
-        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:conclusions",
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:paraphrasing-and-meaning-in-context",
         "section": "Comprehension and Communication",
         "chapter": "Reading comprehension",
-        "leaf": "Conclusions",
-        "rationale": "The item asks the candidate to infer how voluntary associations can serve as a buffer between individuals and the State."
+        "leaf": "Paraphrasing and meaning in context",
+        "rationale": "The question asks for the best explanation of a metaphor in a single sentence. The PDF names paraphrasing and meaning in context on p. 14. It derives no separate conclusion.",
+        "secondPass": {
+          "status": "approved",
+          "reviewedAt": "2026-12-02",
+          "assessment": "Rechecked the question and choices against the supplied CSAT syllabus and equivalent questions across years."
+        }
       },
       "answerEvidence": {
         "keyPage": 1,

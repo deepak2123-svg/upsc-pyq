@@ -68,27 +68,28 @@ export const ndaMaths: readonly SyllabusSection[] = [
 ];
 export const csatSyllabus: readonly SyllabusSection[] = [
   ['Comprehension and Communication', [
-    ['Reading comprehension', ['Central idea', 'Inference and assumptions', 'Conclusions', 'Tone and purpose', 'Explicit information']],
+    ['Reading comprehension', ['Central idea', 'Inference and assumptions', 'Conclusions', 'Tone and purpose', 'Explicit information', 'Paraphrasing and meaning in context']],
     ['Interpersonal and communication skills', ['Communication principles', 'Interpersonal situations', 'Written communication formats']],
   ]],
   ['Logical Reasoning and Analytical Ability', [
-    ['Deductive reasoning', ['Statements and conclusions', 'Syllogisms', 'Assumptions and arguments']],
-    ['Analytical reasoning', ['Arrangements and puzzles', 'Directions and relations', 'Sequences and patterns', 'Data sufficiency', 'Sets and Venn diagrams']],
+    ['Deductive reasoning', ['Statements and conclusions', 'Syllogisms', 'Assumptions and arguments', 'Logical connectives']],
+    ['Analytical reasoning', ['Arrangements and puzzles', 'Directions and relations', 'Sequences and patterns', 'Data sufficiency', 'Sets and Venn diagrams', 'Ranking and order']],
   ]],
   ['Decision Making and Problem Solving', [
     ['Situational problems', ['Evaluating alternatives', 'Public-service decisions', 'Problem-solving strategies']],
   ]],
   ['General Mental Ability', [
-    ['Mental ability', ['Coding and classification', 'Analogies', 'Logical and numerical patterns', 'Cubes and spatial reasoning', 'Clocks and calendars']],
+    ['Mental ability', ['Coding and classification', 'Analogies', 'Logical and numerical patterns', 'Cubes and spatial reasoning', 'Clocks and calendars', 'Spatial reasoning', 'Figure series and pattern recognition', 'Embedded figures', 'Mirror and water images', 'Mathematical operations']],
   ]],
   ['Basic Numeracy', [
     ...elementaryMaths[0][1].map(([chapter, leaves]): [string, readonly string[]] => [chapter,
-      chapter === 'Number system' ? [...leaves, 'Counting and arrangements']
-        : chapter === 'Applied arithmetic' ? [...leaves, 'Probability'] : leaves]),
-    ['Expressions and equations', ['Simultaneous equations and inequalities']],
-    ['Measurement', ['Units and conversions', 'Area and tiling', 'Lengths and volumes']],
+      chapter === 'Number system' ? [...leaves, 'Counting and arrangements', 'Place value and digit constraints']
+        : chapter === 'Commercial arithmetic' ? [...leaves, 'Discount', 'Partnership']
+        : chapter === 'Applied arithmetic' ? [...leaves, 'Probability', 'Pipes and cisterns', 'Boats and streams'] : leaves]),
+    ['Expressions and equations', ['Simultaneous equations and inequalities', 'Algebraic expressions and simplification']],
+    ['Measurement', ['Units and conversions', 'Area and tiling', 'Lengths and volumes', 'Measurement and rates']],
   ]],
   ['Data Interpretation', [
-    ['Interpreting data', ['Tables', 'Bar and line charts', 'Pie charts', 'Graphs and data sufficiency', 'Summary statistics and distributions']],
+    ['Interpreting data', ['Tables', 'Bar and line charts', 'Pie charts', 'Graphs and data sufficiency', 'Summary statistics and distributions', 'Mixed graphs']],
   ]],
 ];

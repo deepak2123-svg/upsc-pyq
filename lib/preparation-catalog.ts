@@ -236,7 +236,8 @@ for (const row of [...cse2026CsatPlacements,...cse2025CsatPlacements,...cse2024C
     node.questionCount = exams.reduce((sum, exam) => sum + node.examCounts[exam], 0);
   }
   const all = new Set(nodes.filter(n => n.kind === 'subtopic').flatMap(n => exams.flatMap(e => n.questionIdsByExam?.[e] || [])));
-  return { version: 4, taxonomyVersion: `${base.taxonomyVersion}:${PREPARATION_VERSION}:${target}`, preparationExam: target, preparationViews: views,
+  const taxonomyVersion = `${base.taxonomyVersion}:${PREPARATION_VERSION}:${target}` + (target === 'CSE' ? ':placement-review-2026-12' : '');
+  return { version: 4, taxonomyVersion, preparationExam: target, preparationViews: views,
     totalCount: all.size, mappedCount: all.size, unmappedCount: 0, subjects, nodes: nodes as PracticeInventoryNode[],
     links: nodes.map(n => ({ source: n.parentId!, target: n.id, subjectId: n.subjectId, questionCount: n.questionCount, examCounts: n.examCounts })),
     legacyAliases: {}, legacyQuestionSets: {}, questionYearsById: base.questionYearsById };

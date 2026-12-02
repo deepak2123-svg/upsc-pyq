@@ -1595,11 +1595,11 @@
       "sourceTextLocked": true,
       "preparationScope": "csat",
       "subject": "CSAT",
-      "topic": "Deductive reasoning",
-      "subtopic": "Statements and conclusions",
+      "topic": "Analytical reasoning",
+      "subtopic": "Sets and Venn diagrams",
       "taxonomyHead": "Logical Reasoning and Analytical Ability",
-      "taxonomyChapter": "Deductive reasoning",
-      "taxonomySubtopic": "Statements and conclusions",
+      "taxonomyChapter": "Analytical reasoning",
+      "taxonomySubtopic": "Sets and Venn diagrams",
       "additionalPaths": [],
       "difficulty": "Moderate",
       "promptLines": [
@@ -1649,7 +1649,7 @@
           "C"
         ],
         "optionsReordered": false,
-        "classificationRationale": "The item asks the candidate to deduce lower bounds for two overlapping groups.",
+        "classificationRationale": "Both claims require upper or lower bounds on intersections of sets.",
         "reviewedAt": "2026-12-02"
       }
     },
@@ -2470,11 +2470,11 @@
       "sourceTextLocked": true,
       "preparationScope": "csat",
       "subject": "CSAT",
-      "topic": "Deductive reasoning",
-      "subtopic": "Statements and conclusions",
+      "topic": "Analytical reasoning",
+      "subtopic": "Sets and Venn diagrams",
       "taxonomyHead": "Logical Reasoning and Analytical Ability",
-      "taxonomyChapter": "Deductive reasoning",
-      "taxonomySubtopic": "Statements and conclusions",
+      "taxonomyChapter": "Analytical reasoning",
+      "taxonomySubtopic": "Sets and Venn diagrams",
       "additionalPaths": [],
       "difficulty": "Moderate",
       "promptLines": [
@@ -2524,7 +2524,7 @@
           "A"
         ],
         "optionsReordered": false,
-        "classificationRationale": "The item asks the candidate to derive overlap and shopping-only counts from group percentages.",
+        "classificationRationale": "The overlap and shopping-only group are found by inclusion–exclusion with a known complement.",
         "reviewedAt": "2026-12-02"
       }
     },
@@ -3014,10 +3014,10 @@
       "preparationScope": "csat",
       "subject": "CSAT",
       "topic": "Commercial arithmetic",
-      "subtopic": "Profit and loss",
+      "subtopic": "Discount",
       "taxonomyHead": "Basic Numeracy",
       "taxonomyChapter": "Commercial arithmetic",
-      "taxonomySubtopic": "Profit and loss",
+      "taxonomySubtopic": "Discount",
       "additionalPaths": [],
       "difficulty": "Moderate",
       "promptLines": [
@@ -3064,7 +3064,7 @@
           "B"
         ],
         "optionsReordered": false,
-        "classificationRationale": "The item asks the candidate to calculate the discount implied by the change in affordable quantity.",
+        "classificationRationale": "The PDF distinguishes Discount and Profit and loss on p. 16. No seller margin is tested.",
         "reviewedAt": "2026-12-02"
       }
     },
@@ -4003,11 +4003,11 @@
       "sourceTextLocked": true,
       "preparationScope": "csat",
       "subject": "CSAT",
-      "topic": "Deductive reasoning",
-      "subtopic": "Statements and conclusions",
+      "topic": "Analytical reasoning",
+      "subtopic": "Sets and Venn diagrams",
       "taxonomyHead": "Logical Reasoning and Analytical Ability",
-      "taxonomyChapter": "Deductive reasoning",
-      "taxonomySubtopic": "Statements and conclusions",
+      "taxonomyChapter": "Analytical reasoning",
+      "taxonomySubtopic": "Sets and Venn diagrams",
       "additionalPaths": [],
       "difficulty": "Moderate",
       "promptLines": [
@@ -4054,7 +4054,7 @@
           "B"
         ],
         "optionsReordered": false,
-        "classificationRationale": "The item asks the candidate to deduce the size of exactly one language group from its overlap.",
+        "classificationRationale": "The task is counting the symmetric difference from two sets and their complement.",
         "reviewedAt": "2026-12-02"
       }
     },
@@ -5611,10 +5611,10 @@
       "preparationScope": "csat",
       "subject": "CSAT",
       "topic": "Mental ability",
-      "subtopic": "Coding and classification",
+      "subtopic": "Mathematical operations",
       "taxonomyHead": "General Mental Ability",
       "taxonomyChapter": "Mental ability",
-      "taxonomySubtopic": "Coding and classification",
+      "taxonomySubtopic": "Mathematical operations",
       "additionalPaths": [],
       "difficulty": "Moderate",
       "promptLines": [
@@ -5661,7 +5661,7 @@
           "D"
         ],
         "optionsReordered": false,
-        "classificationRationale": "The item asks the candidate to decode three mathematical operators before evaluating the expression.",
+        "classificationRationale": "The inserted characters are operators. The task is to substitute and evaluate the arithmetic expression.",
         "reviewedAt": "2026-12-02"
       }
     },
@@ -5745,10 +5745,10 @@
       "preparationScope": "csat",
       "subject": "CSAT",
       "topic": "Analytical reasoning",
-      "subtopic": "Arrangements and puzzles",
+      "subtopic": "Ranking and order",
       "taxonomyHead": "Logical Reasoning and Analytical Ability",
       "taxonomyChapter": "Analytical reasoning",
-      "taxonomySubtopic": "Arrangements and puzzles",
+      "taxonomySubtopic": "Ranking and order",
       "additionalPaths": [],
       "difficulty": "Moderate",
       "promptLines": [
@@ -5809,7 +5809,7 @@
           "C"
         ],
         "optionsReordered": false,
-        "classificationRationale": "The item asks the candidate to deduce one student’s position under a specified ranking.",
+        "classificationRationale": "The shared set Q76–78 asks numerical rank questions under fixed comparison constraints.",
         "reviewedAt": "2026-12-02"
       }
     },
@@ -5826,10 +5826,10 @@
       "preparationScope": "csat",
       "subject": "CSAT",
       "topic": "Analytical reasoning",
-      "subtopic": "Arrangements and puzzles",
+      "subtopic": "Ranking and order",
       "taxonomyHead": "Logical Reasoning and Analytical Ability",
       "taxonomyChapter": "Analytical reasoning",
-      "taxonomySubtopic": "Arrangements and puzzles",
+      "taxonomySubtopic": "Ranking and order",
       "additionalPaths": [],
       "difficulty": "Moderate",
       "promptLines": [
@@ -5890,7 +5890,7 @@
           "D"
         ],
         "optionsReordered": false,
-        "classificationRationale": "The item asks the candidate to determine the possible ranks consistent with one student finishing last.",
+        "classificationRationale": "The shared set tests ranking cases with a specified last-place student.",
         "reviewedAt": "2026-12-02"
       }
     },
@@ -5907,10 +5907,10 @@
       "preparationScope": "csat",
       "subject": "CSAT",
       "topic": "Analytical reasoning",
-      "subtopic": "Arrangements and puzzles",
+      "subtopic": "Ranking and order",
       "taxonomyHead": "Logical Reasoning and Analytical Ability",
       "taxonomyChapter": "Analytical reasoning",
-      "taxonomySubtopic": "Arrangements and puzzles",
+      "taxonomySubtopic": "Ranking and order",
       "additionalPaths": [],
       "difficulty": "Moderate",
       "promptLines": [
@@ -5971,7 +5971,7 @@
           "B"
         ],
         "optionsReordered": false,
-        "classificationRationale": "The item asks the candidate to test which ranking statement follows when one student is third.",
+        "classificationRationale": "The fixed third-place rank constrains the ordering to test.",
         "reviewedAt": "2026-12-02"
       }
     },

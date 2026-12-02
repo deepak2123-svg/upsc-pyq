@@ -1341,11 +1341,11 @@
       "sourceTextLocked": true,
       "preparationScope": "csat",
       "subject": "CSAT",
-      "topic": "Mental ability",
-      "subtopic": "Logical and numerical patterns",
-      "taxonomyHead": "General Mental Ability",
-      "taxonomyChapter": "Mental ability",
-      "taxonomySubtopic": "Logical and numerical patterns",
+      "topic": "Measurement",
+      "subtopic": "Measurement and rates",
+      "taxonomyHead": "Basic Numeracy",
+      "taxonomyChapter": "Measurement",
+      "taxonomySubtopic": "Measurement and rates",
       "additionalPaths": [],
       "difficulty": "Moderate",
       "promptLines": [
@@ -1392,7 +1392,7 @@
           "B"
         ],
         "optionsReordered": false,
-        "classificationRationale": "The item asks the candidate to model repeated climbs and account for finishing before the last slip.",
+        "classificationRationale": "The arithmetic is a fixed net climb per attempt plus an uninterrupted final climb, the same structure as 2020 CSAT Q80.",
         "reviewedAt": "2026-12-02"
       }
     },
@@ -1477,10 +1477,10 @@
       "preparationScope": "csat",
       "subject": "CSAT",
       "topic": "Analytical reasoning",
-      "subtopic": "Arrangements and puzzles",
+      "subtopic": "Ranking and order",
       "taxonomyHead": "Logical Reasoning and Analytical Ability",
       "taxonomyChapter": "Analytical reasoning",
-      "taxonomySubtopic": "Arrangements and puzzles",
+      "taxonomySubtopic": "Ranking and order",
       "additionalPaths": [],
       "difficulty": "Moderate",
       "promptLines": [
@@ -1527,7 +1527,7 @@
           "C"
         ],
         "optionsReordered": false,
-        "classificationRationale": "The item asks the candidate to convert a place in a merit list from counting down to counting up.",
+        "classificationRationale": "The result comes from converting a rank from one end of an ordered list to the other.",
         "reviewedAt": "2026-12-02"
       }
     },
@@ -5615,10 +5615,10 @@
       "preparationScope": "csat",
       "subject": "CSAT",
       "topic": "Number system",
-      "subtopic": "Integers and fractions",
+      "subtopic": "Place value and digit constraints",
       "taxonomyHead": "Basic Numeracy",
       "taxonomyChapter": "Number system",
-      "taxonomySubtopic": "Integers and fractions",
+      "taxonomySubtopic": "Place value and digit constraints",
       "additionalPaths": [],
       "difficulty": "Moderate",
       "promptLines": [
@@ -5665,7 +5665,7 @@
           "D"
         ],
         "optionsReordered": false,
-        "classificationRationale": "The item asks the candidate to maximize the remainder when dividing one two-digit reversal by the other.",
+        "classificationRationale": "The problem maximises the remainder of a division of reversed two-digit numbers.",
         "reviewedAt": "2026-12-02"
       }
     },
@@ -5749,10 +5749,10 @@
       "preparationScope": "csat",
       "subject": "CSAT",
       "topic": "Mental ability",
-      "subtopic": "Cubes and spatial reasoning",
+      "subtopic": "Spatial reasoning",
       "taxonomyHead": "General Mental Ability",
       "taxonomyChapter": "Mental ability",
-      "taxonomySubtopic": "Cubes and spatial reasoning",
+      "taxonomySubtopic": "Spatial reasoning",
       "additionalPaths": [],
       "difficulty": "Moderate",
       "promptLines": [
@@ -5799,7 +5799,7 @@
           "A"
         ],
         "optionsReordered": false,
-        "classificationRationale": "The item asks the candidate to derive the missing perpendicular distance from three-dimensional geometry.",
+        "classificationRationale": "The model uses three mutually perpendicular distances and a slant distance. There is no cube manipulation.",
         "reviewedAt": "2026-12-02"
       }
     },
@@ -6055,10 +6055,10 @@
       "preparationScope": "csat",
       "subject": "CSAT",
       "topic": "Number system",
-      "subtopic": "Integers and fractions",
+      "subtopic": "Place value and digit constraints",
       "taxonomyHead": "Basic Numeracy",
       "taxonomyChapter": "Number system",
-      "taxonomySubtopic": "Integers and fractions",
+      "taxonomySubtopic": "Place value and digit constraints",
       "additionalPaths": [],
       "difficulty": "Moderate",
       "promptLines": [
@@ -6105,7 +6105,7 @@
           "D"
         ],
         "optionsReordered": false,
-        "classificationRationale": "The item asks the candidate to use two-digit place values to find reversals with the stated difference.",
+        "classificationRationale": "The digit-reversal constraint gives a fixed difference between the place-value digits.",
         "reviewedAt": "2026-12-02"
       }
     },

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
+import { reviewedCsatClassification } from './cse-csat-classification.mjs';
 
 const paperId = 'cse-2026-csat';
 const auditPath = 'content/audits/'+paperId;
@@ -49,11 +50,11 @@ const contexts = new Map(draft.sharedContexts.map(context => [context.id, contex
 assert.equal(contexts.size, 12);
 
 const policy = {}, placements = [];
+const classifications = new Map();
 const questions = draft.records.map((record, index) => {
   const {number, candidateId:id, sourcePages} = record;
   const slot = register.printedQuestionSlots[index];
   const {promptLines: questionLines, options, sharedContextId} = record.reproduction;
-  const {primaryId, section, chapter, leaf, rationale} = record.classification;
   assert.equal(record.reconciliation.candidateAction, 'new');
   assert.ok(!previousIds.has(id));
   assert.equal(slot.canonicalId, id);
@@ -61,8 +62,6 @@ const questions = draft.records.map((record, index) => {
   assert.equal(slot.disposition, evidence.status);
   assert.deepEqual(Object.keys(options), ['A', 'B', 'C', 'D']);
   assert.ok(questionLines.length && questionLines.every(Boolean) && Object.values(options).every(Boolean));
-  assert.match(primaryId, /^subtopic:csat:/);
-  assert.ok(rationale.trim());
   const context = contexts.get(sharedContextId);
   const expectedContext = draft.sharedContexts.find(group => group.first <= number && number <= group.last);
   assert.equal(context, expectedContext, id);
@@ -71,11 +70,17 @@ const questions = draft.records.map((record, index) => {
   const promptLines = [...(sharedContext?.promptLines ?? []), ...questionLines];
   const answer = key.options[index];
   const sourceText = promptLines.join('\n');
+  const sourceTextHash = hash(sourceText);
+  const classification = reviewedCsatClassification(id, record.classification, sourceTextHash, hash(JSON.stringify(options)));
+  classifications.set(id, classification);
+  const {primaryId, section, chapter, leaf, rationale} = classification;
+  assert.match(primaryId, /^subtopic:csat:/);
+  assert.ok(rationale.trim());
   policy[id] = {status:evidence.status, revision:1, contentRevision:0, preparationScope:'csat'};
   placements.push({questionId:id, target:'CSE', status:'approved', subtopicId:primaryId, rationale});
   return {
     id, exam:'CSE', year:2026, paper:'GS-II', questionNumber:number, origin:'pyq',
-    sourceText, sourceTextHash:hash(sourceText), sourceTextLocked:true, preparationScope:'csat',
+    sourceText, sourceTextHash, sourceTextLocked:true, preparationScope:'csat',
     subject:'CSAT', topic:chapter, subtopic:leaf, taxonomyHead:section, taxonomyChapter:chapter,
     taxonomySubtopic:leaf, additionalPaths:[],
     difficulty:'Moderate', promptLines, options, ...(sharedContext && {sharedContext}),
@@ -99,12 +104,12 @@ const release = {version:1, paperId, source, evidence, questions};
 const review = {
   paperId, sourceRegister:auditPath+'-paper-register.json', reviewSignoff:auditPath+'-source-signoff.json',
   expected:80, reusedSourceOccurrences:0, newSourceOccurrences:80, eligible:80, withdrawn:[], unresolved:[],
-  questionSlots:questions.map((question, index) => ({
+  questionSlots:questions.map(question => ({
     printedQuestionNumber:question.questionNumber, canonicalQuestionId:question.id,
     sourcePages:question.source.originalPages, accountingAction:'new', disposition:evidence.status,
     reproduction:{sourceTextHash:question.sourceTextHash, optionsHash:hash(JSON.stringify(question.options)),
       sharedContextId:question.sharedContext?.id ?? null},
-    classification:draft.records[index].classification,
+    classification:classifications.get(question.id),
     answerEvidence:{keyPage:key.keyPage, keyCell:question.answer, acceptedOptions:question.acceptedAnswers,
       displayedOptionText:question.options[question.answer]},
   })),

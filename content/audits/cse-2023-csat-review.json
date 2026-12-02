@@ -304,14 +304,15 @@
         "sharedContextId": null
       },
       "classification": {
-        "primaryId": "subtopic:csat:basic-numeracy:number-system:integers-and-fractions",
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:place-value-and-digit-constraints",
         "section": "Basic Numeracy",
         "chapter": "Number system",
-        "leaf": "Integers and fractions",
-        "rationale": "The item asks the candidate to relate the sum of digits to carries in an addition of two three-digit numbers.",
+        "leaf": "Place value and digit constraints",
+        "rationale": "The repeated carry into the hundreds and thousands governs the sum of the six digits.",
         "secondPass": {
           "status": "approved",
-          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+          "reviewedAt": "2026-12-02",
+          "assessment": "Rechecked the question and choices against the supplied CSAT syllabus and equivalent questions across years."
         }
       },
       "answerEvidence": {
@@ -832,14 +833,15 @@
         "sharedContextId": null
       },
       "classification": {
-        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:sequences-and-patterns",
-        "section": "Logical Reasoning and Analytical Ability",
-        "chapter": "Analytical reasoning",
-        "leaf": "Sequences and patterns",
-        "rationale": "The item asks the candidate to infer an operation rule from three instances and apply it to new numbers.",
+        "primaryId": "subtopic:csat:general-mental-ability:mental-ability:mathematical-operations",
+        "section": "General Mental Ability",
+        "chapter": "Mental ability",
+        "leaf": "Mathematical operations",
+        "rationale": "Three expressions define one unknown operation on triples. The task infers that operation and applies it to a fresh triple. It does not extend a sequence of terms. The PDF explicitly lists mathematical operations on p. 16.",
         "secondPass": {
           "status": "approved",
-          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+          "reviewedAt": "2026-12-02",
+          "assessment": "Rechecked the question and choices against the supplied CSAT syllabus and equivalent questions across years."
         }
       },
       "answerEvidence": {
@@ -2416,14 +2418,15 @@
         "sharedContextId": null
       },
       "classification": {
-        "primaryId": "subtopic:csat:basic-numeracy:number-system:integers-and-fractions",
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
         "section": "Basic Numeracy",
         "chapter": "Number system",
-        "leaf": "Integers and fractions",
-        "rationale": "The item asks the candidate to compare positive and signed combinations of integer coin weights.",
+        "leaf": "Counting and arrangements",
+        "rationale": "Both statements minimise the number of denominations needed, with a choice of using the two sides of a scale. The existing Counting and arrangements leaf is closer than Integers and fractions, consistent with 2026 CSAT Q22 and Q23.",
         "secondPass": {
           "status": "approved",
-          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+          "reviewedAt": "2026-12-02",
+          "assessment": "Rechecked the question and choices against the supplied CSAT syllabus and equivalent questions across years."
         }
       },
       "answerEvidence": {
@@ -2663,14 +2666,15 @@
         "sharedContextId": null
       },
       "classification": {
-        "primaryId": "subtopic:csat:basic-numeracy:number-system:integers-and-fractions",
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:place-value-and-digit-constraints",
         "section": "Basic Numeracy",
         "chapter": "Number system",
-        "leaf": "Integers and fractions",
-        "rationale": "The item asks the candidate to reconstruct digits in connected multiplication and addition statements.",
+        "leaf": "Place value and digit constraints",
+        "rationale": "Column arithmetic and distinct-digit conditions are central. Group this with 2024 CSAT Q48 and 2025 CSAT Q29 under a common place-value leaf.",
         "secondPass": {
           "status": "approved",
-          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+          "reviewedAt": "2026-12-02",
+          "assessment": "Rechecked the question and choices against the supplied CSAT syllabus and equivalent questions across years."
         }
       },
       "answerEvidence": {
@@ -2803,14 +2807,15 @@
         "sharedContextId": null
       },
       "classification": {
-        "primaryId": "subtopic:csat:general-mental-ability:mental-ability:coding-and-classification",
-        "section": "General Mental Ability",
-        "chapter": "Mental ability",
-        "leaf": "Coding and classification",
-        "rationale": "The item asks the candidate to reorder letters alphabetically and identify positions that remain fixed.",
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:ranking-and-order",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Ranking and order",
+        "rationale": "The rule is given directly as reverse alphabetical ordering. It does not involve discovering a code. Treat under logical ordering or a specific ordering child if similar items recur.",
         "secondPass": {
           "status": "approved",
-          "assessment": "Rechecked the primary CSAT skill against the question and choices."
+          "reviewedAt": "2026-12-02",
+          "assessment": "Rechecked the question and choices against the supplied CSAT syllabus and equivalent questions across years."
         }
       },
       "answerEvidence": {

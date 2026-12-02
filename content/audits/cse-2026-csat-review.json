@@ -635,11 +635,16 @@
         "sharedContextId": null
       },
       "classification": {
-        "primaryId": "subtopic:csat:decision-making-and-problem-solving:situational-problems:problem-solving-strategies",
-        "section": "Decision Making and Problem Solving",
-        "chapter": "Situational problems",
-        "leaf": "Problem-solving strategies",
-        "rationale": "The item asks the candidate to minimise measurement steps using the capacities of the available cylinders."
+        "primaryId": "subtopic:csat:basic-numeracy:measurement:measurement-and-rates",
+        "section": "Basic Numeracy",
+        "chapter": "Measurement",
+        "leaf": "Measurement and rates",
+        "rationale": "The question optimises a sequence of fills and subtractions with fixed litre capacities. It is an arithmetic measurement puzzle. Q51, which finds a lighter object using a decision tree of outcomes, is a stronger fit for the PDF’s decision-tree bullet.",
+        "secondPass": {
+          "status": "approved",
+          "reviewedAt": "2026-12-02",
+          "assessment": "Rechecked the question and choices against the supplied CSAT syllabus and equivalent questions across years."
+        }
       },
       "answerEvidence": {
         "keyPage": 1,
@@ -693,11 +698,16 @@
         "sharedContextId": null
       },
       "classification": {
-        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:arrangements-and-puzzles",
-        "section": "Logical Reasoning and Analytical Ability",
-        "chapter": "Analytical reasoning",
-        "leaf": "Arrangements and puzzles",
-        "rationale": "The item asks the candidate to eliminate an impossible fourth-cut outcome given identical pieces after three cuts."
+        "primaryId": "subtopic:csat:general-mental-ability:mental-ability:cubes-and-spatial-reasoning",
+        "section": "General Mental Ability",
+        "chapter": "Mental ability",
+        "leaf": "Cubes and spatial reasoning",
+        "rationale": "The task concerns how planes cut a cube into three-dimensional pieces. The PDF lists cube problems explicitly on page 16.",
+        "secondPass": {
+          "status": "approved",
+          "reviewedAt": "2026-12-02",
+          "assessment": "Rechecked the question and choices against the supplied CSAT syllabus and equivalent questions across years."
+        }
       },
       "answerEvidence": {
         "keyPage": 1,
@@ -1974,11 +1984,16 @@
         "sharedContextId": null
       },
       "classification": {
-        "primaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+        "primaryId": "subtopic:csat:basic-numeracy:measurement:area-and-tiling",
         "section": "Basic Numeracy",
-        "chapter": "Number system",
-        "leaf": "Counting and arrangements",
-        "rationale": "The item asks the candidate to find the feasible maximum and minimum tile counts under a fixed total length."
+        "chapter": "Measurement",
+        "leaf": "Area and tiling",
+        "rationale": "It asks how a rectangle can be tiled exactly. The app already has an Area and tiling leaf under Measurement, matching the PDF’s mensuration topic on page 16.",
+        "secondPass": {
+          "status": "approved",
+          "reviewedAt": "2026-12-02",
+          "assessment": "Rechecked the question and choices against the supplied CSAT syllabus and equivalent questions across years."
+        }
       },
       "answerEvidence": {
         "keyPage": 1,
@@ -2264,11 +2279,16 @@
         "sharedContextId": null
       },
       "classification": {
-        "primaryId": "subtopic:csat:basic-numeracy:commercial-arithmetic:profit-and-loss",
+        "primaryId": "subtopic:csat:basic-numeracy:commercial-arithmetic:partnership",
         "section": "Basic Numeracy",
         "chapter": "Commercial arithmetic",
-        "leaf": "Profit and loss",
-        "rationale": "The item asks the candidate to allocate business profit in proportion to invested capital and duration."
+        "leaf": "Partnership",
+        "rationale": "The problem allocates profit using invested capital multiplied by time. The PDF gives Partnership its own checklist row, while the site rolls it into Profit and loss.",
+        "secondPass": {
+          "status": "approved",
+          "reviewedAt": "2026-12-02",
+          "assessment": "Rechecked the question and choices against the supplied CSAT syllabus and equivalent questions across years."
+        }
       },
       "answerEvidence": {
         "keyPage": 1,

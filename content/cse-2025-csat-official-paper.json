@@ -1585,10 +1585,10 @@
       "preparationScope": "csat",
       "subject": "CSAT",
       "topic": "Number system",
-      "subtopic": "Divisibility",
+      "subtopic": "Place value and digit constraints",
       "taxonomyHead": "Basic Numeracy",
       "taxonomyChapter": "Number system",
-      "taxonomySubtopic": "Divisibility",
+      "taxonomySubtopic": "Place value and digit constraints",
       "additionalPaths": [],
       "difficulty": "Moderate",
       "promptLines": [
@@ -1635,7 +1635,7 @@
           "C"
         ],
         "optionsReordered": false,
-        "classificationRationale": "The item asks the candidate to infer the last digit of a product of odd numbers.",
+        "classificationRationale": "The task concerns a product’s units digit. Divisibility by 5 is a valid route, but an explicit units-digit leaf would be more consistent with similar power and digit questions.",
         "reviewedAt": "2026-12-01"
       }
     },
@@ -2253,10 +2253,10 @@
       "preparationScope": "csat",
       "subject": "CSAT",
       "topic": "Number system",
-      "subtopic": "Counting and arrangements",
+      "subtopic": "Place value and digit constraints",
       "taxonomyHead": "Basic Numeracy",
       "taxonomyChapter": "Number system",
-      "taxonomySubtopic": "Counting and arrangements",
+      "taxonomySubtopic": "Place value and digit constraints",
       "additionalPaths": [],
       "difficulty": "Moderate",
       "promptLines": [
@@ -2303,7 +2303,7 @@
           "B"
         ],
         "optionsReordered": false,
-        "classificationRationale": "The item asks the candidate to count digit assignments satisfying a place-value subtraction and the given bounds.",
+        "classificationRationale": "The item counts possible ordered digit pairs, and column subtraction imposes the decisive constraints. The closest common family is place value and digit constraints.",
         "reviewedAt": "2026-12-01"
       }
     },
@@ -3455,10 +3455,10 @@
       "preparationScope": "csat",
       "subject": "CSAT",
       "topic": "Applied arithmetic",
-      "subtopic": "Time and work",
+      "subtopic": "Pipes and cisterns",
       "taxonomyHead": "Basic Numeracy",
       "taxonomyChapter": "Applied arithmetic",
-      "taxonomySubtopic": "Time and work",
+      "taxonomySubtopic": "Pipes and cisterns",
       "additionalPaths": [],
       "difficulty": "Moderate",
       "promptLines": [
@@ -3505,7 +3505,7 @@
           "D"
         ],
         "optionsReordered": false,
-        "classificationRationale": "The item asks the candidate to combine the fill and drain rates of partially open pipe sets.",
+        "classificationRationale": "The work-rate parent is conceptually sound. The PDF separately lists Pipes and cisterns and the live tree rolls these questions into Time and work.",
         "reviewedAt": "2026-12-01"
       }
     },
@@ -4772,10 +4772,10 @@
       "preparationScope": "csat",
       "subject": "CSAT",
       "topic": "Reading comprehension",
-      "subtopic": "Conclusions",
+      "subtopic": "Paraphrasing and meaning in context",
       "taxonomyHead": "Comprehension and Communication",
       "taxonomyChapter": "Reading comprehension",
-      "taxonomySubtopic": "Conclusions",
+      "taxonomySubtopic": "Paraphrasing and meaning in context",
       "additionalPaths": [],
       "difficulty": "Moderate",
       "promptLines": [
@@ -4836,7 +4836,7 @@
           "C"
         ],
         "optionsReordered": false,
-        "classificationRationale": "The item asks the candidate to infer how voluntary associations can serve as a buffer between individuals and the State.",
+        "classificationRationale": "The question asks for the best explanation of a metaphor in a single sentence. The PDF names paraphrasing and meaning in context on p. 14. It derives no separate conclusion.",
         "reviewedAt": "2026-12-01"
       }
     },

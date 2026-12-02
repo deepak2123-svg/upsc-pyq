@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
+import { reviewedCsatClassification } from './cse-csat-classification.mjs';
 
 const year = Number(process.argv.find(arg => /^\d{4}$/.test(arg)));
 assert.ok(Number.isInteger(year), 'Pass the CSE exam year.');
@@ -76,11 +77,11 @@ for (const asset of figureAssets.values()) {
 
 const policy = {};
 const placements = [];
+const classifications = new Map();
 const questions = draft.records.map((record, index) => {
   const {number, candidateId:id, sourcePages, questionPage} = record;
   const slot = register.printedQuestionSlots[index];
   const {promptLines:questionLines, options, sharedContextId, figure, optionFigures} = record.reproduction;
-  const {primaryId, section, chapter, leaf, rationale} = record.classification;
   const excludedByRule = scoringExclusion?.questionNumbers.includes(number);
   const acceptedAnswers = excludedByRule || key.options[index]==='-' ? [] : [...key.options[index]];
   assert.ok(acceptedAnswers.every(answer => /^[A-D]$/.test(answer)));
@@ -97,8 +98,6 @@ const questions = draft.records.map((record, index) => {
   assert.equal(slot.disposition,status);
   assert.deepEqual(Object.keys(options),['A','B','C','D']);
   assert.ok(questionLines.length && questionLines.every(Boolean) && Object.values(options).every(Boolean));
-  assert.match(primaryId,/^subtopic:csat:/);
-  assert.ok(rationale.trim());
   const context = contexts.get(sharedContextId);
   const expectedContext = draft.sharedContexts.find(group => group.first<=number && number<=group.last);
   assert.equal(context,expectedContext,id);
@@ -116,6 +115,12 @@ const questions = draft.records.map((record, index) => {
     }
   }
   const sourceText = promptLines.join('\n');
+  const sourceTextHash = hash(sourceText);
+  const classification = reviewedCsatClassification(id, record.classification, sourceTextHash, hash(JSON.stringify(options)));
+  classifications.set(id, classification);
+  const {primaryId, section, chapter, leaf, rationale} = classification;
+  assert.match(primaryId, /^subtopic:csat:/);
+  assert.ok(rationale.trim());
   policy[id] = {status,revision:1,contentRevision:0,preparationScope:'csat',
     ...(excludedByRule && {exclusionReason:scoringExclusion.reason+'.'}),
   };
@@ -125,7 +130,7 @@ const questions = draft.records.map((record, index) => {
     : excludedByRule ? scoringExclusion.reason+'.' : 'UPSC excluded this question from scoring in the final key.';
   return {
     id,exam:'CSE',year,paper:'GS-II',questionNumber:number,origin:'pyq',
-    sourceText,sourceTextHash:hash(sourceText),sourceTextLocked:true,preparationScope:'csat',
+    sourceText,sourceTextHash,sourceTextLocked:true,preparationScope:'csat',
     subject:'CSAT',topic:chapter,subtopic:leaf,taxonomyHead:section,taxonomyChapter:chapter,
     taxonomySubtopic:leaf,additionalPaths:[],difficulty:'Moderate',
     promptLines,options,...(sharedContext && {sharedContext}),answer,acceptedAnswers,explanation,
@@ -159,7 +164,7 @@ const review = {
       ...(question.optionFigures && {optionFigures:Object.fromEntries(Object.entries(question.optionFigures)
         .map(([letter,asset])=>[letter,figureAssets.get(asset)]))}),
       sharedContextId:question.sharedContext?.id ?? null},
-    classification:draft.records[index].classification,
+    classification:classifications.get(question.id),
     answerEvidence:{keyPage:key.keyPage,keyCell:key.options[index],acceptedOptions:question.acceptedAnswers,
       displayedOptionText:question.acceptedAnswers.map(answer => question.options[answer])},
   })),

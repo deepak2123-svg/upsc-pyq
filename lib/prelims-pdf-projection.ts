@@ -1,6 +1,7 @@
 import syllabus from '../content/taxonomy/prelims-pdf-v1.json' with {type:'json'};
 import crosswalk from '../content/taxonomy/prelims-pdf-crosswalk.json' with {type:'json'};
 import reviewedDecisions from '../content/taxonomy/prelims-pdf-decisions.json' with {type:'json'};
+import cseGsCorrections from '../content/taxonomy/cse-gs-placement-corrections.json' with {type:'json'};
 import {prelimsPaths, subjectScopeKey} from './prelims-taxonomy.ts';
 import type {ExamCounts, PracticeInventoryNode, PracticeSubject, PyqExam, PyqQuestion} from './pyq-catalog';
 import type {PreparationExam} from './preparation-exams';
@@ -21,10 +22,27 @@ type ReviewedPdfPlacement = {topicId:string;fineLabel:string;primary?:boolean};
 type ReviewedPdfDecision = {questionId:string;expectedSourceTextHash:string;placements:ReviewedPdfPlacement[];retainCrosswalk?:boolean};
 const pdfDecisions = new Map((reviewedDecisions.records as ReviewedPdfDecision[]).map(row=>[row.questionId,row]));
 const reviewedLeafId = ({topicId,fineLabel}:ReviewedPdfPlacement) => 'pdf-gs:'+topicId+'/reviewed/'+slug(fineLabel);
+type CseGsCorrection = {
+  expectedSourceTextHash:string;
+  previousLeafId:string;
+  topicId:string;
+  leafId?:string;
+  fineLabel?:string;
+  retainPrevious?:boolean;
+};
+const cseCorrections = new Map<string,CseGsCorrection>(Object.entries(cseGsCorrections.records));
+const correctedLeafId = (row:CseGsCorrection) => row.leafId ?? reviewedLeafId({topicId:row.topicId,fineLabel:row.fineLabel!});
 
 export function reviewedPdfPrimaryLeaf(questionId:string) {
+  const correction = cseCorrections.get(questionId);
+  if (correction) return correctedLeafId(correction);
   const primary = pdfDecisions.get(questionId)?.placements.find(placement=>placement.primary);
   return primary && reviewedLeafId(primary);
+}
+
+export function wasCseGsPlacementSubject(questionId:string, subjectId:string) {
+  const previousLeafId = cseCorrections.get(questionId)?.previousLeafId;
+  return previousLeafId?.split('/')[0].replace('pdf-gs:', 'subject:pdf-gs:') === subjectId;
 }
 
 function catalogueLeafId(path:typeof prelimsPaths[number]) {
@@ -179,6 +197,28 @@ export function projectPdfGs(
       node.questionIdsByExam![exam].push(question.id);
       projected.set(id,node);
     }
+  }
+
+  for (const [questionId, correction] of target === 'CSE' ? cseCorrections : []) {
+    const question = questions.get(questionId);
+    if (question?.exam !== 'CSE' || question.sourceTextHash !== correction.expectedSourceTextHash) {
+      throw new Error('Source changed for reviewed CSE GS correction: '+questionId);
+    }
+    const previous = projected.get(correction.previousLeafId);
+    const previousMembers = previous?.questionIdsByExam?.CSE;
+    if (!previousMembers?.includes(questionId)) throw new Error('Previous CSE GS placement changed: '+questionId);
+    const topic = topicNodes.get(correction.topicId);
+    const id = correctedLeafId(correction);
+    const leaf = projected.get(id) ?? (topic && correction.fineLabel ? {
+      id,label:correction.fineLabel,kind:'subtopic' as const,subjectId:topic.subjectId,parentId:topic.id,
+      order:100,examCounts:zero(),questionCount:0,questionIdsByExam:empty(),
+    } : undefined);
+    if (!topic || !leaf?.questionIdsByExam || !id.startsWith(topic.id+'/')) {
+      throw new Error('Unknown corrected CSE GS placement: '+questionId);
+    }
+    if (!correction.retainPrevious) previousMembers.splice(previousMembers.indexOf(questionId),1);
+    if (!leaf.questionIdsByExam.CSE.includes(questionId)) leaf.questionIdsByExam.CSE.push(questionId);
+    projected.set(id,leaf);
   }
 
   const parents = new Set([...projected.values()].map(node=>node.parentId));

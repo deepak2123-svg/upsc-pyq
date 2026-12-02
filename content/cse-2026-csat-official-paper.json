@@ -1765,11 +1765,11 @@
       "sourceTextLocked": true,
       "preparationScope": "csat",
       "subject": "CSAT",
-      "topic": "Situational problems",
-      "subtopic": "Problem-solving strategies",
-      "taxonomyHead": "Decision Making and Problem Solving",
-      "taxonomyChapter": "Situational problems",
-      "taxonomySubtopic": "Problem-solving strategies",
+      "topic": "Measurement",
+      "subtopic": "Measurement and rates",
+      "taxonomyHead": "Basic Numeracy",
+      "taxonomyChapter": "Measurement",
+      "taxonomySubtopic": "Measurement and rates",
       "additionalPaths": [],
       "difficulty": "Moderate",
       "promptLines": [
@@ -1816,7 +1816,7 @@
           "B"
         ],
         "optionsReordered": false,
-        "classificationRationale": "The item asks the candidate to minimise measurement steps using the capacities of the available cylinders.",
+        "classificationRationale": "The question optimises a sequence of fills and subtractions with fixed litre capacities. It is an arithmetic measurement puzzle. Q51, which finds a lighter object using a decision tree of outcomes, is a stronger fit for the PDF’s decision-tree bullet.",
         "reviewedAt": "2026-12-01"
       }
     },
@@ -1899,11 +1899,11 @@
       "sourceTextLocked": true,
       "preparationScope": "csat",
       "subject": "CSAT",
-      "topic": "Analytical reasoning",
-      "subtopic": "Arrangements and puzzles",
-      "taxonomyHead": "Logical Reasoning and Analytical Ability",
-      "taxonomyChapter": "Analytical reasoning",
-      "taxonomySubtopic": "Arrangements and puzzles",
+      "topic": "Mental ability",
+      "subtopic": "Cubes and spatial reasoning",
+      "taxonomyHead": "General Mental Ability",
+      "taxonomyChapter": "Mental ability",
+      "taxonomySubtopic": "Cubes and spatial reasoning",
       "additionalPaths": [],
       "difficulty": "Moderate",
       "promptLines": [
@@ -1950,7 +1950,7 @@
           "A"
         ],
         "optionsReordered": false,
-        "classificationRationale": "The item asks the candidate to eliminate an impossible fourth-cut outcome given identical pieces after three cuts.",
+        "classificationRationale": "The task concerns how planes cut a cube into three-dimensional pieces. The PDF lists cube problems explicitly on page 16.",
         "reviewedAt": "2026-12-01"
       }
     },
@@ -5181,11 +5181,11 @@
       "sourceTextLocked": true,
       "preparationScope": "csat",
       "subject": "CSAT",
-      "topic": "Number system",
-      "subtopic": "Counting and arrangements",
+      "topic": "Measurement",
+      "subtopic": "Area and tiling",
       "taxonomyHead": "Basic Numeracy",
-      "taxonomyChapter": "Number system",
-      "taxonomySubtopic": "Counting and arrangements",
+      "taxonomyChapter": "Measurement",
+      "taxonomySubtopic": "Area and tiling",
       "additionalPaths": [],
       "difficulty": "Moderate",
       "promptLines": [
@@ -5232,7 +5232,7 @@
           "A"
         ],
         "optionsReordered": false,
-        "classificationRationale": "The item asks the candidate to find the feasible maximum and minimum tile counts under a fixed total length.",
+        "classificationRationale": "It asks how a rectangle can be tiled exactly. The app already has an Area and tiling leaf under Measurement, matching the PDF’s mensuration topic on page 16.",
         "reviewedAt": "2026-12-01"
       }
     },
@@ -5915,10 +5915,10 @@
       "preparationScope": "csat",
       "subject": "CSAT",
       "topic": "Commercial arithmetic",
-      "subtopic": "Profit and loss",
+      "subtopic": "Partnership",
       "taxonomyHead": "Basic Numeracy",
       "taxonomyChapter": "Commercial arithmetic",
-      "taxonomySubtopic": "Profit and loss",
+      "taxonomySubtopic": "Partnership",
       "additionalPaths": [],
       "difficulty": "Moderate",
       "promptLines": [
@@ -5965,7 +5965,7 @@
           "A"
         ],
         "optionsReordered": false,
-        "classificationRationale": "The item asks the candidate to allocate business profit in proportion to invested capital and duration.",
+        "classificationRationale": "The problem allocates profit using invested capital multiplied by time. The PDF gives Partnership its own checklist row, while the site rolls it into Profit and loss.",
         "reviewedAt": "2026-12-01"
       }
     },

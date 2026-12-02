@@ -1,0 +1,973 @@
+{
+  "reviewedAt": "2026-12-02",
+  "records": {
+    "cse-2026-csat-22": {
+      "expectedSourceTextHash": "424ceaab747cb44f3988c78c8f802cd6ba075e9043aac792b6a7b0671fd46d04",
+      "expectedOptionsHash": "4853aaaa09f9838a55a1b8eff72b46a3e1e6d807ba077cb0d90e24542ff0d5bc",
+      "expectedPrimaryId": "subtopic:csat:decision-making-and-problem-solving:situational-problems:problem-solving-strategies",
+      "destination": [
+        "Basic Numeracy",
+        "Measurement",
+        "Measurement and rates"
+      ],
+      "rationale": "The question optimises a sequence of fills and subtractions with fixed litre capacities. It is an arithmetic measurement puzzle. Q51, which finds a lighter object using a decision tree of outcomes, is a stronger fit for the PDF’s decision-tree bullet."
+    },
+    "cse-2026-csat-24": {
+      "expectedSourceTextHash": "d29054e78c3526d404a6523bb94df3f7b0a4772b99df0dfd7cc3eb6e50d05c3e",
+      "expectedOptionsHash": "e3af170e4311052687ff26ad1a1486db9edb471652f5d302391a278dc01e07c2",
+      "expectedPrimaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:arrangements-and-puzzles",
+      "destination": [
+        "General Mental Ability",
+        "Mental ability",
+        "Cubes and spatial reasoning"
+      ],
+      "rationale": "The task concerns how planes cut a cube into three-dimensional pieces. The PDF lists cube problems explicitly on page 16."
+    },
+    "cse-2026-csat-68": {
+      "expectedSourceTextHash": "fa278a3451980e2ac3005b8c5e289f52262eb4a5d1a246021cf3558a920ec8d6",
+      "expectedOptionsHash": "d53cfbc40dfd70d18264849f07c544b4b09ee6c7e5937b963551cbe56d90207a",
+      "expectedPrimaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+      "destination": [
+        "Basic Numeracy",
+        "Measurement",
+        "Area and tiling"
+      ],
+      "rationale": "It asks how a rectangle can be tiled exactly. The app already has an Area and tiling leaf under Measurement, matching the PDF’s mensuration topic on page 16."
+    },
+    "cse-2026-csat-78": {
+      "expectedSourceTextHash": "b16fd49bd429e6943468a286e246fa402e594afbaa7f257c82877d847dc15cbf",
+      "expectedOptionsHash": "e1d86598e863e07b52d3e1134800f795274626d6a70af455271d565f011bf463",
+      "expectedPrimaryId": "subtopic:csat:basic-numeracy:commercial-arithmetic:profit-and-loss",
+      "destination": [
+        "Basic Numeracy",
+        "Commercial arithmetic",
+        "Partnership"
+      ],
+      "rationale": "The problem allocates profit using invested capital multiplied by time. The PDF gives Partnership its own checklist row, while the site rolls it into Profit and loss."
+    },
+    "cse-2025-csat-20": {
+      "expectedSourceTextHash": "87c6cdc447ca9bdccd0eb3589d388d14553ea5f5bd638ad46b5cf6d2280d83c4",
+      "expectedOptionsHash": "0b1f98ba9759b53f2680a9a2ddb68cd65ea2fbc6eb3a536bea3e1bb456a1dc8c",
+      "expectedPrimaryId": "subtopic:csat:basic-numeracy:number-system:divisibility",
+      "destination": [
+        "Basic Numeracy",
+        "Number system",
+        "Place value and digit constraints"
+      ],
+      "rationale": "The task concerns a product’s units digit. Divisibility by 5 is a valid route, but an explicit units-digit leaf would be more consistent with similar power and digit questions."
+    },
+    "cse-2025-csat-29": {
+      "expectedSourceTextHash": "04d43395e6a0852e893fc9ff2eac4e66e47d5a2406717bfd087110538159dc77",
+      "expectedOptionsHash": "4fe7d08a76e2bf388c8ba97990c8db233e31c9234d06b18b8f128354ba01da61",
+      "expectedPrimaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+      "destination": [
+        "Basic Numeracy",
+        "Number system",
+        "Place value and digit constraints"
+      ],
+      "rationale": "The item counts possible ordered digit pairs, and column subtraction imposes the decisive constraints. The closest common family is place value and digit constraints."
+    },
+    "cse-2025-csat-45": {
+      "expectedSourceTextHash": "528adf8c3816ca17dd08dc0fd348fff9677f03d0c289515292b0a9932bcc7f34",
+      "expectedOptionsHash": "dbec21225670ca95ab79c4668dcbad285499ed6534472dbb94f7fddb773efd75",
+      "expectedPrimaryId": "subtopic:csat:basic-numeracy:applied-arithmetic:time-and-work",
+      "destination": [
+        "Basic Numeracy",
+        "Applied arithmetic",
+        "Pipes and cisterns"
+      ],
+      "rationale": "The work-rate parent is conceptually sound. The PDF separately lists Pipes and cisterns and the live tree rolls these questions into Time and work."
+    },
+    "cse-2025-csat-63": {
+      "expectedSourceTextHash": "c6d1ac77c79ce7a0102a6e4a31d8b66356bacbed83365ca0f1db4720f86a8da0",
+      "expectedOptionsHash": "f6da594a5a17b7eaaf888cd2db4d262b7e6ab78dfc64d3f01313353682485634",
+      "expectedPrimaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:conclusions",
+      "destination": [
+        "Comprehension and Communication",
+        "Reading comprehension",
+        "Paraphrasing and meaning in context"
+      ],
+      "rationale": "The question asks for the best explanation of a metaphor in a single sentence. The PDF names paraphrasing and meaning in context on p. 14. It derives no separate conclusion."
+    },
+    "cse-2024-csat-25": {
+      "expectedSourceTextHash": "87298ba380ea46529ab95f308b3996eb4bfef7d7899cd183e85ba24f1fc000b7",
+      "expectedOptionsHash": "af229fedf86d840edb4e12ec6b096b887fd5e75c31fa2c1a4c7d59f85f3ef2ac",
+      "expectedPrimaryId": "subtopic:csat:basic-numeracy:commercial-arithmetic:ratio-and-proportion",
+      "destination": [
+        "Basic Numeracy",
+        "Commercial arithmetic",
+        "Partnership"
+      ],
+      "rationale": "The profit-share relationship depends on capital times duration. Page 16 lists Partnership separately; the ratio leaf is valid but broader than the specific skill."
+    },
+    "cse-2024-csat-28": {
+      "expectedSourceTextHash": "dcb97c78c4bbfbe04d5aa760d0b710d9f04f831870a6029334586c9ea6c24109",
+      "expectedOptionsHash": "fcab4c5ccbe2d15065773ee4c29c42bc2fc71061b48602199c0c452dd93961b9",
+      "expectedPrimaryId": "subtopic:csat:basic-numeracy:commercial-arithmetic:percentages",
+      "destination": [
+        "Logical Reasoning and Analytical Ability",
+        "Analytical reasoning",
+        "Sets and Venn diagrams"
+      ],
+      "rationale": "The deciding operation is inclusion–exclusion over overlapping pass and fail groups. Percentages are the representation of set sizes. The PDF allows Venn diagram problems in both reasoning and numeracy."
+    },
+    "cse-2024-csat-45": {
+      "expectedSourceTextHash": "0c115f85b24c623660593bd4d39a0f1095a696b0279dc92a8b099a6c2b3d7332",
+      "expectedOptionsHash": "3d79c993048007b6dd0ec0d1d378fdfeff68ffb7882a95b10005c7a2b06c7b16",
+      "expectedPrimaryId": "subtopic:csat:basic-numeracy:number-system:integers-and-fractions",
+      "destination": [
+        "Basic Numeracy",
+        "Number system",
+        "Counting and arrangements"
+      ],
+      "rationale": "The question counts occurrences of a digit by place across a range. It matches 2026 CSAT Q49, already filed in Counting and arrangements."
+    },
+    "cse-2024-csat-48": {
+      "expectedSourceTextHash": "1e6b28045c3a392f08f6f08d1b1eeb2673efc5a3c2474eeacf4b724d557ad0f2",
+      "expectedOptionsHash": "d821115395b1594b19e1c10f40aac93ab9a7e092d9ce6e035d97e02b73509d51",
+      "expectedPrimaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+      "destination": [
+        "Basic Numeracy",
+        "Number system",
+        "Place value and digit constraints"
+      ],
+      "rationale": "The task finds one digit from the carry in a column addition. It does not count the number of arrangements. Group with 2023 CSAT Q76."
+    },
+    "cse-2024-csat-75": {
+      "expectedSourceTextHash": "73a86a7e1d1bd45a8d4d0681903af2695bb050f7418be0c0aa1ab7b757d452d6",
+      "expectedOptionsHash": "39e8d5bdc269ddafed6a9ac704c9b42402ef0412c4a3f5db1551cb7f523e6eab",
+      "expectedPrimaryId": "subtopic:csat:general-mental-ability:mental-ability:logical-and-numerical-patterns",
+      "destination": [
+        "General Mental Ability",
+        "Mental ability",
+        "Mathematical operations"
+      ],
+      "rationale": "The PDF explicitly lists mathematical operations. The stem supplies the operator substitutions. It tests evaluating the resulting expression rather than finding a pattern."
+    },
+    "cse-2024-csat-80": {
+      "expectedSourceTextHash": "b2df62cfde72672164cfbd9f3944a069755fbd188295ab9ca479ce2af624bd3e",
+      "expectedOptionsHash": "079c37df774404db38c2f0fca8b0438a2d514d1db61424dbeb09492269657fd6",
+      "expectedPrimaryId": "subtopic:csat:general-mental-ability:mental-ability:coding-and-classification",
+      "destination": [
+        "Basic Numeracy",
+        "Expressions and equations",
+        "Simultaneous equations and inequalities"
+      ],
+      "rationale": "The letters denote unknown numeric values drawn from a given set. The linear constraints do the work. No encoding pattern or classification needs to be discovered."
+    },
+    "cse-2023-csat-9": {
+      "expectedSourceTextHash": "abb06ad5756e9979f214fa6d4528daef6f04fb62d4c8077b7565f0275a16dfb0",
+      "expectedOptionsHash": "d12cacbf66377987a17fe329904f4eb63e690a29a50782b04e200a939fd47d9a",
+      "expectedPrimaryId": "subtopic:csat:basic-numeracy:number-system:integers-and-fractions",
+      "destination": [
+        "Basic Numeracy",
+        "Number system",
+        "Place value and digit constraints"
+      ],
+      "rationale": "The repeated carry into the hundreds and thousands governs the sum of the six digits."
+    },
+    "cse-2023-csat-24": {
+      "expectedSourceTextHash": "4841aae5440b870b9cd41138f6b24a3889cbdabf4f7ee22e80c7bbb1c9619ee0",
+      "expectedOptionsHash": "3fa89fbc30fd625e67297ab9e043c5db234bf8d2e7c502c24973de776be39165",
+      "expectedPrimaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:sequences-and-patterns",
+      "destination": [
+        "General Mental Ability",
+        "Mental ability",
+        "Mathematical operations"
+      ],
+      "rationale": "Three expressions define one unknown operation on triples. The task infers that operation and applies it to a fresh triple. It does not extend a sequence of terms. The PDF explicitly lists mathematical operations on p. 16."
+    },
+    "cse-2023-csat-69": {
+      "expectedSourceTextHash": "ffa4b039dcea64e678239d5fb6536dbf31e0f4c14f3a2f6d9b297676be46c731",
+      "expectedOptionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+      "expectedPrimaryId": "subtopic:csat:basic-numeracy:number-system:integers-and-fractions",
+      "destination": [
+        "Basic Numeracy",
+        "Number system",
+        "Counting and arrangements"
+      ],
+      "rationale": "Both statements minimise the number of denominations needed, with a choice of using the two sides of a scale. The existing Counting and arrangements leaf is closer than Integers and fractions, consistent with 2026 CSAT Q22 and Q23."
+    },
+    "cse-2023-csat-76": {
+      "expectedSourceTextHash": "1ff5a1445bbfde00c48551da356143b8def3b2920df9f550d11feddc3a5ce72e",
+      "expectedOptionsHash": "2e7a9994d94d10b3fbb6e164e329b4975db18506605f0cc1583727823d66232a",
+      "expectedPrimaryId": "subtopic:csat:basic-numeracy:number-system:integers-and-fractions",
+      "destination": [
+        "Basic Numeracy",
+        "Number system",
+        "Place value and digit constraints"
+      ],
+      "rationale": "Column arithmetic and distinct-digit conditions are central. Group this with 2024 CSAT Q48 and 2025 CSAT Q29 under a common place-value leaf."
+    },
+    "cse-2023-csat-80": {
+      "expectedSourceTextHash": "62b4de93eb13418b3268b04d8aa8c4fd95384ff351aaa28f09c1e4c6cc82b2d8",
+      "expectedOptionsHash": "83e4db05a2b2f7e4f6083d708f4b30d6911f77737e6fdceb19bc41ed0fd597f7",
+      "expectedPrimaryId": "subtopic:csat:general-mental-ability:mental-ability:coding-and-classification",
+      "destination": [
+        "Logical Reasoning and Analytical Ability",
+        "Analytical reasoning",
+        "Ranking and order"
+      ],
+      "rationale": "The rule is given directly as reverse alphabetical ordering. It does not involve discovering a code. Treat under logical ordering or a specific ordering child if similar items recur."
+    },
+    "cse-2022-csat-26": {
+      "expectedSourceTextHash": "379885d3d35a6b66f620572c9a5693c7eb23f25d2f4e0982ea587f93ce9e9dfb",
+      "expectedOptionsHash": "fcd8fdf61889381779142f26b4a2b8277b31458e79d475f39495bf72fceecd24",
+      "expectedPrimaryId": "subtopic:csat:basic-numeracy:measurement:units-and-conversions",
+      "destination": [
+        "Basic Numeracy",
+        "Measurement",
+        "Lengths and volumes"
+      ],
+      "rationale": "The decisive step is counting the equal gaps between plants along a length. Converting kilometres to metres is a supporting arithmetic step. The existing length leaf is a more useful primary."
+    },
+    "cse-2022-csat-66": {
+      "expectedSourceTextHash": "e90e7944bdce72ee22dbdd4ff1720ddb283ad12ede6a58bcddf66ec96ff8365c",
+      "expectedOptionsHash": "0e8f60fce7d69fa1eb419222de6fd585ce99a25b773cea847b2616e8d893c0e4",
+      "expectedPrimaryId": "subtopic:csat:basic-numeracy:number-system:divisibility",
+      "destination": [
+        "Basic Numeracy",
+        "Number system",
+        "Place value and digit constraints"
+      ],
+      "rationale": "Integer factor pairs are a valid primary approach. If the suite uses a distinct place-value and digit-constraint leaf, review this item alongside 2023 CSAT Q76 and 2024 CSAT Q48."
+    },
+    "cse-2021-csat-17": {
+      "expectedSourceTextHash": "9308d1579508354b7e3a3caf57152e56c5c96a85581ce6569aa55902ecfa052c",
+      "expectedOptionsHash": "bd9dd24acb7d780a692078427f45b9ee49fc5b28e3480ebd2927734fd1cbf825",
+      "expectedPrimaryId": "subtopic:csat:general-mental-ability:mental-ability:cubes-and-spatial-reasoning",
+      "destination": [
+        "General Mental Ability",
+        "Mental ability",
+        "Mirror and water images"
+      ],
+      "rationale": "The reflected capital letters test the distinct mirror images bullet on page 16."
+    },
+    "cse-2021-csat-35": {
+      "expectedSourceTextHash": "2b3ef2701811e4e7f240b451c8f3fd7f013d84468f8fa76da35f23370c5d8e9a",
+      "expectedOptionsHash": "333aa06dc482e5e99caedd67f85ed19548b8f1f81853a02131a04ec0fb8d6e57",
+      "expectedPrimaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:deductive-reasoning:statements-and-conclusions",
+      "destination": [
+        "Logical Reasoning and Analytical Ability",
+        "Analytical reasoning",
+        "Sets and Venn diagrams"
+      ],
+      "rationale": "The question asks for the minimum possible overlap of described groups. The form of its conclusions is secondary."
+    },
+    "cse-2021-csat-46": {
+      "expectedSourceTextHash": "8ad122ab62237fd6771e3644c2263f5f9d510a142f05de076f6cdf3c707e9a98",
+      "expectedOptionsHash": "1641e061aafc4a94659da47b62fc3dc5eca9b6aad5a6b94061cd8bed52a899db",
+      "expectedPrimaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:deductive-reasoning:statements-and-conclusions",
+      "destination": [
+        "Logical Reasoning and Analytical Ability",
+        "Analytical reasoning",
+        "Sets and Venn diagrams"
+      ],
+      "rationale": "Minimum intersection between two subsets of a fixed population determines the answer."
+    },
+    "cse-2021-csat-59": {
+      "expectedSourceTextHash": "81545534e1581bbfc14a178dd19db5f7b15c45ab0ac1eaeaad4a60192b98a439",
+      "expectedOptionsHash": "ef29355d1987b372ef22510b686779c99d0a0330db277327da50636dad0047a5",
+      "expectedPrimaryId": "subtopic:csat:basic-numeracy:number-system:integers-and-fractions",
+      "destination": [
+        "Basic Numeracy",
+        "Number system",
+        "Place value and digit constraints"
+      ],
+      "rationale": "The units position restricts the digit P before the mean is found. Its main family is column arithmetic with unknown digits."
+    },
+    "cse-2021-csat-60": {
+      "expectedSourceTextHash": "32a5531b0b9f5c304f29a2fddf1a6a37c021b3681a7d16a57e620783a5dc9bd3",
+      "expectedOptionsHash": "1b6ab9b653bb87da3820db21afca8c1ce1fe9b02f379f61272a4636317774566",
+      "expectedPrimaryId": "subtopic:csat:basic-numeracy:number-system:integers-and-fractions",
+      "destination": [
+        "Basic Numeracy",
+        "Number system",
+        "Place value and digit constraints"
+      ],
+      "rationale": "The same unknown digit appears twice in a multiplication output. The units and carry constraints isolate the result."
+    },
+    "cse-2020-csat-16": {
+      "expectedSourceTextHash": "366131f0e45ffbc5721cb9b430f80c4a8ea2dcc8c11b6f71dd84a6bdfe3631cb",
+      "expectedOptionsHash": "8bd90d3e4bd3614fbb7484b2e7dc20f4d9affd2164763f42f8cf7c8df6cebfc6",
+      "expectedPrimaryId": "subtopic:csat:basic-numeracy:number-system:integers-and-fractions",
+      "destination": [
+        "Basic Numeracy",
+        "Number system",
+        "Place value and digit constraints"
+      ],
+      "rationale": "Column addition and digit constraints determine the result. Keep simple place-value problems distinct from letter coding."
+    },
+    "cse-2020-csat-35": {
+      "expectedSourceTextHash": "0951bba9b225114f9b3ad677780e04974821fd6fdd5b17f396248f1eb2200cf1",
+      "expectedOptionsHash": "607e3a495b8760044902afcdc8d453ee4c8cf158e35f3096d642ea9367adc60c",
+      "expectedPrimaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:arrangements-and-puzzles",
+      "destination": [
+        "Logical Reasoning and Analytical Ability",
+        "Analytical reasoning",
+        "Ranking and order"
+      ],
+      "rationale": "The PDF names ranking and order on p. 15. The question uses positions relative to both ends of a single row."
+    },
+    "cse-2020-csat-73": {
+      "expectedSourceTextHash": "ce9334fd49ff70a173676ca28004920373e3908ec56a295ba714270f8f51f196",
+      "expectedOptionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+      "expectedPrimaryId": "subtopic:csat:general-mental-ability:mental-ability:cubes-and-spatial-reasoning",
+      "destination": [
+        "General Mental Ability",
+        "Mental ability",
+        "Spatial reasoning"
+      ],
+      "rationale": "The question tests relative placements of a square and a circle. The PDF lists spatial reasoning separately from cubes and dice."
+    },
+    "cse-2020-csat-74": {
+      "expectedSourceTextHash": "0de253ab811aac0b26b8813f076a1f638d3bb8374c62d025e221aa0fc06e4737",
+      "expectedOptionsHash": "4570389d9b15dc5d71040fd50867f6ff4bbaef366172e861516aae758fbd1564",
+      "expectedPrimaryId": "subtopic:csat:basic-numeracy:applied-arithmetic:speed-time-and-distance",
+      "destination": [
+        "Basic Numeracy",
+        "Applied arithmetic",
+        "Boats and streams"
+      ],
+      "rationale": "P. 16 distinguishes Boats and streams from general Time and distance."
+    },
+    "cse-2020-csat-80": {
+      "expectedSourceTextHash": "684f621b67dfc1cc62bdf8df20e755985f8df6fa72b8666ff66fa8c67bb87df5",
+      "expectedOptionsHash": "d12cacbf66377987a17fe329904f4eb63e690a29a50782b04e200a939fd47d9a",
+      "expectedPrimaryId": "subtopic:csat:basic-numeracy:number-system:integers-and-fractions",
+      "destination": [
+        "Basic Numeracy",
+        "Measurement",
+        "Measurement and rates"
+      ],
+      "rationale": "The decisive step is computing net distance per jump and handling the final escape before another slide. Integers and fractions does not describe that skill."
+    },
+    "cse-2019-csat-20": {
+      "expectedSourceTextHash": "d3cd7d2389b20b45f42c64447d91588351a393f7afd6cf85ad68b189566158f8",
+      "expectedOptionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+      "expectedPrimaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:deductive-reasoning:statements-and-conclusions",
+      "destination": [
+        "Logical Reasoning and Analytical Ability",
+        "Analytical reasoning",
+        "Sets and Venn diagrams"
+      ],
+      "rationale": "Both claims require upper or lower bounds on intersections of sets."
+    },
+    "cse-2019-csat-31": {
+      "expectedSourceTextHash": "a6c995ecb14f5992e74ccb719d1f69558679445cc33b24290e4a8cbc399df59e",
+      "expectedOptionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+      "expectedPrimaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:deductive-reasoning:statements-and-conclusions",
+      "destination": [
+        "Logical Reasoning and Analytical Ability",
+        "Analytical reasoning",
+        "Sets and Venn diagrams"
+      ],
+      "rationale": "The overlap and shopping-only group are found by inclusion–exclusion with a known complement."
+    },
+    "cse-2019-csat-39": {
+      "expectedSourceTextHash": "7054d0385b71d24847cf86ba8b952bf4bf0749d62638602f8b6fe8cc7bf34a12",
+      "expectedOptionsHash": "cb3c179f7e7c9cef133e71578e373c900a617267706a8a53a1d86a49a9b96c2e",
+      "expectedPrimaryId": "subtopic:csat:basic-numeracy:commercial-arithmetic:profit-and-loss",
+      "destination": [
+        "Basic Numeracy",
+        "Commercial arithmetic",
+        "Discount"
+      ],
+      "rationale": "The PDF distinguishes Discount and Profit and loss on p. 16. No seller margin is tested."
+    },
+    "cse-2019-csat-52": {
+      "expectedSourceTextHash": "d92c059935f62a946c051bfad7c68d5f5cc28afca6112118504f91643a3214f4",
+      "expectedOptionsHash": "ab53cf0461ff167a86ef64ffdc6d4aee7193ed917430077d10267489da3c630f",
+      "expectedPrimaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:deductive-reasoning:statements-and-conclusions",
+      "destination": [
+        "Logical Reasoning and Analytical Ability",
+        "Analytical reasoning",
+        "Sets and Venn diagrams"
+      ],
+      "rationale": "The task is counting the symmetric difference from two sets and their complement."
+    },
+    "cse-2019-csat-74": {
+      "expectedSourceTextHash": "7d8761161d0d7485c6b8f2998ba077d4dc1de64b2f3997ae4f947d2aad75df47",
+      "expectedOptionsHash": "a8572bee97450a9a68790789d99d870e572c2c214f2d0f1afbbd4f644274d23a",
+      "expectedPrimaryId": "subtopic:csat:general-mental-ability:mental-ability:coding-and-classification",
+      "destination": [
+        "General Mental Ability",
+        "Mental ability",
+        "Mathematical operations"
+      ],
+      "rationale": "The inserted characters are operators. The task is to substitute and evaluate the arithmetic expression."
+    },
+    "cse-2019-csat-76": {
+      "expectedSourceTextHash": "77a1546574e2756f3b4a24d13bbcaa0e92f2b944f3414c596760a48f875a8d27",
+      "expectedOptionsHash": "9b778fc82c094beb67d671fc7d6c4b85efe5c4edd5ea26add6b9f0142a1044bd",
+      "expectedPrimaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:arrangements-and-puzzles",
+      "destination": [
+        "Logical Reasoning and Analytical Ability",
+        "Analytical reasoning",
+        "Ranking and order"
+      ],
+      "rationale": "The shared set Q76–78 asks numerical rank questions under fixed comparison constraints."
+    },
+    "cse-2019-csat-77": {
+      "expectedSourceTextHash": "cb54a1c4cc1fa4e2ce7515bff62e37b7ca5d6a3bcdef346bed1382976e046bb3",
+      "expectedOptionsHash": "780310f765543cb57b80da748c809afd86a2ab27680629de8d289f9c7141f8d0",
+      "expectedPrimaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:arrangements-and-puzzles",
+      "destination": [
+        "Logical Reasoning and Analytical Ability",
+        "Analytical reasoning",
+        "Ranking and order"
+      ],
+      "rationale": "The shared set tests ranking cases with a specified last-place student."
+    },
+    "cse-2019-csat-78": {
+      "expectedSourceTextHash": "eb21061b8d7e8e9cce20f31f409f99b92f1ea91f8e9137dd466e63198eeef5b0",
+      "expectedOptionsHash": "d07c94dfd8c0fa6039c51cbdf60af8fb04e57a9812da3a0fca3f4a85f8d4fc04",
+      "expectedPrimaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:arrangements-and-puzzles",
+      "destination": [
+        "Logical Reasoning and Analytical Ability",
+        "Analytical reasoning",
+        "Ranking and order"
+      ],
+      "rationale": "The fixed third-place rank constrains the ordering to test."
+    },
+    "cse-2018-csat-2": {
+      "expectedSourceTextHash": "3fabc2f48024687e585e72bbb481e7f5bc80601cf26e4d3c85ef8a6a531ec4ca",
+      "expectedOptionsHash": "73b9a8f744837ccb7795bf7c9b975fee882a9a0fbf43371dadc435c80df97f1a",
+      "expectedPrimaryId": "subtopic:csat:basic-numeracy:number-system:integers-and-fractions",
+      "destination": [
+        "Basic Numeracy",
+        "Number system",
+        "Place value and digit constraints"
+      ],
+      "rationale": "A single repeated digit affects the units and tens columns."
+    },
+    "cse-2018-csat-34": {
+      "expectedSourceTextHash": "dbcfbe6ee4608b1adabd106f2869a0fb7a2079516aa0a50008ae6fe497edfa45",
+      "expectedOptionsHash": "8bd90d3e4bd3614fbb7484b2e7dc20f4d9affd2164763f42f8cf7c8df6cebfc6",
+      "expectedPrimaryId": "subtopic:csat:basic-numeracy:number-system:integers-and-fractions",
+      "destination": [
+        "Basic Numeracy",
+        "Number system",
+        "Place value and digit constraints"
+      ],
+      "rationale": "The change caused by interchanging the hundreds and units digits is the decisive property."
+    },
+    "cse-2018-csat-38": {
+      "expectedSourceTextHash": "e7b4dafd0c80e74b3646db33b41b7c081f0f7718ad97ccce2257b238968772ad",
+      "expectedOptionsHash": "dcfc801e7aa128624832990a3f1337843dffc47769c3808222714388c6798304",
+      "expectedPrimaryId": "subtopic:csat:basic-numeracy:expressions-and-equations:simultaneous-equations-and-inequalities",
+      "destination": [
+        "Basic Numeracy",
+        "Expressions and equations",
+        "Algebraic expressions and simplification"
+      ],
+      "rationale": "The question expands products and combines terms. There is no system of equations or inequalities to solve."
+    },
+    "cse-2018-csat-66": {
+      "expectedSourceTextHash": "86ff9d162cbd95b4262c1c82083e14cfff09da0c107947935a9f0c9da35a0bc5",
+      "expectedOptionsHash": "308c07ad24b96a03f4e035ad0f7cae986c8d601602cb76002d5dd01b220ba341",
+      "expectedPrimaryId": "subtopic:csat:general-mental-ability:mental-ability:cubes-and-spatial-reasoning",
+      "destination": [
+        "General Mental Ability",
+        "Mental ability",
+        "Figure series and pattern recognition"
+      ],
+      "rationale": "The missing cell is determined by a figure pattern. No three-dimensional cube is involved."
+    },
+    "cse-2018-csat-70": {
+      "expectedSourceTextHash": "9320163a1cde7f9954d29720fec6888a2ce7023ff28990a6816a6fbc69346233",
+      "expectedOptionsHash": "ff8bf4b5e9480f09f570b008561f3a3657620fca4974c7369f815ae8b4eb166c",
+      "expectedPrimaryId": "subtopic:csat:general-mental-ability:mental-ability:cubes-and-spatial-reasoning",
+      "destination": [
+        "General Mental Ability",
+        "Mental ability",
+        "Figure series and pattern recognition"
+      ],
+      "rationale": "The stem explicitly asks for the next figure in a regularly changing series."
+    },
+    "cse-2017-csat-16": {
+      "expectedSourceTextHash": "fee92d3d707ac08de44c79a61e08f7cb68b458c62af39ff5b1f7951150b9344d",
+      "expectedOptionsHash": "16145c9663993879e05ada1269b6e2294c2f11e02b6671f9df8f5df522502bc1",
+      "expectedPrimaryId": "subtopic:csat:general-mental-ability:mental-ability:logical-and-numerical-patterns",
+      "destination": [
+        "Basic Numeracy",
+        "Measurement",
+        "Measurement and rates"
+      ],
+      "rationale": "The arithmetic is a fixed net climb per attempt plus an uninterrupted final climb, the same structure as 2020 CSAT Q80."
+    },
+    "cse-2017-csat-18": {
+      "expectedSourceTextHash": "17003d7270c289cc3e2722fb6b789e2fb3ededb88730ee45737649c7f029a546",
+      "expectedOptionsHash": "ae48a66a62b77ba0590d7452c537c8c5ca3fbddd9920a146ce408045b7c5b3fa",
+      "expectedPrimaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:arrangements-and-puzzles",
+      "destination": [
+        "Logical Reasoning and Analytical Ability",
+        "Analytical reasoning",
+        "Ranking and order"
+      ],
+      "rationale": "The result comes from converting a rank from one end of an ordered list to the other."
+    },
+    "cse-2017-csat-73": {
+      "expectedSourceTextHash": "22660cceea0d42352b3210735b40c34129861d5be5e848f8d115264a9411151c",
+      "expectedOptionsHash": "baa8edcbd7a45158c3ba70fcbd6f0acbc63f880898cbd31dd05bb955f3c5e5b8",
+      "expectedPrimaryId": "subtopic:csat:basic-numeracy:number-system:integers-and-fractions",
+      "destination": [
+        "Basic Numeracy",
+        "Number system",
+        "Place value and digit constraints"
+      ],
+      "rationale": "The problem maximises the remainder of a division of reversed two-digit numbers."
+    },
+    "cse-2017-csat-75": {
+      "expectedSourceTextHash": "838327c97ac859519e8731f5ced4d2ef693fa1d619044bc14146360c09741642",
+      "expectedOptionsHash": "bb7777c5c1d53152f5c6a80dadad34beb6d2b89291d7e485335e48e49f8acab8",
+      "expectedPrimaryId": "subtopic:csat:general-mental-ability:mental-ability:cubes-and-spatial-reasoning",
+      "destination": [
+        "General Mental Ability",
+        "Mental ability",
+        "Spatial reasoning"
+      ],
+      "rationale": "The model uses three mutually perpendicular distances and a slant distance. There is no cube manipulation."
+    },
+    "cse-2017-csat-79": {
+      "expectedSourceTextHash": "88e2ae7008cd6529030e7e83a1f2f5e5a3f154e8ec4259dc51a1e964c310d2a8",
+      "expectedOptionsHash": "e9a11e99caed431c3806b5eb0f4ad0fe61b049ee69bb5fab016436898272e584",
+      "expectedPrimaryId": "subtopic:csat:basic-numeracy:number-system:integers-and-fractions",
+      "destination": [
+        "Basic Numeracy",
+        "Number system",
+        "Place value and digit constraints"
+      ],
+      "rationale": "The digit-reversal constraint gives a fixed difference between the place-value digits."
+    },
+    "cse-2016-csat-10": {
+      "expectedSourceTextHash": "f5284ce1123d4c4ed7c49230a63828741dbe63f1c49f49414acd0f76a556d5b9",
+      "expectedOptionsHash": "aa3d12d1aac95fc8815770a1d61438be641776afc3574b2b3baf3897e9abfbd8",
+      "expectedPrimaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:deductive-reasoning:statements-and-conclusions",
+      "destination": [
+        "Logical Reasoning and Analytical Ability",
+        "Deductive reasoning",
+        "Logical connectives"
+      ],
+      "rationale": "The task is falsifying an either–or statement, directly named among the connectives on p. 15."
+    },
+    "cse-2016-csat-13": {
+      "expectedSourceTextHash": "b66b31a3b2b249e6772de959e3b325a31b188194201fb9c18ab02041a9a7f745",
+      "expectedOptionsHash": "7ad5fec350e5c09b9db44864eb40394575e1810fd3eed0bc183324e101fbcc4a",
+      "expectedPrimaryId": "subtopic:csat:basic-numeracy:number-system:divisibility",
+      "destination": [
+        "Basic Numeracy",
+        "Number system",
+        "HCF and LCM"
+      ],
+      "rationale": "The question uses periodic meeting schedules and their common multiples. The site already has a dedicated HCF and LCM leaf."
+    },
+    "cse-2016-csat-49": {
+      "expectedSourceTextHash": "331e9f64b1133e09716f9a3fbc5f9b2196ad6bd30712b34533dedb6005f42935",
+      "expectedOptionsHash": "7c674e1e5b70d1a5ee9fd2712b67fefc92eb7bfc274cc253f4fbceee36873468",
+      "expectedPrimaryId": "subtopic:csat:basic-numeracy:measurement:lengths-and-volumes",
+      "destination": [
+        "Logical Reasoning and Analytical Ability",
+        "Analytical reasoning",
+        "Directions and relations"
+      ],
+      "rationale": "Northeast and northwest determine the right angle. This is consistent with 2016 CSAT Q58 and the PDF p. 15 direction sense bullet."
+    },
+    "cse-2016-csat-53": {
+      "expectedSourceTextHash": "cd6b873727a4f002bbda1cb93cd459bb05b0a3bbda14ecbed04fede209268ade",
+      "expectedOptionsHash": "8a2aa988bb72f0ee9a1dbeda65db24079f77f4475f01e1ed3ad2472bce7f057a",
+      "expectedPrimaryId": "subtopic:csat:general-mental-ability:mental-ability:logical-and-numerical-patterns",
+      "destination": [
+        "Logical Reasoning and Analytical Ability",
+        "Analytical reasoning",
+        "Ranking and order"
+      ],
+      "rationale": "The middle step has four positions on each side. No repeating number pattern is supplied."
+    },
+    "cse-2016-csat-74": {
+      "expectedSourceTextHash": "3ab1a2b5b30c6397209ccc6bcab85c4fbbac1e1cf8c3417d5110ce5625ca2507",
+      "expectedOptionsHash": "683138c68064dcffdbc6b538c9e009c15b98a4a3b365c7c0a62b86a33c65f6cf",
+      "expectedPrimaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:arrangements-and-puzzles",
+      "destination": [
+        "Logical Reasoning and Analytical Ability",
+        "Analytical reasoning",
+        "Ranking and order"
+      ],
+      "rationale": "This is a subgroup-rank problem, parallel to the ordered row and merit-list questions in other papers."
+    },
+    "cse-2016-csat-78": {
+      "expectedSourceTextHash": "981ac5452a3df8e69f563b463038bfc060206f81132a0c4d44b304745bdd49b5",
+      "expectedOptionsHash": "8637332301710072bd5df54f0dc589865a3e7bcc739271c29801d1e88b8abdf3",
+      "expectedPrimaryId": "subtopic:csat:general-mental-ability:mental-ability:logical-and-numerical-patterns",
+      "destination": [
+        "Basic Numeracy",
+        "Measurement",
+        "Measurement and rates"
+      ],
+      "rationale": "The regular spacing is given rather than inferred. Adding the distances of the trips is the entire computation."
+    },
+    "cse-2015-csat-11": {
+      "expectedSourceTextHash": "86ff9d162cbd95b4262c1c82083e14cfff09da0c107947935a9f0c9da35a0bc5",
+      "expectedOptionsHash": "635a430b502adedd60170df50ca8b5698ebc6a6af7caccd0f35ea1a92df6a3f1",
+      "expectedPrimaryId": "subtopic:csat:general-mental-ability:mental-ability:cubes-and-spatial-reasoning",
+      "destination": [
+        "General Mental Ability",
+        "Mental ability",
+        "Figure series and pattern recognition"
+      ],
+      "rationale": "The task extends a visual pattern. There is no cube or three-dimensional structure."
+    },
+    "cse-2015-csat-14": {
+      "expectedSourceTextHash": "11454684f6e2f024425d622758cbdd63a422887321fd1f67273365c4008c660c",
+      "expectedOptionsHash": "635a430b502adedd60170df50ca8b5698ebc6a6af7caccd0f35ea1a92df6a3f1",
+      "expectedPrimaryId": "subtopic:csat:general-mental-ability:mental-ability:cubes-and-spatial-reasoning",
+      "destination": [
+        "General Mental Ability",
+        "Mental ability",
+        "Spatial reasoning"
+      ],
+      "rationale": "The item compares two-dimensional compositions of cardboard parts. No cubes or dice are involved."
+    },
+    "cse-2015-csat-19": {
+      "expectedSourceTextHash": "8c34611605f41bddc6572ce7c37d75d02745605b591372a48dd45cb369e5f120",
+      "expectedOptionsHash": "9df2ac5e02c5f0cc5e10db1d6ceaf51ce16f7c5c55ca93ea0e499b2a22dbfd24",
+      "expectedPrimaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:deductive-reasoning:statements-and-conclusions",
+      "destination": [
+        "Logical Reasoning and Analytical Ability",
+        "Deductive reasoning",
+        "Assumptions and arguments"
+      ],
+      "rationale": "The question identifies the unstated belief connecting Radha’s objection to Geeta’s claim, an explicit syllabus skill on p. 15."
+    },
+    "cse-2015-csat-20": {
+      "expectedSourceTextHash": "d6dc919bb16263eca5bb3fb6173c1b336a9e5e9dd7912df502bfd5beb256d594",
+      "expectedOptionsHash": "3e9244cf1a1032ea1b065252edffb7280813d2e0b63908c38e40b5485e25be29",
+      "expectedPrimaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:deductive-reasoning:statements-and-conclusions",
+      "destination": [
+        "Logical Reasoning and Analytical Ability",
+        "Deductive reasoning",
+        "Logical connectives"
+      ],
+      "rationale": "The conclusion comes from chaining two necessary conditions and taking the contrapositive."
+    },
+    "cse-2015-csat-29": {
+      "expectedSourceTextHash": "c935c2da2423e6e3b37ae51d3ae245498bfc375b4dfd4b49aabe23ad48e19acd",
+      "expectedOptionsHash": "de25be2d27d2ce0d12d2f5f8b3ff8b326a8ec983cdd91d6f33ac643fa472501f",
+      "expectedPrimaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:directions-and-relations",
+      "destination": [
+        "Logical Reasoning and Analytical Ability",
+        "Analytical reasoning",
+        "Ranking and order"
+      ],
+      "rationale": "The relative running speeds form a transitive ordering. No compass directions or family relation is given."
+    },
+    "cse-2015-csat-53": {
+      "expectedSourceTextHash": "d98c8b55f124efdc3755a2ee5cab252675a4ad073d8ae598c9f89f5aa57648b7",
+      "expectedOptionsHash": "1107d1545d780c7d36acf3a28d4fbf59513d8e146bb5bfacea8423d94b2d1f71",
+      "expectedPrimaryId": "subtopic:csat:basic-numeracy:applied-arithmetic:time-and-work",
+      "destination": [
+        "Basic Numeracy",
+        "Applied arithmetic",
+        "Pipes and cisterns"
+      ],
+      "rationale": "The published syllabus lists this separately from Time and work on p. 16. The tank filling rates are the entire problem."
+    },
+    "cse-2015-csat-57": {
+      "expectedSourceTextHash": "ce020ff8fe0d3b46ea2692ab17361f76b9aadf89195d8189357e0fa7bb8d09ef",
+      "expectedOptionsHash": "ecf0275e93bf242b8e7519b9a1f58d509a426620acb017eca943a543f82bddfc",
+      "expectedPrimaryId": "subtopic:csat:basic-numeracy:number-system:divisibility",
+      "destination": [
+        "Basic Numeracy",
+        "Number system",
+        "Place value and digit constraints"
+      ],
+      "rationale": "The repeated three-digit block determines its multiplier. The digit-position operation is more direct than divisibility."
+    },
+    "cse-2015-csat-60": {
+      "expectedSourceTextHash": "1e1ec536f72c51fe46f9a3359b9d681f648b783e0a1ce8b6b38745f2f0d81148",
+      "expectedOptionsHash": "bb3cad388032627bbbf8db980ca0e06d3162100826c4c659ffe28f6686f7ba49",
+      "expectedPrimaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:directions-and-relations",
+      "destination": [
+        "Logical Reasoning and Analytical Ability",
+        "Analytical reasoning",
+        "Ranking and order"
+      ],
+      "rationale": "The question orders three pairwise speed comparisons to find the slowest. No distance or direction is tested."
+    },
+    "cse-2015-csat-76": {
+      "expectedSourceTextHash": "906aa054721f18252c5674eecdcd16281ba2ecd0b653c2c8c60cef42dca0e520",
+      "expectedOptionsHash": "f5acd22f903ec7fc09e990681a6853a0547f9cc291f69e098de57e1a7b527b9d",
+      "expectedPrimaryId": "subtopic:csat:general-mental-ability:mental-ability:cubes-and-spatial-reasoning",
+      "destination": [
+        "General Mental Ability",
+        "Mental ability",
+        "Spatial reasoning"
+      ],
+      "rationale": "The constraints are parallel and perpendicular lines in a plane. The spatial parent is appropriate without the cube wording."
+    },
+    "cse-2014-csat-6": {
+      "expectedSourceTextHash": "e1c8b5390a2f97a64d07b578e0d436ff4a6d5c1f714facee38b44287fa9facf0",
+      "expectedOptionsHash": "2e7a9994d94d10b3fbb6e164e329b4975db18506605f0cc1583727823d66232a",
+      "expectedPrimaryId": "subtopic:csat:basic-numeracy:number-system:divisibility",
+      "destination": [
+        "Basic Numeracy",
+        "Number system",
+        "HCF and LCM"
+      ],
+      "rationale": "The common event interval is the least common multiple of five numbers."
+    },
+    "cse-2014-csat-8": {
+      "expectedSourceTextHash": "aa9b84466599ccdb44ab188961553d21e663c4564de6e7a5a907ca9b0f7f6e82",
+      "expectedOptionsHash": "a23afa8b50ab86b16a43c2143372d8a9750c5620d9af1fe3c151865ef724430a",
+      "expectedPrimaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:arrangements-and-puzzles",
+      "destination": [
+        "Logical Reasoning and Analytical Ability",
+        "Analytical reasoning",
+        "Ranking and order"
+      ],
+      "rationale": "All rules define relative positions on a single ordered ladder."
+    },
+    "cse-2014-csat-9": {
+      "expectedSourceTextHash": "b40cf24f40e2d634e696921b45d2b18c3a2fbd093c00935f1b76fa09ed1570a7",
+      "expectedOptionsHash": "4e7f251abcae5ab92d0b36f8b7c2a10f774beb6efbe68098865770393e49b1e5",
+      "expectedPrimaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:directions-and-relations",
+      "destination": [
+        "Logical Reasoning and Analytical Ability",
+        "Analytical reasoning",
+        "Ranking and order"
+      ],
+      "rationale": "This uses four height comparisons to find the middle-ranked person. No direction or kinship is involved."
+    },
+    "cse-2014-csat-38": {
+      "expectedSourceTextHash": "a291f20941feffe01b302c2371afdd72e9ba916e4a4cce252e1cf4f331ed7eeb",
+      "expectedOptionsHash": "5c9bf4d5361349efd8fc8f9418e21356a02436fc1a2fab2decc492e6a96d6741",
+      "expectedPrimaryId": "subtopic:csat:data-interpretation:interpreting-data:summary-statistics-and-distributions",
+      "destination": [
+        "Data Interpretation",
+        "Interpreting data",
+        "Tables"
+      ],
+      "rationale": "The tested exercise combines scores and maxima from a table to compare percentages. No distribution or summary statistic beyond the score calculation is given."
+    },
+    "cse-2014-csat-39": {
+      "expectedSourceTextHash": "92758416fc40128a9293f446ff668f63090dfeb51da1665457d5d15e79455562",
+      "expectedOptionsHash": "635a430b502adedd60170df50ca8b5698ebc6a6af7caccd0f35ea1a92df6a3f1",
+      "expectedPrimaryId": "subtopic:csat:general-mental-ability:mental-ability:cubes-and-spatial-reasoning",
+      "destination": [
+        "General Mental Ability",
+        "Mental ability",
+        "Embedded figures"
+      ],
+      "rationale": "The stem explicitly asks where an image is embedded. Embedded figures is a separate p. 16 skill."
+    },
+    "cse-2014-csat-40": {
+      "expectedSourceTextHash": "2e4a3763c5ef485c23f590d037c7be5ec30151043eca5d99fc9c6426a3b4fc18",
+      "expectedOptionsHash": "9a0ccf44b3be9980a7ab3512e551d76f20818aa95795ff181b00e0ead601b191",
+      "expectedPrimaryId": "subtopic:csat:general-mental-ability:mental-ability:cubes-and-spatial-reasoning",
+      "destination": [
+        "General Mental Ability",
+        "Mental ability",
+        "Figure series and pattern recognition"
+      ],
+      "rationale": "A two-dimensional arrow matrix needs a missing entry. Its pattern completion is the explicit skill."
+    },
+    "cse-2014-csat-41": {
+      "expectedSourceTextHash": "efc1ee35b436e491d6f6328a32d3e5741bc30862d8d517274cb4ec7d36615bc9",
+      "expectedOptionsHash": "4c9f370167db8a662f282f2b66b04c39aed6394e999641da5a4390d37c22118e",
+      "expectedPrimaryId": "subtopic:csat:data-interpretation:interpreting-data:summary-statistics-and-distributions",
+      "destination": [
+        "Data Interpretation",
+        "Interpreting data",
+        "Tables"
+      ],
+      "rationale": "The input is a population and income table. The tasks compare ratios and yearly increases directly from it."
+    },
+    "cse-2014-csat-43": {
+      "expectedSourceTextHash": "c16215530a1f0ac35e3214dddf90f71511231c5bab13ee124f54e13cdb94aebf",
+      "expectedOptionsHash": "635a430b502adedd60170df50ca8b5698ebc6a6af7caccd0f35ea1a92df6a3f1",
+      "expectedPrimaryId": "subtopic:csat:general-mental-ability:mental-ability:cubes-and-spatial-reasoning",
+      "destination": [
+        "General Mental Ability",
+        "Mental ability",
+        "Figure series and pattern recognition"
+      ],
+      "rationale": "The blank is filled by detecting the recurring rules across a figure matrix."
+    },
+    "cse-2014-csat-45": {
+      "expectedSourceTextHash": "8cfc57a69a06692daeb0ad1e9f7ebccaa89c26216eb2e90e07b554b3f5bebb22",
+      "expectedOptionsHash": "635a430b502adedd60170df50ca8b5698ebc6a6af7caccd0f35ea1a92df6a3f1",
+      "expectedPrimaryId": "subtopic:csat:general-mental-ability:mental-ability:cubes-and-spatial-reasoning",
+      "destination": [
+        "General Mental Ability",
+        "Mental ability",
+        "Figure series and pattern recognition"
+      ],
+      "rationale": "The stem asks for the fifth figure in a repeating visual sequence."
+    },
+    "cse-2014-csat-46": {
+      "expectedSourceTextHash": "d3754b6f887a3fdeaff240d3d46642c6dfa1d0518f6161d81f5c84b8ad04b1ea",
+      "expectedOptionsHash": "d5b5bfc9b41508f73c092bb6b3ddf714737b1c1afc39eed218babc00183db7a9",
+      "expectedPrimaryId": "subtopic:csat:basic-numeracy:number-system:divisibility",
+      "destination": [
+        "Basic Numeracy",
+        "Number system",
+        "HCF and LCM"
+      ],
+      "rationale": "This is the common recurrence of the three given intervals, as in 2016 CSAT Q13 and 2019 CSAT Q35."
+    },
+    "cse-2014-csat-67": {
+      "expectedSourceTextHash": "97c6e820df55224884c5b46b6fa7ab708ea5ff23d0ead6036316b91d344d2dab",
+      "expectedOptionsHash": "9f1214f890798ddaf883a046a719bb9e82209cd72ce819b650332c58375199a2",
+      "expectedPrimaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:arrangements-and-puzzles",
+      "destination": [
+        "Logical Reasoning and Analytical Ability",
+        "Analytical reasoning",
+        "Ranking and order"
+      ],
+      "rationale": "This uses positions from both ends of one row. The PDF names ranking and order explicitly."
+    },
+    "cse-2014-csat-68": {
+      "expectedSourceTextHash": "22cbe066d8ef33ded00a0c4e5d79809fe1335c2399ee278026591149efbbff38",
+      "expectedOptionsHash": "d23bf2523dc6ffea343acc30b928e58bbf635f3899b4f10ae8c49bc1e3d33fbd",
+      "expectedPrimaryId": "subtopic:csat:basic-numeracy:measurement:lengths-and-volumes",
+      "destination": [
+        "Logical Reasoning and Analytical Ability",
+        "Analytical reasoning",
+        "Directions and relations"
+      ],
+      "rationale": "The compass positions establish the triangle. This aligns with 2016 CSAT Q49 and Q58."
+    },
+    "cse-2013-csat-10": {
+      "expectedSourceTextHash": "f0a25d9d9e23fd1520eae00aa9571c4b732aa7248983f081e77f7294deccd9e4",
+      "expectedOptionsHash": "4e7f251abcae5ab92d0b36f8b7c2a10f774beb6efbe68098865770393e49b1e5",
+      "expectedPrimaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:arrangements-and-puzzles",
+      "destination": [
+        "Logical Reasoning and Analytical Ability",
+        "Analytical reasoning",
+        "Ranking and order"
+      ],
+      "rationale": "The task is ordering four constrained values to find the lowest one."
+    },
+    "cse-2013-csat-11": {
+      "expectedSourceTextHash": "be52bd27718cc33c180e4d36ad510779aa0d030ce70d2e120d473b48e339bfcc",
+      "expectedOptionsHash": "702fd4a4184358a3812ad4016d86e7562c87cd4871506697ec91c6344dc29a90",
+      "expectedPrimaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:directions-and-relations",
+      "destination": [
+        "Logical Reasoning and Analytical Ability",
+        "Analytical reasoning",
+        "Arrangements and puzzles"
+      ],
+      "rationale": "This uses permitted connections by transport mode. It does not require compass bearings or family relationships."
+    },
+    "cse-2013-csat-12": {
+      "expectedSourceTextHash": "73c3039e4829eebb3b891f77c348377d96237f05fb0e575e0ab0181017ac1217",
+      "expectedOptionsHash": "9162959742e9bad0f146389aec6048c9f0a7bb83bd504f4011b0852b6a1ae988",
+      "expectedPrimaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:directions-and-relations",
+      "destination": [
+        "Logical Reasoning and Analytical Ability",
+        "Analytical reasoning",
+        "Arrangements and puzzles"
+      ],
+      "rationale": "The shared route problem asks which node a circuit must revisit."
+    },
+    "cse-2013-csat-13": {
+      "expectedSourceTextHash": "de92f65cd9676a7585e3578730dd7736099c6fe6d33bfd89d291363433e65d5b",
+      "expectedOptionsHash": "a0ff498ce2cd31eaa5c633d3ea0b802aa4ab21574895f52b1b75d33916ab12e9",
+      "expectedPrimaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:directions-and-relations",
+      "destination": [
+        "Logical Reasoning and Analytical Ability",
+        "Analytical reasoning",
+        "Arrangements and puzzles"
+      ],
+      "rationale": "A named direct connection is inferred from the network."
+    },
+    "cse-2013-csat-14": {
+      "expectedSourceTextHash": "389b17a28c52ef9b626012865013684b5edc3f8ac6cd4b13bbe5d632e175ab22",
+      "expectedOptionsHash": "045148c1c261e5e99fae7830779a62c9850dbc9fbda05862443079e714e09294",
+      "expectedPrimaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:directions-and-relations",
+      "destination": [
+        "Logical Reasoning and Analytical Ability",
+        "Analytical reasoning",
+        "Arrangements and puzzles"
+      ],
+      "rationale": "The relevant information is which transport links are available between pairs."
+    },
+    "cse-2013-csat-34": {
+      "expectedSourceTextHash": "28e7ba504323a4c30814695d2699c70749f255b1d2ea800b819fc66c2d38b2b6",
+      "expectedOptionsHash": "8793b9e69d4fcaced3baee338239c4045ecdc9c5156ab2686d111c8d9a071982",
+      "expectedPrimaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:arrangements-and-puzzles",
+      "destination": [
+        "Logical Reasoning and Analytical Ability",
+        "Analytical reasoning",
+        "Ranking and order"
+      ],
+      "rationale": "It recomputes rank after the list grows, then counts from the other end."
+    },
+    "cse-2013-csat-44": {
+      "expectedSourceTextHash": "95d32f68f3b1481e3edbc670502726de848b6ddb1993e93bea21378c983e38f4",
+      "expectedOptionsHash": "635a430b502adedd60170df50ca8b5698ebc6a6af7caccd0f35ea1a92df6a3f1",
+      "expectedPrimaryId": "subtopic:csat:general-mental-ability:mental-ability:cubes-and-spatial-reasoning",
+      "destination": [
+        "General Mental Ability",
+        "Mental ability",
+        "Figure series and pattern recognition"
+      ],
+      "rationale": "The question extends the ordered movement of two symbols across figures."
+    },
+    "cse-2013-csat-45": {
+      "expectedSourceTextHash": "c95fd81154cc9edbc17849ad9a14a407f2898c014af6d31dd3d4a52e840c0a33",
+      "expectedOptionsHash": "635a430b502adedd60170df50ca8b5698ebc6a6af7caccd0f35ea1a92df6a3f1",
+      "expectedPrimaryId": "subtopic:csat:general-mental-ability:mental-ability:cubes-and-spatial-reasoning",
+      "destination": [
+        "General Mental Ability",
+        "Mental ability",
+        "Figure series and pattern recognition"
+      ],
+      "rationale": "The shared directions explicitly say to extend a sequence of two-dimensional figures."
+    },
+    "cse-2013-csat-46": {
+      "expectedSourceTextHash": "c95fd81154cc9edbc17849ad9a14a407f2898c014af6d31dd3d4a52e840c0a33",
+      "expectedOptionsHash": "635a430b502adedd60170df50ca8b5698ebc6a6af7caccd0f35ea1a92df6a3f1",
+      "expectedPrimaryId": "subtopic:csat:general-mental-ability:mental-ability:cubes-and-spatial-reasoning",
+      "destination": [
+        "General Mental Ability",
+        "Mental ability",
+        "Figure series and pattern recognition"
+      ],
+      "rationale": "The question extends the visual sequence under the same instructions as Q45."
+    },
+    "cse-2013-csat-52": {
+      "expectedSourceTextHash": "4cae166f826798a5494f90396edcab62fed0232ce3a48f0faa0b7c7f5b414820",
+      "expectedOptionsHash": "d59f5efe21a7ef7d0a4c67eb12f436c9a465ec757820bc89f0fffafcd7eedeec",
+      "expectedPrimaryId": "subtopic:csat:data-interpretation:interpreting-data:pie-charts",
+      "destination": [
+        "Data Interpretation",
+        "Interpreting data",
+        "Mixed graphs"
+      ],
+      "rationale": "Both the Physics total from the bar chart and the age share from the pie chart are required. Mixed graphs is explicitly listed on p. 17."
+    },
+    "cse-2013-csat-55": {
+      "expectedSourceTextHash": "a6e8a5a6361d4ccc7540cc55ffc6dc42b1eb3bd7766eff58ea08c5427e640ab8",
+      "expectedOptionsHash": "b5563ce953630512b855e0c6672ef5b1f38c4919acc4302ac862d30eaba4009f",
+      "expectedPrimaryId": "subtopic:csat:data-interpretation:interpreting-data:pie-charts",
+      "destination": [
+        "Data Interpretation",
+        "Interpreting data",
+        "Mixed graphs"
+      ],
+      "rationale": "The necessary inputs are the bar-chart total, the pie-chart share and the stated female percentage."
+    },
+    "cse-2013-csat-57": {
+      "expectedSourceTextHash": "47997677929019a77682d8b0d39b544d1f5fc29dbf38c2058b02a355e4611f9a",
+      "expectedOptionsHash": "635a430b502adedd60170df50ca8b5698ebc6a6af7caccd0f35ea1a92df6a3f1",
+      "expectedPrimaryId": "subtopic:csat:general-mental-ability:mental-ability:cubes-and-spatial-reasoning",
+      "destination": [
+        "General Mental Ability",
+        "Mental ability",
+        "Figure series and pattern recognition"
+      ],
+      "rationale": "The stem asks which figure comes seventh. No cube or three-dimensional view is involved."
+    }
+  }
+}

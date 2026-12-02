@@ -877,10 +877,10 @@
       "preparationScope": "csat",
       "subject": "CSAT",
       "topic": "Deductive reasoning",
-      "subtopic": "Statements and conclusions",
+      "subtopic": "Logical connectives",
       "taxonomyHead": "Logical Reasoning and Analytical Ability",
       "taxonomyChapter": "Deductive reasoning",
-      "taxonomySubtopic": "Statements and conclusions",
+      "taxonomySubtopic": "Logical connectives",
       "additionalPaths": [],
       "difficulty": "Moderate",
       "promptLines": [
@@ -929,7 +929,7 @@
           "D"
         ],
         "optionsReordered": false,
-        "classificationRationale": "The item asks the candidate to identify the situation that falsifies a stated either-or claim.",
+        "classificationRationale": "The task is falsifying an either–or statement, directly named among the connectives on p. 15.",
         "reviewedAt": "2026-12-02"
       }
     },
@@ -1088,10 +1088,10 @@
       "preparationScope": "csat",
       "subject": "CSAT",
       "topic": "Number system",
-      "subtopic": "Divisibility",
+      "subtopic": "HCF and LCM",
       "taxonomyHead": "Basic Numeracy",
       "taxonomyChapter": "Number system",
-      "taxonomySubtopic": "Divisibility",
+      "taxonomySubtopic": "HCF and LCM",
       "additionalPaths": [],
       "difficulty": "Moderate",
       "promptLines": [
@@ -1138,7 +1138,7 @@
           "D"
         ],
         "optionsReordered": false,
-        "classificationRationale": "The item asks the candidate to find when the club meeting intervals coincide using a common multiple.",
+        "classificationRationale": "The question uses periodic meeting schedules and their common multiples. The site already has a dedicated HCF and LCM leaf.",
         "reviewedAt": "2026-12-02"
       }
     },
@@ -3809,11 +3809,11 @@
       "sourceTextLocked": true,
       "preparationScope": "csat",
       "subject": "CSAT",
-      "topic": "Measurement",
-      "subtopic": "Lengths and volumes",
-      "taxonomyHead": "Basic Numeracy",
-      "taxonomyChapter": "Measurement",
-      "taxonomySubtopic": "Lengths and volumes",
+      "topic": "Analytical reasoning",
+      "subtopic": "Directions and relations",
+      "taxonomyHead": "Logical Reasoning and Analytical Ability",
+      "taxonomyChapter": "Analytical reasoning",
+      "taxonomySubtopic": "Directions and relations",
       "additionalPaths": [],
       "difficulty": "Moderate",
       "promptLines": [
@@ -3860,7 +3860,7 @@
           "B"
         ],
         "optionsReordered": false,
-        "classificationRationale": "The item asks the candidate to use the angle between two bearings to compute the straight-line distance.",
+        "classificationRationale": "Northeast and northwest determine the right angle. This is consistent with 2016 CSAT Q58 and the PDF p. 15 direction sense bullet.",
         "reviewedAt": "2026-12-02"
       }
     },
@@ -4077,11 +4077,11 @@
       "sourceTextLocked": true,
       "preparationScope": "csat",
       "subject": "CSAT",
-      "topic": "Mental ability",
-      "subtopic": "Logical and numerical patterns",
-      "taxonomyHead": "General Mental Ability",
-      "taxonomyChapter": "Mental ability",
-      "taxonomySubtopic": "Logical and numerical patterns",
+      "topic": "Analytical reasoning",
+      "subtopic": "Ranking and order",
+      "taxonomyHead": "Logical Reasoning and Analytical Ability",
+      "taxonomyChapter": "Analytical reasoning",
+      "taxonomySubtopic": "Ranking and order",
       "additionalPaths": [],
       "difficulty": "Moderate",
       "promptLines": [
@@ -4128,7 +4128,7 @@
           "B"
         ],
         "optionsReordered": false,
-        "classificationRationale": "The item asks the candidate to identify the number of steps from a symmetric middle position.",
+        "classificationRationale": "The middle step has four positions on each side. No repeating number pattern is supplied.",
         "reviewedAt": "2026-12-02"
       }
     },
@@ -5692,10 +5692,10 @@
       "preparationScope": "csat",
       "subject": "CSAT",
       "topic": "Analytical reasoning",
-      "subtopic": "Arrangements and puzzles",
+      "subtopic": "Ranking and order",
       "taxonomyHead": "Logical Reasoning and Analytical Ability",
       "taxonomyChapter": "Analytical reasoning",
-      "taxonomySubtopic": "Arrangements and puzzles",
+      "taxonomySubtopic": "Ranking and order",
       "additionalPaths": [],
       "difficulty": "Moderate",
       "promptLines": [
@@ -5742,7 +5742,7 @@
           "B"
         ],
         "optionsReordered": false,
-        "classificationRationale": "The item asks the candidate to deduce relative ranking within a subgroup from the class ranking.",
+        "classificationRationale": "This is a subgroup-rank problem, parallel to the ordered row and merit-list questions in other papers.",
         "reviewedAt": "2026-12-02"
       }
     },
@@ -5959,11 +5959,11 @@
       "sourceTextLocked": true,
       "preparationScope": "csat",
       "subject": "CSAT",
-      "topic": "Mental ability",
-      "subtopic": "Logical and numerical patterns",
-      "taxonomyHead": "General Mental Ability",
-      "taxonomyChapter": "Mental ability",
-      "taxonomySubtopic": "Logical and numerical patterns",
+      "topic": "Measurement",
+      "subtopic": "Measurement and rates",
+      "taxonomyHead": "Basic Numeracy",
+      "taxonomyChapter": "Measurement",
+      "taxonomySubtopic": "Measurement and rates",
       "additionalPaths": [],
       "difficulty": "Moderate",
       "promptLines": [
@@ -6010,7 +6010,7 @@
           "D"
         ],
         "optionsReordered": false,
-        "classificationRationale": "The item asks the candidate to sum the distances in the regularly spaced sequence of round trips.",
+        "classificationRationale": "The regular spacing is given rather than inferred. Adding the distances of the trips is the entire computation.",
         "reviewedAt": "2026-12-02"
       }
     },

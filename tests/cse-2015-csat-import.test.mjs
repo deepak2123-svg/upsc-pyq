@@ -70,7 +70,7 @@ test('2015 CSAT practice preserves source coverage and grades all 316 scored cho
   }
   const leaf = number => placements.find(item=>item.questionId===paper.questions[number-1].id).subtopicId.split(':').at(-1);
   assert.equal(leaf(3),'inference-and-assumptions');
-  assert.equal(leaf(11),'cubes-and-spatial-reasoning');
+  assert.equal(leaf(11),'figure-series-and-pattern-recognition');
   assert.equal(leaf(55),'syllogisms');
   assert.equal(leaf(59),'bar-and-line-charts');
   assert.equal(leaf(72),'arrangements-and-puzzles');

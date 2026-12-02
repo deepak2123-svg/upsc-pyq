@@ -2031,10 +2031,10 @@
       "preparationScope": "csat",
       "subject": "CSAT",
       "topic": "Measurement",
-      "subtopic": "Units and conversions",
+      "subtopic": "Lengths and volumes",
       "taxonomyHead": "Basic Numeracy",
       "taxonomyChapter": "Measurement",
-      "taxonomySubtopic": "Units and conversions",
+      "taxonomySubtopic": "Lengths and volumes",
       "additionalPaths": [],
       "difficulty": "Moderate",
       "promptLines": [
@@ -2081,7 +2081,7 @@
           "B"
         ],
         "optionsReordered": false,
-        "classificationRationale": "The item asks the candidate to convert total road length to metres and count intervals between consecutive plants.",
+        "classificationRationale": "The decisive step is counting the equal gaps between plants along a length. Converting kilometres to metres is a supporting arithmetic step. The existing length leaf is a more useful primary.",
         "reviewedAt": "2026-12-02"
       }
     },
@@ -4971,10 +4971,10 @@
       "preparationScope": "csat",
       "subject": "CSAT",
       "topic": "Number system",
-      "subtopic": "Divisibility",
+      "subtopic": "Place value and digit constraints",
       "taxonomyHead": "Basic Numeracy",
       "taxonomyChapter": "Number system",
-      "taxonomySubtopic": "Divisibility",
+      "taxonomySubtopic": "Place value and digit constraints",
       "additionalPaths": [],
       "difficulty": "Moderate",
       "promptLines": [
@@ -5021,7 +5021,7 @@
           "D"
         ],
         "optionsReordered": false,
-        "classificationRationale": "The item asks the candidate to identify the product’s factor pair constrained by reversed digits.",
+        "classificationRationale": "Integer factor pairs are a valid primary approach. If the suite uses a distinct place-value and digit-constraint leaf, review this item alongside 2023 CSAT Q76 and 2024 CSAT Q48.",
         "reviewedAt": "2026-12-02"
       }
     },

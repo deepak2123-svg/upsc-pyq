@@ -1973,10 +1973,10 @@
       "preparationScope": "csat",
       "subject": "CSAT",
       "topic": "Commercial arithmetic",
-      "subtopic": "Ratio and proportion",
+      "subtopic": "Partnership",
       "taxonomyHead": "Basic Numeracy",
       "taxonomyChapter": "Commercial arithmetic",
-      "taxonomySubtopic": "Ratio and proportion",
+      "taxonomySubtopic": "Partnership",
       "additionalPaths": [],
       "difficulty": "Moderate",
       "promptLines": [
@@ -2023,7 +2023,7 @@
           "A"
         ],
         "optionsReordered": false,
-        "classificationRationale": "The item asks the candidate to use the ratio of capital multiplied by time to determine a partner’s contribution.",
+        "classificationRationale": "The profit-share relationship depends on capital times duration. Page 16 lists Partnership separately; the ratio leaf is valid but broader than the specific skill.",
         "reviewedAt": "2026-12-01"
       }
     },
@@ -2173,11 +2173,11 @@
       "sourceTextLocked": true,
       "preparationScope": "csat",
       "subject": "CSAT",
-      "topic": "Commercial arithmetic",
-      "subtopic": "Percentages",
-      "taxonomyHead": "Basic Numeracy",
-      "taxonomyChapter": "Commercial arithmetic",
-      "taxonomySubtopic": "Percentages",
+      "topic": "Analytical reasoning",
+      "subtopic": "Sets and Venn diagrams",
+      "taxonomyHead": "Logical Reasoning and Analytical Ability",
+      "taxonomyChapter": "Analytical reasoning",
+      "taxonomySubtopic": "Sets and Venn diagrams",
       "additionalPaths": [],
       "difficulty": "Moderate",
       "promptLines": [
@@ -2224,7 +2224,7 @@
           "B"
         ],
         "optionsReordered": false,
-        "classificationRationale": "The item asks the candidate to derive the share failing exactly one subject using overlapping pass and fail rates.",
+        "classificationRationale": "The deciding operation is inclusion–exclusion over overlapping pass and fail groups. Percentages are the representation of set sizes. The PDF allows Venn diagram problems in both reasoning and numeracy.",
         "reviewedAt": "2026-12-01"
       }
     },
@@ -3457,10 +3457,10 @@
       "preparationScope": "csat",
       "subject": "CSAT",
       "topic": "Number system",
-      "subtopic": "Integers and fractions",
+      "subtopic": "Counting and arrangements",
       "taxonomyHead": "Basic Numeracy",
       "taxonomyChapter": "Number system",
-      "taxonomySubtopic": "Integers and fractions",
+      "taxonomySubtopic": "Counting and arrangements",
       "additionalPaths": [],
       "difficulty": "Moderate",
       "promptLines": [
@@ -3507,7 +3507,7 @@
           "B"
         ],
         "optionsReordered": false,
-        "classificationRationale": "The item asks the candidate to count a specified digit across page numbers by place value.",
+        "classificationRationale": "The question counts occurrences of a digit by place across a range. It matches 2026 CSAT Q49, already filed in Counting and arrangements.",
         "reviewedAt": "2026-12-01"
       }
     },
@@ -3659,10 +3659,10 @@
       "preparationScope": "csat",
       "subject": "CSAT",
       "topic": "Number system",
-      "subtopic": "Counting and arrangements",
+      "subtopic": "Place value and digit constraints",
       "taxonomyHead": "Basic Numeracy",
       "taxonomyChapter": "Number system",
-      "taxonomySubtopic": "Counting and arrangements",
+      "taxonomySubtopic": "Place value and digit constraints",
       "additionalPaths": [],
       "difficulty": "Moderate",
       "promptLines": [
@@ -3709,7 +3709,7 @@
           "A"
         ],
         "optionsReordered": false,
-        "classificationRationale": "The item asks the candidate to test admissible digit assignments in a place-value sum.",
+        "classificationRationale": "The task finds one digit from the carry in a column addition. It does not count the number of arrangements. Group with 2023 CSAT Q76.",
         "reviewedAt": "2026-12-01"
       }
     },
@@ -5680,10 +5680,10 @@
       "preparationScope": "csat",
       "subject": "CSAT",
       "topic": "Mental ability",
-      "subtopic": "Logical and numerical patterns",
+      "subtopic": "Mathematical operations",
       "taxonomyHead": "General Mental Ability",
       "taxonomyChapter": "Mental ability",
-      "taxonomySubtopic": "Logical and numerical patterns",
+      "taxonomySubtopic": "Mathematical operations",
       "additionalPaths": [],
       "difficulty": "Moderate",
       "promptLines": [
@@ -5730,7 +5730,7 @@
           "D"
         ],
         "optionsReordered": false,
-        "classificationRationale": "The item asks the candidate to replace coded arithmetic operations simultaneously and evaluate the expression.",
+        "classificationRationale": "The PDF explicitly lists mathematical operations. The stem supplies the operator substitutions. It tests evaluating the resulting expression rather than finding a pattern.",
         "reviewedAt": "2026-12-01"
       }
     },
@@ -6017,11 +6017,11 @@
       "sourceTextLocked": true,
       "preparationScope": "csat",
       "subject": "CSAT",
-      "topic": "Mental ability",
-      "subtopic": "Coding and classification",
-      "taxonomyHead": "General Mental Ability",
-      "taxonomyChapter": "Mental ability",
-      "taxonomySubtopic": "Coding and classification",
+      "topic": "Expressions and equations",
+      "subtopic": "Simultaneous equations and inequalities",
+      "taxonomyHead": "Basic Numeracy",
+      "taxonomyChapter": "Expressions and equations",
+      "taxonomySubtopic": "Simultaneous equations and inequalities",
       "additionalPaths": [],
       "difficulty": "Moderate",
       "promptLines": [
@@ -6068,7 +6068,7 @@
           "B"
         ],
         "optionsReordered": false,
-        "classificationRationale": "The item asks the candidate to resolve an unknown letter-to-number mapping using the given constraints.",
+        "classificationRationale": "The letters denote unknown numeric values drawn from a given set. The linear constraints do the work. No encoding pattern or classification needs to be discovered.",
         "reviewedAt": "2026-12-01"
       }
     }

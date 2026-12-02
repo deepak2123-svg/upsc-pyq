@@ -7,15 +7,15 @@ import { csePaperName } from './cse-paper';
 import type {PyqExam} from './pyq-exams';
 
 export type TrendQuestion={exam:PyqExam;paper:string;branch:string;component:string;subcomponent:string;term:string;year:number;subject:string;topic:string;subtopic:string;taxonomyId?:string|null;studyPath?:string;count:number};
-type ThematicPlacement={paper:string;branch:string;component:string;subcomponent:string;studyPath?:string};
+type ThematicPlacement={paper:string;branch:string;component:string;subcomponent:string;studyPath?:string;path?:ReturnType<ReturnType<typeof preparationPathResolver>>};
 
 function thematicPlacements(){
  const placements=new Map<string,ThematicPlacement>();
  for(const exam of PREPARATION_EXAMS){
   const inventory=getPreparationInventory(exam),nodes=new Map(inventory.nodes.map(node=>[node.id,node]));
   const resolve=preparationPathResolver(inventory);
-  const csePrimary=exam==='CSE' ? new Map(combinedQuestions.filter(question=>question.exam==='CSE')
-   .map(question=>[question.id,resolve(question as PyqQuestion)?.subtopicId])) : undefined;
+  const csePaths=exam==='CSE' ? new Map(combinedQuestions.filter(question=>question.exam==='CSE')
+   .map(question=>[question.id,resolve(question as PyqQuestion)])) : undefined;
   const subjects=new Map(inventory.subjects.map(subject=>[subject.id,subject.label]));
   for(const leaf of inventory.nodes.filter(node=>node.kind==='subtopic')){
    const view=inventory.preparationViews.find(item=>item.subjectIds.includes(leaf.subjectId));
@@ -31,7 +31,9 @@ function thematicPlacements(){
    const placement={paper:view.paper,branch:exam==='NDA'&&view.paper==='GAT'?view.label:'All',component,subcomponent,studyPath};
    for(const questionId of leaf.questionIdsByExam?.[exam]||[]){
     const key=`${exam}:${questionId}`;
-    if(!placements.has(key)||leaf.id===csePrimary?.get(questionId))placements.set(key,placement);
+    const path=csePaths?.get(questionId);
+    if(leaf.id===path?.subtopicId) placements.set(key,{...placement,path});
+    else if(!placements.has(key)) placements.set(key,placement);
    }
   }
  }
@@ -67,9 +69,9 @@ export function getTrendQuestions():TrendQuestion[]{
   if(!questionEligible(question.id))continue;
   const placement=PREPARATION_EXAMS.includes(question.exam as PreparationExam)?placements.get(`${question.exam}:${question.id}`):undefined;
   const row:TrendQuestion={exam:question.exam as PyqExam,paper:placement?.paper||paperOf(question),branch:placement?.branch||branchOf(question),component:placement?.component||question.subject,subcomponent:placement?.subcomponent||question.taxonomyChapter||question.topic||question.subject,term:termOf(question),year:question.year,
-   subject:question.subject,topic:question.taxonomyChapter||question.topic||question.subject,
-   subtopic:question.taxonomySubtopic||question.subtopic||question.topic||question.subject,
-   taxonomyId:question.taxonomyId,studyPath:placement?.studyPath,count:1};
+   subject:placement?.path?.subject||question.subject,topic:placement?.path?.topic||question.taxonomyChapter||question.topic||question.subject,
+   subtopic:placement?.path?.subtopic||question.taxonomySubtopic||question.subtopic||question.topic||question.subject,
+   taxonomyId:placement?.path?.subtopicId||question.taxonomyId,studyPath:placement?.studyPath,count:1};
   const key=[row.exam,row.paper,row.branch,row.component,row.subcomponent,row.term,row.year,row.subject,row.topic,row.subtopic].join('\u0000');
   const existing=rows.get(key);if(existing)existing.count++;else rows.set(key,row);
  }
