@@ -60,7 +60,7 @@ test('2024 CSAT has its own paper and study-topic links', async ({page}) => {
   await expect(cart.locator('.paper-cart-items li > div > span')).toHaveText(['GS Paper II / CSAT · 80 MCQs']);
   await expect(cart.getByRole('link')).toHaveCount(0);
   await page.goto('/trends?exam=CSE&view=cse-csat');
-  await expect(page.getByText('559 questions · 6 components')).toBeVisible();
+  await expect(page.getByText('639 questions · 6 components')).toBeVisible();
   await expect(page.getByRole('link',{name:'2024',exact:true})).toHaveAttribute('href','/papers/cse-2024-csat');
   await page.getByRole('button',{name:/General Mental Ability/}).click();
   await expect(page.getByRole('link',{name:'Mental ability',exact:true})).toHaveAttribute('href',/view=cse-csat.*mental-ability/);
