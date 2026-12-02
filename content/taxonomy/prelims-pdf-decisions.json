@@ -329,10 +329,11 @@
       "placements": [
         {
           "topicId": "science/topics/06",
-          "fineLabel": "Nuclear safeguards"
+          "fineLabel": "Nuclear safeguards",
+          "primary": true
         }
       ],
-      "rationale": "Tests the scope of safeguards under a civilian nuclear protocol."
+      "rationale": "Tests the applicability of additional IAEA safeguards."
     },
     {
       "questionId": "cds-2021-2021-1-144",
@@ -1277,10 +1278,15 @@
       "placements": [
         {
           "topicId": "geography/indian-geography/07",
-          "fineLabel": "Indian minerals and mining policy"
+          "fineLabel": "Indian minerals and mining policy",
+          "primary": true
+        },
+        {
+          "topicId": "development/topics/11",
+          "fineLabel": "Mining policy and regulation"
         }
       ],
-      "rationale": "Tests mineral classification, distribution or mining policy."
+      "rationale": "Tests state auction powers and the distribution of metallic ores."
     },
     {
       "questionId": "cse-2018-gs-i-77",
@@ -1288,10 +1294,11 @@
       "placements": [
         {
           "topicId": "geography/indian-geography/01",
-          "fineLabel": "Types of lakes"
+          "fineLabel": "Types of lakes",
+          "primary": true
         }
       ],
-      "rationale": "Tests how particular lakes formed or which lake type they represent."
+      "rationale": "Distinguishes a human-made lake from natural lakes."
     },
     {
       "questionId": "cse-2018-gs-i-99",
@@ -1299,10 +1306,11 @@
       "placements": [
         {
           "topicId": "science/topics/11",
-          "fineLabel": "Plant disease transmission"
+          "fineLabel": "Plant disease transmission",
+          "primary": true
         }
       ],
-      "rationale": "Tests how plant diseases can spread in farming and natural settings."
+      "rationale": "Identifies common natural means by which plant diseases spread."
     },
     {
       "questionId": "cse-2019-gs-i-21",
@@ -5703,6 +5711,194 @@
         }
       ],
       "rationale": "Tests what was detected from mergers of distant black holes."
+    },
+    {
+      "questionId": "cse-2018-gs-i-7",
+      "expectedSourceTextHash": "df17bd3780fd07c9d456614717644940d7dbe4ed39dc7ba44d2ef26af295aab0",
+      "placements": [
+        {
+          "topicId": "science/topics/06",
+          "fineLabel": "Nuclear safeguards",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests the effects of membership in the Nuclear Suppliers Group."
+    },
+    {
+      "questionId": "cse-2018-gs-i-10",
+      "expectedSourceTextHash": "b2c97ecf2a4ba91d5114584c74195e914f193687dd8c1949e0773386ac31208c",
+      "placements": [
+        {
+          "topicId": "development/topics/03",
+          "fineLabel": "Trade policy",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests Indian edible oil imports and tariff policy."
+    },
+    {
+      "questionId": "cse-2018-gs-i-18",
+      "expectedSourceTextHash": "79be786776000e452b329107e1138c7e829566ad8f7964cf99897794d6489f59",
+      "placements": [
+        {
+          "topicId": "current-events/topics/17",
+          "fineLabel": "Conflict-related humanitarian crises",
+          "primary": true
+        }
+      ],
+      "rationale": "Identifies countries facing conflict-related starvation in the examination period."
+    },
+    {
+      "questionId": "cse-2018-gs-i-22",
+      "expectedSourceTextHash": "aebcab8e0183ef8aaef829c1ebc3a1fe417edbcb00798ba10b06b57c934317aa",
+      "placements": [
+        {
+          "topicId": "history/medieval-india/10",
+          "fineLabel": "Intangible heritage",
+          "primary": true
+        }
+      ],
+      "rationale": "Matches performing and festival traditions to their states."
+    },
+    {
+      "questionId": "cse-2018-gs-i-26",
+      "expectedSourceTextHash": "a291065383092d7d6ae62d2c509369e38ef0acb793bfba351c83901157dea61e",
+      "placements": [
+        {
+          "topicId": "development/topics/03",
+          "fineLabel": "Trade policy",
+          "primary": true
+        }
+      ],
+      "rationale": "Identifies the institution whose trade rules govern GI obligations."
+    },
+    {
+      "questionId": "cse-2018-gs-i-34",
+      "expectedSourceTextHash": "af9127401916ac7b666f5907b17c1613d88254f5243a6fe9f3581a3b4429dffe",
+      "placements": [
+        {
+          "topicId": "current-events/topics/18",
+          "fineLabel": "Southeast and East Asia",
+          "primary": true
+        },
+        {
+          "topicId": "development/topics/03",
+          "fineLabel": "Trade policy"
+        }
+      ],
+      "rationale": "Identifies historic ASEAN free trade partners."
+    },
+    {
+      "questionId": "cse-2018-gs-i-40",
+      "expectedSourceTextHash": "5e7a885e3d67cd3afffa71f7aabe13926375f231d70d6f42ce280f4f45505248",
+      "placements": [
+        {
+          "topicId": "polity/topics/02",
+          "fineLabel": "Political ideas and constitutions",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests the political relationship between legal rules and liberty."
+    },
+    {
+      "questionId": "cse-2018-gs-i-44",
+      "expectedSourceTextHash": "c3f1c03d3bf7ad9113c292adb42252bd14f4f07f79d6293190a5bad898c5e3a4",
+      "placements": [
+        {
+          "topicId": "history/medieval-india/10",
+          "fineLabel": "Carnatic traditions",
+          "primary": true
+        }
+      ],
+      "rationale": "Distinguishes the works, chronology and religious themes of Carnatic composers."
+    },
+    {
+      "questionId": "cse-2018-gs-i-45",
+      "expectedSourceTextHash": "221228b090abfd72137581f855b3ab0b3db6171cb6fdb99413de234f8e371975",
+      "placements": [
+        {
+          "topicId": "polity/topics/02",
+          "fineLabel": "Political ideas and constitutions",
+          "primary": true
+        }
+      ],
+      "rationale": "Distinguishes principles of the rule of law."
+    },
+    {
+      "questionId": "cse-2018-gs-i-46",
+      "expectedSourceTextHash": "be963118bfab25a46d85c08051ca6323df41276c7978d96943b27e5954a76c7a",
+      "placements": [
+        {
+          "topicId": "development/topics/04",
+          "fineLabel": "Money functions",
+          "primary": true
+        }
+      ],
+      "rationale": "Defines legal tender."
+    },
+    {
+      "questionId": "cse-2018-gs-i-47",
+      "expectedSourceTextHash": "6b4e0c617138612518c2bc410f1ef10911e25a84638d484573d94ef494597447",
+      "placements": [
+        {
+          "topicId": "development/topics/01",
+          "fineLabel": "Opportunity cost",
+          "primary": true
+        }
+      ],
+      "rationale": "Applies opportunity cost to a publicly financed good."
+    },
+    {
+      "questionId": "cse-2018-gs-i-49",
+      "expectedSourceTextHash": "9a096713f8efb9f34b531895e58dd3d3acef176ff58c8f6edfa3b2d697b856cc",
+      "placements": [
+        {
+          "topicId": "development/topics/14",
+          "fineLabel": "Human capital",
+          "primary": true
+        }
+      ],
+      "rationale": "Defines human capital formation through skills, knowledge and intangible capacity."
+    },
+    {
+      "questionId": "cse-2018-gs-i-54",
+      "expectedSourceTextHash": "34f4454b80c6e4b59687dcf77e83d51bd7a5b5f65af7c97b05209225ffeb69a0",
+      "placements": [
+        {
+          "topicId": "history/medieval-india/10",
+          "fineLabel": "Crafts and textiles",
+          "primary": true
+        }
+      ],
+      "rationale": "Matches traditional textile crafts to their states."
+    },
+    {
+      "questionId": "cse-2018-gs-i-56",
+      "expectedSourceTextHash": "07112be38f0846bdaa5e3c58af1fdd47ecd54bfae2f10dfa406dbd330e5e8373",
+      "placements": [
+        {
+          "topicId": "development/topics/06",
+          "fineLabel": "Money market",
+          "primary": true
+        },
+        {
+          "topicId": "development/topics/05",
+          "fineLabel": "Government securities"
+        }
+      ],
+      "rationale": "Tests issuance and pricing of Treasury bills and management of public securities."
+    },
+    {
+      "questionId": "cse-2018-gs-i-91",
+      "expectedSourceTextHash": "fa5931b1631876b958c7e44d5df516b226a74b09c8e31876cbd190e3668f5f42",
+      "placements": [
+        {
+          "topicId": "history/modern-india/16",
+          "fineLabel": "Post-independence chronology",
+          "primary": true
+        }
+      ],
+      "rationale": "Orders early post-independence institutional and political changes."
     }
   ]
 }
