@@ -83,6 +83,7 @@ const oldPolicy = {
   ...read('content/prelims-material-source-repair-policy.json'),
 };
 const reproductionOverrides = read('content/prelims-reproduction-overrides.json');
+const materialSourceRepairs = read('content/prelims-material-source-repairs.json');
 const policy = {}, baselines = {};
 for(const alias of register.duplicateAliases) {
   const previous=oldBank.get(alias.aliasId);
@@ -140,7 +141,7 @@ const questions = draft.records.map((record,index)=>{
     assert.equal(previous.answer,acceptedOptionUnchanged,id);
     assert.equal(answer,acceptedOptionUnchanged,id);
   }
-  const reviewedSource=reproductionOverrides[id]??previous;
+  const reviewedSource=materialSourceRepairs[id]??reproductionOverrides[id]??previous;
   const sourceText=reviewedSource?.sourceText??promptLines.join('\n');
   policy[id]={status,revision:(oldPolicy[id]?.revision??0)+1,
     contentRevision:(oldPolicy[id]?.contentRevision??0)+Number(Boolean(reproductionRepair)),preparationScope:'gs',

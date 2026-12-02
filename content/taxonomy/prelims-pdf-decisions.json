@@ -776,8 +776,15 @@
     {
       "questionId": "cse-2014-gs-i-8",
       "expectedSourceTextHash": "a72cfef64a158502261b546ebff6130489e0726e083ea663cd4dca288dd3c41c",
-      "placements": [],
-      "rationale": "Tests recent recognition of classical languages, a topic the PDF does not list."
+      "placements": [
+        {
+          "topicId": "current-events/topics/16",
+          "fineLabel": "Classical language recognition",
+          "primary": true
+        }
+      ],
+      "rationale": "Government classical-language recognition directly tests both language heritage and recognition status at the examination date. No actual recognition date is inferred from the exam year.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2014-gs-i-28",
@@ -809,10 +816,12 @@
       "placements": [
         {
           "topicId": "geography/world-geography/06",
-          "fineLabel": "Arab Spring"
+          "fineLabel": "Arab Spring",
+          "primary": true
         }
       ],
-      "rationale": "Tests where the recent uprisings began."
+      "rationale": "Tests where the recent uprisings began.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2014-gs-i-35",
@@ -820,10 +829,12 @@
       "placements": [
         {
           "topicId": "geography/world-geography/05",
-          "fineLabel": "Arctic Council"
+          "fineLabel": "Arctic Council",
+          "primary": true
         }
       ],
-      "rationale": "Tests country membership of a regional forum."
+      "rationale": "Tests country membership of a regional forum.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2014-gs-i-44",
@@ -831,10 +842,12 @@
       "placements": [
         {
           "topicId": "history/ancient-india/11",
-          "fineLabel": "Temple architecture"
+          "fineLabel": "Temple architecture",
+          "primary": true
         }
       ],
-      "rationale": "Tests the meaning of a temple-plan term."
+      "rationale": "Tests the meaning of a temple-plan term.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2014-gs-i-46",
@@ -842,14 +855,16 @@
       "placements": [
         {
           "topicId": "environment/topics/13",
-          "fineLabel": "Wetlands and their catchments"
+          "fineLabel": "Wetlands and their catchments",
+          "primary": true
         },
         {
           "topicId": "geography/indian-geography/02",
           "fineLabel": "River confluences"
         }
       ],
-      "rationale": "Matches specific wetlands to the rivers that meet there."
+      "rationale": "Matches specific wetlands to the rivers that meet there.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2014-gs-i-52",
@@ -857,16 +872,25 @@
       "placements": [
         {
           "topicId": "geography/physical-geography/18",
-          "fineLabel": "Latitude comparisons"
+          "fineLabel": "Latitude comparisons",
+          "primary": true
         }
       ],
-      "rationale": "Tests the relative latitude of listed cities."
+      "rationale": "Tests the relative latitude of listed cities.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2014-gs-i-76",
       "expectedSourceTextHash": "5dc1b23bce494da5ea08359c375cab339fab22289cef388428ae1bd57ebaf005",
-      "placements": [],
-      "rationale": "Tests traditional textile-production towns across India, beyond the period-specific PDF art topics."
+      "placements": [
+        {
+          "topicId": "history/medieval-india/10",
+          "fineLabel": "Traditional textiles and weaving centres",
+          "primary": true
+        }
+      ],
+      "rationale": "Traditional textile centres are directly tested. Town names alone do not establish a general geographic location or modern industrial-policy question.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2014-gs-i-83",
@@ -874,16 +898,25 @@
       "placements": [
         {
           "topicId": "history/medieval-india/04",
-          "fineLabel": "Sattriya and the Bhakti tradition"
+          "fineLabel": "Sattriya and the Bhakti tradition",
+          "primary": true
         }
       ],
-      "rationale": "Tests the devotional origins and performance features of Sattriya."
+      "rationale": "Tests the devotional origins and performance features of Sattriya.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2014-gs-i-84",
       "expectedSourceTextHash": "6c0ad3c9fc2c89dbf07b61f886d8b6533ffb45140080d9bc330a38d3e0ee5331",
-      "placements": [],
-      "rationale": "Tests conversion between calendars, with no relevant checklist topic."
+      "placements": [
+        {
+          "topicId": "history/ancient-india/06",
+          "fineLabel": "Calendars and eras",
+          "primary": true
+        }
+      ],
+      "rationale": "The national calendar and era conversion are directly tested. This is cultural calendrical knowledge, not an unsupported current commemoration or an Earth-motion calculation.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2014-gs-i-85",
@@ -891,28 +924,51 @@
       "placements": [
         {
           "topicId": "history/ancient-india/11",
-          "fineLabel": "Sculpture and iconography"
+          "fineLabel": "Sculpture and iconography",
+          "primary": true
         }
       ],
-      "rationale": "Matches religious sculptures to the Indian sites where they occur."
+      "rationale": "Matches religious sculptures to the Indian sites where they occur.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2014-gs-i-87",
       "expectedSourceTextHash": "ca6aa1cac37f1edfb1e0708752cb96626257627bc5d0c688e001e5fa8f856ac7",
-      "placements": [],
-      "rationale": "Tests the identity of a living martial performance tradition, with no defensible period-specific category."
+      "placements": [
+        {
+          "topicId": "history/medieval-india/10",
+          "fineLabel": "Martial performance traditions",
+          "primary": true
+        }
+      ],
+      "rationale": "The identity of a martial tradition is the task. Preserve the printed grammar of option B and do not classify bronze work, Bhakti or dance-drama alternatives as accepted descriptions.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2014-gs-i-88",
       "expectedSourceTextHash": "77b70c79b2c83db7101a9df7674516495405566375105a606eeffa7485dfa2ad",
-      "placements": [],
-      "rationale": "Tests regional dance and theatre traditions across periods, with no defensible period-specific category."
+      "placements": [
+        {
+          "topicId": "history/medieval-india/10",
+          "fineLabel": "Folk and tribal dances",
+          "primary": true
+        }
+      ],
+      "rationale": "The regional associations of a folk dance, a classical dance and a theatrical form are all substantively assessed. The three reviewed homes share one canonical question and must not inflate a combined selection.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2014-gs-i-91",
       "expectedSourceTextHash": "db542ed3b6dafd19c4612cc12ff4d8202056d60c4aa3cfbcfb8307fb55af051c",
-      "placements": [],
-      "rationale": "Tests a living folk music tradition that falls outside the listed period-specific music topics."
+      "placements": [
+        {
+          "topicId": "history/medieval-india/10",
+          "fineLabel": "Folk music",
+          "primary": true
+        }
+      ],
+      "rationale": "The community is a clue to its musical tradition, not an ethnicity-policy or generic population-distribution task.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2014-gs-i-97",
@@ -920,10 +976,12 @@
       "placements": [
         {
           "topicId": "science/topics/10",
-          "fineLabel": "Nutritional deficiencies"
+          "fineLabel": "Nutritional deficiencies",
+          "primary": true
         }
       ],
-      "rationale": "Matches vitamins to the diseases caused by deficiency."
+      "rationale": "Matches vitamins to the diseases caused by deficiency.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2015-gs-i-5",

@@ -443,7 +443,7 @@ test('CSE 2014 Q41-Q69 source review adds concept-specific imports without dupli
   assert.equal(result.response.status,201,JSON.stringify(result.body));
   for(const id of ids)assert.equal(result.body.questions.filter(q=>q.id===id).length,1);
   for(const n of [55,57,62])assert.ok(!result.body.questions.some(q=>q.id===`cse-2014-gs-i-${n}`));
-  assert.ok(result.body.questions.find(q=>q.id==='cse-2014-gs-i-47').promptLines[0].includes('does not form part'));
+  assert.ok(result.body.questions.find(q=>q.id==='cse-2014-gs-i-47').promptLines[0].includes('does \\(\\textbf{\\textit{not}}\\) form part'));
   assert.ok(result.body.questions.find(q=>q.id==='cse-2014-gs-i-67').promptLines.some(line=>line.includes('eliminating the virus')));
   const contentRevisions=Object.fromEntries(ids.map(id=>[id,result.body.questions.find(q=>q.id===id).contentRevision]));
   const graded=await grade({questionIds:ids,answers,contentRevisions});assert.equal(graded.body.correct,16);assert.equal(graded.body.excluded,0);
@@ -466,7 +466,7 @@ test('complete CSE 2014 source imports preserve long tables, historical fiscal w
   for(const id of ids)assert.equal(result.body.questions.filter(q=>q.id===id).length,1);
   const current=new Map(result.body.questions.map(q=>[q.id,q]));
   assert.ok(current.get('cse-2014-gs-i-85').promptLines.some(line=>line.includes('sorrowful figures of his followers below')));
-  assert.ok(current.get('cse-2014-gs-i-89').promptLines.some(line=>line.includes('Nako : Zanskar Valley')));
+  assert.ok(current.get('cse-2014-gs-i-89').promptLines.some(line=>line.includes('Nako | Zanskar Valley')));
   assert.equal(current.get('cse-2014-gs-i-84').options.A,'22nd March (or 21st March)');
   assert.ok(current.get('cse-2014-gs-i-100').promptLines[0].includes('Non-Plan Expenditure'));
   const graded=await grade({questionIds:ids,answers});assert.equal(graded.body.correct,22);assert.equal(graded.body.excluded,0);
