@@ -44,17 +44,18 @@ test('2026 GS accounts for the original 100 slots and keeps canonical records an
   }
 });
 
-test('2026 GS practice preserves all scored membership, checks every option, and excludes Q64', async () => {
+test('2026 GS practice includes all 100 slots and gives Q64 no marks for any option', async () => {
   const expected = paper.questions.filter(question=>question.questionNumber!==64);
   const response = await send('/api/practice-snapshots', {
     version:5, paperKeys:['CSE:paper:2026'], count:'all', order:'newest', durationMinutes:120,
   });
   assert.equal(response.status,201);
   const snapshot = await response.json();
-  assert.deepEqual(snapshot.questions.map(question=>question.id),expected.map(question=>question.id));
+  assert.equal(snapshot.matchingCount,100);
+  assert.deepEqual(snapshot.questions.map(question=>question.id),paper.questions.map(question=>question.id));
   assert.ok(snapshot.questions.every(question=>question.answer===undefined && question.explanation===undefined));
-  assert.ok(snapshot.questions.every(question=>question.answerKeyStatus==='official-provisional'));
-  assert.deepEqual(snapshot.sourceExclusions.map(item=>item.questionNumber),[64]);
+  assert.ok(snapshot.questions.every(question=>question.answerKeyStatus===(question.questionNumber===64 ? 'dropped' : 'official-provisional')));
+  assert.deepEqual(snapshot.sourceExclusions??[],[]);
 
   const occupied = new Set();
   const inventory = await (await send('/api/pyqs/inventory?preparationExam=CSE')).json();
@@ -73,6 +74,8 @@ test('2026 GS practice preserves all scored membership, checks every option, and
       questionIds,answers:Object.fromEntries(questionIds.map(id=>[id,option])),
     })).json();
     assert.equal(graded.scored,99);
+    assert.equal(graded.excluded,1);
+    assert.equal(graded.feedback[paper.questions[63].id].correct,null);
     for (const question of expected) assert.equal(graded.feedback[question.id].correct,question.answer===option,question.id);
   }
   const withdrawn = 'cse-2026-gs-i-64';

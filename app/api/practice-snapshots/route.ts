@@ -8,7 +8,7 @@ import { isPreparationExam } from '../../../lib/preparation-exams';
 import { allocateCustomPractice, CUSTOM_PRACTICE_MAX_QUESTIONS, customPracticeMix, customPracticePool, customPracticeViews } from "../../../lib/custom-practice";
 import { buildSelectionIndex } from "../../../lib/practice-selection";
 import { PYQ_EXAMS, getExamQuestions, getLegacyQuestionPath, getSubjectPracticeInventory, isPyqExam, pyqQuestions, type PracticeInventoryNode, type PyqExam, type PyqQuestion } from "../../../lib/pyq-catalog";
-import {isPaperPracticeKey,paperSourceExclusions,resolvePaperKeys} from '../../../lib/paper-practice-catalog';
+import {isDroppedCsePaperQuestion,isPaperPracticeKey,paperSourceExclusions,resolvePaperKeys} from '../../../lib/paper-practice-catalog';
 import { practiceQuestionMedia } from '../../../lib/practice-question-media';
 import type { CustomPracticeAllocation, CustomPracticeQuota, PracticeFrozenScope, PracticePathSelection, PracticeQuestion, PracticeRecipe, PracticeRecipeV2, PracticeRecipeV5, PracticeRecipeV6, PracticeSnapshot } from "../../../lib/practice-types";
 
@@ -358,6 +358,9 @@ export async function POST(request: Request) {
   const resolvePath=preparationPathResolver(preparationExam?getPreparationInventory(preparationExam):undefined);
   const questions: PracticeQuestion[] = eligible.map((question) => {
     const path = resolvePath(question);
+    const reviewStatus = questionReview(question.id)?.status;
+    const answerKeyStatus = isDroppedCsePaperQuestion(question.id) ? 'dropped'
+      : reviewStatus === 'official-provisional' || reviewStatus === 'reasoned-verified' ? reviewStatus : undefined;
     return {
       id: question.id,
       exam: question.exam,
@@ -374,7 +377,7 @@ export async function POST(request: Request) {
       options: question.options,
       sourceTextHash: question.sourceTextHash,
       contentRevision: questionContentRevision(question.id),
-      ...(['official-provisional','reasoned-verified'].includes(questionReview(question.id)?.status??'')?{answerKeyStatus:questionReview(question.id)!.status as 'official-provisional'|'reasoned-verified'}:{}),
+      ...(answerKeyStatus ? {answerKeyStatus} : {}),
       ...practiceQuestionMedia(question),
     };
   });

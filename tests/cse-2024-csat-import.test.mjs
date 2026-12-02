@@ -70,7 +70,7 @@ test('2024 CSAT has a separate answer-free paper, unique placements and correct 
   assert.equal(leafId(30),'units-and-conversions');
   for (const number of [37,38,40]) assert.equal(leafId(number),'clocks-and-calendars');
   const gs = await (await send('/api/practice-snapshots',{...recipe,paperKeys:['CSE:paper:2024']})).json();
-  assert.equal(gs.questions.length,97);
+  assert.equal(gs.questions.length,100);
   assert.ok(gs.questions.every(question=>!ids.includes(question.id)));
 
   for (const option of 'ABCD') {

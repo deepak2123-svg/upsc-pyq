@@ -47,13 +47,14 @@ test('2022 CSAT preserves its source identity, passages, printed notation and fi
 
 test('2022 CSAT practice preserves source coverage and grades all 316 scored choices', async () => {
   const snapshot = await send('/api/practice-snapshots',recipe);
-  assert.equal(snapshot.matchingCount,79);
-  assert.deepEqual(snapshot.questions.map(q=>q.id),ids);
+  assert.equal(snapshot.matchingCount,80);
+  assert.deepEqual(snapshot.questions.map(q=>q.id),paper.questions.map(q=>q.id));
   assert.ok(snapshot.questions.every(q=>q.paper==='GS-II'&&q.year===2022&&q.exam==='CSE'
     && !('answer' in q) && !('acceptedAnswers' in q) && !('explanation' in q)));
-  assert.deepEqual(snapshot.sourceExclusions.map(q=>q.questionNumber),[36]);
+  assert.deepEqual(snapshot.questions.filter(q=>q.answerKeyStatus==='dropped').map(q=>q.questionNumber),[36]);
+  assert.deepEqual(snapshot.sourceExclusions??[],[]);
   const shuffled = await send('/api/practice-snapshots',{...recipe,order:'shuffle'});
-  assert.deepEqual(shuffled.questions.map(q=>q.id).sort(),[...ids].sort());
+  assert.deepEqual(shuffled.questions.map(q=>q.id).sort(),paper.questions.map(q=>q.id).sort());
   assert.deepEqual(shuffled.questions.find(q=>q.questionNumber===3).sharedContext,paper.questions[2].sharedContext);
 
   const inventory = await send('/api/pyqs/inventory?preparationExam=CSE');
@@ -70,7 +71,7 @@ test('2022 CSAT practice preserves source coverage and grades all 316 scored cho
   assert.equal(leaf(59),'area-and-tiling');
   assert.equal(leaf(70),'pie-charts');
   const gs = await send('/api/practice-snapshots',{...recipe,paperKeys:['CSE:paper:2022']});
-  assert.equal(gs.questions.length,99);
+  assert.equal(gs.questions.length,100);
   assert.ok(gs.questions.every(q=>q.paper==='GS-I'));
 
   const withdrawnId = paper.questions[35].id;

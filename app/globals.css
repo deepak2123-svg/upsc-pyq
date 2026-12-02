@@ -1684,7 +1684,7 @@ h3 { font-size: 16px; }
   .explorer-layout .scope-card .explorer-add { min-height: 44px; }
 }
 /* Preserve a historical choice neutrally when its question is excluded. */
-.result-combined-review tr:has(.answer-status.excluded-from-score) + .result-answer-detail-row .result-question-options .is-selected {
+.result-combined-review tr:has(.answer-status:is(.excluded-from-score, .dropped-by-upsc)) + .result-answer-detail-row .result-question-options .is-selected {
   background: #eef2ff;
   border-color: #b8c7ee;
 }

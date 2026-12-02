@@ -40,27 +40,32 @@ test('2024 GS preserves each Series A occurrence, genuine table and corrected le
   for(const n of [9,10,23,45,47,55,69,73,87]) assert.ok(table(n)?.rows.length>=3,n);
 });
 
-test('2024 GS has 97 eligible questions, three excluded source numbers and correct grading for 388 choices', async () => {
+test('2024 GS has 97 eligible questions, three visible dropped questions and correct grading for 388 choices', async () => {
   const response=await send('/api/practice-snapshots',recipe);
   assert.equal(response.status,201);
   const snapshot=await response.json();
   const eligible=paper.questions.filter(q=>q.answer);
   const ids=eligible.map(q=>q.id);
-  assert.equal(snapshot.matchingCount,97);
-  assert.deepEqual(snapshot.questions.map(q=>q.id),ids);
+  assert.equal(snapshot.matchingCount,100);
+  assert.deepEqual(snapshot.questions.map(q=>q.id),paper.questions.map(q=>q.id));
   assert.ok(snapshot.questions.every(q=>q.paper==='GS-I'&&q.year===2024&&!('answer' in q)&&!('acceptedAnswers' in q)&&!('explanation' in q)));
-  assert.deepEqual(snapshot.sourceExclusions.map(q=>q.questionNumber),dropped);
+  assert.deepEqual(snapshot.questions.filter(q=>q.answerKeyStatus==='dropped').map(q=>q.questionNumber),dropped);
+  assert.deepEqual(snapshot.sourceExclusions??[],[]);
 
   const inventory=await (await send('/api/pyqs/inventory?preparationExam=CSE')).json();
   const leaves=inventory.nodes.filter(node=>node.kind==='subtopic'&&node.subjectId!=='subject:csat');
   const projected=new Set(leaves.flatMap(node=>node.questionIdsByExam.CSE));
   assert.deepEqual(ids.filter(id=>!projected.has(id)),[]);
   assert.ok(dropped.every(number=>!projected.has(paper.questions[number-1].id)));
+  const questionIds=snapshot.questions.map(q=>q.id);
+  const contentRevisions=Object.fromEntries(snapshot.questions.map(q=>[q.id,q.contentRevision]));
   for(const option of 'ABCD') {
-    const grading=await send('/api/practice/grade',{questionIds:ids,answers:Object.fromEntries(ids.map(id=>[id,option]))});
+    const grading=await send('/api/practice/grade',{questionIds,contentRevisions,answers:Object.fromEntries(questionIds.map(id=>[id,option]))});
     assert.equal(grading.status,200);
     const result=await grading.json();
     assert.equal(result.scored,97);
+    assert.equal(result.excluded,3);
+    for(const number of dropped) assert.equal(result.feedback[paper.questions[number-1].id].correct,null);
     for(const item of eligible) {
       assert.equal(result.feedback[item.id].correct,key[item.questionNumber-1]===option,item.id);
       assert.equal(result.feedback[item.id].correctAnswer,key[item.questionNumber-1],item.id);

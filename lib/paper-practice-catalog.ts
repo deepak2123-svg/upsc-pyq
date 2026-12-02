@@ -49,7 +49,7 @@ for (const question of historicalPyqQuestions) {
   withdrawnByCell.set(key,numbers);
 }
 type ReviewedCseRelease = {paperId:string;source:{year:number;examinationDate:string;originalPdfUrl:string};
-  evidence:{status:string;series:string;url:string;asset:string;sha256:string;archived?:boolean;droppedQuestions:number[];scoringExclusion?:PaperScoringExclusion};questions:readonly {id:string}[]};
+  evidence:{status:string;series:string;url:string;asset:string;sha256:string;archived?:boolean;droppedQuestions:number[];scoringExclusion?:PaperScoringExclusion};questions:readonly {id:string;questionNumber:number}[]};
 const reviewedCsePapers = new Map<string,{paper:'GS-I'|'GS-II';release:ReviewedCseRelease}>([
   ['CSE:paper:2026', {paper:'GS-I', release:cse2026Gs}],
   ['CSE:csat:2026', {paper:'GS-II', release:cse2026Csat}],
@@ -83,6 +83,21 @@ const reviewedCsePapers = new Map<string,{paper:'GS-I'|'GS-II';release:ReviewedC
 const reviewedCseQuestionIds = new Set([...reviewedCsePapers.values()].flatMap(({release}) => release.questions.map(question => question.id)));
 export function isReviewedCsePaperQuestion(id:string) { return reviewedCseQuestionIds.has(id); }
 
+const droppedCseQuestionIds = new Set([...reviewedCsePapers.values()].flatMap(({ release }) =>
+  release.questions.filter(question => release.evidence.droppedQuestions.includes(question.questionNumber)
+    && questionReview(question.id)?.status === 'withdrawn').map(question => question.id),
+));
+export function isDroppedCsePaperQuestion(id: string) { return droppedCseQuestionIds.has(id); }
+
+const droppedByCell = new Map<string, PyqQuestion[]>();
+for (const question of historicalPyqQuestions) {
+  if (!isDroppedCsePaperQuestion(question.id)) continue;
+  const key = `${keyFor(question)}:${question.year}`;
+  const questions = droppedByCell.get(key) ?? [];
+  questions.push(question);
+  droppedByCell.set(key, questions);
+}
+
 export function reviewedCsePaperSlugs() {
   return [...reviewedCsePapers.values()].filter(paper => paper.release.source.year<2026).map(paper=>paper.release.paperId);
 }
@@ -96,19 +111,18 @@ export function paperSourceExclusions(keys: string[]): PracticeSourceExclusion[]
     if (!reviewed) return [];
     const {evidence,source} = reviewed.release;
     const identity = {exam:'CSE' as const, year:source.year, paper:reviewed.paper};
-    const dropReason = evidence.status==='official-final' ? 'Dropped in the UPSC final key' : 'Dropped in the UPSC provisional key';
     const scoring = evidence.scoringExclusion;
-    return [
-      ...evidence.droppedQuestions.map(questionNumber => ({...identity,questionNumber,reason:dropReason})),
-      ...(scoring?.questionNumbers.map(questionNumber => ({...identity,questionNumber,reason:scoring.reason})) ?? []),
-    ].sort((a,b) => a.questionNumber-b.questionNumber);
+    return scoring?.questionNumbers.map(questionNumber => ({...identity,questionNumber,reason:scoring.reason})) ?? [];
   });
 }
 
 export function getPaperPracticeRows(): PaperPracticeRow[] {
   const years = getPaperPracticeYears();
   return definitions.map(([id,exam,label]) => {
-    const counts = Object.fromEntries(years.map(year => [year,byCell.get(`${id}:${year}`)?.length ?? 0]));
+    const counts = Object.fromEntries(years.map(year => {
+      const key = `${id}:${year}`;
+      return [year, (byCell.get(key)?.length ?? 0) + (droppedByCell.get(key)?.length ?? 0)];
+    }));
     const withdrawnByYear = Object.fromEntries(years.flatMap(year => {
       const key = `${id}:${year}`;
       const registered = reviewedCsePapers.get(key)?.release.evidence.droppedQuestions;
@@ -120,7 +134,7 @@ export function getPaperPracticeRows(): PaperPracticeRow[] {
       const reviewed = reviewedCsePapers.get(`${id}:${year}`)?.release;
       const printed = reviewed?.questions.length ?? (id === 'CSE:csat' ? 80 : 100);
       return [year, {
-        printed, available: counts[year],
+        printed, available: byCell.get(`${id}:${year}`)?.length ?? 0,
         ...(reviewed ? { detailsPath: '/papers/'+reviewed.paperId } : {}),
         ...(reviewed?.evidence.scoringExclusion && {scoringExclusion:reviewed.evidence.scoringExclusion}),
       }];
@@ -129,5 +143,8 @@ export function getPaperPracticeRows(): PaperPracticeRow[] {
   });
 }
 export function getPaperPracticeYears(){return [...new Set(eligible.map(question=>question.year))].sort((a,b)=>a-b);}
-export function isPaperPracticeKey(key:string){return byCell.has(key);}
-export function resolvePaperKeys(keys:string[]){return [...new Set(keys)].flatMap(key=>byCell.get(key)||[]).filter((question,index,all)=>all.findIndex(item=>item.id===question.id)===index);}
+export function isPaperPracticeKey(key:string){return byCell.has(key)||droppedByCell.has(key);}
+export function resolvePaperKeys(keys:string[]){
+  const questions = [...new Set(keys)].flatMap(key => [...(byCell.get(key) ?? []), ...(droppedByCell.get(key) ?? [])]);
+  return [...new Map(questions.map(question => [question.id, question])).values()];
+}

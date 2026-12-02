@@ -17,9 +17,9 @@ export default function Cse2026GsPage() {
     <Link href="/papers">← Practice official papers</Link>
     <header>
       <div className="eyebrow">UPSC provisional key · Series {paper.evidence.series}</div>
-      <h1>{title}</h1><p>{count} scored / {paper.questions.length} printed · 24 May 2026</p>
+      <h1>{title}</h1><p>{count - paper.evidence.droppedQuestions.length} scored / {paper.questions.length} printed · 24 May 2026</p>
     </header>
-    <p className="original-paper-notice">UPSC dropped Series A Q64. The original numbering is preserved, and the practice score uses the 99 eligible questions.</p>
+    <p className="original-paper-notice">UPSC dropped Series A Q{paper.evidence.droppedQuestions.join(', Q')}. It appears in the paper and does not count toward your score.</p>
     <OfficialPaperLauncher choices={[{label:'Full GS Paper I',count,recipe}]} paperTitle={title} timeLimitLabel="GS Paper I"/>
     <details className="original-paper-provenance">
       <summary>Source and answer evidence</summary>

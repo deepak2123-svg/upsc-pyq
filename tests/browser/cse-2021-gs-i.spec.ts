@@ -9,11 +9,12 @@ test('2021 GS keeps the archaeological table and source numbering in practice, r
   const timer=page.getByLabel(/Use the 120-minute/);
   await timer.check();
   const [print]=await Promise.all([page.waitForEvent('popup'),page.getByRole('button',{name:'Offline - PDF paper'}).click()]);
-  await expect(print.locator('.print-question')).toHaveCount(99,{timeout:35_000});
+  await expect(print.locator('.print-question')).toHaveCount(100,{timeout:35_000});
   await expect(print.getByRole('table',{name:'Paper summary'})).toContainText('120 min');
   await expect(print.getByRole('columnheader',{name:'(Historical place)'})).toBeVisible();
   await expect(print.getByRole('cell',{name:'Terracotta art',exact:true})).toBeVisible();
-  await expect(print.locator('.print-answer-key').getByText(/Q80 · Dropped/)).toBeVisible();
+  await expect(print.locator('.print-drop-note')).toHaveCount(1);
+  await expect(print.locator('.print-answer-key').getByRole('cell',{name:'Dropped',exact:true})).toHaveCount(1);
   await expect(print.getByRole('button',{name:'Print / Save as PDF'})).toBeEnabled();
   if(process.env.CSE_2021_GS_QA_PDF){
     await print.emulateMedia({media:'print'});
@@ -21,7 +22,7 @@ test('2021 GS keeps the archaeological table and source numbering in practice, r
   }
   await print.close();
   await timer.uncheck();
-  await page.getByRole('button',{name:'Start 99-question test →'}).click();
+  await page.getByRole('button',{name:'Start 100-question test →'}).click();
   const choices=page.getByRole('group',{name:'Answer options'});
   await choices.getByRole('button',{name:'C 1 and 3 only',exact:true}).click();
   await page.getByRole('button',{name:'Question 37, not answered',exact:true}).click();
@@ -34,16 +35,16 @@ test('2021 GS keeps the archaeological table and source numbering in practice, r
   await page.getByRole('button',{name:'Finish',exact:true}).click();
   await page.getByRole('button',{name:'Finish and view results',exact:true}).click();
   await expect(page.locator('.result-final-score')).toContainText('1.33 / 198');
-  await expect(page.getByText('Source Q80 · Dropped in the UPSC final key')).toBeVisible();
+  await expect(page.locator('.answer-status.dropped-by-upsc')).toHaveCount(1);
   await page.getByRole('button',{name:'Review question 37',exact:true}).click();
   await expect(page.getByRole('cell',{name:'Terracotta art',exact:true})).toBeVisible();
 });
 
 test('2021 GS connects the source-paper withdrawal and the reviewed syllabus links',async({page})=>{
   await page.goto('/papers');
-  await page.getByRole('button',{name:/CSE · GS Paper I 2021, 99 questions/}).click();
+  await page.getByRole('button',{name:/CSE · GS Paper I 2021, 100 questions/}).click();
   const cart=page.getByRole('complementary',{name:'Selected paper'});
-  await expect(cart.locator('.paper-cart-items li > div > span')).toHaveText(['GS Paper I · 99 MCQs','UPSC dropped Q80.']);
+  await expect(cart.locator('.paper-cart-items li > div > span')).toHaveText(['GS Paper I · 100 MCQs','UPSC dropped Q80.']);
   await expect(cart.getByRole('link')).toHaveCount(0);
   await page.goto('/trends?exam=CSE&view=cse-gs');
   await expect(page.getByRole('link',{name:'2021',exact:true})).toHaveAttribute('href','/papers/cse-2021-gs-i');

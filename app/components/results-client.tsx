@@ -1,5 +1,5 @@
 "use client";
-import {isCseCsat} from '../../lib/cse-paper';
+import {DROPPED_BY_UPSC,isCseCsat} from '../../lib/cse-paper';
 import {feedbackAnswerLabel,feedbackAcceptsOption} from '../../lib/answer-options';
 
 import Link from "next/link";
@@ -19,7 +19,7 @@ import { questionExclusion, questionCorrectionNotice } from '../../lib/question-
 type Performance = { total: number; answered: number; correct: number; incorrect: number; unattempted: number; excluded: number };
 function newPerformance(): Performance { return { total: 0, answered: 0, correct: 0, incorrect: 0, unattempted: 0, excluded: 0 }; }
 function statusOf(attempt: LocalAttempt, question: PracticeQuestion) {
-  if (questionExclusion(question.id, question.contentRevision ?? 0)) return 'Excluded from score';
+  if (questionExclusion(question.id, question.contentRevision ?? 0)) return question.answerKeyStatus === 'dropped' ? DROPPED_BY_UPSC : 'Excluded from score';
   if (!attempt.answers[question.id]) return "Unattempted";
   const feedback = attempt.feedback[question.id];
   return feedback ? feedback.correct ? "Correct" : "Incorrect" : "Awaiting grading";

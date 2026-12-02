@@ -45,17 +45,20 @@ test('2022 GS grades all 396 choices and retains historical IDs without scoring 
   assert.equal(response.status,201);
   const snapshot=await response.json();
   const eligible=paper.questions.filter(q=>q.answer);
-  const ids=eligible.map(q=>q.id);
-  assert.equal(snapshot.matchingCount,99);
-  assert.deepEqual(snapshot.questions.map(q=>q.id),ids);
+  assert.equal(snapshot.matchingCount,100);
+  assert.deepEqual(snapshot.questions.map(q=>q.id),paper.questions.map(q=>q.id));
   assert.ok(snapshot.questions.every(q=>q.paper==='GS-I'&&q.year===2022&&!('answer' in q)&&!('acceptedAnswers' in q)&&!('explanation' in q)));
-  assert.deepEqual(snapshot.sourceExclusions.map(q=>q.questionNumber),dropped);
+  assert.deepEqual(snapshot.questions.filter(q=>q.answerKeyStatus==='dropped').map(q=>q.questionNumber),dropped);
+  assert.deepEqual(snapshot.sourceExclusions??[],[]);
+  const questionIds=snapshot.questions.map(q=>q.id);
   const contentRevisions=Object.fromEntries(snapshot.questions.map(q=>[q.id,q.contentRevision]));
   for (const option of 'ABCD') {
-    const grading=await send('/api/practice/grade',{questionIds:ids,contentRevisions,answers:Object.fromEntries(ids.map(id=>[id,option]))});
+    const grading=await send('/api/practice/grade',{questionIds,contentRevisions,answers:Object.fromEntries(questionIds.map(id=>[id,option]))});
     assert.equal(grading.status,200);
     const result=await grading.json();
     assert.equal(result.scored,99);
+    assert.equal(result.excluded,1);
+    for(const number of [61]) assert.equal(result.feedback[paper.questions[number-1].id].correct,null);
     for (const q of eligible) {
       assert.equal(result.feedback[q.id].correct,key[q.questionNumber-1]===option,q.id);
       assert.equal(result.feedback[q.id].correctAnswer,key[q.questionNumber-1],q.id);

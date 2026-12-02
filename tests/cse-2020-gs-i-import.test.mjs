@@ -44,9 +44,10 @@ test('2020 GS hides answers during practice and grades all 392 choices against t
   const ids = eligible.map(q=>q.id);
   const excluded = paper.questions.filter(q=>!q.answer).map(q=>q.id);
   const questionIds = [...ids,...excluded];
-  assert.equal(snapshot.matchingCount,98);
-  assert.deepEqual(snapshot.questions.map(q=>q.id),ids);
-  assert.deepEqual(snapshot.sourceExclusions.map(q=>q.questionNumber),[27,52]);
+  assert.equal(snapshot.matchingCount,100);
+  assert.deepEqual(snapshot.questions.map(q=>q.id),paper.questions.map(q=>q.id));
+  assert.deepEqual(snapshot.questions.filter(q=>q.answerKeyStatus==='dropped').map(q=>q.questionNumber),[27,52]);
+  assert.deepEqual(snapshot.sourceExclusions??[],[]);
   assert.ok(snapshot.questions.every(q=>q.exam==='CSE'&&q.year===2020&&q.paper==='GS-I'
     && !('answer' in q)&&!('acceptedAnswers' in q)&&!('explanation' in q)));
   const contentRevisions = Object.fromEntries(snapshot.questions.map(q=>[q.id,q.contentRevision]));

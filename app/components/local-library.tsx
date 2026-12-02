@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import type { Bookmark, LocalAttempt } from "../../lib/practice-types";
 import { clearPracticeData, deleteAttempt, deleteBookmark, exportPracticeData, listAttempts, listBookmarks } from "../../lib/practice-store";
+import { questionExclusion } from "../../lib/question-review";
 
 function formatDate(value: string) {
   return new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }).format(new Date(value));
@@ -31,10 +32,11 @@ export function AttemptsLibrary() {
 
   return <LibraryShell title="Attempts" description="Completed and unfinished practice stored in this browser." actions={<><button onClick={() => void exportData()}>Export</button><button onClick={() => void clear()}>Clear local data</button></>}>
     {attempts === undefined ? <LibraryLoading /> : attempts.length === 0 ? <EmptyLibrary title="No attempts yet." action="Choose PYQs" href="/" /> : <div className="library-list">{attempts.map((attempt) => {
-      const answered = Object.keys(attempt.answers).length;
-      const correct = Object.values(attempt.feedback).filter((feedback) => feedback.correct).length;
+      const scored = attempt.snapshot.questions.filter(question => !questionExclusion(question.id, question.contentRevision ?? 0));
+      const answered = scored.filter(question => attempt.answers[question.id]).length;
+      const correct = scored.filter(question => attempt.feedback[question.id]?.correct).length;
       const accuracy = answered ? Math.round(correct / answered * 100) : 0;
-      return <motion.article layout key={attempt.id}><div><span>{sessionExams(attempt)}</span><strong>{sessionScope(attempt)}</strong><small>{formatDate(attempt.updatedAt)}</small></div><div><span>{answered} / {attempt.snapshot.questions.length}</span><small>{attempt.status === "completed" ? `${accuracy}% accuracy` : "In progress"}</small></div><div><Link href={attempt.status === "completed" ? `/practice/${attempt.id}/results` : `/practice/${attempt.id}`}>{attempt.status === "completed" ? "Results" : "Resume"} →</Link><button aria-label={`Delete ${sessionExams(attempt)} attempt`} onClick={() => void remove(attempt.id)}>Delete</button></div></motion.article>;
+      return <motion.article layout key={attempt.id}><div><span>{sessionExams(attempt)}</span><strong>{sessionScope(attempt)}</strong><small>{formatDate(attempt.updatedAt)}</small></div><div><span>{answered} / {scored.length}</span><small>{attempt.status === "completed" ? `${accuracy}% accuracy` : "In progress"}</small></div><div><Link href={attempt.status === "completed" ? `/practice/${attempt.id}/results` : `/practice/${attempt.id}`}>{attempt.status === "completed" ? "Results" : "Resume"} →</Link><button aria-label={`Delete ${sessionExams(attempt)} attempt`} onClick={() => void remove(attempt.id)}>Delete</button></div></motion.article>;
     })}</div>}
   </LibraryShell>;
 }

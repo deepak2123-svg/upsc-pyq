@@ -1,5 +1,6 @@
 export const CSE_GS_PAPER = 'GS Paper I';
 export const CSE_CSAT_PAPER = 'GS Paper II / CSAT';
+export const DROPPED_BY_UPSC = 'Dropped by UPSC';
 
 export type PaperScoringExclusion = { questionNumbers: number[]; reason: string; sourceUrl: string };
 

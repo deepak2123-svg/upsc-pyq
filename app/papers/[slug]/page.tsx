@@ -128,9 +128,9 @@ function CsePastPaperPage({paper}:{paper:ReviewedCsePaper}) {
   <header>
    <div className="eyebrow">{evidence.archived ? 'Archived official UPSC' : 'Official UPSC'} {keyType} key · Series {evidence.series}</div>
    <h1>{title}</h1>
-   <p>{count} scored / {questions.length} printed · {date}</p>
+   <p>{count - evidence.droppedQuestions.length} scored / {questions.length} printed · {date}</p>
   </header>
-  {evidence.droppedQuestions.length>0&&<p className="original-paper-notice">Questions excluded by UPSC are recorded in the answer key and are outside the practice score.</p>}
+  {evidence.droppedQuestions.length > 0 && <p className="original-paper-notice">UPSC dropped Q{evidence.droppedQuestions.join(', Q')}. These questions appear in the paper and do not count toward your score.</p>}
   {evidence.scoringExclusion ? <p className="original-paper-notice">{paperScoringExclusionNotice(evidence.scoringExclusion)}</p> : null}
   <OfficialPaperLauncher choices={[{label:'Full '+paperName,count,recipe}]} paperTitle={title} timeLimitLabel={paperName}/>
   <details className="original-paper-provenance">

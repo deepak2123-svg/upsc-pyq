@@ -65,7 +65,7 @@ test('2023 CSAT has a separate answer-free paper, unique placements and correct 
   assert.equal(leafId(79),'cubes-and-spatial-reasoning');
   for (const number of [38,39,56,57,58,59,60]) assert.equal(leafId(number),'data-sufficiency');
   const gs = await (await send('/api/practice-snapshots',{...recipe,paperKeys:['CSE:paper:2023']})).json();
-  assert.equal(gs.questions.length,99);
+  assert.equal(gs.questions.length,100);
   assert.ok(gs.questions.every(question=>!ids.includes(question.id)));
 
   for (const option of 'ABCD') {

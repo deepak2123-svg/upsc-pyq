@@ -2,7 +2,8 @@
 import {feedbackAnswerLabel} from '../../lib/answer-options';
 
 import { useEffect, useRef, useState } from "react";
-import type { AnswerFeedback, PracticeSnapshot } from "../../lib/practice-types";
+import type { AnswerFeedback, PracticeQuestion, PracticeSnapshot } from "../../lib/practice-types";
+import { DROPPED_BY_UPSC } from "../../lib/cse-paper";
 import { isPracticeRecipeV3 } from "../../lib/practice-types";
 import { formatPracticePrompt } from "../../lib/practice-prompt";
 import {printPromptLines} from '../../lib/print-shared-context';
@@ -11,7 +12,11 @@ import { PracticePromptView } from "./practice-prompt-view";
 import {PracticeOptionContent} from './practice-option-content';
 
 type PrintPayload = { snapshot: PracticeSnapshot; includeAnswerKey: boolean; paperTitle?: string };
-function keyLabel(feedback?: AnswerFeedback, provisional=false, reasoned=false) { return feedback?.disposition === 'excluded' ? 'Excluded' : `${feedbackAnswerLabel(feedback)}${provisional?' †':reasoned?' ‡':''}`; }
+function keyLabel(question: PracticeQuestion, feedback?: AnswerFeedback) {
+  if (feedback?.disposition === 'excluded') return question.answerKeyStatus === 'dropped' ? 'Dropped' : 'Excluded';
+  const marker = question.answerKeyStatus === 'official-provisional' ? ' †' : question.answerKeyStatus === 'reasoned-verified' ? ' ‡' : '';
+  return feedbackAnswerLabel(feedback) + marker;
+}
 
 export function PrintPaperClient({ id }: { id: string }) {
   const [payload, setPayload] = useState<PrintPayload | null>();
@@ -108,6 +113,7 @@ export function PrintPaperClient({ id }: { id: string }) {
           <strong>Question {singlePaper ? question.questionNumber : index + 1}</strong>
           <span>{question.exam} {question.year} · {question.paper} · Q{question.questionNumber}</span>
         </div>
+        {question.answerKeyStatus === 'dropped' && <p className="print-drop-note">{DROPPED_BY_UPSC} · No marks</p>}
         <PracticePromptView blocks={formatPracticePrompt(prompt, { options: question.options, sharedContext: question.sharedContext })}
           className="print-question-prompt" figure={figure} underlined={question.underlined} />
         <div className="print-option-list">{options.map(([key, option]) =>
@@ -115,6 +121,6 @@ export function PrintPaperClient({ id }: { id: string }) {
         )}</div>
       </li>;
     })}</ol>
-    {includeAnswerKey ? <section className="print-answer-key"><h2>Answer key</h2>{snapshot.sourceExclusions?.map(item => <p key={`${item.exam}-${item.year}-${item.paper}-${item.questionNumber}`}>{item.exam} {item.year} · {item.paper} · Q{item.questionNumber} · {item.reason}</p>)}{snapshot.questions.some(q=>q.answerKeyStatus==='reasoned-verified') ? <p>‡ Independently verified from primary sources; no matching official key recovered.</p> : null}{snapshot.questions.some(q=>q.answerKeyStatus==='official-provisional') ? <p>† Official provisional key; subject to revision.</p> : null}{Object.values(feedback).some(item => item.disposition === 'excluded') && <p>Excluded questions do not count towards the score.</p>}{error ? <p>{error}</p> : <table><thead><tr><th>Q.</th><th>Ans.</th><th>Original source</th><th>Q.</th><th>Ans.</th><th>Original source</th></tr></thead><tbody>{answerKeyColumns[0].map((left, row) => { const right = answerKeyColumns[1][row]; return <tr key={left.id}><td>{singlePaper ? left.questionNumber : row + 1}</td><td>{keyLabel(feedback[left.id],left.answerKeyStatus==='official-provisional',left.answerKeyStatus==='reasoned-verified')}</td><td>{left.exam} {left.year} · {left.paper} · Q{left.questionNumber}</td>{right ? <><td>{singlePaper ? right.questionNumber : answerKeySplit + row + 1}</td><td>{keyLabel(feedback[right.id],right.answerKeyStatus==='official-provisional',right.answerKeyStatus==='reasoned-verified')}</td><td>{right.exam} {right.year} · {right.paper} · Q{right.questionNumber}</td></> : <td colSpan={3} />}</tr>; })}</tbody></table>}</section> : null}
+    {includeAnswerKey ? <section className="print-answer-key"><h2>Answer key</h2>{snapshot.sourceExclusions?.map(item => <p key={`${item.exam}-${item.year}-${item.paper}-${item.questionNumber}`}>{item.exam} {item.year} · {item.paper} · Q{item.questionNumber} · {item.reason}</p>)}{snapshot.questions.some(q=>q.answerKeyStatus==='reasoned-verified') ? <p>‡ Independently verified from primary sources; no matching official key recovered.</p> : null}{snapshot.questions.some(q=>q.answerKeyStatus==='official-provisional') ? <p>† Official provisional key; subject to revision.</p> : null}{Object.values(feedback).some(item => item.disposition === 'excluded') && <p>Excluded questions do not count towards the score.</p>}{error ? <p>{error}</p> : <table><thead><tr><th>Q.</th><th>Ans.</th><th>Original source</th><th>Q.</th><th>Ans.</th><th>Original source</th></tr></thead><tbody>{answerKeyColumns[0].map((left, row) => { const right = answerKeyColumns[1][row]; return <tr key={left.id}><td>{singlePaper ? left.questionNumber : row + 1}</td><td>{keyLabel(left,feedback[left.id])}</td><td>{left.exam} {left.year} · {left.paper} · Q{left.questionNumber}</td>{right ? <><td>{singlePaper ? right.questionNumber : answerKeySplit + row + 1}</td><td>{keyLabel(right,feedback[right.id])}</td><td>{right.exam} {right.year} · {right.paper} · Q{right.questionNumber}</td></> : <td colSpan={3} />}</tr>; })}</tbody></table>}</section> : null}
   </main>;
 }

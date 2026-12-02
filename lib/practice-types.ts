@@ -85,7 +85,7 @@ export type PracticeQuestion = {
   options: Record<string, string>;
   sourceTextHash: string;
   /** Evidence label only; never exposes the accepted answer. */
-  answerKeyStatus?: 'official-provisional' | 'reasoned-verified';
+  answerKeyStatus?: 'official-provisional' | 'reasoned-verified' | 'dropped';
   contentRevision?: number;
   figure?: PracticeQuestionFigure;
   optionFigures?: Record<string, string>;
