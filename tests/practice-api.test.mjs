@@ -157,7 +157,7 @@ function pathsFor(nodes) {
 test("multi-placement inventory conserves every unique parent and examination count", async () => {
   const data = await inventory();
   assert.equal(data.version, 4);
-  assert.equal(data.totalCount, 3202); // Includes 75 newly eligible 2018 CSE GS questions.
+  assert.equal(data.totalCount, 3275); // Includes 73 newly eligible 2017 CSE GS questions.
   assert.equal(data.mappedCount + data.unmappedCount, data.totalCount);
   assert.ok(data.mappedCount >= 1208, 'Reviewed mappings must not disappear');
   assert.equal(new Set(data.nodes.map((node) => node.id)).size, data.nodes.length);
@@ -180,6 +180,7 @@ test("multi-placement inventory conserves every unique parent and examination co
   latestPaper.questions.unshift(...JSON.parse(await readFile(new URL('../content/cse-2020-gs-i-official-paper.json',import.meta.url),'utf8')).questions);
   latestPaper.questions.unshift(...JSON.parse(await readFile(new URL('../content/cse-2019-gs-i-official-paper.json',import.meta.url),'utf8')).questions);
   latestPaper.questions.unshift(...JSON.parse(await readFile(new URL('../content/cse-2018-gs-i-official-paper.json',import.meta.url),'utf8')).questions);
+  latestPaper.questions.unshift(...JSON.parse(await readFile(new URL('../content/cse-2017-gs-i-official-paper.json',import.meta.url),'utf8')).questions);
   // The reviewed paper overlay supersedes old placements (not raw records).
   // Q79 geological eras and Q124 Indian soils leave their former Physical homes.
   for(const q of latestPaper.questions){expectedPhysical.delete(q.id);if(questionEligible(q.id)&&[{subject:q.subject,head:q.taxonomyHead},...q.additionalPaths].some(p=>p.subject==='Geography'&&p.head==='Physical Geography'))expectedPhysical.add(q.id);}

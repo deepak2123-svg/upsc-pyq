@@ -1252,25 +1252,27 @@
       "placements": [
         {
           "topicId": "geography/indian-geography/01",
-          "fineLabel": "Physiographic features"
+          "fineLabel": "Physiographic features",
+          "primary": true
         },
         {
           "topicId": "geography/indian-geography/18",
           "fineLabel": "Interstate geographic features"
         }
       ],
-      "rationale": "Tests the distribution across states of two mountain systems and a lake."
+      "rationale": "Tests which Indian states share the Himalayas, Western Ghats and Pulicat Lake."
     },
     {
       "questionId": "cse-2017-gs-i-60",
       "expectedSourceTextHash": "0347da75a427430fa2cb694f5f18567d455a99afbef12745f72ceb038d32c819",
       "placements": [
         {
-          "topicId": "environment/topics/16",
-          "fineLabel": "Urban development and habitats"
+          "topicId": "current-events/topics/15",
+          "fineLabel": "UN programmes and mandates",
+          "primary": true
         }
       ],
-      "rationale": "Tests the UN programme addressing sustainable urban development."
+      "rationale": "Tests UN-Habitat's mandate and urban-development partners."
     },
     {
       "questionId": "cse-2018-gs-i-27",
@@ -5899,6 +5901,326 @@
         }
       ],
       "rationale": "Orders early post-independence institutional and political changes."
+    },
+    {
+      "questionId": "cse-2017-gs-i-6",
+      "expectedSourceTextHash": "de38f661fa9b4300e381b2765ec1987f8867c28532bb2fe3e2d57653db9ec3ed",
+      "placements": [
+        {
+          "topicId": "environment/topics/17",
+          "fineLabel": "Wildlife trade monitoring",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests wildlife-trade monitoring and the mandate of TRAFFIC."
+    },
+    {
+      "questionId": "cds-2017-2017-9",
+      "expectedSourceTextHash": "1038a5d1ac602c2df213b2089cc8f28dbd75ca58b8f188ec40776b138a483fe0",
+      "placements": [
+        {
+          "topicId": "current-events/topics/06",
+          "fineLabel": "Index publishers",
+          "primary": true
+        }
+      ],
+      "rationale": "Identifies the publisher of the Global Gender Gap Index."
+    },
+    {
+      "questionId": "cse-2017-gs-i-12",
+      "expectedSourceTextHash": "cd1c0f7b9b9c61ffd8cee7e3771ed432bdad3c5bf566d6641728d7aa9dde0581",
+      "placements": [
+        {
+          "topicId": "history/medieval-india/10",
+          "fineLabel": "Devotional performance traditions",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests the performance elements and devotional subject of Manipuri Sankirtana."
+    },
+    {
+      "questionId": "cse-2017-gs-i-18",
+      "expectedSourceTextHash": "ef3a9ff7b5ad27bc37794d5a52188e720c35dedd8c3330ebd1ed944b196733b3",
+      "placements": [
+        {
+          "topicId": "current-events/topics/18",
+          "fineLabel": "European Union",
+          "primary": true
+        }
+      ],
+      "rationale": "Identifies the regional bloc that advanced the Digital Single Market Strategy."
+    },
+    {
+      "questionId": "cse-2017-gs-i-28",
+      "expectedSourceTextHash": "758a8781af512228c577034ab4a9f71f8aed519283bab9b2e9c90d54fee74266",
+      "placements": [
+        {
+          "topicId": "science/topics/06",
+          "fineLabel": "Nuclear material security",
+          "primary": true
+        }
+      ],
+      "rationale": "Distinguishes international bodies and meetings concerned with nuclear material security."
+    },
+    {
+      "questionId": "cse-2017-gs-i-32",
+      "expectedSourceTextHash": "a7604031abf1f042c18380c67583a8115c56a34b4b75f63da46e1beed07fbfd5",
+      "placements": [
+        {
+          "topicId": "development/topics/11",
+          "fineLabel": "Product testing and certification",
+          "primary": true
+        }
+      ],
+      "rationale": "Distinguishes product certification by BIS and AGMARK."
+    },
+    {
+      "questionId": "cse-2017-gs-i-39",
+      "expectedSourceTextHash": "4cfd8e2abcd3d5a6e4182ba082aca631b7cc128020f30611fad575c5d955dd89",
+      "placements": [
+        {
+          "topicId": "development/topics/11",
+          "fineLabel": "Product testing and certification",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests how the Quality Council of India is constituted and its chair appointed."
+    },
+    {
+      "questionId": "cse-2017-gs-i-44",
+      "expectedSourceTextHash": "6b18a1a6ae9c52826b0f2c4693491e788acf8e3240dac9b4ccf126c62066cb18",
+      "placements": [
+        {
+          "topicId": "science/topics/01",
+          "fineLabel": "Relativity and gravitational waves",
+          "primary": true
+        }
+      ],
+      "rationale": "Recognizes terminology used in research on the universe and black holes."
+    },
+    {
+      "questionId": "cse-2017-gs-i-46",
+      "expectedSourceTextHash": "3d1c13b595ed4a1b6df91b41d512468e1c0b5ae7cffb15c60a53de1008085fcd",
+      "placements": [
+        {
+          "topicId": "polity/topics/02",
+          "fineLabel": "Political ideas and constitutions",
+          "primary": true
+        }
+      ],
+      "rationale": "Distinguishes parliamentary government by executive accountability."
+    },
+    {
+      "questionId": "cse-2017-gs-i-51",
+      "expectedSourceTextHash": "518c89464f6f7561877258b6312bd0d0dd1044bcf130bcca35dbb513bec944e4",
+      "placements": [
+        {
+          "topicId": "history/medieval-india/09",
+          "fineLabel": "Medieval ports and trade",
+          "primary": true
+        }
+      ],
+      "rationale": "Identifies Motupalli as a seaport in the Kakatiya kingdom."
+    },
+    {
+      "questionId": "cse-2017-gs-i-56",
+      "expectedSourceTextHash": "39e7a362aa39fbc9a44ac963089aa4690d5aface642c457fa7a124d1a1534b35",
+      "placements": [
+        {
+          "topicId": "development/topics/12",
+          "fineLabel": "Public-private partnerships",
+          "primary": true
+        }
+      ],
+      "rationale": "Identifies the World Bank facility that structures infrastructure PPPs."
+    },
+    {
+      "questionId": "cse-2017-gs-i-68",
+      "expectedSourceTextHash": "fe8e14360ff3170cd45662134d4432d20038a911a13b2a7a04987513b6827efe",
+      "placements": [
+        {
+          "topicId": "current-events/topics/07",
+          "fineLabel": "Indian Ocean maritime cooperation",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests the founding and remit of an Indian Ocean naval forum."
+    },
+    {
+      "questionId": "cse-2017-gs-i-70",
+      "expectedSourceTextHash": "49130d3a48017531ab017226b8d7ad7317d16f0fbb570dae436a0fe455851d56",
+      "placements": [
+        {
+          "topicId": "history/medieval-india/10",
+          "fineLabel": "Intangible heritage",
+          "primary": true
+        }
+      ],
+      "rationale": "Matches regional festivals and practices to their communities."
+    },
+    {
+      "questionId": "cse-2017-gs-i-74",
+      "expectedSourceTextHash": "f73a10e9f7fb2d9df1c6a6ce17d91a38d53c6b091c84cb0d4de9627b7882728f",
+      "placements": [
+        {
+          "topicId": "science/topics/04",
+          "fineLabel": "Display technologies",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests physical design advantages of OLEDs over LCDs."
+    },
+    {
+      "questionId": "cse-2017-gs-i-82",
+      "expectedSourceTextHash": "307bdbaf81bfe58072ac98dda0e6ae2bbce93913c70f363844b53f6ac9e51d57",
+      "placements": [
+        {
+          "topicId": "development/topics/03",
+          "fineLabel": "Trade policy",
+          "primary": true
+        }
+      ],
+      "rationale": "Identifies the other negotiating party in the BTIA."
+    },
+    {
+      "questionId": "cse-2017-gs-i-84",
+      "expectedSourceTextHash": "96c4c18ccfc8e15a5ae1eadf0b4f7c7c085aee684c81bbb5c1160add13404ffb",
+      "placements": [
+        {
+          "topicId": "current-events/topics/18",
+          "fineLabel": "West Asia",
+          "primary": true
+        },
+        {
+          "topicId": "geography/indian-geography/12",
+          "fineLabel": "Ports and connectivity"
+        }
+      ],
+      "rationale": "Tests how Chabahar gives India land access to Afghanistan and Central Asia."
+    },
+    {
+      "questionId": "cse-2017-gs-i-85",
+      "expectedSourceTextHash": "1fd5404c548ae8a7324f3d8c5c03ebecc5618eb93a57cbca9050835d45a975af",
+      "placements": [
+        {
+          "topicId": "science/topics/07",
+          "fineLabel": "Cybersecurity",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests mandatory incident reporting under the Indian cybersecurity framework."
+    },
+    {
+      "questionId": "cse-2017-gs-i-93",
+      "expectedSourceTextHash": "09cee2b7af5322411bcdd555f9aabb0ed5bb28b40c80b9db95067b60b3d449bf",
+      "placements": [
+        {
+          "topicId": "history/modern-india/13",
+          "fineLabel": "Late colonial chronology",
+          "primary": true
+        }
+      ],
+      "rationale": "Orders the Round Table Conference, Quit India Movement and naval mutiny."
+    },
+    {
+      "questionId": "cse-2017-gs-i-98",
+      "expectedSourceTextHash": "4d3eb4f826f4060a889ed622e445bed7038770ccdfa03bdddda4130a3b071963",
+      "placements": [
+        {
+          "topicId": "geography/world-geography/01",
+          "fineLabel": "Islands and peninsulas",
+          "primary": true
+        }
+      ],
+      "rationale": "Compares island locations relative to Great Nicobar."
+    },
+    {
+      "questionId": "cse-2017-gs-i-5",
+      "expectedSourceTextHash": "6940298ace0edb93d209ae82a6fd6e39b2a3d5a9b6d31423914aa5701ea0fb50",
+      "placements": [
+        {
+          "topicId": "polity/topics/02",
+          "fineLabel": "Political ideas and constitutions",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests the meaning of equality through access to privilege."
+    },
+    {
+      "questionId": "cse-2017-gs-i-34",
+      "expectedSourceTextHash": "4104ad1122dfba8090e466fc9a890e249f6f94d319850b69e0ba353312bb2cd9",
+      "placements": [
+        {
+          "topicId": "development/topics/03",
+          "fineLabel": "Intellectual property and WTO",
+          "primary": true
+        },
+        {
+          "topicId": "development/topics/11",
+          "fineLabel": "Industry policy"
+        }
+      ],
+      "rationale": "Tests the IPR policy's commitments to TRIPS and its implementing department."
+    },
+    {
+      "questionId": "cse-2017-gs-i-42",
+      "expectedSourceTextHash": "b40aba42cd1d6266d6d676e19286d265cea731861c04ef4c3816a14b131318c6",
+      "placements": [
+        {
+          "topicId": "polity/topics/02",
+          "fineLabel": "Political ideas and constitutions",
+          "primary": true
+        }
+      ],
+      "rationale": "Identifies the participatory rationale for democracy."
+    },
+    {
+      "questionId": "cse-2017-gs-i-49",
+      "expectedSourceTextHash": "527197746fff22ac4debbf5447f9faf01622cb5c1a8c910a8aff385e91167268",
+      "placements": [
+        {
+          "topicId": "geography/indian-geography/18",
+          "fineLabel": "Interstate geographic features",
+          "primary": true
+        }
+      ],
+      "rationale": "Works out the minimum number of Indian states crossed between two cities."
+    },
+    {
+      "questionId": "cse-2017-gs-i-69",
+      "expectedSourceTextHash": "7bbb877cb9dbf3f37433c3ca59b7dae925c45d949362672f99be8dfa37e9e3b0",
+      "placements": [
+        {
+          "topicId": "history/ancient-india/11",
+          "fineLabel": "Murals",
+          "primary": true
+        }
+      ],
+      "rationale": "Identifies the site of the Bodhisattva Padmapani mural."
+    },
+    {
+      "questionId": "cse-2017-gs-i-75",
+      "expectedSourceTextHash": "fc04432654b796c202bc1947e11454067344c6a1e6754c140d716ba46615b443",
+      "placements": [
+        {
+          "topicId": "history/medieval-india/10",
+          "fineLabel": "Regional temples",
+          "primary": true
+        }
+      ],
+      "rationale": "Identifies places known for Sun temples."
+    },
+    {
+      "questionId": "cse-2017-gs-i-83",
+      "expectedSourceTextHash": "8de93d046942e3e8129e9048ade7d48c230694a2e9d7bc3d9ca15bec18523ed1",
+      "placements": [
+        {
+          "topicId": "development/topics/03",
+          "fineLabel": "WTO trade facilitation",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests India's ratification and the WTO Trade Facilitation Agreement's timing."
     }
   ]
 }

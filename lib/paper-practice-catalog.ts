@@ -8,6 +8,7 @@ import cse2019Gs from '../content/cse-2019-gs-i-official-paper.json' with {type:
 import cse2019Csat from '../content/cse-2019-csat-official-paper.json' with {type:'json'};
 import cse2018Gs from '../content/cse-2018-gs-i-official-paper.json' with {type:'json'};
 import cse2018Csat from '../content/cse-2018-csat-official-paper.json' with {type:'json'};
+import cse2017Gs from '../content/cse-2017-gs-i-official-paper.json' with {type:'json'};
 import cse2023Csat from '../content/cse-2023-csat-official-paper.json' with {type:'json'};
 import cse2024Csat from '../content/cse-2024-csat-official-paper.json' with {type:'json'};
 import cse2025Csat from '../content/cse-2025-csat-official-paper.json' with {type:'json'};
@@ -51,6 +52,7 @@ const reviewedCsePapers = new Map<string,{paper:'GS-I'|'GS-II';release:ReviewedC
   ['CSE:csat:2023', {paper:'GS-II', release:cse2023Csat}],
   ['CSE:paper:2022', {paper:'GS-I', release:cse2022Gs}],
   ['CSE:csat:2022', {paper:'GS-II', release:cse2022Csat}],
+  ['CSE:paper:2017', {paper:'GS-I', release:cse2017Gs}],
   ['CSE:csat:2018', {paper:'GS-II', release:cse2018Csat}],
   ['CSE:paper:2018', {paper:'GS-I', release:cse2018Gs}],
   ['CSE:csat:2019', {paper:'GS-II', release:cse2019Csat}],
