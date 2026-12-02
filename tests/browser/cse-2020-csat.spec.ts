@@ -20,10 +20,15 @@ test('2020 CSAT keeps the data tables and cross-page passages through practice a
   await expect(item(52).getByRole('columnheader',{name:'Death rate'})).toBeVisible();
   await expect(item(66)).toContainText('religion alone.');
   await expect(print.getByRole('button',{name:'Print / Save as PDF'})).toBeEnabled();
-  if(process.env.CSE_2020_CSAT_QA_PDF){
-    await print.emulateMedia({media:'print'});
-    await print.pdf({path:process.env.CSE_2020_CSAT_QA_PDF,format:'A4',printBackground:true});
-  }
+  await print.emulateMedia({media:'print'});
+  await expect(item(37)).toHaveCSS('break-inside','avoid');
+  await expect(item(41)).toHaveCSS('break-inside','auto');
+  const pdf=await print.pdf({path:process.env.CSE_2020_CSAT_QA_PDF,format:'A4',printBackground:true});
+  // Chromium writes a page dictionary for each sheet. The former
+  // keep-whole-question layout took 15 sheets for this passage-heavy paper.
+  const pageCount=pdf.toString('latin1').match(/\/Type \/Page\b/g)?.length??0;
+  expect(pageCount).toBeGreaterThan(0);
+  expect(pageCount).toBeLessThan(15);
   await print.close();
 
   await timer.uncheck();
