@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import type { PracticeRecipeV6, PracticeSnapshot } from "../../lib/practice-types";
 
 type CustomSnapshot = PracticeSnapshot & {
@@ -66,6 +66,61 @@ function verifyAllocation(snapshot: CustomSnapshot, counts: number[]) {
 
 test.describe("design a test on a phone", () => {
   test.use({ viewport: { width: 412, height: 847 }, deviceScaleFactor: 2.625, isMobile: true, hasTouch: true, serviceWorkers: "block" });
+
+  test("switching between Topics and Mix keeps your place in the syllabus", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(designPath, { waitUntil: "domcontentloaded" });
+    await chooseExam(page, "CSE", "cse-gs");
+    await page.getByRole("button", { name: new RegExp(`^Show ${geography} subtopics$`) }).tap();
+    const physicalGeography = page.getByRole("button", { name: "Show Physical Geography subtopics", exact: true });
+    await physicalGeography.tap();
+
+    const oceanography = addTopic(page, "Oceanography");
+    await expect(oceanography).toBeEnabled();
+    await oceanography.evaluate(button => button.scrollIntoView({ block: "center", behavior: "instant" }));
+    const title = page.getByRole("heading", { name: "Design your own test", exact: true });
+    await expect(title).not.toBeInViewport();
+    const oceanographyY = await oceanography.evaluate(button => button.getBoundingClientRect().top);
+    const panels = page.getByRole("group", { name: "Workbench panels", exact: true });
+    const topicsTab = panels.getByRole("button", { name: "Topics", exact: true });
+    await expect(panels).toBeInViewport();
+
+    async function tapPanel(tab: Locator) {
+      await expect(tab).toBeInViewport({ ratio: 1 });
+      // A coordinate tap avoids Playwright scrolling the sticky control before it clicks.
+      const box = (await tab.boundingBox())!;
+      await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+    }
+
+    await oceanography.tap();
+    const addedOceanography = page.getByRole("button", { name: "Added Oceanography", exact: true });
+    const oceanographyShift = () => addedOceanography.evaluate((button, previousY) =>
+      Math.abs(button.getBoundingClientRect().top - previousY), oceanographyY);
+    await expect(addedOceanography).toBeDisabled();
+    await expect.poll(oceanographyShift).toBeLessThan(4);
+
+    await tapPanel(mix(page));
+    await expect(mix(page)).toHaveAttribute("aria-pressed", "true");
+    await expect(title).not.toBeInViewport();
+    await expect(page.getByRole("heading", { name: "Your test", exact: true })).toBeInViewport();
+    await expect(topicCount(page, "Oceanography")).toHaveValue("5");
+    await setCount(page, "Oceanography", 3);
+
+    await tapPanel(topicsTab);
+    await expect(topicsTab).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByRole("button", { name: "Hide Physical Geography subtopics", exact: true })).toHaveAttribute("aria-expanded", "true");
+    await expect.poll(oceanographyShift).toBeLessThan(4);
+
+    await tapPanel(mix(page));
+    await expect(topicCount(page, "Oceanography")).toHaveValue("3");
+    await reviewButton(page).tap();
+    await expect(page.getByRole("heading", { name: "Review your test" })).toBeFocused();
+    await page.getByRole("button", { name: /Edit mix/ }).tap();
+    await expect(mix(page)).toBeFocused();
+    await expect(topicCount(page, "Oceanography")).toHaveValue("3");
+    await tapPanel(topicsTab);
+    await expect.poll(oceanographyShift).toBeLessThan(4);
+  });
 
   test("the phone workbench preserves exact topic counts through review, reload and retake", async ({ page }) => {
     await page.goto("/prepare/CSE", { waitUntil: "domcontentloaded" });

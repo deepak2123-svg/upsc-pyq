@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef, useState, useDeferredValue, type CSSProperties, type DragEvent, type MouseEvent } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, useDeferredValue, type CSSProperties, type DragEvent, type MouseEvent } from "react";
 import { allocateCustomPractice, customPracticeMix, customPracticePaperFacts, customPracticePool, customPracticeViews, CUSTOM_PRACTICE_MAX_QUESTIONS } from "../../lib/custom-practice";
 import { designTestDraftKey, designTestHref, designTestLocationKey, designTestPapers as papers, getDesignPaper, readDesignDraft, writeDesignDraft, emptyDesignDraft, type DesignDraft as Draft, type DesignPaper } from "../../lib/design-test-draft";
 import { PREPARATION_EXAMS } from "../../lib/preparation-exams";
@@ -15,9 +15,18 @@ import "./design-test.css";
 
 const format = new Intl.NumberFormat("en-IN");
 type Step = "Paper" | "Topics" | "Review";
+type Pane = "topics" | "mix";
 type BuilderLocation = DesignPaper & { step: Step };
 type Inventory = ReturnType<typeof unpackExplorerInventory>;
 type PaperInventory = { inventory?: Inventory; error?: string };
+
+const phoneWorkbench = "(max-width: 640px)";
+
+function paneScrollStart(workarea: HTMLElement, tabs: HTMLElement) {
+  const stickyTop = Number.parseFloat(getComputedStyle(tabs).top) || 0;
+  const gap = Number.parseFloat(getComputedStyle(tabs).marginBottom) || 0;
+  return Math.max(0, window.scrollY + workarea.getBoundingClientRect().top - stickyTop - tabs.offsetHeight - gap);
+}
 
 function getLocation(exam: unknown, viewId: unknown, step: unknown): BuilderLocation {
   return {
@@ -109,13 +118,7 @@ function TopicTree({ index, roots, scopeIds, added, candidateIds, hasSelectedDes
     setVisited(current => current.has(id) ? current : new Set(current).add(id));
     setExpanded(current => {
       const next = new Set(current);
-      if (next.has(id)) next.delete(id);
-      else {
-        const parent = index.nodesById.get(id)?.parentId;
-        const siblings = parent ? index.childrenById.get(parent)?.map(node => node.id) ?? [] : roots;
-        for (const sibling of siblings) next.delete(sibling);
-        next.add(id);
-      }
+      if (!next.delete(id)) next.add(id);
       return next;
     });
   }
@@ -241,7 +244,7 @@ export function DesignTest({ initialExam, initialView, initialStep, catalogueRev
   const [draft, setDraft] = useState(emptyDesignDraft);
   const [ready, setReady] = useState(false);
   const [catalogues, setCatalogues] = useState<Partial<Record<string, PaperInventory>>>({});
-  const [pane, setPane] = useState<"topics" | "mix">("topics");
+  const [pane, setPane] = useState<Pane>("topics");
   const [yearOpen, setYearOpen] = useState(false);
   const [dragging, setDragging] = useState<string | null>(null);
   const [overBoard, setOverBoard] = useState(false);
@@ -251,13 +254,19 @@ export function DesignTest({ initialExam, initialView, initialStep, catalogueRev
   const [error, setError] = useState("");
   const [revisionChanged, setRevisionChanged] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
+  const mixHeading = useRef<HTMLHeadingElement>(null);
   const paperControl = useRef<HTMLSelectElement>(null);
+  const workarea = useRef<HTMLDivElement>(null);
+  const paneTabs = useRef<HTMLDivElement>(null);
+  const mixRows = useRef<HTMLDivElement>(null);
   const topicsTab = useRef<HTMLButtonElement>(null);
   const mixTab = useRef<HTMLButtonElement>(null);
-  const previewTrigger = useRef<HTMLButtonElement>(null);
   const requesting = useRef(false);
   const refreshCatalogues = useRef(new Set<string>());
   const refreshFocus = useRef(false);
+  const phonePositions = useRef<Partial<Record<Pane, number>>>({});
+  const pendingPosition = useRef<number | undefined>(undefined);
+  const reviewPosition = useRef<{ viewId: string; pane: Pane; y: number; phone: boolean } | undefined>(undefined);
   const { exam, viewId, step } = location;
   const record = catalogues[viewId];
   const inventory = record?.inventory;
@@ -275,7 +284,14 @@ export function DesignTest({ initialExam, initialView, initialStep, catalogueRev
       setDraft(saved);
       setError("");
       setRevisionChanged(false);
-      setPane(actual.step === "Review" ? "mix" : "topics");
+      const savedPosition = reviewPosition.current;
+      if (actual.step === "Topics" && savedPosition?.viewId === actual.viewId) {
+        setPane(savedPosition.pane);
+        pendingPosition.current = savedPosition.phone ? phonePositions.current[savedPosition.pane] : undefined;
+      } else {
+        setPane(actual.step === "Review" ? "mix" : "topics");
+        pendingPosition.current = undefined;
+      }
       setYearOpen(false);
       setReady(true);
     }
@@ -323,15 +339,29 @@ export function DesignTest({ initialExam, initialView, initialStep, catalogueRev
     };
   }, [ready, step, exam, viewId, record, catalogueRevision]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    const phone = matchMedia(phoneWorkbench).matches;
+    if (step === "Topics" && phone && pendingPosition.current !== undefined && workarea.current && paneTabs.current) {
+      window.scrollTo({ top: paneScrollStart(workarea.current, paneTabs.current) + pendingPosition.current, behavior: "instant" });
+      pendingPosition.current = undefined;
+      if (refreshFocus.current) {
+        const activeTab = pane === "mix" ? mixTab.current : topicsTab.current;
+        activeTab?.focus({ preventScroll: true });
+      }
+      refreshFocus.current = false;
+      return;
+    }
     if (!refreshFocus.current) return;
-    const target = step === "Topics" && (!heading.current || pane === "topics" && matchMedia("(max-width: 640px)").matches)
-      ? paperControl.current : heading.current;
+    const workbenchFocus = phone ? paperControl.current : mixHeading.current ?? paperControl.current;
+    const target = step === "Topics" ? workbenchFocus : heading.current;
     if (!target) return;
     refreshFocus.current = false;
     target.focus({ preventScroll: true });
-    window.scrollTo({ top: 0, behavior: "instant" });
-  }, [step, pane, inventory]);
+    const saved = reviewPosition.current;
+    const top = step === "Topics" && !phone && saved?.viewId === viewId && !saved.phone ? saved.y : 0;
+    pendingPosition.current = undefined;
+    window.scrollTo({ top, behavior: "instant" });
+  }, [step, pane, inventory, viewId]);
 
   const view = useMemo(() => inventory?.preparationViews ? customPracticeViews(exam, inventory.preparationViews).find(item => item.id === viewId) : undefined, [exam, viewId, inventory]);
   const index = useMemo(() => inventory ? buildSelectionIndex(inventory) : undefined, [inventory]);
@@ -376,9 +406,22 @@ export function DesignTest({ initialExam, initialView, initialStep, catalogueRev
     setError("");
     setRevisionChanged(false);
     if (target.step !== step) refreshFocus.current = true;
+    if (target.step === "Review" && step === "Topics") {
+      const phone = matchMedia(phoneWorkbench).matches;
+      if (phone && workarea.current && paneTabs.current) {
+        phonePositions.current[pane] = window.scrollY - paneScrollStart(workarea.current, paneTabs.current);
+      }
+      reviewPosition.current = { viewId, pane, y: window.scrollY, phone };
+    } else if (target.step === "Topics" && step === "Review") {
+      setPane("mix");
+      pendingPosition.current = phonePositions.current.mix;
+    }
     if (designTestDraftKey(target) !== designTestDraftKey(location)) {
       setDraft(readDesignDraft(target));
       setYearOpen(false);
+      phonePositions.current = {};
+      pendingPosition.current = undefined;
+      reviewPosition.current = undefined;
     }
     setDragging(null);
     setOverBoard(false);
@@ -387,6 +430,16 @@ export function DesignTest({ initialExam, initialView, initialStep, catalogueRev
     if (target.step === step) window.history.replaceState(window.history.state, "", url);
     else window.history.pushState(window.history.state, "", url);
     try { sessionStorage.setItem(designTestLocationKey, JSON.stringify(target)); } catch { /* The URL still records the step. */ }
+  }
+
+  function switchPane(next: Pane) {
+    if (next === pane) return;
+    if (workarea.current && paneTabs.current && matchMedia(phoneWorkbench).matches) {
+      const offset = window.scrollY - paneScrollStart(workarea.current, paneTabs.current);
+      phonePositions.current[pane] = offset;
+      pendingPosition.current = phonePositions.current[next] ?? Math.min(0, offset);
+    }
+    setPane(next);
   }
 
   function save(changes: Partial<Draft>) {
@@ -408,8 +461,8 @@ export function DesignTest({ initialExam, initialView, initialStep, catalogueRev
     setEntering(id);
     setAnnouncement((index?.nodesById.get(id)?.label ?? "Topic") + " added to your test.");
     if (keyboard) requestAnimationFrame(() => {
-      if (matchMedia("(max-width: 640px)").matches) mixTab.current?.focus({ preventScroll: true });
-      else document.getElementById("design-quota-" + id)?.focus({ preventScroll: true });
+      if (matchMedia(phoneWorkbench).matches) mixTab.current?.focus({ preventScroll: true });
+      else document.getElementById("design-quota-" + id)?.focus();
     });
   }
 
@@ -419,11 +472,16 @@ export function DesignTest({ initialExam, initialView, initialStep, catalogueRev
 
   function removeTopic(id: string) {
     const name = index?.nodesById.get(id)?.label ?? "Topic";
+    const position = draft.topics.findIndex(row => row.scopeId === id);
+    const rows = mixRows.current;
+    const hadFocus = rows?.contains(document.activeElement);
     save({ topics: draft.topics.filter(row => row.scopeId !== id) });
     setAnnouncement(name + " removed.");
     requestAnimationFrame(() => {
-      const next = document.querySelector<HTMLButtonElement>(".design-block .design-remove");
-      (next ?? (matchMedia("(max-width: 640px)").matches ? mixTab.current : previewTrigger.current))?.focus({ preventScroll: true });
+      if (!hadFocus) return;
+      const buttons = mixRows.current?.querySelectorAll<HTMLButtonElement>(".design-remove");
+      const next = buttons?.[position] ?? (buttons?.length ? buttons[buttons.length - 1] : undefined);
+      (next ?? (matchMedia(phoneWorkbench).matches ? mixTab.current : mixHeading.current))?.focus({ preventScroll: true });
     });
   }
 
@@ -544,7 +602,7 @@ export function DesignTest({ initialExam, initialView, initialStep, catalogueRev
       {record.error ? <button type="button" className="design-quiet" onClick={reloadSyllabus}>Retry</button> : null}
       <button type="button" className="design-quiet" onClick={() => go({ ...location, step: "Paper" })}>Change exam</button>
     </div> : null}
-    {build ? <section className="design-build-screen" aria-label="Build your test">
+    {build || review && loaded ? <section className="design-build-screen" aria-label="Build your test" hidden={!build}>
       <div className="design-toolbar">
         <button type="button" className="design-quiet design-exam-back" aria-label="Change exam" onClick={() => go({ ...location, step: "Paper" })}>‹ {exam}</button>
         <select ref={paperControl} aria-label="Paper" value={viewId} onChange={event => go({ ...location, viewId: event.target.value })}>
@@ -555,7 +613,10 @@ export function DesignTest({ initialExam, initialView, initialStep, catalogueRev
           {yearButtonLabel} <span aria-hidden="true">{yearOpen ? "▴" : "▾"}</span>
         </button>
       </div>
-      {!record ? <p className="design-empty" role="status">Loading syllabus…</p> : null}
+      {!record ? <div className="design-syllabus-loading">
+        <p role="status">Loading syllabus…</p>
+        <div className="design-skeleton" aria-hidden="true"><span /><span /><span /></div>
+      </div> : null}
       {record && !loaded ? <div className="design-empty">
         <p role="alert">{record.error ?? "This paper is unavailable. Choose another paper."}</p>
         {record.error ? <button type="button" className="design-quiet" onClick={reloadSyllabus}>Retry</button> : null}
@@ -579,22 +640,22 @@ export function DesignTest({ initialExam, initialView, initialStep, catalogueRev
         })}</div>
         {!sources.length ? <p className="design-source-message">{availabilityIssue}</p> : null}
       </div>
-      <div className="design-panes" role="group" aria-label="Workbench panels">
+      <div className="design-panes" ref={paneTabs} data-pane={pane} role="group" aria-label="Workbench panels">
         <button type="button" ref={topicsTab} aria-controls="design-syllabus" aria-pressed={pane === "topics"}
-          onClick={() => setPane("topics")}>Topics</button>
+          onClick={() => switchPane("topics")}>Topics</button>
         <button type="button" ref={mixTab} aria-controls="design-mix" aria-pressed={pane === "mix"}
           aria-label={"Mix, " + format.format(total) + (total === 1 ? " question" : " questions")}
-          onClick={() => setPane("mix")}>Mix <span className="design-pane-count" aria-hidden="true">{format.format(total)}</span></button>
+          onClick={() => switchPane("mix")}>Mix <span className="design-pane-count" aria-hidden="true">{format.format(total)}</span></button>
       </div>
-      <div className="design-workarea" data-pane={pane} data-switching>
+      <div className="design-workarea" ref={workarea} data-pane={pane}>
         <TopicTree key={viewId} index={index} roots={view.subjectIds} scopeIds={scopeIds} added={addedIds}
           candidateIds={mix.candidateIds} hasSelectedDescendant={mix.hasSelectedDescendant} dragging={dragging} onAdd={addTopic} onDrag={setDrag} />
         <section className="design-mix" id="design-mix" aria-labelledby="design-mix-title">
           <header className="design-mix-head">
-            <div><h2 id="design-mix-title" ref={heading} tabIndex={-1}>Your test</h2>
+            <div><h2 id="design-mix-title" ref={mixHeading} tabIndex={-1}>Your test</h2>
               <p className="design-count"><strong>{format.format(total)}</strong> {total === 1 ? "question" : "questions"}</p>
             </div>
-            <button type="button" ref={previewTrigger} className="design-primary" disabled={!canReview}
+            <button type="button" className="design-primary" disabled={!canReview}
               onClick={() => go({ ...location, step: "Review" })}>Preview test <span aria-hidden="true">→</span></button>
           </header>
           {breakdown.size > 1 ? <div className="design-composition" aria-hidden="true">
@@ -612,7 +673,7 @@ export function DesignTest({ initialExam, initialView, initialStep, catalogueRev
               if (!(event.relatedTarget instanceof Node) || !event.currentTarget.contains(event.relatedTarget)) setOverBoard(false);
             }}
             onDrop={dropTopic}>
-            {rows.map(row => {
+            <div className="design-mix-rows" ref={mixRows}>{rows.map(row => {
               const node = index.nodesById.get(row.scopeId);
               const label = rowLabel(row.scopeId);
               const detail = node?.parentId ? ancestors(row.scopeId, index).slice(0, -1).map(part => part.label).join(" › ")
@@ -621,14 +682,14 @@ export function DesignTest({ initialExam, initialView, initialStep, catalogueRev
                 label={label} detail={detail} tone={subjectTone(node?.subjectId)} count={row.count} requested={row.requested}
                 available={row.available} shortage={shortages.has(row.scopeId)} entering={entering === row.scopeId}
                 onCount={count => updateCount(row.scopeId, count)} onRemove={() => removeTopic(row.scopeId)} />;
-            })}
+            })}</div>
             <div className="design-target">
               {!rows.length ? <span className="design-target-icon" aria-hidden="true">+</span> : null}
               <strong className="design-mouse">{overBoard && dragging ? "Add " + rowLabel(dragging) : rows.length ? "Drop another topic here" : "Drag a topic here"}</strong>
               {!rows.length ? <>
                 <strong className="design-touch">Add a topic to start</strong>
                 <button className="design-quiet design-compact" type="button" onClick={() => {
-                  setPane("topics");
+                  switchPane("topics");
                   topicsTab.current?.focus({ preventScroll: true });
                 }}>Browse topics</button>
               </> : null}
@@ -639,10 +700,8 @@ export function DesignTest({ initialExam, initialView, initialStep, catalogueRev
       </> : null}
     </section> : null}
     {review && index && mix ? <section className="design-preview" aria-labelledby="design-review-title">
-      <button type="button" className="design-quiet design-return" disabled={!!sending} onClick={() => {
-        setPane("mix");
-        go({ ...location, step: "Topics" });
-      }}>← Edit mix</button>
+      <button type="button" className="design-quiet design-return" disabled={!!sending}
+        onClick={() => go({ ...location, step: "Topics" })}>← Edit mix</button>
       <h2 id="design-review-title" ref={heading} tabIndex={-1}>Review your test</h2>
       <p className="design-paper-tag">{exam} · {paperLabel}</p>
       <dl className="design-review-facts">
