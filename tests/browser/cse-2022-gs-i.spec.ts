@@ -59,7 +59,7 @@ test('2022 GS links the inline withdrawal, Trends and standalone legacy question
   const card=page.locator('.pyq-search-card').filter({hasText:'CSE 2022 · GS-I · Q88'});
   await expect(card.getByRole('cell',{name:'Cabo Delgado',exact:true})).toBeVisible();
   await expect(card.getByRole('link',{name:/in the CSE syllabus/})).toHaveAttribute('href',/view=cse-gs/);
-  await card.getByRole('link',{name:'Open question and source'}).click();
+  await card.getByRole('link',{name:/^Original source for /}).click();
   await expect(page).toHaveURL(/\/pyqs\/CSE\/2022\/cse-2022-gs-i-88$/);
   await expect(page.getByRole('link',{name:'Original question booklet · PDF page 39'})).toHaveAttribute('href',/general-studies-paper-i-7-1\.pdf\?download=1#page=39$/);
 });

@@ -9,8 +9,20 @@ export const metadata: Metadata = {
   description: "Combine subjects and subtopics, choose CSE, CAPF, CDS or NDA sources for each path, and practise exact official PYQs.",
 };
 
-export default async function Home({searchParams}:{searchParams:Promise<{q?:string}>}) {
-  const {q=''}=await searchParams;
-  if (q.trim()) return <><SiteHeader searchQuery={q} /><main className="pyq-page is-searching"><PyqSearch query={q}/></main></>;
+function firstValue(value?: string | string[]) {
+  return Array.isArray(value) ? value[0] : value;
+}
+
+export default async function Home({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const params = await searchParams;
+  const query = firstValue(params.q)?.trim().slice(0, 160);
+  if (query) {
+    return <>
+      <SiteHeader searchQuery={query} />
+      <main className="pyq-page is-searching">
+        <PyqSearch query={query} exam={firstValue(params.exam)} page={firstValue(params.page)} />
+      </main>
+    </>;
+  }
   return <ArchiveWorkspace key="CSE" initialInventory={getPreparationExplorerInventory("CSE")} />;
 }

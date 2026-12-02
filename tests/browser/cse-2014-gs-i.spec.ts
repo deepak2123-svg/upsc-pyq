@@ -57,6 +57,6 @@ test('2014 GS is linked from Papers, Trends, the syllabus and its source booklet
   await page.goto('/?q=2014%20Mahaparinirvana');
   const question=page.locator('.pyq-search-card').filter({hasText:'CSE 2014 · GS-I · Q85'});
   await expect(question.getByRole('link',{name:/in the CSE syllabus/}).first()).toHaveAttribute('href',/sculpture-and-iconography.*view=cse-gs/);
-  await question.getByRole('link',{name:'Open question and source'}).click();
+  await question.getByRole('link',{name:/^Original source for /}).click();
   await expect(page.getByRole('link',{name:'Original question booklet · PDF page 38'})).toHaveAttribute('href',/General%20studies-I\.pdf#page=38$/);
 });

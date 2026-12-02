@@ -60,7 +60,7 @@ test('2018 CSAT connects Papers, Trends, subcategories and the official source',
   const question=page.locator('.pyq-search-card').filter({hasText:'CSE 2018 · GS-II · Q66'});
   await expect(question.getByRole('link',{name:/in the CSE syllabus/})).toHaveAttribute('href',/cubes-and-spatial-reasoning.*view=cse-csat/);
   await expect(question.locator('.practice-option-image')).toHaveCount(4);
-  await question.getByRole('link',{name:'Open question and source'}).click();
+  await question.getByRole('link',{name:/^Original source for /}).click();
   await expect(page.getByRole('link',{name:'Original question booklet · PDF page 33'})).toHaveAttribute('href',/QP-CSP-18-GS-II-C\.pdf#page=33$/);
   await expect(page.locator('.pyq-options .practice-option-image')).toHaveCount(4);
 });

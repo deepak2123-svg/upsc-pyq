@@ -54,6 +54,6 @@ test('2020 GS is linked from Papers, Trends, the syllabus and its source booklet
   await page.goto('/?q=2020%20Talanoa%20Dialogue');
   const question=page.locator('.pyq-search-card').filter({hasText:'CSE 2020 · GS-I · Q10'});
   await expect(question.getByRole('link',{name:/in the CSE syllabus/}).first()).toHaveAttribute('href',/agreements-and-initiatives-by-mandate.*view=cse-gs/);
-  await question.getByRole('link',{name:'Open question and source'}).click();
+  await question.getByRole('link',{name:/^Original source for /}).click();
   await expect(page.getByRole('link',{name:'Original question booklet · PDF page 5'})).toHaveAttribute('href',/general-studies-paper-i-11\.pdf\?download=1#page=5$/);
 });

@@ -161,7 +161,7 @@ test('search renders the historical biographies question with its History syllab
   const renderedQuestion = html.match(/<article class="pyq-search-card">[^]*?<\/article>/g)
     ?.find(card => card.includes('Vikramankadevacharita'));
   assert.ok(renderedQuestion);
-  assert.match(renderedQuestion, /Medieval India.*Sources and Chronology.*Literary sources/);
+  assert.match(renderedQuestion, /<strong>Literary sources<\/strong>.*Medieval India.*Sources and Chronology/);
   assert.doesNotMatch(renderedQuestion, /Geomorphic Processes and Landforms/);
 });
 

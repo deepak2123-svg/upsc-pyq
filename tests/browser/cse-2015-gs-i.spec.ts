@@ -57,6 +57,6 @@ test('2015 GS is linked from Papers, Trends, the syllabus and its source booklet
   await page.goto('/?q=2015%20Champaka');
   const question=page.locator('.pyq-search-card').filter({hasText:'CSE 2015 · GS-I · Q35'});
   await expect(question.getByRole('link',{name:/in the CSE syllabus/}).first()).toHaveAttribute('href',/historical-geography.*view=cse-gs/);
-  await question.getByRole('link',{name:'Open question and source'}).click();
+  await question.getByRole('link',{name:/^Original source for /}).click();
   await expect(page.getByRole('link',{name:'Original question booklet · PDF page 12'})).toHaveAttribute('href',/Paper-I_1\.pdf#page=12$/);
 });

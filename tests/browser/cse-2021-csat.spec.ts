@@ -62,6 +62,6 @@ test('2021 CSAT has its own Papers selection, Trends column and syllabus source 
   await page.goto('/?q=2021%20fastest%20run%20scorer');
   const question=page.locator('.pyq-search-card').filter({hasText:'CSE 2021 · GS-II · Q45'});
   await expect(question.getByRole('link',{name:/in the CSE syllabus/})).toHaveAttribute('href',/tables.*view=cse-csat/);
-  await question.getByRole('link',{name:'Open question and source'}).click();
+  await question.getByRole('link',{name:/^Original source for /}).click();
   await expect(page.getByRole('link',{name:'Original question booklet · PDF page 31'})).toHaveAttribute('href',/general-studies-paper-ii-9-1\.pdf\?download=1#page=31$/);
 });

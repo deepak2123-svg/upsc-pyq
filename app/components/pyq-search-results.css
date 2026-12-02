@@ -1,0 +1,194 @@
+.pyq-search {
+  min-width: 0;
+  padding: clamp(20px, 2.5vw, 36px) 0 28px;
+}
+
+.pyq-search-results {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.pyq-search-heading h1 {
+  max-width: 62ch;
+  margin: 0 0 6px;
+  color: var(--ink);
+  font-size: clamp(24px, 3vw, 38px);
+  font-weight: 740;
+  line-height: 1.15;
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+}
+
+.pyq-search-summary {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.pyq-search-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.pyq-search-filters a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 13px;
+  white-space: nowrap;
+  transition: border-color .15s ease, background .15s ease;
+}
+
+.pyq-search-filters a i,
+.pyq-search-exam-group > header i {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: var(--exam-color);
+}
+
+.pyq-search-filters a span {
+  margin-left: auto;
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 670;
+  font-variant-numeric: tabular-nums;
+}
+
+.pyq-search-filters a:hover {
+  border-color: color-mix(in srgb, var(--exam-color) 60%, var(--line));
+}
+
+.pyq-search-filters a[aria-current] {
+  border-color: color-mix(in srgb, var(--exam-color) 55%, var(--line));
+  background: color-mix(in srgb, var(--exam-color) 8%, var(--surface));
+}
+
+.pyq-search-filters a[aria-current] span {
+  background: color-mix(in srgb, var(--exam-color) 12%, var(--surface));
+  color: var(--ink);
+}
+
+.pyq-search-exam-group {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding-top: 4px;
+}
+
+.pyq-search-exam-group > header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.pyq-search-exam-group h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 730;
+}
+
+.pyq-search-exam-cards {
+  min-width: 0;
+  column-count: 2;
+  column-gap: 14px;
+}
+
+.pyq-search-exam-cards > .pyq-search-card {
+  width: 100%;
+  margin: 0 0 14px;
+  break-inside: avoid;
+}
+
+.pyq-search-exam-cards:has(> .pyq-search-card:only-child) {
+  max-width: 760px;
+  column-count: 1;
+}
+
+.pyq-search-pages {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 6px;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.pyq-search-pages p {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.pyq-search-pages a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  grid-row: 1;
+  min-height: 44px;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 670;
+}
+
+.pyq-search-pages a:hover {
+  background: var(--accent-soft);
+}
+
+.pyq-search-pages a[rel="prev"] { grid-column: 1; justify-self: start; }
+.pyq-search-pages a[rel="next"] { grid-column: 3; justify-self: end; }
+
+@media (min-width: 1500px) {
+  .pyq-search-exam-cards { column-count: 3; }
+}
+
+@media (min-width: 2100px) {
+  .pyq-search-exam-cards { column-count: 4; }
+}
+
+@media (max-width: 700px) {
+  .pyq-page.is-searching { width: calc(100% - 24px); }
+  .pyq-search-results { gap: 14px; }
+  .pyq-search-filters {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .pyq-search-filters a {
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding: 4px 2px;
+    font-size: 12px;
+  }
+  .pyq-search-filters a i { display: none; }
+  .pyq-search-filters a span { margin: 0; }
+  .pyq-search-exam-cards { column-count: 1; }
+  .pyq-search-exam-cards > .pyq-search-card { margin-bottom: 10px; }
+}

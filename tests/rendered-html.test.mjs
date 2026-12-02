@@ -70,7 +70,7 @@ test('homepage search returns answer-free matching MCQs and supports option text
   assert.match(html,/matching MCQ/);
   assert.match(html,/Hypobromous acid/);
   assert.match(html,/HBrO₄/);
-  assert.match(html,/NDA<!-- --> <!-- -->2021/);
+  assert.match(html,/NDA 2021 · I · Q56/);
   assert.doesNotMatch(html,/Correct answer|officialAcceptedOptions|"answer"/);
 });
 

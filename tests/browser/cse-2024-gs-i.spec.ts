@@ -77,7 +77,7 @@ test('search and legacy question links show the reviewed edition and original PD
   await page.goto('/?q=Gersoppa');
   const geography = page.locator('.pyq-search-card').filter({hasText:'CSE 2024 · GS-I · Q9'});
   await expect(geography.getByRole('columnheader',{name:'Waterfall'})).toBeVisible();
-  await geography.getByRole('link',{name:'Open question and source'}).click();
+  await geography.getByRole('link',{name:/^Original source for /}).click();
   await expect(page.getByRole('link',{name:'Original question booklet · PDF page 5'})).toHaveAttribute('href',/general-studies-paper-i-4-1\.pdf#page=5$/);
   await page.goto('/pyqs/CSE/2024/cse-2024-gs-i-95');
   await expect(page.getByText('CSE 2024 · GS-I · Question 96')).toBeVisible();
@@ -85,7 +85,7 @@ test('search and legacy question links show the reviewed edition and original PD
   await page.goto('/?q=2025%20degradation%20of%20ecosystems');
   const csat = page.locator('.pyq-search-card').filter({hasText:'CSE 2025 · GS-II · Q2'});
   await expect(csat.getByRole('link',{name:/in the CSE syllabus/})).toHaveAttribute('href',/view=cse-csat/);
-  await csat.getByRole('link',{name:'Open question and source'}).click();
+  await csat.getByRole('link',{name:/^Original source for /}).click();
   await expect(page.locator('.pyq-stem')).toContainText('Maintaining an ecosystem just to conserve biodiversity');
   await expect(page.getByRole('link',{name:'Original question booklet · PDF page 3'})).toHaveAttribute('href',/PAPER-II-26052025-1\.pdf#page=3$/);
 });

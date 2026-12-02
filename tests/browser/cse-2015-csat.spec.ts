@@ -71,7 +71,7 @@ test('2015 CSAT links its paper row, Trends, syllabus and original source',async
   await page.goto('/?q=2015%20logically%20possible%20orders');
   const found=page.locator('.pyq-search-card').filter({hasText:'CSE 2015 · GS-II · Q73'});
   await expect(found.getByRole('link',{name:/in the CSE syllabus/})).toHaveAttribute('href',/arrangements-and-puzzles.*view=cse-csat/);
-  await found.getByRole('link',{name:'Open question and source'}).click();
+  await found.getByRole('link',{name:/^Original source for /}).click();
   await expect(page.getByText(/A, B, C, D, E and F are cousins/).first()).toBeVisible();
   await expect(page.getByRole('link',{name:'Original question booklet · PDF page 36'})).toHaveAttribute('href',/Paper-II\.pdf#page=36$/);
 });

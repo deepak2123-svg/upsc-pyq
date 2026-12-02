@@ -52,6 +52,6 @@ test('2019 GS is linked from Papers, Trends, the syllabus and its source booklet
   await page.goto('/?q=2019%20Siachen');
   const question=page.locator('.pyq-search-card').filter({hasText:'CSE 2019 · GS-I · Q38'});
   await expect(question.getByRole('link',{name:/in the CSE syllabus/}).first()).toHaveAttribute('href',/himalayan-rivers.*view=cse-gs/);
-  await question.getByRole('link',{name:'Open question and source'}).click();
+  await question.getByRole('link',{name:/^Original source for /}).click();
   await expect(page.getByRole('link',{name:'Original question booklet · PDF page 17'})).toHaveAttribute('href',/general-studies-paper-i-13\.pdf\?download=1#page=17$/);
 });

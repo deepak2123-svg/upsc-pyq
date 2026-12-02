@@ -52,6 +52,6 @@ test('2018 GS is linked from Papers, Trends, the syllabus and its source booklet
   await page.goto('/?q=2018%20Kirkuk');
   const question=page.locator('.pyq-search-card').filter({hasText:'CSE 2018 · GS-I · Q37'});
   await expect(question.getByRole('link',{name:/in the CSE syllabus/}).first()).toHaveAttribute('href',/places-in-news.*view=cse-gs/);
-  await question.getByRole('link',{name:'Open question and source'}).click();
+  await question.getByRole('link',{name:/^Original source for /}).click();
   await expect(page.getByRole('link',{name:'Original question booklet · PDF page 19'})).toHaveAttribute('href',/QP-CSP-18-GS-I-C\.pdf#page=19$/);
 });

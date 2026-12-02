@@ -65,6 +65,6 @@ test('2023 CSAT is separately listed and links to the reviewed CSAT subtopic and
   await page.goto('/?q=2023%20rectangular%20floor');
   const found=page.locator('.pyq-search-card').filter({hasText:'CSE 2023 · GS-II · Q67'});
   await expect(found.getByRole('link',{name:/in the CSE syllabus/})).toHaveAttribute('href',/area-and-tiling.*view=cse-csat/);
-  await found.getByRole('link',{name:'Open question and source'}).click();
+  await found.getByRole('link',{name:/^Original source for /}).click();
   await expect(page.getByRole('link',{name:'Original question booklet · PDF page 37'})).toHaveAttribute('href',/general-studies-paper-ii-6-1\.pdf#page=37$/);
 });

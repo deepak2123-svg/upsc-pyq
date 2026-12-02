@@ -52,6 +52,6 @@ test('2017 GS is linked from Papers, Trends, the syllabus and its source booklet
   await page.goto('/?q=2017%20geographically%20closest%20Nicobar');
   const question=page.locator('.pyq-search-card').filter({hasText:'CSE 2017 · GS-I · Q98'});
   await expect(question.getByRole('link',{name:/in the CSE syllabus/}).first()).toHaveAttribute('href',/islands-and-peninsulas.*view=cse-gs/);
-  await question.getByRole('link',{name:'Open question and source'}).click();
+  await question.getByRole('link',{name:/^Original source for /}).click();
   await expect(page.getByRole('link',{name:'Original question booklet · PDF page 35'})).toHaveAttribute('href',/general-studies-paper-i-16\.pdf\?download=1#page=35$/);
 });

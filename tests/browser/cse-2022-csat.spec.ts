@@ -64,7 +64,7 @@ test('2022 CSAT stays separate from GS in Papers, Trends and the PYQ search',asy
   await page.goto('/?q=2022%20deforestation%20and%20denudation');
   const found=page.locator('.pyq-search-card').filter({hasText:'CSE 2022 · GS-II · Q3'});
   await expect(found.getByRole('link',{name:/in the CSE syllabus/})).toHaveAttribute('href',/inference-and-assumptions.*view=cse-csat/);
-  await found.getByRole('link',{name:'Open question and source'}).click();
+  await found.getByRole('link',{name:/^Original source for /}).click();
   await expect(page.getByText(/Sutlej-Ganga Plains/, {exact:false}).first()).toBeVisible();
   await expect(page.getByRole('link',{name:'Original question booklet · PDF page 5'})).toHaveAttribute('href',/general-studies-paper-ii-7-1\.pdf\?download=1#page=5$/);
 });

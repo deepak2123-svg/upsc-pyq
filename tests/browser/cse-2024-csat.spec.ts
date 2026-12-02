@@ -67,7 +67,7 @@ test('2024 CSAT has its own paper and study-topic links', async ({page}) => {
   await page.goto('/?q=2024%20calendar%20for%20the%20year%202025');
   const found = page.locator('.pyq-search-card').filter({hasText:'CSE 2024 · GS-II · Q38'});
   await expect(found.getByRole('link',{name:/in the CSE syllabus/})).toHaveAttribute('href',/clocks-and-calendars.*view=cse-csat/);
-  await found.getByRole('link',{name:'Open question and source'}).click();
+  await found.getByRole('link',{name:/^Original source for /}).click();
   await expect(page.getByRole('link',{name:'Original question booklet · PDF page 19'})).toHaveAttribute('href',/general-studies-paper-ii-4-1\.pdf#page=19$/);
 });
 

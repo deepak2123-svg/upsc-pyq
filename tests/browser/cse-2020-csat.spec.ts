@@ -64,6 +64,6 @@ test('2020 CSAT connects Tables to the 2020 paper and original source',async({pa
   await page.goto('/?q=2020%20natural%20growth%20rate');
   const question=page.locator('.pyq-search-card').filter({hasText:'CSE 2020 · GS-II · Q52'});
   await expect(question.getByRole('link',{name:/in the CSE syllabus/})).toHaveAttribute('href',/tables.*view=cse-csat/);
-  await question.getByRole('link',{name:'Open question and source'}).click();
+  await question.getByRole('link',{name:/^Original source for /}).click();
   await expect(page.getByRole('link',{name:'Original question booklet · PDF page 33'})).toHaveAttribute('href',/general-studies-paper-ii-11\.pdf\?download=1#page=33$/);
 });

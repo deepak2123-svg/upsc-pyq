@@ -57,6 +57,6 @@ test('2013 GS is linked from Papers, Trends, the syllabus and its source booklet
   await page.goto('/?q=2013%20Dongaria%20Kondh');
   const question=page.locator('.pyq-search-card').filter({hasText:'CSE 2013 · GS-I · Q73'});
   await expect(question.getByRole('link',{name:/in the CSE syllabus/}).first()).toHaveAttribute('href',/(?:scheduled-tribes|tribe).*view=cse-gs/);
-  await question.getByRole('link',{name:'Open question and source'}).click();
+  await question.getByRole('link',{name:/^Original source for /}).click();
   await expect(page.getByRole('link',{name:'Original question booklet · PDF page 32'})).toHaveAttribute('href',/gs-1_a\.pdf#page=32$/);
 });

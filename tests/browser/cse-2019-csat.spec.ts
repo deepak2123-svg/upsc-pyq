@@ -58,6 +58,6 @@ test('2019 CSAT connects the paper, Trends, reasoning subcategory and source',as
   await page.goto('/?q=2019%20position%20of%20B');
   const question=page.locator('.pyq-search-card').filter({hasText:'CSE 2019 · GS-II · Q76'});
   await expect(question.getByRole('link',{name:/in the CSE syllabus/})).toHaveAttribute('href',/arrangements-and-puzzles.*view=cse-csat/);
-  await question.getByRole('link',{name:'Open question and source'}).click();
+  await question.getByRole('link',{name:/^Original source for /}).click();
   await expect(page.getByRole('link',{name:'Original question booklet · PDF page 43'})).toHaveAttribute('href',/general-studies-paper-ii-13\.pdf\?download=1#page=43$/);
 });
