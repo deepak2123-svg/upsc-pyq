@@ -89,6 +89,6 @@ export const csatSyllabus: readonly SyllabusSection[] = [
     ['Measurement', ['Units and conversions', 'Area and tiling']],
   ]],
   ['Data Interpretation', [
-    ['Interpreting data', ['Tables', 'Bar and line charts', 'Pie charts', 'Graphs and data sufficiency']],
+    ['Interpreting data', ['Tables', 'Bar and line charts', 'Pie charts', 'Graphs and data sufficiency', 'Summary statistics and distributions']],
   ]],
 ];
