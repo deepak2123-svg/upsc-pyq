@@ -139,9 +139,12 @@ export function ResultsClient({ id }: { id: string }) {
   const recipe = attempt.snapshot.recipe;
   const customMix = "version" in recipe && recipe.version === 6 ? recipe : null;
   const score = ready ? attempt.snapshot.questions.reduce((total, question) => total + questionMarks(attempt, question), 0) : 0;
-  const completeCsat = attempt.snapshot.recipe && 'version' in attempt.snapshot.recipe && attempt.snapshot.recipe.version === 5
-    && attempt.snapshot.recipe.paperKeys.length === 1 && attempt.snapshot.questions.length === 80
-    && attempt.snapshot.questions.every(question => isCseCsat(question) && question.year >= 2015);
+  const csatYear = attempt.snapshot.questions[0]?.year;
+  const csatExclusions = attempt.snapshot.sourceExclusions?.filter(item => isCseCsat(item) && item.year === csatYear) ?? [];
+  const completeCsat = 'version' in recipe && recipe.version === 5 && csatYear !== undefined && csatYear >= 2015
+    && recipe.paperKeys.length === 1 && recipe.paperKeys[0] === `CSE:csat:${csatYear}`
+    && attempt.snapshot.questions.length + csatExclusions.length === 80
+    && attempt.snapshot.questions.every(question => isCseCsat(question) && question.year === csatYear);
   const maximumScore = attempt.snapshot.questions.reduce((total, question) => questionExclusion(question.id, question.contentRevision ?? 0) ? total : total + markingRule(question).positive, 0);
   return (
     <main className="results-page pyq-page exam-results">

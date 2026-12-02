@@ -1,0 +1,3070 @@
+{
+  "paperId": "cse-2022-csat",
+  "records": [
+    {
+      "number": 1,
+      "candidateId": "cse-2022-csat-1",
+      "sourcePages": [
+        3
+      ],
+      "questionPage": 3,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "Unsustainability in production pattern is due to which of the following?",
+          "1. Heavy dependence on fossil fuels",
+          "2. Limited availability of resources",
+          "3. Expansion of recycling",
+          "Select the correct answer using the code given below."
+        ],
+        "options": {
+          "A": "1 and 2 only",
+          "B": "2 only",
+          "C": "1 and 3 only",
+          "D": "1, 2 and 3"
+        },
+        "sharedContextId": "cse-2022-csat-passage-1"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:explicit-information",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Explicit information",
+        "rationale": "The item asks the candidate to identify the causes of unsustainable production given in the passage.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 2,
+      "candidateId": "cse-2022-csat-2",
+      "sourcePages": [
+        3
+      ],
+      "questionPage": 3,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "Consider the following statements:",
+          "Developed countries can support developing countries’ transition to sustainable human development by",
+          "1. making clean energy sources available at low cost",
+          "2. providing loans for improving their public transport at nominal interest rates",
+          "3. encouraging them to change their production and consumption patterns",
+          "Which of the statements given above is/are correct?"
+        ],
+        "options": {
+          "A": "1 only",
+          "B": "1 and 2 only",
+          "C": "2 and 3 only",
+          "D": "1, 2 and 3"
+        },
+        "sharedContextId": "cse-2022-csat-passage-1"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to judge which proposed kinds of support follow from the development passage.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 3,
+      "candidateId": "cse-2022-csat-3",
+      "sourcePages": [
+        3,
+        5
+      ],
+      "questionPage": 5,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "According to the passage given above, deforestation and denudation will ultimately lead to which of the following?",
+          "1. Depletion of soil resource",
+          "2. Shortage of land for the common man",
+          "3. Lack of water for cultivation",
+          "Select the correct answer using the code given below."
+        ],
+        "options": {
+          "A": "1 and 2 only",
+          "B": "2 and 3 only",
+          "C": "1 and 3 only",
+          "D": "1, 2 and 3"
+        },
+        "sharedContextId": "cse-2022-csat-passage-3"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to infer the consequences of deforestation and denudation from the passage.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 4,
+      "candidateId": "cse-2022-csat-4",
+      "sourcePages": [
+        5
+      ],
+      "questionPage": 5,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "What is the value of X in the sequence 20, 10, 10, 15, 30, 75, X?"
+        ],
+        "options": {
+          "A": "105",
+          "B": "120",
+          "C": "150",
+          "D": "225"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:sequences-and-patterns",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Sequences and patterns",
+        "rationale": "The item asks the candidate to identify the successive multipliers in the number sequence.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 5,
+      "candidateId": "cse-2022-csat-5",
+      "sourcePages": [
+        5
+      ],
+      "questionPage": 5,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "An Identity Card has the number ABCDEFG, not necessarily in that order, where each letter represents a distinct digit (1, 2, 4, 5, 7, 8, 9 only). The number is divisible by 9. After deleting the first digit from the right, the resulting number is divisible by 6. After deleting two digits from the right of original number, the resulting number is divisible by 5. After deleting three digits from the right of original number, the resulting number is divisible by 4. After deleting four digits from the right of original number, the resulting number is divisible by 3. After deleting five digits from the right of original number, the resulting number is divisible by 2. Which of the following is a possible value for the sum of the middle three digits of the number?"
+        ],
+        "options": {
+          "A": "8",
+          "B": "9",
+          "C": "11",
+          "D": "12"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:divisibility",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Divisibility",
+        "rationale": "The item asks the candidate to apply divisibility constraints to successive digit prefixes.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 6,
+      "candidateId": "cse-2022-csat-6",
+      "sourcePages": [
+        5
+      ],
+      "questionPage": 5,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "Two friends X and Y start running and they run together for 50 m in the same direction and reach a point. X turns right and runs 60 m, while Y turns left and runs 40 m. Then X turns left and runs 50 m and stops, while Y turns right and runs 50 m and then stops. How far are the two friends from each other now?"
+        ],
+        "options": {
+          "A": "100 m",
+          "B": "90 m",
+          "C": "60 m",
+          "D": "50 m"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:directions-and-relations",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Directions and relations",
+        "rationale": "The item asks the candidate to trace the two runners’ turns and compare their final positions.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 7,
+      "candidateId": "cse-2022-csat-7",
+      "sourcePages": [
+        7
+      ],
+      "questionPage": 7,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "Which date of June 2099 among the following is Sunday?"
+        ],
+        "options": {
+          "A": "4",
+          "B": "5",
+          "C": "6",
+          "D": "7"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:general-mental-ability:mental-ability:clocks-and-calendars",
+        "section": "General Mental Ability",
+        "chapter": "Mental ability",
+        "leaf": "Clocks and calendars",
+        "rationale": "The item asks the candidate to determine a weekday for a future Gregorian date.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 8,
+      "candidateId": "cse-2022-csat-8",
+      "sourcePages": [
+        7
+      ],
+      "questionPage": 7,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "A bill for ₹1,840 is paid in the denominations of ₹50, ₹20 and ₹10 notes. 50 notes in all are used. Consider the following statements:",
+          "1. 25 notes of ₹50 are used and the remaining are in the denominations of ₹20 and ₹10.",
+          "2. 35 notes of ₹20 are used and the remaining are in the denominations of ₹50 and ₹10.",
+          "3. 20 notes of ₹10 are used and the remaining are in the denominations of ₹50 and ₹20.",
+          "Which of the above statements are \\(\\textbf{\\textit{not}}\\) correct?"
+        ],
+        "options": {
+          "A": "1 and 2 only",
+          "B": "2 and 3 only",
+          "C": "1 and 3 only",
+          "D": "1, 2 and 3"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:expressions-and-equations:simultaneous-equations-and-inequalities",
+        "section": "Basic Numeracy",
+        "chapter": "Expressions and equations",
+        "leaf": "Simultaneous equations and inequalities",
+        "rationale": "The item asks the candidate to check note-count and total-value equations with nonnegative integer counts.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 9,
+      "candidateId": "cse-2022-csat-9",
+      "sourcePages": [
+        7
+      ],
+      "questionPage": 7,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "Which number amongst \\(2^{40}\\), \\(3^{21}\\), \\(4^{18}\\) and \\(8^{12}\\) is the smallest?"
+        ],
+        "options": {
+          "A": "\\(2^{40}\\)",
+          "B": "\\(3^{21}\\)",
+          "C": "\\(4^{18}\\)",
+          "D": "\\(8^{12}\\)"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:powers-roots-and-logarithms",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Powers, roots and logarithms",
+        "rationale": "The item asks the candidate to compare four exponential values by expressing powers on comparable bases.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 10,
+      "candidateId": "cse-2022-csat-10",
+      "sourcePages": [
+        7
+      ],
+      "questionPage": 7,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "The digits 1 to 9 are arranged in three rows in such a way that each row contains three digits, and the number formed in the second row is twice the number formed in the first row; and the number formed in the third row is thrice the number formed in the first row. Repetition of digits is not allowed. If only three of the four digits 2, 3, 7 and 9 are allowed to use in the first row, how many such combinations are possible to be arranged in the three rows?"
+        ],
+        "options": {
+          "A": "4",
+          "B": "3",
+          "C": "2",
+          "D": "1"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Counting and arrangements",
+        "rationale": "The item asks the candidate to enumerate three-digit choices under digit uniqueness and multiple constraints.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 11,
+      "candidateId": "cse-2022-csat-11",
+      "sourcePages": [
+        9
+      ],
+      "questionPage": 9,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "Which one of the following statements best reflects the message of the author of the passage?"
+        ],
+        "options": {
+          "A": "We assume that in a democracy, any politician is qualified to administer a State.",
+          "B": "Politicians should be selected from those trained in administration.",
+          "C": "We need to devise a method of barring incompetence from public office.",
+          "D": "As voters select their administrators, the eligibility of politicians to administer a State cannot be questioned."
+        },
+        "sharedContextId": "cse-2022-csat-passage-11"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Central idea",
+        "rationale": "The item asks the candidate to identify the author’s overall point about competence in government.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 12,
+      "candidateId": "cse-2022-csat-12",
+      "sourcePages": [
+        9
+      ],
+      "questionPage": 9,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "Why is the methodology adopted in India to count the ‘poor’ debatable?"
+        ],
+        "options": {
+          "A": "There is some confusion regarding what should constitute the ‘poverty line’.",
+          "B": "There are wide diversities in the condition of the rural and urban poor.",
+          "C": "There is no uniform global standard for measuring income poverty.",
+          "D": "It is based on the proposition of poverty as meagre income or buying capacity."
+        },
+        "sharedContextId": "cse-2022-csat-passage-12"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:explicit-information",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Explicit information",
+        "rationale": "The item asks the candidate to identify the stated limitation of the poverty-counting methodology.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 13,
+      "candidateId": "cse-2022-csat-13",
+      "sourcePages": [
+        9,
+        11
+      ],
+      "questionPage": 11,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "Why is income poverty only one measure of counting the ‘poor’?"
+        ],
+        "options": {
+          "A": "It talks of only one kind of deprivation ignoring all others.",
+          "B": "Other deprivations in a human life have nothing to do with lack of purchasing power.",
+          "C": "Income poverty is not a permanent condition, it changes from time to time.",
+          "D": "Income poverty restricts human choices only at a point of time."
+        },
+        "sharedContextId": "cse-2022-csat-passage-12"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:explicit-information",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Explicit information",
+        "rationale": "The item asks the candidate to recognise the passage’s distinction between income and other deprivations.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 14,
+      "candidateId": "cse-2022-csat-14",
+      "sourcePages": [
+        9,
+        11
+      ],
+      "questionPage": 11,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "What does the author mean by ‘poverty of a life’?"
+        ],
+        "options": {
+          "A": "All deprivations in a human life which stem not only from lack of income but lack of real opportunities",
+          "B": "Impoverished state of poor people in rural and urban areas",
+          "C": "Missed opportunities in diverse personal circumstances",
+          "D": "Material as well as non-material deprivations in a human life which restrict human choices permanently"
+        },
+        "sharedContextId": "cse-2022-csat-passage-12"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:explicit-information",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Explicit information",
+        "rationale": "The item asks the candidate to identify the passage’s explanation of poverty of a life.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 15,
+      "candidateId": "cse-2022-csat-15",
+      "sourcePages": [
+        11
+      ],
+      "questionPage": 11,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "X and Y run a 3 km race along a circular course of length 300 m. Their speeds are in the ratio 3 : 2. If they start together in the same direction, how many times would the first one pass the other (the start-off is not counted as passing)?"
+        ],
+        "options": {
+          "A": "2",
+          "B": "3",
+          "C": "4",
+          "D": "5"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:applied-arithmetic:speed-time-and-distance",
+        "section": "Basic Numeracy",
+        "chapter": "Applied arithmetic",
+        "leaf": "Speed, time and distance",
+        "rationale": "The item asks the candidate to use relative speed and lap length to count overtakes.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 16,
+      "candidateId": "cse-2022-csat-16",
+      "sourcePages": [
+        11
+      ],
+      "questionPage": 11,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "If the order of the letters in the English alphabet is reversed and each letter represents the letter whose position it occupies, then which one of the following represents ‘LUCKNOW’?"
+        ],
+        "options": {
+          "A": "OGXPMLD",
+          "B": "OGXQMLE",
+          "C": "OFXPMLE",
+          "D": "OFXPMLD"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:general-mental-ability:mental-ability:coding-and-classification",
+        "section": "General Mental Ability",
+        "chapter": "Mental ability",
+        "leaf": "Coding and classification",
+        "rationale": "The item asks the candidate to decode a word using reflected alphabet positions.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 17,
+      "candidateId": "cse-2022-csat-17",
+      "sourcePages": [
+        13
+      ],
+      "questionPage": 13,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "In a tournament of Chess having 150 entrants, a player is eliminated whenever he loses a match. It is given that no match results in a tie/draw. How many matches are played in the entire tournament?"
+        ],
+        "options": {
+          "A": "151",
+          "B": "150",
+          "C": "149",
+          "D": "148"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Counting and arrangements",
+        "rationale": "The item asks the candidate to count matches by pairing each elimination with one decisive match.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 18,
+      "candidateId": "cse-2022-csat-18",
+      "sourcePages": [
+        13
+      ],
+      "questionPage": 13,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "How many 3-digit natural numbers (without repetition of digits) are there such that each digit is odd and the number is divisible by 5?"
+        ],
+        "options": {
+          "A": "8",
+          "B": "12",
+          "C": "16",
+          "D": "24"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Counting and arrangements",
+        "rationale": "The item asks the candidate to count odd-digit arrangements with a final digit fixed by divisibility by five.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 19,
+      "candidateId": "cse-2022-csat-19",
+      "sourcePages": [
+        13
+      ],
+      "questionPage": 13,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "Consider the Question and two Statements given below:",
+          "Question: Is x an integer?",
+          "Statement–1: x/3 is not an integer.",
+          "Statement–2: 3x is an integer.",
+          "Which one of the following is correct in respect of the Question and the Statements?"
+        ],
+        "options": {
+          "A": "Statement–1 alone is sufficient to answer the Question",
+          "B": "Statement–2 alone is sufficient to answer the Question",
+          "C": "Both Statement–1 and Statement–2 are sufficient to answer the Question",
+          "D": "Both Statement–1 and Statement–2 are not sufficient to answer the Question"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:data-sufficiency",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Data sufficiency",
+        "rationale": "The item asks the candidate to test whether the two integrality statements determine if x is an integer.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 20,
+      "candidateId": "cse-2022-csat-20",
+      "sourcePages": [
+        13
+      ],
+      "questionPage": 13,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "The increase in the price of a certain item was 25%. Then the price was decreased by 20% and then again increased by 10%. What is the resultant increase in the price?"
+        ],
+        "options": {
+          "A": "5%",
+          "B": "10%",
+          "C": "12·5%",
+          "D": "15%"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:commercial-arithmetic:percentages",
+        "section": "Basic Numeracy",
+        "chapter": "Commercial arithmetic",
+        "leaf": "Percentages",
+        "rationale": "The item asks the candidate to compose successive percentage increases and decreases.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 21,
+      "candidateId": "cse-2022-csat-21",
+      "sourcePages": [
+        15
+      ],
+      "questionPage": 15,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "Based on the above passage, the following assumptions have been made:",
+          "1. Development of agricultural technology is confined to developed countries.",
+          "2. Agricultural technology is not adapted in developing countries.",
+          "Which of the above assumptions is/are valid?"
+        ],
+        "options": {
+          "A": "1 only",
+          "B": "2 only",
+          "C": "Both 1 and 2",
+          "D": "Neither 1 nor 2"
+        },
+        "sharedContextId": "cse-2022-csat-passage-21"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to test claims about where agricultural techniques develop and are adapted.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 22,
+      "candidateId": "cse-2022-csat-22",
+      "sourcePages": [
+        15
+      ],
+      "questionPage": 15,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "Based on the above passage, the following assumptions have been made:",
+          "1. Poor countries need to bring about change in their existing farming techniques.",
+          "2. Developed countries have better infrastructure and they waste less food.",
+          "Which of the above assumptions is/are valid?"
+        ],
+        "options": {
+          "A": "1 only",
+          "B": "2 only",
+          "C": "Both 1 and 2",
+          "D": "Neither 1 nor 2"
+        },
+        "sharedContextId": "cse-2022-csat-passage-21"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to identify which assumptions about farming methods and waste the passage supports.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 23,
+      "candidateId": "cse-2022-csat-23",
+      "sourcePages": [
+        15
+      ],
+      "questionPage": 15,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "Based on the above passage, the following assumptions have been made:",
+          "1. Growing enough food for future generations will be a challenge.",
+          "2. Corporate farming is a viable option for food security in poor countries.",
+          "Which of the above assumptions is/are valid?"
+        ],
+        "options": {
+          "A": "1 only",
+          "B": "2 only",
+          "C": "Both 1 and 2",
+          "D": "Neither 1 nor 2"
+        },
+        "sharedContextId": "cse-2022-csat-passage-21"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to judge the implied future food challenge and the unsupported corporate farming claim.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 24,
+      "candidateId": "cse-2022-csat-24",
+      "sourcePages": [
+        17
+      ],
+      "questionPage": 17,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "The letters A, B, C, D and E are arranged in such a way that there are exactly two letters between A and E. How many such arrangements are possible?"
+        ],
+        "options": {
+          "A": "12",
+          "B": "18",
+          "C": "24",
+          "D": "36"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Counting and arrangements",
+        "rationale": "The item asks the candidate to count permutations with a fixed gap between two letters.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 25,
+      "candidateId": "cse-2022-csat-25",
+      "sourcePages": [
+        17
+      ],
+      "questionPage": 17,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "Consider the Question and two Statements given below:",
+          "Question: Is Z brother of X?",
+          "Statement–1: X is a brother of Y and Y is a brother of Z.",
+          "Statement–2: X, Y and Z are siblings.",
+          "Which one of the following is correct in respect of the Question and the Statements?"
+        ],
+        "options": {
+          "A": "Statement–1 alone is sufficient to answer the Question",
+          "B": "Statement–2 alone is sufficient to answer the Question",
+          "C": "Both Statement–1 and Statement–2 are sufficient to answer the Question",
+          "D": "Both Statement–1 and Statement–2 are not sufficient to answer the Question"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:data-sufficiency",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Data sufficiency",
+        "rationale": "The item asks the candidate to test whether two family-relation statements identify Z as X’s brother.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 26,
+      "candidateId": "cse-2022-csat-26",
+      "sourcePages": [
+        17
+      ],
+      "questionPage": 17,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "On one side of a 1·01 km long road, 101 plants are planted at equal distance from each other. What is the total distance between 5 consecutive plants?"
+        ],
+        "options": {
+          "A": "40 m",
+          "B": "40·4 m",
+          "C": "50 m",
+          "D": "50·5 m"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:measurement:units-and-conversions",
+        "section": "Basic Numeracy",
+        "chapter": "Measurement",
+        "leaf": "Units and conversions",
+        "rationale": "The item asks the candidate to convert total road length to metres and count intervals between consecutive plants.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 27,
+      "candidateId": "cse-2022-csat-27",
+      "sourcePages": [
+        17
+      ],
+      "questionPage": 17,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "A, B and C are three places such that there are three different roads from A to B, four different roads from B to C and three different roads from A to C. In how many different ways can one travel from A to C using these roads?"
+        ],
+        "options": {
+          "A": "10",
+          "B": "13",
+          "C": "15",
+          "D": "36"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Counting and arrangements",
+        "rationale": "The item asks the candidate to use the sum and product rules to count direct and two-leg journeys.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 28,
+      "candidateId": "cse-2022-csat-28",
+      "sourcePages": [
+        17
+      ],
+      "questionPage": 17,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "A has some coins. He gives half of the coins and 2 more to B. B gives half of the coins and 2 more to C. C gives half of the coins and 2 more to D. The number of coins D has now, is the smallest two-digit number. How many coins does A have in the beginning?"
+        ],
+        "options": {
+          "A": "76",
+          "B": "68",
+          "C": "60",
+          "D": "52"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:integers-and-fractions",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Integers and fractions",
+        "rationale": "The item asks the candidate to reverse the repeated half-plus-two transfer to recover the starting amount.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 29,
+      "candidateId": "cse-2022-csat-29",
+      "sourcePages": [
+        17
+      ],
+      "questionPage": 17,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "In the series AABABCABCDABCDE…, which letter appears at the 100th place?"
+        ],
+        "options": {
+          "A": "G",
+          "B": "H",
+          "C": "I",
+          "D": "J"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:sequences-and-patterns",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Sequences and patterns",
+        "rationale": "The item asks the candidate to locate a term in an alphabet sequence built from progressively longer blocks.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 30,
+      "candidateId": "cse-2022-csat-30",
+      "sourcePages": [
+        17
+      ],
+      "questionPage": 17,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "Three persons A, B and C are standing in a queue not necessarily in the same order. There are 4 persons between A and B, and 7 persons between B and C. If there are 11 persons ahead of C and 13 behind A, what could be the minimum number of persons in the queue?"
+        ],
+        "options": {
+          "A": "22",
+          "B": "28",
+          "C": "32",
+          "D": "38"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:arrangements-and-puzzles",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Arrangements and puzzles",
+        "rationale": "The item asks the candidate to arrange three queue positions with fixed gaps while minimising the queue length.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 31,
+      "candidateId": "cse-2022-csat-31",
+      "sourcePages": [
+        19
+      ],
+      "questionPage": 19,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "According to the passage, natural selection cannot anticipate future environments on the earth as",
+          "1. species not fully prepared to face the environmental changes that await them will face extinction",
+          "2. all the existing species would get extinct as their genomes will not withstand biological mishaps",
+          "3. inability of the genome to withstand environmental changes would result in extinction",
+          "4. extinction of species is a common feature",
+          "Select the correct answer using the code given below."
+        ],
+        "options": {
+          "A": "1, 2 and 3",
+          "B": "2, 3 and 4",
+          "C": "1, 3 and 4",
+          "D": "1, 2 and 4"
+        },
+        "sharedContextId": "cse-2022-csat-passage-31"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to judge the passage’s claims about environmental change and extinction.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 32,
+      "candidateId": "cse-2022-csat-32",
+      "sourcePages": [
+        19
+      ],
+      "questionPage": 19,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "The passage suggests that Darwinian theory of evolution is not a theory at all because"
+        ],
+        "options": {
+          "A": "it does not satisfy the creationist doctrine",
+          "B": "extinction is a function of environment and biological assaults",
+          "C": "there are no evidences to refute it",
+          "D": "existence of organisms is attributed to a creator"
+        },
+        "sharedContextId": "cse-2022-csat-passage-31"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:explicit-information",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Explicit information",
+        "rationale": "The item asks the candidate to locate the empirical support the passage gives for its claim about evolution.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 33,
+      "candidateId": "cse-2022-csat-33",
+      "sourcePages": [
+        19,
+        21
+      ],
+      "questionPage": 21,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "With reference to the passage, the following assumptions have been made:",
+          "1. Only species that have the ability to overcome environmental catastrophes will survive and perpetuate.",
+          "2. More than 90% of the species on the earth are in the danger of getting extinct due to drastic changes in the environment.",
+          "3. Darwin’s theory explains all the natural phenomena.",
+          "Which of the above assumptions is/are valid?"
+        ],
+        "options": {
+          "A": "1 only",
+          "B": "1 and 2 only",
+          "C": "3 only",
+          "D": "1, 2 and 3"
+        },
+        "sharedContextId": "cse-2022-csat-passage-31"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to separate supported conditions for survival from unsupported claims of scope.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 34,
+      "candidateId": "cse-2022-csat-34",
+      "sourcePages": [
+        19,
+        21
+      ],
+      "questionPage": 21,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "Which one of the following statements best reflects the crux of the passage?"
+        ],
+        "options": {
+          "A": "People should be persuaded to continue with the mainly Indian traditional cereal-based diets.",
+          "B": "India needs to focus on developing agricultural productivity and capacity for more energy generation in the coming years.",
+          "C": "Modern technological developments result in the change of cultural and social behaviour of the people.",
+          "D": "Water management practices in India need to change dramatically in the coming years."
+        },
+        "sharedContextId": "cse-2022-csat-passage-34"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Central idea",
+        "rationale": "The item asks the candidate to identify the passage’s central implication for water management.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 35,
+      "candidateId": "cse-2022-csat-35",
+      "sourcePages": [
+        21
+      ],
+      "questionPage": 21,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "How many seconds in total are there in x weeks, x days, x hours, x minutes and x seconds?"
+        ],
+        "options": {
+          "A": "11580x",
+          "B": "11581x",
+          "C": "694860x",
+          "D": "694861x"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:measurement:units-and-conversions",
+        "section": "Basic Numeracy",
+        "chapter": "Measurement",
+        "leaf": "Units and conversions",
+        "rationale": "The item asks the candidate to convert weeks, days, hours and minutes to a combined number of seconds.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 36,
+      "candidateId": "cse-2022-csat-36",
+      "sourcePages": [
+        21
+      ],
+      "questionPage": 21,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "P, Q, R, S, T and U are six members of a family. R is the spouse of Q. U is the mother of T and S is the daughter of U. P’s daughter is T and R’s son is P. There are two couples in the family. Which one of the following is correct?"
+        ],
+        "options": {
+          "A": "Q is the grandfather of T",
+          "B": "Q is the grandmother of T",
+          "C": "R is the mother of P",
+          "D": "T is the granddaughter of Q"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:directions-and-relations",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Directions and relations",
+        "rationale": "The item asks the candidate to infer family relationships from parentage and marriage constraints.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 37,
+      "candidateId": "cse-2022-csat-37",
+      "sourcePages": [
+        23
+      ],
+      "questionPage": 23,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "Consider the Question and two Statements given below in respect of three cities P, Q and R in a State:",
+          "Question: How far is city P from city Q?",
+          "Statement–1: City Q is 18 km from city R.",
+          "Statement–2: City P is 43 km from city R.",
+          "Which one of the following is correct in respect of the Question and the Statements?"
+        ],
+        "options": {
+          "A": "Statement–1 alone is sufficient to answer the Question",
+          "B": "Statement–2 alone is sufficient to answer the Question",
+          "C": "Both Statement–1 and Statement–2 are sufficient to answer the Question",
+          "D": "Both Statement–1 and Statement–2 are not sufficient to answer the Question"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:data-sufficiency",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Data sufficiency",
+        "rationale": "The item asks the candidate to test whether two distances to a third city determine the distance sought.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 38,
+      "candidateId": "cse-2022-csat-38",
+      "sourcePages": [
+        23
+      ],
+      "questionPage": 23,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "Two Statements followed by four Conclusions are given below. You have to take the Statements to be true even if they seem to be at variance from the commonly known facts. Read all the Conclusions and then decide which of the given Conclusions logically follows/follow from the Statements, disregarding the commonly known facts:",
+          "Statement–1: All pens are books.",
+          "Statement–2: No chair is a pen.",
+          "Conclusion–I: All chairs are books.",
+          "Conclusion–II: Some chairs are pens.",
+          "Conclusion–III: All books are chairs.",
+          "Conclusion–IV: No chair is a book.",
+          "Which one of the following is correct?"
+        ],
+        "options": {
+          "A": "Only Conclusion–I",
+          "B": "Only Conclusion–II",
+          "C": "Both Conclusion–III and Conclusion–IV",
+          "D": "None of the Conclusions follows"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:deductive-reasoning:syllogisms",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Deductive reasoning",
+        "leaf": "Syllogisms",
+        "rationale": "The item asks the candidate to test four conclusions against two quantified class statements.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 39,
+      "candidateId": "cse-2022-csat-39",
+      "sourcePages": [
+        23
+      ],
+      "questionPage": 23,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "Three Statements followed by three Conclusions are given below. You have to take the Statements to be true even if they seem to be at variance from the commonly known facts. Read all the Conclusions and then decide which of the given Conclusions logically follows/follow from the Statements, disregarding the commonly known facts:",
+          "Statement–1: Some doctors are teachers.",
+          "Statement–2: All teachers are engineers.",
+          "Statement–3: All engineers are scientists.",
+          "Conclusion–I: Some scientists are doctors.",
+          "Conclusion–II: All engineers are doctors.",
+          "Conclusion–III: Some engineers are doctors.",
+          "Which one of the following is correct?"
+        ],
+        "options": {
+          "A": "Only Conclusion–I",
+          "B": "Only Conclusion–II",
+          "C": "Both Conclusion–I and Conclusion–III",
+          "D": "Both Conclusion–I and Conclusion–II"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:deductive-reasoning:syllogisms",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Deductive reasoning",
+        "leaf": "Syllogisms",
+        "rationale": "The item asks the candidate to combine quantified class statements and determine which conclusions follow.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 40,
+      "candidateId": "cse-2022-csat-40",
+      "sourcePages": [
+        23
+      ],
+      "questionPage": 23,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "Eight students A, B, C, D, E, F, G and H sit around a circular table, equidistant from each other, facing the centre of the table, not necessarily in the same order. B and D sit neither adjacent to C nor opposite to C. A sits in between E and D, and F sits in between B and H. Which one of the following is definitely correct?"
+        ],
+        "options": {
+          "A": "B sits in between A and G",
+          "B": "C sits opposite to G",
+          "C": "E sits opposite to F",
+          "D": "None of the above"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:arrangements-and-puzzles",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Arrangements and puzzles",
+        "rationale": "The item asks the candidate to test which position follows from circular seating constraints.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 41,
+      "candidateId": "cse-2022-csat-41",
+      "sourcePages": [
+        25
+      ],
+      "questionPage": 25,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "The passage is based on the idea that"
+        ],
+        "options": {
+          "A": "man should not work hard",
+          "B": "the great evil of our age is overstrain",
+          "C": "man cannot think well",
+          "D": "man cannot care for his spiritual welfare"
+        },
+        "sharedContextId": "cse-2022-csat-passage-41"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Central idea",
+        "rationale": "The item asks the candidate to identify the main claim about overwork and the use of leisure.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 42,
+      "candidateId": "cse-2022-csat-42",
+      "sourcePages": [
+        25
+      ],
+      "questionPage": 25,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "Man does not seek self-improvement because he"
+        ],
+        "options": {
+          "A": "is not intellectually capable",
+          "B": "has no time to do so",
+          "C": "is distracted by materialism",
+          "D": "loves amusement and is mentally idle"
+        },
+        "sharedContextId": "cse-2022-csat-passage-41"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:explicit-information",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Explicit information",
+        "rationale": "The item asks the candidate to locate the reason given for avoiding sustained self-improvement.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 43,
+      "candidateId": "cse-2022-csat-43",
+      "sourcePages": [
+        25
+      ],
+      "questionPage": 25,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "Which of the following would invariably happen in a country, when the demographic dividend has begun to operate?",
+          "1. The number of illiterate people will decrease.",
+          "2. The ratio of very old and very young will decrease for a while.",
+          "3. Population growth rate will quickly stabilize.",
+          "Select the correct answer using the code given below."
+        ],
+        "options": {
+          "A": "1 and 2 only",
+          "B": "2 only",
+          "C": "1 and 3 only",
+          "D": "1, 2 and 3"
+        },
+        "sharedContextId": "cse-2022-csat-passage-43"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:explicit-information",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Explicit information",
+        "rationale": "The item asks the candidate to identify the stated demographic effect among several alternatives.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 44,
+      "candidateId": "cse-2022-csat-44",
+      "sourcePages": [
+        25,
+        27
+      ],
+      "questionPage": 27,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "With reference to the passage, which of the following inferences can be drawn?",
+          "1. Demographic dividend is an essential condition for a country to rapidly increase its economic growth rate.",
+          "2. Promotion of higher education is an essential condition for a country for its rapid economic growth.",
+          "Select the correct answer using the code given below."
+        ],
+        "options": {
+          "A": "1 only",
+          "B": "2 only",
+          "C": "Both 1 and 2",
+          "D": "Neither 1 nor 2"
+        },
+        "sharedContextId": "cse-2022-csat-passage-43"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to distinguish passage-supported implications from claims of necessity.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 45,
+      "candidateId": "cse-2022-csat-45",
+      "sourcePages": [
+        27
+      ],
+      "questionPage": 27,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "Five friends P, Q, X, Y and Z purchased some notebooks. The relevant information is given below:",
+          "1. Z purchased 8 notebooks more than X did.",
+          "2. P and Q together purchased 21 notebooks.",
+          "3. Q purchased 5 notebooks less than P did.",
+          "4. X and Y together purchased 28 notebooks.",
+          "5. P purchased 5 notebooks more than X did.",
+          "If each notebook is priced ₹40, then what is the total cost of all the notebooks?"
+        ],
+        "options": {
+          "A": "₹2,600",
+          "B": "₹2,400",
+          "C": "₹2,360",
+          "D": "₹2,320"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:expressions-and-equations:simultaneous-equations-and-inequalities",
+        "section": "Basic Numeracy",
+        "chapter": "Expressions and equations",
+        "leaf": "Simultaneous equations and inequalities",
+        "rationale": "The item asks the candidate to deduce notebook quantities from their sums and differences before pricing them.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 46,
+      "candidateId": "cse-2022-csat-46",
+      "sourcePages": [
+        27
+      ],
+      "questionPage": 27,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "A man started from home at 14:30 hours and drove to village, arriving there when the village clock indicated 15:15 hours. After staying for 25 minutes, he drove back by a different route of length 1·25 times the first route at a rate twice as fast reaching home at 16:00 hours. As compared to the clock at home, the village clock is"
+        ],
+        "options": {
+          "A": "10 minutes slow",
+          "B": "5 minutes slow",
+          "C": "10 minutes fast",
+          "D": "5 minutes fast"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:applied-arithmetic:speed-time-and-distance",
+        "section": "Basic Numeracy",
+        "chapter": "Applied arithmetic",
+        "leaf": "Speed, time and distance",
+        "rationale": "The item asks the candidate to use route length, driving speed and elapsed time to infer a clock offset.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 47,
+      "candidateId": "cse-2022-csat-47",
+      "sourcePages": [
+        27
+      ],
+      "questionPage": 27,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "A person X wants to distribute some pens among six children A, B, C, D, E and F. Suppose A gets twice the number of pens received by B, three times that of C, four times that of D, five times that of E and six times that of F. What is the minimum number of pens X should buy so that the number of pens each one gets is an even number?"
+        ],
+        "options": {
+          "A": "147",
+          "B": "150",
+          "C": "294",
+          "D": "300"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:hcf-and-lcm",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "HCF and LCM",
+        "rationale": "The item asks the candidate to find the least common multiple implied by proportional and even allocations.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 48,
+      "candidateId": "cse-2022-csat-48",
+      "sourcePages": [
+        29
+      ],
+      "questionPage": 29,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "Six persons A, B, C, D, E and F are sitting equidistant from each other around a circular table (facing the centre of the table).",
+          "Consider the Question and two Statements given below:",
+          "Question: Who is sitting on the immediate left of A?",
+          "Statement–1: B is sitting opposite to C and D is sitting opposite to E.",
+          "Statement–2: F is sitting on the immediate left of B.",
+          "Which one of the following is correct in respect of the Question and the Statements?"
+        ],
+        "options": {
+          "A": "Statement–1 alone is sufficient to answer the Question",
+          "B": "Statement–2 alone is sufficient to answer the Question",
+          "C": "Both Statement–1 and Statement–2 are sufficient to answer the Question",
+          "D": "Both Statement–1 and Statement–2 are not sufficient to answer the Question"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:data-sufficiency",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Data sufficiency",
+        "rationale": "The item asks the candidate to test whether two seating statements uniquely identify A’s left neighbour.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 49,
+      "candidateId": "cse-2022-csat-49",
+      "sourcePages": [
+        29
+      ],
+      "questionPage": 29,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "Consider the Question and two Statements given below:",
+          "Question: What is the age of Manisha?",
+          "Statement–1: Manisha is 24 years younger than her mother.",
+          "Statement–2: 5 years later, the ages of Manisha and her mother will be in the ratio 3 : 5.",
+          "Which one of the following is correct in respect of the Question and the Statements?"
+        ],
+        "options": {
+          "A": "Statement–1 alone is sufficient to answer the Question",
+          "B": "Statement–2 alone is sufficient to answer the Question",
+          "C": "Both Statement–1 and Statement–2 are sufficient to answer the Question",
+          "D": "Both Statement–1 and Statement–2 are not sufficient to answer the Question"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:data-sufficiency",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Data sufficiency",
+        "rationale": "The item asks the candidate to test whether an age difference and a later age ratio determine an age.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 50,
+      "candidateId": "cse-2022-csat-50",
+      "sourcePages": [
+        29
+      ],
+      "questionPage": 29,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "Six lectures A, B, C, D, E and F, each of one hour duration, are scheduled between 8:00 a.m. and 2:00 p.m.",
+          "Consider the Question and two Statements given below:",
+          "Question: Which lecture is in the third period?",
+          "Statement–1: Lecture F is preceded by A and followed by C.",
+          "Statement–2: There is no lecture after lecture B.",
+          "Which one of the following is correct in respect of the Question and the Statements?"
+        ],
+        "options": {
+          "A": "Statement–1 alone is sufficient to answer the Question",
+          "B": "Statement–2 alone is sufficient to answer the Question",
+          "C": "Both Statement–1 and Statement–2 are sufficient to answer the Question",
+          "D": "Both Statement–1 and Statement–2 are not sufficient to answer the Question"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:data-sufficiency",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Data sufficiency",
+        "rationale": "The item asks the candidate to test whether lecture-order constraints fix the third period.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 51,
+      "candidateId": "cse-2022-csat-51",
+      "sourcePages": [
+        31
+      ],
+      "questionPage": 31,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "Which of the following statements best reflects the underlying tone of the passage?"
+        ],
+        "options": {
+          "A": "Only an educated population can best make use of the benefits of economic progress.",
+          "B": "All economic development should be aimed at the creation of leisure.",
+          "C": "An increase in the educated population of a country leads to an increase in the happiness of its people.",
+          "D": "Use of machines should be encouraged in order to create a large leisured population."
+        },
+        "sharedContextId": "cse-2022-csat-passage-51"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:tone-and-purpose",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Tone and purpose",
+        "rationale": "The item asks the candidate to identify the position on educated leisure that best reflects the author’s tone.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 52,
+      "candidateId": "cse-2022-csat-52",
+      "sourcePages": [
+        31
+      ],
+      "questionPage": 31,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "With reference to the passage, which one of the following statements is correct?"
+        ],
+        "options": {
+          "A": "It is not possible for adults to feel thrilled by presents.",
+          "B": "There can be more than one reason why adults feel less thrilled by presents.",
+          "C": "The author does not know why adults feel less thrilled by presents.",
+          "D": "Adults have less capacity to feel the joy of loving or being loved."
+        },
+        "sharedContextId": "cse-2022-csat-passage-52"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to recognise that the passage proposes several possible explanations for reduced excitement.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 53,
+      "candidateId": "cse-2022-csat-53",
+      "sourcePages": [
+        31,
+        33
+      ],
+      "questionPage": 33,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "The author of the passage is against"
+        ],
+        "options": {
+          "A": "worrying too much about the past and future",
+          "B": "being in the habit of thinking about presents",
+          "C": "not being thrilled by new things",
+          "D": "giving and receiving joy only partially"
+        },
+        "sharedContextId": "cse-2022-csat-passage-52"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to infer which habit the writer criticises in the passage.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 54,
+      "candidateId": "cse-2022-csat-54",
+      "sourcePages": [
+        33
+      ],
+      "questionPage": 33,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "Let A, B and C represent distinct non-zero digits. Suppose x is the sum of all possible 3-digit numbers formed by A, B and C without repetition.",
+          "Consider the following statements:",
+          "1. The 4-digit least value of x is 1332.",
+          "2. The 3-digit greatest value of x is 888.",
+          "Which of the above statements is/are correct?"
+        ],
+        "options": {
+          "A": "1 only",
+          "B": "2 only",
+          "C": "Both 1 and 2",
+          "D": "Neither 1 nor 2"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Counting and arrangements",
+        "rationale": "The item asks the candidate to sum permutations of three distinct digits and bound the resulting value.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 55,
+      "candidateId": "cse-2022-csat-55",
+      "sourcePages": [
+        33
+      ],
+      "questionPage": 33,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "There is a numeric lock which has a 3-digit PIN. The PIN contains digits 1 to 7. There is no repetition of digits. The digits in the PIN from left to right are in decreasing order. Any two digits in the PIN differ by at least 2. How many maximum attempts does one need to find out the PIN with certainty?"
+        ],
+        "options": {
+          "A": "6",
+          "B": "8",
+          "C": "10",
+          "D": "12"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Counting and arrangements",
+        "rationale": "The item asks the candidate to count ordered digit selections subject to separation and no repetition.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 56,
+      "candidateId": "cse-2022-csat-56",
+      "sourcePages": [
+        33
+      ],
+      "questionPage": 33,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "There are eight equidistant points on a circle. How many right-angled triangles can be drawn using these points as vertices and taking the diameter as one side of the triangle?"
+        ],
+        "options": {
+          "A": "24",
+          "B": "16",
+          "C": "12",
+          "D": "8"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Counting and arrangements",
+        "rationale": "The item asks the candidate to count vertex choices conditional on a diameter being one side of the triangle.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 57,
+      "candidateId": "cse-2022-csat-57",
+      "sourcePages": [
+        35
+      ],
+      "questionPage": 35,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "24 men and 12 women can do a piece of work in 30 days. In how many days can 12 men and 24 women do the same piece of work?"
+        ],
+        "options": {
+          "A": "30 days",
+          "B": "More than 30 days",
+          "C": "Less than 30 days or more than 30 days",
+          "D": "Data is inadequate to draw any conclusion"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:applied-arithmetic:time-and-work",
+        "section": "Basic Numeracy",
+        "chapter": "Applied arithmetic",
+        "leaf": "Time and work",
+        "rationale": "The item asks the candidate to test whether team work-rate data determine another team’s completion time.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 58,
+      "candidateId": "cse-2022-csat-58",
+      "sourcePages": [
+        35
+      ],
+      "questionPage": 35,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "What is the remainder when",
+          "91 × 92 × 93 × 94 × 95 × 96 × 97 × 98 × 99",
+          "is divided by 1261?"
+        ],
+        "options": {
+          "A": "3",
+          "B": "2",
+          "C": "1",
+          "D": "0"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:divisibility",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Divisibility",
+        "rationale": "The item asks the candidate to use factors of the modulus to determine the product’s remainder.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 59,
+      "candidateId": "cse-2022-csat-59",
+      "sourcePages": [
+        35
+      ],
+      "questionPage": 35,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "Consider the following statements in respect of a rectangular sheet of length 20 cm and breadth 8 cm:",
+          "1. It is possible to cut the sheet exactly into 4 square sheets.",
+          "2. It is possible to cut the sheet into 10 triangular sheets of equal area.",
+          "Which of the above statements is/are correct?"
+        ],
+        "options": {
+          "A": "1 only",
+          "B": "2 only",
+          "C": "Both 1 and 2",
+          "D": "Neither 1 nor 2"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:measurement:area-and-tiling",
+        "section": "Basic Numeracy",
+        "chapter": "Measurement",
+        "leaf": "Area and tiling",
+        "rationale": "The item asks the candidate to assess exact subdivisions of a rectangle into squares and equal-area triangles.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 60,
+      "candidateId": "cse-2022-csat-60",
+      "sourcePages": [
+        35
+      ],
+      "questionPage": 35,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "When 70% of a number x is added to another number y, the sum becomes 165% of the value of y. When 60% of the number x is added to another number z, then the sum becomes 165% of the value of z. Which one of the following is correct?"
+        ],
+        "options": {
+          "A": "z < x < y",
+          "B": "x < y < z",
+          "C": "y < x < z",
+          "D": "z < y < x"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:commercial-arithmetic:percentages",
+        "section": "Basic Numeracy",
+        "chapter": "Commercial arithmetic",
+        "leaf": "Percentages",
+        "rationale": "The item asks the candidate to convert percentage relationships to compare three quantities.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 61,
+      "candidateId": "cse-2022-csat-61",
+      "sourcePages": [
+        37
+      ],
+      "questionPage": 37,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "Which one of the following is implied by the passage?"
+        ],
+        "options": {
+          "A": "Most of the people do not accumulate money for their needs.",
+          "B": "Most of the people never fail to accumulate money for their needs.",
+          "C": "There are people who fail to accumulate money for their needs.",
+          "D": "There is no need to accumulate money."
+        },
+        "sharedContextId": "cse-2022-csat-passage-61"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to draw the minimal implication supported by a statement about a subset of people.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 62,
+      "candidateId": "cse-2022-csat-62",
+      "sourcePages": [
+        37
+      ],
+      "questionPage": 37,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "What is the main idea of the passage?"
+        ],
+        "options": {
+          "A": "People should not be influenced by the opinions of others.",
+          "B": "People should accumulate as much money as they can.",
+          "C": "People should neither give nor accept the opinions.",
+          "D": "People will succeed in any undertaking if they do not accept any opinion at all."
+        },
+        "sharedContextId": "cse-2022-csat-passage-61"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Central idea",
+        "rationale": "The item asks the candidate to identify the passage’s main advice about reliance on others’ opinions.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 63,
+      "candidateId": "cse-2022-csat-63",
+      "sourcePages": [
+        37
+      ],
+      "questionPage": 37,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "With reference to the above passage, which of the following statements is/are correct?",
+          "1. Conventions are the sources of rights of man.",
+          "2. Rights of man can be exercised only when there is a social order.",
+          "Select the correct answer using the code given below."
+        ],
+        "options": {
+          "A": "1 only",
+          "B": "2 only",
+          "C": "Both 1 and 2",
+          "D": "Neither 1 nor 2"
+        },
+        "sharedContextId": "cse-2022-csat-passage-63"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to infer the relationship between conventions, social order and rights.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 64,
+      "candidateId": "cse-2022-csat-64",
+      "sourcePages": [
+        37
+      ],
+      "questionPage": 37,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "Two candidates X and Y contested an election. 80% of voters cast their vote and there were no invalid votes. There was no NOTA (None of the above) option. X got 56% of the votes cast and won by 1440 votes. What is the total number of voters in the voters list?"
+        ],
+        "options": {
+          "A": "15000",
+          "B": "12000",
+          "C": "9600",
+          "D": "5000"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:commercial-arithmetic:percentages",
+        "section": "Basic Numeracy",
+        "chapter": "Commercial arithmetic",
+        "leaf": "Percentages",
+        "rationale": "The item asks the candidate to work backward from vote percentages and the winning margin to the electorate.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 65,
+      "candidateId": "cse-2022-csat-65",
+      "sourcePages": [
+        39
+      ],
+      "questionPage": 39,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "What is the smallest number greater than 1000 that when divided by any one of the numbers 6, 9, 12, 15, 18 leaves a remainder of 3?"
+        ],
+        "options": {
+          "A": "1063",
+          "B": "1073",
+          "C": "1083",
+          "D": "1183"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:hcf-and-lcm",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "HCF and LCM",
+        "rationale": "The item asks the candidate to use the least common multiple to find a number with a common remainder.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 66,
+      "candidateId": "cse-2022-csat-66",
+      "sourcePages": [
+        39
+      ],
+      "questionPage": 39,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "Let p be a two-digit number and q be the number consisting of same digits written in reverse order. If p × q = 2430, then what is the difference between p and q?"
+        ],
+        "options": {
+          "A": "45",
+          "B": "27",
+          "C": "18",
+          "D": "9"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:divisibility",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Divisibility",
+        "rationale": "The item asks the candidate to identify the product’s factor pair constrained by reversed digits.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 67,
+      "candidateId": "cse-2022-csat-67",
+      "sourcePages": [
+        39
+      ],
+      "questionPage": 39,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "Consider the following statements in respect of two natural numbers p and q such that p is a prime number and q is a composite number:",
+          "1. p × q can be an odd number.",
+          "2. q/p can be a prime number.",
+          "3. p + q can be a prime number.",
+          "Which of the above statements are correct?"
+        ],
+        "options": {
+          "A": "1 and 2 only",
+          "B": "2 and 3 only",
+          "C": "1 and 3 only",
+          "D": "1, 2 and 3"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:divisibility",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Divisibility",
+        "rationale": "The item asks the candidate to evaluate parity and prime/composite possibilities with examples.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 68,
+      "candidateId": "cse-2022-csat-68",
+      "sourcePages": [
+        39
+      ],
+      "questionPage": 39,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "Consider the following statements:",
+          "1. Between 3:16 p.m. and 3:17 p.m., both hour hand and minute hand coincide.",
+          "2. Between 4:58 p.m. and 4:59 p.m., both minute hand and second hand coincide.",
+          "Which of the above statements is/are correct?"
+        ],
+        "options": {
+          "A": "1 only",
+          "B": "2 only",
+          "C": "Both 1 and 2",
+          "D": "Neither 1 nor 2"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:general-mental-ability:mental-ability:clocks-and-calendars",
+        "section": "General Mental Ability",
+        "chapter": "Mental ability",
+        "leaf": "Clocks and calendars",
+        "rationale": "The item asks the candidate to compare the angular rates of clock hands to test coincidence times.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 69,
+      "candidateId": "cse-2022-csat-69",
+      "sourcePages": [
+        39
+      ],
+      "questionPage": 39,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "There are two containers X and Y. X contains 100 ml of milk and Y contains 100 ml of water. 20 ml of milk from X is transferred to Y. After mixing well, 20 ml of the mixture in Y is transferred back to X. If m denotes the proportion of milk in X and n denotes the proportion of water in Y, then which one of the following is correct?"
+        ],
+        "options": {
+          "A": "m = n",
+          "B": "m > n",
+          "C": "m < n",
+          "D": "Cannot be determined due to insufficient data"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:applied-arithmetic:averages-and-mixtures",
+        "section": "Basic Numeracy",
+        "chapter": "Applied arithmetic",
+        "leaf": "Averages and mixtures",
+        "rationale": "The item asks the candidate to track the concentrations of two liquids through equal-volume transfers.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 70,
+      "candidateId": "cse-2022-csat-70",
+      "sourcePages": [
+        39
+      ],
+      "questionPage": 39,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "A pie chart gives the expenditure on five different items A, B, C, D and E in a household. If B, C, D and E correspond to 90°, 50°, 45° and 75° respectively, then what is the percentage of expenditure on item A?"
+        ],
+        "options": {
+          "A": "\\(\\dfrac{112}{9}\\)",
+          "B": "\\(\\dfrac{125}{6}\\)",
+          "C": "\\(\\dfrac{155}{9}\\)",
+          "D": "\\(\\dfrac{250}{9}\\)"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:data-interpretation:interpreting-data:pie-charts",
+        "section": "Data Interpretation",
+        "chapter": "Interpreting data",
+        "leaf": "Pie charts",
+        "rationale": "The item asks the candidate to convert a pie-chart angular remainder to an expenditure share.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 71,
+      "candidateId": "cse-2022-csat-71",
+      "sourcePages": [
+        41
+      ],
+      "questionPage": 41,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "The author’s assumption about scientific research is that"
+        ],
+        "options": {
+          "A": "it is never very valuable",
+          "B": "it is sometimes very valuable",
+          "C": "it is never without some value",
+          "D": "it is always very valuable"
+        },
+        "sharedContextId": "cse-2022-csat-passage-71"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:inference-and-assumptions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Inference and assumptions",
+        "rationale": "The item asks the candidate to identify the assumption about scientific research’s potential value.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 72,
+      "candidateId": "cse-2022-csat-72",
+      "sourcePages": [
+        41
+      ],
+      "questionPage": 41,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "According to the author"
+        ],
+        "options": {
+          "A": "not many research results can be of value to an intelligent investigator",
+          "B": "a research result is always valuable to an intelligent investigator",
+          "C": "any research result can be of value to an intelligent investigator",
+          "D": "a research result must always be of some value to an intelligent investigator"
+        },
+        "sharedContextId": "cse-2022-csat-passage-71"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:explicit-information",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Explicit information",
+        "rationale": "The item asks the candidate to distinguish the author’s stated possibility from stronger claims.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 73,
+      "candidateId": "cse-2022-csat-73",
+      "sourcePages": [
+        41
+      ],
+      "questionPage": 41,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "Which one of the following best reflects the practical, rational and lasting solution?"
+        ],
+        "options": {
+          "A": "Constructing huge concrete storage tanks and canals across the country",
+          "B": "Changing the cropping patterns and farming practices",
+          "C": "Interlinking of rivers across the country",
+          "D": "Buffer stocking of water through dams and recharging aquifers"
+        },
+        "sharedContextId": "cse-2022-csat-passage-73"
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:comprehension-and-communication:reading-comprehension:conclusions",
+        "section": "Comprehension and Communication",
+        "chapter": "Reading comprehension",
+        "leaf": "Conclusions",
+        "rationale": "The item asks the candidate to select a practical long-term solution consistent with the seasonal-water passage.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 74,
+      "candidateId": "cse-2022-csat-74",
+      "sourcePages": [
+        43
+      ],
+      "questionPage": 43,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "If",
+          "\\(15 \\times 14 \\times 13 \\times \\cdots \\times 3 \\times 2 \\times 1 = 3^m \\times n\\)",
+          "where m and n are positive integers, then what is the maximum value of m?"
+        ],
+        "options": {
+          "A": "7",
+          "B": "6",
+          "C": "5",
+          "D": "4"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:divisibility",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Divisibility",
+        "rationale": "The item asks the candidate to count the multiplicity of the prime factor three in a factorial.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 75,
+      "candidateId": "cse-2022-csat-75",
+      "sourcePages": [
+        43
+      ],
+      "questionPage": 43,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "What is the value of X in the sequence 2, 12, 36, 80, 150, X?"
+        ],
+        "options": {
+          "A": "248",
+          "B": "252",
+          "C": "258",
+          "D": "262"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:sequences-and-patterns",
+        "section": "Logical Reasoning and Analytical Ability",
+        "chapter": "Analytical reasoning",
+        "leaf": "Sequences and patterns",
+        "rationale": "The item asks the candidate to identify the general term of the numerical sequence.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 76,
+      "candidateId": "cse-2022-csat-76",
+      "sourcePages": [
+        43
+      ],
+      "questionPage": 43,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "One non-zero digit, one vowel and one consonant from English alphabet (in capital) are to be used in forming passwords, such that each password has to start with a vowel and end with a consonant. How many such passwords can be generated?"
+        ],
+        "options": {
+          "A": "105",
+          "B": "525",
+          "C": "945",
+          "D": "1050"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Counting and arrangements",
+        "rationale": "The item asks the candidate to apply the product rule to digit, vowel and consonant positions.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 77,
+      "candidateId": "cse-2022-csat-77",
+      "sourcePages": [
+        43
+      ],
+      "questionPage": 43,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "There are 9 cups placed on a table arranged in equal number of rows and columns out of which 6 cups contain coffee and 3 cups contain tea. In how many ways can they be arranged so that each row should contain at least one cup of coffee?"
+        ],
+        "options": {
+          "A": "18",
+          "B": "27",
+          "C": "54",
+          "D": "81"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Counting and arrangements",
+        "rationale": "The item asks the candidate to count tea placements while excluding all-tea rows.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 78,
+      "candidateId": "cse-2022-csat-78",
+      "sourcePages": [
+        43
+      ],
+      "questionPage": 43,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "The sum of three consecutive integers is equal to their product. How many such possibilities are there?"
+        ],
+        "options": {
+          "A": "Only one",
+          "B": "Only two",
+          "C": "Only three",
+          "D": "No such possibility is there"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:integers-and-fractions",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Integers and fractions",
+        "rationale": "The item asks the candidate to find the possible consecutive integer triples satisfying the sum-product equality.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 79,
+      "candidateId": "cse-2022-csat-79",
+      "sourcePages": [
+        43
+      ],
+      "questionPage": 43,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "What is the number of numbers of the form 0·XY, where X and Y are distinct non-zero digits?"
+        ],
+        "options": {
+          "A": "72",
+          "B": "81",
+          "C": "90",
+          "D": "100"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+        "section": "Basic Numeracy",
+        "chapter": "Number system",
+        "leaf": "Counting and arrangements",
+        "rationale": "The item asks the candidate to count ordered pairs of distinct nonzero digits.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    },
+    {
+      "number": 80,
+      "candidateId": "cse-2022-csat-80",
+      "sourcePages": [
+        43
+      ],
+      "questionPage": 43,
+      "reconciliation": {
+        "candidateAction": "new"
+      },
+      "reproduction": {
+        "promptLines": [
+          "The average weight of A, B, C is 40 kg, the average weight of B, D, E is 42 kg and the weight of F is equal to that of B. What is the average weight of A, B, C, D, E and F?"
+        ],
+        "options": {
+          "A": "40·5 kg",
+          "B": "40·8 kg",
+          "C": "41 kg",
+          "D": "Cannot be determined as data is inadequate"
+        },
+        "sharedContextId": null
+      },
+      "classification": {
+        "primaryId": "subtopic:csat:basic-numeracy:applied-arithmetic:averages-and-mixtures",
+        "section": "Basic Numeracy",
+        "chapter": "Applied arithmetic",
+        "leaf": "Averages and mixtures",
+        "rationale": "The item asks the candidate to combine overlapping group totals using the equality of two individuals’ weights.",
+        "secondPass": {
+          "status": "approved",
+          "assessment": "Rechecked the tested skill against the source choices and existing CSAT leaves."
+        }
+      }
+    }
+  ],
+  "sharedContexts": [
+    {
+      "first": 1,
+      "last": 2,
+      "pages": [
+        3
+      ],
+      "id": "cse-2022-csat-passage-1",
+      "label": "Passage—1",
+      "promptLines": [
+        "Directions for the following 3 (three) items:",
+        "Read the following two passages and answer the items that follow the passages. Your answers to these items should be based on the passages only.",
+        "Passage—1",
+        "The main threat to maintaining progress in human development comes from the increasingly evident unsustainability of production and consumption patterns. Current production models rely heavily on fossil fuels. We now know that this is unsustainable because the resources are finite. The close link between economic growth and greenhouse gas emissions needs to be severed for human development to become truly sustainable. Some developed countries have begun to alleviate the worst effects by expanding recycling and investing in public transport and infrastructure. But most developing countries are hampered by the high costs and low availability of clean energy sources. Developed countries need to support developing countries’ transition to sustainable human development."
+      ]
+    },
+    {
+      "first": 3,
+      "last": 3,
+      "pages": [
+        3,
+        5
+      ],
+      "id": "cse-2022-csat-passage-3",
+      "label": "Passage—2",
+      "promptLines": [
+        "Directions for the following 3 (three) items:",
+        "Read the following two passages and answer the items that follow the passages. Your answers to these items should be based on the passages only.",
+        "Passage—2",
+        "Unless the forces and tendencies which are responsible for destroying the country’s environment are checked in the near future and afforestation of denuded areas is taken up on a massive scale, the harshness of the climatic conditions and soil erosion by wind and water will increase to such an extent that agriculture, which is the mainstay of our people, will gradually become impossible. The desert countries of the world and our own desert areas in Rajasthan are a grim reminder of the consequences of large-scale deforestation. Pockets of desert-like landscape are now appearing in other parts of the country including the Sutlej-Ganga Plains and the Deccan Plateau. Where only a few decades back there used to be lush green forests with perennial streams and springs, there is only brown earth, bare of vegetation, without any water in the streams and springs except in the rainy season."
+      ]
+    },
+    {
+      "first": 11,
+      "last": 11,
+      "pages": [
+        9
+      ],
+      "id": "cse-2022-csat-passage-11",
+      "label": "Passage—1",
+      "promptLines": [
+        "Directions for the following 4 (four) items:",
+        "Read the following two passages and answer the items that follow the passages. Your answers to these items should be based on the passages only.",
+        "Passage—1",
+        "“In simple matters like shoe-making, we think only a specially trained person will serve our purpose, but in politics, we presume that everyone who knows how to get votes knows how to administer a State. When we are ill, we call for a trained physician, whose degree is a guarantee of specific preparation and technical competence—we do not ask for the handsomest physician, or the most eloquent one: well then, when the whole State is ill should we not look for the service and guidance of the wisest and the best?”"
+      ]
+    },
+    {
+      "first": 12,
+      "last": 14,
+      "pages": [
+        9
+      ],
+      "id": "cse-2022-csat-passage-12",
+      "label": "Passage—2",
+      "promptLines": [
+        "Directions for the following 4 (four) items:",
+        "Read the following two passages and answer the items that follow the passages. Your answers to these items should be based on the passages only.",
+        "Passage—2",
+        "The poverty line is quite unsatisfactory when it comes to grasping the extent of poverty in India. It is not only because of its extremely narrow definition of ‘who is poor’ and the debatable methodology used to count the poor, but also because of a more fundamental assumption underlying it. It exclusively relies on the notion of poverty as insufficient income or insufficient purchasing power. One can better categorize it by calling it income poverty. If poverty is ultimately about deprivations affecting human well-being, then income poverty is only one aspect of it. Poverty of a life, in our view, lies not merely in the impoverished state in which the person actually lives, but also in the lack of real opportunity given by social constraints as well as personal circumstances—to choose other types of living. Even the relevance of low incomes, meagre possessions, and other aspects of what are standardly seen as economic poverty relate ultimately to their role in curtailing capabilities, i.e., their role in severely restricting the choices people have to lead variable and valued lives."
+      ]
+    },
+    {
+      "first": 21,
+      "last": 23,
+      "pages": [
+        15
+      ],
+      "id": "cse-2022-csat-passage-21",
+      "label": "Passage",
+      "promptLines": [
+        "Directions for the following 3 (three) items:",
+        "Read the following passage and answer the items that follow the passage. Your answers to these items should be based on the passage only.",
+        "Passage",
+        "In some places in the world, the productivity of staples such as rice and wheat has reached a plateau. Neither new strains nor fancy agrochemicals are raising the yields. Nor is there much unfarmed land left that is suitable to be brought under the plough. If global temperature continues to rise, some places will become unsuitable for farming. Application of technology can help overcome these problems. Agricultural technology is changing fast. Much of this change is brought about by affluent farmers in the West/Americas. Techniques developed in the West are being adapted in some places to make tropical crops more productive. Technology is of little use if it is not adapted. In the developing world, that applies as much to existing farming techniques as it does to the latest advances in genetic modification. Extending to the smallholders and subsistence farmers of Africa and Asia the best of today’s agricultural practices, in such simple matters as how much fertilizers to apply and when, would lead to a greatly increased availability of food for humanity. So would things like better roads and storage facilities, to allow for the carriage of surpluses to markets and reduce wastage."
+      ]
+    },
+    {
+      "first": 31,
+      "last": 33,
+      "pages": [
+        19
+      ],
+      "id": "cse-2022-csat-passage-31",
+      "label": "Passage—1",
+      "promptLines": [
+        "Directions for the following 4 (four) items:",
+        "Read the following two passages and answer the items that follow the passages. Your answers to these items should be based on the passages only.",
+        "Passage—1",
+        "Natural selection cannot anticipate future environments on the earth. Therefore, the set of existing organisms can never be fully prepared for environmental catastrophes that await life. An outcome of this is the extinction of those species which cannot overcome environmental adversity. This failure to survive, in modern terms, can be attributed to the genomes which are unable to withstand geological vagaries or biological mishaps (infections, diseases and so on). In biological evolution on the earth, extinction of species has been a major feature. The earth may presently have up to ten million species, yet more than 90% of species that have ever lived on the earth are now extinct. Once again, the creationist doctrines fail to satisfactorily address why a divine creator will firstly bother to create millions of species and then allow them to perish. The Darwinian explanation for extinct life is once again simple, elegant and at once convincing—organisms go extinct as a function of environmental or biological assaults for which their inheritance deems them ill-equipped. Therefore, the so-called Darwinian theory of evolution is not a theory at all. Evolution happens—this is a fact. The mechanism of evolution (Darwin proposed natural selection) is amply supported by scientific data. Indeed, to date no single zoological, botanical, geological, paleontological, genetic or physical evidence has refuted either of the central two main Darwinian ideas. If religion is not taken into consideration, Darwinian laws are acceptable just like the laws proposed by Copernicus, Galileo, Newton and Einstein—sets of natural laws that explain natural phenomena in the universe."
+      ]
+    },
+    {
+      "first": 34,
+      "last": 34,
+      "pages": [
+        19,
+        21
+      ],
+      "id": "cse-2022-csat-passage-34",
+      "label": "Passage—2",
+      "promptLines": [
+        "Directions for the following 4 (four) items:",
+        "Read the following two passages and answer the items that follow the passages. Your answers to these items should be based on the passages only.",
+        "Passage—2",
+        "With steady economic growth, higher literacy and increasing skill levels, the number of Indian middle-class families has gone up exponentially. Direct results of the affluence have been changes in dietary patterns and energy consumption levels. People have moved to a higher protein-based diet like milk products, fish and meat, all of which need significantly more water to produce than cereal-based diets. Increasing use of electronic and electric machines/gadgets and motor vehicles needs more and more energy and generation of energy needs water."
+      ]
+    },
+    {
+      "first": 41,
+      "last": 42,
+      "pages": [
+        25
+      ],
+      "id": "cse-2022-csat-passage-41",
+      "label": "Passage—1",
+      "promptLines": [
+        "Directions for the following 4 (four) items:",
+        "Read the following two passages and answer the items that follow the passages. Your answers to these items should be based on the passages only.",
+        "Passage—1",
+        "For two or three generations past, ever-increasing numbers of individuals have been living as workers merely, not as human beings. An excessive amount of labour is rule today in every circle of society, with the result that man’s spiritual element cannot thrive. He finds it very difficult to spend his little leisure in serious activities. He does not want to think; or he cannot even if he wants to. He seeks not self-improvement, but entertainment which would enable him to be mentally idle and to forget his usual activities. Therefore, the so-called culture of our age is dependant more on cinema than on theatre, more on newspapers, magazines and crime stories than on serious literature."
+      ]
+    },
+    {
+      "first": 43,
+      "last": 44,
+      "pages": [
+        25
+      ],
+      "id": "cse-2022-csat-passage-43",
+      "label": "Passage—2",
+      "promptLines": [
+        "Directions for the following 4 (four) items:",
+        "Read the following two passages and answer the items that follow the passages. Your answers to these items should be based on the passages only.",
+        "Passage—2",
+        "The demographic dividend, which has begun in India and is expected to last another few decades, is a great window of opportunity. The demographic dividend is basically a swelling in the working age population, which conversely means that the relative ratio of very young and very old will, for a while, be on the decline. From the experience of Ireland and China, we know that this can be a source of energy and an engine of economic growth. The demographic dividend tends to raise a nation’s savings rate since in any nation, it is the working age population that is the main saver. And since the savings rate is an important driver of growth, this should help elevate our growth rate. However, the benefits of demographic dividend depend on the quality of the working age population. And this implies bringing back the importance of education, acquisition of skills and human capital."
+      ]
+    },
+    {
+      "first": 51,
+      "last": 51,
+      "pages": [
+        31
+      ],
+      "id": "cse-2022-csat-passage-51",
+      "label": "Passage—1",
+      "promptLines": [
+        "Directions for the following 3 (three) items:",
+        "Read the following two passages and answer the items that follow the passages. Your answers to these items should be based on the passages only.",
+        "Passage—1",
+        "In an economic organization, allowing mankind to benefit by the productivity of machines should lead to a very good life of leisure, and much leisure is apt to be tedious except to those who have intelligent activities and interests. If a leisured population is to be happy, it must be an educated population, and must be educated with a view to enjoyment as well as to the direct usefulness of technical knowledge."
+      ]
+    },
+    {
+      "first": 52,
+      "last": 53,
+      "pages": [
+        31
+      ],
+      "id": "cse-2022-csat-passage-52",
+      "label": "Passage—2",
+      "promptLines": [
+        "Directions for the following 3 (three) items:",
+        "Read the following two passages and answer the items that follow the passages. Your answers to these items should be based on the passages only.",
+        "Passage—2",
+        "If presents bring less thrill now that we are grown up, perhaps it is because we have too much already; or perhaps it is because we have lost the fullness of the joy of giving, and with it the fullness of the joy of receiving. Children’s fears are poignant, their miseries are acute, but they do not look too forward nor too far backward. Their joys are clear and complete, because they have not yet learnt always to add ‘but’ to every proposition. Perhaps we are too cautious, too anxious, too sceptical. Perhaps some of our cares would shrink if we thought less about them and entered with more single-minded enjoyment into the happiness that come our way."
+      ]
+    },
+    {
+      "first": 61,
+      "last": 62,
+      "pages": [
+        37
+      ],
+      "id": "cse-2022-csat-passage-61",
+      "label": "Passage—1",
+      "promptLines": [
+        "Directions for the following 3 (three) items:",
+        "Read the following two passages and answer the items that follow the passages. Your answers to these items should be based on the passages only.",
+        "Passage—1",
+        "The majority of people who fail to accumulate money sufficient for their needs, are generally, easily influenced by the opinions of others. They permit the newspapers and the gossiping neighbours to do their thinking for them. Opinions are the cheapest commodities on the earth. Everyone has a flock of opinions ready to be wished upon by anyone who will accept them. If you are influenced by opinions when you reach decisions, you will not succeed in any undertaking."
+      ]
+    },
+    {
+      "first": 63,
+      "last": 63,
+      "pages": [
+        37
+      ],
+      "id": "cse-2022-csat-passage-63",
+      "label": "Passage—2",
+      "promptLines": [
+        "Directions for the following 3 (three) items:",
+        "Read the following two passages and answer the items that follow the passages. Your answers to these items should be based on the passages only.",
+        "Passage—2",
+        "“The social order is a sacred right which is the basis of all other rights. Nevertheless, this right does not come from nature, and must therefore be founded on conventions.”"
+      ]
+    },
+    {
+      "first": 71,
+      "last": 72,
+      "pages": [
+        41
+      ],
+      "id": "cse-2022-csat-passage-71",
+      "label": "Passage—1",
+      "promptLines": [
+        "Directions for the following 3 (three) items:",
+        "Read the following two passages and answer the items that follow the passages. Your answers to these items should be based on the passages only.",
+        "Passage—1",
+        "To encourage research is one of the functions of a university. Contemporary universities have encouraged research, not only in those cases where research is necessary, but on all sorts of entirely unprofitable subjects as well. Scientific research is probably never completely valueless. However silly and insignificant it may seem, however mechanical and unintelligent the labours of the researchers, there is always a chance that the results may be of value to the investigator of talent, who can use the facts collected for him by uninspired but industrious researchers as the basis of some fruitful generalization. But where research is not original, but consists in the mere rearrangement of existing materials, where its object is not scientific but literary or historical, then there is a risk of the whole business becoming merely futile."
+      ]
+    },
+    {
+      "first": 73,
+      "last": 73,
+      "pages": [
+        41
+      ],
+      "id": "cse-2022-csat-passage-73",
+      "label": "Passage—2",
+      "promptLines": [
+        "Directions for the following 3 (three) items:",
+        "Read the following two passages and answer the items that follow the passages. Your answers to these items should be based on the passages only.",
+        "Passage—2",
+        "How best can the problems of floods and droughts be addressed so that the losses are minimal and the system becomes resilient? In this context, one important point that needs to be noted is that India gets ‘too much’ water (about 75% of annual precipitation) during 120 days (June to September) and ‘too little’ for the remaining 245 days. This skewed water availability has to be managed and regulated for its consumption throughout the year."
+      ]
+    }
+  ]
+}
