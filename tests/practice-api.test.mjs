@@ -564,7 +564,7 @@ test('CSE 2015 Q62-Q71 imports keep negative membership and original westerly as
   assert.equal(result.response.status,201,JSON.stringify(result.body));
   for(const id of ids)assert.equal(result.body.questions.filter(q=>q.id===id).length,1);
   const current=new Map(result.body.questions.map(q=>[q.id,q]));
-  assert.ok(current.get('cse-2015-gs-i-64').promptLines[0].includes('not a participant'));
+  assert.ok(current.get('cse-2015-gs-i-64').promptLines[0].includes('\\(\\textbf{\\textit{not}}\\) a participant'));
   assert.ok(current.get('cse-2015-gs-i-66').promptLines[1].includes('30° N and 60° S'));
   assert.ok(current.get('cse-2015-gs-i-67').promptLines[2].includes('maritime security only'));
   const graded=await grade({questionIds:ids,answers});assert.equal(graded.body.correct,5);assert.equal(graded.body.excluded,0);

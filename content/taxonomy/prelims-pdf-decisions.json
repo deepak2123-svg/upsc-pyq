@@ -128,10 +128,12 @@
       "placements": [
         {
           "topicId": "current-events/topics/14",
-          "fineLabel": "International women’s rights initiatives"
+          "fineLabel": "International women’s rights initiatives",
+          "primary": true
         }
       ],
-      "rationale": "Tests what the Beijing Declaration addresses."
+      "rationale": "Tests what the Beijing Declaration addresses.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cds-2016-1-40",
@@ -929,14 +931,16 @@
       "placements": [
         {
           "topicId": "geography/physical-geography/17",
-          "fineLabel": "Cyclone formation"
+          "fineLabel": "Cyclone formation",
+          "primary": true
         },
         {
           "topicId": "geography/physical-geography/12",
           "fineLabel": "Sea temperatures"
         }
       ],
-      "rationale": "Tests why tropical cyclones do not originate in two specified ocean regions."
+      "rationale": "Tests why tropical cyclones do not originate in two specified ocean regions.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2015-gs-i-10",
@@ -944,10 +948,12 @@
       "placements": [
         {
           "topicId": "science/topics/04",
-          "fineLabel": "Science and innovation institutions"
+          "fineLabel": "Science and innovation institutions",
+          "primary": true
         }
       ],
-      "rationale": "Tests the remit of the National Innovation Foundation."
+      "rationale": "Tests the remit of the National Innovation Foundation.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2015-gs-i-26",
@@ -955,10 +961,12 @@
       "placements": [
         {
           "topicId": "history/modern-india/06",
-          "fineLabel": "Congress Socialist Party"
+          "fineLabel": "Congress Socialist Party",
+          "primary": true
         }
       ],
-      "rationale": "Tests goals and positions of the Congress Socialist Party."
+      "rationale": "Tests goals and positions of the Congress Socialist Party.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2015-gs-i-31",
@@ -966,10 +974,12 @@
       "placements": [
         {
           "topicId": "development/topics/10",
-          "fineLabel": "International agricultural agreements"
+          "fineLabel": "International agricultural agreements",
+          "primary": true
         }
       ],
-      "rationale": "Tests the multilateral agriculture agreements and their sectoral terms."
+      "rationale": "Tests the multilateral agriculture agreements and their sectoral terms.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2015-gs-i-34",
@@ -986,8 +996,15 @@
     {
       "questionId": "cse-2015-gs-i-53",
       "expectedSourceTextHash": "aa0bcc2215ee08b35b350fd70b4fc2966e57cff840572af3a75d75dfa0d472b4",
-      "placements": [],
-      "rationale": "Tests an international NGO’s core purpose, with no connection to a topic in the Current Events list."
+      "placements": [
+        {
+          "topicId": "current-events/topics/14",
+          "fineLabel": "Human rights advocacy",
+          "primary": true
+        }
+      ],
+      "rationale": "The identity and mandate of an international NGO are the task. Refugee assistance, poverty and emergency medicine are alternatives, not independently tested placements.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2015-gs-i-55",
@@ -995,10 +1012,12 @@
       "placements": [
         {
           "topicId": "history/medieval-india/09",
-          "fineLabel": "Landholding and feudal relations"
+          "fineLabel": "Landholding and feudal relations",
+          "primary": true
         }
       ],
-      "rationale": "Tests the economic and political features of Indian feudalism."
+      "rationale": "Tests the economic and political features of Indian feudalism.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2015-gs-i-73",
@@ -1006,22 +1025,38 @@
       "placements": [
         {
           "topicId": "science/topics/04",
-          "fineLabel": "Polar research"
+          "fineLabel": "Polar research",
+          "primary": true
         }
       ],
-      "rationale": "Identifies a named scientific research instrument in the news."
+      "rationale": "Identifies a named scientific research instrument in the news.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2015-gs-i-75",
       "expectedSourceTextHash": "3a55599d474b5822c54bdc96405789ae10fab6138a545035cfc18e0f97024ea9",
-      "placements": [],
-      "rationale": "Tests recent official language recognition, which is distinct from ancient literature."
+      "placements": [
+        {
+          "topicId": "current-events/topics/16",
+          "fineLabel": "Classical language recognition",
+          "primary": true
+        }
+      ],
+      "rationale": "A recent classical-language recognition is the actual focus. This supports both the recognition event and the static classical-languages home; no recognition date is inferred from the examination year.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2015-gs-i-88",
       "expectedSourceTextHash": "c4e74c7f327d188da890abe41cdab6b9f6ae34f1b24494ce455b724345bb7a24",
-      "placements": [],
-      "rationale": "Tests treaty membership, independent of any specific nuclear technology or Indian agreement."
+      "placements": [
+        {
+          "topicId": "current-events/topics/17",
+          "fineLabel": "Nuclear disarmament treaties",
+          "primary": true
+        }
+      ],
+      "rationale": "The distinction between treaty-recognised nuclear-weapon status and possession is an arms-control legal framework task. Nuclear physics is not required.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2015-gs-i-90",
@@ -1029,10 +1064,12 @@
       "placements": [
         {
           "topicId": "development/topics/10",
-          "fineLabel": "Farm technology and capital"
+          "fineLabel": "Farm technology and capital",
+          "primary": true
         }
       ],
-      "rationale": "Tests how agricultural production changes when farm equipment changes."
+      "rationale": "Tests how agricultural production changes when farm equipment changes.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2015-gs-i-94",
@@ -1052,16 +1089,25 @@
       "placements": [
         {
           "topicId": "history/medieval-india/10",
-          "fineLabel": "Textile painting"
+          "fineLabel": "Textile painting",
+          "primary": true
         }
       ],
-      "rationale": "Tests the identity of the Kalamkari painting tradition."
+      "rationale": "Tests the identity of the Kalamkari painting tradition.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2015-gs-i-99",
       "expectedSourceTextHash": "d95b8320012a66798e239137a97c69e8aebd4671e4f677453dd0922e2901bdc8",
-      "placements": [],
-      "rationale": "Tests geographical-indication recognition across products, with no express intellectual-property topic in the PDF."
+      "placements": [
+        {
+          "topicId": "development/topics/03",
+          "fineLabel": "Geographical indications",
+          "primary": true
+        }
+      ],
+      "rationale": "Legal GI recognition is the actual shared task for the three products, not their culinary recipes or craft-production techniques. Use the intellectual-property home without inventing event dates.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2015-gs-i-100",
@@ -1069,14 +1115,16 @@
       "placements": [
         {
           "topicId": "development/topics/06",
-          "fineLabel": "Nonbank finance institutions"
+          "fineLabel": "Nonbank finance institutions",
+          "primary": true
         },
         {
           "topicId": "environment/topics/11",
           "fineLabel": "Renewable energy finance"
         }
       ],
-      "rationale": "Tests the status of an institution financing renewables."
+      "rationale": "Tests the status of an institution financing renewables.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2016-gs-i-8",
@@ -6313,6 +6361,19 @@
       ],
       "retainCrosswalk": true,
       "rationale": "Identifies the mathematician portrayed in the biographical film named in the paper."
+    },
+    {
+      "questionId": "cse-2015-gs-i-35",
+      "expectedSourceTextHash": "c605b63c38bf1c078c2beb3867c91f61b4c9925ddf98603084c861ea13ac7798",
+      "placements": [
+        {
+          "topicId": "history/medieval-india/01",
+          "fineLabel": "Historical geography",
+          "primary": true
+        }
+      ],
+      "retainCrosswalk": true,
+      "rationale": "Historical kingdoms and their present regional mapping are jointly assessed, supporting both medieval historical geography and Indian regional place mapping."
     }
   ]
 }
