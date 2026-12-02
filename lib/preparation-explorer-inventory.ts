@@ -25,6 +25,7 @@ type ExplorerNode = [
   counts:Counts,
   members:Members|null,
   legacy:boolean,
+  questionCount?:number,
 ];
 
 /** Keep the full compatibility memberships but encode catalogue IDs only once. */
@@ -41,12 +42,14 @@ export function packExplorerInventory(inventory:ExplorerInventory):CompactExplor
     ...metadata,scopeIds,packedNodes:nodes.map(node=>{
       const counts = node.examCounts;
       const members = node.questionIdsByExam;
-      return [
+      const packed:ExplorerNode = [
         node.label,kinds.indexOf(node.kind),index.get(node.subjectId)!,node.parentId ? index.get(node.parentId)! : null,node.order,
         [counts.CSE,counts.CAPF,counts.CDS,counts.NDA],
         members ? [members.CSE,members.CAPF,members.CDS,members.NDA] : null,
         node.legacyOnly===true,
       ];
+      if (node.questionCount!==counts.CSE+counts.CAPF+counts.CDS+counts.NDA) packed.push(node.questionCount);
+      return packed;
     }),
   };
 }
@@ -55,11 +58,11 @@ export function unpackExplorerInventory(inventory:ExplorerInventory|CompactExplo
   if (!('packedNodes' in inventory)) return inventory;
   const {scopeIds,packedNodes,...metadata} = inventory;
   const nodes = packedNodes.map((row,position):PracticeInventoryNode=>{
-    const [label,kind,subject,parent,order,[CSE,CAPF,CDS,NDA],members,legacy] = row;
+    const [label,kind,subject,parent,order,[CSE,CAPF,CDS,NDA],members,legacy,questionCount] = row;
     return {
       id:scopeIds[metadata.subjects.length+position],
       label,kind:kinds[kind],subjectId:scopeIds[subject],parentId:parent===null?undefined:scopeIds[parent],order,
-      examCounts:{CSE,CAPF,CDS,NDA},questionCount:CSE+CAPF+CDS+NDA,
+      examCounts:{CSE,CAPF,CDS,NDA},questionCount:questionCount??CSE+CAPF+CDS+NDA,
       ...(members ? {questionIdsByExam:{CSE:members[0],CAPF:members[1],CDS:members[2],NDA:members[3]}} : {}),
       ...(legacy ? {legacyOnly:true} : {}),
     };

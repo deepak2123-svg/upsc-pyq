@@ -86,7 +86,7 @@ export const csatSyllabus: readonly SyllabusSection[] = [
       chapter === 'Number system' ? [...leaves, 'Counting and arrangements']
         : chapter === 'Applied arithmetic' ? [...leaves, 'Probability'] : leaves]),
     ['Expressions and equations', ['Simultaneous equations and inequalities']],
-    ['Measurement', ['Units and conversions', 'Area and tiling']],
+    ['Measurement', ['Units and conversions', 'Area and tiling', 'Lengths and volumes']],
   ]],
   ['Data Interpretation', [
     ['Interpreting data', ['Tables', 'Bar and line charts', 'Pie charts', 'Graphs and data sufficiency', 'Summary statistics and distributions']],

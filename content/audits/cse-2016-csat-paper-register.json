@@ -1,0 +1,1029 @@
+{
+  "templateVersion": 1,
+  "paperId": "cse-2016-csat",
+  "workflowState": "eligible-for-release-verification",
+  "sourceIdentity": {
+    "exam": "CSE",
+    "year": 2016,
+    "session": "Prelims",
+    "paperName": "General Studies Paper II / CSAT",
+    "paperNumber": "II",
+    "bookletSeries": "A",
+    "bookletCode": "C-AMC-O-ICK",
+    "language": "English/Hindi; English practice transcription",
+    "examinationDate": "2016-08-07",
+    "identityEvidence": [
+      "Official covers identify booklet C-AMC-O-ICK, Series A. English questions 1–80 occupy even PDF pages 2–36.",
+      "The supplied 40-page copy has the same English folios and Series A code, with a different scan hash. The current UPSC PDF is the publication source."
+    ],
+    "listingUrl": "https://www.upsc.gov.in/archived-exam-documents/question-papers/",
+    "originalPdfUrl": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-ii-19.pdf?download=1",
+    "originalPdfLocalPath": "tmp/cse-2016-csat/official-paper.pdf",
+    "originalPdfSha256": "ff128d16338395a45ac0337e42ebce7511866fad243a1c7973ef74592da2af4a",
+    "pdfPageCount": 40,
+    "localScan": {
+      "path": "C:/Users/iamdj/Desktop/KIS NDA/PYP/CSE PYP/2016/CSAT/Question Paper.pdf",
+      "sha256": "304460f920a8f2a1fae951a095f8811f93bf243f9c85c9ccb2fc0ba797462b73",
+      "pageCount": 40,
+      "bookletSeries": "A"
+    },
+    "printedToPdfPageMap": [
+      {
+        "pdfPage": 2,
+        "printedPage": 2,
+        "firstPrintedNumber": 1,
+        "lastPrintedNumber": 2
+      },
+      {
+        "pdfPage": 4,
+        "printedPage": 4,
+        "firstPrintedNumber": 3,
+        "lastPrintedNumber": 6
+      },
+      {
+        "pdfPage": 6,
+        "printedPage": 6,
+        "firstPrintedNumber": 7,
+        "lastPrintedNumber": 12
+      },
+      {
+        "pdfPage": 8,
+        "printedPage": 8,
+        "firstPrintedNumber": 13,
+        "lastPrintedNumber": 20
+      },
+      {
+        "pdfPage": 10,
+        "printedPage": 10,
+        "firstPrintedNumber": 21,
+        "lastPrintedNumber": 22
+      },
+      {
+        "pdfPage": 12,
+        "printedPage": 12,
+        "firstPrintedNumber": 23,
+        "lastPrintedNumber": 25
+      },
+      {
+        "pdfPage": 14,
+        "printedPage": 14,
+        "firstPrintedNumber": 26,
+        "lastPrintedNumber": 31
+      },
+      {
+        "pdfPage": 16,
+        "printedPage": 16,
+        "firstPrintedNumber": 32,
+        "lastPrintedNumber": 36
+      },
+      {
+        "pdfPage": 18,
+        "printedPage": 18,
+        "firstPrintedNumber": 37,
+        "lastPrintedNumber": 41
+      },
+      {
+        "pdfPage": 20,
+        "printedPage": 20,
+        "firstPrintedNumber": 42,
+        "lastPrintedNumber": 44
+      },
+      {
+        "pdfPage": 22,
+        "printedPage": 22,
+        "firstPrintedNumber": 45,
+        "lastPrintedNumber": 47
+      },
+      {
+        "pdfPage": 24,
+        "printedPage": 24,
+        "firstPrintedNumber": 48,
+        "lastPrintedNumber": 53
+      },
+      {
+        "pdfPage": 26,
+        "printedPage": 26,
+        "firstPrintedNumber": 54,
+        "lastPrintedNumber": 59
+      },
+      {
+        "pdfPage": 28,
+        "printedPage": 28,
+        "firstPrintedNumber": 60,
+        "lastPrintedNumber": 64
+      },
+      {
+        "pdfPage": 30,
+        "printedPage": 30,
+        "firstPrintedNumber": 65,
+        "lastPrintedNumber": 66
+      },
+      {
+        "pdfPage": 32,
+        "printedPage": 32,
+        "firstPrintedNumber": 67,
+        "lastPrintedNumber": 68
+      },
+      {
+        "pdfPage": 34,
+        "printedPage": 34,
+        "firstPrintedNumber": 69,
+        "lastPrintedNumber": 74
+      },
+      {
+        "pdfPage": 36,
+        "printedPage": 36,
+        "firstPrintedNumber": 75,
+        "lastPrintedNumber": 80
+      }
+    ]
+  },
+  "expectedQuestionNumbers": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80
+  ],
+  "officialKeyDocuments": [
+    {
+      "type": "official-final",
+      "bookletSeries": "A",
+      "seriesPage": 1,
+      "officialUrl": "https://www.upsc.gov.in/sites/default/files/CSP_16_GS_Paper_II.pdf",
+      "originalUrlHttpStatus": 404,
+      "sourceUrl": "https://web.archive.org/web/20180619053445id_/http://www.upsc.gov.in:80/sites/default/files/CSP_16_GS_Paper_II.pdf",
+      "archiveVerifiedBy": [
+        "https://web.archive.org/web/20180619053445id_/http://www.upsc.gov.in:80/sites/default/files/CSP_16_GS_Paper_II.pdf"
+      ],
+      "localPath": "C:/Users/iamdj/Desktop/KIS NDA/PYP/CSE PYP/2016/CSAT/Answer Key.pdf",
+      "sha256": "bd85bc5e8295a4a769f82a8b72968892af5a3cbb41aaefa3386fc1034e96f51c",
+      "printed": 80,
+      "scored": 80,
+      "droppedQuestions": [],
+      "matchesLocalCopy": true,
+      "provenance": "The archive of the original UPSC URL matches the supplied key byte for byte. The Series A header lists 80 items and zero drops."
+    }
+  ],
+  "statusAccounting": {
+    "printed": 80,
+    "scored": 80,
+    "dropped": 0,
+    "reused": 0,
+    "new": 80,
+    "unresolved": 0
+  },
+  "sourceReview": {
+    "passOne": "Compared English stems, option labels, shared passages and visuals on the official Series A pages in booklet order.",
+    "passTwo": "Reread the independently rendered supplied Series A copy in reverse order and checked OCR differences, page continuations, notation and option order.",
+    "classification": "Compared each question with the available leaf descriptions, then checked the skill tested by its stem and options.",
+    "reconciliation": "The existing 2016 CSE records are GS Paper I. The released inventory contains no 2016 CSAT candidates.",
+    "keySearch": [
+      {
+        "url": "https://www.upsc.gov.in/archived-exam-documents/question-papers/",
+        "result": "Official source listing and full bilingual Series A booklet"
+      },
+      {
+        "url": "https://www.upsc.gov.in/sites/default/files/CSP_16_GS_Paper_II.pdf",
+        "result": "404"
+      },
+      {
+        "url": "https://web.archive.org/web/20180619053445id_/http://www.upsc.gov.in:80/sites/default/files/CSP_16_GS_Paper_II.pdf",
+        "result": "200, exact match to supplied final key PDF"
+      }
+    ]
+  },
+  "scoring": {
+    "correct": 2.5,
+    "wrong": {
+      "fractionOfCorrect": -0.3333333333333333
+    },
+    "blank": 0,
+    "maximum": 200,
+    "practiceMaximum": 200,
+    "qualifyingScore": 66,
+    "durationMinutes": 120,
+    "qualifyingEvidence": "https://www.upsc.gov.in/uploads/2026/07/civil-services-examination-2016-1.pdf#page=1"
+  },
+  "printedQuestionSlots": [
+    {
+      "number": 1,
+      "sourcePages": [
+        2
+      ],
+      "questionPage": 2,
+      "canonicalId": "cse-2016-csat-1",
+      "disposition": "official-final"
+    },
+    {
+      "number": 2,
+      "sourcePages": [
+        2
+      ],
+      "questionPage": 2,
+      "canonicalId": "cse-2016-csat-2",
+      "disposition": "official-final"
+    },
+    {
+      "number": 3,
+      "sourcePages": [
+        2,
+        4
+      ],
+      "questionPage": 4,
+      "canonicalId": "cse-2016-csat-3",
+      "disposition": "official-final"
+    },
+    {
+      "number": 4,
+      "sourcePages": [
+        2,
+        4
+      ],
+      "questionPage": 4,
+      "canonicalId": "cse-2016-csat-4",
+      "disposition": "official-final"
+    },
+    {
+      "number": 5,
+      "sourcePages": [
+        2,
+        4
+      ],
+      "questionPage": 4,
+      "canonicalId": "cse-2016-csat-5",
+      "disposition": "official-final"
+    },
+    {
+      "number": 6,
+      "sourcePages": [
+        2,
+        4
+      ],
+      "questionPage": 4,
+      "canonicalId": "cse-2016-csat-6",
+      "disposition": "official-final"
+    },
+    {
+      "number": 7,
+      "sourcePages": [
+        6
+      ],
+      "questionPage": 6,
+      "canonicalId": "cse-2016-csat-7",
+      "disposition": "official-final"
+    },
+    {
+      "number": 8,
+      "sourcePages": [
+        6
+      ],
+      "questionPage": 6,
+      "canonicalId": "cse-2016-csat-8",
+      "disposition": "official-final"
+    },
+    {
+      "number": 9,
+      "sourcePages": [
+        6
+      ],
+      "questionPage": 6,
+      "canonicalId": "cse-2016-csat-9",
+      "disposition": "official-final"
+    },
+    {
+      "number": 10,
+      "sourcePages": [
+        6
+      ],
+      "questionPage": 6,
+      "canonicalId": "cse-2016-csat-10",
+      "disposition": "official-final"
+    },
+    {
+      "number": 11,
+      "sourcePages": [
+        6
+      ],
+      "questionPage": 6,
+      "canonicalId": "cse-2016-csat-11",
+      "disposition": "official-final"
+    },
+    {
+      "number": 12,
+      "sourcePages": [
+        6
+      ],
+      "questionPage": 6,
+      "canonicalId": "cse-2016-csat-12",
+      "disposition": "official-final"
+    },
+    {
+      "number": 13,
+      "sourcePages": [
+        8
+      ],
+      "questionPage": 8,
+      "canonicalId": "cse-2016-csat-13",
+      "disposition": "official-final"
+    },
+    {
+      "number": 14,
+      "sourcePages": [
+        8
+      ],
+      "questionPage": 8,
+      "canonicalId": "cse-2016-csat-14",
+      "disposition": "official-final"
+    },
+    {
+      "number": 15,
+      "sourcePages": [
+        8
+      ],
+      "questionPage": 8,
+      "canonicalId": "cse-2016-csat-15",
+      "disposition": "official-final"
+    },
+    {
+      "number": 16,
+      "sourcePages": [
+        8
+      ],
+      "questionPage": 8,
+      "canonicalId": "cse-2016-csat-16",
+      "disposition": "official-final"
+    },
+    {
+      "number": 17,
+      "sourcePages": [
+        8
+      ],
+      "questionPage": 8,
+      "canonicalId": "cse-2016-csat-17",
+      "disposition": "official-final"
+    },
+    {
+      "number": 18,
+      "sourcePages": [
+        8
+      ],
+      "questionPage": 8,
+      "canonicalId": "cse-2016-csat-18",
+      "disposition": "official-final"
+    },
+    {
+      "number": 19,
+      "sourcePages": [
+        8
+      ],
+      "questionPage": 8,
+      "canonicalId": "cse-2016-csat-19",
+      "disposition": "official-final"
+    },
+    {
+      "number": 20,
+      "sourcePages": [
+        8
+      ],
+      "questionPage": 8,
+      "canonicalId": "cse-2016-csat-20",
+      "disposition": "official-final"
+    },
+    {
+      "number": 21,
+      "sourcePages": [
+        10
+      ],
+      "questionPage": 10,
+      "canonicalId": "cse-2016-csat-21",
+      "disposition": "official-final"
+    },
+    {
+      "number": 22,
+      "sourcePages": [
+        10
+      ],
+      "questionPage": 10,
+      "canonicalId": "cse-2016-csat-22",
+      "disposition": "official-final"
+    },
+    {
+      "number": 23,
+      "sourcePages": [
+        10,
+        12
+      ],
+      "questionPage": 12,
+      "canonicalId": "cse-2016-csat-23",
+      "disposition": "official-final"
+    },
+    {
+      "number": 24,
+      "sourcePages": [
+        10,
+        12
+      ],
+      "questionPage": 12,
+      "canonicalId": "cse-2016-csat-24",
+      "disposition": "official-final"
+    },
+    {
+      "number": 25,
+      "sourcePages": [
+        10,
+        12
+      ],
+      "questionPage": 12,
+      "canonicalId": "cse-2016-csat-25",
+      "disposition": "official-final"
+    },
+    {
+      "number": 26,
+      "sourcePages": [
+        14
+      ],
+      "questionPage": 14,
+      "canonicalId": "cse-2016-csat-26",
+      "disposition": "official-final"
+    },
+    {
+      "number": 27,
+      "sourcePages": [
+        14
+      ],
+      "questionPage": 14,
+      "canonicalId": "cse-2016-csat-27",
+      "disposition": "official-final"
+    },
+    {
+      "number": 28,
+      "sourcePages": [
+        14
+      ],
+      "questionPage": 14,
+      "canonicalId": "cse-2016-csat-28",
+      "disposition": "official-final"
+    },
+    {
+      "number": 29,
+      "sourcePages": [
+        14
+      ],
+      "questionPage": 14,
+      "canonicalId": "cse-2016-csat-29",
+      "disposition": "official-final"
+    },
+    {
+      "number": 30,
+      "sourcePages": [
+        14
+      ],
+      "questionPage": 14,
+      "canonicalId": "cse-2016-csat-30",
+      "disposition": "official-final"
+    },
+    {
+      "number": 31,
+      "sourcePages": [
+        14
+      ],
+      "questionPage": 14,
+      "canonicalId": "cse-2016-csat-31",
+      "disposition": "official-final"
+    },
+    {
+      "number": 32,
+      "sourcePages": [
+        16
+      ],
+      "questionPage": 16,
+      "canonicalId": "cse-2016-csat-32",
+      "disposition": "official-final"
+    },
+    {
+      "number": 33,
+      "sourcePages": [
+        16
+      ],
+      "questionPage": 16,
+      "canonicalId": "cse-2016-csat-33",
+      "disposition": "official-final"
+    },
+    {
+      "number": 34,
+      "sourcePages": [
+        16
+      ],
+      "questionPage": 16,
+      "canonicalId": "cse-2016-csat-34",
+      "disposition": "official-final"
+    },
+    {
+      "number": 35,
+      "sourcePages": [
+        16
+      ],
+      "questionPage": 16,
+      "canonicalId": "cse-2016-csat-35",
+      "disposition": "official-final"
+    },
+    {
+      "number": 36,
+      "sourcePages": [
+        16
+      ],
+      "questionPage": 16,
+      "canonicalId": "cse-2016-csat-36",
+      "disposition": "official-final"
+    },
+    {
+      "number": 37,
+      "sourcePages": [
+        18
+      ],
+      "questionPage": 18,
+      "canonicalId": "cse-2016-csat-37",
+      "disposition": "official-final"
+    },
+    {
+      "number": 38,
+      "sourcePages": [
+        18
+      ],
+      "questionPage": 18,
+      "canonicalId": "cse-2016-csat-38",
+      "disposition": "official-final"
+    },
+    {
+      "number": 39,
+      "sourcePages": [
+        18
+      ],
+      "questionPage": 18,
+      "canonicalId": "cse-2016-csat-39",
+      "disposition": "official-final"
+    },
+    {
+      "number": 40,
+      "sourcePages": [
+        18
+      ],
+      "questionPage": 18,
+      "canonicalId": "cse-2016-csat-40",
+      "disposition": "official-final"
+    },
+    {
+      "number": 41,
+      "sourcePages": [
+        18
+      ],
+      "questionPage": 18,
+      "canonicalId": "cse-2016-csat-41",
+      "disposition": "official-final"
+    },
+    {
+      "number": 42,
+      "sourcePages": [
+        18,
+        20
+      ],
+      "questionPage": 20,
+      "canonicalId": "cse-2016-csat-42",
+      "disposition": "official-final"
+    },
+    {
+      "number": 43,
+      "sourcePages": [
+        18,
+        20
+      ],
+      "questionPage": 20,
+      "canonicalId": "cse-2016-csat-43",
+      "disposition": "official-final"
+    },
+    {
+      "number": 44,
+      "sourcePages": [
+        18,
+        20
+      ],
+      "questionPage": 20,
+      "canonicalId": "cse-2016-csat-44",
+      "disposition": "official-final"
+    },
+    {
+      "number": 45,
+      "sourcePages": [
+        18,
+        22
+      ],
+      "questionPage": 22,
+      "canonicalId": "cse-2016-csat-45",
+      "disposition": "official-final"
+    },
+    {
+      "number": 46,
+      "sourcePages": [
+        18,
+        22
+      ],
+      "questionPage": 22,
+      "canonicalId": "cse-2016-csat-46",
+      "disposition": "official-final"
+    },
+    {
+      "number": 47,
+      "sourcePages": [
+        18,
+        22
+      ],
+      "questionPage": 22,
+      "canonicalId": "cse-2016-csat-47",
+      "disposition": "official-final"
+    },
+    {
+      "number": 48,
+      "sourcePages": [
+        18,
+        24
+      ],
+      "questionPage": 24,
+      "canonicalId": "cse-2016-csat-48",
+      "disposition": "official-final"
+    },
+    {
+      "number": 49,
+      "sourcePages": [
+        24
+      ],
+      "questionPage": 24,
+      "canonicalId": "cse-2016-csat-49",
+      "disposition": "official-final"
+    },
+    {
+      "number": 50,
+      "sourcePages": [
+        24
+      ],
+      "questionPage": 24,
+      "canonicalId": "cse-2016-csat-50",
+      "disposition": "official-final"
+    },
+    {
+      "number": 51,
+      "sourcePages": [
+        24
+      ],
+      "questionPage": 24,
+      "canonicalId": "cse-2016-csat-51",
+      "disposition": "official-final"
+    },
+    {
+      "number": 52,
+      "sourcePages": [
+        24
+      ],
+      "questionPage": 24,
+      "canonicalId": "cse-2016-csat-52",
+      "disposition": "official-final"
+    },
+    {
+      "number": 53,
+      "sourcePages": [
+        24
+      ],
+      "questionPage": 24,
+      "canonicalId": "cse-2016-csat-53",
+      "disposition": "official-final"
+    },
+    {
+      "number": 54,
+      "sourcePages": [
+        26
+      ],
+      "questionPage": 26,
+      "canonicalId": "cse-2016-csat-54",
+      "disposition": "official-final"
+    },
+    {
+      "number": 55,
+      "sourcePages": [
+        26
+      ],
+      "questionPage": 26,
+      "canonicalId": "cse-2016-csat-55",
+      "disposition": "official-final"
+    },
+    {
+      "number": 56,
+      "sourcePages": [
+        26
+      ],
+      "questionPage": 26,
+      "canonicalId": "cse-2016-csat-56",
+      "disposition": "official-final"
+    },
+    {
+      "number": 57,
+      "sourcePages": [
+        26
+      ],
+      "questionPage": 26,
+      "canonicalId": "cse-2016-csat-57",
+      "disposition": "official-final"
+    },
+    {
+      "number": 58,
+      "sourcePages": [
+        26
+      ],
+      "questionPage": 26,
+      "canonicalId": "cse-2016-csat-58",
+      "disposition": "official-final"
+    },
+    {
+      "number": 59,
+      "sourcePages": [
+        26
+      ],
+      "questionPage": 26,
+      "canonicalId": "cse-2016-csat-59",
+      "disposition": "official-final"
+    },
+    {
+      "number": 60,
+      "sourcePages": [
+        28
+      ],
+      "questionPage": 28,
+      "canonicalId": "cse-2016-csat-60",
+      "disposition": "official-final"
+    },
+    {
+      "number": 61,
+      "sourcePages": [
+        28
+      ],
+      "questionPage": 28,
+      "canonicalId": "cse-2016-csat-61",
+      "disposition": "official-final"
+    },
+    {
+      "number": 62,
+      "sourcePages": [
+        28
+      ],
+      "questionPage": 28,
+      "canonicalId": "cse-2016-csat-62",
+      "disposition": "official-final"
+    },
+    {
+      "number": 63,
+      "sourcePages": [
+        28
+      ],
+      "questionPage": 28,
+      "canonicalId": "cse-2016-csat-63",
+      "disposition": "official-final"
+    },
+    {
+      "number": 64,
+      "sourcePages": [
+        28
+      ],
+      "questionPage": 28,
+      "canonicalId": "cse-2016-csat-64",
+      "disposition": "official-final"
+    },
+    {
+      "number": 65,
+      "sourcePages": [
+        28,
+        30
+      ],
+      "questionPage": 30,
+      "canonicalId": "cse-2016-csat-65",
+      "disposition": "official-final"
+    },
+    {
+      "number": 66,
+      "sourcePages": [
+        28,
+        30
+      ],
+      "questionPage": 30,
+      "canonicalId": "cse-2016-csat-66",
+      "disposition": "official-final"
+    },
+    {
+      "number": 67,
+      "sourcePages": [
+        28,
+        32
+      ],
+      "questionPage": 32,
+      "canonicalId": "cse-2016-csat-67",
+      "disposition": "official-final"
+    },
+    {
+      "number": 68,
+      "sourcePages": [
+        28,
+        32
+      ],
+      "questionPage": 32,
+      "canonicalId": "cse-2016-csat-68",
+      "disposition": "official-final"
+    },
+    {
+      "number": 69,
+      "sourcePages": [
+        28,
+        32,
+        34
+      ],
+      "questionPage": 34,
+      "canonicalId": "cse-2016-csat-69",
+      "disposition": "official-final"
+    },
+    {
+      "number": 70,
+      "sourcePages": [
+        28,
+        32,
+        34
+      ],
+      "questionPage": 34,
+      "canonicalId": "cse-2016-csat-70",
+      "disposition": "official-final"
+    },
+    {
+      "number": 71,
+      "sourcePages": [
+        28,
+        32,
+        34
+      ],
+      "questionPage": 34,
+      "canonicalId": "cse-2016-csat-71",
+      "disposition": "official-final"
+    },
+    {
+      "number": 72,
+      "sourcePages": [
+        34
+      ],
+      "questionPage": 34,
+      "canonicalId": "cse-2016-csat-72",
+      "disposition": "official-final"
+    },
+    {
+      "number": 73,
+      "sourcePages": [
+        34
+      ],
+      "questionPage": 34,
+      "canonicalId": "cse-2016-csat-73",
+      "disposition": "official-final"
+    },
+    {
+      "number": 74,
+      "sourcePages": [
+        34
+      ],
+      "questionPage": 34,
+      "canonicalId": "cse-2016-csat-74",
+      "disposition": "official-final"
+    },
+    {
+      "number": 75,
+      "sourcePages": [
+        36
+      ],
+      "questionPage": 36,
+      "canonicalId": "cse-2016-csat-75",
+      "disposition": "official-final"
+    },
+    {
+      "number": 76,
+      "sourcePages": [
+        36
+      ],
+      "questionPage": 36,
+      "canonicalId": "cse-2016-csat-76",
+      "disposition": "official-final"
+    },
+    {
+      "number": 77,
+      "sourcePages": [
+        36
+      ],
+      "questionPage": 36,
+      "canonicalId": "cse-2016-csat-77",
+      "disposition": "official-final"
+    },
+    {
+      "number": 78,
+      "sourcePages": [
+        36
+      ],
+      "questionPage": 36,
+      "canonicalId": "cse-2016-csat-78",
+      "disposition": "official-final"
+    },
+    {
+      "number": 79,
+      "sourcePages": [
+        36
+      ],
+      "questionPage": 36,
+      "canonicalId": "cse-2016-csat-79",
+      "disposition": "official-final"
+    },
+    {
+      "number": 80,
+      "sourcePages": [
+        36
+      ],
+      "questionPage": 36,
+      "canonicalId": "cse-2016-csat-80",
+      "disposition": "official-final"
+    }
+  ]
+}
