@@ -1261,11 +1261,16 @@
       "expectedSourceTextHash": "91668e069167e0b888261fe8b2b548516bd645d2dfe7b49fa22b3c199b3282af",
       "placements": [
         {
+          "topicId": "development/topics/11",
+          "fineLabel": "Mining policy and regulation",
+          "primary": true
+        },
+        {
           "topicId": "geography/indian-geography/07",
           "fineLabel": "Indian minerals and mining policy"
         }
       ],
-      "rationale": "Tests mineral classification, distribution or mining policy."
+      "rationale": "Tests the statutory designation of individual Indian minerals."
     },
     {
       "questionId": "cse-2021-gs-i-22",
@@ -5144,6 +5149,242 @@
         }
       ],
       "rationale": "Tests access to and platforms for trading government securities."
+    },
+    {
+      "questionId": "cse-2020-gs-i-5",
+      "expectedSourceTextHash": "59a0a49b9dd3654f622c6e1c2a7ccee5d8d3a58fbe4c51348bd272c5fb55f3a7",
+      "placements": [
+        {
+          "topicId": "polity/topics/04",
+          "fineLabel": "Separation of judiciary and executive",
+          "primary": true
+        },
+        {
+          "topicId": "polity/topics/07",
+          "fineLabel": "Judicial independence"
+        }
+      ],
+      "rationale": "Tests the Directive Principle separating the judiciary from the executive."
+    },
+    {
+      "questionId": "cse-2020-gs-i-10",
+      "expectedSourceTextHash": "abeec8b3f229bfc4ecdebfc21676b8eab044f0b5ab15aadcf94a2f1cbb3bdbde",
+      "placements": [
+        {
+          "topicId": "current-events/topics/08",
+          "fineLabel": "Agreements and initiatives by mandate",
+          "primary": true
+        },
+        {
+          "topicId": "environment/topics/17",
+          "fineLabel": "Environmental declarations and initiatives"
+        }
+      ],
+      "rationale": "Tests the mandates of multiple international declarations and initiatives."
+    },
+    {
+      "questionId": "cse-2020-gs-i-14",
+      "expectedSourceTextHash": "1b4ddab61fc47b28790072bb8c0e832c75fb809abe8bfb1453476a84af84da0c",
+      "placements": [
+        {
+          "topicId": "polity/topics/02",
+          "fineLabel": "Political ideas and constitutions",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests a shared endpoint in Gandhian and Marxist political thought."
+    },
+    {
+      "questionId": "cse-2020-gs-i-17",
+      "expectedSourceTextHash": "0de4365d63f5a5d1f5d326ee8a7cacfa3fd32238451fc1dc47d96be3d55fdbea",
+      "placements": [
+        {
+          "topicId": "development/topics/06",
+          "fineLabel": "International financial institutions",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests the IMF's Reserve Tranche arrangement."
+    },
+    {
+      "questionId": "cse-2020-gs-i-19",
+      "expectedSourceTextHash": "b3cbfd2ea3cc975d3e9a558e16e224ac80a70bd0a257d7e6c0622b10b5404d36",
+      "placements": [
+        {
+          "topicId": "polity/topics/05",
+          "fineLabel": "Chief Minister and ministers",
+          "primary": true
+        },
+        {
+          "topicId": "polity/topics/14",
+          "fineLabel": "Disqualification"
+        }
+      ],
+      "rationale": "Tests qualification to hold state ministerial office and statutory election disqualification."
+    },
+    {
+      "questionId": "cse-2020-gs-i-24",
+      "expectedSourceTextHash": "9b8b179aafe303fa6e89ee607d8d1d7d5e1d2441efd7a871127b2df6ad1153c4",
+      "placements": [
+        {
+          "topicId": "history/medieval-india/01",
+          "fineLabel": "Dynastic chronology",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests the chronological ordering of the Pallava, Pala, Pratihara and Chola kingdoms."
+    },
+    {
+      "questionId": "cse-2020-gs-i-34",
+      "expectedSourceTextHash": "db1a43bdb4609c2fc08eab5c71900e2030e2508febc4384eec2fe7797b4788e6",
+      "placements": [
+        {
+          "topicId": "history/modern-india/01",
+          "fineLabel": "Company administration and civil service training",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests the administrative-training purpose of Fort William College."
+    },
+    {
+      "questionId": "cse-2020-gs-i-36",
+      "expectedSourceTextHash": "82c10ba674896d9f09c8898e1644187e01823f2c35b7e27a84e1529293739cbb",
+      "placements": [
+        {
+          "topicId": "history/ancient-india/13",
+          "fineLabel": "Ancient literary sources",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests association of ancient authors and scholars with periods and rulers."
+    },
+    {
+      "questionId": "cse-2020-gs-i-49",
+      "expectedSourceTextHash": "364ed1f71666762b34cf368d640b3a795547ff5f6df03bcee825a113c92dc7c8",
+      "placements": [
+        {
+          "topicId": "development/topics/05",
+          "fineLabel": "External debt",
+          "primary": true
+        },
+        {
+          "topicId": "development/topics/04",
+          "fineLabel": "Currency convertibility"
+        }
+      ],
+      "rationale": "Tests exposure to external borrowing and the financial channels of global crises."
+    },
+    {
+      "questionId": "cse-2020-gs-i-51",
+      "expectedSourceTextHash": "4cc6c7aa8581fb35137e3a84715e9df0d5b7477d83ccec2bde34f8c86ba62ef6",
+      "placements": [
+        {
+          "topicId": "development/topics/03",
+          "fineLabel": "Foreign investment",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests what distinguishes FDI from debt and portfolio capital."
+    },
+    {
+      "questionId": "cse-2020-gs-i-55",
+      "expectedSourceTextHash": "491ba98561c86f9b9f161736ee918c6cc9802d2b767a8c2c5eeed376828474a7",
+      "placements": [
+        {
+          "topicId": "current-events/topics/08",
+          "fineLabel": "Nuclear safeguards agreements",
+          "primary": true
+        },
+        {
+          "topicId": "science/topics/01",
+          "fineLabel": "Nuclear physics"
+        }
+      ],
+      "rationale": "Tests India's distinction between nuclear reactors covered by IAEA safeguards and those outside the safeguards agreement."
+    },
+    {
+      "questionId": "cse-2020-gs-i-56",
+      "expectedSourceTextHash": "a73d5a5a10a4065be1ec94944e5cb5bfcc3979ff471ddef0f17efe1392945133",
+      "placements": [
+        {
+          "topicId": "development/topics/03",
+          "fineLabel": "Trade policy",
+          "primary": true
+        },
+        {
+          "topicId": "development/topics/03",
+          "fineLabel": "Foreign investment"
+        }
+      ],
+      "rationale": "Tests the scope and requirements of the WTO TRIMS agreement."
+    },
+    {
+      "questionId": "cse-2020-gs-i-64",
+      "expectedSourceTextHash": "1cb44da1bf995a477b6ff484cd70f81c75a39c905927bce485f54d61240d7c06",
+      "placements": [
+        {
+          "topicId": "development/topics/03",
+          "fineLabel": "Trade policy",
+          "primary": true
+        },
+        {
+          "topicId": "current-events/topics/18",
+          "fineLabel": "South Asia"
+        }
+      ],
+      "rationale": "Tests India's bilateral trade patterns with its South Asian neighbours."
+    },
+    {
+      "questionId": "cse-2020-gs-i-70",
+      "expectedSourceTextHash": "5b3443f3c94a616fc8f6e03edd02d46db19b1352ad55401342c826ca5dea7b81",
+      "placements": [
+        {
+          "topicId": "development/topics/06",
+          "fineLabel": "Money market",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests the maturity, issuers and purposes of short-term financial instruments."
+    },
+    {
+      "questionId": "cse-2020-gs-i-84",
+      "expectedSourceTextHash": "3b8eccd301b03b97cfcc8515dacadcfb66528e4f1fcde933ef4968256c6b6989",
+      "placements": [
+        {
+          "topicId": "science/topics/04",
+          "fineLabel": "Energy technologies",
+          "primary": true
+        },
+        {
+          "topicId": "current-events/topics/16",
+          "fineLabel": "Biofuel policy"
+        }
+      ],
+      "rationale": "Tests the eligible feedstocks under the National Policy on Biofuels."
+    },
+    {
+      "questionId": "cse-2020-gs-i-85",
+      "expectedSourceTextHash": "f9bd0f736f9bc0e2336794c26ceeeee0f318e5739dd0b55fbea31a4e59437228",
+      "placements": [
+        {
+          "topicId": "environment/topics/15",
+          "fineLabel": "Social cost of carbon",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests monetary valuation of future climate damage from additional carbon emissions."
+    },
+    {
+      "questionId": "cse-2020-gs-i-97",
+      "expectedSourceTextHash": "357925cd0409f5b678f050f1f277e7f0f224112dd353fc1aa0337a456d6424de",
+      "placements": [
+        {
+          "topicId": "history/ancient-india/19",
+          "fineLabel": "Historical geography",
+          "primary": true
+        }
+      ],
+      "rationale": "Tests whether historical places are correctly associated with their modern states."
     }
   ]
 }
