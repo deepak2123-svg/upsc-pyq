@@ -8,7 +8,7 @@ const read = path => JSON.parse(readFileSync(path,'utf8'));
 const decisions = read('content/taxonomy/prelims-pdf-decisions.json').records;
 const reviewed = new Map(decisions.map(row=>[row.questionId,row]));
 const slug = label => label.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const years = [2026,2025,2024,2023];
+const years = [2026,2025,2024,2023,2022];
 
 async function get(path){
   const {default:app} = await worker;
@@ -33,6 +33,7 @@ test('production CSE syllabus exposes every scored slot in the correct paper gro
   const csat = members.get('cse-csat');
   for (const year of years) {
     for (const [suffix,view,other] of [['gs-i',gs,csat],['csat',csat,gs]]) {
+      if (year===2022 && suffix==='csat') continue;
       const paperId = 'cse-'+year+'-'+suffix;
       const {questionSlots:slots} = read('content/audits/'+paperId+'-review.json');
       for (const slot of slots) {
@@ -61,7 +62,7 @@ test('production CSE syllabus exposes every scored slot in the correct paper gro
 
 test('CSE Trends year columns count each scored question once for each paper', async()=>{
   for (const [view,expected,coverage] of [
-    ['cse-gs',[99,100,97,99],['99 / 100','100 / 100','97 / 100','99 / 100']],
+    ['cse-gs',[99,100,97,99,99],['99 / 100','100 / 100','97 / 100','99 / 100','99 / 100']],
     ['cse-csat',[80,80,80,80],['80 / 80','80 / 80','80 / 80','80 / 80']],
   ]) {
     const html = (await (await get('/trends?exam=CSE&view='+view)).text()).replace(/<!--.*?-->/g,'');

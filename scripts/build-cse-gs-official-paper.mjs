@@ -43,6 +43,11 @@ assert.equal(key.options.length,expected.length);
 assert.ok(key.options.every(option=>/^[A-DX]$/.test(option)));
 assert.deepEqual(expected.filter(n=>key.options[n-1]==='X'),evidence.droppedQuestions);
 assert.equal(keyDocument.scored,expected.length-evidence.droppedQuestions.length);
+const keyAnnotations = new Map((key.annotations ?? []).map(annotation=>[annotation.questionNumber,annotation]));
+for (const [number,annotation] of keyAnnotations) {
+  assert.ok(expected.includes(number));
+  assert.equal(annotation.rawCell,key.options[number-1]+annotation.mark);
+}
 
 const registry = read('content/taxonomy/upsc-prelims-v2-draft.json');
 const taxonomy = new Map(registry.nodes.map(node=>[node.id,node]));
@@ -166,6 +171,7 @@ const review={
     ...(question.source.sourceNumberCorrection&&{sourceNumberCorrection:question.source.sourceNumberCorrection})},
     classification:draft.records[index].classification,
     answerEvidence:{keyPage:key.keyPage,keyCell:key.options[index],acceptedOptions:question.acceptedAnswers,
+      ...(keyAnnotations.has(question.questionNumber)&&{cellAnnotation:keyAnnotations.get(question.questionNumber)}),
       displayedOptionText:question.options[question.answer]??null,...(question.source.answerKeyCorrection&&{correction:question.source.answerKeyCorrection})},
   })),
 };

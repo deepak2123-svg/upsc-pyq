@@ -1306,32 +1306,37 @@
       "placements": [
         {
           "topicId": "development/topics/01",
-          "fineLabel": "Real and financial sectors"
+          "fineLabel": "Real and financial sectors",
+          "primary": true
         }
       ],
-      "rationale": "Tests how activities are grouped when describing the economy."
+      "rationale": "Distinguish production of goods from financial transactions."
     },
     {
       "questionId": "cse-2022-gs-i-28",
       "expectedSourceTextHash": "820453bbcc88184944e3009d8deae9335b9468d7d4489505bb0dba21645e98ec",
+      "retainCrosswalk": true,
       "placements": [
         {
           "topicId": "geography/indian-geography/07",
-          "fineLabel": "Indian minerals and mining policy"
+          "fineLabel": "Atomic minerals",
+          "primary": true
         }
       ],
-      "rationale": "Tests mineral classification, distribution or mining policy."
+      "rationale": "Assess monazite's mineral constituents, Indian occurrence and regulatory status."
     },
     {
       "questionId": "cse-2022-gs-i-30",
       "expectedSourceTextHash": "af399733de2b6d82460241baabe1a6e0b1c2e3cadefb4fbe985a135a5a6acef1",
+      "retainCrosswalk": true,
       "placements": [
         {
           "topicId": "geography/indian-geography/18",
-          "fineLabel": "Lakes and their locations"
+          "fineLabel": "Lakes and their locations",
+          "primary": true
         }
       ],
-      "rationale": "Tests the regional location of named lakes or wetlands."
+      "rationale": "Match Indian wetlands and lakes to their states."
     },
     {
       "questionId": "cse-2022-gs-i-40",
@@ -1339,33 +1344,51 @@
       "placements": [
         {
           "topicId": "science/topics/01",
-          "fineLabel": "Solar activity and electromagnetic effects"
+          "fineLabel": "Solar activity and electromagnetic effects",
+          "primary": true
         }
       ],
-      "rationale": "Tests the effects of a major solar disturbance on Earth."
+      "rationale": "Assess the terrestrial and satellite effects of major solar activity."
     },
     {
       "questionId": "cse-2022-gs-i-67",
       "expectedSourceTextHash": "8db63c97af53a733dfaab7f72f2a48bbb1275c46359c5ccef3d4a1d177799075",
-      "placements": [],
-      "rationale": "Tests the recent development profile of a foreign economy outside the listed Indian economic categories."
+      "placements": [
+        {
+          "topicId": "development/topics/11",
+          "fineLabel": "Global production networks",
+          "primary": true
+        }
+      ],
+      "rationale": "Assess Vietnam's growth, integration with supply chains and appeal to manufacturers."
     },
     {
       "questionId": "cse-2022-gs-i-72",
       "expectedSourceTextHash": "1fd507c5342661cb99e336b76fd2e26f03f0f70ab0981bd3aef3cf1ac4c5209c",
       "placements": [
         {
+          "topicId": "development/topics/11",
+          "fineLabel": "Mining policy and regulation",
+          "primary": true
+        },
+        {
           "topicId": "geography/indian-geography/08",
           "fineLabel": "Coal governance"
         }
       ],
-      "rationale": "Tests the role of a coal-sector authority."
+      "rationale": "Assess the Coal Controller's duties over statistics, mine development and land acquisition."
     },
     {
       "questionId": "cse-2022-gs-i-77",
       "expectedSourceTextHash": "6f28588d30e588fdd739ca6bfd36ea165f9da7ce3e78fd926daef2d38149e9d4",
-      "placements": [],
-      "rationale": "Tests the scope of an international maritime code outside the listed Indian agreements and environmental conventions."
+      "placements": [
+        {
+          "topicId": "current-events/topics/08",
+          "fineLabel": "Maritime governance",
+          "primary": true
+        }
+      ],
+      "rationale": "Identify the scope of the international Polar Code for ships."
     },
     {
       "questionId": "cse-2022-gs-i-80",
@@ -1373,16 +1396,23 @@
       "placements": [
         {
           "topicId": "environment/topics/15",
-          "fineLabel": "Environmental claims"
+          "fineLabel": "Environmental claims",
+          "primary": true
         }
       ],
-      "rationale": "Tests greenwashing, a sustainability accountability concept."
+      "rationale": "Recognize misleading corporate declarations of environmental benefit."
     },
     {
       "questionId": "cse-2022-gs-i-85",
       "expectedSourceTextHash": "33edcfeac50baa26c1abd2b3d6a3efc979a9016ebab83181ddc9257626f7cef2",
-      "placements": [],
-      "rationale": "Tests the legal scope of the international law of the sea and lacks a defensible PDF checklist match."
+      "placements": [
+        {
+          "topicId": "current-events/topics/08",
+          "fineLabel": "Maritime governance",
+          "primary": true
+        }
+      ],
+      "rationale": "Assess UNCLOS rules on territorial seas, passage and exclusive economic zones."
     },
     {
       "questionId": "cse-2022-gs-i-87",
@@ -1390,10 +1420,11 @@
       "placements": [
         {
           "topicId": "geography/world-geography/06",
-          "fineLabel": "Countries in the news"
+          "fineLabel": "Countries in the news",
+          "primary": true
         }
       ],
-      "rationale": "Matches specific countries with the events that placed them in the news."
+      "rationale": "Match named countries to political or economic developments that brought them into the news."
     },
     {
       "questionId": "cse-2023-gs-i-31",
@@ -4482,6 +4513,318 @@
         }
       ],
       "rationale": "Identify the political development common to four African countries in recent years."
+    },
+    {
+      "questionId": "cse-2022-gs-i-1",
+      "expectedSourceTextHash": "40e747558b335ade41aeb73e83c232d13146112546962c7d8a7f4a87e8b616c1",
+      "placements": [
+        {
+          "topicId": "development/topics/06",
+          "fineLabel": "International financial institutions",
+          "primary": true
+        }
+      ],
+      "rationale": "Identify the lender associated with two emergency financing instruments."
+    },
+    {
+      "questionId": "cse-2022-gs-i-2",
+      "expectedSourceTextHash": "065d6b645254dae9daf3688ec7d0ab1da9ea50071dd5260620b4c842414df098",
+      "placements": [
+        {
+          "topicId": "development/topics/04",
+          "fineLabel": "Depreciation and appreciation",
+          "primary": true
+        }
+      ],
+      "rationale": "Interpret nominal and real effective exchange rates and relative inflation."
+    },
+    {
+      "questionId": "cse-2022-gs-i-3",
+      "expectedSourceTextHash": "c68b50a09704292e4e9035f8387b6bd3e37b737316c77c14bb339640ed7a6199",
+      "placements": [
+        {
+          "topicId": "development/topics/04",
+          "fineLabel": "RBI functions",
+          "primary": true
+        },
+        {
+          "topicId": "development/topics/04",
+          "fineLabel": "Exchange rate regimes"
+        }
+      ],
+      "rationale": "Assess how the RBI responds to changes in inflation, exchange rates and foreign interest rates."
+    },
+    {
+      "questionId": "cse-2022-gs-i-4",
+      "expectedSourceTextHash": "6c19e771a4ac66a011be7df24d219334720eaf7bf04ddd361df243305a0af9d0",
+      "placements": [
+        {
+          "topicId": "current-events/topics/07",
+          "fineLabel": "G20 and G7",
+          "primary": true
+        },
+        {
+          "topicId": "development/topics/05",
+          "fineLabel": "International debt relief"
+        }
+      ],
+      "rationale": "Identify the participants and debt-relief purpose of the G20 Common Framework."
+    },
+    {
+      "questionId": "cse-2022-gs-i-5",
+      "expectedSourceTextHash": "3e73d3db069135e19aafde1ebceb1778f7f13fef2619ac4686a79dd9298072b4",
+      "placements": [
+        {
+          "topicId": "development/topics/06",
+          "fineLabel": "Bonds and yields",
+          "primary": true
+        }
+      ],
+      "rationale": "Assess the coupon, inflation protection and tax characteristics of inflation-indexed bonds."
+    },
+    {
+      "questionId": "cse-2022-gs-i-6",
+      "expectedSourceTextHash": "042fe58a758a5fb3df653038c6371e6570bae746fb27cf4c3a902e12c0dd3868",
+      "placements": [
+        {
+          "topicId": "development/topics/03",
+          "fineLabel": "Foreign investment",
+          "primary": true
+        }
+      ],
+      "rationale": "Assess foreign investment rules for ownership and sales by e-commerce marketplaces."
+    },
+    {
+      "questionId": "cse-2022-gs-i-9",
+      "expectedSourceTextHash": "af5e2dd025604ad0ad7c704f8a5ae295e5f4f9d26cec92d1b1c8bfef14c2ee12",
+      "placements": [
+        {
+          "topicId": "development/topics/01",
+          "fineLabel": "Capital expenditure",
+          "primary": true
+        }
+      ],
+      "rationale": "Distinguish acquisition of productive assets from financing and revenue expenditure."
+    },
+    {
+      "questionId": "cse-2022-gs-i-10",
+      "expectedSourceTextHash": "4b863ebe52c0100ab8f6f30623c36fb1dfe1ecbc9657ccb11325390854c18e29",
+      "placements": [
+        {
+          "topicId": "development/topics/05",
+          "fineLabel": "Public debt",
+          "primary": true
+        },
+        {
+          "topicId": "development/topics/06",
+          "fineLabel": "Bonds and yields"
+        }
+      ],
+      "rationale": "Assess the role of dated securities and household savings in public borrowing."
+    },
+    {
+      "questionId": "cse-2022-gs-i-12",
+      "expectedSourceTextHash": "477a46fba2e744d2a6703bc125f2b25fd91dda913b1b2e367c20d9d0f3dc0d4d",
+      "placements": [
+        {
+          "topicId": "polity/topics/12",
+          "fineLabel": "Regulators",
+          "primary": true
+        }
+      ],
+      "rationale": "Identify the Bar Councils' powers over professional recognition and legal education."
+    },
+    {
+      "questionId": "cse-2022-gs-i-16",
+      "expectedSourceTextHash": "059929aab98a85af8c7c5849134d80bdd0a199e816297809f64611d20d7cf266",
+      "placements": [
+        {
+          "topicId": "polity/topics/15",
+          "fineLabel": "Disqualification",
+          "primary": true
+        }
+      ],
+      "rationale": "Assess the rules for nominated members and adjudication under the anti-defection law."
+    },
+    {
+      "questionId": "cse-2022-gs-i-43",
+      "expectedSourceTextHash": "9df84f97b4140536b549c964018eb888bd57a6fad7b590900fd5af309096feb1",
+      "placements": [
+        {
+          "topicId": "environment/topics/13",
+          "fineLabel": "Wetland ecosystem services",
+          "primary": true
+        }
+      ],
+      "rationale": "Recognize how wetlands remove excess nutrients and contaminants."
+    },
+    {
+      "questionId": "cse-2022-gs-i-56",
+      "expectedSourceTextHash": "e511c24301f4357bd5c10be6419b916fbafbe10d2b2b40a246a8b0642ab75761",
+      "placements": [
+        {
+          "topicId": "history/ancient-india/16",
+          "fineLabel": "Religious and philosophical traditions",
+          "primary": true
+        }
+      ],
+      "rationale": "Match three scholars with the religious or philosophical traditions associated with them."
+    },
+    {
+      "questionId": "cse-2022-gs-i-63",
+      "expectedSourceTextHash": "ea26a60834821a6bfea600392af87530d75691f18a721a61d46c41649bd1eb3e",
+      "placements": [
+        {
+          "topicId": "development/topics/06",
+          "fineLabel": "Financial regulators",
+          "primary": true
+        }
+      ],
+      "rationale": "Assess the regulator and organizational identity of Indian credit rating agencies."
+    },
+    {
+      "questionId": "cse-2022-gs-i-65",
+      "expectedSourceTextHash": "eeac0fa97454d6a016bdb05d6219592dc1cd8e034556514bb3b64325915b95d1",
+      "placements": [
+        {
+          "topicId": "development/topics/06",
+          "fineLabel": "Bonds and yields",
+          "primary": true
+        }
+      ],
+      "rationale": "Assess the interest and conversion terms of convertible bonds."
+    },
+    {
+      "questionId": "cse-2022-gs-i-66",
+      "expectedSourceTextHash": "aff245c8c295a69d4ebb0107c508face4e375bb8e384617cad1e0ffa89162ac3",
+      "placements": [
+        {
+          "topicId": "current-events/topics/08",
+          "fineLabel": "Agreements and initiatives by mandate",
+          "primary": true
+        }
+      ],
+      "rationale": "Identify Indian membership in a development bank, an export-control regime and a regional forum."
+    },
+    {
+      "questionId": "cse-2022-gs-i-69",
+      "expectedSourceTextHash": "43ac160439b104da833198143d3eb3187700a857c21e2a3cbb17c44877573712",
+      "placements": [
+        {
+          "topicId": "science/topics/07",
+          "fineLabel": "Blockchain and cryptocurrencies",
+          "primary": true
+        },
+        {
+          "topicId": "development/topics/06",
+          "fineLabel": "Digital assets"
+        }
+      ],
+      "rationale": "Assess the defining characteristics of non-fungible tokens and what they can represent."
+    },
+    {
+      "questionId": "cse-2022-gs-i-76",
+      "expectedSourceTextHash": "d086d754e9d033819ad186a5bad8fcc0c69e8f5b603d4056b332a73675928d0e",
+      "placements": [
+        {
+          "topicId": "current-events/topics/07",
+          "fineLabel": "United Nations bodies and procedures",
+          "primary": true
+        }
+      ],
+      "rationale": "Assess the mandate and reporting line of the UN Credentials Committee."
+    },
+    {
+      "questionId": "cse-2022-gs-i-78",
+      "expectedSourceTextHash": "7bfd1289f26642fd152de1e6918491fe708cac4e714a51b22e910b1aaa96c598",
+      "placements": [
+        {
+          "topicId": "current-events/topics/07",
+          "fineLabel": "United Nations bodies and procedures",
+          "primary": true
+        }
+      ],
+      "rationale": "Assess the granting and practical implications of UN General Assembly observer status."
+    },
+    {
+      "questionId": "cse-2022-gs-i-81",
+      "expectedSourceTextHash": "9d46614f3ce0a016d1a350d2ca7659bd9177385e5e23099de7c449c4c6432c5d",
+      "placements": [
+        {
+          "topicId": "geography/physical-geography/08",
+          "fineLabel": "Clouds and terrestrial radiation",
+          "primary": true
+        }
+      ],
+      "rationale": "Compare low and high clouds' roles in Earth's radiative heat balance."
+    },
+    {
+      "questionId": "cse-2022-gs-i-82",
+      "expectedSourceTextHash": "324f9a33f43e82bf22ee36d7acf2ade2205d831d4b69b62064a31f21c4595436",
+      "retainCrosswalk": true,
+      "placements": [
+        {
+          "topicId": "current-events/topics/17",
+          "fineLabel": "Conflict displacement and refugee settlements",
+          "primary": true
+        }
+      ],
+      "rationale": "Connect refugee settlements with their host countries and origins of displaced populations."
+    },
+    {
+      "questionId": "cse-2022-gs-i-86",
+      "expectedSourceTextHash": "747c5de0eac5c67275c1cd175fca937ac24b0c3ad568c44bf305ccf4f0211f77",
+      "retainCrosswalk": true,
+      "placements": [
+        {
+          "topicId": "geography/world-geography/05",
+          "fineLabel": "Maritime disputes",
+          "primary": true
+        },
+        {
+          "topicId": "current-events/topics/17",
+          "fineLabel": "Maritime disputes"
+        }
+      ],
+      "rationale": "Identify the states and sea involved in the Senkaku Islands sovereignty dispute."
+    },
+    {
+      "questionId": "cse-2022-gs-i-92",
+      "expectedSourceTextHash": "d95b2d2adefcd08ef763ae5ad1702fd28428ef1d3fe547c66a17437b4f316f46",
+      "placements": [
+        {
+          "topicId": "history/medieval-india/01",
+          "fineLabel": "Early medieval dynasties",
+          "primary": true
+        }
+      ],
+      "rationale": "Match early medieval kings to their dynasties."
+    },
+    {
+      "questionId": "cse-2022-gs-i-95",
+      "expectedSourceTextHash": "c2e98527917fa1e305e210e7f69a0e5244e05b55abf631db92f50d748a875a7d",
+      "retainCrosswalk": true,
+      "placements": [
+        {
+          "topicId": "history/medieval-india/04",
+          "fineLabel": "Saints and compositions",
+          "primary": true
+        }
+      ],
+      "rationale": "Identify Ramanuja's teaching on the path to salvation."
+    },
+    {
+      "questionId": "cse-2022-gs-i-96",
+      "expectedSourceTextHash": "b64165328c3c98a44d02a0431bf1f2d59bb66a0b664fbee4c835571ba7f10a1c",
+      "retainCrosswalk": true,
+      "placements": [
+        {
+          "topicId": "history/medieval-india/10",
+          "fineLabel": "Sacred sites and historical records",
+          "primary": true
+        }
+      ],
+      "rationale": "Assess Somnath's sacred status, written record and modern consecration."
     }
   ]
 }

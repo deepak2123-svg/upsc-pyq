@@ -472,7 +472,7 @@
   .print-option-list { font-size: 8pt; }
   .print-answer-key h2 { margin-bottom: 8mm; }
   .print-answer-key table { font-size: 7.5pt; }
-  .print-answer-key th, .print-answer-key td { padding: .9mm 2mm; }
+  .print-answer-key th, .print-answer-key td { padding: .8mm 2mm; }
 }
 /* Historical topic-frequency workspace. */
 .trends-page { width:min(1760px,calc(100% - 48px)); margin:0 auto; padding:34px 0 80px; color:var(--ink); }
