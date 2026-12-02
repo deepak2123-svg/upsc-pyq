@@ -20,6 +20,7 @@ test('2022 GS preserves tables, printed notation and the withdrawal in practice 
   await expect(printed(88).getByRole('columnheader',{name:'Region often mentioned in the news'})).toBeVisible();
   await expect(print.locator('.print-answer-key').getByText(/Q61 · Dropped/)).toBeVisible();
   if(process.env.CSE_2022_GS_QA_PDF){
+    await expect(print.getByRole('button',{name:'Print / Save as PDF'})).toBeEnabled();
     await print.emulateMedia({media:'print'});
     await print.pdf({path:process.env.CSE_2022_GS_QA_PDF,format:'A4',printBackground:true});
   }

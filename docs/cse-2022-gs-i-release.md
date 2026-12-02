@@ -20,6 +20,12 @@ The score dispositions are 99 official-final and one withdrawn. There are zero p
 
 The archived key preserves the original UPSC file even though its historical direct link returns 404. [Official exam listing](https://www.upsc.gov.in/active-examinations/civil-services-preliminary-examination-2022/) · [Original booklet](https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-7-1.pdf?download=1) · [Archived original key](https://web.archive.org/web/20230704133000id_/https://www.upsc.gov.in/sites/default/files/AnsKey-CSP-2022-Paper-I-040723.pdf)
 
+## Production verification
+
+The production deployment for `db1a6d0` reported success. Live checks on the [paper page](https://upscpuraan.vercel.app/papers/cse-2022-gs-i) confirmed the served key hash, all 396 choice evaluations, the Q61 exclusion, 99 GS syllabus placements and 99 [GS Trends](https://upscpuraan.vercel.app/trends?exam=CSE&view=cse-gs) assignments. Chromium passed full-paper launch, reload, submission and results.
+
+The first production PDF had all answers, but the last row continued onto a second page. The print stylesheet now sets explicit answer-key line spacing and tighter page spacing at the same font size. The browser check waits for the actual print-ready state before taking a PDF, and the local rerun produced 12 question pages and one answer-key page with all 99 answers.
+
 ## Audit records
 
 - [Paper register](../content/audits/cse-2022-gs-i-paper-register.json)
