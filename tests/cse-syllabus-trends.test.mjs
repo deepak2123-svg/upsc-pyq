@@ -8,7 +8,7 @@ const read = path => JSON.parse(readFileSync(path,'utf8'));
 const decisions = read('content/taxonomy/prelims-pdf-decisions.json').records;
 const reviewed = new Map(decisions.map(row=>[row.questionId,row]));
 const slug = label => label.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const years = [2026,2025,2024,2023,2022,2021,2020];
+const years = [2026,2025,2024,2023,2022,2021,2020,2019];
 
 async function get(path){
   const {default:app} = await worker;
@@ -33,6 +33,7 @@ test('production CSE syllabus exposes every scored slot in the correct paper gro
   const csat = members.get('cse-csat');
   for (const year of years) {
     for (const [suffix,view,other] of [['gs-i',gs,csat],['csat',csat,gs]]) {
+      if (year===2019&&suffix==='csat') continue;
       const paperId = 'cse-'+year+'-'+suffix;
       const {questionSlots:slots} = read('content/audits/'+paperId+'-review.json');
       for (const slot of slots) {
@@ -61,14 +62,14 @@ test('production CSE syllabus exposes every scored slot in the correct paper gro
 
 test('CSE Trends year columns count each scored question once for each paper', async()=>{
   for (const [view,expected,coverage] of [
-    ['cse-gs',[99,100,97,99,99,99,98],['99 / 100','100 / 100','97 / 100','99 / 100','99 / 100','99 / 100','98 / 100']],
+    ['cse-gs',[99,100,97,99,99,99,98,100],['99 / 100','100 / 100','97 / 100','99 / 100','99 / 100','99 / 100','98 / 100','100 / 100']],
     ['cse-csat',[80,80,80,80,79,80,80],['80 / 80','80 / 80','80 / 80','80 / 80','79 / 80','80 / 80','80 / 80']],
   ]) {
     const html = (await (await get('/trends?exam=CSE&view='+view)).text()).replace(/<!--.*?-->/g,'');
     const table = html.match(/<table class="trends-table">(.*?)<\/table>/s)?.[1];
     assert.ok(table,view);
     const header = table.match(/<thead>(.*?)<\/thead>/s)[1];
-    const yearCells = [...header.matchAll(/<a href="\/papers\/cse-(202\d)-(?:gs-i|csat)">(\d+)<\/a>/g)];
+    const yearCells = [...header.matchAll(/<a href="\/papers\/cse-(20\d\d)-(?:gs-i|csat)">(\d+)<\/a>/g)];
     assert.deepEqual(yearCells.slice(0,expected.length).map(match=>Number(match[2])),years.slice(0,expected.length));
     const coverageCells = [...header.matchAll(/<th>(\d+ \/ \d+)<\/th>/g)];
     assert.deepEqual(coverageCells.slice(0,expected.length).map(match=>match[1]),coverage);
