@@ -11,7 +11,7 @@ test('material source repair preserves raw and historical text while scoring onl
   assert.equal(legacy.sourceText,raw.sourceText);
   assert.ok(!raw.promptLines.join(' ').includes('Tiny leaves or no leaves'));
   assert.ok(current.promptLines.includes('2. Tiny leaves or no leaves'));
-  assert.equal(current.promptLines[0],'Which of the following leaf modifications occurs/occur in the desert areas to inhibit water loss?');
+  assert.equal(current.promptLines[0],'Which of the following leaf modifications occurs/occur in desert areas to inhibit water loss?');
   assert.equal(current.sourceTextHash,'97369ee809ad8800479020f311635658016bfc48b3f5617f2dbc115012d6b900');
   assert.deepEqual(current.options,raw.options);assert.equal(current.answer,'D');
   assert.equal(questionContentRevision(raw.id),1);

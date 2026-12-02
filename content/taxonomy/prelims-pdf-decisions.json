@@ -614,10 +614,12 @@
       "placements": [
         {
           "topicId": "history/ancient-india/11",
-          "fineLabel": "Rock-cut architecture"
+          "fineLabel": "Rock-cut architecture",
+          "primary": true
         }
       ],
-      "rationale": "Tests architectural sites across periods and associated religious patronage."
+      "rationale": "Tests architectural sites across periods and associated religious patronage.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2013-gs-i-14",
@@ -625,10 +627,12 @@
       "placements": [
         {
           "topicId": "geography/physical-geography/08",
-          "fineLabel": "Earth’s revolution and seasons"
+          "fineLabel": "Earth’s revolution and seasons",
+          "primary": true
         }
       ],
-      "rationale": "Tests how the Earth’s axial tilt and revolution affect the duration of daylight."
+      "rationale": "Tests how the Earth’s axial tilt and revolution affect the duration of daylight.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2013-gs-i-17",
@@ -636,14 +640,16 @@
       "placements": [
         {
           "topicId": "environment/topics/04",
-          "fineLabel": "Protected areas"
+          "fineLabel": "Protected areas",
+          "primary": true
         },
         {
           "topicId": "geography/indian-geography/06",
           "fineLabel": "Protected areas and location"
         }
       ],
-      "rationale": "Tests both protected-area identity and its associated Indian landforms."
+      "rationale": "Tests both protected-area identity and its associated Indian landforms.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2013-gs-i-19",
@@ -651,14 +657,16 @@
       "placements": [
         {
           "topicId": "polity/topics/13",
-          "fineLabel": "Non-constitutional bodies"
+          "fineLabel": "Non-constitutional bodies",
+          "primary": true
         },
         {
           "topicId": "development/topics/02",
           "fineLabel": "Planning institutions"
         }
       ],
-      "rationale": "Tests the constitutional status of three bodies, including two planning bodies."
+      "rationale": "Tests the constitutional status of three bodies, including two planning bodies.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2013-gs-i-30",
@@ -666,10 +674,12 @@
       "placements": [
         {
           "topicId": "environment/topics/07",
-          "fineLabel": "Acid rain"
+          "fineLabel": "Acid rain",
+          "primary": true
         }
       ],
-      "rationale": "The PDF explicitly names the atmospheric phenomenon tested."
+      "rationale": "The PDF explicitly names the atmospheric phenomenon tested.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2013-gs-i-33",
@@ -677,16 +687,25 @@
       "placements": [
         {
           "topicId": "science/topics/11",
-          "fineLabel": "Biofertilizers"
+          "fineLabel": "Biofertilizers",
+          "primary": true
         }
       ],
-      "rationale": "Tests which organism is used as a biofertilizer."
+      "rationale": "Tests which organism is used as a biofertilizer.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2013-gs-i-41",
       "expectedSourceTextHash": "3ce98196fcc57566a1ebafdaa96ac2b944af51ba4d91116735ba6d642bc65caa",
-      "placements": [],
-      "rationale": "Tests a financial market, institution or external-sector topic outside the named PDF checklist topics."
+      "placements": [
+        {
+          "topicId": "development/topics/03",
+          "fineLabel": "Balance of payments",
+          "primary": true
+        }
+      ],
+      "rationale": "The whole task asks the scope of a balance-of-payments record. Accounting framework is the precise primary home; selecting a single component leaf would misrepresent the question.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2013-gs-i-53",
@@ -694,31 +713,42 @@
       "placements": [
         {
           "topicId": "environment/topics/02",
-          "fineLabel": "Trophic roles"
+          "fineLabel": "Trophic roles",
+          "primary": true
         }
       ],
-      "rationale": "Tests what ecological role named organisms play in a food chain."
+      "rationale": "Tests what ecological role named organisms play in a food chain.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2013-gs-i-54",
       "expectedSourceTextHash": "fb997e474358b4c16e5558ba3a144db5cae99b90a91c2b97cba0133599dc1154",
       "placements": [
         {
-          "topicId": "geography/physical-geography/13",
-          "fineLabel": "Fishing grounds"
+          "topicId": "geography/physical-geography/12",
+          "fineLabel": "Ocean currents",
+          "primary": true
         },
         {
-          "topicId": "geography/physical-geography/12",
-          "fineLabel": "Ocean currents"
+          "topicId": "geography/physical-geography/13",
+          "fineLabel": "Fishing grounds"
         }
       ],
-      "rationale": "Tests the link between ocean-current convergence and productive fishing grounds."
+      "rationale": "Tests the link between ocean-current convergence and productive fishing grounds.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2013-gs-i-56",
       "expectedSourceTextHash": "46ea7769dd50cdf4e92ed70170ccc83dc4602dfe08929e8f0dc32567c582aa51",
-      "placements": [],
-      "rationale": "Tests a financial market, institution or external-sector topic outside the named PDF checklist topics."
+      "placements": [
+        {
+          "topicId": "development/topics/03",
+          "fineLabel": "Capital account",
+          "primary": true
+        }
+      ],
+      "rationale": "The question distinguishes capital/financial flows from remittances. It does not ask a present exchange-rate or investment recommendation.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2013-gs-i-57",
@@ -726,14 +756,16 @@
       "placements": [
         {
           "topicId": "history/ancient-india/11",
-          "fineLabel": "Murals and rock-cut sites"
+          "fineLabel": "Murals and rock-cut sites",
+          "primary": true
         },
         {
           "topicId": "history/medieval-india/10",
           "fineLabel": "Lepakshi murals"
         }
       ],
-      "rationale": "Matches murals to sites spanning two historical periods."
+      "rationale": "Matches murals to sites spanning two historical periods.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2013-gs-i-79",
@@ -741,10 +773,12 @@
       "placements": [
         {
           "topicId": "history/ancient-india/11",
-          "fineLabel": "Sculptural and dance iconography"
+          "fineLabel": "Sculptural and dance iconography",
+          "primary": true
         }
       ],
-      "rationale": "Tests the meaning of Tribhanga in Indian artistic representation."
+      "rationale": "Tests the meaning of Tribhanga in Indian artistic representation.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2013-gs-i-80",
@@ -752,14 +786,16 @@
       "placements": [
         {
           "topicId": "history/modern-india/08",
-          "fineLabel": "Annie Besant"
+          "fineLabel": "Annie Besant",
+          "primary": true
         },
         {
           "topicId": "history/modern-india/04",
           "fineLabel": "Theosophical Society"
         }
       ],
-      "rationale": "Tests Besant’s roles in the Home Rule movement and social reform."
+      "rationale": "Tests Besant’s roles in the Home Rule movement and social reform.",
+      "retainCrosswalk": true
     },
     {
       "questionId": "cse-2013-gs-i-83",
@@ -6432,6 +6468,32 @@
       ],
       "retainCrosswalk": true,
       "rationale": "Historical kingdoms and their present regional mapping are jointly assessed, supporting both medieval historical geography and Indian regional place mapping."
+    },
+    {
+      "questionId": "cse-2013-gs-i-6",
+      "expectedSourceTextHash": "209d69e35429f277b486ada6e1678efba21772a10d26306c97349273a47a27ed",
+      "placements": [
+        {
+          "topicId": "history/ancient-india/09",
+          "fineLabel": "Accounts of Xuanzang",
+          "primary": true
+        }
+      ],
+      "rationale": "The question evaluates a named foreign travel account and its evidence on society, legal practice and trade. The account is primary; its Harsha-period context supports an additional period home.",
+      "retainCrosswalk": true
+    },
+    {
+      "questionId": "cse-2013-gs-i-36",
+      "expectedSourceTextHash": "f253c88e6c06e332d5f1b7bd0e0ff4f48dd344524ceaade559917c65c9ae8f68",
+      "placements": [
+        {
+          "topicId": "history/ancient-india/11",
+          "fineLabel": "Rock-cut architecture",
+          "primary": true
+        }
+      ],
+      "rationale": "The question explicitly tests Buddhist rock-cut architectural function and monastic institutions. Both Art & Culture and Ancient India are material homes, not duplicate records.",
+      "retainCrosswalk": true
     }
   ]
 }

@@ -181,6 +181,7 @@ test("multi-placement inventory conserves every unique parent and examination co
   latestPaper.questions.unshift(...JSON.parse(await readFile(new URL('../content/cse-2019-gs-i-official-paper.json',import.meta.url),'utf8')).questions);
   latestPaper.questions.unshift(...JSON.parse(await readFile(new URL('../content/cse-2018-gs-i-official-paper.json',import.meta.url),'utf8')).questions);
   latestPaper.questions.unshift(...JSON.parse(await readFile(new URL('../content/cse-2017-gs-i-official-paper.json',import.meta.url),'utf8')).questions);
+  latestPaper.questions.unshift(...JSON.parse(await readFile(new URL('../content/cse-2013-gs-i-official-paper.json',import.meta.url),'utf8')).questions);
   // The reviewed paper overlay supersedes old placements (not raw records).
   // Q79 geological eras and Q124 Indian soils leave their former Physical homes.
   for(const q of latestPaper.questions){expectedPhysical.delete(q.id);if(questionEligible(q.id)&&[{subject:q.subject,head:q.taxonomyHead},...q.additionalPaths].some(p=>p.subject==='Geography'&&p.head==='Physical Geography'))expectedPhysical.add(q.id);}
@@ -281,7 +282,7 @@ test('PESA and aflatoxin source-reviewed imports use exact wording and preserve 
   const result=await create({version:4,taxonomyVersion:data.taxonomyVersion,subjectIds:[...new Set(leaves.map(n=>n.subjectId))],paths:leaves.map(n=>({subtopicId:n.id,exams:['CSE']})),count:'all',order:'newest'});
   assert.equal(result.response.status,201,JSON.stringify(result.body));
   for(const id of ids)assert.equal(result.body.questions.filter(q=>q.id===id).length,1);
-  assert.ok(result.body.questions.find(q=>q.id===ids[0]).promptLines[0].includes('not identified as its objective'));
+  assert.ok(result.body.questions.find(q=>q.id===ids[0]).promptLines[0].includes('\\(\\textbf{\\textit{not}}\\) identified as its objective'));
   assert.equal(result.body.questions.find(q=>q.id===ids[1]).options.C,'moulds');
   const graded=await grade({questionIds:ids,answers:Object.fromEntries(ids.map(id=>[id,'C']))});
   assert.equal(graded.response.status,200);assert.equal(graded.body.correct,2);
@@ -370,7 +371,7 @@ test('remaining CSE 2013 imports reproduce full statements and score official ke
   assert.ok(q94.promptLines.includes('2. Tiny leaves or no leaves'));assert.equal(q94.contentRevision,1);
   assert.equal(q94.sourceTextHash,'97369ee809ad8800479020f311635658016bfc48b3f5617f2dbc115012d6b900');
   assert.ok(result.body.questions.find(q=>q.id==='cse-2013-gs-i-93').promptLines.some(line=>line.includes('biological vectors only')));
-  assert.ok(result.body.questions.find(q=>q.id==='cse-2013-gs-i-95').promptLines.join(' ').includes('not correct'));
+  assert.ok(result.body.questions.find(q=>q.id==='cse-2013-gs-i-95').promptLines.join(' ').includes('\\(\\textbf{\\textit{not}}\\) correct'));
   assert.ok(result.body.questions.find(q=>q.id==='cse-2013-gs-i-96').promptLines.some(line=>line.includes('without traversing the physical space')));
   const contentRevisions=Object.fromEntries(ids.map(id=>[id,result.body.questions.find(q=>q.id===id).contentRevision]));
   const correct=await grade({questionIds:ids,answers,contentRevisions});
