@@ -6,4 +6,6 @@ import capf2022 from '../content/capf-2022-i-official-paper.json' with { type: '
 
 import capf2021 from '../content/capf-2021-i-official-paper.json' with { type: 'json' };
 
-export const reviewedCapfReleases = [capf2026, capf2025, capf2024, capf2023, capf2022, capf2021] as const;
+import capf2020 from '../content/capf-2020-i-official-paper.json' with { type: 'json' };
+
+export const reviewedCapfReleases = [capf2026, capf2025, capf2024, capf2023, capf2022, capf2021, capf2020] as const;
