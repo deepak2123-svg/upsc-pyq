@@ -1,7 +1,7 @@
 import {expect,test} from '@playwright/test';
 
 test('PYQ trends filters exam, paper, year and term from real catalogue data',async({page})=>{
- await page.goto('/trends');
+ await page.goto('/trends?exam=NDA');
  await expect(page.getByRole('link',{name:'Trends',exact:true})).toBeVisible();
  await expect(page.getByRole('heading',{name:'NDA · GAT · English'})).toBeVisible();
  await expect(page.getByText('Historical question analysis')).toBeHidden();
@@ -45,8 +45,11 @@ test('PYQ trends filters exam, paper, year and term from real catalogue data',as
  await expect(page.getByRole('heading',{name:'CDS · General Knowledge'})).toBeVisible();
  expect(await table.locator('tbody tr').count()).toBeGreaterThan(1);
  await expectLevelTwo();
- await page.getByRole('button',{name:'Last 5',exact:true}).click();
- await expect(page.getByText('5',{exact:true}).last()).toBeVisible();
+ if(await picker.getAttribute('aria-expanded')==='true')await picker.click();
+ const lastFive=page.getByRole('button',{name:'Last 5',exact:true});
+ await lastFive.click();
+ await expect(lastFive).toHaveAttribute('aria-pressed','true');
+ await expect(table.locator('thead tr').first().getByRole('columnheader',{name:/^20\d{2}$/})).toHaveCount(5);
  await openPicker();
  await page.getByRole('button',{name:'English',exact:true}).click();
  await expect(page.getByRole('heading',{name:'CDS · English'})).toBeVisible();
@@ -68,4 +71,59 @@ test('PYQ trends filters exam, paper, year and term from real catalogue data',as
  await expect(table.getByRole('link',{name:'2024',exact:true})).toHaveAttribute('href','/papers/cse-2024-csat');
  expect(await table.getByRole('columnheader',{name:'80 / 80',exact:true}).count()).toBeGreaterThanOrEqual(3);
  await expectLevelTwo();
+});
+
+test('annual rankings show real CSE GS counts and respond to range and highlight controls',async({page})=>{
+ await page.goto('/trends');
+ await expect(page.getByRole('heading',{name:'CSE · GS Paper I'})).toBeVisible();
+ const chart=page.getByRole('region',{name:'Annual ranking chart'}).getByRole('img',{name:'Component ranks by year'});
+ const points=chart.locator('[data-year][data-count][data-rank][data-component]');
+ const years=()=>points.evaluateAll(nodes=>[...new Set(nodes.map(node=>Number(node.getAttribute('data-year'))))].sort((a,b)=>a-b));
+ await expect(chart).toBeVisible();
+ await expect.poll(years).toEqual(Array.from({length:10},(_,index)=>2017+index));
+
+ const latest=await chart.locator('[data-year="2026"][data-count][data-rank][data-component]').evaluateAll(nodes=>nodes.map(node=>({
+  component:node.getAttribute('data-component'),
+  count:Number(node.getAttribute('data-count')),
+  rank:Number(node.getAttribute('data-rank')),
+ })));
+ expect(new Set(latest.map(point=>point.component)).size).toBe(7);
+ latest.sort((a,b)=>a.rank-b.rank);
+ expect(latest.map(point=>point.rank)).toEqual([1,2,3,4,5,6,7]);
+ expect(latest.map(point=>point.count)).toEqual(latest.map(point=>point.count).sort((a,b)=>b-a));
+ expect(latest.reduce((total,point)=>total+point.count,0)).toBe(99);
+ await expect(page.getByRole('table').getByRole('link',{name:'2026',exact:true})).toHaveAttribute('href','/papers/cse-2026-gs-i');
+
+ const economy=page.getByRole('group',{name:'Highlight a component'}).getByRole('button',{name:/Economy/});
+ await expect(economy).toHaveAttribute('aria-pressed','false');
+ await expect(economy).toBeEnabled();
+ await economy.press('Space');
+ await expect(economy).toHaveAttribute('aria-pressed','true');
+ await economy.press('Space');
+ await expect(economy).toHaveAttribute('aria-pressed','false');
+ await page.getByRole('button',{name:'Last 5',exact:true}).click();
+ await expect.poll(years).toEqual([2022,2023,2024,2025,2026]);
+});
+
+test.describe('trends on a touch phone',()=>{
+ test.use({viewport:{width:412,height:847},deviceScaleFactor:2.625,isMobile:true,hasTouch:true,serviceWorkers:'block'});
+
+ test('the ranking chart scrolls horizontally without widening the page',async({page})=>{
+  await page.goto('/trends');
+  const chartRegion=page.getByRole('region',{name:'Annual ranking chart'});
+  await expect(chartRegion.getByRole('img',{name:'Component ranks by year'})).toBeVisible();
+  const scrolling=await chartRegion.evaluate(region=>{
+   region.scrollLeft=region.scrollWidth;
+   return {overflow:region.scrollWidth>region.clientWidth,position:region.scrollLeft};
+  });
+  expect(scrolling.overflow).toBe(true);
+  expect(scrolling.position).toBeGreaterThan(0);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+
+  const economy=page.getByRole('group',{name:'Highlight a component'}).getByRole('button',{name:/Economy/});
+  await expect(economy).toBeEnabled();
+  expect((await economy.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+  await economy.tap();
+  await expect(economy).toHaveAttribute('aria-pressed','true');
+ });
 });

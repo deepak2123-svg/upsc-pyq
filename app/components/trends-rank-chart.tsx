@@ -1,0 +1,138 @@
+import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from 'react';
+import './trends-rank-chart.css';
+
+type RankRow = { component: string; cells: Record<string, number> };
+type Point = { year: number; count: number; rank: number };
+
+const subjectStyles: Record<string, [string, string]> = {
+  'Economic and Social Development': ['Economy', '#2563ad'],
+  'History of India and Indian National Movement': ['History', '#b95413'],
+  'Indian Polity and Governance': ['Polity', '#7453a7'],
+  'General Science': ['Science', '#077b70'],
+  'Indian and World Geography': ['Geography', '#946b06'],
+  'Environmental Ecology, Biodiversity, and Climate Change': ['Environment', '#487923'],
+  'Current Events of National and International Importance': ['Current affairs', '#b44168'],
+};
+const colors = ['#2563ad', '#b95413', '#7453a7', '#077b70', '#946b06', '#487923', '#b44168', '#515d86', '#80543a', '#0e718c', '#87467c'];
+const format = new Intl.NumberFormat('en-IN');
+
+function rankByYear(rows: RankRow[], years: number[], terms: string[], components: string[], abbreviate: boolean) {
+  // Rows are already sorted by total count and then by name. Keeping that
+  // order for ties gives each series a consistent lane at every year.
+  const series = rows.map(row => {
+    const style = abbreviate ? subjectStyles[row.component] : undefined;
+    return { name: row.component, label: style?.[0] ?? row.component,
+      color: style?.[1] ?? colors[components.indexOf(row.component) % colors.length], points: [] as Point[] };
+  });
+  for (const year of years) {
+    const counts = rows.map((row, index) => ({
+      index,
+      count: terms.reduce((sum, term) => sum + (row.cells[`${year}:${term}`] ?? 0), 0),
+    })).sort((a, b) => b.count - a.count || a.index - b.index);
+    counts.forEach(({ index, count }, rank) => series[index].points.push({ year, count, rank: rank + 1 }));
+  }
+  return series;
+}
+
+export function TrendsRankChart({ rows, years, terms, components, abbreviate, ready }: {
+  rows: RankRow[];
+  years: number[];
+  terms: string[];
+  components: string[];
+  abbreviate: boolean;
+  ready: boolean;
+}) {
+  const [highlighted, setHighlighted] = useState<string | null>(null);
+  const [viewportWidth, setViewportWidth] = useState(0);
+  const scroller = useRef<HTMLDivElement>(null);
+  const titleId = useId();
+  const noteId = useId();
+  const timeline = useMemo(() => [...years].reverse(), [years]);
+  const series = useMemo(() => rankByYear(rows, timeline, terms, components, abbreviate), [rows, timeline, terms, components, abbreviate]);
+  const active = series.some(line => line.name === highlighted) ? highlighted : null;
+
+  useEffect(() => {
+    const element = scroller.current;
+    if (!element) return;
+    const update = () => setViewportWidth(element.clientWidth);
+    const observer = new ResizeObserver(update);
+    observer.observe(element);
+    update();
+    return () => observer.disconnect();
+  }, []);
+
+  const endpointLabel = (label: string) => label.length > 21 ? `${label.slice(0, 20)}…` : label;
+  const labelWidth = Math.max(102, ...series.map(line => endpointLabel(line.label).length * 7.6));
+  const left = 68 + labelWidth;
+  const right = 100 + labelWidth;
+  const intervals = Math.max(1, timeline.length - 1);
+  const width = Math.max(viewportWidth, left + right + (timeline.length - 1) * 79);
+  const end = width - right;
+  const step = (end - left) / intervals;
+  const compact = viewportWidth > 0 && viewportWidth < 580;
+  const rowHeight = compact ? 45 : 55;
+  const firstRowY = compact ? 65 : 76;
+  const x = (index: number) => left + index * step;
+  const y = (rank: number) => firstRowY + (rank - 1) * rowHeight;
+  const height = y(series.length) + (compact ? 29 : 36);
+  const firstYear = timeline[0];
+  const multipleYears = timeline.length > 1;
+
+  return <section className="trends-rank-card" aria-label="Ranking visualisation">
+    <div className="trends-rank-legend" role="group" aria-label="Highlight a component">
+      <span>Highlight</span>
+      {series.map(line => <button type="button" key={line.name} aria-pressed={active === line.name}
+        disabled={!ready} onClick={() => setHighlighted(active === line.name ? null : line.name)}
+        style={{ '--series-color': line.color } as CSSProperties} title={line.name}>
+        <i aria-hidden="true" />{line.label}
+      </button>)}
+    </div>
+    <div className="trends-rank-scroll" ref={scroller} role="region" aria-label="Annual ranking chart"
+      aria-describedby={noteId} tabIndex={0}>
+      <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-labelledby={titleId}>
+        <title id={titleId}>Component ranks by year</title>
+        <g className="trends-rank-axis" aria-hidden="true">
+          <text x="24" y="28">Rank</text>
+          {timeline.map((year, index) => <text key={year} data-year-label={year} x={x(index)} y="28" textAnchor="middle">{year}</text>)}
+          {multipleYears && <text x={width - 50} y="28" textAnchor="middle">Since {firstYear}</text>}
+          {series.map((line, index) => <g key={line.name}>
+            <line x1="56" x2={width - 22} y1={y(index + 1)} y2={y(index + 1)} />
+            <text x="34" y={y(index + 1)} textAnchor="middle" dominantBaseline="central">{index + 1}</text>
+          </g>)}
+        </g>
+        {series.map(line => {
+          const path = line.points.reduce((segments, point, index) => {
+            if (!index) return `M ${x(0)} ${y(point.rank)}`;
+            const middle = x(index) - step / 2;
+            return `${segments} C ${middle} ${y(line.points[index - 1].rank)}, ${middle} ${y(point.rank)}, ${x(index)} ${y(point.rank)}`;
+          }, '');
+          return multipleYears && <path key={line.name} className="trends-rank-line" data-muted={active && active !== line.name || undefined}
+            d={path} stroke={line.color} fill="none" aria-hidden="true" />;
+        })}
+        {series.map(line => {
+          const first = line.points[0], last = line.points[line.points.length - 1];
+          const change = first.rank - last.rank;
+          return <g key={line.name} className="trends-rank-series" data-muted={active && active !== line.name || undefined}>
+            <text className="trends-rank-label" x={left - 27} y={y(first.rank)} textAnchor="end" dominantBaseline="central">{endpointLabel(line.label)}</text>
+            {line.points.map(({ year, count, rank }, index) => <g key={year}
+              data-year={year} data-count={count} data-rank={rank} data-component={line.name}>
+              <title>{`${line.name} · ${year} · ${format.format(count)} questions · rank ${rank}`}</title>
+              <circle cx={x(index)} cy={y(rank)} r={count >= 100 ? 20 : 18} stroke={line.color} />
+              <text className="trends-rank-count" x={x(index)} y={y(rank)} textAnchor="middle" dominantBaseline="central">{format.format(count)}</text>
+            </g>)}
+            {multipleYears && <>
+              <text className="trends-rank-label" x={end + 27} y={y(last.rank)} dominantBaseline="central">{endpointLabel(line.label)}</text>
+              <text className="trends-rank-change" data-direction={Math.sign(change)} x={width - 50} y={y(last.rank)} textAnchor="middle" dominantBaseline="central">
+                {change === 0 ? '—' : `${change > 0 ? '↑' : '↓'} ${Math.abs(change)}`}
+              </text>
+            </>}
+          </g>;
+        })}
+      </svg>
+    </div>
+    <p className="trends-rank-note" id={noteId}>
+      {viewportWidth > 0 && viewportWidth < width && <strong>Scroll sideways to see more years. </strong>}
+      Circles show {terms.length > 1 ? 'the combined count for Terms I and II' : 'question counts'}. Ties follow the overall count, then component name.
+    </p>
+  </section>;
+}
