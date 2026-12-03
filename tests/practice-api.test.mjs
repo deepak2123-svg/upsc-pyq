@@ -182,7 +182,7 @@ test("multi-placement inventory conserves every unique parent and examination co
   latestPaper.questions.unshift(...JSON.parse(await readFile(new URL('../content/cse-2018-gs-i-official-paper.json',import.meta.url),'utf8')).questions);
   latestPaper.questions.unshift(...JSON.parse(await readFile(new URL('../content/cse-2017-gs-i-official-paper.json',import.meta.url),'utf8')).questions);
   latestPaper.questions.unshift(...JSON.parse(await readFile(new URL('../content/cse-2013-gs-i-official-paper.json',import.meta.url),'utf8')).questions);
-  for (const year of [2023, 2024, 2025, 2026]) {
+  for (const year of [2022, 2023, 2024, 2025, 2026]) {
     const paper = JSON.parse(await readFile(new URL(`../content/capf-${year}-i-official-paper.json`, import.meta.url), 'utf8'));
     latestPaper.questions.unshift(...paper.questions.filter(q => q.preparationScope === 'gs'));
   }
@@ -218,7 +218,8 @@ test("multi-placement inventory conserves every unique parent and examination co
   projectGeomorphicReview(expectedFirstChapter, 'syllabus:geography/physical-geography/universe-solar-system-shape-and-size-of-earth/');
   assert.equal(byId.get(firstPhysicalChapter).questionCount,expectedFirstChapter.size);
   assert.equal(byId.get(otherGeomorphology).questionCount, 7);
-  assert.equal(byId.get(planets).questionCount, 9); // CSE 2023 Q56 tests stellar remnants, outside the Planets leaf.
+  assert.equal(byId.get(planets).questionCount, 8);
+  assert.ok(!byId.get(planets).questionIdsByExam.CAPF.includes('capf-2022-i-120'), 'Marsupial fossil dating belongs in geological eras');
   assert.ok(!byId.get(planets).questionIdsByExam.CSE.includes('cse-2025-gs-i-29'));
   assert.ok(byId.get(planets).questionIdsByExam.NDA.includes('nda-2026-i-119'),'Fresh terrestrial-planet placement must reach the live leaf');
   assert.ok(data.legacyQuestionSets[oldEarthInterior].length < 41);

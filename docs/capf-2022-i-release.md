@@ -1,0 +1,11 @@
+# CAPF 2022 Paper I release report
+
+The 7 August 2022 General Ability and Intelligence paper is Series A, JDFG-U-PFT. The supplied bilingual booklet matches the UPSC PDF byte for byte. The source has 48 pages. The English questions are on odd pages 3–43, and the English instructions are on PDF page 48. [Original UPSC booklet](https://www.upsc.gov.in/uploads/2026/07/general-studies-and-intelligence-1.pdf)
+
+The English text, printed numbers, option order, equations and matching codes were transcribed from the booklet and checked in reverse order against two OCR layouts and the source pages. The archived final key has two matching visual transcriptions of Series A. It accounts for all 125 printed slots and marks Q40 dropped. The historic UPSC URL for the 13 September 2023 key returned HTTP 404 and the tested migrated paths did not serve the PDF. The site preserves the dated archive scan, labels the key as archived and links the original question paper. [Historic UPSC key index](https://parikshaindex.com/upsc/answer-key/) · [Preserved scan](https://iasexamportal.com/capf-ac/answer-key/2022)
+
+Of 125 questions, 23 reuse canonical IDs and 102 enter as new CAPF source records. Three older imported records had the right wording, options and accepted choice but a different Series A source number. IDs ending in 21, 62 and 66 continue to identify those same questions at their verified source numbers Q96, Q112 and Q116. The newly added Q21, Q62 and Q66 have distinct IDs. Old choices and question text remain readable, with a source-number correction notice.
+
+Each question has a primary syllabus leaf and a placement rationale. The second pass checked Q61 under Map projections, Q119 under Mass Movements and Q120 under Geological eras among the changes to earlier placements. CAPF Trends uses 124 scored occurrences. The full paper displays Q40 with a dropped label and zero marks. Correct answers get +2, incorrect answers get −2/3 and blanks get zero. The practice maximum is 248.
+
+The release checks cover all 500 option dispositions, blank attempts, corrected legacy source numbers, full-paper selection and reload, results, Trends, the matching tables and all exported key entries. All 12 exported PDF pages were rendered and visually reviewed.
