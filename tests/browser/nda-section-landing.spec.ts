@@ -3,8 +3,8 @@ import {expect,test} from '@playwright/test';
 test('NDA Science and English open their sections directly and preserve deep links and cart',async({page})=>{
  await page.goto('/prepare/NDA');
  const middle=page.locator('.scope-library-browser');
- const summary=page.getByRole('button',{name:'Change preparation selection',exact:true});
- await page.getByRole('group',{name:'GAT section',exact:true}).getByRole('button',{name:'Science',exact:true}).click();
+ const papers=page.getByRole('group',{name:'Preparation paper',exact:true});
+ await papers.getByRole('button',{name:'GAT Science',exact:true}).click();
  await expect(middle.locator('.scope-cards-heading h3')).toHaveText('Science & Technology');
  await expect(middle.getByRole('button',{name:'Open Physics',exact:true})).toBeVisible();
  await expect(middle.getByRole('button',{name:'Open Science & Technology',exact:true})).toHaveCount(0);
@@ -14,14 +14,13 @@ test('NDA Science and English open their sections directly and preserve deep lin
  const count=await page.locator('.test-cart-total strong').innerText();expect(count).not.toBe('0');
  await middle.getByRole('button',{name:'Open Physics',exact:true}).click();
  const deepUrl=page.url();await page.reload();await expect(middle.locator('.scope-cards-heading h3')).toHaveText('Physics');
- await page.getByRole('group',{name:'GAT section',exact:true}).getByRole('button',{name:'English',exact:true}).click();
+ await papers.getByRole('button',{name:'GAT English',exact:true}).click();
  await expect(middle.locator('.scope-cards-heading h3')).toHaveText('English');
  for(const label of ['Vocabulary','Grammar','Usage and Sentence Skills','Comprehension'])await expect(middle.getByRole('button',{name:`Open ${label}`,exact:true})).toBeVisible();
  await expect(page.locator('.test-cart-total strong')).toHaveText(count);
  await page.reload();await expect(middle.locator('.scope-cards-heading h3')).toHaveText('English');
- await summary.isVisible().then(async visible=>{if(visible){await summary.click();await expect(summary).toBeHidden();}});
- await page.getByRole('group',{name:'GAT section',exact:true}).getByRole('button',{name:'GS',exact:true}).click();
- await expect(middle.getByRole('button',{name:'Open Geography',exact:true})).toBeVisible();
+ await papers.getByRole('button',{name:'GAT GS',exact:true}).click();
+ await expect(middle.getByRole('button',{name:/^Open (?:Indian and World )?Geography$/})).toBeVisible();
  await page.goBack();await expect(middle.locator('.scope-cards-heading h3')).toHaveText('English');
  await page.goto(deepUrl);await expect(middle.locator('.scope-cards-heading h3')).toHaveText('Physics');
  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);

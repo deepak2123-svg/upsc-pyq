@@ -14,7 +14,6 @@ import {unpackExplorerInventory, type CompactExplorerInventory} from '../../lib/
 import { ScopeFlow } from "./scope-flow";
 import { SyllabusNavigation } from "./syllabus-navigation";
 import { preparationDraftKey, preparationLandingScope, type PreparationExam, type PreparationView } from '../../lib/preparation-exams';
-import {PreparationSelector} from './preparation-selector';
 import { LibraryPreparation } from "./library-preparation";
 import { SiteHeader } from "./site-header";
 import { designTestHref } from "../../lib/design-test-draft";
@@ -586,9 +585,11 @@ export function ArchiveWorkspace({ initialInventory: encodedInventory, initialEx
     : undefined} />
   <main className="pyq-page archive-workspace scope-workspace library-workspace" aria-busy={loading||switching}>
     <div className="library-control-bar">
-      <PreparationSelector {...preparationControls} />
+      <header className="scope-library-heading">
+        {initialExam ? <Link className="back-link" href="/" prefetch={false}>← All UPSC sources</Link> : null}
+        <h1>{preparationExam ? `${preparationExam} question library` : initialExam ? `${initialExam} question library` : "Question library"}</h1>
+      </header>
       <LibraryPreparation {...preparationControls} />
-      <header className="scope-library-heading"><div>{initialExam ? <><Link className="back-link" href="/" prefetch={false}>← All UPSC sources</Link><p className="pyq-kicker">{initialExam}</p></> : null}<h1>{preparationExam ? `${preparationExam} question library` : initialExam ? `${initialExam} question library` : "Question library"}</h1></div></header>
       <section className="library-source-filter" aria-label="Exam sources"><span className="library-source-filter-label">Sources</span><div role="group" aria-label="Included exam sources">{filterExams.map(exam=>{const active=enabledExams.includes(exam),available=sourceFilterCounts[exam];return <button type="button" key={exam} disabled={!restored||loading||available===0} aria-label={`${exam}, ${format(available)} questions, ${active?'included':'excluded'}`} aria-pressed={active} style={{"--exam-color":PYQ_EXAM_COLORS[exam]} as CSSProperties} onClick={()=>toggleSource(exam)}><strong>{exam}</strong><b>{format(available)}</b></button>})}</div></section>
     </div>
     <div className={`scope-library-layout explorer-layout ${selectedIds.length ? "has-selection" : "no-selection"}`}>

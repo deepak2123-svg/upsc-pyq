@@ -79,16 +79,6 @@
 
 .preparation-selector-options[hidden] { display: none; }
 
-.library-control-bar .preparation-selector-options {
-  position: absolute;
-  z-index: 30;
-  inset: 100% auto auto 0;
-  max-height: min(28rem, calc(100dvh - 145px));
-  overflow: auto;
-  overscroll-behavior: contain;
-  box-shadow: 0 12px 32px rgb(15 23 42 / 14%);
-}
-
 .preparation-options-heading {
   display: flex;
   align-items: center;

@@ -20,16 +20,15 @@ const chapterUnionCount=async(page:Page,labels:string[],exams=['CSE','CAPF','CDS
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
-  await expect(browser(page).getByRole("button", { name: "Open Geography", exact: true })).toBeEnabled();
+  await expect(browser(page).getByRole("button", { name: /^Open (?:Indian and World )?Geography$/ })).toBeEnabled();
 });
 
-test("preparation selector opens as a readable header popover", async ({ page }) => {
-  await page.getByRole("button", { name: "Change preparation selection" }).click();
-  const chooser = page.getByRole("group", { name: "Preparing for" });
+test("the library header shows the exam and paper choices together", async ({ page }) => {
+  const chooser = page.getByRole("group", { name: "Preparation exam", exact: true });
   await expect(chooser).toBeVisible();
-  await expect(chooser.getByRole("button", { name: "UPSC NDA" })).toBeVisible();
-  await expect(page.getByRole("group", { name: "Paper" })).toBeVisible();
-  expect((await chooser.boundingBox())?.width).toBeGreaterThan(250);
+  await expect(chooser.getByRole("button", { name: "UPSC CSE", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("group", { name: "Preparation paper", exact: true }).getByRole("button", { name: "GS Paper I", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "Change preparation selection", exact: true })).toHaveCount(0);
 });
 
 test('exam-source filters persist through thematic drill-down and recalculate level counts',async({page})=>{

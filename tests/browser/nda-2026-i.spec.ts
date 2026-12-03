@@ -42,7 +42,7 @@ test('NDA I second batch preserves three original figures and the redox table in
  expect(response.status()).toBe(201);const snapshot=await response.json();expect(snapshot.questions).toHaveLength(4);
  expect(snapshot.questions.filter((q:any)=>q.figure)).toHaveLength(3);
  await page.goto('/prepare/NDA');
- await page.getByRole('group',{name:'GAT section',exact:true}).getByRole('button',{name:'Science',exact:true}).click();
+ await page.getByRole('group',{name:'Preparation paper',exact:true}).getByRole('button',{name:'GAT Science',exact:true}).click();
  await page.getByRole('button',{name:'Add entire folder',exact:true}).click();
  await page.getByRole('button',{name:'Finalise test →',exact:true}).first().click();
  await page.getByRole('button',{name:'All',exact:true}).click();
