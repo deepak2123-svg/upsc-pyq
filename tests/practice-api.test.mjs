@@ -182,7 +182,10 @@ test("multi-placement inventory conserves every unique parent and examination co
   latestPaper.questions.unshift(...JSON.parse(await readFile(new URL('../content/cse-2018-gs-i-official-paper.json',import.meta.url),'utf8')).questions);
   latestPaper.questions.unshift(...JSON.parse(await readFile(new URL('../content/cse-2017-gs-i-official-paper.json',import.meta.url),'utf8')).questions);
   latestPaper.questions.unshift(...JSON.parse(await readFile(new URL('../content/cse-2013-gs-i-official-paper.json',import.meta.url),'utf8')).questions);
-  latestPaper.questions.unshift(...JSON.parse(await readFile(new URL('../content/capf-2026-i-official-paper.json',import.meta.url),'utf8')).questions.filter(q=>q.preparationScope==='gs'));
+  for (const year of [2025, 2026]) {
+    const paper = JSON.parse(await readFile(new URL(`../content/capf-${year}-i-official-paper.json`, import.meta.url), 'utf8'));
+    latestPaper.questions.unshift(...paper.questions.filter(q => q.preparationScope === 'gs'));
+  }
   // The reviewed paper overlay supersedes old placements (not raw records).
   // Q79 geological eras and Q124 Indian soils leave their former Physical homes.
   for(const q of latestPaper.questions){expectedPhysical.delete(q.id);if(questionEligible(q.id)&&[{subject:q.subject,head:q.taxonomyHead},...q.additionalPaths].some(p=>p.subject==='Geography'&&p.head==='Physical Geography'))expectedPhysical.add(q.id);}

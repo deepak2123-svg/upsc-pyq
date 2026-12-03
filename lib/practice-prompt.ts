@@ -362,7 +362,8 @@ function dataTableBlocks(lines: string[]): PracticePromptBlock[] | null {
   const separator = /\s+\|\s+/;
   const cells = (line: string) => (line.startsWith('|') && line.endsWith('|')
     ? line.slice(1, -1).split('|') : line.split(separator)).map(cell => cell.trim());
-  const start = lines.findIndex(line => cells(line).length >= 3);
+  const explicitRow = (line: string) => line.startsWith('|') && line.endsWith('|');
+  const start = lines.findIndex(line => cells(line).length >= (explicitRow(line) ? 2 : 3));
   if (start < 0) return null;
   let end = start + 1;
   while (end < lines.length && cells(lines[end]).length > 1) end++;
@@ -370,7 +371,7 @@ function dataTableBlocks(lines: string[]): PracticePromptBlock[] | null {
   const [headings, ...rows] = lines.slice(start, end).map(cells);
   const hasHeadings = headings.some(Boolean);
   if (hasHeadings && headings.slice(1).some(cell => !cell)) return null;
-  const explicitGrid = lines.slice(start, end).every(line => line.startsWith('|') && line.endsWith('|'));
+  const explicitGrid = lines.slice(start, end).every(explicitRow);
   if (!hasHeadings && (rows.length < 2 || (!explicitGrid && !rows.every(([marker], index) => marker === `${index + 1}.`)))) return null;
   if (rows.some(row => row.length !== headings.length || row.some(cell => !cell))) return null;
   return [

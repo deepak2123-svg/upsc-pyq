@@ -28,7 +28,7 @@ import cse2024Gs from '../content/cse-2024-gs-i-official-paper.json' with {type:
 import cse2025Gs from '../content/cse-2025-gs-i-official-paper.json' with {type:'json'};
 import cse2026Csat from '../content/cse-2026-csat-official-paper.json' with {type:'json'};
 import cse2026Gs from '../content/cse-2026-gs-i-official-paper.json' with {type:'json'};
-import capf2026Paper from '../content/capf-2026-i-official-paper.json' with {type:'json'};
+import { reviewedCapfReleases } from './reviewed-capf-papers.ts';
 import {CSE_CSAT_PAPER,CSE_GS_PAPER,isCseCsat,type CsePaperExclusionStatus,type PaperScoringExclusion} from './cse-paper';
 export type PaperPracticeExam='CSE'|'CAPF'|'CDS'|'NDA';
 export type PaperCoverage={printed:number;available:number;detailsPath?:string;scoringExclusion?:PaperScoringExclusion};
@@ -83,9 +83,9 @@ const reviewedCsePapers = new Map<string,{paper:'GS-I'|'GS-II';release:ReviewedC
 const reviewedCseQuestionIds = new Set([...reviewedCsePapers.values()].flatMap(({release}) => release.questions.map(question => question.id)));
 export function isReviewedCsePaperQuestion(id:string) { return reviewedCseQuestionIds.has(id); }
 
-const reviewedCapfPapers = new Map<string, ReviewedCseRelease>([
-  ['CAPF:paper:2026', capf2026Paper],
-]);
+const reviewedCapfPapers = new Map<string, ReviewedCseRelease>(
+  reviewedCapfReleases.map(paper => [`CAPF:paper:${paper.source.year}`, paper]),
+);
 const reviewedCapfQuestionIds = new Set([...reviewedCapfPapers.values()].flatMap(paper => paper.questions.map(question => question.id)));
 export function isReviewedCapfPaperQuestion(id: string) { return reviewedCapfQuestionIds.has(id); }
 export function reviewedCapfPaperBySlug(slug: string) {

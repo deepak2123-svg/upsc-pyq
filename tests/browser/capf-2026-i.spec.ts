@@ -70,8 +70,9 @@ test('CAPF 2026 keeps all printed questions in practice, marks and PDF', async (
   await page.goto('/trends?exam=CAPF');
   await expect(page.getByRole('heading', { name: 'CAPF · Paper I' })).toBeVisible();
   await expect(page.getByRole('link', { name: '2026' })).toHaveAttribute('href', '/papers/capf-2026-i');
-  await expect(page.getByRole('columnheader', { name: '124 / 125' })).toBeVisible();
-  await expect(page.getByRole('columnheader', { name: '20 / 125' })).toBeVisible();
+  const coverageHeaders = page.locator('.trends-table thead tr').nth(1).getByRole('columnheader');
+  await expect(coverageHeaders.nth(0)).toHaveText('124 / 125');
+  await expect(coverageHeaders.nth(2)).toHaveText('25 / 125');
   await expect(page.getByRole('rowheader', { name: /General Mental Ability/ })).toContainText('General Mental Ability');
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.getByRole('heading', { name: 'CAPF · Paper I' })).toBeVisible();
