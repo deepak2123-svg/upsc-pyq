@@ -52,4 +52,8 @@ test('CAPF 2016 shows the archived final key, all original numbers and unscored 
   await page.getByRole('button', { name: 'All years' }).click();
   await expect(page.getByRole('link', { name: '2016', exact: true })).toHaveAttribute('href', '/papers/capf-2016-i');
   await expect(page.locator('.trends-table thead tr').nth(1).getByRole('columnheader').nth(10)).toHaveText('123 / 125');
+  const counts = await page.locator('.trends-table .trend-component-row').evaluateAll(rows =>
+    rows.map(row => Number(row.querySelectorAll('td')[10]?.textContent) || 0)
+  );
+  expect(counts.reduce((total, count) => total + count, 0)).toBe(123);
 });

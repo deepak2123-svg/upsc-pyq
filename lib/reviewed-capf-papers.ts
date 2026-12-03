@@ -14,5 +14,6 @@ import capf2018 from '../content/capf-2018-i-official-paper.json' with { type: '
 
 import capf2017 from '../content/capf-2017-i-official-paper.json' with { type: 'json' };
 import capf2016 from '../content/capf-2016-i-official-paper.json' with { type: 'json' };
+import capf2015 from '../content/capf-2015-i-official-paper.json' with { type: 'json' };
 
-export const reviewedCapfReleases = [capf2026, capf2025, capf2024, capf2023, capf2022, capf2021, capf2020, capf2019, capf2018, capf2017, capf2016] as const;
+export const reviewedCapfReleases = [capf2026, capf2025, capf2024, capf2023, capf2022, capf2021, capf2020, capf2019, capf2018, capf2017, capf2016, capf2015] as const;
