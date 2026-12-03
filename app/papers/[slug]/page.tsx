@@ -28,6 +28,7 @@ import nda2026IIMathematics from '../../../content/nda-2026-ii-mathematics-offic
 import nda2026IMathematics from '../../../content/nda-2026-i-mathematics-official-paper.json';
 import nda2025IMathematics from '../../../content/nda-2025-i-mathematics-official-paper.json';
 import nda2025IIMathematics from '../../../content/nda-2025-ii-mathematics-official-paper.json';
+import nda2024IMathematics from '../../../content/nda-2024-i-mathematics-official-paper.json';
 import nda2024IIMathematics from '../../../content/nda-2024-ii-mathematics-official-paper.json';
 import nda2023IIMathematics from '../../../content/nda-2023-ii-mathematics-official-paper.json';
 import {getPreparationInventory} from '../../../lib/preparation-catalog';
@@ -69,12 +70,13 @@ const papers:Record<string,{data:PaperData;title:string;summary:string;notice:st
  'nda-2024-ii-gat':{data:nda2024II,title:'NDA II 2024 · GAT',summary:'149 available / 150 source questions · Q123 withdrawn',notice:'The complete archived Series A key marks Q123 withdrawn; the other 149 questions are available for scored practice.'},
 };
 
-export function generateStaticParams(){return [...Object.keys(papers),...reviewedCsePaperSlugs()].map(slug=>({slug}));}
+export function generateStaticParams(){return [nda2024IMathematics.paperId,...Object.keys(papers),...reviewedCsePaperSlugs()].map(slug=>({slug}));}
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}){
  const {slug}=await params;
  const cse=reviewedCsePaperBySlug(slug);
  if(cse)return {title:cseTitle(cse)};
  const capf = reviewedCapfPaperBySlug(slug);
+ if (slug === nda2024IMathematics.paperId) return {title:'NDA I 2024 · Mathematics'};
  if (capf) return { title: `CAPF ${capf.release.source.year} · Paper I` };
  const paper=papers[slug];
  return paper?{title:`${paper.title} — full past paper`}:{};
@@ -85,6 +87,7 @@ export default async function PastPaperPage({params}:{params:Promise<{slug:strin
  const cse=reviewedCsePaperBySlug(slug);
  if(cse)return <CsePastPaperPage paper={cse}/>;
  const capf = reviewedCapfPaperBySlug(slug);
+ if (slug === nda2024IMathematics.paperId) return <Nda2024IMathematicsPage/>;
  if (capf) return <CapfPastPaperPage paper={capf}/>;
  const paper=papers[slug];
  if(!paper)notFound();
@@ -108,6 +111,24 @@ export default async function PastPaperPage({params}:{params:Promise<{slug:strin
   <p className="original-paper-notice">{paper.notice} Original wording, question numbers and option order are preserved.</p>
   <OfficialPaperLauncher choices={choices} paperTitle={paper.title} timeLimitLabel={cds?'General Knowledge':mathematics?'Mathematics':'GAT'}/>
   <details className="original-paper-provenance"><summary>Source and answer evidence</summary><p>{official?'The available questions use the preserved official UPSC final answer key.':provisional?'The available questions use the preserved official UPSC provisional answer key.':archived?'The complete post-examination key scan covers all four booklet series, records 149 scored questions and marks one withdrawal. Its original issuer URL was not recovered, so it is labelled as an archived final key.':'Available questions were retained after individual review.'}</p>{evidence?.url||evidence?.asset?<p>{evidence.url?<a href={evidence.url} target="_blank" rel="noreferrer">Answer evidence</a>:null}{evidence.url&&evidence.asset?' · ':null}{evidence.asset?<a href={evidence.asset} target="_blank" rel="noreferrer">Preserved copy</a>:null}</p>:null}{evidence?.sha256?<p>Key SHA-256: <code>{evidence.sha256}</code></p>:null}</details>
+ </main></>;
+}
+
+function Nda2024IMathematicsPage() {
+ const {source,evidence,questions} = nda2024IMathematics;
+ const paperKey = 'NDA:I:Mathematics:2024';
+ const title = 'NDA I 2024 · Mathematics';
+ const recipe: PracticeRecipeV5 = {version:5,paperKeys:[paperKey],order:'newest',count:'all',durationMinutes:source.timeMinutes};
+ return <><SiteHeader/><main className="original-paper-page">
+  <Link href="/papers">← Practice official papers</Link>
+  <header><div className="eyebrow">Archived UPSC final key · Series A</div><h1>{title}</h1><p>{evidence.scored} scored / {questions.length} printed</p></header>
+  <p className="original-paper-notice">UPSC dropped Q{evidence.droppedQuestions.join(', Q')}.</p>
+  <OfficialPaperLauncher choices={[{label:'Full Mathematics',count:resolvePaperKeys([paperKey]).length,recipe}]} paperTitle={title} timeLimitLabel="Mathematics"/>
+  <details className="original-paper-provenance"><summary>Source and answer evidence</summary>
+   <p><a href={source.originalPdfUrl}>Original bilingual booklet</a> · <a href={evidence.asset}>Preserved final key</a> · <a href={evidence.listingUrl}>Archived UPSC listing</a></p>
+   <p>UPSC listed the final key on 4 November 2024. The preserved scan matches its listed size and covers all four booklet series.</p>
+  </details>
+  <p><Link href="/prepare/NDA?view=nda-maths" prefetch={false}>Practise by topic</Link> · <Link href="/trends?exam=NDA&amp;view=nda-maths" prefetch={false}>Mathematics trends</Link></p>
  </main></>;
 }
 

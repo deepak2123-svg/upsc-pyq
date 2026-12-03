@@ -109,15 +109,18 @@ function refine(oldLeaf:string,text:string){
  return base;
 }
 
+const currentLeafIds = new Set(ndaMathematicsChapters.flatMap(([chapter, subtopics]) => subtopics.map(subtopic => leaf(chapter, subtopic))));
+
 export function migrateNdaMathematicsSubtopicId(id:string,question?:{sourceText?:string;promptLines?:string[]}){
- if(!id.startsWith('subtopic:nda-mathematics:'))return id;
+ if(!id.startsWith('subtopic:nda-mathematics:') || currentLeafIds.has(id))return id;
  const mapped=refine(id.split(':').at(-1)??'',question?.sourceText??question?.promptLines?.join('\n')??'');
  if(!mapped)throw new Error(`Unmapped NDA Mathematics taxonomy leaf: ${id}`);
  return mapped.id;
 }
 
-export function migrateNdaMathematicsQuestion<T extends {subject:string;preparationScope?:string;taxonomySubtopic?:string|null;subtopic?:string;sourceText?:string;promptLines?:string[];additionalPaths?:Array<{subject:string;head:string;chapter:string;subtopic:string;taxonomyId?:string|null}>}>(question:T):T{
+export function migrateNdaMathematicsQuestion<T extends {subject:string;preparationScope?:string;taxonomyVersion?:string;taxonomyId?:string|null;taxonomySubtopic?:string|null;subtopic?:string;sourceText?:string;promptLines?:string[];additionalPaths?:Array<{subject:string;head:string;chapter:string;subtopic:string;taxonomyId?:string|null}>}>(question:T):T{
  if(question.subject!=='Mathematics'||question.preparationScope!=='maths')return question;
+ if(question.taxonomyVersion===NDA_MATHEMATICS_TAXONOMY_VERSION && question.taxonomyId && currentLeafIds.has(question.taxonomyId))return question;
  const oldLeaf=slug(question.taxonomySubtopic||question.subtopic||'');
  const mapped=refine(oldLeaf,question.sourceText??question.promptLines?.join('\n')??'');
  if(!mapped)throw new Error(`Unmapped NDA Mathematics question taxonomy: ${oldLeaf}`);

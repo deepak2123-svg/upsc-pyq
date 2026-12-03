@@ -173,7 +173,7 @@ function questionPath(question: PyqQuestion,canonicalLabels:boolean) {
   const head = subject === "Geography" && rawHead === "Geography" ? "Other Geography" : rawHead;
   const topic = mappedNode?.chapter || question.taxonomyChapter || question.topic;
   const subtopic = mappedNode?.subtopic || question.taxonomySubtopic || question.subtopic;
-  const subjectKey=canonicalLabels?subjectScopeKey(subject):slug(subject);
+  const subjectKey=canonicalLabels&&question.taxonomyId?.startsWith('subtopic:nda-mathematics:') ? 'nda-mathematics' : canonicalLabels?subjectScopeKey(subject):slug(subject);
   const subjectId = `subject:${subjectKey}`;
   const headId = `head:${subjectKey}:${slug(head)}`;
   const topicId = `topic:${subjectKey}:${slug(head)}:${slug(topic)}`;

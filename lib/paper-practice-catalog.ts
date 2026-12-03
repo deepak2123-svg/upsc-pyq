@@ -28,6 +28,7 @@ import cse2024Gs from '../content/cse-2024-gs-i-official-paper.json' with {type:
 import cse2025Gs from '../content/cse-2025-gs-i-official-paper.json' with {type:'json'};
 import cse2026Csat from '../content/cse-2026-csat-official-paper.json' with {type:'json'};
 import cse2026Gs from '../content/cse-2026-gs-i-official-paper.json' with {type:'json'};
+import nda2024IMathematics from '../content/nda-2024-i-mathematics-official-paper.json' with {type:'json'};
 import { reviewedCapfReleases } from './reviewed-capf-papers.ts';
 import {CSE_CSAT_PAPER,CSE_GS_PAPER,isCseCsat,type CsePaperExclusionStatus,type PaperScoringExclusion} from './cse-paper';
 export type PaperPracticeExam='CSE'|'CAPF'|'CDS'|'NDA';
@@ -48,9 +49,9 @@ for (const question of historicalPyqQuestions) {
   numbers.add(question.questionNumber);
   withdrawnByCell.set(key,numbers);
 }
-type ReviewedCseRelease = {paperId:string;source:{year:number;examinationDate:string;originalPdfUrl:string};
+type ReviewedPaperRelease = {paperId:string;source:{year:number;examinationDate:string;originalPdfUrl:string};
   evidence:{status:string;series:string;url:string;asset:string;sha256:string;archived?:boolean;droppedQuestions:number[];scoringExclusion?:PaperScoringExclusion};questions:readonly {id:string;questionNumber:number}[]};
-const reviewedCsePapers = new Map<string,{paper:'GS-I'|'GS-II';release:ReviewedCseRelease}>([
+const reviewedCsePapers = new Map<string,{paper:'GS-I'|'GS-II';release:ReviewedPaperRelease}>([
   ['CSE:paper:2026', {paper:'GS-I', release:cse2026Gs}],
   ['CSE:csat:2026', {paper:'GS-II', release:cse2026Csat}],
   ['CSE:paper:2025', {paper:'GS-I', release:cse2025Gs}],
@@ -83,7 +84,7 @@ const reviewedCsePapers = new Map<string,{paper:'GS-I'|'GS-II';release:ReviewedC
 const reviewedCseQuestionIds = new Set([...reviewedCsePapers.values()].flatMap(({release}) => release.questions.map(question => question.id)));
 export function isReviewedCsePaperQuestion(id:string) { return reviewedCseQuestionIds.has(id); }
 
-const reviewedCapfPapers = new Map<string, ReviewedCseRelease>(
+const reviewedCapfPapers = new Map<string, ReviewedPaperRelease>(
   reviewedCapfReleases.map(paper => [`CAPF:paper:${paper.source.year}`, paper]),
 );
 const reviewedCapfQuestionIds = new Set([...reviewedCapfPapers.values()].flatMap(paper => paper.questions.map(question => question.id)));
@@ -94,8 +95,14 @@ export function reviewedCapfPaperBySlug(slug: string) {
   }
 }
 
+const reviewedNdaMathematicsPapers = new Map<string, ReviewedPaperRelease>([
+  ['NDA:I:Mathematics:2024', nda2024IMathematics],
+]);
+const reviewedNdaMathematicsQuestionIds = new Set([...reviewedNdaMathematicsPapers.values()].flatMap(paper => paper.questions.map(question => question.id)));
+export function isReviewedNdaMathematicsQuestion(id: string) { return reviewedNdaMathematicsQuestionIds.has(id); }
+
 const paperExclusions = new Map<string, CsePaperExclusionStatus>();
-const reviewedReleases = [...reviewedCsePapers.values()].map(({ release }) => release).concat([...reviewedCapfPapers.values()]);
+const reviewedReleases = [...reviewedCsePapers.values()].map(({ release }) => release).concat([...reviewedCapfPapers.values()], [...reviewedNdaMathematicsPapers.values()]);
 for (const release of reviewedReleases) {
   const { droppedQuestions, scoringExclusion } = release.evidence;
   for (const { id, questionNumber } of release.questions) {
@@ -131,7 +138,7 @@ export function getPaperPracticeRows(): PaperPracticeRow[] {
     }));
     const withdrawnByYear = Object.fromEntries(years.flatMap(year => {
       const key = `${id}:${year}`;
-      const registered = (reviewedCsePapers.get(key)?.release ?? reviewedCapfPapers.get(key))?.evidence.droppedQuestions;
+      const registered = (reviewedCsePapers.get(key)?.release ?? reviewedCapfPapers.get(key) ?? reviewedNdaMathematicsPapers.get(key))?.evidence.droppedQuestions;
       const numbers = registered ?? [...(withdrawnByCell.get(key) ?? [])].sort((a,b) => a-b);
       return numbers.length ? [[year,numbers] as const] : [];
     }));
@@ -146,6 +153,14 @@ export function getPaperPracticeRows(): PaperPracticeRow[] {
         ...(reviewed?.evidence.scoringExclusion && {scoringExclusion:reviewed.evidence.scoringExclusion}),
       }];
     }));
+    if (exam === 'NDA' && id.endsWith(':Mathematics')) {
+      row.coverage = Object.fromEntries(years.flatMap(year => {
+        const key = id + ':' + year;
+        const release = reviewedNdaMathematicsPapers.get(key);
+        if (!release) return [];
+        return [[year, {printed:release.questions.length, available:byCell.get(key)?.length ?? 0, detailsPath:'/papers/'+release.paperId}]];
+      }));
+    }
     return row;
   });
 }

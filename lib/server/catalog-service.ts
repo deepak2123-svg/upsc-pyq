@@ -3,12 +3,12 @@ import { getDb, isDatabaseConfigured } from "../../db";
 import { questions } from "../../db/schema";
 import { questionEligible,questionInGsScope } from '../question-review';
 import bank from '../combined-question-bank';
-import {isReviewedCapfPaperQuestion,isReviewedCsePaperQuestion} from '../paper-practice-catalog';
+import {isReviewedCapfPaperQuestion,isReviewedCsePaperQuestion,isReviewedNdaMathematicsQuestion} from '../paper-practice-catalog';
 import {practiceQuestionMedia} from '../practice-question-media';
 
 export async function getPublishedQuestion(exam: string, year: number, slug: string) {
   if (!questionEligible(slug)) return null;
-  if ((exam === 'CSE' && isReviewedCsePaperQuestion(slug)) || (exam === 'CAPF' && isReviewedCapfPaperQuestion(slug))) {
+  if ((exam === 'CSE' && isReviewedCsePaperQuestion(slug)) || (exam === 'CAPF' && isReviewedCapfPaperQuestion(slug)) || (exam === 'NDA' && isReviewedNdaMathematicsQuestion(slug))) {
     const question=bank.questions.find(item=>item.id===slug&&item.exam===exam&&item.year===year);
     if (!question) return null;
     return {id:question.id,exam:question.exam,year:question.year,paper:question.paper,

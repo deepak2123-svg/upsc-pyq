@@ -1,0 +1,55 @@
+import { expect, test } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+
+const release = JSON.parse(readFileSync(new URL('../../content/nda-2024-i-mathematics-official-paper.json',import.meta.url),'utf8')) as { questions: { questionNumber:number; acceptedAnswers:string[] }[] };
+
+test('NDA I 2024 carries Mathematics topics, a shared table, and both dropped questions through practice',async({page},testInfo)=>{
+  await page.context().addInitScript(()=>{window.print=()=>{}});
+  await page.goto('/papers/nda-2024-i-mathematics');
+  await expect(page.getByText('118 scored / 120 printed')).toBeVisible();
+  await expect(page.getByText('UPSC dropped Q66, Q106.')).toBeVisible();
+  const exportPaper=page.getByRole('button',{name:'Offline - PDF paper'});
+  await expect(exportPaper).toBeEnabled();
+  const [print]=await Promise.all([page.waitForEvent('popup'),exportPaper.click()]);
+  await expect(print.getByRole('button',{name:'Print / Save as PDF'})).toBeEnabled();
+  const questions=print.locator('.print-question');
+  await expect(questions).toHaveCount(120);
+  await expect(questions.nth(65)).toContainText('Dropped');
+  await expect(questions.nth(105)).toContainText('Dropped');
+  await expect(questions.nth(116).getByRole('table')).toBeVisible();
+  const printedKey = await print.locator('.print-answer-key tbody tr').evaluateAll(rows => rows.flatMap(row=>{
+    const cells=Array.from(row.querySelectorAll('td'),cell=>cell.textContent.trim());
+    return [0,3].filter(index=>Number(cells[index])).map(index=>[Number(cells[index]),cells[index+1]] as const);
+  }));
+  expect(new Map(printedKey)).toEqual(new Map(release.questions.map(q=>[q.questionNumber,q.acceptedAnswers.join(' / ')||'Dropped'])));
+  await print.evaluate(()=>document.fonts.ready);
+  await print.pdf({path:testInfo.outputPath('nda-2024-i-mathematics.pdf'),format:'A4',printBackground:true});
+  await print.close();
+  await page.getByRole('button',{name:'Start 120-question test'}).click();
+  const palette=page.getByRole('complementary',{name:'Question palette'});
+  await palette.getByRole('button',{name:/^Question 32,/}).click();
+  const options=page.getByRole('group',{name:'Answer options'});
+  await options.getByRole('button',{name:/^D /}).click();
+  await page.reload();
+  await expect(options.getByRole('button',{name:/^D /})).toHaveAttribute('aria-pressed','true');
+  await palette.getByRole('button',{name:/^Question 66,/}).click();
+  await expect(page.getByText('Dropped by UPSC', { exact: false }).first()).toBeVisible();
+  await palette.getByRole('button',{name:/^Question 118,/}).click();
+  await page.setViewportSize({width:390,height:844});
+  await expect(page.locator('.practice-question').getByRole('table')).toBeVisible();
+  await page.setViewportSize({width:1600,height:1000});
+  await page.getByRole('button',{name:'Finish',exact:true}).click();
+  await page.getByRole('button',{name:'Finish and view results'}).click();
+  await expect(page.locator('.result-final-score strong')).toHaveText('2.50 / 295');
+  await page.goto('/trends?exam=NDA&view=nda-maths');
+  await expect(page.getByRole('link',{name:'I · 118 / 120',exact:true})).toHaveAttribute('href','/papers/nda-2024-i-mathematics');
+  const coverage=page.getByRole('columnheader',{name:'I · 118 / 120',exact:true});
+  const column=await coverage.evaluate(th=>(th as HTMLTableCellElement).cellIndex);
+  const counts=await page.locator('.trends-table .trend-component-row').evaluateAll((rows,index)=>rows.map(row=>Number(row.querySelectorAll('td')[index].textContent)||0),column);
+  expect(counts.reduce((sum,count)=>sum+count,0)).toBe(118);
+  await page.locator('.trends-table').getByRole('button',{name:/NDA Mathematics/}).click();
+  await expect(page.getByRole('link',{name:'Vectors',exact:true})).toHaveAttribute('href',/prepare\/NDA\?view=nda-maths&scope=/);
+  await page.goto('/pyqs/NDA/2024/nda-2024-i-maths-118');
+  await expect(page.locator('.pyq-stem').getByRole('table')).toBeVisible();
+  await expect(page.getByRole('link',{name:/Original question booklet/})).toHaveAttribute('href',/mathematics-4-1\.pdf#page=43$/);
+});

@@ -28,7 +28,8 @@ function thematicPlacements(){
    const component=singleSubject?(path[0]?.label||leaf.label):(subjects.get(leaf.subjectId)||leaf.label);
    const subcomponent=singleSubject?(path[1]?.label||path[0]?.label||leaf.label):(path[0]?.label||leaf.label);
    const studyNode=singleSubject ? path[1] ?? path[0] : path[0];
-   const studyPath=exam==='CSE'&&studyNode?'/prepare/CSE?view='+view.id+'&scope='+encodeURIComponent(studyNode.id):undefined;
+   const linksToPreparation = exam === 'CSE' || (exam === 'NDA' && view.id === 'nda-maths');
+   const studyPath = linksToPreparation && studyNode ? '/prepare/'+exam+'?view='+view.id+'&scope='+encodeURIComponent(studyNode.id) : undefined;
    const placement={paper:view.paper,branch:exam==='NDA'&&view.paper==='GAT'?view.label:'All',component,subcomponent,studyPath};
    for(const questionId of leaf.questionIdsByExam?.[exam]||[]){
     const key=`${exam}:${questionId}`;

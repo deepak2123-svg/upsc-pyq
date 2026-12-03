@@ -1,0 +1,9 @@
+# NDA I 2024 Mathematics
+
+The bilingual Series A booklet RRAN-B-MTH matches the supplied file byte for byte. The English instructions are on PDF page 48 and place 120 questions in a 150-minute, 300-mark paper with a one-third penalty for wrong answers. The English question pages are 3–43 on the odd-numbered pages. The examination was held on 21 April 2024. [Original booklet](https://www.upsc.gov.in/uploads/2026/07/mathematics-4-1.pdf)
+
+UPSC's archived listing identifies the final Mathematics key under 4 November 2024. The preserved four-series scan matches the listed file size. The original PDF and the Wayback replay of that PDF currently return 404. The issuer download could not be compared byte for byte. Two visual readings of the Series A grid agreed for all 120 cells. Q32 accepts C and D. Q66 and Q106 are dropped. [Archived UPSC listing](https://web.archive.org/web/20241112221524id_/https://upsc.gov.in/examinations/answer-key)
+
+The release accounts for 120 new source occurrences, 118 scored questions, two official withdrawals, zero reused records, zero aliases and zero unresolved slots. Each question has a primary concept in the existing NDA Mathematics taxonomy. Fifteen shared-context pairs retain the printed setup, including the Q117–118 frequency table. The review used separate comparison passes by Codex. The paper register records the page map, exact option mappings and placement rationales.
+
+The production build and 405 automated checks passed. The grading test covers every option for all 120 items. The browser check confirms reload persistence, the two drop labels, Q32 grading, the 295-mark result denominator, the original source link, the shared table and the 118-question Trends total. All 12 local export pages were inspected, including both answer-key pages. Changed-file lint passed with an existing default-export warning in the question bank.

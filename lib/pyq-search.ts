@@ -4,7 +4,7 @@ import { PYQ_EXAMS, type PyqExam } from './pyq-exams';
 import { geomorphicReviewPlacements } from './geomorphic-review-placements';
 import {getPreparationInventory, getReviewedThematicLinks, preparationPathResolver} from './preparation-catalog';
 import { isPreparationExam, type PreparationExam } from './preparation-exams';
-import {isReviewedCapfPaperQuestion,isReviewedCsePaperQuestion} from './paper-practice-catalog';
+import {isReviewedCapfPaperQuestion,isReviewedCsePaperQuestion,isReviewedNdaMathematicsQuestion} from './paper-practice-catalog';
 import {thematicReleaseTargets} from './thematic-placement-releases';
 import {practiceQuestionMedia} from './practice-question-media';
 import type {PracticeQuestion} from './practice-types';
@@ -105,7 +105,7 @@ export function searchPyqs(rawQuery: string, filters: { exam?: string; page?: st
       sharedContext: question.sharedContext,
       underlined: question.underlined,
       ...practiceQuestionMedia(question),
-      detailsPath: (isReviewedCsePaperQuestion(question.id) || isReviewedCapfPaperQuestion(question.id)) ? '/pyqs/' + question.exam + '/' + question.year + '/' + question.id : undefined,
+      detailsPath: (isReviewedCsePaperQuestion(question.id) || isReviewedCapfPaperQuestion(question.id) || isReviewedNdaMathematicsQuestion(question.id)) ? '/pyqs/' + question.exam + '/' + question.year + '/' + question.id : undefined,
       contentRevision: questionContentRevision(question.id),
       syllabus: main,
       ...(additional.length ? { additionalSyllabuses: additional } : {}),

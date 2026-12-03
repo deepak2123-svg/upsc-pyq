@@ -78,6 +78,13 @@ export function TrendsWorkspace({questions,initialExam,initialViewId,coverage}:{
  const selectedTotal=componentRows.reduce((sum,row)=>sum+row.total,0);
  const maxCell=Math.max(1,...componentRows.flatMap(row=>Object.values(row.cells)));
  const currentCoverage=exam==='CSE'?coverage[activeView.paper===CSE_CSAT_PAPER?'CSE:csat':'CSE:paper']:exam==='CAPF'?coverage['CAPF:paper']:undefined;
+ function coverageLabel(year:number, term:string) {
+  const ndaMathematics = exam === 'NDA' && activeView.id === 'nda-maths';
+  const cell = ndaMathematics ? coverage['NDA:'+term+':Mathematics']?.[year] : currentCoverage?.[year];
+  if (!cell) return term === '—' ? 'Questions' : term;
+  const count = cell.available + ' / ' + cell.printed;
+  return ndaMathematics && cell.detailsPath ? <Link href={cell.detailsPath}>{term} · {count}</Link> : count;
+ }
  function chooseExam(next:TrendExam){setExpandedComponent(null);setExam(next);setActiveView(viewsByExam[next][0]);}
  function chooseView(next:PreparationView){setExpandedComponent(null);setActiveView(next);}
  return <main className="trends-page">
@@ -93,7 +100,7 @@ export function TrendsWorkspace({questions,initialExam,initialViewId,coverage}:{
    {!componentRows.length?<div className="trends-empty">No official {exam} {activeView.label} questions have been imported yet.</div>:<>
     <h2>Question counts by year</h2>
     <div className="trends-table-scroll" role="region" aria-label="Detailed question counts" tabIndex={0}><table className="trends-table">
-    <thead><tr><th rowSpan={2}>Rank &amp; component</th>{years.map(year=><th key={year} colSpan={terms.length}>{currentCoverage?.[year]?.detailsPath?<Link href={currentCoverage[year].detailsPath!}>{year}</Link>:year}</th>)}<th rowSpan={2}>Total</th><th rowSpan={2}>Share</th></tr><tr>{years.flatMap(year=>terms.map(term=><th key={`${year}:${term}`}>{currentCoverage?.[year]?`${currentCoverage[year].available} / ${currentCoverage[year].printed}`:term==='—'?'Questions':term}</th>))}</tr></thead>
+    <thead><tr><th rowSpan={2}>Rank &amp; component</th>{years.map(year=><th key={year} colSpan={terms.length}>{currentCoverage?.[year]?.detailsPath?<Link href={currentCoverage[year].detailsPath!}>{year}</Link>:year}</th>)}<th rowSpan={2}>Total</th><th rowSpan={2}>Share</th></tr><tr>{years.flatMap(year=>terms.map(term=><th key={`${year}:${term}`}>{coverageLabel(year,term)}</th>))}</tr></thead>
     <tbody>{componentRows.map((row,index)=>{
      const share=selectedTotal?row.total/selectedTotal*100:0,isExpanded=expandedComponent===row.component,children=subcomponentRows.get(row.component)||[];
      return <Fragment key={row.component}>
