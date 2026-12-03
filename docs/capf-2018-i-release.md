@@ -1,0 +1,11 @@
+# CAPF 2018 Paper I release report
+
+The 12 August 2018 General Ability and Intelligence booklet is Series A, BTS-U-GHYT. The supplied booklet matches UPSC's bilingual PDF byte for byte. Its English questions are on odd PDF pages 3–43, with English instructions on page 48. [UPSC exam record](https://www.upsc.gov.in/active-examinations/central-armed-police-forces-acs-examination-2018/) · [Original UPSC booklet](https://www.upsc.gov.in/uploads/2026/07/general-ability-and-intelligence-6.pdf)
+
+The former UPSC key URL returned 404 and its checked migrated path did not serve the PDF. The four-series archived scan matches a separately downloaded copy byte for byte. Row-first and column-first visual transcriptions agree on each Series A cell. UPSC dropped Q41, Q92, Q108 and Q124. All four retain the printed number and choices in full-paper practice and export, with zero contribution to the score and Trends. [Former UPSC key URL](https://upsc.gov.in/sites/default/files/AnsKeyCAPF-2018-06092019.pdf) · [Archived final key](https://iasexamportal.com/sites/default/files/Answer-Key-UPSC-CAPF-ACs-Examination-2018.pdf)
+
+Thirty-three existing canonical IDs and records retain their answer and content revision history. Ten of these IDs begin with CDS because the old imports were previously traced to this CAPF booklet and corrected. The duplicate alias for Q116 retains its historical exclusion and the canonical CAPF ID represents the only new practice occurrence. The release adds 92 missing records.
+
+The source review checked the original wording, options and formulas against the booklet and a separate OCR layout. Q17, Q19 and Q55 preserve original-source diagrams. Q59–66 share one printed set of directions and four choices, carried by each standalone question and grouped in print. The classification review covers all 125 slots, including Q16 and Q27 under Groundwater and Karst Landforms and Q37 under Coral Reefs and Atolls. The 121 scored items contribute once each to CAPF Trends by their primary topic. Practice applies +2 for correct responses, −2/3 for wrong responses and zero for blanks or dropped questions, out of 242.
+
+The production build, all 393 automated tests, and the practice browser test passed. All 13 PDF pages were inspected, including each original figure, the shared directions, the four dropped questions, and the 125-row answer key.
