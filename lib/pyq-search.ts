@@ -2,25 +2,29 @@ import { historicalPyqQuestions, type PyqQuestion } from './pyq-catalog';
 import { questionContentRevision, questionEligible } from './question-review';
 import { PYQ_EXAMS, type PyqExam } from './pyq-exams';
 import { geomorphicReviewPlacements } from './geomorphic-review-placements';
-import {getPreparationInventory, preparationPathResolver} from './preparation-catalog';
+import {getPreparationInventory, getReviewedThematicLinks, preparationPathResolver} from './preparation-catalog';
 import { isPreparationExam, type PreparationExam } from './preparation-exams';
 import {isReviewedCapfPaperQuestion,isReviewedCsePaperQuestion} from './paper-practice-catalog';
+import {thematicReleaseTargets} from './thematic-placement-releases';
 import {practiceQuestionMedia} from './practice-question-media';
 import type {PracticeQuestion} from './practice-types';
+
+type SearchSyllabus = {
+  subject: string;
+  head: string;
+  chapter: string;
+  subtopic: string;
+  scopeId: string;
+  target: PreparationExam;
+  view: string;
+};
 
 export type PyqSearchResult = Pick<PyqQuestion,'id'|'exam'|'year'|'paper'|'questionNumber'|'subject'|'topic'|'promptLines'|'options'|'sharedContext'|'underlined'>
   & Pick<PracticeQuestion,'figure'|'optionFigures'> & {
     detailsPath?: string;
     contentRevision: number;
-    syllabus: {
-      subject: string;
-      head: string;
-      chapter: string;
-      subtopic: string;
-      scopeId: string;
-      target: PreparationExam;
-      view: string;
-    } | null;
+    syllabus: SearchSyllabus | null;
+    additionalSyllabuses?: SearchSyllabus[];
   };
 
 const PAGE_SIZE = 20;
@@ -68,7 +72,7 @@ export function searchPyqs(rawQuery: string, filters: { exam?: string; page?: st
     const inventory = getPreparationInventory(target);
     return [target, {
       resolve: preparationPathResolver(inventory),
-      scopes: new Set(inventory.nodes.filter(node => !node.legacyOnly).map(node => node.id)),
+      leaves: new Map(inventory.nodes.filter(node => node.kind === 'subtopic' && !node.legacyOnly).map(node => [node.id, node])),
       views: inventory.preparationViews,
     }] as const;
   }));
@@ -78,6 +82,16 @@ export function searchPyqs(rawQuery: string, filters: { exam?: string; page?: st
     const syllabus = syllabuses.get(target);
     const path = syllabus?.resolve(question);
     const view = path && syllabus?.views.find(candidate => candidate.subjectIds.includes(path.subjectId));
+    const reviewed = [...(thematicReleaseTargets(question.id) ?? [])].flatMap(exam => getReviewedThematicLinks(getPreparationInventory(exam), question)
+      .map(({ viewId, path }) => ({
+        subject: path.subject, head: path.head, chapter: path.topic, subtopic: path.subtopic,
+        scopeId: path.subtopicId, target: exam, view: viewId,
+      })));
+    const native = path && view && syllabus?.leaves.get(path.subtopicId)?.questionIdsByExam?.[question.exam].includes(question.id)
+      ? { subject: path.subject, head: path.head, chapter: path.topic, subtopic: path.subtopic, scopeId: path.subtopicId, target, view: view.id }
+      : null;
+    const main = reviewed.find(link => link.target === question.exam) ?? native ?? reviewed[0] ?? null;
+    const additional = reviewed.filter(link => !main || link.view !== main.view || link.scopeId !== main.scopeId);
     return {
       id: question.id,
       exam: question.exam,
@@ -93,9 +107,8 @@ export function searchPyqs(rawQuery: string, filters: { exam?: string; page?: st
       ...practiceQuestionMedia(question),
       detailsPath: (isReviewedCsePaperQuestion(question.id) || isReviewedCapfPaperQuestion(question.id)) ? '/pyqs/' + question.exam + '/' + question.year + '/' + question.id : undefined,
       contentRevision: questionContentRevision(question.id),
-      syllabus: path && view && syllabus?.scopes.has(path.subtopicId)
-        ? { subject: path.subject, head: path.head, chapter: path.topic, subtopic: path.subtopic, scopeId: path.subtopicId, target, view: view.id }
-        : null,
+      syllabus: main,
+      ...(additional.length ? { additionalSyllabuses: additional } : {}),
     };
   });
   return { query: displayQuery, exam, total, counts, page, pageCount, offset, results };

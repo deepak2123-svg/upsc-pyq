@@ -82,6 +82,7 @@ export type PracticeQuestion = {
   paper: string;
   questionNumber: number;
   subject: string;
+  sourceSubject?: string;
   section?: string;
   topic: string;
   subtopic: string;

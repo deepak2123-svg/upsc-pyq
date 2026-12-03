@@ -36,8 +36,9 @@ function countQuestion(value: Performance, attempt: LocalAttempt, question: Prac
 }
 function accuracy(value: Performance) { return value.answered ? `${Math.round(value.correct / value.answered * 100)}%` : "—"; }
 function markingRule(question: PracticeQuestion) {
-  if (question.exam === "NDA") return question.subject === "Mathematics" ? { positive: 2.5, negative: 2.5 / 3 } : { positive: 4, negative: 4 / 3 };
-  if (question.exam === "CDS") return /mathematics/i.test(question.subject) ? { positive: 100 / 120, negative: 100 / 360 } : { positive: 1, negative: 1 / 3 };
+  const sourceSubject = question.sourceSubject ?? question.subject;
+  if (question.exam === "NDA") return sourceSubject === "Mathematics" ? { positive: 2.5, negative: 2.5 / 3 } : { positive: 4, negative: 4 / 3 };
+  if (question.exam === "CDS") return /mathematics/i.test(sourceSubject) ? { positive: 100 / 120, negative: 100 / 360 } : { positive: 1, negative: 1 / 3 };
   if (isCseCsat(question)) return { positive: 2.5, negative: question.year === 2013 && question.questionNumber >= 75 ? 0 : 2.5 / 3 };
   return { positive: 2, negative: 2 / 3 };
 }

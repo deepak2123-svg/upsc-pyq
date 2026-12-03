@@ -1,0 +1,121 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import test from 'node:test';
+import { getReviewedThematicLinks, preparationPathResolver } from '../lib/preparation-catalog.ts';
+import { restoreFrozenSelection } from '../lib/practice-draft-membership.ts';
+import { historicalPyqQuestions } from '../lib/pyq-catalog.ts';
+import { applyThematicPlacementReleases } from '../lib/thematic-placement-releases.ts';
+
+const nda = historicalPyqQuestions.find(question => question.id === 'nda-2019-ii-54');
+const capf = historicalPyqQuestions.find(question => question.id === 'capf-2024-i-10');
+const questions = new Map([nda, capf].map(question => [question.id, question]));
+const science = 'subject:science';
+const csat = 'subject:csat';
+const oldLeaf = 'subtopic:fixture:science:old';
+const scienceLeaf = 'subtopic:fixture:science:science';
+const secondaryLeaf = 'subtopic:fixture:science:secondary';
+const csatLeaf = 'subtopic:fixture:csat:csat';
+const pdfId = id => 'pdf-gs:science/topics/01/' + id;
+const emptyCounts = () => ({ CSE: 0, CAPF: 0, CDS: 0, NDA: 0 });
+const memberships = () => ({ CSE: [], CAPF: [], CDS: [], NDA: [] });
+
+function fixture(pdfVersion) {
+  const format = pdfVersion ? pdfId : id => id;
+  const subject = (id, label) => ({ id, label, questionCount: 0, examCounts: emptyCounts() });
+  const leaf = (id, subjectId, label) => ({
+    ...subject(format(id), label), kind: 'subtopic', subjectId, parentId: subjectId, order: 1, questionIdsByExam: memberships(),
+  });
+  const old = leaf(oldLeaf, science, 'Old electrical concept');
+  old.questionIdsByExam.NDA.push(nda.id);
+  old.questionCount = 1;
+  old.examCounts.NDA = 1;
+  return {
+    version: 4, taxonomyVersion: 'fixture' + (pdfVersion ? ':' + pdfVersion : ''), preparationExam: 'CSE',
+    preparationViews: [
+      { id: 'cse-gs', paper: 'GS Paper I', label: 'GS Paper I', subjectIds: [science] },
+      { id: 'cse-csat', paper: 'GS Paper II / CSAT', label: 'CSAT', subjectIds: [csat] },
+    ],
+    totalCount: 1, mappedCount: 1, unmappedCount: 0, subjects: [subject(science, 'Science'), subject(csat, 'CSAT')],
+    nodes: [old, leaf(scienceLeaf, science, 'Electrical concept'), leaf(secondaryLeaf, science, 'Secondary concept'), leaf(csatLeaf, csat, 'CSAT concept')],
+    links: [], legacyAliases: {}, legacyQuestionSets: {}, questionYearsById: Object.fromEntries([...questions.values()].map(q => [q.id, q.year])),
+  };
+}
+
+function placement(question, to, from) {
+  const fields = (format) => ({
+    primaryLeafId: to === null ? null : format(to),
+    additionalLeafIds: question === capf ? [format(secondaryLeaf)] : [],
+    ...(from ? { previousLeafIds: [format(from)] } : {}),
+  });
+  return {
+    questionId: question.id, target: 'CSE', viewId: 'cse-gs', expectedSourceTextHash: question.sourceTextHash,
+    expectedOptionsHash: createHash('sha256').update(JSON.stringify(question.options)).digest('hex'),
+    ...fields(pdfId), legacy: fields(id => id),
+  };
+}
+
+const release = (...placements) => [{ revision: 'test-fixture', placements }];
+
+for (const pdfVersion of [undefined, 'prelims-pdf-v1']) {
+  test('approved placements, counts, scope links and saved history in ' + (pdfVersion ?? 'legacy'), () => {
+    const before = fixture(pdfVersion);
+    const scopeBefore = before.nodes[0];
+    const format = pdfVersion ? pdfId : id => id;
+    const result = applyThematicPlacementReleases(before, questions, pdfVersion,
+      release(placement(nda, scienceLeaf, oldLeaf), placement(capf, scienceLeaf)));
+    const after = id => result.nodes.find(node => node.id === id);
+
+    assert.equal(result.totalCount, 2);
+    assert.equal(result.subjects[0].questionCount, 2);
+    assert.equal(result.subjects[0].examCounts.CAPF, 1);
+    assert.match(result.taxonomyVersion, /:thematic-[0-9a-f]{20}/);
+    if (pdfVersion) assert.ok(result.taxonomyVersion.endsWith(':' + pdfVersion));
+    assert.deepEqual(after(format(scienceLeaf)).questionIdsByExam.CAPF, [capf.id]);
+    assert.deepEqual(after(format(scienceLeaf)).questionIdsByExam.NDA, [nda.id]);
+    assert.deepEqual(after(format(secondaryLeaf)).questionIdsByExam.CAPF, [capf.id]);
+    assert.deepEqual(after(format(oldLeaf)).questionIdsByExam.NDA, []);
+    assert.deepEqual(scopeBefore.questionIdsByExam.NDA, [nda.id]);
+    const retired = after('thematic-history:' + format(oldLeaf));
+    assert.equal(retired.legacyOnly, true);
+    assert.deepEqual(retired.questionIdsByExam.NDA, [nda.id]);
+    const restored = restoreFrozenSelection(result, { [scopeBefore.id]: ['NDA'] }, [scopeBefore]);
+    assert.equal(restored.removedCount, 0);
+    assert.deepEqual(restored.inventory.nodes.find(node => node.id === 'draft:' + scopeBefore.id).questionIdsByExam.NDA, [nda.id]);
+
+    const links = getReviewedThematicLinks(result, capf);
+    assert.deepEqual(links.map(item => [item.role, item.path.subtopicId]), [
+      ['primary', format(scienceLeaf)], ['additional', format(secondaryLeaf)],
+    ]);
+    const resolve = preparationPathResolver(result);
+    assert.equal(resolve(capf, { viewId: 'cse-gs', scopeIds: [format(secondaryLeaf)] }).subtopicId, format(secondaryLeaf));
+    assert.ok(![format(scienceLeaf), format(secondaryLeaf)].includes(resolve(capf).subtopicId));
+  });
+}
+
+test('empty approved releases preserve the original inventory', () => {
+  const before = fixture();
+  assert.equal(applyThematicPlacementReleases(before, questions, undefined, []), before);
+});
+
+test('invalid thematic releases fail before changing the baseline', () => {
+  const before = fixture();
+  const row = placement(capf, scienceLeaf);
+  const run = (...rows) => applyThematicPlacementReleases(before, questions, undefined, release(...rows));
+  assert.throws(() => run({ ...row, expectedSourceTextHash: '0'.repeat(64) }), /evidence changed/);
+  assert.throws(() => run({ ...row, expectedOptionsHash: '0'.repeat(64) }), /evidence changed/);
+  assert.throws(() => run(row, row), /duplicate thematic release placement/);
+  assert.throws(() => run(placement(capf, csatLeaf)), /Invalid thematic leaf selection/);
+  assert.throws(() => run(placement(capf, 'absent-leaf')), /Invalid thematic leaf selection/);
+  assert.throws(() => run(placement(nda, scienceLeaf)), /Previous thematic placements changed/);
+  assert.throws(() => run(placement(nda, scienceLeaf, secondaryLeaf)), /Previous thematic placements changed/);
+  assert.deepEqual(before.nodes[0].questionIdsByExam.NDA, [nda.id]);
+});
+
+test('an explicit reviewed no-fit decision removes only the current membership', () => {
+  const before = fixture();
+  const result = applyThematicPlacementReleases(before, questions, undefined, release(placement(nda, null, oldLeaf)));
+  assert.equal(result.totalCount, 0);
+  assert.deepEqual(result.nodes.find(node => node.id === oldLeaf).questionIdsByExam.NDA, []);
+  assert.deepEqual(result.nodes.find(node => node.id === 'thematic-history:' + oldLeaf).questionIdsByExam.NDA, [nda.id]);
+  assert.deepEqual(getReviewedThematicLinks(result, nda), []);
+});

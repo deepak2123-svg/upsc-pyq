@@ -130,5 +130,16 @@ export function SearchQuestionCard({ question }: { question: PyqSearchResult }) 
       </span>
       <span className="pyq-search-syllabus-arrow" aria-hidden="true">›</span>
     </Link> : <p className="pyq-search-topic">{[question.subject, question.topic].filter(Boolean).join(' · ')}</p>}
+    {question.additionalSyllabuses?.length ? <details className="pyq-search-other-syllabuses">
+      <summary>More syllabus locations</summary>
+      <ul>{question.additionalSyllabuses.map(link => {
+        const query = new URLSearchParams({ scope: link.scopeId, view: link.view });
+        return <li key={link.view + '/' + link.scopeId}>
+          <Link href={'/prepare/' + link.target + '?' + query.toString()} prefetch={false}>
+            {link.target} · {link.subtopic}
+          </Link>
+        </li>;
+      })}</ul>
+    </details> : null}
   </article>;
 }

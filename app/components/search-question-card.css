@@ -164,6 +164,10 @@ a.pyq-search-source:hover {
   font-size: 1.1rem;
 }
 .pyq-search-topic { margin: 14px 0 0; }
+.pyq-search-other-syllabuses { margin-top: 8px; font-size: .875rem; }
+.pyq-search-other-syllabuses summary { cursor: pointer; color: var(--accent); }
+.pyq-search-other-syllabuses ul { margin: 8px 0 0; padding-inline-start: 20px; }
+.pyq-search-other-syllabuses a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); }
 
 @media (max-width: 700px) {
   .pyq-search-card { padding: 14px; }

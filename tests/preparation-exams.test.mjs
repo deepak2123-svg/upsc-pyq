@@ -84,6 +84,27 @@ function recipe(data, leaves, exam) {
     subjectIds: [...new Set(leaves.map(n => n.subjectId))], paths: leaves.map(n => ({ subtopicId: n.id, exams: [exam] })), count: 'all', order: 'newest' };
 }
 
+test('NDA Science chapter counts are the unique union of their leaf questions', async () => {
+  const nda = await inventory('NDA');
+  const view = nda.preparationViews.find(view => view.id === 'nda-science');
+  const chapters = nda.nodes.filter(node => node.kind === 'topic' && view.subjectIds.includes(node.subjectId) && !node.legacyOnly);
+  assert.ok(chapters.length > 0);
+  const links = new Map(nda.links.map(link => [link.target, link]));
+  for (const chapter of chapters) {
+    const leaves = nda.nodes.filter(node => node.kind === 'subtopic' && node.parentId === chapter.id && !node.legacyOnly);
+    const questionIds = new Set();
+    const examCounts = {};
+    for (const exam of sources) {
+      const sourceIds = new Set(leaves.flatMap(node => node.questionIdsByExam[exam]));
+      examCounts[exam] = sourceIds.size;
+      for (const id of sourceIds) questionIds.add(id);
+    }
+    assert.deepEqual(chapter.examCounts, examCounts, chapter.id);
+    assert.equal(chapter.questionCount, questionIds.size, chapter.id);
+    assert.deepEqual(links.get(chapter.id).examCounts, examCounts, chapter.id);
+  }
+});
+
 test('three target syllabuses expose the agreed paper structure and bounded empty subjects', async () => {
   const nda = await inventory('NDA'), cds = await inventory('CDS'), cse = await inventory('CSE');
   assert.deepEqual(nda.preparationViews.filter(v => v.paper === 'GAT').map(v => v.label), ['English', 'GS', 'Science']);

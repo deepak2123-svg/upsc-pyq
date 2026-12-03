@@ -252,6 +252,9 @@ export async function POST(request: Request) {
           pathExams.set(frozen.id,sources);continue;
         }
         const scopeId=input.version===4&&input.taxonomyVersion!==inventory.taxonomyVersion?(inventory.legacyRestoreAliases?.[candidate.subtopicId]||candidate.subtopicId):candidate.subtopicId;
+        if (scopeId.startsWith('thematic-history:')) {
+          return NextResponse.json({ error: 'Historical topics require an exact saved selection.' }, { status: 400 });
+        }
         const historicalIds = inventory.legacyQuestionSets[scopeId];
         const isHistoricalPath = Boolean(historicalIds);
         const resolvedIds = isHistoricalPath ? [] : resolveSubtopics(scopeId, subtopics, inventory.legacyAliases, !strict);
@@ -367,8 +370,15 @@ export async function POST(request: Request) {
   const resolvePath=preparationPathResolver(selectedPreparation?getPreparationInventory(selectedPreparation):undefined);
   const resolveCsePaperPath = version === 5 && eligible.some(question => question.exam === 'CSE')
     ? preparationPathResolver(getPreparationInventory('CSE')) : undefined;
+  const scopeByQuestion = new Map(topicAllocations?.flatMap(allocation => allocation.questionIds.map(questionId => [questionId, allocation.scopeId] as const)));
   const questions: PracticeQuestion[] = eligible.map((question) => {
-    const path = question.exam === 'CSE' && resolveCsePaperPath ? resolveCsePaperPath(question) : resolvePath(question);
+    const scopeId = scopeByQuestion.get(question.id);
+    const selection = 'version' in recipe && recipe.version === 6 && scopeId
+      ? { viewId: recipe.viewId, scopeIds: [scopeId] }
+      : 'version' in recipe && recipe.version === 4 && !recipe.frozenScopes?.some(scope => scope.id.startsWith('draft:') && scope.questionIdsByExam[question.exam].includes(question.id))
+        ? { scopeIds: recipe.paths.filter(item => item.exams.includes(question.exam)).map(item => item.subtopicId) }
+        : undefined;
+    const path = question.exam === 'CSE' && resolveCsePaperPath ? resolveCsePaperPath(question) : resolvePath(question, selection);
     const reviewStatus = questionReview(question.id)?.status;
     const answerKeyStatus = paperExclusionStatus(question.id)
       ?? (reviewStatus === 'official-provisional' || reviewStatus === 'reasoned-verified' ? reviewStatus : undefined);
@@ -379,6 +389,7 @@ export async function POST(request: Request) {
       paper: question.paper,
       questionNumber: question.questionNumber,
       subject: path?.subject || question.subject,
+      ...(path?.subject && path.subject !== question.subject ? { sourceSubject: question.subject } : {}),
       section: path?.head || question.taxonomyHead || undefined,
       topic: path?.topic || question.taxonomyChapter || question.topic,
       subtopic: path?.subtopic || question.taxonomySubtopic || question.subtopic,

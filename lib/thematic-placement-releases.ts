@@ -1,0 +1,209 @@
+import { createHash } from 'node:crypto';
+import released from '../content/thematic-placement-releases.json' with { type: 'json' };
+import type { PreparationInventory } from './preparation-catalog';
+import { isPreparationExam, type PreparationExam } from './preparation-exams';
+import type { ExamCounts, PracticeInventoryNode, PracticeSubject, PyqQuestion } from './pyq-catalog';
+import { PYQ_EXAMS, type PyqExam } from './pyq-exams';
+import { questionEligible, questionReview } from './question-review';
+
+type Placement = {
+  primaryLeafId: string | null;
+  additionalLeafIds: string[];
+  previousLeafIds?: string[];
+};
+
+type ReleasedPlacement = Placement & {
+  questionId: string;
+  target: PreparationExam;
+  viewId: string;
+  expectedSourceTextHash: string;
+  expectedOptionsHash: string;
+  legacy?: Placement;
+};
+
+export type ThematicPlacementRelease = { revision: string; placements: ReleasedPlacement[] };
+type LeafMembership = Record<PyqExam, string[]>;
+
+export type ReviewedThematicLeaf = { viewId: string; leafId: string; role: 'primary' | 'additional' };
+
+const releases = released.releases as ThematicPlacementRelease[];
+if (released.version !== 1 || !Array.isArray(releases)) throw new Error('Invalid thematic placement release format.');
+validateReleases(releases);
+
+function validateReleases(releases: readonly ThematicPlacementRelease[]) {
+  const revisions = new Set<string>();
+  for (const { revision, placements } of releases) {
+    if (typeof revision !== 'string' || !/^[a-z0-9-]+$/.test(revision) || revisions.has(revision) ||
+        !Array.isArray(placements) || !placements.length) {
+      throw new Error('Invalid thematic placement release revision.');
+    }
+    revisions.add(revision);
+    const seen = new Set<string>();
+    for (const row of placements) {
+      const key = JSON.stringify([row.target, row.viewId, row.questionId]);
+      if (typeof row.questionId !== 'string' || !row.questionId || !isPreparationExam(row.target) ||
+          typeof row.viewId !== 'string' || !row.viewId || typeof row.expectedSourceTextHash !== 'string' ||
+          !/^[a-f0-9]{64}$/.test(row.expectedSourceTextHash) || !/^[a-f0-9]{64}$/.test(row.expectedOptionsHash) || seen.has(key)) {
+        throw new Error('Invalid or duplicate thematic release placement: ' + key);
+      }
+      seen.add(key);
+    }
+  }
+}
+
+const targetsByQuestion = new Map<string, Set<PreparationExam>>();
+for (const { placements } of releases) for (const row of placements) {
+  const targets = targetsByQuestion.get(row.questionId) ?? new Set<PreparationExam>();
+  targets.add(row.target);
+  targetsByQuestion.set(row.questionId, targets);
+}
+
+export function thematicReleaseTargets(questionId: string): ReadonlySet<PreparationExam> | undefined {
+  return targetsByQuestion.get(questionId);
+}
+
+const baselineByRelease = new WeakMap<PreparationInventory, PreparationInventory>();
+const reviewedLeaves = new WeakMap<PreparationInventory, Map<string, Map<string, ReviewedThematicLeaf[]>>>();
+const keysFor = (nodes: readonly string[]) => [...nodes].sort().join('\n');
+const memberArrays = (): LeafMembership => ({ CSE: [], CAPF: [], CDS: [], NDA: [] });
+
+export function reviewedThematicLeaves(inventory: PreparationInventory, questionId: string): ReviewedThematicLeaf[] {
+  return [...(reviewedLeaves.get(inventory)?.get(questionId)?.values() ?? [])].flat();
+}
+
+export function beforeThematicPlacementReleases(inventory: PreparationInventory): PreparationInventory {
+  return baselineByRelease.get(inventory) ?? inventory;
+}
+
+function withCounts<T extends PracticeInventoryNode | PracticeSubject>(node: T, ids?: Map<string, PyqExam>): T {
+  if (node.legacyOnly) return node;
+  const examCounts: ExamCounts = { CSE: 0, CAPF: 0, CDS: 0, NDA: 0 };
+  for (const exam of ids?.values() ?? []) examCounts[exam]++;
+  return { ...node, examCounts, questionCount: ids?.size ?? 0 };
+}
+
+/** Apply only publisher-approved decisions to the final visible leaf IDs of this layout. */
+export function applyThematicPlacementReleases(
+  inventory: PreparationInventory,
+  questions: ReadonlyMap<string, PyqQuestion>,
+  pdfVersion?: string,
+  releaseInput: readonly ThematicPlacementRelease[] = releases,
+): PreparationInventory {
+  if (releaseInput !== releases) validateReleases(releaseInput);
+  const batches = releaseInput.flatMap(release => {
+    const placements = release.placements.filter(row => row.target === inventory.preparationExam);
+    return placements.length ? [{ revision: release.revision, placements }] : [];
+  });
+  if (!batches.length) return inventory;
+
+  const nodesById = new Map(inventory.nodes.map(node => [node.id, node]));
+  const views = new Map(inventory.preparationViews.map(view => [view.id, new Set(view.subjectIds)]));
+  const currentLeaves = new Map<string, Set<string>>();
+  const history = new Map<string, LeafMembership>();
+  const published = new Map<string, Map<string, ReviewedThematicLeaf[]>>();
+  const affected = new Set(batches.flatMap(batch => batch.placements.map(row => row.questionId)));
+  for (const node of inventory.nodes) {
+    if (node.legacyOnly || node.kind !== 'subtopic' || !node.questionIdsByExam) continue;
+    for (const ids of Object.values(node.questionIdsByExam)) for (const id of ids) {
+      if (!affected.has(id)) continue;
+      const leaves = currentLeaves.get(id) ?? new Set<string>();
+      leaves.add(node.id);
+      currentLeaves.set(id, leaves);
+    }
+  }
+
+  for (const { placements } of batches) for (const row of placements) {
+    const question = questions.get(row.questionId);
+    if (!question || !questionReview(question.id) || !questionEligible(question.id) ||
+        question.sourceTextHash !== row.expectedSourceTextHash ||
+        createHash('sha256').update(JSON.stringify(question.options)).digest('hex') !== row.expectedOptionsHash ||
+        inventory.questionYearsById[question.id] !== question.year) {
+      throw new Error('Question evidence changed or is ineligible for thematic release: ' + row.questionId);
+    }
+    const { primaryLeafId, additionalLeafIds, previousLeafIds } = pdfVersion ? row : row.legacy ?? row;
+    const view = views.get(row.viewId);
+    if (!view || !Array.isArray(additionalLeafIds) || additionalLeafIds.length > 1) {
+      throw new Error('Invalid thematic leaf selection: ' + row.questionId + ' in ' + row.viewId);
+    }
+    const newLeaves = primaryLeafId === null ? [] : [primaryLeafId, ...additionalLeafIds];
+    const before = currentLeaves.get(row.questionId) ?? new Set<string>();
+    const priorLeaves = [...before].filter(id => view.has(nodesById.get(id)!.subjectId));
+    if ((primaryLeafId === null && (additionalLeafIds.length > 0 || !Array.isArray(previousLeafIds))) ||
+        new Set(newLeaves).size !== newLeaves.length ||
+        newLeaves.some(id => {
+          const leaf = nodesById.get(id);
+          return typeof id !== 'string' || leaf?.kind !== 'subtopic' || leaf.legacyOnly ||
+            !leaf.questionIdsByExam || !view.has(leaf.subjectId);
+        })) {
+      throw new Error('Invalid thematic leaf selection: ' + row.questionId + ' in ' + row.viewId);
+    }
+    if (previousLeafIds !== undefined ? !Array.isArray(previousLeafIds) || keysFor(priorLeaves) !== keysFor(previousLeafIds)
+      : priorLeaves.some(id => !newLeaves.includes(id))) {
+      throw new Error('Previous thematic placements changed: ' + row.questionId + ' in ' + row.viewId);
+    }
+
+    for (const id of priorLeaves.filter(id => !newLeaves.includes(id))) {
+      const leaf = nodesById.get(id)!;
+      const members = leaf.questionIdsByExam!;
+      if (!members[question.exam].includes(question.id)) {
+        throw new Error('Previous thematic placement has a different examination source: ' + question.id);
+      }
+      nodesById.set(id, { ...leaf, questionIdsByExam: { ...members, [question.exam]: members[question.exam].filter(member => member !== question.id) } });
+      const retained = history.get(id) ?? memberArrays();
+      if (!retained[question.exam].includes(question.id)) retained[question.exam].push(question.id);
+      history.set(id, retained);
+      before.delete(id);
+    }
+    for (const id of newLeaves) {
+      const leaf = nodesById.get(id)!;
+      const members = leaf.questionIdsByExam!;
+      if (PYQ_EXAMS.some(exam => exam !== question.exam && members[exam].includes(question.id))) {
+        throw new Error('Thematic placement has a different examination source: ' + question.id);
+      }
+      if (!members[question.exam].includes(question.id)) {
+        nodesById.set(id, { ...leaf, questionIdsByExam: { ...members, [question.exam]: [...members[question.exam], question.id] } });
+      }
+      before.add(id);
+    }
+    currentLeaves.set(row.questionId, before);
+    const byView = published.get(row.questionId) ?? new Map<string, ReviewedThematicLeaf[]>();
+    byView.set(row.viewId, newLeaves.map((leafId, index) => ({ viewId: row.viewId, leafId, role: index === 0 ? 'primary' : 'additional' })));
+    published.set(row.questionId, byView);
+  }
+
+  // Retain removed memberships only for frozen drafts. Normal browsing and counts ignore these leaves.
+  for (const [id, membership] of history) {
+    const leaf = nodesById.get(id)!;
+    const historyId = 'thematic-history:' + id;
+    const examCounts = { CSE: membership.CSE.length, CAPF: membership.CAPF.length, CDS: membership.CDS.length, NDA: membership.NDA.length };
+    nodesById.set(historyId, { ...leaf, id: historyId, questionIdsByExam: membership,
+      examCounts, questionCount: Object.values(examCounts).reduce((sum, count) => sum + count, 0), legacyOnly: true });
+  }
+
+  const counts = new Map<string, Map<string, PyqExam>>();
+  const activeIds = new Set<string>();
+  for (const leaf of nodesById.values()) {
+    if (leaf.kind !== 'subtopic' || leaf.legacyOnly || !leaf.questionIdsByExam) continue;
+    for (const exam of PYQ_EXAMS) for (const id of leaf.questionIdsByExam[exam]) {
+      activeIds.add(id);
+      for (let scopeId: string | undefined = leaf.id; scopeId; scopeId = nodesById.get(scopeId)?.parentId) {
+        const ids = counts.get(scopeId) ?? new Map<string, PyqExam>();
+        ids.set(id, exam);
+        counts.set(scopeId, ids);
+      }
+    }
+  }
+  const subjects = inventory.subjects.map(subject => withCounts(subject, counts.get(subject.id)));
+  const nodes = [...nodesById.values()].map(node => withCounts(node, counts.get(node.id)));
+  const revision = 'thematic-' + createHash('sha256').update(JSON.stringify(batches)).digest('hex').slice(0, 20);
+  const version = inventory.taxonomyVersion!;
+  const taxonomyVersion = pdfVersion
+    ? version.slice(0, -(pdfVersion.length + 1)) + ':' + revision + ':' + pdfVersion
+    : version + ':' + revision;
+  const projected = { ...inventory, taxonomyVersion, subjects, nodes, totalCount: activeIds.size, mappedCount: activeIds.size,
+    links: nodes.map(node => ({ source: node.parentId!, target: node.id, subjectId: node.subjectId,
+      questionCount: node.questionCount, examCounts: node.examCounts })) };
+  baselineByRelease.set(projected, inventory);
+  reviewedLeaves.set(projected, published);
+  return projected;
+}

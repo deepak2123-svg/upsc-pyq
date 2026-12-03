@@ -1,5 +1,6 @@
 import {combinedQuestions} from './combined-question-bank';
 import {getPreparationInventory,preparationPathResolver} from './preparation-catalog';
+import {beforeThematicPlacementReleases} from './thematic-placement-releases';
 import {PREPARATION_EXAMS,type PreparationExam} from './preparation-exams';
 import {questionEligible} from './question-review';
 import {getQuestionPath,type PyqQuestion} from './pyq-catalog';
@@ -12,7 +13,7 @@ type ThematicPlacement={paper:string;branch:string;component:string;subcomponent
 function thematicPlacements(){
  const placements=new Map<string,ThematicPlacement>();
  for(const exam of PREPARATION_EXAMS){
-  const inventory=getPreparationInventory(exam),nodes=new Map(inventory.nodes.map(node=>[node.id,node]));
+  const inventory=beforeThematicPlacementReleases(getPreparationInventory(exam)),nodes=new Map(inventory.nodes.map(node=>[node.id,node]));
   const resolve=preparationPathResolver(inventory);
   const csePaths=exam==='CSE' ? new Map(combinedQuestions.filter(question=>question.exam==='CSE')
    .map(question=>[question.id,resolve(question as PyqQuestion)])) : undefined;

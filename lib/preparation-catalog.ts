@@ -51,9 +51,10 @@ import officialNda2017IIPlacements from '../content/nda-2017-ii-preparation-plac
 import {organiseNdaScience} from './nda-science-syllabus';
 import {migrateNdaMathematicsSubtopicId} from './nda-mathematics-taxonomy.ts';
 import { geomorphicDefenceTransfers, geomorphicReviewPlacements } from './geomorphic-review-placements.ts';
-import {packExplorerInventory} from './preparation-explorer-inventory.ts';
+import {packExplorerInventory, type CompactExplorerInventory} from './preparation-explorer-inventory.ts';
 import {customPracticeViews} from './custom-practice';
 import {PDF_GS_VERSION, pdfGsSubjectIds, projectPdfGs, reviewedPdfPrimaryLeaf} from './prelims-pdf-projection.ts';
+import {applyThematicPlacementReleases, beforeThematicPlacementReleases, reviewedThematicLeaves} from './thematic-placement-releases';
 
 export type PreparationInventory = SubjectPracticeInventory & { preparationExam: PreparationExam; preparationViews: PreparationView[] };
 const exams: PyqExam[] = ['CSE', 'CAPF', 'CDS', 'NDA'];
@@ -74,8 +75,10 @@ for (const placement of geomorphicReviewPlacements.values()) {
  */
 // Only static, reviewed build inputs enter this bounded cache: no request/user data.
 // A new deployment/module instance naturally invalidates all three entries.
+const baselineInventoryCache = new Map<PreparationExam, PreparationInventory>();
 const legacyInventoryCache = new Map<PreparationExam, PreparationInventory>();
 const inventoryCache = new Map<PreparationExam, PreparationInventory>();
+const questionsById = new Map(historicalPyqQuestions.map(question => [question.id, question]));
 let pdfSourceIds: Map<PreparationExam, Set<string>>|undefined;
 function freezeInventory<T>(value:T):T {
   if(value && typeof value==='object' && !Object.isFrozen(value)) {
@@ -84,11 +87,19 @@ function freezeInventory<T>(value:T):T {
   }
   return value;
 }
+function getPreparationBaseline(target: PreparationExam): PreparationInventory {
+  const cached = baselineInventoryCache.get(target);
+  if (cached) return cached;
+  const inventory = freezeInventory(buildPreparationInventory(target));
+  baselineInventoryCache.set(target, inventory);
+  return inventory;
+}
+
 export function getLegacyPreparationInventory(target: PreparationExam): PreparationInventory {
   const cached = legacyInventoryCache.get(target);
   if (cached) return cached;
-  const inventory = freezeInventory(buildPreparationInventory(target));
-  legacyInventoryCache.set(target,inventory);
+  const inventory = freezeInventory(applyThematicPlacementReleases(getPreparationBaseline(target), questionsById));
+  legacyInventoryCache.set(target, inventory);
   return inventory;
 }
 
@@ -99,13 +110,14 @@ export function getPreparationInventory(target: PreparationExam): PreparationInv
   const cached = inventoryCache.get(target);
   if (cached) return cached;
   pdfSourceIds ??= new Map((['CSE','CDS','NDA'] as const).map(source=>{
-    const inventory = getLegacyPreparationInventory(source);
+    const inventory = getPreparationBaseline(source);
     const subjects = pdfGsSubjectIds(inventory);
     const ids = inventory.nodes.filter(node=>node.kind==='subtopic' && subjects.has(node.subjectId))
       .flatMap(node=>node.questionIdsByExam?.[source] ?? []);
     return [source,new Set(ids)];
   }));
-  const inventory = freezeInventory(projectPdfGs(getLegacyPreparationInventory(target),pdfSourceIds,approved,new Map(historicalPyqQuestions.map(question=>[question.id,question]))));
+  const projected = projectPdfGs(getPreparationBaseline(target), pdfSourceIds, approved, questionsById);
+  const inventory = freezeInventory(applyThematicPlacementReleases(projected, questionsById, PDF_GS_VERSION));
   inventoryCache.set(target,inventory);
   return inventory;
 }
@@ -116,7 +128,7 @@ export function getPreparationExplorerInventory(target:PreparationExam) {
   return packExplorerInventory(inventory);
 }
 
-const paperExplorerInventories = new WeakMap<PreparationInventory, Map<string, ReturnType<typeof getPreparationExplorerInventory>>>();
+const paperExplorerInventories = new WeakMap<PreparationInventory, Map<string, CompactExplorerInventory | PreparationInventory>>();
 
 /** The workbench needs exact membership and years for the selected paper only. */
 export function getPreparationPaperExplorerInventory(target: PreparationExam, viewId: string) {
@@ -135,8 +147,11 @@ export function getPreparationPaperExplorerInventory(target: PreparationExam, vi
   const questionYearsById = Object.fromEntries([...questionIds]
     .map(id => [id, inventory.questionYearsById[id]] as const)
     .filter(([, year]) => Number.isInteger(year)));
+  const currentNodes = nodes.filter(node => !node.id.startsWith('thematic-history:'));
+  const totalCount = currentNodes.length === nodes.length ? questionIds.size
+    : preparationQuestionIds({ ...inventory, nodes: currentNodes }).size;
   const scoped = {
-    ...inventory, subjects, nodes, links: [], questionYearsById, totalCount: questionIds.size, mappedCount: questionIds.size,
+    ...inventory, subjects, nodes, links: [], questionYearsById, totalCount, mappedCount: totalCount,
   };
   const compact = scoped.taxonomyVersion?.endsWith(':'+PDF_GS_VERSION) ? packExplorerInventory(scoped) : scoped;
   if (cached) cached.set(viewId, compact);
@@ -199,10 +214,9 @@ function buildPreparationInventory(target: PreparationExam): PreparationInventor
   }
   // English, maths and CSAT use explicitly reviewed concept placements.
   // A historic global "outside GS" decision is not silently removed or promoted.
-  const questions = new Map(historicalPyqQuestions.map(q => [q.id, q]));
 for (const row of [...cse2026CsatPlacements,...cse2025CsatPlacements,...cse2024CsatPlacements,...cse2023CsatPlacements,...cse2022CsatPlacements,...cse2013CsatPlacements,...cse2014CsatPlacements,...cse2015CsatPlacements,...cse2016CsatPlacements,...cse2017CsatPlacements,...cse2018CsatPlacements,...cse2019CsatPlacements,...cse2020CsatPlacements,...cse2021CsatPlacements,...officialNda2023IIMathematicsPlacements,...officialNda2024IIMathematicsPlacements,...officialNda2025IIMathematicsPlacements,...officialNda2025IMathematicsPlacements,...applicability.approvedPlacements,...officialNdaPlacements,...officialNdaIIPlacements,...officialNdaIMathematicsPlacements,...officialNdaIIMathematicsPlacements,...officialNda2025IIPlacements,...officialNda2025IPlacements,...reviewedNda2024IIPlacements,...officialNda2024IPlacements,...officialNda2023IIPlacements,...officialNda2023IPlacements,...officialNda2022IIPlacements,...officialNda2022IPlacements,...officialNda2021IIPlacements,...officialNda2021IPlacements,...officialNda2020CombinedPlacements,...officialNda2019IIPlacements,...officialNda2019IPlacements,...officialNda2018IIPlacements,...officialNda2018IPlacements,...officialNda2017IIPlacements,...officialNda2017IPlacements,...officialNda2016IPlacements,...officialNda2016IIPlacements,...officialNda2015IIPlacements,...officialNda2015IPlacements,...officialNda2014IPlacements,...officialNda2014IIPlacements] as ReviewedPlacement[]) {
     if (row.target !== target || row.status !== 'approved' || !row.rationale.trim()) continue;
-    const question = questions.get(row.questionId);
+    const question = questionsById.get(row.questionId);
     const placementId=row.questionId.includes('-maths-')?migrateNdaMathematicsSubtopicId(row.subtopicId,question):row.subtopicId;
     const leaf = nodes.find(n => n.kind === 'subtopic' && n.id === placementId);
     if (!question || !leaf || !questionReview(question.id) || !questionEligible(question.id)) throw new Error(`Invalid approved preparation placement: ${row.questionId}`);
@@ -211,7 +225,7 @@ for (const row of [...cse2026CsatPlacements,...cse2025CsatPlacements,...cse2024C
   }
   if (target === 'NDA' || target === 'CDS') {
     for (const row of geomorphicDefenceTransfers) {
-      const question = questions.get(row.questionId);
+      const question = questionsById.get(row.questionId);
       const leaf = nodes.find((node) => node.kind === 'subtopic' && node.id === row.subtopicId);
       if (!question || !leaf?.questionIdsByExam || !questionEligible(question.id)) {
         throw new Error('Invalid geomorphology defence placement: ' + row.questionId);
@@ -247,19 +261,21 @@ export function preparationQuestionIds(inventory: SubjectPracticeInventory) {
   return new Set(inventory.nodes.filter(n => n.kind === 'subtopic').flatMap(n => exams.flatMap(exam => n.questionIdsByExam?.[exam] || [])));
 }
 
-const preparationPathResolvers = new WeakMap<PreparationInventory,(question:PyqQuestion)=>ReturnType<typeof getQuestionPath>>();
+type PreparationPathScope = { viewId?: string; scopeIds?: readonly string[] };
+type PreparationPathResolver = (question: PyqQuestion, scope?: PreparationPathScope) => ReturnType<typeof getQuestionPath>;
+const preparationPathResolvers = new WeakMap<PreparationInventory, PreparationPathResolver>();
 
 /** New snapshots use the selected preparation syllabus while saved attempts
  * retain their frozen labels. Each immutable inventory shares its path index.
  */
-export function preparationPathResolver(inventory?:PreparationInventory){
+export function preparationPathResolver(inventory?: PreparationInventory): PreparationPathResolver {
   if (!inventory) return getQuestionPath;
   const cached = preparationPathResolvers.get(inventory);
   if (cached) return cached;
   const nodes = new Map(inventory.nodes.map(node=>[node.id,node]));
   const subjects = new Map(inventory.subjects.map(subject=>[subject.id,subject]));
   const pdfLeaves = new Map<string,PracticeInventoryNode[]>();
-  for (const node of nodes.values()) {
+  for (const node of beforeThematicPlacementReleases(inventory).nodes) {
     if (!node.id.startsWith('pdf-gs:') || !node.questionIdsByExam) continue;
     for (const id of Object.values(node.questionIdsByExam).flat()) {
       const list = pdfLeaves.get(id) ?? [];
@@ -267,32 +283,50 @@ export function preparationPathResolver(inventory?:PreparationInventory){
       pdfLeaves.set(id,list);
     }
   }
-  const resolvePath = (question:PyqQuestion)=>{
+  function ancestryFor(leaf: PracticeInventoryNode) {
+    const ancestry = [leaf];
+    for (let parent = nodes.get(leaf.parentId ?? ''); parent; parent = nodes.get(parent.parentId ?? '')) ancestry.unshift(parent);
+    return ancestry;
+  }
+
+  function leafPath(leaf: PracticeInventoryNode, taxonomyId?: string) {
+    const ancestry = ancestryFor(leaf);
+    const topic = (leaf.id.startsWith('pdf-gs:')
+      ? ancestry.find(node => /^pdf-gs:[^/]+\/[^/]+\/\d{2}$/.test(node.id))
+      : ancestry.find(node => node.kind === 'topic')) ?? ancestry[0];
+    const group = ancestry[0];
+    return {
+      taxonomyId,
+      headOrder: group.order,
+      topicOrder: topic.order,
+      subtopicOrder: leaf.order,
+      subject: subjects.get(leaf.subjectId)!.label,
+      subjectId: leaf.subjectId,
+      head: group.id === topic.id ? '' : group.label,
+      headId: group.id,
+      topic: topic.label,
+      topicId: topic.id,
+      subtopic: leaf.label,
+      subtopicId: leaf.id,
+    };
+  }
+
+  const resolvePath: PreparationPathResolver = (question, scope) => {
     const path = getQuestionPath(question);
-    const placements = pdfLeaves.get(question.id);
-    const reviewedPrimary = inventory.preparationExam==='CSE' ? reviewedPdfPrimaryLeaf(question.id) : undefined;
-    const pdfLeaf = placements?.find(node=>node.id===reviewedPrimary)
-      ?? placements?.find(node=>node.id.endsWith('/'+path?.subtopicId)) ?? placements?.[0];
-    if (pdfLeaf) {
-      const ancestry = [pdfLeaf];
-      for (let parent = nodes.get(pdfLeaf.parentId ?? ''); parent; parent = nodes.get(parent.parentId ?? '')) ancestry.unshift(parent);
-      const topic = ancestry.find(node=>/^pdf-gs:[^/]+\/[^/]+\/\d{2}$/.test(node.id)) ?? ancestry[0];
-      const group = ancestry[0];
-      return {
-        taxonomyId:path?.taxonomyId,
-        headOrder:group.order,
-        topicOrder:topic.order,
-        subtopicOrder:pdfLeaf.order,
-        subject:subjects.get(pdfLeaf.subjectId)!.label,
-        subjectId:pdfLeaf.subjectId,
-        head:group.id===topic.id?'':group.label,
-        headId:group.id,
-        topic:topic.label,
-        topicId:topic.id,
-        subtopic:pdfLeaf.label,
-        subtopicId:pdfLeaf.id,
-      };
+    if (scope?.viewId || scope?.scopeIds?.length) {
+      const approved = reviewedThematicLeaves(inventory, question.id).find(row => {
+        if (scope.viewId && row.viewId !== scope.viewId) return false;
+        const leaf = nodes.get(row.leafId)!;
+        return !scope.scopeIds?.length || scope.scopeIds.includes(leaf.subjectId)
+          || ancestryFor(leaf).some(node => scope.scopeIds!.includes(node.id));
+      });
+      if (approved) return leafPath(nodes.get(approved.leafId)!);
     }
+    const placements = pdfLeaves.get(question.id);
+    const reviewedPrimary = inventory.preparationExam === 'CSE' ? reviewedPdfPrimaryLeaf(question.id) : undefined;
+    const pdfLeaf = placements?.find(node => node.id === reviewedPrimary)
+      ?? placements?.find(node => node.id.endsWith('/' + path?.subtopicId)) ?? placements?.[0];
+    if (pdfLeaf) return leafPath(pdfLeaf, path?.taxonomyId);
     if (inventory.preparationExam!=='NDA' || path?.subjectId!=='subject:science') return path;
     const leaf = nodes.get(path.subtopicId), chapter = leaf ? nodes.get(leaf.parentId ?? '') : undefined;
     const head = chapter ? nodes.get(chapter.parentId ?? '') : undefined;
@@ -300,6 +334,15 @@ export function preparationPathResolver(inventory?:PreparationInventory){
   };
   preparationPathResolvers.set(inventory,resolvePath);
   return resolvePath;
+}
+
+export function getReviewedThematicLinks(inventory: PreparationInventory, question: PyqQuestion) {
+  const leaves = reviewedThematicLeaves(inventory, question.id);
+  if (!leaves.length) return [];
+  const resolve = preparationPathResolver(inventory);
+  return leaves.map(({ viewId, leafId, role }) => ({
+    viewId, role, path: resolve(question, { viewId, scopeIds: [leafId] })!,
+  }));
 }
 
 export function getPreparationQuestions(inventory: SubjectPracticeInventory) {

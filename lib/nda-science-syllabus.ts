@@ -73,14 +73,14 @@ export function organiseNdaScience(nodes:PracticeInventoryNode[]):PracticeInvent
   const old=leaves.filter(n=>nodes.find(p=>p.id===n.parentId)?.parentId===head.id),used=new Set<string>();
   ndaScienceChapters[head.label].forEach(([label,existing,empty],i)=>{
    const id=`topic:science:${slug(head.label)}:${slug(label)}`;
-   const base={subjectId:head.subjectId,examCounts:{CSE:0,CAPF:0,CDS:0,NDA:0},questionCount:0};
-   result.push({...base,id,parentId:head.id,label,kind:'topic',order:i+1});
+   const base=()=>({subjectId:head.subjectId,examCounts:{CSE:0,CAPF:0,CDS:0,NDA:0},questionCount:0});
+   result.push({...base(),id,parentId:head.id,label,kind:'topic',order:i+1});
    existing.forEach((name,j)=>{
     const leaf=old.find(n=>n.label===name);
     if(!leaf||used.has(leaf.id))throw new Error(`Unresolved NDA Science concept: ${head.label}/${name}`);
     used.add(leaf.id);result.push({...leaf,parentId:id,order:j+1});
    });
-   empty.forEach((name,j)=>result.push({...base,id:`${id.replace(/^topic:/,'subtopic:')}:${slug(name)}`,parentId:id,label:name,kind:'subtopic',order:existing.length+j+1,questionIdsByExam:{CSE:[],CAPF:[],CDS:[],NDA:[]}}));
+   empty.forEach((name,j)=>result.push({...base(),id:`${id.replace(/^topic:/,'subtopic:')}:${slug(name)}`,parentId:id,label:name,kind:'subtopic',order:existing.length+j+1,questionIdsByExam:{CSE:[],CAPF:[],CDS:[],NDA:[]}}));
   });
   if(used.size!==old.length)throw new Error(`Unplaced NDA Science concept under ${head.label}`);
  }
