@@ -34,6 +34,19 @@ function rankByYear(rows: RankRow[], years: number[], terms: string[], component
   return series;
 }
 
+function EndpointLabel({ label, side, x, y, width, height }: {
+  label: string;
+  side: 'start' | 'end';
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}) {
+  return <foreignObject className="trends-rank-label" data-side={side} x={x} y={y - height / 2} width={width} height={height}>
+    <div><span>{label}</span></div>
+  </foreignObject>;
+}
+
 export function TrendsRankChart({ rows, years, terms, components, abbreviate, ready }: {
   rows: RankRow[];
   years: number[];
@@ -44,6 +57,7 @@ export function TrendsRankChart({ rows, years, terms, components, abbreviate, re
 }) {
   const [highlighted, setHighlighted] = useState<string | null>(null);
   const [viewportWidth, setViewportWidth] = useState(0);
+  const [labelHeight, setLabelHeight] = useState(0);
   const scroller = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const noteId = useId();
@@ -61,22 +75,35 @@ export function TrendsRankChart({ rows, years, terms, components, abbreviate, re
     return () => observer.disconnect();
   }, []);
 
-  const endpointLabel = (label: string) => label.length > 21 ? `${label.slice(0, 20)}…` : label;
-  const labelWidth = Math.max(102, ...series.map(line => endpointLabel(line.label).length * 7.6));
-  const left = 68 + labelWidth;
+  const compact = viewportWidth > 0 && viewportWidth < 580;
+  const maxLabelWidth = compact ? (viewportWidth < 340 ? 110 : 144) : 176;
+  const labelWidth = Math.min(maxLabelWidth, Math.max(112, ...series.map(line => line.label.length * 7.6)));
+  const labelStart = 56;
+  const labelGap = 27;
+  const left = labelStart + labelWidth + labelGap;
   const right = 100 + labelWidth;
   const intervals = Math.max(1, timeline.length - 1);
   const width = Math.max(viewportWidth, left + right + (timeline.length - 1) * 79);
   const end = width - right;
   const step = (end - left) / intervals;
-  const compact = viewportWidth > 0 && viewportWidth < 580;
-  const rowHeight = compact ? 45 : 55;
-  const firstRowY = compact ? 65 : 76;
+  const rowHeight = Math.max(compact ? 45 : 55, labelHeight + 12);
+  const firstRowY = Math.max(compact ? 65 : 76, 37 + rowHeight / 2);
   const x = (index: number) => left + index * step;
   const y = (rank: number) => firstRowY + (rank - 1) * rowHeight;
-  const height = y(series.length) + (compact ? 29 : 36);
+  const height = y(series.length) + rowHeight / 2 + 8;
   const firstYear = timeline[0];
   const multipleYears = timeline.length > 1;
+
+  useEffect(() => {
+    const labels = scroller.current?.querySelectorAll('.trends-rank-label[data-side="start"] span');
+    if (!labels?.length) return;
+    // Both ends use the same column width. Space rows using the actual wrapped text height.
+    const update = () => setLabelHeight(Math.ceil(Math.max(...Array.from(labels, label => label.getBoundingClientRect().height))));
+    const observer = new ResizeObserver(update);
+    labels.forEach(label => observer.observe(label));
+    update();
+    return () => observer.disconnect();
+  }, [series]);
 
   return <section className="trends-rank-card" aria-label="Ranking visualisation">
     <div className="trends-rank-legend" role="group" aria-label="Highlight a component">
@@ -113,7 +140,7 @@ export function TrendsRankChart({ rows, years, terms, components, abbreviate, re
           const first = line.points[0], last = line.points[line.points.length - 1];
           const change = first.rank - last.rank;
           return <g key={line.name} className="trends-rank-series" data-muted={active && active !== line.name || undefined}>
-            <text className="trends-rank-label" x={left - 27} y={y(first.rank)} textAnchor="end" dominantBaseline="central">{endpointLabel(line.label)}</text>
+            <EndpointLabel label={line.label} side="start" x={labelStart} y={y(first.rank)} width={labelWidth} height={rowHeight}/>
             {line.points.map(({ year, count, rank }, index) => <g key={year}
               data-year={year} data-count={count} data-rank={rank} data-component={line.name}>
               <title>{`${line.name} · ${year} · ${format.format(count)} questions · rank ${rank}`}</title>
@@ -121,7 +148,7 @@ export function TrendsRankChart({ rows, years, terms, components, abbreviate, re
               <text className="trends-rank-count" x={x(index)} y={y(rank)} textAnchor="middle" dominantBaseline="central">{format.format(count)}</text>
             </g>)}
             {multipleYears && <>
-              <text className="trends-rank-label" x={end + 27} y={y(last.rank)} dominantBaseline="central">{endpointLabel(line.label)}</text>
+              <EndpointLabel label={line.label} side="end" x={end + labelGap} y={y(last.rank)} width={labelWidth} height={rowHeight}/>
               <text className="trends-rank-change" data-direction={Math.sign(change)} x={width - 50} y={y(last.rank)} textAnchor="middle" dominantBaseline="central">
                 {change === 0 ? '—' : `${change > 0 ? '↑' : '↓'} ${Math.abs(change)}`}
               </text>

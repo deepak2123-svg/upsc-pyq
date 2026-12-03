@@ -109,7 +109,18 @@
 .trends-rank-line { stroke-width: 3; stroke-linecap: round; }
 .trends-rank-series circle { fill: #fff; stroke-width: 2.7; }
 .trends-rank-count { fill: #18263b; font-size: 13px; font-weight: 750; }
-.trends-rank-label { fill: #25344b; font-size: 14px; font-weight: 650; }
+.trends-rank-label > div {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  color: #25344b;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.trends-rank-label[data-side="start"] > div { text-align: right; }
+.trends-rank-label span { width: 100%; }
 .trends-rank-change { fill: #54647a; font-size: 13px; font-weight: 700; }
 .trends-rank-change[data-direction="1"] { fill: #146f49; }
 .trends-rank-change[data-direction="-1"] { fill: #b63838; }

@@ -126,4 +126,58 @@ test.describe('trends on a touch phone',()=>{
   await economy.tap();
   await expect(economy).toHaveAttribute('aria-pressed','true');
  });
+
+ test('CSAT chart shows full topic names clear of rank numbers and count circles',async({page})=>{
+  await page.goto('/trends?exam=CSE&view=cse-csat');
+  await expect(page.getByRole('heading',{name:'CSE · GS Paper II / CSAT'})).toBeVisible();
+  const chart=page.getByRole('img',{name:'Component ranks by year'});
+  const names=[
+   'Basic Numeracy',
+   'Comprehension and Communication',
+   'Data Interpretation',
+   'Decision Making and Problem Solving',
+   'General Mental Ability',
+   'Logical Reasoning and Analytical Ability',
+  ];
+  await expect(page.getByRole('button',{name:'Comprehension and Communication',exact:true})).toBeEnabled();
+  await page.evaluate(()=>document.fonts.ready);
+  const topics=await chart.evaluate(svg=>{
+   const rankNumbers=[...svg.querySelectorAll('.trends-rank-axis > g > text')];
+   const fitsLabel=(label:Element)=>{
+    const slot=label.getBoundingClientRect();
+    const text=document.createRange();
+    text.selectNodeContents(label.querySelector('span')??label);
+    const bounds=text.getBoundingClientRect();
+    return bounds.width>0&&bounds.left>=slot.left-1&&bounds.right<=slot.right+1&&bounds.top>=slot.top-1&&bounds.bottom<=slot.bottom+1;
+   };
+   return [...svg.querySelectorAll('.trends-rank-series')].map(series=>{
+    const [left,right]=series.querySelectorAll('.trends-rank-label');
+    const points=series.querySelectorAll('[data-year][data-rank]');
+    const first=points[0],last=points[points.length-1];
+    const rank=rankNumbers[Number(first.getAttribute('data-rank'))-1].getBoundingClientRect();
+    const leftLabel=left.getBoundingClientRect(),rightLabel=right.getBoundingClientRect();
+    const firstCount=first.querySelector('circle')!.getBoundingClientRect();
+    const lastCount=last.querySelector('circle')!.getBoundingClientRect();
+    const change=series.querySelector('.trends-rank-change')!.getBoundingClientRect();
+    return {
+     leftName:left.textContent?.trim(),rightName:right.textContent?.trim(),
+     leftFits:fitsLabel(left),rightFits:fitsLabel(right),
+     rankGap:leftLabel.left-rank.right,
+     firstCountGap:firstCount.left-leftLabel.right,
+     lastCountGap:rightLabel.left-lastCount.right,
+     changeGap:change.left-rightLabel.right,
+    };
+   });
+  });
+  expect(topics.map(topic=>topic.leftName).sort()).toEqual(names);
+  expect(topics.map(topic=>topic.rightName).sort()).toEqual(names);
+  for(const topic of topics){
+   expect(topic.leftFits,topic.leftName+' fits in first label').toBe(true);
+   expect(topic.rightFits,topic.rightName+' fits in last label').toBe(true);
+   expect(topic.rankGap,topic.leftName+' and rank number').toBeGreaterThan(4);
+   expect(topic.firstCountGap,topic.leftName+' and first count circle').toBeGreaterThan(4);
+   expect(topic.lastCountGap,topic.rightName+' and last count circle').toBeGreaterThan(4);
+   expect(topic.changeGap,topic.rightName+' and rank change').toBeGreaterThan(4);
+  }
+ });
 });
