@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 const navigationLinks = [
-  { href: "/trends", label: "Trends" },
+  { href: "/trends", label: "Trends", prefetch: false },
   { href: "/papers", label: "Practice Official Papers" },
   { href: "/attempts", label: "Attempts" },
   { href: "/bookmarks", label: "Bookmarks" },
@@ -14,7 +14,7 @@ export function SiteHeader({ searchQuery = "", designTestUrl = "/design-test" }:
   return (
     <header className="pyq-header">
       <div className="pyq-header-inner">
-        <Link className="pyq-brand" href="/" aria-label="UPSC.PYQ.Practise home">
+        <Link className="pyq-brand" href="/" prefetch={false} aria-label="UPSC.PYQ.Practise home">
           <span className="pyq-brand-mark" aria-hidden="true">PYQ</span>
           <span>UPSC.PYQ.Practise</span>
         </Link>
@@ -28,12 +28,12 @@ export function SiteHeader({ searchQuery = "", designTestUrl = "/design-test" }:
             <span className="pyq-design-short">Design test</span>
           </Link>
           <div className="pyq-nav-links">
-            {navigationLinks.map(({ href, label }) => <Link key={href} href={href}>{label}</Link>)}
+            {navigationLinks.map(({ href, label, prefetch }) => <Link key={href} href={href} prefetch={prefetch}>{label}</Link>)}
           </div>
           <details className="pyq-nav-menu">
             <summary>Menu</summary>
             <div className="pyq-nav-panel">
-              {navigationLinks.map(({ href, label }) => <Link key={href} href={href}>{label}</Link>)}
+              {navigationLinks.map(({ href, label, prefetch }) => <Link key={href} href={href} prefetch={prefetch}>{label}</Link>)}
             </div>
           </details>
         </nav>

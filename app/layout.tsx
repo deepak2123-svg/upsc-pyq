@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Inter, Source_Serif_4 } from "next/font/google";
+import { preload } from "react-dom";
+import "./fonts.css";
 import "./globals.css";
 import "./scope-flow-redesign.css";
 import "./practice-builder.css";
@@ -8,17 +9,6 @@ import "./mobile-practice.css";
 import "./scope-syllabus-mobile.css";
 import "katex/dist/katex.min.css";
 import { PwaRegister } from "./pwa-register";
-
-const inter = Inter({
-  variable: "--font-interface",
-  subsets: ["latin"],
-});
-
-const sourceSerif = Source_Serif_4({
-  variable: "--font-reading",
-  subsets: ["latin"],
-  fallback: ["Georgia", "serif"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "https://upscpuraan.vercel.app"),
@@ -55,11 +45,11 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  preload("/fonts/inter-1ab1ad55.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+
   return (
     <html lang="en">
-      <body
-        className={`${inter.variable} ${sourceSerif.variable}`}
-      >
+      <body>
         {children}
         <PwaRegister />
       </body>

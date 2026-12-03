@@ -26,6 +26,6 @@ export default function Cse2026GsPage() {
       <p><a href={paper.source.originalPdfUrl}>Original bilingual question paper</a> · <a href={paper.evidence.asset}>Preserved provisional key</a> · <a href={paper.evidence.url}>UPSC release announcement</a></p>
       <p>Provisional key SHA-256 <code>{paper.evidence.sha256}</code></p>
     </details>
-    <p><Link href="/prepare/CSE">Practise by syllabus topic</Link> · <Link href="/trends?exam=CSE">CSE trends</Link></p>
+    <p><Link href="/prepare/CSE" prefetch={false}>Practise by syllabus topic</Link> · <Link href="/trends?exam=CSE" prefetch={false}>CSE trends</Link></p>
   </main></>;
 }

@@ -225,12 +225,6 @@ export function ArchiveWorkspace({ initialInventory: encodedInventory, initialEx
     prefetchedExams.current.add(exam);
     router.prefetch(`/prepare/${exam}`);
   },[preparationExam,router]);
-  useEffect(()=>{
-    if(!restored||!preparationExam)return;
-    const timers=(["NDA","CDS","CSE"] as PreparationExam[]).filter(exam=>exam!==preparationExam)
-      .map((exam,i)=>window.setTimeout(()=>prefetchExam(exam),1200+i*1200));
-    return()=>timers.forEach(timer=>window.clearTimeout(timer));
-  },[restored,preparationExam,prefetchExam]);
   useEffect(() => {
     if (!syllabusOpen && !testPanelOpen) return;
     const panel = syllabusOpen ? libraryDrawer.current : testDrawer.current;
@@ -579,6 +573,7 @@ export function ArchiveWorkspace({ initialInventory: encodedInventory, initialEx
     activeView,
     pendingExam: switching ? requestedExam : undefined,
     disabled: !restored || loading || exporting || switching,
+    onPrefetchExam: prefetchExam,
     onExam: (exam: PreparationExam) => {
       setRequestedExam(exam);
       startExamTransition(() => router.push(`/prepare/${exam}`));
@@ -591,9 +586,9 @@ export function ArchiveWorkspace({ initialInventory: encodedInventory, initialEx
     : undefined} />
   <main className="pyq-page archive-workspace scope-workspace library-workspace" aria-busy={loading||switching}>
     <div className="library-control-bar">
-      <PreparationSelector {...preparationControls} onPrefetchExam={prefetchExam} />
+      <PreparationSelector {...preparationControls} />
       <LibraryPreparation {...preparationControls} />
-      <header className="scope-library-heading"><div>{initialExam ? <><Link className="back-link" href="/">← All UPSC sources</Link><p className="pyq-kicker">{initialExam}</p></> : null}<h1>{preparationExam ? `${preparationExam} question library` : initialExam ? `${initialExam} question library` : "Question library"}</h1></div></header>
+      <header className="scope-library-heading"><div>{initialExam ? <><Link className="back-link" href="/" prefetch={false}>← All UPSC sources</Link><p className="pyq-kicker">{initialExam}</p></> : null}<h1>{preparationExam ? `${preparationExam} question library` : initialExam ? `${initialExam} question library` : "Question library"}</h1></div></header>
       <section className="library-source-filter" aria-label="Exam sources"><span className="library-source-filter-label">Sources</span><div role="group" aria-label="Included exam sources">{filterExams.map(exam=>{const active=enabledExams.includes(exam),available=sourceFilterCounts[exam];return <button type="button" key={exam} disabled={!restored||loading||available===0} aria-label={`${exam}, ${format(available)} questions, ${active?'included':'excluded'}`} aria-pressed={active} style={{"--exam-color":PYQ_EXAM_COLORS[exam]} as CSSProperties} onClick={()=>toggleSource(exam)}><strong>{exam}</strong><b>{format(available)}</b></button>})}</div></section>
     </div>
     <div className={`scope-library-layout explorer-layout ${selectedIds.length ? "has-selection" : "no-selection"}`}>

@@ -133,7 +133,7 @@ function CapfPastPaperPage({ paper }: { paper: ReviewedCapfPaper }) {
      <p><a href={source.originalPdfUrl}>Original bilingual question paper</a> · <a href={evidence.asset}>Preserved {keyType} key</a> · <a href={evidence.url}>{evidence.archived ? 'Archived key source' : 'Official '+keyType+' key on UPSC'}</a></p>
      <p>Key SHA-256 <code>{evidence.sha256}</code></p>
    </details>
-   <p><Link href="/exams/CAPF">Practise by topic</Link> · <Link href="/trends?exam=CAPF">CAPF trends</Link></p>
+   <p><Link href="/exams/CAPF" prefetch={false}>Practise by topic</Link> · <Link href="/trends?exam=CAPF" prefetch={false}>CAPF trends</Link></p>
  </main></>;
 }
 
@@ -169,6 +169,6 @@ function CsePastPaperPage({paper}:{paper:ReviewedCsePaper}) {
    {evidence.scoringExclusion ? <p><a href={evidence.scoringExclusion.sourceUrl}>Official scoring instructions</a></p> : null}
    <p>Key SHA-256 <code>{evidence.sha256}</code></p>
   </details>
-  <p><Link href={'/prepare/CSE?view='+view}>Practise by syllabus topic</Link> · <Link href={'/trends?exam=CSE&view='+view}>CSE trends</Link></p>
+  <p><Link href={'/prepare/CSE?view='+view} prefetch={false}>Practise by syllabus topic</Link> · <Link href={'/trends?exam=CSE&view='+view} prefetch={false}>CSE trends</Link></p>
  </main></>;
 }

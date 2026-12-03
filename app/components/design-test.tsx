@@ -581,7 +581,7 @@ export function DesignTest({ initialExam, initialView, initialStep, catalogueRev
   }
 
   return <main className="design-test">
-    <Link className="design-back-library" href={"/prepare/" + exam}>← Question library</Link>
+    <Link className="design-back-library" href={"/prepare/" + exam} prefetch={false}>← Question library</Link>
     <h1>Design your own test</h1>
     {step === "Paper" ? <section className="design-exam-screen" aria-labelledby="design-exam-title">
       <h2 id="design-exam-title" ref={heading} tabIndex={-1}>Choose your exam</h2>

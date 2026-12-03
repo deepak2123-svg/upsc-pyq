@@ -89,7 +89,12 @@ export function PreparationSelector({ onCapf, exam, views, activeView, pendingEx
           <div className="preparation-choices" role="group" aria-label="Preparing for">
             {examOptions.map(target => <button type="button" key={target} disabled={disabled}
               aria-label={`UPSC ${target}`} aria-pressed={(pendingExam ?? exam) === target}
-              onPointerEnter={() => target !== 'CAPF' && onPrefetchExam?.(target)} onFocus={() => target !== 'CAPF' && onPrefetchExam?.(target)}
+              onPointerEnter={event => {
+                if (target !== 'CAPF' && event.pointerType !== 'touch') onPrefetchExam?.(target);
+              }}
+              onFocus={event => {
+                if (target !== 'CAPF' && event.currentTarget.matches(':focus-visible')) onPrefetchExam?.(target);
+              }}
               onClick={() => {
                 if (target === exam && activeView) changeExpanded(false);
                 else if (target === 'CAPF') onCapf?.();

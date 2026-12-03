@@ -43,6 +43,6 @@ export default function Cse2026CsatPage() {
         <Link href={syllabusPath+'&scope=head:csat:'+slug}>{label}</Link>
       </li>)}</ul>
     </details>
-    <p><Link href="/trends?exam=CSE&view=cse-csat">CSAT trends</Link> · <Link href="/papers/cse-2026-gs-i">2026 GS Paper I</Link></p>
+    <p><Link href="/trends?exam=CSE&view=cse-csat" prefetch={false}>CSAT trends</Link> · <Link href="/papers/cse-2026-gs-i">2026 GS Paper I</Link></p>
   </main></>;
 }

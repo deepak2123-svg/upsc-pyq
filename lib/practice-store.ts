@@ -1,8 +1,7 @@
 "use client";
 
 import { openDB, type DBSchema } from "idb";
-import type { Bookmark, LocalAttempt, PracticeSnapshot } from "./practice-types";
-import { practiceDurationMinutes, safePracticeReturnPath } from "./practice-session";
+import { practiceDurationMinutes, safePracticeReturnPath, type Bookmark, type LocalAttempt, type PracticeSnapshot } from "./practice-types";
 
 interface PracticeDb extends DBSchema {
   attempts: { key: string; value: LocalAttempt; indexes: { "by-updated": string } };

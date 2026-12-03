@@ -8,12 +8,13 @@ type Props = {
   views?: PreparationView[];
   activeView?: PreparationView;
   pendingExam?: PreparationExam;
+  onPrefetchExam?: (exam: PreparationExam) => void;
   disabled: boolean;
   onExam: (exam: PreparationExam) => void;
   onView: (view: PreparationView) => void;
 };
 
-export function LibraryPreparation({ exam, views, activeView, pendingExam, disabled, onExam, onView }: Props) {
+export function LibraryPreparation({ exam, views, activeView, pendingExam, onPrefetchExam, disabled, onExam, onView }: Props) {
   const papers = exam === "NDA"
     ? views?.toSorted((a, b) => Number(b.paper === "GAT") - Number(a.paper === "GAT"))
     : views;
@@ -22,6 +23,12 @@ export function LibraryPreparation({ exam, views, activeView, pendingExam, disab
     <div className="library-preparation-exams" role="group" aria-label="Preparation exam">
       {PREPARATION_EXAMS.map(target => <button type="button" key={target}
         aria-label={`UPSC ${target}`} aria-pressed={(pendingExam ?? exam) === target} disabled={disabled}
+        onPointerEnter={event => {
+          if (event.pointerType !== 'touch') onPrefetchExam?.(target);
+        }}
+        onFocus={event => {
+          if (event.currentTarget.matches(':focus-visible')) onPrefetchExam?.(target);
+        }}
         onClick={() => { if (target !== exam) onExam(target); }}>
         {target}
       </button>)}

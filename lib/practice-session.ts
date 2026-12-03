@@ -1,5 +1,4 @@
-import { isPracticeRecipeV3, type AnswerFeedback, type LocalAttempt, type PracticeRecipe, type PracticeReturnPath } from "./practice-types.ts";
-import type { PyqExam } from "./pyq-exams";
+import { practiceDurationMinutes, safePracticeReturnPath, type AnswerFeedback, type LocalAttempt, type PracticeReturnPath } from "./practice-types.ts";
 import publishedAnswerKeyRevisions from "../content/answer-key-revisions.json" with { type: "json" };
 import officialNdaKeyRevisions from '../content/nda-2026-i-key-revisions.json' with {type:'json'};
 import officialNda2025IKeyRevisions from '../content/nda-2025-i-key-revisions.json' with {type:'json'};
@@ -13,16 +12,11 @@ import officialNda2021IIKeyRevisions from '../content/nda-2021-ii-key-revisions.
 import { questionExclusion, questionReviewRevision } from './question-review.ts';
 import {feedbackAnswerOptions,feedbackAcceptsOption} from './answer-options.ts';
 
+export { practiceDurationMinutes, safePracticeReturnPath } from "./practice-types.ts";
+
 /** Bump a question's revision whenever its published key is corrected. No answers are exposed here. */
 const answerKeyRevisions: Readonly<Record<string, number>> = {...publishedAnswerKeyRevisions,...officialNdaKeyRevisions,...officialNda2025IKeyRevisions,...reviewedNda2024IIKeyRevisions,...officialNda2024IKeyRevisions,...officialNda2023IIKeyRevisions,...officialNda2023IKeyRevisions,...officialNda2022IIKeyRevisions,...officialNda2022IKeyRevisions,...officialNda2021IIKeyRevisions};
 export function answerKeyRevision(questionId: string) { return answerKeyRevisions[questionId] || 0; }
-
-export function safePracticeReturnPath(value: unknown): PracticeReturnPath {
-  if (typeof value === "string" && value.trim() === value && /^\/exams\/(CSE|CAPF|CDS|NDA)$/.test(value)) return value as `/exams/${PyqExam}`;
-  if (typeof value === 'string' && /^\/prepare\/(CSE|CDS|NDA)$/.test(value)) return value as PracticeReturnPath;
-  if (value === '/library' || value === '/papers' || value === '/design-test') return value;
-  return "/";
-}
 
 export function attemptReturnPath(attempt: LocalAttempt): PracticeReturnPath {
   if (attempt.returnPath !== undefined) return safePracticeReturnPath(attempt.returnPath);
@@ -31,12 +25,6 @@ export function attemptReturnPath(attempt: LocalAttempt): PracticeReturnPath {
   if ('version' in recipe && recipe.version === 5) return '/papers';
   if ('version' in recipe && recipe.version === 4 && recipe.preparationExam) return safePracticeReturnPath(`/prepare/${recipe.preparationExam}`);
   return "exam" in recipe ? safePracticeReturnPath(`/exams/${recipe.exam}`) : "/";
-}
-
-export function practiceDurationMinutes(recipe: PracticeRecipe): number | null {
-  if (!isPracticeRecipeV3(recipe)) return null;
-  const duration = recipe.durationMinutes;
-  return typeof duration === "number" && Number.isInteger(duration) && duration >= 1 && duration <= 720 ? duration : null;
 }
 
 export function formatPracticeTime(seconds: number) {

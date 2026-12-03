@@ -35,7 +35,7 @@ test("phones can select either CSE paper without opening a picker", async ({ pag
 
   await page.goBack();
   await expect(gs).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByRole("button", { name: "Open Geography", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Open (?:Indian and World )?Geography$/ })).toBeVisible();
 });
 
 test("switching exams shows their final papers and retains each exam's own cart", async ({ page }, testInfo) => {

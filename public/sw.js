@@ -1,5 +1,5 @@
 const CACHE = "upsc-pyq-practise-shell-v4";
-const SHELL = ["/", "/app", "/manifest.webmanifest", "/favicon.svg"];
+const SHELL = ["/", "/manifest.webmanifest", "/favicon.svg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -11,12 +11,20 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   const request = event.request;
-  if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin || new URL(request.url).pathname.startsWith("/api/")) return;
+  const url = new URL(request.url);
+  if (request.method !== "GET" || url.origin !== self.location.origin || url.pathname.startsWith("/api/")) return;
+  const legacyHome = request.mode === "navigate" && (url.pathname === "/app" || url.pathname === "/app/");
+
   event.respondWith(
     fetch(request).then((response) => {
-      const copy = response.clone();
-      void caches.open(CACHE).then((cache) => cache.put(request, copy));
+      if (!legacyHome) {
+        const copy = response.clone();
+        void caches.open(CACHE).then((cache) => cache.put(request, copy));
+      }
       return response;
-    }).catch(() => caches.match(request).then((cached) => cached ?? new Response("UPSC.PYQ.Practise is offline. Reconnect to continue.", { status: 503, headers: { "Content-Type": "text/plain" } }))),
+    }).catch(() => {
+      if (legacyHome) return Response.redirect(new URL("/", url), 307);
+      return caches.match(request).then((cached) => cached ?? new Response("UPSC.PYQ.Practise is offline. Reconnect to continue.", { status: 503, headers: { "Content-Type": "text/plain" } }));
+    }),
   );
 });

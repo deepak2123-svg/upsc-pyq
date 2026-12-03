@@ -67,6 +67,12 @@ export function isPracticeRecipeV3(recipe: PracticeRecipe): recipe is PracticeRe
   return "version" in recipe && (recipe.version === 3 || recipe.version === 4 || recipe.version === 5 || recipe.version === 6);
 }
 
+export function practiceDurationMinutes(recipe: PracticeRecipe): number | null {
+  if (!isPracticeRecipeV3(recipe)) return null;
+  const duration = recipe.durationMinutes;
+  return typeof duration === "number" && Number.isInteger(duration) && duration >= 1 && duration <= 720 ? duration : null;
+}
+
 export type PracticeQuestionFigure = {src:string;alt:string;after?:string};
 
 export type PracticeQuestion = {
@@ -136,6 +142,13 @@ export type LocalAttempt = {
   returnPath?: PracticeReturnPath;
 };
 export type PracticeReturnPath = '/' | '/library' | '/papers' | '/design-test' | `/exams/${PyqExam}` | `/prepare/${PreparationExam}`;
+
+export function safePracticeReturnPath(value: unknown): PracticeReturnPath {
+  if (typeof value === "string" && value.trim() === value && /^\/exams\/(CSE|CAPF|CDS|NDA)$/.test(value)) return value as `/exams/${PyqExam}`;
+  if (typeof value === 'string' && /^\/prepare\/(CSE|CDS|NDA)$/.test(value)) return value as PracticeReturnPath;
+  if (value === '/library' || value === '/papers' || value === '/design-test') return value;
+  return "/";
+}
 
 export type Bookmark = {
   questionId: string;
