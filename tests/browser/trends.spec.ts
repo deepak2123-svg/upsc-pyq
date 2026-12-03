@@ -76,7 +76,7 @@ test('PYQ trends filters exam, paper, year and term from real catalogue data',as
 test('annual rankings show real CSE GS counts and respond to range and highlight controls',async({page})=>{
  await page.goto('/trends');
  await expect(page.getByRole('heading',{name:'CSE · GS Paper I'})).toBeVisible();
- const chart=page.getByRole('region',{name:'Annual ranking chart'}).getByRole('img',{name:'Component ranks by year'});
+ const chart=page.getByRole('region',{name:'Annual ranking chart'}).getByRole('group',{name:'Component ranks by year'});
  const points=chart.locator('[data-year][data-count][data-rank][data-component]');
  const years=()=>points.evaluateAll(nodes=>[...new Set(nodes.map(node=>Number(node.getAttribute('data-year'))))].sort((a,b)=>a-b));
  await expect(chart).toBeVisible();
@@ -105,13 +105,49 @@ test('annual rankings show real CSE GS counts and respond to range and highlight
  await expect.poll(years).toEqual([2022,2023,2024,2025,2026]);
 });
 
+test('clicking anywhere on a rank node toggles its subject highlight',async({page})=>{
+ await page.goto('/trends');
+ const chart=page.getByRole('group',{name:'Component ranks by year'});
+ const legend=page.getByRole('group',{name:'Highlight a component'});
+ const economy=legend.getByRole('button',{name:'Economy',exact:true});
+ const history=legend.getByRole('button',{name:'History',exact:true});
+ const economy2017=chart.locator('[data-year="2017"][data-component="Economic and Social Development"]');
+ const history2026=chart.locator('[data-year="2026"][data-component="History of India and Indian National Movement"]');
+ const history2017=chart.locator('[data-year="2017"][data-component="History of India and Indian National Movement"]');
+ await expect(economy).toBeEnabled();
+ await expect(chart.getByRole('button')).toHaveCount(70);
+ await expect(economy2017).toHaveAttribute('aria-pressed','false');
+ await expect(economy2017).toHaveAttribute('tabindex','0');
+ await economy2017.scrollIntoViewIfNeeded();
+ const node=await economy2017.boundingBox();
+ if(!node)throw new Error('The 2017 Economy node has no visible bounds');
+ await page.mouse.click(node.x+5,node.y+node.height/2);
+ await expect(economy).toHaveAttribute('aria-pressed','true');
+ await expect(economy2017).toHaveAttribute('aria-pressed','true');
+ await expect(chart.locator('.trends-rank-line[data-muted]')).toHaveCount(6);
+
+ await history2026.click();
+ await expect(history).toHaveAttribute('aria-pressed','true');
+ await expect(history2017).toHaveAttribute('aria-pressed','true');
+ await expect(economy).toHaveAttribute('aria-pressed','false');
+ await history2017.click();
+ await expect(history).toHaveAttribute('aria-pressed','false');
+ await expect(chart.locator('.trends-rank-line[data-muted]')).toHaveCount(0);
+
+ await economy2017.press('Enter');
+ await expect(economy).toHaveAttribute('aria-pressed','true');
+ await economy2017.press('Space');
+ await expect(economy).toHaveAttribute('aria-pressed','false');
+});
+
 test.describe('trends on a touch phone',()=>{
  test.use({viewport:{width:412,height:847},deviceScaleFactor:2.625,isMobile:true,hasTouch:true,serviceWorkers:'block'});
 
  test('the ranking chart scrolls horizontally without widening the page',async({page})=>{
   await page.goto('/trends');
   const chartRegion=page.getByRole('region',{name:'Annual ranking chart'});
-  await expect(chartRegion.getByRole('img',{name:'Component ranks by year'})).toBeVisible();
+  const chart=chartRegion.getByRole('group',{name:'Component ranks by year'});
+  await expect(chart).toBeVisible();
   const scrolling=await chartRegion.evaluate(region=>{
    region.scrollLeft=region.scrollWidth;
    return {overflow:region.scrollWidth>region.clientWidth,position:region.scrollLeft};
@@ -125,12 +161,18 @@ test.describe('trends on a touch phone',()=>{
   expect((await economy.boundingBox())?.height).toBeGreaterThanOrEqual(44);
   await economy.tap();
   await expect(economy).toHaveAttribute('aria-pressed','true');
+  const history=chart.locator('[data-year="2026"][data-component="History of India and Indian National Movement"]');
+  expect((await history.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+  await history.tap();
+  await expect(history).toHaveAttribute('aria-pressed','true');
+  await expect(economy).toHaveAttribute('aria-pressed','false');
+  await expect(page.getByRole('group',{name:'Highlight a component'}).getByRole('button',{name:'History',exact:true})).toHaveAttribute('aria-pressed','true');
  });
 
  test('CSAT chart shows full topic names clear of rank numbers and count circles',async({page})=>{
   await page.goto('/trends?exam=CSE&view=cse-csat');
   await expect(page.getByRole('heading',{name:'CSE · GS Paper II / CSAT'})).toBeVisible();
-  const chart=page.getByRole('img',{name:'Component ranks by year'});
+  const chart=page.getByRole('group',{name:'Component ranks by year'});
   const names=[
    'Basic Numeracy',
    'Comprehension and Communication',

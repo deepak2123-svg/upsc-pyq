@@ -64,6 +64,7 @@ export function TrendsRankChart({ rows, years, terms, components, abbreviate, re
   const timeline = useMemo(() => [...years].reverse(), [years]);
   const series = useMemo(() => rankByYear(rows, timeline, terms, components, abbreviate), [rows, timeline, terms, components, abbreviate]);
   const active = series.some(line => line.name === highlighted) ? highlighted : null;
+  const toggleHighlight = (name: string) => setHighlighted(current => current === name ? null : name);
 
   useEffect(() => {
     const element = scroller.current;
@@ -109,14 +110,14 @@ export function TrendsRankChart({ rows, years, terms, components, abbreviate, re
     <div className="trends-rank-legend" role="group" aria-label="Highlight a component">
       <span>Highlight</span>
       {series.map(line => <button type="button" key={line.name} aria-pressed={active === line.name}
-        disabled={!ready} onClick={() => setHighlighted(active === line.name ? null : line.name)}
+        disabled={!ready} onClick={() => toggleHighlight(line.name)}
         style={{ '--series-color': line.color } as CSSProperties} title={line.name}>
         <i aria-hidden="true" />{line.label}
       </button>)}
     </div>
     <div className="trends-rank-scroll" ref={scroller} role="region" aria-label="Annual ranking chart"
       aria-describedby={noteId} tabIndex={0}>
-      <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-labelledby={titleId}>
+      <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="group" aria-labelledby={titleId}>
         <title id={titleId}>Component ranks by year</title>
         <g className="trends-rank-axis" aria-hidden="true">
           <text x="24" y="28">Rank</text>
@@ -139,14 +140,28 @@ export function TrendsRankChart({ rows, years, terms, components, abbreviate, re
         {series.map(line => {
           const first = line.points[0], last = line.points[line.points.length - 1];
           const change = first.rank - last.rank;
-          return <g key={line.name} className="trends-rank-series" data-muted={active && active !== line.name || undefined}>
+          return <g key={line.name} className="trends-rank-series" data-muted={active && active !== line.name || undefined}
+            style={{ '--series-color': line.color } as CSSProperties}>
             <EndpointLabel label={line.label} side="start" x={labelStart} y={y(first.rank)} width={labelWidth} height={rowHeight}/>
-            {line.points.map(({ year, count, rank }, index) => <g key={year}
-              data-year={year} data-count={count} data-rank={rank} data-component={line.name}>
-              <title>{`${line.name} · ${year} · ${format.format(count)} questions · rank ${rank}`}</title>
-              <circle cx={x(index)} cy={y(rank)} r={count >= 100 ? 20 : 18} stroke={line.color} />
-              <text className="trends-rank-count" x={x(index)} y={y(rank)} textAnchor="middle" dominantBaseline="central">{format.format(count)}</text>
-            </g>)}
+            {line.points.map(({ year, count, rank }, index) => {
+              const cx = x(index), cy = y(rank);
+              const description = `${line.name} · ${year} · ${format.format(count)} questions · rank ${rank}`;
+              return <g key={year} className="trends-rank-point" role="button" aria-label={description}
+                aria-pressed={active === line.name} aria-disabled={!ready || undefined}
+                tabIndex={!ready || index > 0 ? -1 : 0}
+                onClick={ready ? () => toggleHighlight(line.name) : undefined}
+                onKeyDown={event => {
+                  if (!ready || (event.key !== 'Enter' && event.key !== ' ')) return;
+                  event.preventDefault();
+                  if (!event.repeat) toggleHighlight(line.name);
+                }}
+                data-year={year} data-count={count} data-rank={rank} data-component={line.name}>
+                <title>{description}</title>
+                <rect className="trends-rank-target" x={cx - 22} y={cy - 22} width="44" height="44" rx="8" />
+                <circle cx={cx} cy={cy} r={count >= 100 ? 20 : 18} stroke={line.color} />
+                <text className="trends-rank-count" x={cx} y={cy} textAnchor="middle" dominantBaseline="central">{format.format(count)}</text>
+              </g>;
+            })}
             {multipleYears && <>
               <EndpointLabel label={line.label} side="end" x={end + labelGap} y={y(last.rank)} width={labelWidth} height={rowHeight}/>
               <text className="trends-rank-change" data-direction={Math.sign(change)} x={width - 50} y={y(last.rank)} textAnchor="middle" dominantBaseline="central">
@@ -159,7 +174,7 @@ export function TrendsRankChart({ rows, years, terms, components, abbreviate, re
     </div>
     <p className="trends-rank-note" id={noteId}>
       {viewportWidth > 0 && viewportWidth < width && <strong>Scroll sideways to see more years. </strong>}
-      Circles show {terms.length > 1 ? 'the combined count for Terms I and II' : 'question counts'}. Ties follow the overall count, then component name.
+      Circles show {terms.length > 1 ? 'the combined count for Terms I and II' : 'question counts'}. Select a circle to highlight its line. Ties follow the overall count, then component name.
     </p>
   </section>;
 }
