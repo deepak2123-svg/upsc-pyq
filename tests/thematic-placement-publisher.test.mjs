@@ -114,6 +114,12 @@ test('requires the same accepted-answer hash in both reviewed layouts', () => {
   assert.throws(() => buildThematicPlacementRelease(input), /Invalid expected accepted-answer hash/);
 });
 
+test('blocks a reopened decision even if two previous reviewers agreed', () => {
+  const input = fixture();
+  input.officialEvidence.questions[0].decisions[0].reopenReason = 'The independent crosswalk found the stem tests a different concept.';
+  assert.throws(() => buildThematicPlacementRelease(input), /Reopened semantic decision/);
+});
+
 test('rejects divergent affirmative and no-fit decisions between layouts', () => {
   const input = fixture();
   const decision = input.legacyEvidence.questions[0].decisions[0];

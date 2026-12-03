@@ -92,7 +92,7 @@ function adjudicatedLateBoundary({ proposal, first, second, adjudication, second
   }));
 }
 
-export function buildCds2025IiGkThematicEvidence({ source, archivedBytes, first, second, adjudications, boundaryResolutions = [], leaves }) {
+export function buildCds2025IiGkThematicEvidence({ source, archivedBytes, first, second, adjudications, boundaryResolutions = [], reopened = [], leaves }) {
   const numbers = Array.from({ length: source.sourceIdentity.expectedSlots }, (_, index) => index + 1);
   const { questions: questionsBySource } = buildCds2025IiGkSourceRoster({ archivedBytes, evidence: source });
   const sourcePdfSha256 = source.sourceIdentity.questionPaperSha256;
@@ -113,6 +113,15 @@ export function buildCds2025IiGkThematicEvidence({ source, archivedBytes, first,
     const key = tuple(number, viewId);
     assert.equal(decisions.get(key)?.decision, 'gap', 'Boundary resolution must close a recorded gap');
     decisions.set(key, resolution);
+  }
+  const reopenedCases = new Map();
+  for (const { number, decision, reason, affectedViews } of reopened) {
+    assert.ok(decision === 'reopen' && numbers.includes(number) && reason && affectedViews.length, 'Invalid reopened placement');
+    for (const viewId of affectedViews) {
+      const key = tuple(number, viewId);
+      assert.ok(THEMATIC_TARGETS.includes(viewId) && !reopenedCases.has(key), 'Unknown or repeated reopened placement');
+      reopenedCases.set(key, reason);
+    }
   }
 
   const paperId = source.paperId;
@@ -149,7 +158,8 @@ export function buildCds2025IiGkThematicEvidence({ source, archivedBytes, first,
           return { ...decision, reviewerId, placements: asPlacements(decision.placements) };
         });
         const adjudication = decisions.get(tuple(question.questionNumber, viewId));
-        return { viewId, reviews, ...(adjudication ? { adjudication } : {}) };
+        const reopenReason = reopenedCases.get(tuple(question.questionNumber, viewId));
+        return { viewId, reviews, ...(adjudication ? { adjudication } : {}), ...(reopenReason ? { reopenReason } : {}) };
       }),
     })),
   };
@@ -179,6 +189,7 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
     const { evidence, report } = buildCds2025IiGkThematicEvidence({
       source, archivedBytes, first: staged('thematic-review-a'), second: staged('thematic-review-b'),
       adjudications: ['01', '02', '03'].map(suffix => staged('adjudication-' + suffix)),
+      reopened: staged('reopened-placements').rows,
       boundaryResolutions: [
         ...(hasLeaf(q73.proposedLeaf.leafIds.pdf) ? shrinkflationBoundary(staged('taxonomy-boundaries-02'), q73) : []),
         ...(hasLeaf(q16.proposedLeaf.leafIds.pdf) ? institutesBoundary(JSON.parse(q16First), q16, q16First) : []),

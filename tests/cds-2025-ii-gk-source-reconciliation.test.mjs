@@ -90,7 +90,7 @@ test('the pilot source roster retains booklet numbering, marking rules and the o
   assert.ok(roster.questions.every(question => /^[a-f0-9]{64}$/.test(question.answerHash) && !('taxonomyId' in question)));
 });
 
-test('the full pilot PDF ledger verifies against the actual syllabus with defence leaves correctly scoped', () => {
+test('the actual PDF syllabus verifies pilot records and blocks decisions reopened by the legacy review', () => {
   process.env.UPSC_PDF_GS_PREVIEW = '1';
   const leaves = [];
   for (const exam of ['NDA', 'CDS', 'CSE']) {
@@ -116,11 +116,18 @@ test('the full pilot PDF ledger verifies against the actual syllabus with defenc
     const outputPath = join(dir, 'evidence.json');
     writeFileSync(inventoryPath, JSON.stringify({ leaves }));
     const result = spawnSync(process.execPath, ['scripts/build-cds-2025-ii-gk-thematic-evidence.mjs', inventoryPath, outputPath], { encoding: 'utf8' });
-    assert.equal(result.status, 0, result.stderr + result.stdout);
-    assert.deepEqual(JSON.parse(result.stdout), {
-      counts: { papers: 1, expectedSlots: 120, eligibleSlots: 120, withdrawnSlots: 0, destinationDecisions: 1080, approvedMemberships: 375 },
-      errors: [],
+    assert.equal(result.status, 1, result.stderr + result.stdout);
+    const report = JSON.parse(result.stdout);
+    assert.deepEqual(report.counts, {
+      papers: 1, expectedSlots: 120, eligibleSlots: 120, withdrawnSlots: 0, destinationDecisions: 1075, approvedMemberships: 370,
     });
+    assert.deepEqual(report.errors, [
+      'Reopened semantic decision for cds-2025-ii-gk-036 in cds-gk.',
+      'Reopened semantic decision for cds-2025-ii-gk-036 in cse-gs.',
+      'Reopened semantic decision for cds-2025-ii-gk-117 in cds-gk.',
+      'Reopened semantic decision for cds-2025-ii-gk-117 in cse-gs.',
+      'Reopened semantic decision for cds-2025-ii-gk-117 in nda-science.',
+    ]);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
