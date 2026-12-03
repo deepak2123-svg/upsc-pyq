@@ -122,7 +122,7 @@ function CapfPastPaperPage({ paper }: { paper: ReviewedCapfPaper }) {
  return <><SiteHeader/><main className="original-paper-page">
    <Link href="/papers">← Practice official papers</Link>
    <header>
-     <div className="eyebrow">Official UPSC {keyType} key · Series {evidence.series}</div>
+     <div className="eyebrow">{evidence.archived ? 'Archived official UPSC' : 'Official UPSC'} {keyType} key · Series {evidence.series}</div>
      <h1>{title}</h1>
      <p>General Ability and Intelligence · {count - evidence.droppedQuestions.length} scored / {questions.length} printed</p>
    </header>
@@ -130,7 +130,7 @@ function CapfPastPaperPage({ paper }: { paper: ReviewedCapfPaper }) {
    <OfficialPaperLauncher choices={[{ label: 'Full Paper I', count, recipe }]} paperTitle={title} timeLimitLabel="Paper I"/>
    <details className="original-paper-provenance">
      <summary>Source and answer evidence</summary>
-     <p><a href={source.originalPdfUrl}>Original bilingual question paper</a> · <a href={evidence.asset}>Preserved {keyType} key</a> · <a href={evidence.url}>Official {keyType} key on UPSC</a></p>
+     <p><a href={source.originalPdfUrl}>Original bilingual question paper</a> · <a href={evidence.asset}>Preserved {keyType} key</a> · <a href={evidence.url}>{evidence.archived ? 'Archived key source' : 'Official '+keyType+' key on UPSC'}</a></p>
      <p>Key SHA-256 <code>{evidence.sha256}</code></p>
    </details>
    <p><Link href="/exams/CAPF">Practise by topic</Link> · <Link href="/trends?exam=CAPF">CAPF trends</Link></p>

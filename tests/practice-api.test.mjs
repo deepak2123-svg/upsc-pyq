@@ -182,7 +182,7 @@ test("multi-placement inventory conserves every unique parent and examination co
   latestPaper.questions.unshift(...JSON.parse(await readFile(new URL('../content/cse-2018-gs-i-official-paper.json',import.meta.url),'utf8')).questions);
   latestPaper.questions.unshift(...JSON.parse(await readFile(new URL('../content/cse-2017-gs-i-official-paper.json',import.meta.url),'utf8')).questions);
   latestPaper.questions.unshift(...JSON.parse(await readFile(new URL('../content/cse-2013-gs-i-official-paper.json',import.meta.url),'utf8')).questions);
-  for (const year of [2025, 2026]) {
+  for (const year of [2024, 2025, 2026]) {
     const paper = JSON.parse(await readFile(new URL(`../content/capf-${year}-i-official-paper.json`, import.meta.url), 'utf8'));
     latestPaper.questions.unshift(...paper.questions.filter(q => q.preparationScope === 'gs'));
   }

@@ -44,5 +44,5 @@ test('CAPF 2025 shows the final key, all original numbers and unscored Q98', asy
   await expect(page.getByRole('table', { name: 'Answer sheet' })).toContainText('Dropped by UPSC');
   await page.goto('/trends?exam=CAPF');
   await expect(page.getByRole('link', { name: '2025', exact: true })).toHaveAttribute('href', '/papers/capf-2025-i');
-  await expect(page.getByRole('columnheader', { name: '124 / 125' })).toHaveCount(2);
+  await expect(page.locator('.trends-table thead tr').nth(1).getByRole('columnheader').nth(1)).toHaveText('124 / 125');
 });
