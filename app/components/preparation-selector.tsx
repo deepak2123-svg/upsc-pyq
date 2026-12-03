@@ -4,8 +4,11 @@ import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState } from "r
 import { PREPARATION_EXAMS, type PreparationExam, type PreparationView } from "../../lib/preparation-exams";
 import "./preparation-selector.css";
 
+type SelectorExam = PreparationExam | 'CAPF';
+
 type Props = {
-  exam?: PreparationExam;
+  onCapf?: () => void;
+  exam?: SelectorExam;
   views?: PreparationView[];
   activeView?: PreparationView;
   pendingExam?: PreparationExam;
@@ -15,7 +18,7 @@ type Props = {
   onView: (view: PreparationView) => void;
 };
 
-export function PreparationSelector({ exam, views, activeView, pendingExam, onPrefetchExam, disabled, onExam, onView }: Props) {
+export function PreparationSelector({ onCapf, exam, views, activeView, pendingExam, onPrefetchExam, disabled, onExam, onView }: Props) {
   const [expanded, setExpanded] = useState(false);
   const shell = useRef<HTMLDivElement>(null);
   const editor = useRef<HTMLDivElement>(null);
@@ -23,6 +26,7 @@ export function PreparationSelector({ exam, views, activeView, pendingExam, onPr
   const nextFocus = useRef<"summary" | "editor" | null>(null);
   const editorId = useId();
   const gatViews = views?.filter(view => view.paper === "GAT");
+  const examOptions: readonly SelectorExam[] = onCapf ? [...PREPARATION_EXAMS, 'CAPF'] : PREPARATION_EXAMS;
   const showGatSections = exam === "NDA" && activeView?.paper === "GAT";
   const labels = exam ? [`UPSC ${exam}`] : ["Choose exam"];
   if (activeView) {
@@ -83,12 +87,13 @@ export function PreparationSelector({ exam, views, activeView, pendingExam, onPr
         <div className="preparation-choice-row preparation-exam-row">
           <span className="preparation-choice-label">Exam</span>
           <div className="preparation-choices" role="group" aria-label="Preparing for">
-            {PREPARATION_EXAMS.map(target => <button type="button" key={target} disabled={disabled}
+            {examOptions.map(target => <button type="button" key={target} disabled={disabled}
               aria-label={`UPSC ${target}`} aria-pressed={(pendingExam ?? exam) === target}
-              onPointerEnter={() => onPrefetchExam?.(target)} onFocus={() => onPrefetchExam?.(target)}
+              onPointerEnter={() => target !== 'CAPF' && onPrefetchExam?.(target)} onFocus={() => target !== 'CAPF' && onPrefetchExam?.(target)}
               onClick={() => {
-                if (target !== exam) onExam(target);
-                else if (activeView) changeExpanded(false);
+                if (target === exam && activeView) changeExpanded(false);
+                else if (target === 'CAPF') onCapf?.();
+                else onExam(target);
               }}>{target}</button>)}
           </div>
         </div>

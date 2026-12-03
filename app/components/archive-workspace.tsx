@@ -539,7 +539,7 @@ export function ArchiveWorkspace({ initialInventory: encodedInventory, initialEx
   async function createSnapshot() {
     if (count === null || practiceCount === null) return;
     const enabledPaths=Object.fromEntries(Object.entries(filteredPaths).filter(([,exams])=>exams.length));
-    const recipe: PracticeRecipeV3 | PracticeRecipeV4 = { version: initialInventory.version, ...(initialInventory.version===4?{taxonomyVersion:initialInventory.taxonomyVersion,frozenScopes:freezeSelectionMembership(enabledPaths,index),yearsByExam:selectedYearsByExam, ...(preparationExam ? {preparationExam} : {})}:{}), subjectIds: totals.subjectIds, paths: Object.entries(enabledPaths).map(([subtopicId, exams]) => ({ subtopicId, exams: [...exams] })), count, order, durationMinutes };
+    const recipe: PracticeRecipeV3 | PracticeRecipeV4 = { version: initialInventory.version, ...(initialInventory.version===4?{taxonomyVersion:initialInventory.taxonomyVersion,frozenScopes:freezeSelectionMembership(enabledPaths,index),yearsByExam:selectedYearsByExam, ...(preparationExam ? {preparationExam} : {}), ...(initialExam === 'CAPF' ? {sourceExam: 'CAPF' as const} : {})}:{}), subjectIds: totals.subjectIds, paths: Object.entries(enabledPaths).map(([subtopicId, exams]) => ({ subtopicId, exams: [...exams] })), count, order, durationMinutes };
     const response = await fetch("/api/practice-snapshots", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(recipe) });
     const snapshot = await response.json() as PracticeSnapshot & { error?: string };
     if (!response.ok) throw new Error(snapshot.error || "The paper could not be prepared. Please try again.");

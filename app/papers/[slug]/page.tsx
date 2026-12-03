@@ -33,7 +33,7 @@ import nda2023IIMathematics from '../../../content/nda-2023-ii-mathematics-offic
 import {getPreparationInventory} from '../../../lib/preparation-catalog';
 import {questionEligible} from '../../../lib/question-review';
 import type {PracticeRecipeV4,PracticeRecipeV5} from '../../../lib/practice-types';
-import {reviewedCsePaperBySlug,reviewedCsePaperSlugs,resolvePaperKeys} from '../../../lib/paper-practice-catalog';
+import {reviewedCapfPaperBySlug,reviewedCsePaperBySlug,reviewedCsePaperSlugs,resolvePaperKeys} from '../../../lib/paper-practice-catalog';
 import {csePaperName,paperScoringExclusionNotice} from '../../../lib/cse-paper';
 
 type PaperQuestion={id:string;questionNumber:number;preparationScope:string};
@@ -74,6 +74,8 @@ export async function generateMetadata({params}:{params:Promise<{slug:string}>})
  const {slug}=await params;
  const cse=reviewedCsePaperBySlug(slug);
  if(cse)return {title:cseTitle(cse)};
+ const capf = reviewedCapfPaperBySlug(slug);
+ if (capf) return { title: `CAPF ${capf.release.source.year} · Paper I` };
  const paper=papers[slug];
  return paper?{title:`${paper.title} — full past paper`}:{};
 }
@@ -82,6 +84,8 @@ export default async function PastPaperPage({params}:{params:Promise<{slug:strin
  const {slug}=await params;
  const cse=reviewedCsePaperBySlug(slug);
  if(cse)return <CsePastPaperPage paper={cse}/>;
+ const capf = reviewedCapfPaperBySlug(slug);
+ if (capf) return <CapfPastPaperPage paper={capf}/>;
  const paper=papers[slug];
  if(!paper)notFound();
  const cds=paper.data.paperId.startsWith('cds-');
@@ -104,6 +108,32 @@ export default async function PastPaperPage({params}:{params:Promise<{slug:strin
   <p className="original-paper-notice">{paper.notice} Original wording, question numbers and option order are preserved.</p>
   <OfficialPaperLauncher choices={choices} paperTitle={paper.title} timeLimitLabel={cds?'General Knowledge':mathematics?'Mathematics':'GAT'}/>
   <details className="original-paper-provenance"><summary>Source and answer evidence</summary><p>{official?'The available questions use the preserved official UPSC final answer key.':provisional?'The available questions use the preserved official UPSC provisional answer key.':archived?'The complete post-examination key scan covers all four booklet series, records 149 scored questions and marks one withdrawal. Its original issuer URL was not recovered, so it is labelled as an archived final key.':'Available questions were retained after individual review.'}</p>{evidence?.url||evidence?.asset?<p>{evidence.url?<a href={evidence.url} target="_blank" rel="noreferrer">Answer evidence</a>:null}{evidence.url&&evidence.asset?' · ':null}{evidence.asset?<a href={evidence.asset} target="_blank" rel="noreferrer">Preserved copy</a>:null}</p>:null}{evidence?.sha256?<p>Key SHA-256: <code>{evidence.sha256}</code></p>:null}</details>
+ </main></>;
+}
+
+type ReviewedCapfPaper = NonNullable<ReturnType<typeof reviewedCapfPaperBySlug>>;
+
+function CapfPastPaperPage({ paper }: { paper: ReviewedCapfPaper }) {
+ const { paperKey, release: { source, questions, evidence } } = paper;
+ const title = `CAPF ${source.year} · Paper I`;
+ const count = resolvePaperKeys([paperKey]).length;
+ const recipe: PracticeRecipeV5 = { version: 5, paperKeys: [paperKey], order: 'newest', count: 'all', durationMinutes: 120 };
+ const keyType = evidence.status === 'official-final' ? 'final' : 'provisional';
+ return <><SiteHeader/><main className="original-paper-page">
+   <Link href="/papers">← Practice official papers</Link>
+   <header>
+     <div className="eyebrow">Official UPSC {keyType} key · Series {evidence.series}</div>
+     <h1>{title}</h1>
+     <p>General Ability and Intelligence · {count - evidence.droppedQuestions.length} scored / {questions.length} printed</p>
+   </header>
+   {evidence.droppedQuestions.length > 0 && <p className="original-paper-notice">UPSC dropped Q{evidence.droppedQuestions.join(', Q')}. These questions appear in the paper and are excluded from scoring.</p>}
+   <OfficialPaperLauncher choices={[{ label: 'Full Paper I', count, recipe }]} paperTitle={title} timeLimitLabel="Paper I"/>
+   <details className="original-paper-provenance">
+     <summary>Source and answer evidence</summary>
+     <p><a href={source.originalPdfUrl}>Original bilingual question paper</a> · <a href={evidence.asset}>Preserved {keyType} key</a> · <a href={evidence.url}>Official {keyType} key on UPSC</a></p>
+     <p>Key SHA-256 <code>{evidence.sha256}</code></p>
+   </details>
+   <p><Link href="/exams/CAPF">Practise by topic</Link> · <Link href="/trends?exam=CAPF">CAPF trends</Link></p>
  </main></>;
 }
 

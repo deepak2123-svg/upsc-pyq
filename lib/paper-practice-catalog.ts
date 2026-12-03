@@ -28,6 +28,7 @@ import cse2024Gs from '../content/cse-2024-gs-i-official-paper.json' with {type:
 import cse2025Gs from '../content/cse-2025-gs-i-official-paper.json' with {type:'json'};
 import cse2026Csat from '../content/cse-2026-csat-official-paper.json' with {type:'json'};
 import cse2026Gs from '../content/cse-2026-gs-i-official-paper.json' with {type:'json'};
+import capf2026Paper from '../content/capf-2026-i-official-paper.json' with {type:'json'};
 import {CSE_CSAT_PAPER,CSE_GS_PAPER,isCseCsat,type CsePaperExclusionStatus,type PaperScoringExclusion} from './cse-paper';
 export type PaperPracticeExam='CSE'|'CAPF'|'CDS'|'NDA';
 export type PaperCoverage={printed:number;available:number;detailsPath?:string;scoringExclusion?:PaperScoringExclusion};
@@ -82,20 +83,32 @@ const reviewedCsePapers = new Map<string,{paper:'GS-I'|'GS-II';release:ReviewedC
 const reviewedCseQuestionIds = new Set([...reviewedCsePapers.values()].flatMap(({release}) => release.questions.map(question => question.id)));
 export function isReviewedCsePaperQuestion(id:string) { return reviewedCseQuestionIds.has(id); }
 
-const csePaperExclusions = new Map<string, CsePaperExclusionStatus>();
-for (const { release } of reviewedCsePapers.values()) {
+const reviewedCapfPapers = new Map<string, ReviewedCseRelease>([
+  ['CAPF:paper:2026', capf2026Paper],
+]);
+const reviewedCapfQuestionIds = new Set([...reviewedCapfPapers.values()].flatMap(paper => paper.questions.map(question => question.id)));
+export function isReviewedCapfPaperQuestion(id: string) { return reviewedCapfQuestionIds.has(id); }
+export function reviewedCapfPaperBySlug(slug: string) {
+  for (const [paperKey, release] of reviewedCapfPapers) {
+    if (release.paperId === slug) return { paperKey, release };
+  }
+}
+
+const paperExclusions = new Map<string, CsePaperExclusionStatus>();
+const reviewedReleases = [...reviewedCsePapers.values()].map(({ release }) => release).concat([...reviewedCapfPapers.values()]);
+for (const release of reviewedReleases) {
   const { droppedQuestions, scoringExclusion } = release.evidence;
   for (const { id, questionNumber } of release.questions) {
     if (questionReview(id)?.status !== 'withdrawn') continue;
-    if (droppedQuestions.includes(questionNumber)) csePaperExclusions.set(id, 'dropped');
-    if (scoringExclusion?.questionNumbers.includes(questionNumber)) csePaperExclusions.set(id, 'excluded-by-rule');
+    if (droppedQuestions.includes(questionNumber)) paperExclusions.set(id, 'dropped');
+    if (scoringExclusion?.questionNumbers.includes(questionNumber)) paperExclusions.set(id, 'excluded-by-rule');
   }
 }
-export function csePaperExclusionStatus(id: string) { return csePaperExclusions.get(id); }
+export function paperExclusionStatus(id: string) { return paperExclusions.get(id); }
 
 const unscoredByCell = new Map<string, PyqQuestion[]>();
 for (const question of historicalPyqQuestions) {
-  if (!csePaperExclusions.has(question.id)) continue;
+  if (!paperExclusions.has(question.id)) continue;
   const key = `${keyFor(question)}:${question.year}`;
   const questions = unscoredByCell.get(key) ?? [];
   questions.push(question);
@@ -118,14 +131,15 @@ export function getPaperPracticeRows(): PaperPracticeRow[] {
     }));
     const withdrawnByYear = Object.fromEntries(years.flatMap(year => {
       const key = `${id}:${year}`;
-      const registered = reviewedCsePapers.get(key)?.release.evidence.droppedQuestions;
+      const registered = (reviewedCsePapers.get(key)?.release ?? reviewedCapfPapers.get(key))?.evidence.droppedQuestions;
       const numbers = registered ?? [...(withdrawnByCell.get(key) ?? [])].sort((a,b) => a-b);
       return numbers.length ? [[year,numbers] as const] : [];
     }));
     const row: PaperPracticeRow = { id, exam, label, color: colors[exam], counts, withdrawnByYear };
-    if (exam === 'CSE') row.coverage = Object.fromEntries(years.map(year => {
-      const reviewed = reviewedCsePapers.get(`${id}:${year}`)?.release;
-      const printed = reviewed?.questions.length ?? (id === 'CSE:csat' ? 80 : 100);
+    if (exam === 'CSE' || exam === 'CAPF') row.coverage = Object.fromEntries(years.map(year => {
+      const key = `${id}:${year}`;
+      const reviewed = reviewedCsePapers.get(key)?.release ?? reviewedCapfPapers.get(key);
+      const printed = reviewed?.questions.length ?? (exam === 'CAPF' ? 125 : id === 'CSE:csat' ? 80 : 100);
       return [year, {
         printed, available: byCell.get(`${id}:${year}`)?.length ?? 0,
         ...(reviewed ? { detailsPath: '/papers/'+reviewed.paperId } : {}),

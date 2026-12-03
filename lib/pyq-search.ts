@@ -4,7 +4,7 @@ import { PYQ_EXAMS, type PyqExam } from './pyq-exams';
 import { geomorphicReviewPlacements } from './geomorphic-review-placements';
 import {getPreparationInventory, preparationPathResolver} from './preparation-catalog';
 import { isPreparationExam, type PreparationExam } from './preparation-exams';
-import {isReviewedCsePaperQuestion} from './paper-practice-catalog';
+import {isReviewedCapfPaperQuestion,isReviewedCsePaperQuestion} from './paper-practice-catalog';
 import {practiceQuestionMedia} from './practice-question-media';
 import type {PracticeQuestion} from './practice-types';
 
@@ -91,7 +91,7 @@ export function searchPyqs(rawQuery: string, filters: { exam?: string; page?: st
       sharedContext: question.sharedContext,
       underlined: question.underlined,
       ...practiceQuestionMedia(question),
-      detailsPath: isReviewedCsePaperQuestion(question.id) ? '/pyqs/CSE/' + question.year + '/' + question.id : undefined,
+      detailsPath: (isReviewedCsePaperQuestion(question.id) || isReviewedCapfPaperQuestion(question.id)) ? '/pyqs/' + question.exam + '/' + question.year + '/' + question.id : undefined,
       contentRevision: questionContentRevision(question.id),
       syllabus: path && view && syllabus?.scopes.has(path.subtopicId)
         ? { subject: path.subject, head: path.head, chapter: path.topic, subtopic: path.subtopic, scopeId: path.subtopicId, target, view: view.id }

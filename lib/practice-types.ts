@@ -40,7 +40,7 @@ export type PracticeFrozenScope = {
   order:number;
   questionIdsByExam:Record<PyqExam,string[]>;
 };
-export type PracticeRecipeV4 = Omit<PracticeRecipeV3, 'version'> & { version: 4; taxonomyVersion?:string; frozenScopes?:PracticeFrozenScope[]; preparationExam?: PreparationExam; yearsByExam?: Partial<Record<PyqExam, number[]>> };
+export type PracticeRecipeV4 = Omit<PracticeRecipeV3, 'version'> & { version: 4; taxonomyVersion?:string; frozenScopes?:PracticeFrozenScope[]; preparationExam?: PreparationExam; sourceExam?: 'CAPF'; yearsByExam?: Partial<Record<PyqExam, number[]>> };
 export type PracticeRecipeV5 = { version:5; paperKeys:string[]; count:'all'; order:PracticeOrder; durationMinutes?:number|null };
 export type CustomPracticeQuota = { scopeId: string; count: number };
 export type CustomPracticeAllocation = { scopeId: string; questionIds: string[] };

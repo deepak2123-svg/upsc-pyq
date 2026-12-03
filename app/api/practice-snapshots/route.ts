@@ -9,7 +9,7 @@ import { wasCseGsPlacementSubject } from '../../../lib/prelims-pdf-projection';
 import { allocateCustomPractice, CUSTOM_PRACTICE_MAX_QUESTIONS, customPracticeMix, customPracticePool, customPracticeViews } from "../../../lib/custom-practice";
 import { buildSelectionIndex } from "../../../lib/practice-selection";
 import { PYQ_EXAMS, getExamQuestions, getLegacyQuestionPath, getSubjectPracticeInventory, isPyqExam, pyqQuestions, type PracticeInventoryNode, type PyqExam, type PyqQuestion } from "../../../lib/pyq-catalog";
-import {csePaperExclusionStatus,isPaperPracticeKey,resolvePaperKeys} from '../../../lib/paper-practice-catalog';
+import {paperExclusionStatus,isPaperPracticeKey,resolvePaperKeys} from '../../../lib/paper-practice-catalog';
 import { practiceQuestionMedia } from '../../../lib/practice-question-media';
 import type { CustomPracticeAllocation, CustomPracticeQuota, PracticeFrozenScope, PracticePathSelection, PracticeQuestion, PracticeRecipe, PracticeRecipeV2, PracticeRecipeV5, PracticeRecipeV6, PracticeSnapshot } from "../../../lib/practice-types";
 
@@ -137,6 +137,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Choose a valid preparation exam with a V4 recipe.' }, { status: 400 });
   }
   const preparationExam = isPreparationExam(input.preparationExam) ? input.preparationExam : undefined;
+  if (input.sourceExam !== undefined && (input.sourceExam !== 'CAPF' || input.version !== 4 || preparationExam)) {
+    return NextResponse.json({ error: 'Choose a valid source archive with a V4 recipe.' }, { status: 400 });
+  }
+  const sourceExam = input.sourceExam === 'CAPF' ? input.sourceExam : undefined;
   if ("version" in input && input.version !== 2 && input.version !== 3 && input.version !== 4 && input.version !== 5 && input.version !== 6) {
     return NextResponse.json({ error: "Choose a supported practice recipe version." }, { status: 400 });
   }
@@ -177,9 +181,9 @@ export async function POST(request: Request) {
     if(!eligible.length)return NextResponse.json({error:'No eligible questions are available in the selected papers.'},{status:409});
     recipe={version:5,paperKeys:[...new Set(input.paperKeys as string[])],count:'all',order,durationMinutes:typeof input.durationMinutes==='number'?input.durationMinutes:null} satisfies PracticeRecipeV5;
   } else if (input.version === 2 || input.version === 3 || input.version === 4) {
-    const inventory = preparationExam ? getPreparationInventory(preparationExam) : getSubjectPracticeInventory(input.version === 4);
+    const inventory = preparationExam ? getPreparationInventory(preparationExam) : getSubjectPracticeInventory(input.version === 4, sourceExam);
     const preparationIds = preparationExam ? preparationQuestionIds(inventory) : undefined;
-    const questionPool = preparationExam ? getPreparationQuestions(inventory) : pyqQuestions;
+    const questionPool = preparationExam ? getPreparationQuestions(inventory) : sourceExam ? getExamQuestions(sourceExam) : pyqQuestions;
     if (input.yearsByExam !== undefined) {
       if (input.version !== 4 || !isRecord(input.yearsByExam)) return NextResponse.json({ error: "Choose valid exam years with a V4 recipe." }, { status: 400 });
       selectedYearsByExam = {};
@@ -319,6 +323,7 @@ export async function POST(request: Request) {
         durationMinutes,
         taxonomyVersion: inventory.taxonomyVersion,
         ...(preparationExam ? { preparationExam } : {}),
+        ...(sourceExam ? { sourceExam } : {}),
         ...(input.frozenScopes !== undefined ? { frozenScopes } : {}),
         ...(selectedYearsByExam ? { yearsByExam: selectedYearsByExam } : {}),
       };
@@ -365,7 +370,7 @@ export async function POST(request: Request) {
   const questions: PracticeQuestion[] = eligible.map((question) => {
     const path = question.exam === 'CSE' && resolveCsePaperPath ? resolveCsePaperPath(question) : resolvePath(question);
     const reviewStatus = questionReview(question.id)?.status;
-    const answerKeyStatus = csePaperExclusionStatus(question.id)
+    const answerKeyStatus = paperExclusionStatus(question.id)
       ?? (reviewStatus === 'official-provisional' || reviewStatus === 'reasoned-verified' ? reviewStatus : undefined);
     return {
       id: question.id,

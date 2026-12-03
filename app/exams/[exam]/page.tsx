@@ -22,6 +22,6 @@ export default async function ExamPage({ params }: { params: Promise<{ exam: str
   if (!isPyqExam(rawExam)) notFound();
   const exam = rawExam.toUpperCase() as PyqExam;
   if (isPreparationExam(exam)) return <ArchiveWorkspace key={exam} initialInventory={getPreparationExplorerInventory(exam)} />;
-  const inventory = getSubjectPracticeInventory();
+  const inventory = getSubjectPracticeInventory(true, exam);
   return <ArchiveWorkspace initialInventory={inventory} initialExam={exam} />;
 }

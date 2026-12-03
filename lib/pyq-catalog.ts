@@ -124,7 +124,7 @@ const examNames: Record<PyqExam, { name: string; paper: string }> = {
 };
 
 export function getExamSummary(exam: PyqExam) {
-  const questions = pyqQuestions.filter((question) => question.exam === exam);
+  const questions = getExamQuestions(exam);
   const years = [...new Set(questions.map((question) => question.year))].sort((a, b) => a - b);
   const subjects = [...new Set(questions.map((question) => question.subject))].sort();
   return {
@@ -138,9 +138,11 @@ export function getExamSummary(exam: PyqExam) {
 }
 
 export function getExamQuestions(exam: PyqExam, yearFrom?: number, yearTo?: number) {
-  return pyqQuestions.filter(
+  const source = exam === 'CAPF' ? historicalPyqQuestions : pyqQuestions;
+  return source.filter(
     (question) =>
       question.exam === exam &&
+      (exam !== 'CAPF' || questionEligible(question.id)) &&
       (!yearFrom || question.year >= yearFrom) &&
       (!yearTo || question.year <= yearTo),
   );
@@ -225,7 +227,8 @@ function incrementExam(counts: ExamCounts, exam: PyqExam) {
   counts[exam] += 1;
 }
 
-export function getSubjectPracticeInventory(multiPlacement = true): SubjectPracticeInventory {
+export function getSubjectPracticeInventory(multiPlacement = true, sourceExam?: 'CAPF'): SubjectPracticeInventory {
+  const sourceQuestions = sourceExam ? getExamQuestions(sourceExam) : pyqQuestions;
   const subjects = new Map<string, PracticeSubject>();
   const nodes = new Map<string, PracticeInventoryNode>();
   const links = new Map<string, PracticeInventoryLink>();
@@ -245,7 +248,7 @@ export function getSubjectPracticeInventory(multiPlacement = true): SubjectPract
     for(const [source,target]of[[subjectId,headId],[headId,topicId],[topicId,subtopicId]])if(!links.has(`${source}->${target}`))links.set(`${source}->${target}`,{source,target,subjectId,questionCount:0,examCounts:emptyExamCounts()});
   }
 
-  for (const question of pyqQuestions) {
+  for (const question of sourceQuestions) {
     const primary = multiPlacement?getQuestionPath(question):getLegacyQuestionPath(question);
     const paths = multiPlacement ? getQuestionPaths(question) : primary ? [primary] : [];
     if (!paths.length) continue;
@@ -308,7 +311,7 @@ export function getSubjectPracticeInventory(multiPlacement = true): SubjectPract
     }
   }
 
-  const legacyRestoreAliases=multiPlacement?bridgeLegacyPlacements(subjects,nodes,new Map(pyqQuestions.map(q=>[q.id,q.exam]))):undefined;
+  const legacyRestoreAliases=multiPlacement?bridgeLegacyPlacements(subjects,nodes,new Map(sourceQuestions.map(q=>[q.id,q.exam]))):undefined;
   if(multiPlacement)for(const node of nodes.values())if(node.legacyOnly&&node.parentId)links.set(`${node.parentId}->${node.id}`,{source:node.parentId,target:node.id,subjectId:node.subjectId,questionCount:node.questionCount,examCounts:node.examCounts});
   const legacyQuestionSets: Record<string, string[]> = {};
   for (const [oldTaxonomyId, questionIds] of Object.entries(historicalPhysicalQuestionSets)) {
@@ -334,9 +337,9 @@ export function getSubjectPracticeInventory(multiPlacement = true): SubjectPract
   return {
     version: multiPlacement ? 4 : 3,
     ...(multiPlacement?{taxonomyVersion:PRELIMS_TAXONOMY_VERSION,legacyRestoreAliases}:{}),
-    totalCount: pyqQuestions.length,
+    totalCount: sourceQuestions.length,
     mappedCount,
-    unmappedCount: pyqQuestions.length - mappedCount,
+    unmappedCount: sourceQuestions.length - mappedCount,
     subjects: [...subjects.values()].sort((a, b) => (subjectOrder.get(a.label) ?? 99) - (subjectOrder.get(b.label) ?? 99) || a.label.localeCompare(b.label)),
     nodes: [...nodes.values()].sort((a, b) => a.subjectId.localeCompare(b.subjectId) || a.kind.localeCompare(b.kind) || a.order - b.order || a.label.localeCompare(b.label)),
     links: [...links.values()].sort((a, b) => a.subjectId.localeCompare(b.subjectId) || a.source.localeCompare(b.source) || a.target.localeCompare(b.target)),

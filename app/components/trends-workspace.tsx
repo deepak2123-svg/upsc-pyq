@@ -10,7 +10,9 @@ import {useHydrated} from '../../lib/use-hydrated';
 import {PreparationSelector} from './preparation-selector';
 import {TrendsRankChart} from './trends-rank-chart';
 
-const viewsByExam:Record<PreparationExam,PreparationView[]>={
+export type TrendExam = PreparationExam | 'CAPF';
+const viewsByExam:Record<TrendExam,PreparationView[]>={
+ CAPF:[{id:'capf-paper-i',paper:'Paper I',label:'Paper I',subjectIds:[]}],
  NDA:[
   {id:'nda-english',paper:'GAT',label:'English',subjectIds:[]},
   {id:'nda-science',paper:'GAT',label:'Science',subjectIds:[]},
@@ -31,8 +33,8 @@ const ranges=[5,10,0] as const;
 const format=(value:number)=>new Intl.NumberFormat('en-IN').format(value);
 type TrendRow={component:string;subcomponent:string;subject:string;topic:string;subtopic:string;taxonomyId?:string|null;studyPath?:string;cells:Record<string,number>;total:number;recent:number};
 
-export function TrendsWorkspace({questions,initialExam,initialViewId,coverage}:{questions:TrendQuestion[];initialExam:PreparationExam;initialViewId?:string;coverage:Record<string,Record<number,PaperCoverage>>}){
- const [exam,setExam]=useState<PreparationExam>(initialExam);
+export function TrendsWorkspace({questions,initialExam,initialViewId,coverage}:{questions:TrendQuestion[];initialExam:TrendExam;initialViewId?:string;coverage:Record<string,Record<number,PaperCoverage>>}){
+ const [exam,setExam]=useState<TrendExam>(initialExam);
  const [activeView,setActiveView]=useState<PreparationView>(viewsByExam[initialExam].find(view=>view.id===initialViewId)??viewsByExam[initialExam][0]);
  const [range,setRange]=useState<(typeof ranges)[number]>(10);
  const [expandedComponent,setExpandedComponent]=useState<string|null>(null);
@@ -75,13 +77,13 @@ export function TrendsWorkspace({questions,initialExam,initialViewId,coverage}:{
  },[rows]);
  const selectedTotal=componentRows.reduce((sum,row)=>sum+row.total,0);
  const maxCell=Math.max(1,...componentRows.flatMap(row=>Object.values(row.cells)));
- const currentCoverage=exam==='CSE'?coverage[activeView.paper===CSE_CSAT_PAPER?'CSE:csat':'CSE:paper']:undefined;
- function chooseExam(next:PreparationExam){setExpandedComponent(null);setExam(next);setActiveView(viewsByExam[next][0]);}
+ const currentCoverage=exam==='CSE'?coverage[activeView.paper===CSE_CSAT_PAPER?'CSE:csat':'CSE:paper']:exam==='CAPF'?coverage['CAPF:paper']:undefined;
+ function chooseExam(next:TrendExam){setExpandedComponent(null);setExam(next);setActiveView(viewsByExam[next][0]);}
  function chooseView(next:PreparationView){setExpandedComponent(null);setActiveView(next);}
  return <main className="trends-page">
   <h1>Question trends</h1>
   <div className="trends-toolbar">
-   <PreparationSelector exam={exam} views={viewsByExam[exam]} activeView={activeView} disabled={!ready} onExam={chooseExam} onView={chooseView}/>
+   <PreparationSelector onCapf={() => chooseExam('CAPF')} exam={exam} views={viewsByExam[exam]} activeView={activeView} disabled={!ready} onExam={chooseExam} onView={chooseView}/>
    <div className="trends-range" role="group" aria-label="Years">{ranges.map(value=><button type="button" key={value} aria-pressed={range===value} onClick={()=>setRange(value)}>{value?`Last ${value}`:'All years'}</button>)}</div>
   </div>
   <div className="trends-context"><h2>{exam} · {activeView.paper}{sectioned?` · ${activeView.label}`:''}</h2><span>{componentRows.length?`${format(selectedTotal)} questions · ${Math.min(...years)}–${Math.max(...years)}`:'No mapped questions'}</span></div>
