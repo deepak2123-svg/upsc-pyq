@@ -12,7 +12,7 @@ export type PracticePromptBlock =
   };
 
 const numberedMarker = /(?<!\S)(\d{1,2})([.)])\s+/g;
-const romanMarker = /(?<!\S)(I|II|III|IV|V|VI|VII|VIII|IX|X)([.)])\s+/gi;
+const romanMarker = /(?<!\S)(?<!\bbox\s)(I|II|III|IV|V|VI|VII|VIII|IX|X)([.)])\s+/gi;
 const instructionMarker = /\s+(?=(?:Select|Choose) the (?:correct )?answer\b|Which (?:one )?of the (?:following|statements|above)\b|How many of the (?:above|following)\b)/i;
 const leadingArabicMarker = /^\s*(\d{1,2})([.)])\s+(.+)$/;
 const leadingRomanMarker = /^\s*(I|II|III|IV|V|VI|VII|VIII|IX|X)([.)])\s+(.+)$/i;
@@ -378,7 +378,7 @@ function dataTableBlocks(lines: string[]): PracticePromptBlock[] | null {
   const rows = hasSeparator ? tableRows.slice(1) : tableRows;
   if (rows.length === 0) return null;
   if (!hasHeadings && (rows.length < 2 || (!explicitGrid && !rows.every(([marker], index) => marker === `${index + 1}.`)))) return null;
-  if (rows.some(row => row.length !== headings.length || row.some(cell => !cell))) return null;
+  if (rows.some(row => row.length !== headings.length || (!hasSeparator && row.some(cell => !cell)))) return null;
   return [
     ...lines.slice(0, start).map(text => ({ kind: 'text' as const, text })),
     { kind: 'data-table', headings: hasHeadings ? headings : [], rows },
