@@ -182,7 +182,7 @@ test("multi-placement inventory conserves every unique parent and examination co
   latestPaper.questions.unshift(...JSON.parse(await readFile(new URL('../content/cse-2018-gs-i-official-paper.json',import.meta.url),'utf8')).questions);
   latestPaper.questions.unshift(...JSON.parse(await readFile(new URL('../content/cse-2017-gs-i-official-paper.json',import.meta.url),'utf8')).questions);
   latestPaper.questions.unshift(...JSON.parse(await readFile(new URL('../content/cse-2013-gs-i-official-paper.json',import.meta.url),'utf8')).questions);
-  for (const year of [2020, 2021, 2022, 2023, 2024, 2025, 2026]) {
+  for (const year of [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]) {
     const paper = JSON.parse(await readFile(new URL(`../content/capf-${year}-i-official-paper.json`, import.meta.url), 'utf8'));
     latestPaper.questions.unshift(...paper.questions.filter(q => q.preparationScope === 'gs'));
   }
@@ -218,7 +218,8 @@ test("multi-placement inventory conserves every unique parent and examination co
   projectGeomorphicReview(expectedFirstChapter, 'syllabus:geography/physical-geography/universe-solar-system-shape-and-size-of-earth/');
   assert.equal(byId.get(firstPhysicalChapter).questionCount,expectedFirstChapter.size);
   assert.equal(byId.get(otherGeomorphology).questionCount, 7);
-  assert.equal(byId.get(planets).questionCount, 8);
+  assert.equal(byId.get(planets).questionCount, 9);
+  assert.ok(byId.get(planets).questionIdsByExam.CAPF.includes('capf-2019-i-111'), 'Inner planets belong under Planets');
   assert.ok(!byId.get(planets).questionIdsByExam.CAPF.includes('capf-2022-i-120'), 'Marsupial fossil dating belongs in geological eras');
   assert.ok(!byId.get(planets).questionIdsByExam.CSE.includes('cse-2025-gs-i-29'));
   assert.ok(byId.get(planets).questionIdsByExam.NDA.includes('nda-2026-i-119'),'Fresh terrestrial-planet placement must reach the live leaf');
@@ -858,7 +859,8 @@ test("questions that depend on an original figure carry that asset into snapshot
   assert.ok(question, "CAPF 2019 Q120 should remain in the Geography snapshot");
   assert.deepEqual(question.figure, {
     src: "/question-figures/capf-2019-i-q120-map.png",
-    alt: "Original CAPF 2019 map of Sikkim with four numbered border locations",
+    alt: "A map of Sikkim oriented north. Locations 1, 2, 3, and 4 are marked along the eastern, southeastern, southern, and western sides respectively.",
+    after: "List II (Location in map)",
   });
   const figure = await readFile(new URL("../public/question-figures/capf-2019-i-q120-map.png", import.meta.url));
   assert.ok(figure.length > 10_000, "the original map crop should be a substantive image asset");
