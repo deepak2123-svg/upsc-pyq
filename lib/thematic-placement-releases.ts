@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import released from '../content/thematic-placement-releases.json' with { type: 'json' };
+import { acceptedAnswerOptions } from './answer-options';
 import type { PreparationInventory } from './preparation-catalog';
 import { isPreparationExam, type PreparationExam } from './preparation-exams';
 import type { ExamCounts, PracticeInventoryNode, PracticeSubject, PyqQuestion } from './pyq-catalog';
@@ -18,6 +19,7 @@ type ReleasedPlacement = Placement & {
   viewId: string;
   expectedSourceTextHash: string;
   expectedOptionsHash: string;
+  expectedAnswerHash: string;
   legacy?: Placement;
 };
 
@@ -43,7 +45,8 @@ function validateReleases(releases: readonly ThematicPlacementRelease[]) {
       const key = JSON.stringify([row.target, row.viewId, row.questionId]);
       if (typeof row.questionId !== 'string' || !row.questionId || !isPreparationExam(row.target) ||
           typeof row.viewId !== 'string' || !row.viewId || typeof row.expectedSourceTextHash !== 'string' ||
-          !/^[a-f0-9]{64}$/.test(row.expectedSourceTextHash) || !/^[a-f0-9]{64}$/.test(row.expectedOptionsHash) || seen.has(key)) {
+          !/^[a-f0-9]{64}$/.test(row.expectedSourceTextHash) || !/^[a-f0-9]{64}$/.test(row.expectedOptionsHash) ||
+          !/^[a-f0-9]{64}$/.test(row.expectedAnswerHash) || seen.has(key)) {
         throw new Error('Invalid or duplicate thematic release placement: ' + key);
       }
       seen.add(key);
@@ -117,6 +120,7 @@ export function applyThematicPlacementReleases(
     if (!question || !questionReview(question.id) || !questionEligible(question.id) ||
         question.sourceTextHash !== row.expectedSourceTextHash ||
         createHash('sha256').update(JSON.stringify(question.options)).digest('hex') !== row.expectedOptionsHash ||
+        createHash('sha256').update(JSON.stringify(acceptedAnswerOptions(question).sort())).digest('hex') !== row.expectedAnswerHash ||
         inventory.questionYearsById[question.id] !== question.year) {
       throw new Error('Question evidence changed or is ineligible for thematic release: ' + row.questionId);
     }

@@ -1,0 +1,259 @@
+{
+  "schema": 1,
+  "status": "narrow-boundary-review-complete",
+  "reviewerId": "coverage_projection",
+  "proposalId": "national-academic-and-public-service-institutions",
+  "scopeArtifact": "content/staging/cds-2025-ii-gk-taxonomy-boundaries-01.json",
+  "priorReviewArtifact": "content/staging/cds-2025-ii-gk-q16-boundary-review-a.json",
+  "priorReviewSha256": "3759f27a01fe8c383251e38025b5b3d124542aeb24c97c877f24718f1527b978",
+  "method": "Freshly reread all 22 verified question stems and four options against the revised concept boundary. This is a narrower adjudication by the same reviewer, with no new target eligibility decision.",
+  "narrowerDefinition": {
+    "label": "National academic and public-service institutions",
+    "classificationTag": "Static",
+    "testedConcept": "Identifying the Indian location of a national cross-disciplinary advanced-study body, a scientific or institutional research body without a more specific applicable sector leaf, or a national public-service training institution.",
+    "inclusions": [
+      "Match a national cross-disciplinary advanced-study body with its Indian city or campus.",
+      "Locate national scientific or institutional research organizations when institutional location is the tested concept and an established sector leaf does not own that specialized identity.",
+      "Match public administration, civil-service or diplomatic-service training institutes to their Indian cities or campuses."
+    ],
+    "exclusions": [
+      "Keep bodies defined by cultural, religious or heritage specialties in their corresponding sector leaves, including when the question tests a campus or headquarters.",
+      "Keep scientific bodies with a defined specialist sector in the corresponding sector leaf when that discipline resolves the institute identification.",
+      "Use neighbouring governance leaves for policy mandates, founding history, regulatory authority, officials, cadres, and public administration when the institution location is incidental.",
+      "Exclude institutions named only as distractors, commercial or private providers without a documented national public-service role, and city-level recognition or award questions."
+    ],
+    "proposedLayouts": {
+      "pdf": {
+        "subjectId": "subject:pdf-gs:polity",
+        "existingParentId": "pdf-gs:polity/topics/16/public-policy-and-administration",
+        "leaf": {
+          "id": "pdf-gs:polity/topics/16/subtopic:polity:governance:public-policy-and-administration:national-academic-and-public-service-institutions",
+          "label": "National academic and public-service institutions",
+          "parentId": "pdf-gs:polity/topics/16/public-policy-and-administration",
+          "kind": "subtopic"
+        }
+      },
+      "legacy": {
+        "subjectId": "subject:polity",
+        "existingParentId": "topic:polity:governance:public-policy-and-administration",
+        "leaf": {
+          "id": "subtopic:polity:governance:public-policy-and-administration:national-academic-and-public-service-institutions",
+          "label": "National academic and public-service institutions",
+          "parentId": "topic:polity:governance:public-policy-and-administration",
+          "kind": "subtopic"
+        }
+      }
+    },
+    "applicableViews": [
+      "nda-gs",
+      "cds-gk"
+    ],
+    "excludedViews": [
+      "cse-gs"
+    ],
+    "positiveExamples": [
+      {
+        "questionId": "cds-2025-ii-gk-016",
+        "kind": "verified-pyq",
+        "reason": "Verifies locations across an advanced-study body, a public administration institute, and a foreign-service training institute."
+      },
+      {
+        "kind": "official-institution-example",
+        "reason": "Locating Lal Bahadur Shastri National Academy of Administration in Mussoorie tests the site of a national civil-service training institution.",
+        "url": "https://www.lbsnaa.gov.in/menu/about-lbsnaa"
+      }
+    ],
+    "nearMissQuestionIds": [
+      "capf-2024-i-88",
+      "nda-2019-ii-126",
+      "nda-2023-ii-104"
+    ]
+  },
+  "proposedPlacementQuestionIds": [
+    "cds-2025-ii-gk-016"
+  ],
+  "preservedSectorMemberships": {
+    "legacy": [
+      {
+        "questionId": "nda-2023-ii-104",
+        "viewId": "nda-gs",
+        "leafId": "subtopic:current-affairs:sports-culture-recognition:culture-and-heritage-recognition:cultural-institutions"
+      },
+      {
+        "questionId": "nda-2019-ii-126",
+        "viewId": "nda-gs",
+        "leafId": "subtopic:history:art-culture:heritage-preservation:archaeological-institutions"
+      },
+      {
+        "questionId": "nda-2023-ii-104",
+        "viewId": "cds-gk",
+        "leafId": "subtopic:current-affairs:sports-culture-recognition:culture-and-heritage-recognition:cultural-institutions"
+      },
+      {
+        "questionId": "nda-2019-ii-126",
+        "viewId": "cds-gk",
+        "leafId": "subtopic:history:art-culture:heritage-preservation:archaeological-institutions"
+      },
+      {
+        "questionId": "nda-2023-ii-104",
+        "viewId": "cse-gs",
+        "leafId": "subtopic:current-affairs:sports-culture-recognition:culture-and-heritage-recognition:cultural-institutions"
+      },
+      {
+        "questionId": "nda-2019-ii-126",
+        "viewId": "cse-gs",
+        "leafId": "subtopic:history:art-culture:heritage-preservation:archaeological-institutions"
+      }
+    ],
+    "pdf": [
+      {
+        "questionId": "nda-2023-ii-104",
+        "viewId": "nda-gs",
+        "leafId": "pdf-gs:exam-specific/culture-and-heritage-recognition/subtopic:current-affairs:sports-culture-recognition:culture-and-heritage-recognition:cultural-institutions"
+      },
+      {
+        "questionId": "nda-2019-ii-126",
+        "viewId": "nda-gs",
+        "leafId": "pdf-gs:exam-specific/culture-and-heritage-recognition/reviewed/heritage-preservation-institutions"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "questionId": "capf-2024-i-88",
+      "reviewedTextSha256": "965383bc8590a6548086749063456ad99d139b3a1f4825470bda35a507c66efd",
+      "matchesNarrowedDefinition": false,
+      "rationale": "The IIPA statement concerns the founding recommendation and the other statement concerns accounts and audit reform. Neither requires the site of the institute."
+    },
+    {
+      "questionId": "cds-2016-2016-25",
+      "reviewedTextSha256": "9c706709e07f54d3c905d8a6e5c0316fc12070e810d0a4ad75625366818befa5",
+      "matchesNarrowedDefinition": false,
+      "rationale": "State Chief Secretary appointment and tenure are administrative service conditions. No research institute or public-service training campus is tested."
+    },
+    {
+      "questionId": "cds-2025-i-gk-106",
+      "reviewedTextSha256": "c1fe9e3ff5f3d18fdd89bc056c629a6d0b6124ddad98d170dc3d3987ab5e6186",
+      "matchesNarrowedDefinition": false,
+      "rationale": "The question distinguishes the organizations behind named cultural projects by who started them. The cities where those organizations are based are irrelevant."
+    },
+    {
+      "questionId": "cds-2025-i-gk-107",
+      "reviewedTextSha256": "f8ce9a474545dfe3cdd17b10bc27f57aca9ad57e0da55891083640f637877db3",
+      "matchesNarrowedDefinition": false,
+      "rationale": "Buddhist educational and cultural mandate identifies the required institution. City tags in the options are incidental, even when an option names an advanced-study institute."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-016",
+      "reviewedTextSha256": "9314755736b81d289f6b86a74ba582de584cc73d0a23cd9c2bc002cdda87eab3",
+      "matchesNarrowedDefinition": true,
+      "rationale": "Verifying the institute-city pairs is the solving step. The set contains a cross-disciplinary advanced-study institute and national institutes for public administration and diplomatic training."
+    },
+    {
+      "questionId": "cse-2014-gs-i-4",
+      "reviewedTextSha256": "909149ddeccbd2fa9ffe06b464e84a2809e33f838fb44a46fd997305f843a573",
+      "matchesNarrowedDefinition": false,
+      "rationale": "The pairs match development programmes with their responsible ministries. None of the options asks where an institute is based."
+    },
+    {
+      "questionId": "cse-2015-gs-i-44",
+      "reviewedTextSha256": "ca800e2172a4f9682c0a370f9a85769d013d2ab787142ddc74cd6ef5451a4b7e",
+      "matchesNarrowedDefinition": false,
+      "rationale": "Union executive power and Civil Services Board chairmanship are the two tested facts. Neither concerns a research body or training site."
+    },
+    {
+      "questionId": "cse-2015-gs-i-62",
+      "reviewedTextSha256": "8fc2d2f561ac08f0d7b0f040ad2317aad091db3c9e0599490c7ab7bfd30f1def",
+      "matchesNarrowedDefinition": false,
+      "rationale": "The two irrigation programme statements turn on launch and purpose, without a national institute or campus."
+    },
+    {
+      "questionId": "cse-2016-gs-i-84",
+      "reviewedTextSha256": "9b2e049a381f44a31a51f3b589bd712d74d5cc18b0e488cf7ae7507cfbec4f1d",
+      "matchesNarrowedDefinition": false,
+      "rationale": "DigiLocker programme affiliation and document access are tested. The reference to physical location concerns the user, independent of any institutional address."
+    },
+    {
+      "questionId": "cse-2020-gs-i-15",
+      "reviewedTextSha256": "921de3fba930f5064b8e4a272827a79cbc87591cd8e41eeafe99f8de19d2fa27",
+      "matchesNarrowedDefinition": false,
+      "rationale": "The stem asks the role of the bureaucracy in implementing policy. There is no named national research or training institute."
+    },
+    {
+      "questionId": "cse-2020-gs-i-3",
+      "reviewedTextSha256": "5c734175bf5d1577c8ae37adb260b0dd42b8d71228282a6c1ea51ac59b6b352c",
+      "matchesNarrowedDefinition": false,
+      "rationale": "Eligible works, reservations, fund carryover and inspection under MPLADS decide the answer. Education infrastructure illustrates spending, with no location-matching task."
+    },
+    {
+      "questionId": "cse-2022-gs-i-31",
+      "reviewedTextSha256": "daafb792bd134e89a2cd73bca5626ae46b10463a7108728341eccd6abf5942b1",
+      "matchesNarrowedDefinition": false,
+      "rationale": "The required distinction is which digital platforms use open-source foundations. It does not test the location of an institution."
+    },
+    {
+      "questionId": "cse-2022-gs-i-74",
+      "reviewedTextSha256": "400675dc2811f57c98db2e5133ae02c770d7cb02affc5c905f2b59c2b44f126c",
+      "matchesNarrowedDefinition": false,
+      "rationale": "The sanitation platform’s funding and the National Institute of Urban Affairs’ ministerial status and work are the tested attributes. Finding the institute’s location would not resolve either statement."
+    },
+    {
+      "questionId": "cse-2024-gs-i-50",
+      "reviewedTextSha256": "e38097f584194a009b37198e26f6272c6e3c300abd091c1f9e57d0339cb39d7b",
+      "matchesNarrowedDefinition": false,
+      "rationale": "The answer depends on eligibility and minimum-spend provisions under CSR rules. No research or training institute appears."
+    },
+    {
+      "questionId": "cse-2024-gs-i-98",
+      "reviewedTextSha256": "a9c3b7871acd9665551acfb04ec604e071476ee3084944c3bd68a2230f641c0c",
+      "matchesNarrowedDefinition": false,
+      "rationale": "Funding, digitisation of maps and records transliteration determine the digital land records answer. No institute location is required."
+    },
+    {
+      "questionId": "cse-2026-gs-i-51",
+      "reviewedTextSha256": "7867ce5cf9824489fc9faaa7e61c45f743a2914918275d46e8865374c006d389",
+      "matchesNarrowedDefinition": false,
+      "rationale": "Reporting a vaccine quality concern and stopping the contract test accountability. Training is part of the officer’s background, with no institute to locate."
+    },
+    {
+      "questionId": "cse-2026-gs-i-52",
+      "reviewedTextSha256": "4ed5c0f004b5dca7345dcc1c61d27e4eeae530f9885638fe2a54329b056a1f49",
+      "matchesNarrowedDefinition": false,
+      "rationale": "The proposed conflict-resolution measures test mediation and impact assessment. The district and project site establish the scenario, with no relevant institute location."
+    },
+    {
+      "questionId": "cse-2026-gs-i-53",
+      "reviewedTextSha256": "9ba05712dde93f21f6ac0891329bc6ae843a0282ab3f0d5683236ee41e9b5a96",
+      "matchesNarrowedDefinition": false,
+      "rationale": "The decision concerns limited disclosure, transparency and oversight in public procurement. The references to city and contractor are scenario details."
+    },
+    {
+      "questionId": "nda-2019-ii-126",
+      "reviewedTextSha256": "b0a3ebf123b5474769ae4e03d616e9c84e6b8c679cfa15b82fb75a05d145da93",
+      "matchesNarrowedDefinition": false,
+      "rationale": "Location is tested, but the body’s identity is specifically cultural-property conservation. Keep the heritage-preservation placement because conservation is the institution’s defining specialty.",
+      "retainSectorPlacement": true,
+      "evidenceUrl": "https://culture.gov.in/our-organisations/national-research-laboratory-conservation-cultural-property-lucknow"
+    },
+    {
+      "questionId": "nda-2023-ii-104",
+      "reviewedTextSha256": "d6f5771f020ad6415f7bc63d61ad93b237ece0d44765ed67c641a1a040c9d812",
+      "matchesNarrowedDefinition": false,
+      "rationale": "Location is tested, but Buddhist scholarship defines the central institute asked about. Keep its specialized cultural institution placement.",
+      "retainSectorPlacement": true,
+      "evidenceUrl": "https://www.culture.gov.in/files/annual_reports_document/Final_Min_of_Culture_Eng_AR_for_Net_14_09_23_18092023_0.pdf#page=130"
+    },
+    {
+      "questionId": "nda-2026-i-142",
+      "reviewedTextSha256": "602238f4f40b0b5bbf297b610f0f01ee98dda8c5c905a2b79244b397497f5c4b",
+      "matchesNarrowedDefinition": false,
+      "rationale": "The question asks which department is outside the Ministry of Home Affairs. Departmental structure resolves the alternatives."
+    },
+    {
+      "questionId": "nda-2026-i-144",
+      "reviewedTextSha256": "953d9e2c2e83fd15bda3240946000d091d22075ad4e2d69c928a26015d091864",
+      "matchesNarrowedDefinition": false,
+      "rationale": "A year-specific UNESCO designation identifies a city. No academic, research or professional-training institute is involved."
+    }
+  ]
+}

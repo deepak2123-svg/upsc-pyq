@@ -1,0 +1,626 @@
+{
+  "schema": 1,
+  "status": "candidate",
+  "reviewerId": "coverage_projection",
+  "paperId": "cds-2025-ii-gk",
+  "sources": {
+    "normalizedEvidence": {
+      "file": "upscpuraan-cds-2025-ii-gk-verified-evidence.json",
+      "sha256": "1762d609c72a634e61e8db39137bb3c68a20da9eb48aca2b13865eb8d4c18657"
+    },
+    "legacyBaseline": {
+      "file": "upscpuraan-count-fix-full-inventory.json",
+      "sha256": "c8d7e085acbe963daac742e000f0195a16a7c5636aedfa95e1e27c761c5745b7"
+    },
+    "pdfBaseline": {
+      "file": "upscpuraan-7a18bf7-live-inventory.json",
+      "sha256": "5f3277edb0d5860c07d2889de8e5396f529ace11722cd91030bcbd7a10e4e066"
+    }
+  },
+  "scope": "Placement roles approved by the normalized PDF pilot. Destination decisions still unresolved in that input are listed separately.",
+  "structuralMatching": [
+    "Identical stable IDs must be visible in the requested view in both layout captures.",
+    "PDF projection embeds the unchanged source catalogue subtopic after /subtopic:. The exact original ID must be visible in the requested legacy view.",
+    "Reviewed or scope leaves need a question-level candidate from the complete stem and options, approved solving rationale and legacy inventory evidence."
+  ],
+  "counts": {
+    "approvedPdfRoles": 363,
+    "sameStableId": 43,
+    "retainedSourceSubtopicId": 230,
+    "conceptCandidates": 64,
+    "ambiguous": 6,
+    "unmatchedGap": 17,
+    "proposedBothLayouts": 3,
+    "originalUnresolvedDestinationDecisions": 12
+  },
+  "originalUnresolvedDestinationDecisions": [
+    "Unresolved taxonomy gap for cds-2025-ii-gk-010 in cds-gk.",
+    "Unresolved taxonomy gap for cds-2025-ii-gk-010 in cse-gs.",
+    "Unresolved taxonomy gap for cds-2025-ii-gk-010 in nda-gs.",
+    "Unresolved taxonomy gap for cds-2025-ii-gk-016 in cds-gk.",
+    "Unresolved taxonomy gap for cds-2025-ii-gk-016 in nda-gs.",
+    "Unresolved taxonomy gap for cds-2025-ii-gk-107 in cds-gk.",
+    "Unresolved taxonomy gap for cds-2025-ii-gk-107 in cse-gs.",
+    "Unresolved taxonomy gap for cds-2025-ii-gk-107 in nda-gs.",
+    "Unresolved taxonomy gap for cds-2025-ii-gk-110 in cds-gk.",
+    "Unresolved taxonomy gap for cds-2025-ii-gk-118 in cds-gk.",
+    "Unresolved taxonomy gap for cds-2025-ii-gk-118 in cse-gs.",
+    "Unresolved taxonomy gap for cds-2025-ii-gk-118 in nda-gs."
+  ],
+  "manualCheckGroups": [
+    {
+      "questionId": "cds-2025-ii-gk-001",
+      "number": 1,
+      "pdfLeafId": "pdf-gs:history/modern-india/16/reviewed/post-independence-chronology",
+      "role": "primary",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "status": "candidate",
+      "finding": "unmatchedGap",
+      "legacyCandidateLeafIds": [],
+      "reason": "Post-1947 chronology spans diplomacy, a regional agreement and a nuclear test. Legacy National milestones is in Current Affairs and supplies no stable post-independence History boundary."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-004",
+      "number": 4,
+      "pdfLeafId": "pdf-gs:polity/topics/20/reviewed/women-s-legislative-reservation",
+      "role": "primary",
+      "viewIds": [
+        "cse-gs"
+      ],
+      "status": "candidate",
+      "finding": "conceptCandidates",
+      "legacyCandidateLeafIds": [
+        "subtopic:polity:elections:electoral-system:franchise-and-representation"
+      ],
+      "reason": "The constitutional amendment’s reach across representative bodies is directly tested. The legacy leaf contains the same Nari Shakti Vandan Adhiniyam in CSE 2024 GS I Q81. The Panchayats additional role is separate."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-004",
+      "number": 4,
+      "pdfLeafId": "pdf-gs:polity/topics/20/scope",
+      "role": "primary",
+      "viewIds": [
+        "cds-gk",
+        "nda-gs"
+      ],
+      "status": "candidate",
+      "finding": "conceptCandidates",
+      "legacyCandidateLeafIds": [
+        "subtopic:polity:elections:electoral-system:franchise-and-representation"
+      ],
+      "reason": "The constitutional amendment’s reach across representative bodies is directly tested. The legacy leaf contains the same Nari Shakti Vandan Adhiniyam in CSE 2024 GS I Q81. The Panchayats additional role is separate.",
+      "pdfScopePlaceholder": true
+    },
+    {
+      "questionId": "cds-2025-ii-gk-015",
+      "number": 15,
+      "pdfLeafId": "pdf-gs:polity/topics/02/reviewed/political-ideas-and-constitutions",
+      "role": "additional",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "status": "candidate",
+      "finding": "conceptCandidates",
+      "legacyCandidateLeafIds": [
+        "subtopic:polity:constitutional-foundations:political-concepts:political-theory"
+      ],
+      "reason": "Attribution of Integral Humanism tests the political doctrine independently of the civilian honour statement."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-017",
+      "number": 17,
+      "pdfLeafId": "pdf-gs:exam-specific/culture-and-heritage-recognition/reviewed/tribal-and-cultural-festivals",
+      "role": "primary",
+      "viewIds": [
+        "nda-gs"
+      ],
+      "status": "candidate",
+      "finding": "conceptCandidates",
+      "legacyCandidateLeafIds": [
+        "subtopic:history:art-culture:living-heritage:festivals-and-rituals"
+      ],
+      "reason": "Erok Sim and Sangken are identified through their associated communities and regional traditions."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-017",
+      "number": 17,
+      "pdfLeafId": "pdf-gs:history/medieval-india/10/reviewed/intangible-heritage",
+      "role": "primary",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs"
+      ],
+      "status": "candidate",
+      "finding": "conceptCandidates",
+      "legacyCandidateLeafIds": [
+        "subtopic:history:art-culture:living-heritage:festivals-and-rituals"
+      ],
+      "reason": "Erok Sim and Sangken are identified through their associated communities and regional traditions."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-018",
+      "number": 18,
+      "pdfLeafId": "pdf-gs:current-events/topics/18/reviewed/military-exercises",
+      "role": "primary",
+      "viewIds": [
+        "cse-gs"
+      ],
+      "status": "candidate",
+      "finding": "conceptCandidates",
+      "legacyCandidateLeafIds": [
+        "subtopic:current-affairs:defence-security:exercises-and-operations:military-exercises"
+      ],
+      "reason": "The item identifies the partner country in the Maitree military exercise."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-020",
+      "number": 20,
+      "pdfLeafId": "pdf-gs:history/modern-india/06/reviewed/congress-socialist-party",
+      "role": "primary",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "status": "candidate",
+      "finding": "conceptCandidates",
+      "legacyCandidateLeafIds": [
+        "subtopic:history:modern-india-national-movement:participation-in-nationalism:socialist-and-communist-currents"
+      ],
+      "reason": "The Congress Socialist Party’s founder is an organizational fact about the socialist current in the national movement."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-036",
+      "number": 36,
+      "pdfLeafId": "pdf-gs:science/topics/11/scope",
+      "role": "primary",
+      "viewIds": [
+        "cds-gk"
+      ],
+      "status": "candidate",
+      "finding": "conceptCandidates",
+      "legacyCandidateLeafIds": [
+        "subtopic:economy:agriculture:agricultural-economy:inputs"
+      ],
+      "reason": "The tested task is identifying nitrogen fertilisers. This is the underlying approved CSE leaf for the same item and includes published questions on agricultural use of urea and chemical fertilisers.",
+      "pdfScopePlaceholder": true
+    },
+    {
+      "questionId": "cds-2025-ii-gk-051",
+      "number": 51,
+      "pdfLeafId": "pdf-gs:history/modern-india/03/reviewed/permanent-settlement",
+      "role": "primary",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "status": "candidate",
+      "finding": "conceptCandidates",
+      "legacyCandidateLeafIds": [
+        "subtopic:history:modern-india-national-movement:colonial-economy:land-revenue-settlements"
+      ],
+      "reason": "The Permanent Settlement relations involving zamindars, jotedars and sharecroppers test colonial land revenue."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-052",
+      "number": 52,
+      "pdfLeafId": "pdf-gs:history/modern-india/06/reviewed/nationalist-writings-and-authors",
+      "role": "primary",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "status": "candidate",
+      "finding": "unmatchedGap",
+      "legacyCandidateLeafIds": [],
+      "reason": "Recognising nationalist-era publications and their editors or founders does not fit a regulation-focused Press policies leaf. The generic legacy Books and authors leaf sits under Current Affairs."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-056",
+      "number": 56,
+      "pdfLeafId": "pdf-gs:history/modern-india/13/reviewed/late-colonial-chronology",
+      "role": "primary",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "status": "candidate",
+      "finding": "conceptCandidates",
+      "legacyCandidateLeafIds": [
+        "subtopic:history:modern-india-national-movement:constitutional-developments:chronology-of-constitutional-politics"
+      ],
+      "reason": "The sequence links Civil Disobedience, the Gandhi-Irwin Pact, constitutional talks and the Muslim League resolution."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-057",
+      "number": 57,
+      "pdfLeafId": "pdf-gs:history/ancient-india/19/reviewed/archaeological-sites-and-crafts",
+      "role": "primary",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "status": "candidate",
+      "finding": "conceptCandidates",
+      "legacyCandidateLeafIds": [
+        "subtopic:history:ancient-india:sources-and-chronology:archaeology-and-dating"
+      ],
+      "reason": "It relates ancient places to archaeological finds and inscriptions. CSE 2021 GS I Q37 is a legacy example of this matching form."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-059",
+      "number": 59,
+      "pdfLeafId": "pdf-gs:history/modern-india/06/reviewed/nationalist-writings-and-authors",
+      "role": "primary",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs"
+      ],
+      "status": "candidate",
+      "finding": "unmatchedGap",
+      "legacyCandidateLeafIds": [],
+      "reason": "The approved CDS and CSE roles specifically concern modern patriotic literature. Legacy generic Books and authors loses that historical context. The distinct NDA Authors and works role already has a direct stable legacy ID."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-060",
+      "number": 60,
+      "pdfLeafId": "pdf-gs:history/ancient-india/11/reviewed/rock-cut-architecture",
+      "role": "primary",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "status": "candidate",
+      "finding": "conceptCandidates",
+      "legacyCandidateLeafIds": [
+        "subtopic:history:art-culture:architecture:rock-cut-architecture"
+      ],
+      "reason": "The claims concern Ellora’s architectural construction and represented faith traditions."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-061",
+      "number": 61,
+      "pdfLeafId": "pdf-gs:history/ancient-india/11/reviewed/rock-cut-and-buddhist-sites",
+      "role": "primary",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "status": "candidate",
+      "finding": "conceptCandidates",
+      "legacyCandidateLeafIds": [
+        "subtopic:history:ancient-india:sources-and-chronology:historical-geography"
+      ],
+      "reason": "The modern state of a Buddhist cave complex is the fact tested. Legacy CSE 2020 GS I Q97 and 2024 GS I Q55 are site-to-state examples."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-062",
+      "number": 62,
+      "pdfLeafId": "pdf-gs:history/ancient-india/11/reviewed/ajanta-murals",
+      "role": "primary",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "status": "candidate",
+      "finding": "conceptCandidates",
+      "legacyCandidateLeafIds": [
+        "subtopic:history:art-culture:painting:murals"
+      ],
+      "reason": "Ajanta mural figures and pictorial perspective are the tested characteristics."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-063",
+      "number": 63,
+      "pdfLeafId": "pdf-gs:history/modern-india/03/reviewed/indigo-cultivation-and-its-critics",
+      "role": "primary",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "status": "candidate",
+      "finding": "unmatchedGap",
+      "legacyCandidateLeafIds": [],
+      "reason": "Identifying the translation of a colonial indigo critique tests its literary source. Legacy peasant protest and agricultural commercialisation leaves classify the historical backdrop."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-064",
+      "number": 64,
+      "pdfLeafId": "pdf-gs:history/modern-india/05/reviewed/resistance-in-1857",
+      "role": "primary",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "status": "candidate",
+      "finding": "conceptCandidates",
+      "legacyCandidateLeafIds": [
+        "subtopic:history:modern-india-national-movement:popular-resistance:revolt-of-1857"
+      ],
+      "reason": "The people and their local actions are tied to the 1857 revolt."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-065",
+      "number": 65,
+      "pdfLeafId": "pdf-gs:history/modern-india/06/reviewed/nationalist-writings-and-authors",
+      "role": "primary",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "status": "candidate",
+      "finding": "unmatchedGap",
+      "legacyCandidateLeafIds": [],
+      "reason": "Anandamath is identified by nationalist symbolism. Generic books or a specific named political movement would omit the tested nationalist literature concept."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-067",
+      "number": 67,
+      "pdfLeafId": "pdf-gs:history/modern-india/10/reviewed/civil-disobedience-movement",
+      "role": "primary",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "status": "candidate",
+      "finding": "conceptCandidates",
+      "legacyCandidateLeafIds": [
+        "subtopic:history:modern-india-national-movement:gandhian-movements:civil-disobedience"
+      ],
+      "reason": "The named site is identified through Salt Satyagraha, part of Civil Disobedience."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-068",
+      "number": 68,
+      "pdfLeafId": "pdf-gs:history/modern-india/04/reviewed/anti-untouchability-campaigns",
+      "role": "primary",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "status": "candidate",
+      "finding": "ambiguous",
+      "legacyCandidateLeafIds": [
+        "subtopic:history:modern-india-national-movement:participation-in-nationalism:dalit-movements",
+        "subtopic:history:modern-india-national-movement:social-and-religious-reform:anti-caste-movements"
+      ],
+      "reason": "The named temple-entry campaign is a Dalit movement and an anti-caste campaign. Both existing legacy branches contain anti-untouchability questions. Adjudicate which better fits a site-identification item."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-069",
+      "number": 69,
+      "pdfLeafId": "pdf-gs:history/modern-india/10/reviewed/quit-india-movement",
+      "role": "primary",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "status": "candidate",
+      "finding": "conceptCandidates",
+      "legacyCandidateLeafIds": [
+        "subtopic:history:modern-india-national-movement:gandhian-movements:quit-india"
+      ],
+      "reason": "The item identifies the historical movement in which two named participants died."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-071",
+      "number": 71,
+      "pdfLeafId": "pdf-gs:development/topics/11/reviewed/markets-and-competition",
+      "role": "primary",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "status": "candidate",
+      "finding": "conceptCandidates",
+      "legacyCandidateLeafIds": [
+        "subtopic:economy:economic-foundations:core-concepts:markets-and-competition"
+      ],
+      "reason": "The identifying features of firms are compared across market structures."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-072",
+      "number": 72,
+      "pdfLeafId": "pdf-gs:development/topics/03/reviewed/foreign-investment",
+      "role": "primary",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "status": "candidate",
+      "finding": "conceptCandidates",
+      "legacyCandidateLeafIds": [
+        "subtopic:economy:external-sector:trade-and-exchange-rates:foreign-investment"
+      ],
+      "reason": "The fact being tested is a sector’s FDI cap. The budget is where the increase was announced."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-073",
+      "number": 73,
+      "pdfLeafId": "pdf-gs:development/topics/07/subtopic:economy:economic-foundations:inflation:shrinkflation-and-effective-unit-prices",
+      "role": "primary",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "status": "candidate",
+      "finding": "proposedBothLayouts",
+      "legacyCandidateLeafIds": [
+        "subtopic:economy:economic-foundations:inflation:shrinkflation-and-effective-unit-prices"
+      ],
+      "reason": "Both exact stable destinations are specified in the shrinkflation boundary proposal. The updated normalized evidence names the PDF leaf, but neither appears in the captured pre-amendment layouts."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-074",
+      "number": 74,
+      "pdfLeafId": "pdf-gs:current-events/topics/06/reviewed/economic-rankings-and-indices",
+      "role": "primary",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "status": "candidate",
+      "finding": "conceptCandidates",
+      "legacyCandidateLeafIds": [
+        "subtopic:current-affairs:economy-development:economic-reports-and-indices:economic-rankings"
+      ],
+      "reason": "The approved GS primary is India’s dated Global Innovation Index ranking. The separate NDA Science placement retains its original ID."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-077",
+      "number": 77,
+      "pdfLeafId": "pdf-gs:development/topics/03/reviewed/trade-policy",
+      "role": "primary",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "status": "candidate",
+      "finding": "conceptCandidates",
+      "legacyCandidateLeafIds": [
+        "subtopic:economy:external-sector:trade-and-exchange-rates:trade-policy"
+      ],
+      "reason": "The purpose and administration of Districts as Export Hubs are export policy and part of the Foreign Trade Policy."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-102",
+      "number": 102,
+      "pdfLeafId": "pdf-gs:geography/indian-geography/12/reviewed/national-transport-networks",
+      "role": "primary",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "status": "candidate",
+      "finding": "conceptCandidates",
+      "legacyCandidateLeafIds": [
+        "subtopic:geography:indian-geography:industry-and-transport:road-and-rail-networks"
+      ],
+      "reason": "The cities are checked against the route of the Golden Quadrilateral highway network."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-103",
+      "number": 103,
+      "pdfLeafId": "pdf-gs:geography/indian-geography/12/reviewed/indian-ports",
+      "role": "primary",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "status": "candidate",
+      "finding": "conceptCandidates",
+      "legacyCandidateLeafIds": [
+        "subtopic:geography:indian-geography:industry-and-transport:ports-and-waterways"
+      ],
+      "reason": "The statements pair major ports with the geographic waterways on which they sit."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-104",
+      "number": 104,
+      "pdfLeafId": "pdf-gs:environment/topics/14/scope",
+      "role": "primary",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "status": "candidate",
+      "finding": "unmatchedGap",
+      "legacyCandidateLeafIds": [],
+      "reason": "The question distinguishes atmospheric hazards from a physically different class. The nearest legacy leaves cover separate hazards, specific events or preparedness. A cross-hazard classification leaf is needed.",
+      "pdfScopePlaceholder": true
+    },
+    {
+      "questionId": "cds-2025-ii-gk-111",
+      "number": 111,
+      "pdfLeafId": "pdf-gs:polity/topics/16/reviewed/operational-developments",
+      "role": "primary",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs"
+      ],
+      "status": "candidate",
+      "finding": "conceptCandidates",
+      "legacyCandidateLeafIds": [
+        "subtopic:current-affairs:defence-security:exercises-and-operations:operational-developments"
+      ],
+      "reason": "The question distinguishes military operations by the country that undertook them."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-112",
+      "number": 112,
+      "pdfLeafId": "pdf-gs:science/topics/08/reviewed/defence-production",
+      "role": "primary",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs"
+      ],
+      "status": "candidate",
+      "finding": "conceptCandidates",
+      "legacyCandidateLeafIds": [
+        "subtopic:current-affairs:defence-security:defence-cooperation:defence-production"
+      ],
+      "reason": "Indigenous design, building organisations and production partnership are the tested characteristics of the naval craft."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-117",
+      "number": 117,
+      "pdfLeafId": "pdf-gs:science/topics/11/reviewed/crop-genomics",
+      "role": "primary",
+      "viewIds": [
+        "cse-gs"
+      ],
+      "status": "candidate",
+      "finding": "conceptCandidates",
+      "legacyCandidateLeafIds": [
+        "subtopic:science:health-biotechnology:biotechnology:genome-technologies"
+      ],
+      "reason": "Named genome-edited crop products and their traits are the application under examination. This exact primary is already approved for the same item in CDS GK and NDA Science."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-119",
+      "number": 119,
+      "pdfLeafId": "pdf-gs:development/topics/12/reviewed/global-capability-centres",
+      "role": "primary",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "status": "candidate",
+      "finding": "ambiguous",
+      "legacyCandidateLeafIds": [
+        "subtopic:economy:industry-services-infrastructure:industry-and-enterprise:industrial-history-and-development",
+        "subtopic:economy:industry-services-infrastructure:industry-and-enterprise:industrial-policy"
+      ],
+      "reason": "CDS I 2025 GK Q64 under Industrial history and development asks who established the first Global Capability Centre. Q119 tests the role of GCCs instead. Adjudicate whether the broader legacy development leaf admits this objective. The U-WIN secondary is independent."
+    }
+  ],
+  "releaseState": "Candidate notes only. Each remaining role requires a distinct legacy semantic decision or adjudication before publication."
+}

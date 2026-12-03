@@ -1,0 +1,217 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import { buildCds2025IiGkSourceRoster, readArchivedCds2025IiGkTranscript } from './build-cds-2025-ii-gk-review-packet.mjs';
+import { compareThematicReviews, loadReview } from './compare-thematic-reviews.mjs';
+import { THEMATIC_TARGETS, verifyThematicEvidence } from './verify-thematic-coverage.mjs';
+
+const hash = value => createHash('sha256').update(value).digest('hex');
+const tuple = (number, viewId) => JSON.stringify([number, viewId]);
+const asPlacements = placements => placements.map(text => {
+  const separator = text.indexOf(':');
+  return { role: text.slice(0, separator), leafId: text.slice(separator + 1) };
+});
+
+function shrinkflationBoundary(first, second) {
+  assert.notEqual(first.reviewerId, second.reviewerId, 'Boundary reviewers must be distinct');
+  const expected = new Set(first.firstBoundaryRead.questionIds);
+  assert.equal(expected.size, first.firstBoundaryRead.questionIds.length);
+  assert.deepEqual(new Set(second.rows.map(row => row.questionId)), expected);
+  assert.equal(second.rows.length, expected.size, 'Repeated boundary review');
+  const matching = second.rows.filter(row => row.outcome === 'fits-proposed-leaf');
+  assert.deepEqual(matching.map(row => row.questionId), first.firstBoundaryRead.proposedNewLeafQuestionIds);
+  assert.deepEqual(matching.map(row => row.questionId), [first.trigger.questionId]);
+  assert.ok(second.rows.every(row => row.outcome === 'fits-proposed-leaf' || row.outcome === 'outside-proposed-leaf'));
+  assert.equal(first.layouts.pdf.proposedLeafId, second.proposedLeaf.leafIds.pdf);
+  return first.trigger.viewIds.map(viewId => ({
+    number: 73, viewId, reviewerId: second.reviewerId,
+    decision: 'approved', confidence: 'high',
+    placements: [{ leafId: second.proposedLeaf.leafIds.pdf, role: 'primary' }],
+    rationale: matching[0].rationale,
+    competingRationale: 'The question contrasts a smaller quantity with the same sticker price. It requires neither index construction nor a cause of aggregate inflation.',
+  }));
+}
+
+function institutesBoundary(first, second, firstBytes) {
+  assert.notEqual(first.reviewerId, second.reviewerId, 'Boundary reviewers must be distinct');
+  assert.equal(second.firstReviewSha256, hash(firstBytes), 'The first boundary review has changed');
+  const outcomes = rows => new Map(rows.map(row => [row.questionId, row.matchesNarrowedDefinition]));
+  assert.equal(first.rows.length, outcomes(first.rows).size, 'Repeated first boundary review');
+  assert.equal(second.rows.length, outcomes(second.rows).size, 'Repeated second boundary review');
+  assert.deepEqual(outcomes(first.rows), outcomes(second.rows));
+  const matching = second.rows.filter(row => row.matchesNarrowedDefinition);
+  assert.deepEqual(matching.map(row => row.questionId), ['cds-2025-ii-gk-016']);
+  assert.deepEqual(second.proposedLeaf.viewIds, first.narrowerDefinition.applicableViews);
+  assert.equal(second.proposedLeaf.leafIds.pdf, first.narrowerDefinition.proposedLayouts.pdf.leaf.id);
+  return second.proposedLeaf.viewIds.map(viewId => ({
+    number: 16, viewId, reviewerId: second.reviewerId,
+    decision: 'approved', confidence: 'high',
+    placements: [{ leafId: second.proposedLeaf.leafIds.pdf, role: 'primary' }],
+    rationale: matching[0].rationale,
+    competingRationale: 'The associations depend on each institute’s location. Neither civil-service organisation nor specialised heritage institutes cover the three pairs.',
+  }));
+}
+
+function agreedBoundary({ number, proposal, firstRows, firstReviewer, second, firstOutcome, secondOutcome, viewIds, leafId, competingRationale }) {
+  assert.notEqual(firstReviewer, second.reviewerId, 'Boundary reviewers must be distinct');
+  const secondRows = new Map(second.rows.map(row => [row.questionId, row]));
+  assert.equal(secondRows.size, second.rows.length, 'Repeated second boundary review');
+  const expected = new Set([proposal, ...firstRows.map(row => row.questionId)]);
+  assert.deepEqual(new Set(secondRows.keys()), expected);
+  assert.equal(expected.size - Number(!firstRows.some(row => row.questionId === proposal)), firstRows.length, 'Repeated first boundary review');
+  for (const row of firstRows) assert.equal(firstOutcome(row), secondOutcome(secondRows.get(row.questionId)));
+  const matching = second.rows.filter(secondOutcome);
+  assert.deepEqual(matching.map(row => row.questionId), [proposal]);
+  return viewIds.map(viewId => ({
+    number, viewId, reviewerId: second.reviewerId, decision: 'approved', confidence: 'high',
+    placements: [{ leafId, role: 'primary' }], rationale: matching[0].rationale, competingRationale,
+  }));
+}
+
+function adjudicatedLateBoundary({ proposal, first, second, adjudication, secondOutcome, competingRationale }) {
+  const { number, questionId, proposalViewIds, pdf } = proposal;
+  const earlier = first.proposals.find(row => row.number === number).rows;
+  const later = new Map(second.rows.map(row => [row.questionId, row]));
+  assert.equal(later.size, second.rows.length, 'Repeated boundary review');
+  assert.deepEqual(new Set(later.keys()), new Set([questionId, ...earlier.map(row => row.questionId)]));
+  assert.equal(earlier.length + 1, later.size);
+  assert.equal(new Set([first.reviewerId, second.reviewerId, adjudication.reviewerId]).size, 3);
+  const reviewed = adjudication.rows.filter(row => row.number === number);
+  const disagreements = earlier.filter(row => row.outcome !== secondOutcome(later.get(row.questionId)));
+  assert.deepEqual(reviewed.map(row => row.questionId).sort(), disagreements.map(row => row.questionId).sort());
+  for (const row of reviewed) {
+    assert.equal(row.decision, secondOutcome(later.get(row.questionId)));
+    assert.ok(row.rationale && row.competingRationale);
+  }
+  const pilot = later.get(questionId);
+  assert.equal(secondOutcome(pilot), 'fits-proposed-leaf');
+  return proposalViewIds.map(viewId => ({
+    number, viewId, reviewerId: second.reviewerId, decision: 'approved', confidence: 'high',
+    placements: [{ leafId: pdf.leafId, role: 'primary' }], rationale: pilot.rationale, competingRationale,
+  }));
+}
+
+export function buildCds2025IiGkThematicEvidence({ source, archivedBytes, first, second, adjudications, boundaryResolutions = [], leaves }) {
+  const numbers = Array.from({ length: source.sourceIdentity.expectedSlots }, (_, index) => index + 1);
+  const { questions: questionsBySource } = buildCds2025IiGkSourceRoster({ archivedBytes, evidence: source });
+  const sourcePdfSha256 = source.sourceIdentity.questionPaperSha256;
+  const comparison = compareThematicReviews({ expectedNumbers: numbers, sourcePdfSha256, first, second });
+  assert.equal(comparison.questionsCompared, numbers.length, 'Missing reviewer questions');
+  const required = new Set(comparison.adjudication.map(row => tuple(row.number, row.viewId)));
+  const decisions = new Map();
+  for (const group of adjudications) {
+    for (const { number, viewId, ...review } of group.rows) {
+      assert.ok(numbers.includes(number) && THEMATIC_TARGETS.includes(viewId), 'Unexpected adjudication scope');
+      const key = tuple(number, viewId);
+      assert.ok(!decisions.has(key), 'Duplicate adjudication for ' + key);
+      decisions.set(key, { ...review, reviewerId: group.reviewerId });
+    }
+  }
+  for (const key of required) assert.ok(decisions.has(key), 'Missing adjudication for ' + key);
+  for (const { number, viewId, ...resolution } of boundaryResolutions) {
+    const key = tuple(number, viewId);
+    assert.equal(decisions.get(key)?.decision, 'gap', 'Boundary resolution must close a recorded gap');
+    decisions.set(key, resolution);
+  }
+
+  const paperId = source.paperId;
+  const { exam, year, bookletSeries, questionPaperUrl } = source.sourceIdentity;
+  const { url: answerKeyUrl, sha256: answerKeySha256 } = source.answerKey;
+  const reviewerRows = [first, second].map(reviewer => {
+    const rows = loadReview(reviewer, new Set(numbers));
+    return { reviewerId: reviewer.reviewerId, rows };
+  });
+  const evidence = {
+    expectedPaperIds: [paperId],
+    sourcePdfSha256,
+    answerKeySha256,
+    leaves,
+    papers: [{
+      paperId, exam, year, expectedQuestionNumbers: numbers,
+      questionSlots: questionsBySource.map(question => ({
+        number: question.questionNumber,
+        questionId: question.id,
+        disposition: 'official-final',
+        evidence: `Series ${bookletSeries} official question PDF, page ${question.sourcePdfPage} (${questionPaperUrl}). Verified final key (${answerKeyUrl}), cell ${question.questionNumber}, option ${question.acceptedAnswers[0]}.`,
+      })),
+    }],
+    questions: questionsBySource.map(question => ({
+      questionId: question.id,
+      paperId,
+      number: question.questionNumber,
+      expectedSourceTextHash: question.sourceTextHash,
+      expectedOptionsHash: question.optionsHash,
+      expectedAnswerHash: question.answerHash,
+      decisions: THEMATIC_TARGETS.map(viewId => {
+        const reviews = reviewerRows.map(({ reviewerId, rows }) => {
+          const decision = rows.get(question.questionNumber)[viewId];
+          return { ...decision, reviewerId, placements: asPlacements(decision.placements) };
+        });
+        const adjudication = decisions.get(tuple(question.questionNumber, viewId));
+        return { viewId, reviews, ...(adjudication ? { adjudication } : {}) };
+      }),
+    })),
+  };
+  return { evidence, report: verifyThematicEvidence(evidence, { requirePaperScope: true }) };
+}
+
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  try {
+    const [inventoryFile, outputFile] = process.argv.slice(2);
+    assert.ok(inventoryFile && outputFile, 'Usage: node scripts/build-cds-2025-ii-gk-thematic-evidence.mjs INVENTORY.json OUTPUT.json');
+    const prefix = '../content/staging/cds-2025-ii-gk-';
+    const read = path => JSON.parse(readFileSync(path, 'utf8'));
+    const stagedPath = name => new URL(prefix + name + '.json', import.meta.url);
+    const staged = name => read(stagedPath(name));
+    const source = staged('source-reconciliation');
+    const archivedBytes = readArchivedCds2025IiGkTranscript();
+    const leaves = read(inventoryFile).leaves;
+    const q73 = staged('q73-boundary-review-b');
+    const q16 = staged('q16-narrow-boundary-review-b');
+    const q10 = staged('q10-boundary-review-a');
+    const q118 = staged('q118-boundary-review-b');
+    const lateFirst = staged('taxonomy-boundary-review-a-03');
+    const lateProposals = staged('taxonomy-boundaries-03');
+    const lateAdjudication = staged('late-boundary-adjudication');
+    const hasLeaf = leafId => leaves.some(leaf => leaf.leafId === leafId);
+    const q16First = readFileSync(stagedPath('q16-narrow-boundary-review-a'));
+    const { evidence, report } = buildCds2025IiGkThematicEvidence({
+      source, archivedBytes, first: staged('thematic-review-a'), second: staged('thematic-review-b'),
+      adjudications: ['01', '02', '03'].map(suffix => staged('adjudication-' + suffix)),
+      boundaryResolutions: [
+        ...(hasLeaf(q73.proposedLeaf.leafIds.pdf) ? shrinkflationBoundary(staged('taxonomy-boundaries-02'), q73) : []),
+        ...(hasLeaf(q16.proposedLeaf.leafIds.pdf) ? institutesBoundary(JSON.parse(q16First), q16, q16First) : []),
+        ...(hasLeaf(q10.proposedLeaf.leafIds.pdf) ? agreedBoundary({
+          number: 10, proposal: q10.verifiedTrigger.questionId, firstRows: q10.rows, firstReviewer: q10.reviewerId,
+          second: staged('q10-boundary-review-b'), firstOutcome: row => row.outcome === 'fits-proposed-leaf',
+          secondOutcome: row => row.matchesProposedDefinition, viewIds: q10.proposedLeaf.viewIds, leafId: q10.proposedLeaf.leafIds.pdf,
+          competingRationale: 'Social reform, agrarian movements and post-independence developments each cover only part of the relative chronology required.',
+        }) : []),
+        ...(hasLeaf(q118.proposedLeaf.leafIds.pdf) ? agreedBoundary({
+          number: 118, proposal: q118.triggerEvidence.questionId, firstRows: lateFirst.proposals.find(row => row.number === 118).rows,
+          firstReviewer: lateFirst.reviewerId, second: q118, firstOutcome: row => row.outcome === 'fits-proposed-leaf',
+          secondOutcome: row => row.outcome === 'fits-proposed-leaf', viewIds: q118.proposedLeaf.viewIds,
+          leafId: q118.proposedLeaf.leafIds.pdf,
+          competingRationale: 'The item tests an aggregate credit indicator. It does not require firm creditworthiness or the real-output business cycle.',
+        }) : []),
+        ...lateProposals.proposals.filter(row => [107, 110].includes(row.number) && hasLeaf(row.pdf.leafId)).flatMap(proposal =>
+          adjudicatedLateBoundary({
+            proposal, first: lateFirst, second: staged('q' + proposal.number + '-boundary-review-b'), adjudication: lateAdjudication,
+            secondOutcome: proposal.number === 107 ? row => row.outcome
+              : row => row.matchesProposedDefinition ? 'fits-proposed-leaf' : 'outside-proposed-leaf',
+            competingRationale: proposal.number === 107
+              ? 'The question identifies who administers four data collections. It requires neither a reported result nor the organisation of development planning.'
+              : 'The named text and its author determine the answer. No military exercise, equipment or organisational function is tested.',
+          })),
+      ],
+      leaves,
+    });
+    writeFileSync(outputFile, JSON.stringify(evidence, null, 2) + '\n');
+    console.log(JSON.stringify({ counts: report.counts, errors: report.errors }, null, 2));
+    if (report.errors.length) process.exitCode = 1;
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
+}

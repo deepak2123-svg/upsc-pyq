@@ -1,0 +1,645 @@
+{
+  "reviewerId": "coverage_projection",
+  "rows": [
+    {
+      "number": 42,
+      "viewId": "nda-gs",
+      "decision": "no-fit",
+      "confidence": "high",
+      "placements": [],
+      "rationale": "Distinguishing human diseases by airborne spread is a foundational science task for the dedicated NDA GAT Science view.",
+      "competingRationale": "The NDA GS Biology scope node is a broad fallback and supplies no extra tested GS theme."
+    },
+    {
+      "number": 42,
+      "viewId": "nda-science",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "subtopic:science:health-biotechnology:disease-and-immunity:transmission",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The choices test which disease is transmitted through the air, directly matching the disease-transmission leaf.",
+      "competingRationale": "The available Transmission leaf resolves the purported gap. General categories for diagnosis or pathogens would lose the actual distinction."
+    },
+    {
+      "number": 43,
+      "viewId": "nda-gs",
+      "decision": "no-fit",
+      "confidence": "high",
+      "placements": [],
+      "rationale": "The only knowledge required is which groups make up the ABO blood typing system, covered by human biology in NDA GAT Science.",
+      "competingRationale": "A broad Biology allocation in NDA GS would duplicate the same scientific task and would add no public-health or current-affairs concept."
+    },
+    {
+      "number": 44,
+      "viewId": "nda-gs",
+      "decision": "no-fit",
+      "confidence": "high",
+      "placements": [],
+      "rationale": "The task identifies which anatomical structure belongs outside the human male reproductive system, a dedicated NDA GAT Science subject.",
+      "competingRationale": "NDA GS Biology scope is broad. The item involves neither population policy nor any distinct GS topic."
+    },
+    {
+      "number": 45,
+      "viewId": "nda-gs",
+      "decision": "no-fit",
+      "confidence": "high",
+      "placements": [],
+      "rationale": "Naming the three major divisions of a human brain is foundational nervous-system anatomy within NDA GAT Science.",
+      "competingRationale": "The NDA GS Biology scope leaf provides no more specific destination or independently tested GS knowledge."
+    },
+    {
+      "number": 46,
+      "viewId": "nda-gs",
+      "decision": "no-fit",
+      "confidence": "high",
+      "placements": [],
+      "rationale": "Identifying the mineral compound that makes up enamel is a foundational science fact. The chemistry of everyday materials is covered under NDA GAT Science.",
+      "competingRationale": "Both broad NDA GS Science placeholders would duplicate the dedicated Science placement. The stem adds no separate public-health or social topic."
+    },
+    {
+      "number": 46,
+      "viewId": "nda-science",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "subtopic:science:chemistry:materials-and-applications:everyday-chemicals",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The choices are compounds, and the decisive fact is the chemical composition of enamel, an everyday biological material.",
+      "competingRationale": "Digestive organs and enzymes concerns structure or function. The question requires no knowledge of mastication, digestive anatomy, or enzymes."
+    },
+    {
+      "number": 46,
+      "viewId": "cds-gk",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:science/topics/02/subtopic:science:chemistry:materials-and-applications:everyday-chemicals",
+          "role": "primary"
+        }
+      ],
+      "rationale": "Identifying the compound in enamel belongs with the composition of common materials in General Science chemistry.",
+      "competingRationale": "Nutrition and digestion captures function and nutrient processing. The question tests no digestive role, process, or dietary fact."
+    },
+    {
+      "number": 46,
+      "viewId": "cse-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:science/topics/02/subtopic:science:chemistry:materials-and-applications:everyday-chemicals",
+          "role": "primary"
+        }
+      ],
+      "rationale": "Identifying the compound in enamel belongs with the composition of common materials in General Science chemistry.",
+      "competingRationale": "Nutrition and digestion captures function and nutrient processing. The question tests no digestive role, process, or dietary fact."
+    },
+    {
+      "number": 47,
+      "viewId": "nda-gs",
+      "decision": "no-fit",
+      "confidence": "high",
+      "placements": [],
+      "rationale": "Identifying villi from their appearance and position is small-intestine anatomy for the dedicated NDA GAT Science view.",
+      "competingRationale": "A broad Biology scope on NDA GS would duplicate one anatomy concept. The stem contains no general public nutrition issue."
+    },
+    {
+      "number": 48,
+      "viewId": "nda-gs",
+      "decision": "no-fit",
+      "confidence": "high",
+      "placements": [],
+      "rationale": "The options require distinguishing disaccharides from other carbohydrate classes, which is biomolecule science.",
+      "competingRationale": "The NDA GS Biology scope leaf is broader than the available NDA GAT Science biomolecules destination. No additional GS topic is tested."
+    },
+    {
+      "number": 49,
+      "viewId": "nda-gs",
+      "decision": "no-fit",
+      "confidence": "high",
+      "placements": [],
+      "rationale": "Finding the structure present in a prokaryotic cell tests organelles and cell organization within NDA GAT Science.",
+      "competingRationale": "A main NDA GS Biology scope entry would duplicate a specific Science leaf without expanding subject coverage."
+    },
+    {
+      "number": 50,
+      "viewId": "nda-gs",
+      "decision": "no-fit",
+      "confidence": "high",
+      "placements": [],
+      "rationale": "The question tests the pH distinction between acidic, neutral, and basic solutions. That concept belongs in NDA GAT Science chemistry.",
+      "competingRationale": "The broad Chemistry scope in NDA GS adds no distinct context such as water quality or environmental acidification."
+    },
+    {
+      "number": 52,
+      "viewId": "nda-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:history/modern-india/06/reviewed/nationalist-writings-and-authors",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The needed relationships link a reform or nationalist-era journal, newspaper, and pamphlet to the relevant editor, founder, or author.",
+      "competingRationale": "Generic authorship or political-associations leaves miss the combined press and pamphlet links. No separate event chronology is tested."
+    },
+    {
+      "number": 52,
+      "viewId": "cds-gk",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:history/modern-india/06/reviewed/nationalist-writings-and-authors",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The needed relationships link a reform or nationalist-era journal, newspaper, and pamphlet to the relevant editor, founder, or author.",
+      "competingRationale": "Generic authorship or political-associations leaves miss the combined press and pamphlet links. No separate event chronology is tested."
+    },
+    {
+      "number": 52,
+      "viewId": "cse-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:history/modern-india/06/reviewed/nationalist-writings-and-authors",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The needed relationships link a reform or nationalist-era journal, newspaper, and pamphlet to the relevant editor, founder, or author.",
+      "competingRationale": "Generic authorship or political-associations leaves miss the combined press and pamphlet links. No separate event chronology is tested."
+    },
+    {
+      "number": 57,
+      "viewId": "nda-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:history/ancient-india/19/reviewed/archaeological-sites-and-crafts",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The question links historical sites to identifiable ancient material, built, or inscriptional evidence.",
+      "competingRationale": "An inscriptions-only or mapping leaf would cover only part of the matching task. Identification of sites by evidence is the common requirement."
+    },
+    {
+      "number": 57,
+      "viewId": "cds-gk",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:history/ancient-india/19/reviewed/archaeological-sites-and-crafts",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The question links historical sites to identifiable ancient material, built, or inscriptional evidence.",
+      "competingRationale": "An inscriptions-only or mapping leaf would cover only part of the matching task. Identification of sites by evidence is the common requirement."
+    },
+    {
+      "number": 57,
+      "viewId": "cse-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:history/ancient-india/19/reviewed/archaeological-sites-and-crafts",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The question links historical sites to identifiable ancient material, built, or inscriptional evidence.",
+      "competingRationale": "An inscriptions-only or mapping leaf would cover only part of the matching task. Identification of sites by evidence is the common requirement."
+    },
+    {
+      "number": 59,
+      "viewId": "nda-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:exam-specific/books-and-authors/subtopic:current-affairs:sports-culture-recognition:books-and-authors:authors-and-works",
+          "role": "primary"
+        }
+      ],
+      "rationale": "Identifying the author of the named commemorative poem is an exact fit for the NDA Authors and works leaf.",
+      "competingRationale": "A historical placement about resistance in 1857 would require knowledge of an event or leader. The Rani is already named; the tested fact is literary authorship."
+    },
+    {
+      "number": 59,
+      "viewId": "cds-gk",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:history/modern-india/06/reviewed/nationalist-writings-and-authors",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The required author-work link concerns a modern Indian patriotic poem that commemorates resistance to colonial power.",
+      "competingRationale": "Resistance in 1857 describes the subject of the poem rather than the authorship that resolves the item. The available Nationalist writings and authors leaf captures the tested link."
+    },
+    {
+      "number": 59,
+      "viewId": "cse-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:history/modern-india/06/reviewed/nationalist-writings-and-authors",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The required author-work link concerns a modern Indian patriotic poem that commemorates resistance to colonial power.",
+      "competingRationale": "Resistance in 1857 describes the subject of the poem rather than the authorship that resolves the item. The available Nationalist writings and authors leaf captures the tested link."
+    },
+    {
+      "number": 60,
+      "viewId": "nda-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:history/ancient-india/11/reviewed/rock-cut-architecture",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The claims test the religious range of Ellora and the building technique of the Kailasa temple within a rock-cut complex.",
+      "competingRationale": "Rock-cut and Buddhist sites is a less precise fit because the first claim specifically tests the error of treating Ellora as exclusively Buddhist."
+    },
+    {
+      "number": 60,
+      "viewId": "cds-gk",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:history/ancient-india/11/reviewed/rock-cut-architecture",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The claims test the religious range of Ellora and the building technique of the Kailasa temple within a rock-cut complex.",
+      "competingRationale": "Rock-cut and Buddhist sites is a less precise fit because the first claim specifically tests the error of treating Ellora as exclusively Buddhist."
+    },
+    {
+      "number": 60,
+      "viewId": "cse-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:history/ancient-india/11/reviewed/rock-cut-architecture",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The claims test the religious range of Ellora and the building technique of the Kailasa temple within a rock-cut complex.",
+      "competingRationale": "Rock-cut and Buddhist sites is a less precise fit because the first claim specifically tests the error of treating Ellora as exclusively Buddhist."
+    },
+    {
+      "number": 65,
+      "viewId": "nda-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:history/modern-india/06/reviewed/nationalist-writings-and-authors",
+          "role": "primary"
+        }
+      ],
+      "rationale": "Identifying Anandamath from the three images of the Mother Goddess tests the nationalist symbolism of a literary work.",
+      "competingRationale": "Generic authorship covers title recognition in isolation. Here the distinguishing clue is the nationalist imagery, and the question supplies no author to match."
+    },
+    {
+      "number": 70,
+      "viewId": "nda-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:history/medieval-india/05/subtopic:history:medieval-india:regional-kingdoms:vijayanagara",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The question tests the monetary meaning of “kopeki.” In Abd-er-Razzak’s fifteenth-century account, the term appears in his description of the Vijayanagara mint and its currency, which places the tested term under Vijayanagara. Primary source, printed page 26: https://upload.wikimedia.org/wikipedia/commons/c/c7/India_in_the_Fifteenth_Century-_Being_a_Collection_of_Narratives_of_Voyages_to_India_in_the_Century_Preceding_the_Portuguese_Discovery_of_the_Cape_of_Good_Hope_%28IA_dli.granth.623%29.pdf#page=139",
+      "competingRationale": "Foreign accounts is where the evidence comes from, but the question tests the currency term and does not ask who recorded it. The competing Ancient India coinage leaf covers a different period."
+    },
+    {
+      "number": 70,
+      "viewId": "cds-gk",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:history/medieval-india/05/subtopic:history:medieval-india:regional-kingdoms:vijayanagara",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The question tests the monetary meaning of “kopeki.” In Abd-er-Razzak’s fifteenth-century account, the term appears in his description of the Vijayanagara mint and its currency, which places the tested term under Vijayanagara. Primary source, printed page 26: https://upload.wikimedia.org/wikipedia/commons/c/c7/India_in_the_Fifteenth_Century-_Being_a_Collection_of_Narratives_of_Voyages_to_India_in_the_Century_Preceding_the_Portuguese_Discovery_of_the_Cape_of_Good_Hope_%28IA_dli.granth.623%29.pdf#page=139",
+      "competingRationale": "Foreign accounts is where the evidence comes from, but the question tests the currency term and does not ask who recorded it. The competing Ancient India coinage leaf covers a different period."
+    },
+    {
+      "number": 70,
+      "viewId": "cse-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:history/medieval-india/05/subtopic:history:medieval-india:regional-kingdoms:vijayanagara",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The question tests the monetary meaning of “kopeki.” In Abd-er-Razzak’s fifteenth-century account, the term appears in his description of the Vijayanagara mint and its currency, which places the tested term under Vijayanagara. Primary source, printed page 26: https://upload.wikimedia.org/wikipedia/commons/c/c7/India_in_the_Fifteenth_Century-_Being_a_Collection_of_Narratives_of_Voyages_to_India_in_the_Century_Preceding_the_Portuguese_Discovery_of_the_Cape_of_Good_Hope_%28IA_dli.granth.623%29.pdf#page=139",
+      "competingRationale": "Foreign accounts is where the evidence comes from, but the question tests the currency term and does not ask who recorded it. The competing Ancient India coinage leaf covers a different period."
+    },
+    {
+      "number": 72,
+      "viewId": "nda-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:development/topics/03/reviewed/foreign-investment",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The decisive fact is the sector whose foreign direct investment ceiling changed. The Foreign investment leaf captures the tested policy mechanism and the type of reform.",
+      "competingRationale": "The Union Budget is the named source of the measure. A broader Budget measures entry would classify the same fact again. The NDA-specific Foreign investment label duplicates the shared exact concept."
+    },
+    {
+      "number": 72,
+      "viewId": "cds-gk",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:development/topics/03/reviewed/foreign-investment",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The decisive fact is the sector whose foreign direct investment ceiling changed. The Foreign investment leaf captures the tested policy mechanism and the type of reform.",
+      "competingRationale": "The Union Budget is the named source of the measure. A broader Budget measures entry would classify the same fact again. The NDA-specific Foreign investment label duplicates the shared exact concept."
+    },
+    {
+      "number": 72,
+      "viewId": "cse-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:development/topics/03/reviewed/foreign-investment",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The decisive fact is the sector whose foreign direct investment ceiling changed. The Foreign investment leaf captures the tested policy mechanism and the type of reform.",
+      "competingRationale": "The Union Budget is the named source of the measure. A broader Budget measures entry would classify the same fact again. The NDA-specific Foreign investment label duplicates the shared exact concept."
+    },
+    {
+      "number": 73,
+      "viewId": "nda-gs",
+      "decision": "gap",
+      "confidence": "high",
+      "placements": [],
+      "rationale": "Recognising shrinkflation requires distinguishing a higher implicit unit price from an unchanged package sticker price. Add a leaf for inflation concepts and effective price changes within Inflation.",
+      "competingRationale": "Deflation and disinflation are distractors here. Price indices would require knowledge of a measurement system, and Causes would require explaining what drives inflation."
+    },
+    {
+      "number": 73,
+      "viewId": "cds-gk",
+      "decision": "gap",
+      "confidence": "high",
+      "placements": [],
+      "rationale": "Recognising shrinkflation requires distinguishing a higher implicit unit price from an unchanged package sticker price. Add a leaf for inflation concepts and effective price changes within Inflation.",
+      "competingRationale": "Deflation and disinflation are distractors here. Price indices would require knowledge of a measurement system, and Causes would require explaining what drives inflation."
+    },
+    {
+      "number": 73,
+      "viewId": "cse-gs",
+      "decision": "gap",
+      "confidence": "high",
+      "placements": [],
+      "rationale": "Recognising shrinkflation requires distinguishing a higher implicit unit price from an unchanged package sticker price. Add a leaf for inflation concepts and effective price changes within Inflation.",
+      "competingRationale": "Deflation and disinflation are distractors here. Price indices would require knowledge of a measurement system, and Causes would require explaining what drives inflation."
+    },
+    {
+      "number": 74,
+      "viewId": "nda-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:current-events/topics/06/reviewed/economic-rankings-and-indices",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The dated comparison concerns India’s position in the Global Innovation Index, with the second statement providing its domestic research-funding context.",
+      "competingRationale": "The Science research context is relevant, but the GS home that explicitly covers country rankings in indices is more exact for the named comparative measure."
+    },
+    {
+      "number": 74,
+      "viewId": "nda-science",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "subtopic:science:research-innovation:science-policy-and-innovation-systems:research-and-development",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The question examines India’s innovation performance together with the structure of national research and development funding.",
+      "competingRationale": "Research funding alone covers the second statement but misses the innovation-system performance compared in the first statement. An institutions leaf would overemphasize the named publisher of the index."
+    },
+    {
+      "number": 74,
+      "viewId": "cds-gk",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:current-events/topics/06/reviewed/economic-rankings-and-indices",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The dated comparison concerns India’s position in the Global Innovation Index, with the second statement providing its domestic research-funding context.",
+      "competingRationale": "The Science research context is relevant, but the GS home that explicitly covers country rankings in indices is more exact for the named comparative measure."
+    },
+    {
+      "number": 74,
+      "viewId": "cse-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:current-events/topics/06/reviewed/economic-rankings-and-indices",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The dated comparison concerns India’s position in the Global Innovation Index, with the second statement providing its domestic research-funding context.",
+      "competingRationale": "The Science research context is relevant, but the GS home that explicitly covers country rankings in indices is more exact for the named comparative measure."
+    },
+    {
+      "number": 75,
+      "viewId": "nda-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:development/topics/11/subtopic:economy:industry-services-infrastructure:industry-and-enterprise:msmes",
+          "role": "primary"
+        }
+      ],
+      "rationale": "Both statements concern an institutional support body for small and micro enterprises, including its establishment and its services to those firms.",
+      "competingRationale": "General education or workforce training covers only one activity. The beneficiaries and enterprise-development mandate explain why the MSMEs leaf fits."
+    },
+    {
+      "number": 75,
+      "viewId": "cds-gk",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:development/topics/11/subtopic:economy:industry-services-infrastructure:industry-and-enterprise:msmes",
+          "role": "primary"
+        }
+      ],
+      "rationale": "Both statements concern an institutional support body for small and micro enterprises, including its establishment and its services to those firms.",
+      "competingRationale": "General education or workforce training covers only one activity. The beneficiaries and enterprise-development mandate explain why the MSMEs leaf fits."
+    },
+    {
+      "number": 75,
+      "viewId": "cse-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:development/topics/11/subtopic:economy:industry-services-infrastructure:industry-and-enterprise:msmes",
+          "role": "primary"
+        }
+      ],
+      "rationale": "Both statements concern an institutional support body for small and micro enterprises, including its establishment and its services to those firms.",
+      "competingRationale": "General education or workforce training covers only one activity. The beneficiaries and enterprise-development mandate explain why the MSMEs leaf fits."
+    },
+    {
+      "number": 78,
+      "viewId": "nda-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:development/topics/13/subtopic:social-development:education:education-systems:school-education",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The stem distinguishes essential life-skills learning for adolescent students from vocational or technical instruction.",
+      "competingRationale": "A job-oriented Skill development leaf is the wrong emphasis because vocational training is the competing claim. School education captures the student group and learning context."
+    },
+    {
+      "number": 78,
+      "viewId": "cds-gk",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:development/topics/13/subtopic:social-development:education:education-systems:school-education",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The stem distinguishes essential life-skills learning for adolescent students from vocational or technical instruction.",
+      "competingRationale": "A job-oriented Skill development leaf is the wrong emphasis because vocational training is the competing claim. School education captures the student group and learning context."
+    },
+    {
+      "number": 78,
+      "viewId": "cse-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:development/topics/13/subtopic:social-development:education:education-systems:school-education",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The stem distinguishes essential life-skills learning for adolescent students from vocational or technical instruction.",
+      "competingRationale": "A job-oriented Skill development leaf is the wrong emphasis because vocational training is the competing claim. School education captures the student group and learning context."
+    },
+    {
+      "number": 79,
+      "viewId": "nda-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:development/topics/09/subtopic:economy:development:labour-and-distribution:employment-measurement",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The two statements concern measured employment composition, first by industry and then by sex within an industry, across PLFS years.",
+      "competingRationale": "Labour participation is a rate of participation in the labour force, while these claims compare observed shares within employment. The agriculture label describes the sector rather than the statistic being tested."
+    },
+    {
+      "number": 79,
+      "viewId": "cds-gk",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:development/topics/09/subtopic:economy:development:labour-and-distribution:employment-measurement",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The two statements concern measured employment composition, first by industry and then by sex within an industry, across PLFS years.",
+      "competingRationale": "Labour participation is a rate of participation in the labour force, while these claims compare observed shares within employment. The agriculture label describes the sector rather than the statistic being tested."
+    },
+    {
+      "number": 79,
+      "viewId": "cse-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:development/topics/09/subtopic:economy:development:labour-and-distribution:employment-measurement",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The two statements concern measured employment composition, first by industry and then by sex within an industry, across PLFS years.",
+      "competingRationale": "Labour participation is a rate of participation in the labour force, while these claims compare observed shares within employment. The agriculture label describes the sector rather than the statistic being tested."
+    },
+    {
+      "number": 80,
+      "viewId": "cds-gk",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:science/topics/10/subtopic:science:health-biotechnology:medical-technologies:public-health-technology",
+          "role": "primary"
+        }
+      ],
+      "rationale": "Identifying the digital platform used to record vaccinations is an application of technology to public-health administration.",
+      "competingRationale": "The vaccine and recipients provide the service context. The question does not ask about changes to vaccines, schedule, efficacy, or vaccine development."
+    },
+    {
+      "number": 80,
+      "viewId": "cse-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:science/topics/10/subtopic:science:health-biotechnology:medical-technologies:public-health-technology",
+          "role": "primary"
+        }
+      ],
+      "rationale": "Identifying the digital platform used to record vaccinations is an application of technology to public-health administration.",
+      "competingRationale": "The vaccine and recipients provide the service context. The question does not ask about changes to vaccines, schedule, efficacy, or vaccine development."
+    }
+  ]
+}

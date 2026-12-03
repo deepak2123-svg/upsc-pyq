@@ -1,0 +1,666 @@
+{
+  "version": 1,
+  "paperId": "cds-2025-ii-gk",
+  "workflowState": "source-review-complete",
+  "sourceIdentity": {
+    "exam": "CDS",
+    "year": 2025,
+    "session": "II",
+    "paperName": "General Knowledge",
+    "bookletSeries": "A",
+    "bookletCode": "ANFB-S-GKL",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "examinationDate": "2025-09-14",
+    "questionPaperUrl": "https://cms.upsc.gov.in/uploads/2026/07/general-knowledge-2-1.pdf",
+    "questionPaperSha256": "829d0be0dfb31d59113e2a51e08a6dc134bb92b877a34d398c9926f297f7c88b",
+    "questionPaperBytes": 25402470,
+    "pdfPageCount": 48,
+    "instructionPages": [
+      1,
+      48
+    ],
+    "expectedSlots": 120,
+    "durationMinutes": 120,
+    "maximumMarks": 100,
+    "wrongAnswerPenaltyFraction": "1/3"
+  },
+  "baseline": {
+    "commit": "e55517e",
+    "paperPath": "content/cds-2025-ii-gk-official-paper.json",
+    "paperSha256": "968064ba666ea692604089c4b0e10b8cf0d683e25bd07ed12b7c20ccfed35d1a",
+    "priorReviewPath": "content/audits/cds-2025-ii-gk-review.json",
+    "stagedIdPrefix": "cds-2025-ii-gk-",
+    "currentBankCheckedAtCommit": "8a2a43e",
+    "existingSamePaperOccurrencesFound": 0,
+    "existingCanonicalIdCollisionsFound": 0,
+    "existingSameOccurrenceAliasesFound": 0
+  },
+  "sourcePageRanges": [
+    {
+      "first": 1,
+      "last": 4,
+      "pdfPage": 3
+    },
+    {
+      "first": 5,
+      "last": 10,
+      "pdfPage": 5
+    },
+    {
+      "first": 11,
+      "last": 17,
+      "pdfPage": 7
+    },
+    {
+      "first": 18,
+      "last": 25,
+      "pdfPage": 9
+    },
+    {
+      "first": 26,
+      "last": 34,
+      "pdfPage": 11
+    },
+    {
+      "first": 35,
+      "last": 42,
+      "pdfPage": 13
+    },
+    {
+      "first": 43,
+      "last": 50,
+      "pdfPage": 15
+    },
+    {
+      "first": 51,
+      "last": 55,
+      "pdfPage": 17
+    },
+    {
+      "first": 56,
+      "last": 60,
+      "pdfPage": 19
+    },
+    {
+      "first": 61,
+      "last": 66,
+      "pdfPage": 21
+    },
+    {
+      "first": 67,
+      "last": 73,
+      "pdfPage": 23
+    },
+    {
+      "first": 74,
+      "last": 78,
+      "pdfPage": 25
+    },
+    {
+      "first": 79,
+      "last": 84,
+      "pdfPage": 27
+    },
+    {
+      "first": 85,
+      "last": 89,
+      "pdfPage": 29
+    },
+    {
+      "first": 90,
+      "last": 93,
+      "pdfPage": 31
+    },
+    {
+      "first": 94,
+      "last": 97,
+      "pdfPage": 33
+    },
+    {
+      "first": 98,
+      "last": 102,
+      "pdfPage": 35
+    },
+    {
+      "first": 103,
+      "last": 107,
+      "pdfPage": 37
+    },
+    {
+      "first": 108,
+      "last": 112,
+      "pdfPage": 39
+    },
+    {
+      "first": 113,
+      "last": 116,
+      "pdfPage": 41
+    },
+    {
+      "first": 117,
+      "last": 120,
+      "pdfPage": 43
+    }
+  ],
+  "answerKey": {
+    "issuer": "Union Public Service Commission",
+    "status": "official-final",
+    "releaseDate": "2026-08-13",
+    "url": "https://cms.upsc.gov.in/uploads/2026/08/AnsKey-CDS-II-Examination-2025-GK-130826.pdf",
+    "sha256": "b63b05bb46630be4f202423a664c61018a472254b2f77907f88cc058fc287db5",
+    "bytes": 329632,
+    "pdfPageCount": 4,
+    "seriesAPage": 1,
+    "scoredSlots": 120,
+    "droppedNumbers": [],
+    "archivedColumnTranscription": [
+      "CACDDBCBBCBBABCACBCA",
+      "CBBCBCDDBADDBCDCDCBD",
+      "DABCCABCCCBADAABCDBD",
+      "ACBCCADADBCDAABABACA",
+      "BBBDDCBCCDBADCDCCCCC",
+      "BDCDCBABCABDDCCCBDAA"
+    ],
+    "rowReread": [
+      "CCDABB",
+      "ABACBD",
+      "CBBBBC",
+      "DCCCDD",
+      "DBCCDC",
+      "BCAACB",
+      "CDBDBA",
+      "BDCACB",
+      "BBCDCC",
+      "CACBDA",
+      "BDBCBB",
+      "BDADAD",
+      "ABDADD",
+      "BCAACC",
+      "CDABDC",
+      "ACBACC",
+      "CDCBCB",
+      "BCDACD",
+      "CBBCCA",
+      "ADDACA"
+    ],
+    "comparedCells": 120,
+    "mismatches": []
+  },
+  "reviewEvidence": [
+    {
+      "reviewerId": "cds_pilot_evidence",
+      "reviewerKind": "AI",
+      "date": "2026-12-03",
+      "method": "Matched local and current official download hashes, then read the rendered Series A key by printed row. Reconstructed question order and compared every letter with the answers stored in the archived draft."
+    },
+    {
+      "reviewerId": "cds_pilot_evidence",
+      "reviewerKind": "AI",
+      "date": "2026-12-03",
+      "method": "Inspected the printed English question pages and used the archived page OCR to screen 120 draft questions. Transcribed the listed corrections from the page images. No illustrations or image-only options were observed."
+    }
+  ],
+  "screening": {
+    "questionsComparedWithPageOcr": 120,
+    "method": "Ordered token recall against named page OCR. Column breaks, subscripts, and labels lower this score. These bins do not establish verbatim fidelity.",
+    "orderedTokenRecallBins": {
+      "over90Percent": 66,
+      "over80Through90Percent": 40,
+      "over70Through80Percent": 6,
+      "atOrBelow70Percent": 8
+    }
+  },
+  "visualComparison": {
+    "reviewerId": "cds_pilot_evidence",
+    "reviewerKind": "AI",
+    "date": "2026-12-03",
+    "method": "Compared every staged stem, direction, statement and A–D choice with the corresponding rendered English source page. Rechecked the corrected rows against the scan. The comparison normalizes paper line wraps, layout whitespace, quotation styles and equivalent mathematical notation.",
+    "questionPagesCompared": [
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15,
+      17,
+      19,
+      21,
+      23,
+      25,
+      27,
+      29,
+      31,
+      33,
+      35,
+      37,
+      39,
+      41,
+      43
+    ],
+    "questionsCompared": 120,
+    "optionsCompared": 480,
+    "matchingAfterNormalizationQuestionNumbers": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      53,
+      54,
+      55,
+      56,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      110,
+      111,
+      113,
+      114,
+      115,
+      117,
+      118,
+      120
+    ],
+    "correctionStagedQuestionNumbers": [
+      3,
+      16,
+      26,
+      52,
+      57,
+      90,
+      97,
+      109,
+      112,
+      116,
+      119
+    ],
+    "printedEmphasis": {
+      "boldItalicNotInStem": [
+        5,
+        12,
+        32,
+        33,
+        35,
+        36,
+        44,
+        58,
+        71,
+        77,
+        84,
+        87,
+        102,
+        104,
+        111
+      ],
+      "ordinals": [
+        {
+          "questionNumber": 4,
+          "printedDigits": "106",
+          "superscript": "th"
+        },
+        {
+          "questionNumber": 113,
+          "printedDigits": "271",
+          "superscript": "st"
+        }
+      ]
+    },
+    "secondVisualPass": "passed",
+    "secondVisualPassReference": "content/staging/cds-2025-ii-gk-second-visual-review.json"
+  },
+  "reproductionCorrections": [
+    {
+      "questionNumber": 3,
+      "pdfPage": 3,
+      "expectedSourceTextHash": "ba9f660b630e7a3e7a69be59e060c206b6baf6059abc6c702f2c1b1abd257c15",
+      "expectedOptionsHash": "8d2a312ad850834aae1c503208fa5eccd8eee18dfa1f61e6e1340fa86b5b050c",
+      "finding": "The match table was flattened and a common code header was repeated in every option.",
+      "promptLines": [
+        "Match List-I with List-II and select the answer using the code given below the Lists :",
+        "| List-I (Special provision in the Constitution of India) | List-II (State) |",
+        "| A. Article 371 | 1. Nagaland |",
+        "| B. Article 371-A | 2. Gujarat |",
+        "| C. Article 371-B | 3. Assam |",
+        "| D. Article 371-I | 4. Goa |",
+        "Code :"
+      ],
+      "codeColumns": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "options": {
+        "A": "4 1 3 2",
+        "B": "4 3 1 2",
+        "C": "2 1 3 4",
+        "D": "2 3 1 4"
+      }
+    },
+    {
+      "questionNumber": 4,
+      "pdfPage": 3,
+      "expectedSourceTextHash": "eefcd0c2aca1eafe7095922d934d02af3277786528a38a28f68957c5f2ea3b95",
+      "expectedOptionsHash": "346398744542a690049dca466b855d4263ed70cf76d6495837e2fd3fe83f8d5f",
+      "finding": "Printed ordinal uses a superscript suffix.",
+      "promptLines": [
+        "Which of the following statements as per the Constitution of India is/are correct?",
+        "1. Provision for the reservation of seats for women in the Lok Sabha and the Rajya Sabha has been made vide $106^{th}$ Amendment of the Constitution.",
+        "2. There are provisions for the reservation of seats for women in the Legislative Assemblies and Legislative Councils of the States.",
+        "3. There are provisions for the reservation of seats for women in Panchayats.",
+        "Select the answer using the code given below :"
+      ]
+    },
+    {
+      "questionNumber": 16,
+      "pdfPage": 7,
+      "expectedSourceTextHash": "646a25b4322c19b875a5115438348bb38de60c47e30c179a74182ad4e863a43f",
+      "expectedOptionsHash": "780d328f1b87ceb406ea1b2377e52711a22fa89afd66feb2762154a11fb731e7",
+      "finding": "Wrapped institution names were transcribed partly into the location cells. Institute was misspelled.",
+      "promptLines": [
+        "Which of the following pairs of Institute and their location is/are correctly matched ?",
+        "1. Indian Institute of Advanced Study : Shimla",
+        "2. Indian Institute of Public Administration : New Delhi",
+        "3. Sushma Swaraj Institute of Foreign Service : Nainital",
+        "Select the answer using the code given below :"
+      ]
+    },
+    {
+      "questionNumber": 26,
+      "pdfPage": 11,
+      "expectedSourceTextHash": "acfa91eb41c5356984b45f2b46f4e64610f35b75fbf344cf0af224f3184a0ef5",
+      "expectedOptionsHash": "da80e35f98898f8b2aaf9f95b7949546db90edd06baf562881c0eee790064ef8",
+      "finding": "The book uses centered decimal dots in the stem and all four options.",
+      "promptLines": [
+        "A sound wave travelling at a speed of 330 m/s produces 20 crests and 20 troughs in 0·1 second. The wavelength of the sound wave is :"
+      ],
+      "options": {
+        "A": "1·1 m",
+        "B": "3·3 m",
+        "C": "1·65 m",
+        "D": "2·2 m"
+      }
+    },
+    {
+      "questionNumber": 52,
+      "pdfPage": 17,
+      "expectedSourceTextHash": "d02e17901aaf5ad4c48b2f57f99afb31135a0a354a17132670457c57b54fc6a3",
+      "expectedOptionsHash": "1dd5508e525167af5679886fe9933fae991f2f5948098e1bcbbb07300e25a76a",
+      "finding": "The draft placed List-II item 3 above item 2, flattening the lists and visually supplying the expected pairing.",
+      "promptLines": [
+        "Match List-I with List-II and select the answer using the code given below the Lists :",
+        "| List-I (Journal / Newspaper / Pamphlet) | List-II (Founder / Editor / Author) |",
+        "| A. Kudi Arasu | 1. Aurobindo Ghosh |",
+        "| B. Kisan Bulletin | 2. Pherozeshah Mehta |",
+        "| C. Bombay Chronicle | 3. Indulal Yagnik |",
+        "| D. Bhawani Mandir | 4. E.V. Ramaswami Naicker |",
+        "Code :"
+      ],
+      "codeColumns": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "options": {
+        "A": "4 3 2 1",
+        "B": "4 2 3 1",
+        "C": "1 3 2 4",
+        "D": "1 2 3 4"
+      }
+    },
+    {
+      "questionNumber": 57,
+      "pdfPage": 19,
+      "expectedSourceTextHash": "91380f38d0cd6adee19a6da73eb685d0d33f8d58d641480a6db6e18b501bffb5",
+      "expectedOptionsHash": "8bd90d3e4bd3614fbb7484b2e7dc20f4d9affd2164763f42f8cf7c8df6cebfc6",
+      "finding": "The four Roman-labelled pairs were flattened and a full stop was added after the first entry.",
+      "promptLines": [
+        "Consider the following pairs :",
+        "(Historical Place) | (Well-known for)",
+        "I. Girnar | Sudarshana Lake",
+        "II. Cholistan | Terracotta model of Plough",
+        "III. Mant (near Mathura) | Headless standing figure of Kanishka",
+        "IV. Sannati | Asokan Pillar Edict in Odisha",
+        "How many pairs given above is/are correctly matched ?"
+      ]
+    },
+    {
+      "questionNumber": 90,
+      "pdfPage": 31,
+      "expectedSourceTextHash": "ea41a6971600917541d3a1e1ecf40fdb21b2ffdaa9b31dd007ef5930ab9117c7",
+      "expectedOptionsHash": "154f5bfab1e163000a312749b2cb1de244a1c06558353b196eb8856de9af1a1a",
+      "finding": "The match table was flattened and a common code header was repeated in every option.",
+      "promptLines": [
+        "Match List-I with List-II and select the answer using the code given below the Lists :",
+        "| List-I (Island / Nation) | List-II (Tectonic Plate) |",
+        "| A. Comoros | 1. North American Plate |",
+        "| B. Baffin Island | 2. African Plate |",
+        "| C. Sri Lanka | 3. Eurasian Plate |",
+        "| D. Andaman Islands | 4. Indo-Australian Plate |",
+        "Code :"
+      ],
+      "codeColumns": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "options": {
+        "A": "3 4 1 2",
+        "B": "3 1 4 2",
+        "C": "2 4 1 3",
+        "D": "2 1 4 3"
+      }
+    },
+    {
+      "questionNumber": 97,
+      "pdfPage": 33,
+      "expectedSourceTextHash": "f6dd9195b5106071194d1e8e863ff569ac58e45eaea959e70580fe9cbfe3fc90",
+      "expectedOptionsHash": "8bd90d3e4bd3614fbb7484b2e7dc20f4d9affd2164763f42f8cf7c8df6cebfc6",
+      "finding": "The four Roman-labelled climate pairs were flattened.",
+      "promptLines": [
+        "Consider the following pairs with reference to world climate types and their characteristics :",
+        "(Climate) | (Characteristic)",
+        "I. Tropical wet and dry | Winter dry season",
+        "II. Mid-latitude steppe | Mid-latitude semi-arid or dry",
+        "III. Humid sub-tropical | No dry season, warm summer",
+        "IV. Marine west coast | No dry season, severely cold summer",
+        "How many of the pairs given above is/are correctly matched ?"
+      ]
+    },
+    {
+      "questionNumber": 109,
+      "pdfPage": 39,
+      "expectedSourceTextHash": "2585c2c58c4d332e63d28acb670840ecb145a4ff7005e21fe8e85dc5fb173279",
+      "expectedOptionsHash": "8ad5c6c067e2935d4509ece2946c461f03a02d8da22930b0a0242598a84ae01c",
+      "finding": "The match table was flattened and a common code header was repeated in every option.",
+      "promptLines": [
+        "Match List-I with List-II and select the answer using the code given below the Lists :",
+        "| List-I (Organization) | List-II (Year of Formation) |",
+        "| A. European Union | 1. 1994 |",
+        "| B. Asia-Pacific Economic Cooperation (APEC) | 2. 1967 |",
+        "| C. Association of Southeast Asian Nations (ASEAN) | 3. 1989 |",
+        "| D. Free Trade Area of the Americas (FTAA) | 4. 1993 |",
+        "Code :"
+      ],
+      "codeColumns": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "options": {
+        "A": "3 2 1 4",
+        "B": "2 3 4 1",
+        "C": "4 3 2 1",
+        "D": "4 3 1 2"
+      }
+    },
+    {
+      "questionNumber": 112,
+      "pdfPage": 39,
+      "expectedSourceTextHash": "8eae2277a6566b5aa1fc02ccd699f5258bc572d3fda96cf7715c5da6e35550bb",
+      "expectedOptionsHash": "a29c839035375ff88395954881e6988ec0f0b592af993f7bac05efc02aa777f7",
+      "finding": "Option D used an extra conjunction where the source has a comma. The third statement prints L&T as one abbreviation.",
+      "promptLines": [
+        "Which of the following statements are correct about ‘Arnala’, an Anti-Submarine Warfare Shallow Water Craft ?",
+        "1. It is indigeneouly designed in India.",
+        "2. It is named after the historic Arnala fort located in Maharashtra.",
+        "3. It has been built under a Public-Private Partnership (PPP) of GRSE with M/s L&T Shipyard.",
+        "Select the answer using the code given below :"
+      ],
+      "options": {
+        "A": "1 and 2 only",
+        "B": "2 and 3 only",
+        "C": "1 and 3 only",
+        "D": "1, 2 and 3"
+      }
+    },
+    {
+      "questionNumber": 116,
+      "pdfPage": 41,
+      "expectedSourceTextHash": "2398ea5ee83fe1a81f47ed1cebdf08e2d618ef82b192e754b0252a414e63d157",
+      "expectedOptionsHash": "a29c839035375ff88395954881e6988ec0f0b592af993f7bac05efc02aa777f7",
+      "finding": "Options A and B lost the word only. Option D was replaced with a different answer. The official key remains C.",
+      "options": {
+        "A": "1 and 2 only",
+        "B": "2 and 3 only",
+        "C": "1, 2 and 3",
+        "D": "3 only"
+      }
+    },
+    {
+      "questionNumber": 119,
+      "pdfPage": 43,
+      "expectedSourceTextHash": "4007ff75f1924561ef0bd2f970d6c105301cbac86e99117ab70c1edce471a331",
+      "expectedOptionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+      "finding": "The continuation of the first initiative name was transcribed into its objective cell.",
+      "promptLines": [
+        "Which of the following pairs of initiatives of the Government of India and their objectives is/are correctly matched ?",
+        "1. Global Capability Centre (GCC) : Reshaping corporate landscape",
+        "2. U-WIN Portal : Ease of doing business across states",
+        "Select the answer using the code given below :"
+      ]
+    },
+    {
+      "questionNumber": 120,
+      "pdfPage": 43,
+      "expectedSourceTextHash": "99cc1ca151b04bba989b2b86efb973c56726d89ca23f4b007ed6ab43673b2956",
+      "expectedOptionsHash": "7d5591f407da3a952bc1546e4b3cb1abd9084fb3c7de566ced017429fc0dbf64",
+      "finding": "Retain the printed acronym without spaces.",
+      "promptLines": [
+        "Social Mobilisation and Institution Development (SM&ID) is one of the major components of :"
+      ]
+    }
+  ],
+  "originalDetailsToPreserve": [
+    {
+      "questionNumber": 83,
+      "pdfPage": 27,
+      "detail": "The printed option B is 10010 even though the stem refers to a 4-bit computer."
+    },
+    {
+      "questionNumber": 112,
+      "pdfPage": 39,
+      "detail": "The printed first statement uses the spelling indigeneouly."
+    }
+  ],
+  "checksOutstanding": [
+    "Run fresh blind classification reviews using only the verified question content and syllabus definitions. The archived classifications do not supply this evidence.",
+    "Verify browser, print, grading, and exact runtime membership before marking the paper live."
+  ]
+}

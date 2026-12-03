@@ -1,0 +1,153 @@
+{
+  "schema": "cds-2025-ii-gk-q73-boundary-review-v1",
+  "status": "second-boundary-review-complete",
+  "reviewerId": "coverage_validator",
+  "paperId": "cds-2025-ii-gk",
+  "proposalReference": "content/staging/cds-2025-ii-gk-taxonomy-boundaries-02.json",
+  "proposedLeaf": {
+    "label": "Shrinkflation and effective unit prices",
+    "registryId": "syllabus:economy/economic-foundations/inflation/shrinkflation-and-effective-unit-prices",
+    "viewIds": [
+      "nda-gs",
+      "cds-gk",
+      "cse-gs"
+    ],
+    "leafIds": {
+      "legacy": "subtopic:economy:economic-foundations:inflation:shrinkflation-and-effective-unit-prices",
+      "pdf": "pdf-gs:development/topics/07/subtopic:economy:economic-foundations:inflation:shrinkflation-and-effective-unit-prices"
+    }
+  },
+  "method": "Read the supplied narrow definition and verified Q73 packet, then read the complete stored stems and all options for the 20 existing candidate IDs. Recorded individual semantic outcomes before opening the first boundary read's placement decisions.",
+  "triggerEvidence": {
+    "questionId": "cds-2025-ii-gk-073",
+    "sourcePdfPage": 23,
+    "sourcePacket": "upscpuraan-cds-2025-ii-gk-verified-packets/cds-2025-ii-gk-packet-03.json",
+    "sourcePacketSha256": "735300f188bda573db69c216d242e3488ae0798782d7208b5869854881c446b2",
+    "viewIds": [
+      "nda-gs",
+      "cds-gk",
+      "cse-gs"
+    ]
+  },
+  "comparison": {
+    "firstReviewerId": "coverage_projection",
+    "questionCount": 21,
+    "agreeingQuestionCount": 21,
+    "disagreementQuestionIds": [],
+    "firstProposedNewLeafQuestionIds": [
+      "cds-2025-ii-gk-073"
+    ],
+    "secondProposedNewLeafQuestionIds": [
+      "cds-2025-ii-gk-073"
+    ],
+    "firstHistoricalRecordsProposedToMove": [],
+    "secondHistoricalRecordsProposedToMove": []
+  },
+  "rows": [
+    {
+      "questionId": "capf-2021-i-95",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Consecutive discounts and GST change the price charged for the same fixed item. The same-price option is a possible answer, with no change in the amount sold."
+    },
+    {
+      "questionId": "cds-2025-i-gk-063",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Classifying housing inside a CPI basket tests index composition and the distinction between goods and services. No product package or effective unit price is compared."
+    },
+    {
+      "questionId": "cds-2025-i-gk-067",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Core inflation is an aggregate measure distinguished by which categories the index excludes. The stem contains no before-and-after product quantity."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-073",
+      "outcome": "fits-proposed-leaf",
+      "rationale": "The stem names both defining facts of shrinkflation. The amount of the comparable product falls while its sticker price remains unchanged, which raises the cost per unit."
+    },
+    {
+      "questionId": "cse-2013-gs-i-43",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "The Bank Rate increase is evidence of a central bank's aggregate policy stance. The question supplies no product quantity or price comparison."
+    },
+    {
+      "questionId": "cse-2013-gs-i-66",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "The claims compare how inflation affects debtors and bondholders through the real value of nominal claims. No product amount changes."
+    },
+    {
+      "questionId": "cse-2013-gs-i-82",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "The statements assess aggregate money supply, output and effective demand as drivers of the general price level. These mechanisms require no product-level calculation."
+    },
+    {
+      "questionId": "cse-2013-gs-i-84",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Alternative ways of financing a public deficit are compared by their inflationary effects. There is no comparison between two sizes of one product."
+    },
+    {
+      "questionId": "cse-2014-gs-i-61",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "The question tests the spending and investment response to lower economy-wide interest rates. Pack size and fixed shelf prices play no role."
+    },
+    {
+      "questionId": "cse-2015-gs-i-29",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "The task identifies the agency that publishes CPI for industrial workers. No calculation of an effective price is required."
+    },
+    {
+      "questionId": "cse-2015-gs-i-81",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "The statements compare decade-long trends in real GDP growth and GDP measured at market prices. Both are aggregate national-income series."
+    },
+    {
+      "questionId": "cse-2015-gs-i-86",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "The listed items distinguish monetary policy instruments from public finance categories. An individual buyer's cost per unit is irrelevant."
+    },
+    {
+      "questionId": "cse-2015-gs-i-87",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "The options test how money circulation and the respective institutional responsibilities relate to controlling aggregate inflation. No changing product quantity is described."
+    },
+    {
+      "questionId": "cse-2017-gs-i-11",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "The statements concern the Monetary Policy Committee’s functions, membership and chair. Identifying a committee's powers does not require comparing product sizes."
+    },
+    {
+      "questionId": "cse-2019-gs-i-82",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Purchasing power parity uses a comparable basket across countries and supports an economy-size comparison. Comparing those baskets does not involve a quantity change to one product sold at a common sticker price."
+    },
+    {
+      "questionId": "cse-2020-gs-i-57",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "SLR, MSF, Bank Rate and Repo Rate changes are assessed as tools for an expansionary stance. Altering the amount of a product is outside the mechanism tested."
+    },
+    {
+      "questionId": "cse-2020-gs-i-67",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "The three statements concern basket weights, coverage of services and the index used in policymaking. They do not ask for a quantity-adjusted price for one good."
+    },
+    {
+      "questionId": "cse-2021-gs-i-10",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "The choices distinguish public borrowing, bank borrowing and creation of new money by their macroeconomic impact. No shelf-price and quantity pair appears."
+    },
+    {
+      "questionId": "cse-2021-gs-i-12",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "The stem asks which macroeconomic conditions raise demand-pull inflation. Neither purchasing power broadly nor wage indexation indicates a smaller quantity per purchase."
+    },
+    {
+      "questionId": "cse-2022-gs-i-68",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "The question identifies the institution responsible for maintaining aggregate price stability. There is no test of hidden price increases in individual products."
+    },
+    {
+      "questionId": "cse-2023-gs-i-series-a-22",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "The task asks whether the rationale for using monetary policy explains worldwide central-bank rate hikes. The consumer-price reference is aggregate and no individual product is compared."
+    }
+  ]
+}

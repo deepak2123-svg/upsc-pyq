@@ -1,0 +1,563 @@
+{
+  "version": 1,
+  "status": "proposed",
+  "reviewerId": "coverage_projection",
+  "trigger": {
+    "questionId": "cds-2025-ii-gk-073",
+    "sourcePdfPage": 23,
+    "sourcePacket": "upscpuraan-cds-2025-ii-gk-verified-packets/cds-2025-ii-gk-packet-03.json",
+    "sourcePacketSha256": "735300f188bda573db69c216d242e3488ae0798782d7208b5869854881c446b2",
+    "viewIds": [
+      "nda-gs",
+      "cds-gk",
+      "cse-gs"
+    ]
+  },
+  "definition": {
+    "label": "Shrinkflation and effective unit prices",
+    "editorialRegistryId": "syllabus:economy/economic-foundations/inflation/shrinkflation-and-effective-unit-prices",
+    "editorialParentId": "syllabus:economy/economic-foundations/inflation",
+    "pdfTaxonomyParentId": "development/topics/07",
+    "pdfTaxonomySourcePage": 11,
+    "classificationTag": "Static",
+    "includes": [
+      "Recognising shrinkflation when a comparable product is sold with less weight, volume or count for the same shelf price.",
+      "Comparing the price per unit of the same product before and after a quantity change when the question tests the concealed change in the cost of an equal amount."
+    ],
+    "excludes": [
+      "Bare ratios, discounts or unit rates where no change to the comparable product quantity is tested.",
+      "Changes in the price of fixed quantities and comparisons between different products.",
+      "Quality-only reductions without a quantity change or a like-for-like unit-price comparison.",
+      "Price-index construction, macroeconomic causes, aggregate rate regimes, household distributional effects and policy intervention when those concepts resolve the question.",
+      "Manufacturer names, policies, reports or examination-year facts mentioned only to illustrate the concept."
+    ],
+    "additionalPlacementRule": "Assign a second leaf only when the exam separately requires another syllabus concept to solve the same question. A mention of CPI is insufficient on its own.",
+    "positiveExamples": [
+      {
+        "type": "verified-pyq",
+        "questionId": "cds-2025-ii-gk-073",
+        "reason": "The stem asks for the practice of reducing product size while keeping the sticker price unchanged."
+      },
+      {
+        "type": "primary-source-calibration",
+        "title": "UK Office for National Statistics worked quantity-adjustment example",
+        "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/articles/theimpactofshrinkflationoncpihuk/january2012tojune2017#identifying-and-adjusting-for-weight-changes",
+        "reason": "An 85 g bar changed to 80 g while the 50p price stayed constant. Identifying the higher cost per gram fits this leaf. Calculating the resulting CPI change would instead test index methodology."
+      }
+    ],
+    "nearMissExamples": [
+      {
+        "type": "published-pyq",
+        "questionId": "cse-2020-gs-i-67",
+        "reason": "It asks about what CPI and WPI measure and how those indices inform policy. No pack-size or effective unit-price comparison is needed."
+      },
+      {
+        "type": "published-pyq",
+        "questionId": "capf-2021-i-95",
+        "reason": "It asks about consecutive discounts and GST on a fixed item. The phrase “same price” appears in a distractor and varying product quantity plays no role."
+      }
+    ]
+  },
+  "layouts": {
+    "legacy": {
+      "parentId": "topic:economy:economic-foundations:inflation",
+      "proposedLeafId": "subtopic:economy:economic-foundations:inflation:shrinkflation-and-effective-unit-prices",
+      "proposedOrder": 6,
+      "catalogueVersions": {
+        "NDA": "upsc-prelims-v2-draft:preparation-v1.2-nda-science:NDA",
+        "CDS": "upsc-prelims-v2-draft:preparation-v1.2-nda-science:CDS",
+        "CSE": "upsc-prelims-v2-draft:preparation-v1.2-nda-science:CSE:placement-review-2026-12"
+      },
+      "captureFile": "upscpuraan-count-fix-full-inventory.json",
+      "captureSha256": "c8d7e085acbe963daac742e000f0195a16a7c5636aedfa95e1e27c761c5745b7",
+      "branchCandidates": [
+        {
+          "leafId": "subtopic:economy:economic-foundations:inflation:price-indices",
+          "kind": "sibling-leaf",
+          "label": "Price indices",
+          "retainedConcept": "Consumer basket measures, index compilation and quantity-adjustment methodology.",
+          "questionIdsByView": {
+            "nda-gs": [
+              "cds-2025-i-gk-063",
+              "cds-2025-i-gk-067",
+              "cse-2015-gs-i-29",
+              "cse-2020-gs-i-67"
+            ],
+            "cds-gk": [
+              "cds-2025-i-gk-063",
+              "cds-2025-i-gk-067",
+              "cse-2015-gs-i-29",
+              "cse-2020-gs-i-67"
+            ],
+            "cse-gs": [
+              "cds-2025-i-gk-063",
+              "cds-2025-i-gk-067",
+              "cse-2015-gs-i-29",
+              "cse-2020-gs-i-67"
+            ]
+          }
+        },
+        {
+          "leafId": "subtopic:economy:economic-foundations:inflation:causes",
+          "kind": "sibling-leaf",
+          "label": "Causes",
+          "retainedConcept": "Demand, cost, money supply or output mechanisms that drive economy-wide prices.",
+          "questionIdsByView": {
+            "nda-gs": [
+              "cse-2013-gs-i-82",
+              "cse-2013-gs-i-84",
+              "cse-2021-gs-i-10",
+              "cse-2021-gs-i-12"
+            ],
+            "cds-gk": [
+              "cse-2013-gs-i-82",
+              "cse-2013-gs-i-84",
+              "cse-2021-gs-i-10",
+              "cse-2021-gs-i-12"
+            ],
+            "cse-gs": [
+              "cse-2013-gs-i-82",
+              "cse-2013-gs-i-84",
+              "cse-2021-gs-i-10",
+              "cse-2021-gs-i-12"
+            ]
+          }
+        },
+        {
+          "leafId": "subtopic:economy:economic-foundations:inflation:distributional-effects",
+          "kind": "sibling-leaf",
+          "label": "Distributional effects",
+          "retainedConcept": "Who gains or loses when inflation changes real burdens or incomes.",
+          "questionIdsByView": {
+            "nda-gs": [
+              "cse-2013-gs-i-66"
+            ],
+            "cds-gk": [
+              "cse-2013-gs-i-66"
+            ],
+            "cse-gs": [
+              "cse-2013-gs-i-66"
+            ]
+          }
+        },
+        {
+          "leafId": "subtopic:economy:economic-foundations:inflation:deflation-and-disinflation",
+          "kind": "sibling-leaf",
+          "label": "Deflation and disinflation",
+          "retainedConcept": "The direction of the aggregate price level or a change in the aggregate inflation rate.",
+          "questionIdsByView": {
+            "nda-gs": [],
+            "cds-gk": [],
+            "cse-gs": []
+          }
+        },
+        {
+          "leafId": "subtopic:economy:economic-foundations:inflation:policy-responses",
+          "kind": "sibling-leaf",
+          "label": "Policy responses",
+          "retainedConcept": "Which intervention controls inflation or how it works.",
+          "questionIdsByView": {
+            "nda-gs": [
+              "cse-2015-gs-i-87",
+              "cse-2023-gs-i-series-a-22"
+            ],
+            "cds-gk": [
+              "cse-2015-gs-i-87",
+              "cse-2023-gs-i-series-a-22"
+            ],
+            "cse-gs": [
+              "cse-2015-gs-i-87",
+              "cse-2023-gs-i-series-a-22"
+            ]
+          }
+        },
+        {
+          "leafId": "subtopic:economy:economic-foundations:national-income:nominal-and-real-measures",
+          "kind": "adjacent-leaf",
+          "label": "Nominal and real measures",
+          "retainedConcept": "Aggregate national-income magnitudes, purchasing-power comparisons or conversion into constant prices.",
+          "questionIdsByView": {
+            "nda-gs": [
+              "cse-2015-gs-i-81",
+              "cse-2019-gs-i-82"
+            ],
+            "cds-gk": [
+              "cse-2015-gs-i-81",
+              "cse-2019-gs-i-82"
+            ],
+            "cse-gs": [
+              "cse-2015-gs-i-81",
+              "cse-2019-gs-i-82"
+            ]
+          }
+        },
+        {
+          "leafId": "subtopic:economy:money-banking:money-and-central-banking:monetary-policy",
+          "kind": "adjacent-leaf",
+          "label": "Monetary policy",
+          "retainedConcept": "Central-bank mandates, rates, committees, instruments and transmission, even when the purpose is price stability.",
+          "questionIdsByView": {
+            "nda-gs": [
+              "cse-2013-gs-i-43",
+              "cse-2014-gs-i-61",
+              "cse-2015-gs-i-86",
+              "cse-2015-gs-i-87",
+              "cse-2017-gs-i-11",
+              "cse-2020-gs-i-57",
+              "cse-2020-gs-i-67",
+              "cse-2022-gs-i-68",
+              "cse-2023-gs-i-series-a-22"
+            ],
+            "cds-gk": [
+              "cse-2013-gs-i-43",
+              "cse-2014-gs-i-61",
+              "cse-2015-gs-i-86",
+              "cse-2015-gs-i-87",
+              "cse-2017-gs-i-11",
+              "cse-2020-gs-i-57",
+              "cse-2020-gs-i-67",
+              "cse-2022-gs-i-68",
+              "cse-2023-gs-i-series-a-22"
+            ],
+            "cse-gs": [
+              "cse-2013-gs-i-43",
+              "cse-2014-gs-i-61",
+              "cse-2015-gs-i-86",
+              "cse-2015-gs-i-87",
+              "cse-2017-gs-i-11",
+              "cse-2020-gs-i-57",
+              "cse-2020-gs-i-67",
+              "cse-2022-gs-i-68",
+              "cse-2023-gs-i-series-a-22"
+            ]
+          }
+        }
+      ],
+      "inflationSiblingQuestionIds": [
+        "cds-2025-i-gk-063",
+        "cds-2025-i-gk-067",
+        "cse-2013-gs-i-66",
+        "cse-2013-gs-i-82",
+        "cse-2013-gs-i-84",
+        "cse-2015-gs-i-29",
+        "cse-2015-gs-i-87",
+        "cse-2020-gs-i-67",
+        "cse-2021-gs-i-10",
+        "cse-2021-gs-i-12",
+        "cse-2023-gs-i-series-a-22"
+      ],
+      "allBoundaryQuestionIds": [
+        "cds-2025-i-gk-063",
+        "cds-2025-i-gk-067",
+        "cse-2013-gs-i-43",
+        "cse-2013-gs-i-66",
+        "cse-2013-gs-i-82",
+        "cse-2013-gs-i-84",
+        "cse-2014-gs-i-61",
+        "cse-2015-gs-i-29",
+        "cse-2015-gs-i-81",
+        "cse-2015-gs-i-86",
+        "cse-2015-gs-i-87",
+        "cse-2017-gs-i-11",
+        "cse-2019-gs-i-82",
+        "cse-2020-gs-i-57",
+        "cse-2020-gs-i-67",
+        "cse-2021-gs-i-10",
+        "cse-2021-gs-i-12",
+        "cse-2022-gs-i-68",
+        "cse-2023-gs-i-series-a-22"
+      ]
+    },
+    "pdf": {
+      "parentId": "pdf-gs:development/topics/07",
+      "proposedLeafId": "pdf-gs:development/topics/07/subtopic:economy:economic-foundations:inflation:shrinkflation-and-effective-unit-prices",
+      "proposedOrder": 6,
+      "catalogueVersions": {
+        "NDA": "upsc-prelims-v2-draft:preparation-v1.2-nda-science:NDA:prelims-pdf-v1",
+        "CDS": "upsc-prelims-v2-draft:preparation-v1.2-nda-science:CDS:prelims-pdf-v1",
+        "CSE": "upsc-prelims-v2-draft:preparation-v1.2-nda-science:CSE:placement-review-2026-12:prelims-pdf-v1"
+      },
+      "captureFile": "upscpuraan-count-fix-pdf-inventory.json",
+      "captureSha256": "377ab7a8293306a5778fced192f7c2ce6872ca6cdee231d7207826f5b16e748e",
+      "branchCandidates": [
+        {
+          "leafId": "pdf-gs:development/topics/07/subtopic:economy:economic-foundations:inflation:price-indices",
+          "kind": "sibling-leaf",
+          "label": "Price indices",
+          "retainedConcept": "Consumer basket measures, index compilation and quantity-adjustment methodology.",
+          "questionIdsByView": {
+            "nda-gs": [
+              "cds-2025-i-gk-063",
+              "cds-2025-i-gk-067",
+              "cse-2015-gs-i-29",
+              "cse-2020-gs-i-67"
+            ],
+            "cds-gk": [
+              "cds-2025-i-gk-063",
+              "cds-2025-i-gk-067",
+              "cse-2015-gs-i-29",
+              "cse-2020-gs-i-67"
+            ],
+            "cse-gs": [
+              "cds-2025-i-gk-063",
+              "cds-2025-i-gk-067",
+              "cse-2015-gs-i-29",
+              "cse-2020-gs-i-67"
+            ]
+          }
+        },
+        {
+          "leafId": "pdf-gs:development/topics/07/subtopic:economy:economic-foundations:inflation:causes",
+          "kind": "sibling-leaf",
+          "label": "Causes",
+          "retainedConcept": "Demand, cost, money supply or output mechanisms that drive economy-wide prices.",
+          "questionIdsByView": {
+            "nda-gs": [
+              "cse-2013-gs-i-82",
+              "cse-2013-gs-i-84",
+              "cse-2021-gs-i-10",
+              "cse-2021-gs-i-12"
+            ],
+            "cds-gk": [
+              "cse-2013-gs-i-82",
+              "cse-2013-gs-i-84",
+              "cse-2021-gs-i-10",
+              "cse-2021-gs-i-12"
+            ],
+            "cse-gs": [
+              "cse-2013-gs-i-82",
+              "cse-2013-gs-i-84",
+              "cse-2021-gs-i-10",
+              "cse-2021-gs-i-12"
+            ]
+          }
+        },
+        {
+          "leafId": "pdf-gs:development/topics/07/subtopic:economy:economic-foundations:inflation:distributional-effects",
+          "kind": "sibling-leaf",
+          "label": "Distributional effects",
+          "retainedConcept": "Who gains or loses when inflation changes real burdens or incomes.",
+          "questionIdsByView": {
+            "nda-gs": [
+              "cse-2013-gs-i-66"
+            ],
+            "cds-gk": [
+              "cse-2013-gs-i-66"
+            ],
+            "cse-gs": [
+              "cse-2013-gs-i-66"
+            ]
+          }
+        },
+        {
+          "leafId": "pdf-gs:development/topics/07/subtopic:economy:economic-foundations:inflation:deflation-and-disinflation",
+          "kind": "sibling-leaf",
+          "label": "Deflation and disinflation",
+          "retainedConcept": "The direction of the aggregate price level or a change in the aggregate inflation rate.",
+          "questionIdsByView": {
+            "nda-gs": [],
+            "cds-gk": [],
+            "cse-gs": []
+          }
+        },
+        {
+          "leafId": "pdf-gs:development/topics/07/subtopic:economy:economic-foundations:inflation:policy-responses",
+          "kind": "sibling-leaf",
+          "label": "Policy responses",
+          "retainedConcept": "Which intervention controls inflation or how it works.",
+          "questionIdsByView": {
+            "nda-gs": [
+              "cse-2015-gs-i-87",
+              "cse-2023-gs-i-series-a-22"
+            ],
+            "cds-gk": [
+              "cse-2015-gs-i-87",
+              "cse-2023-gs-i-series-a-22"
+            ],
+            "cse-gs": [
+              "cse-2015-gs-i-87",
+              "cse-2023-gs-i-series-a-22"
+            ]
+          }
+        },
+        {
+          "leafId": "pdf-gs:development/topics/01/subtopic:economy:economic-foundations:national-income:nominal-and-real-measures",
+          "kind": "adjacent-leaf",
+          "label": "Nominal and real measures",
+          "retainedConcept": "Aggregate national-income magnitudes, purchasing-power comparisons or conversion into constant prices.",
+          "questionIdsByView": {
+            "nda-gs": [
+              "cse-2015-gs-i-81",
+              "cse-2019-gs-i-82"
+            ],
+            "cds-gk": [
+              "cse-2015-gs-i-81",
+              "cse-2019-gs-i-82"
+            ],
+            "cse-gs": [
+              "cse-2015-gs-i-81",
+              "cse-2019-gs-i-82"
+            ]
+          }
+        },
+        {
+          "leafId": "pdf-gs:development/topics/04/subtopic:economy:money-banking:money-and-central-banking:monetary-policy",
+          "kind": "adjacent-leaf",
+          "label": "Monetary policy",
+          "retainedConcept": "Central-bank mandates, rates, committees, instruments and transmission, even when the purpose is price stability.",
+          "questionIdsByView": {
+            "nda-gs": [
+              "cse-2013-gs-i-43",
+              "cse-2014-gs-i-61",
+              "cse-2015-gs-i-86",
+              "cse-2015-gs-i-87",
+              "cse-2017-gs-i-11",
+              "cse-2020-gs-i-57",
+              "cse-2020-gs-i-67",
+              "cse-2022-gs-i-68",
+              "cse-2023-gs-i-series-a-22"
+            ],
+            "cds-gk": [
+              "cse-2013-gs-i-43",
+              "cse-2014-gs-i-61",
+              "cse-2015-gs-i-86",
+              "cse-2015-gs-i-87",
+              "cse-2017-gs-i-11",
+              "cse-2020-gs-i-57",
+              "cse-2020-gs-i-67",
+              "cse-2022-gs-i-68",
+              "cse-2023-gs-i-series-a-22"
+            ],
+            "cse-gs": [
+              "cse-2013-gs-i-43",
+              "cse-2014-gs-i-61",
+              "cse-2015-gs-i-86",
+              "cse-2015-gs-i-87",
+              "cse-2017-gs-i-11",
+              "cse-2020-gs-i-57",
+              "cse-2020-gs-i-67",
+              "cse-2022-gs-i-68",
+              "cse-2023-gs-i-series-a-22"
+            ]
+          }
+        }
+      ],
+      "inflationSiblingQuestionIds": [
+        "cds-2025-i-gk-063",
+        "cds-2025-i-gk-067",
+        "cse-2013-gs-i-66",
+        "cse-2013-gs-i-82",
+        "cse-2013-gs-i-84",
+        "cse-2015-gs-i-29",
+        "cse-2015-gs-i-87",
+        "cse-2020-gs-i-67",
+        "cse-2021-gs-i-10",
+        "cse-2021-gs-i-12",
+        "cse-2023-gs-i-series-a-22"
+      ],
+      "allBoundaryQuestionIds": [
+        "cds-2025-i-gk-063",
+        "cds-2025-i-gk-067",
+        "cse-2013-gs-i-43",
+        "cse-2013-gs-i-66",
+        "cse-2013-gs-i-82",
+        "cse-2013-gs-i-84",
+        "cse-2014-gs-i-61",
+        "cse-2015-gs-i-29",
+        "cse-2015-gs-i-81",
+        "cse-2015-gs-i-86",
+        "cse-2015-gs-i-87",
+        "cse-2017-gs-i-11",
+        "cse-2019-gs-i-82",
+        "cse-2020-gs-i-57",
+        "cse-2020-gs-i-67",
+        "cse-2021-gs-i-10",
+        "cse-2021-gs-i-12",
+        "cse-2022-gs-i-68",
+        "cse-2023-gs-i-series-a-22"
+      ]
+    }
+  },
+  "corpusRecallCheck": {
+    "method": "Case-insensitive scan of canonical historical stems, source text and options using explicit downsizing and pricing cues. Used only to find potential review candidates.",
+    "historicalRowsChecked": 8558,
+    "cuePatterns": [
+      "\\bshrink[\\s\\u2010-\\u2015-]*flation\\b",
+      "\\bskimp[\\s\\u2010-\\u2015-]*flation\\b",
+      "\\bsticker price\\b",
+      "\\b(?:pack(?:age)?|packet) size\\b",
+      "\\bprice per (?:gram|kilogram|litre|liter|unit|kg|g)\\b",
+      "\\bunit price\\b",
+      "\\b(?:smaller|less|reduc\\w*|shrank)\\b.{0,100}\\b(?:same|unchanged|constant)\\s+(?:retail\\s+|shelf\\s+)?price\\b",
+      "\\b(?:same|unchanged|constant)\\s+(?:retail\\s+|shelf\\s+)?price\\b.{0,100}\\b(?:smaller|less|reduc\\w*|shrank)\\b"
+    ],
+    "matchingHistoricalQuestionIds": [
+      "capf-2021-i-95"
+    ],
+    "verifiedStagedTriggerCaught": true,
+    "limit": "The text scan supplements the complete descendant membership sweep for the changed branch. It cannot detect every paraphrase or certify unreviewed source papers.",
+    "matchReview": [
+      {
+        "questionId": "capf-2021-i-95",
+        "disposition": "near-miss",
+        "currentAnswerStatus": "official-final",
+        "reason": "The computation holds the product quantity fixed and changes the transaction price with discounts and tax. This is percentage arithmetic."
+      }
+    ]
+  },
+  "reReviewRequiredQuestionIds": [
+    "capf-2021-i-95",
+    "cds-2025-i-gk-063",
+    "cds-2025-i-gk-067",
+    "cds-2025-ii-gk-073",
+    "cse-2013-gs-i-43",
+    "cse-2013-gs-i-66",
+    "cse-2013-gs-i-82",
+    "cse-2013-gs-i-84",
+    "cse-2014-gs-i-61",
+    "cse-2015-gs-i-29",
+    "cse-2015-gs-i-81",
+    "cse-2015-gs-i-86",
+    "cse-2015-gs-i-87",
+    "cse-2017-gs-i-11",
+    "cse-2019-gs-i-82",
+    "cse-2020-gs-i-57",
+    "cse-2020-gs-i-67",
+    "cse-2021-gs-i-10",
+    "cse-2021-gs-i-12",
+    "cse-2022-gs-i-68",
+    "cse-2023-gs-i-series-a-22"
+  ],
+  "releaseState": "Awaiting approval of the taxonomy amendment and recorded second-pass review of the affected question IDs. No runtime migration or eligibility change is proposed by this record alone.",
+  "firstBoundaryRead": {
+    "method": "Read the complete currently stored stems and all options for the 19 unique existing records within the captured boundaries, the one corpus recall hit, and the separately verified Q73 packet.",
+    "questionIds": [
+      "capf-2021-i-95",
+      "cds-2025-i-gk-063",
+      "cds-2025-i-gk-067",
+      "cds-2025-ii-gk-073",
+      "cse-2013-gs-i-43",
+      "cse-2013-gs-i-66",
+      "cse-2013-gs-i-82",
+      "cse-2013-gs-i-84",
+      "cse-2014-gs-i-61",
+      "cse-2015-gs-i-29",
+      "cse-2015-gs-i-81",
+      "cse-2015-gs-i-86",
+      "cse-2015-gs-i-87",
+      "cse-2017-gs-i-11",
+      "cse-2019-gs-i-82",
+      "cse-2020-gs-i-57",
+      "cse-2020-gs-i-67",
+      "cse-2021-gs-i-10",
+      "cse-2021-gs-i-12",
+      "cse-2022-gs-i-68",
+      "cse-2023-gs-i-series-a-22"
+    ],
+    "proposedNewLeafQuestionIds": [
+      "cds-2025-ii-gk-073"
+    ],
+    "historicalRecordsProposedToMove": [],
+    "nextPassRequired": true
+  }
+}

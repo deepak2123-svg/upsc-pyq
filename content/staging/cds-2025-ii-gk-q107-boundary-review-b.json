@@ -1,0 +1,605 @@
+{
+  "schema": "cds-2025-ii-gk-q107-boundary-review-v1",
+  "status": "second-boundary-review-complete",
+  "reviewerId": "coverage_validator",
+  "paperId": "cds-2025-ii-gk",
+  "scopeArtifact": "content/staging/cds-2025-ii-gk-taxonomy-boundaries-03.json",
+  "scopeArtifactSha256": "fd531b9e42b88c092297cff4ca92c6d79a79f65e30a781be1ee127ffde0e840a",
+  "firstReviewArtifact": "content/staging/cds-2025-ii-gk-taxonomy-boundary-review-a-03.json",
+  "firstReviewArtifactSha256": "0d0068c2a3853a0eeb0101e94ad96df5f58cb81c523f7b3a555474f3a1f25a0d",
+  "method": "Read the full stems, ordered options and supplied shared context for all 77 captured candidates and the source-verified pilot item. Recorded all 78 decisions against the proposal definition before opening the earlier opinions and comparing the existing candidate sets.",
+  "independentlyAppliedDefinition": "Covers who designs, conducts or compiles an Indian official national statistical collection and what its observation categories or units cover. Official census enumeration classifications can fit the official-statistics portion when the item asks how the collection classified workers or other observations. Dated published outcomes, international indices and development-policy aims have their separate domains.",
+  "triggerEvidence": {
+    "questionId": "cds-2025-ii-gk-107",
+    "pdfPage": 37,
+    "packetReference": "upscpuraan-cds-2025-ii-gk-verified-packets/cds-2025-ii-gk-packet-05.json",
+    "packetSha256": "97cf10e1743d03eae0908843648f7d342afe6570df4ced60dac3c59e1e664b57"
+  },
+  "proposedLeaf": {
+    "label": "Official statistics and national surveys",
+    "viewIds": [
+      "nda-gs",
+      "cds-gk",
+      "cse-gs"
+    ],
+    "leafIds": {
+      "pdf": "pdf-gs:development/topics/02/reviewed/official-statistics-and-national-surveys",
+      "legacy": "subtopic:economy:development:development-policy:official-statistics-and-national-surveys"
+    }
+  },
+  "proposedPlacementQuestionIds": [
+    "cds-2025-ii-gk-107",
+    "capf-2020-i-46",
+    "cse-2022-gs-i-71"
+  ],
+  "historicalRecordsProposedToMove": [
+    "capf-2020-i-46",
+    "cse-2022-gs-i-71"
+  ],
+  "comparison": {
+    "firstReviewerId": "cds_pilot_evidence",
+    "existingCandidateQuestionCount": 77,
+    "agreeingQuestionCount": 76,
+    "disagreementQuestionIds": [
+      "capf-2020-i-46"
+    ],
+    "disagreements": [
+      {
+        "questionId": "capf-2020-i-46",
+        "firstOutcome": "needs-adjudication",
+        "secondOutcome": "fits-proposed-leaf"
+      }
+    ],
+    "pilotReviewedSeparately": true
+  },
+  "adjudicationNote": "Adjudicate explicitly whether official census observation design belongs in the official-statistics portion of this leaf. CAPF 2020 I Q46 asks which worker category was excluded, without any need for a dated numerical finding. If census is included here, distinguish instrument design from population findings in the written definition.",
+  "totalQuestionCount": 78,
+  "rows": [
+    {
+      "questionId": "cds-2025-ii-gk-107",
+      "reviewedQuestionSha256": "0af383e1c2431cd822455327048370225eb71b12f01c4ae00e999b53f47285e5",
+      "outcome": "fits-proposed-leaf",
+      "confidence": "high",
+      "rationale": "The options test whether MoSPI conducts each of four specifically named national surveys covering health, ICT skills, labour force, and unincorporated enterprises. Identifying the statistical authority and its survey portfolio determines the answer."
+    },
+    {
+      "questionId": "capf-2019-i-27",
+      "reviewedQuestionSha256": "47543eb8d59a90e8ae7f59aea84aa3fe156a5fa8d20310851263975ce001c5d9",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "The producer and title are given. The task identifies the theme of one dated international report, without testing who owns a national survey or what observation categories one was designed to collect."
+    },
+    {
+      "questionId": "capf-2020-i-46",
+      "reviewedQuestionSha256": "d08efe1532fa2194cf6acdc8c63d64e8d4cd21db045cda51f87acabbad4e1854",
+      "outcome": "fits-proposed-leaf",
+      "confidence": "high",
+      "rationale": "The 2011 Census is named, and the task asks which working-population class was absent from the Census's four enumerated worker categories. The answer turns on the official collection/classification design rather than recorded worker counts or a result for 2011."
+    },
+    {
+      "questionId": "capf-2020-i-47",
+      "reviewedQuestionSha256": "3848c25ee3e5ecdbf3ea9528e58d67fe389d6b3fe349a9f73109e655bd20429f",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "The four answer choices concern which percentages of workers the 2017–18 PLFS reported by industry, location and gender. The survey name merely identifies the data release; the required facts are observed results."
+    },
+    {
+      "questionId": "capf-2026-i-14",
+      "reviewedQuestionSha256": "cb59b52c523d21d1f7e4ebfaeef1f4988c21798097a6e17d23cb3078530c8177",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "The task asks which production rankings India holds globally. These are sector output findings rather than the scope or ownership of a national statistical instrument."
+    },
+    {
+      "questionId": "capf-2026-i-87",
+      "reviewedQuestionSha256": "46098e31eefb160392c3d8dc5375ed7891268eb1d3d8d9dfc48f57738695c966",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies a Sustainable Development Goal from the specified targets for ecosystems and land. It defines a policy goal rather than a recurring data collection."
+    },
+    {
+      "questionId": "cds-2013-2013-69",
+      "reviewedQuestionSha256": "a97d7363837fa2cdec86cf0d06f3f29299d1ffaacd13abc7b3507fef0dfb92ac",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Checks institutional relationships and constitutional allocation of economic and social planning. It concerns the design and preparation of development plans."
+    },
+    {
+      "questionId": "cds-2013-2013-98",
+      "reviewedQuestionSha256": "d556c5062337927ba6b8645c659e24965316718aec3adb7ccd3827a4a80ffd9a",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests which office holders constitute a development planning council. Its membership is distinct from the responsibility for national statistical surveys."
+    },
+    {
+      "questionId": "cds-2014-2014-57",
+      "reviewedQuestionSha256": "2fafdb2a07ef10535a9e9ce4e71213456ea5671335dcaf16842efea718ba585b",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies authorities associated with planning in India from the listed commissions, ministries and Parliament. No official survey is specified."
+    },
+    {
+      "questionId": "cds-2015-2015-42",
+      "reviewedQuestionSha256": "625581f305a33efaebc3aab2f2045b6ba67e526fa3f6ebfb956a7373f050ab04",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies the institution replaced by NITI Aayog. It tests an institutional transition in national planning."
+    },
+    {
+      "questionId": "cds-2017-2-27",
+      "reviewedQuestionSha256": "e9ca8ffbe3f3c610b503fd20192a46a3e6c07341bce51d312444803eda951558",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests factual changes and state distribution in specific 2016–17 horticulture results. The choices do not distinguish survey design or statistical authority."
+    },
+    {
+      "questionId": "cds-2025-2025-1-62",
+      "reviewedQuestionSha256": "6821171bdb2ec0418d28bad65c0e5ed2b457b2836aabf30e9f2c8373b9ad682f",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Matches four Five Year Plans to their objectives. The plan goals are the required facts."
+    },
+    {
+      "questionId": "cds-2025-2025-2-145",
+      "reviewedQuestionSha256": "6eb1ba977cdd95d95a9e3968bd0af769de0a572d443e7bb5d517b8774b290ba2",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies the NITI Aayog initiative supporting State Institutions for Transformation. It asks about a programme for subnational planning."
+    },
+    {
+      "questionId": "cds-2025-i-gk-069",
+      "reviewedQuestionSha256": "599001eb045b32a4687826bcbdc8042d2c50abd5ee6fa6a297f455219dd0436a",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Distinguishes flexi workers from other labour arrangements. The item supplies no survey or body whose worker classifications determine the answer."
+    },
+    {
+      "questionId": "cds-2025-i-gk-085",
+      "reviewedQuestionSha256": "d89a64615c5972dd4f48db4838462c909158eef48b1b2a015c3aac0733ad7efb",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Checks the chair and membership of the NITI Aayog Governing Council. It concerns a planning institution's composition rather than a statistical agency's collection role."
+    },
+    {
+      "questionId": "cse-2013-gs-i-19",
+      "reviewedQuestionSha256": "a2e0e9c59b4857f3aa67810fce92692043b14bf498acdec67baf22af3d379e28",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Asks which planning and coordinating bodies find mention in the Constitution. The legal origins of those bodies determine the answer."
+    },
+    {
+      "questionId": "cse-2013-gs-i-67",
+      "reviewedQuestionSha256": "62c486ef0015ec41dc288333dd8b4027947cfaac2698d95fc6721cb7405ce513",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests the labour-economics definition of disguised unemployment. No survey methods, classifications or data releases are needed to distinguish the alternatives."
+    },
+    {
+      "questionId": "cse-2013-gs-i-99",
+      "reviewedQuestionSha256": "1c3d3c2443066411bf1073fb80a323aa36bb049dfafb0256320de4a0482d4ad1",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Asks for the economic definition of national income. The difference among consumption, output and personal-income aggregates is tested rather than the responsibility for a survey."
+    },
+    {
+      "questionId": "cse-2014-gs-i-29",
+      "reviewedQuestionSha256": "bbe95fab730234059ba747cedc62e497918b389e88c106da46d3b6d6272e7c50",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies the 12th Five-Year Plan's main objective. It concerns wording and aims of a particular economic plan."
+    },
+    {
+      "questionId": "cse-2014-gs-i-4",
+      "reviewedQuestionSha256": "c5c87305c8cdc217d6af8a5b4cc18af45e1cbc955a4acdf83331d261935a6a68",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Matches rural development and agricultural projects to ministries. The programmes are interventions rather than recurring statistical collections."
+    },
+    {
+      "questionId": "cse-2015-gs-i-43",
+      "reviewedQuestionSha256": "339304fbd723df79eb0a40c2cdf1bfe7bb490fadeb9b407d4abdc7878dc48f20",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies the institution and subject of an international conference. No statistical authority or data collection is assessed."
+    },
+    {
+      "questionId": "cse-2015-gs-i-62",
+      "reviewedQuestionSha256": "f482699de853d44557c3eb28c9785c57d8d8a37d35711fc53e24a37e04913a12",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Checks timing and purposes of two irrigation programmes. It tests their implementation and scope as interventions rather than survey administration."
+    },
+    {
+      "questionId": "cse-2015-gs-i-81",
+      "reviewedQuestionSha256": "86f7466aedda32da1c82d07f152c13280dcc4df6ad9337638c75a90667d20cad",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Compares claims about the trajectory of real GDP growth and GDP at market prices. The required facts are aggregate series and their change over time."
+    },
+    {
+      "questionId": "cse-2016-gs-i-2",
+      "reviewedQuestionSha256": "e1ada1fb792fbbc502296bf466c604e0cea696f3cde6aac663457652c2367083",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies component indicators of a specific international hunger index. An index's inputs are not design or ownership of an Indian national survey."
+    },
+    {
+      "questionId": "cse-2016-gs-i-57",
+      "reviewedQuestionSha256": "df18e75824fe7142106e7d146f10a525d7b32d63b3a5f2b9eb98d21559deabf5",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Checks the purpose and historical origin of a global sustainable-development action plan. It does not deal with an official statistical collection."
+    },
+    {
+      "questionId": "cse-2016-gs-i-98",
+      "reviewedQuestionSha256": "751fdf94711452bf2520678925ebf4587fdd1ffbe4c1de0ae4bbc6eb160da2c0",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Checks the origin and target date of the Sustainable Development Goals. These are policy milestones rather than national survey design."
+    },
+    {
+      "questionId": "cse-2017-gs-i-63",
+      "reviewedQuestionSha256": "edd6ae8acbdab5ab7651520e225b6a3c8e63e7c1d881ccf88c79679a300989a6",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies ownership and intended beneficiaries of an employment service. Although it concerns labour, the initiative matches people with opportunities rather than collecting labour statistics."
+    },
+    {
+      "questionId": "cse-2017-gs-i-77",
+      "reviewedQuestionSha256": "5227e335708116b962de2a44f27dbe5673176f7f1871b187de6be278f85ab5d1",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests realised economic changes after 1991 in trade, FDI, reserves and sector shares. These are findings about the economy rather than who gathers data or what a particular recurring survey captures."
+    },
+    {
+      "questionId": "cse-2018-gs-i-3",
+      "reviewedQuestionSha256": "ad509814b3530a7b612c12407f642dfeec902c6542c838c4b238b09dbd5fa946",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Checks three values or rankings found in a specified NSSO round. The instrument is a source citation, and answering requires its observed agricultural-household results."
+    },
+    {
+      "questionId": "cse-2018-gs-i-70",
+      "reviewedQuestionSha256": "bb10950bc0b5ec7a351e954e4cbd5ef0698e3a5c595bc0adf92289d53fdfebaf",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies the founders of a labour organisation. It does not concern statistical data on workers."
+    },
+    {
+      "questionId": "cse-2019-gs-i-37",
+      "reviewedQuestionSha256": "606ebc5a661e4b8aff97b7a4e386bcd9088097b04e3fae0a5133f255769d81b6",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies the largest rice exporter over a specified period. The required knowledge is a dated trade outcome."
+    },
+    {
+      "questionId": "cse-2019-gs-i-70",
+      "reviewedQuestionSha256": "35e64d1fc6e32e322f366fb05c469a0256f5075c24b7413214c448b843bf2e03",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Compares emphases and objectives in Indian development plans. Their scope concerns deliberate interventions and planning choices rather than statistical measurement."
+    },
+    {
+      "questionId": "cse-2019-gs-i-82",
+      "reviewedQuestionSha256": "a3136137df64dccb183f5f66dd15ca2817a8ad9f7019aa1b6fb2b54d67165da6",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Checks how PPP is calculated across countries and a statement about India's PPP position. The first is an economic comparison method and the second is an outcome, not what a national survey covers."
+    },
+    {
+      "questionId": "cse-2019-gs-i-84",
+      "reviewedQuestionSha256": "7fc622ed9bda9ac9a839016b8419f1b8ba9d6c1c2620ceca12c0799358bc7640",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies the commodity with the highest Indian import value in a particular period. This is a trade statistic result rather than a collection practice."
+    },
+    {
+      "questionId": "cse-2020-gs-i-15",
+      "reviewedQuestionSha256": "e9ac137aaec4f7db4ea200a5c08ffb95dc54f2346efbf3d6aacc2585bb10637c",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Distinguishes the role of bureaucracy in implementing public policy from other government functions. The question does not ask which institution collects specified data."
+    },
+    {
+      "questionId": "cse-2020-gs-i-58",
+      "reviewedQuestionSha256": "f84c1532498e900601b45d3cef473df6aaea75c881170277ab21ed742bfc1b98",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Evaluates observed changes in rural employment, worker productivity and the non-farm economy after liberalisation. The claims report economic outcomes."
+    },
+    {
+      "questionId": "cse-2020-gs-i-90",
+      "reviewedQuestionSha256": "c38d3d1be1671f84236142f139a2bf84c20e9f31dd00b2a61407486d6917fd4b",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Classifies farming practices for environmental sustainability. No recurring survey or statistic is used."
+    },
+    {
+      "questionId": "cse-2022-gs-i-71",
+      "reviewedQuestionSha256": "270d3ff603ff17bf4e06b84ead2ce6dcb9c08296fc4067cc287ba6b82c3d0c0c",
+      "outcome": "fits-proposed-leaf",
+      "confidence": "high",
+      "rationale": "The task asks who compiles recurring official Indian labour information on specified events, including disputes and lay-offs. It tests ownership and scope of the official statistical collection rather than labour outcomes or an agency’s general remit."
+    },
+    {
+      "questionId": "cse-2022-gs-i-74",
+      "reviewedQuestionSha256": "47a5d024f3e4f13b015e20835db6722c1eacd1efff0874040cfd141459724f35",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests the mandates, affiliations, and support of sanitation and urban-policy bodies. It does not ask who compiles national survey data."
+    },
+    {
+      "questionId": "cse-2024-gs-i-5",
+      "reviewedQuestionSha256": "b2a8061ceaa822e4552bbf5225bdcb10069205224de01ee94e2825c96d966abd",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies the countries producing the most cocoa. That production ranking is the tested result, with no reference to survey ownership or scope."
+    },
+    {
+      "questionId": "cse-2024-gs-i-50",
+      "reviewedQuestionSha256": "7bae69b269e35c0b29c3cba9f05fd9e1fdcd154c3dff67733355ad88801146d9",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests the corporate spending rules for CSR activities. This is a legal requirement rather than a statistical reporting instrument."
+    },
+    {
+      "questionId": "cse-2025-gs-i-24",
+      "reviewedQuestionSha256": "eaeb68011a61d22b56758ad392ff1d2b2065f90dc48b5b631aef08b8db9003c4",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Checks production and exports, number of varieties, and states associated with turmeric in 2022–23. These are facts about a crop in a specified period."
+    },
+    {
+      "questionId": "cse-2026-gs-i-92",
+      "reviewedQuestionSha256": "267d530f421719f2e12eea36f8c99c45fa3aae9787a906b1eb778f721966f253",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies a bond by its permitted uses of proceeds. It distinguishes labelled financial instruments."
+    },
+    {
+      "questionId": "nda-2015-i-131",
+      "reviewedQuestionSha256": "48aad1c827193c1a9492dfe98d6730cce73f99cad8ad08cbcc71e1aac7ee669a",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies the Second Five Year Plan through its commonly associated development model. It concerns national planning."
+    },
+    {
+      "questionId": "nda-2015-ii-127",
+      "reviewedQuestionSha256": "a4001d55e992e72cffbc9ca54e217b428b082e66fecdec3923140f07f47beb93",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Explains a difference in measured agricultural growth across plan periods by sector performance. The stem uses published outcomes rather than asking who collected them."
+    },
+    {
+      "questionId": "nda-2015-ii-131",
+      "reviewedQuestionSha256": "79d76daa1009cf3f6cfe5f3846582ebfefd60e635e553d9f2d70c25da8fa862f",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Checks claims about contemporaneous life expectancy, maternal and infant mortality and institutional births. Determining which claim is wrong requires health indicator levels or trends."
+    },
+    {
+      "questionId": "nda-2015-ii-146",
+      "reviewedQuestionSha256": "50408a5fea7f0dc13738c3a1d06bf13b5274092ee4ad427fc24541898e9c8d05",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies who drafted the First Five Year Plan. The relevant institution-making process is development planning."
+    },
+    {
+      "questionId": "nda-2015-ii-53",
+      "reviewedQuestionSha256": "424f02402b217bf2e31a14e7ad806346a06cc1fc3f2ce690c73d87aeffcd8289",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies the year Aryabhatt was launched. This is technological history rather than survey ownership."
+    },
+    {
+      "questionId": "nda-2016-i-127",
+      "reviewedQuestionSha256": "282b0c66250cf670f56b4a2deda89d20351340ddacefc755db7a7cb86c47962c",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies which policy is incompatible with the Nehru–Mahalanobis model. It tests the economic strategy itself."
+    },
+    {
+      "questionId": "nda-2016-i-128",
+      "reviewedQuestionSha256": "fc144be9d709861b9fdf818d4df182523c07ee6abb51b4119a37cf3963345b50",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies the stated aspirations of the Twelfth Five Year Plan. It deals with a plan's aims rather than data coverage."
+    },
+    {
+      "questionId": "nda-2016-i-141",
+      "reviewedQuestionSha256": "56203cf497f8ae9bc253afd21792166abf8c9e1af3ffd74c2270dab1e904c587",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests which statements describe division of labour. It concerns specialisation and economic interdependence outside survey design."
+    },
+    {
+      "questionId": "nda-2016-ii-126",
+      "reviewedQuestionSha256": "fa1abd57298fd73cf4f65ff29eb9f5809458ae703622551c0c2602b97a5059ba",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Matches power projects to states. It identifies locations of infrastructure rather than observation categories in a survey."
+    },
+    {
+      "questionId": "nda-2017-i-80",
+      "reviewedQuestionSha256": "a141f992843752b6e731be21eb8767082b8b614f15ef8bd8d29b01aebab365e6",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies which capability is missing from the Twelfth Plan's emphasis. The capability list is a policy scope rather than a national survey scope."
+    },
+    {
+      "questionId": "nda-2017-i-81",
+      "reviewedQuestionSha256": "543d01d90e44aa6436be93192af23c208a5ff3a389d3c507c60090a931b7f28e",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Distinguishes plan targets from non-targets using specified growth rates and environmental goals. These metrics are aspirations in a planning document."
+    },
+    {
+      "questionId": "nda-2017-ii-51",
+      "reviewedQuestionSha256": "ebf7f67dd85748fd3099a53198c716d7cdd4880ed53370df0f7aad93a31eab61",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies the target growth percentage given in a Five Year Plan approach paper. A target is distinct from a recurring statistical measure's ownership or observation design."
+    },
+    {
+      "questionId": "nda-2018-ii-139",
+      "reviewedQuestionSha256": "b5a70571416f60b5b38448db8a6d76590ea612028a6d5bea2f1b4f66e1970ce1",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Matches an economic development strategy to the first plan that implemented it. It tests planning history."
+    },
+    {
+      "questionId": "nda-2019-ii-132",
+      "reviewedQuestionSha256": "29fe0cf4906b1b4dcda0dffcd26e22a8b0b8d0033aed7cd630ab72ded934321f",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Checks the external and agricultural development goals associated with the Nehru–Mahalanobis strategy. The stated components are policy aims rather than survey observations."
+    },
+    {
+      "questionId": "nda-2020-i-ii-54",
+      "reviewedQuestionSha256": "8b6da10f8a30d189d3a95de5f8c43f4ce66d5373a612d2f64bd41c939dde2ab9",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies the country that first used a Five Year Plan. This is the origin of a planning practice."
+    },
+    {
+      "questionId": "nda-2020-i-ii-55",
+      "reviewedQuestionSha256": "1288bd80dc99f2ad5b0d76bf22655bf4be33a732e4e3fd81fe9bf5152ac40aae",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Matches the Garibi Hatao call to the plan that incorporated it. It tests a plan objective."
+    },
+    {
+      "questionId": "nda-2020-i-ii-56",
+      "reviewedQuestionSha256": "a6011e45610f89229dd93594b29b5e3162e7b4235e85241a5e6651590db8ccbe",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Matches major objectives to four Five Year Plans. The subjects are plan aims rather than recurring measurement design."
+    },
+    {
+      "questionId": "nda-2022-i-128",
+      "reviewedQuestionSha256": "90fed98e3644e0f2099e84a1c0a03f98eb37849e5ec2dc1c4b8c832789f4a8ca",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies which initiative provided the idea for independent India's economic planning. It does not ask who produces statistics."
+    },
+    {
+      "questionId": "nda-2022-ii-52",
+      "reviewedQuestionSha256": "02e08c6a2c7fbf3b8f328fe760e2e4bccb10a32d9e711ba96e6cb7f7e00b3fc6",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Orders the formation and decisions of planning bodies. The chronology concerns the institutions that design plans."
+    },
+    {
+      "questionId": "nda-2023-i-142",
+      "reviewedQuestionSha256": "65c59460b7e7b5b115e8be581870b35df884b40d0c5431f6ebcbf599aabdfea2",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies which plan devoted the highest share of its budget to agriculture and irrigation. Planned allocations measure priority in an intervention, rather than responsibility for a recurring survey."
+    },
+    {
+      "questionId": "nda-2023-ii-102",
+      "reviewedQuestionSha256": "10457070a663649bc491928374f7e6d7925e96dadbe2308840f73aee1cbe1b8b",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Checks mixed claims about state area, festival, economic share and terrain. The GDP share is a substantive state statistic; identifying how or by whom it is compiled is unnecessary."
+    },
+    {
+      "questionId": "nda-2023-ii-120",
+      "reviewedQuestionSha256": "f0af38c7e479793321abc000d7f0dbb7b74b11e4d4b091cf9caff75b39600a52",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies the architect of Indian planning. It is biographical attribution in planning history rather than survey ownership."
+    },
+    {
+      "questionId": "nda-2023-ii-99",
+      "reviewedQuestionSha256": "94d7370adeb158431c21002f648412b2eaaded5636b4b3e0d6bfbf82a5f36195",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies the Five Year Plan focused on rapid industrialisation. It checks a particular plan's strategy."
+    },
+    {
+      "questionId": "nda-2024-i-61",
+      "reviewedQuestionSha256": "b3dcaff1bf434e23e63ac711b5c34a57df78ba27e8d408a0748eaa9d4e76c7ac",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Checks which economic target or priority belongs to the Second Five Year Plan. It concerns objectives, not data collection."
+    },
+    {
+      "questionId": "nda-2024-ii-75",
+      "reviewedQuestionSha256": "2594ce241aa4259422a284014a53a74a22c91bf42c1a85d3043112b666a64864",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests why the Planning Commission was set up, including its resource-assessment purpose. Resource assessment describes a planning body's general responsibilities, with no recurring official survey to identify or delimit."
+    },
+    {
+      "questionId": "nda-2024-ii-76",
+      "reviewedQuestionSha256": "6eb6ecf734ca6ef136be25e0afd1dd457305942752ae074ed30971e824a1f278",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Checks the models and policies associated with various Five Year Plans. It tests published plans, rather than official survey scope."
+    },
+    {
+      "questionId": "nda-2024-ii-77",
+      "reviewedQuestionSha256": "a4090d4c5c677bcae6be3b9a9298cdf3894b26d7e7db301e1c7a900979ffc7bc",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies precursor plans established before the First Five Year Plan. It covers planning chronology."
+    },
+    {
+      "questionId": "nda-2025-ii-89",
+      "reviewedQuestionSha256": "2f9365beb585c926c48efbdd6ce5aae2aef7d02e3377446506b9ad2c198e663c",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Matches the name Mahalanobis Plan to a particular Five Year Plan. It tests a plan designation."
+    },
+    {
+      "questionId": "nda-2025-ii-90",
+      "reviewedQuestionSha256": "11ae06d1286fbd16203bdd26505d21181d201737956cb946a87e76acde7e3200",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies the period of Annual Plans. The assessed dates refer to development planning."
+    },
+    {
+      "questionId": "nda-2026-i-131",
+      "reviewedQuestionSha256": "89c85b9c331ec53d4f7098ca6d01c988a255d06ae31aac9f054b79086e52f455",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Evaluates historical objectives and timing of Five Year or Annual Plans. It does not concern an official survey's design."
+    },
+    {
+      "questionId": "nda-2026-i-135",
+      "reviewedQuestionSha256": "ad53e67b48cacde17edd81dd130444940c1342c1397cdb4a0545020dc1adccd9",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Matches four proposed development goals with their UN goal numbers. It tests policy objectives rather than which statistics are collected."
+    },
+    {
+      "questionId": "nda-2026-i-142",
+      "reviewedQuestionSha256": "34837eb29f50f2ef7a1dd2c8f245cbcf841b0c5289a034fdfeea736721829b7a",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies which department falls outside the Home Affairs ministry. This is ministerial organisation rather than responsibility for compiling a named kind of statistic."
+    },
+    {
+      "questionId": "nda-2026-i-148",
+      "reviewedQuestionSha256": "5089c32714567980629b8dca1732eae14301914079274c2d171adc6f60852e87",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Ranks cities by population using an identified 2025 definition. The required facts are measured city population rankings rather than the observation categories or geographic unit definition itself."
+    },
+    {
+      "questionId": "nda-2026-ii-135",
+      "reviewedQuestionSha256": "199ba72ec18599d8f62d88451cbad22ae913139b88b90851c086381642b406c9",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Matches a plan document's title to the corresponding Five Year Plan. It tests a stated policy theme."
+    },
+    {
+      "questionId": "nda-2026-ii-137",
+      "reviewedQuestionSha256": "f5832b56acc7bedf367aadd785ee60041b0dde25589d3a28c026ba6ad4f9caf1",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Distinguishes legal status among four bodies including NITI Aayog. Constitutional and statutory origins rather than statistical authority are assessed."
+    }
+  ]
+}

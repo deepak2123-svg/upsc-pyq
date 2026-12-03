@@ -1,0 +1,596 @@
+{
+  "schema": "cds-2025-ii-gk-q118-boundary-review-v1",
+  "status": "second-boundary-review-complete",
+  "reviewerId": "coverage_validator",
+  "paperId": "cds-2025-ii-gk",
+  "scopeArtifact": "content/staging/cds-2025-ii-gk-taxonomy-boundaries-03.json",
+  "scopeArtifactSha256": "fd531b9e42b88c092297cff4ca92c6d79a79f65e30a781be1ee127ffde0e840a",
+  "firstReviewArtifact": "content/staging/cds-2025-ii-gk-taxonomy-boundary-review-a-03.json",
+  "firstReviewArtifactSha256": "0d0068c2a3853a0eeb0101e94ad96df5f58cb81c523f7b3a555474f3a1f25a0d",
+  "method": "Read the full stems, options and supplied shared context for the 78 captured candidates and the source-verified pilot item. Made all 79 decisions against the proposal definition before opening the prior opinions and comparing the existing candidate sets.",
+  "independentlyAppliedDefinition": "Covers the use or interpretation of economy-wide credit, particularly aggregate credit relative to output or to its trend, as a financial-cycle or systemic risk indicator. Individual institutions, borrower ratios and named tools remain in their own categories unless interpreting the aggregate cycle is required.",
+  "triggerEvidence": {
+    "questionId": "cds-2025-ii-gk-118",
+    "pdfPage": 43,
+    "packetReference": "upscpuraan-cds-2025-ii-gk-verified-packets/cds-2025-ii-gk-packet-05.json",
+    "packetSha256": "97cf10e1743d03eae0908843648f7d342afe6570df4ced60dac3c59e1e664b57"
+  },
+  "proposedLeaf": {
+    "label": "Financial cycles and aggregate credit indicators",
+    "viewIds": [
+      "nda-gs",
+      "cds-gk",
+      "cse-gs"
+    ],
+    "leafIds": {
+      "pdf": "pdf-gs:development/topics/06/reviewed/financial-cycles-and-aggregate-credit-indicators",
+      "legacy": "subtopic:economy:money-banking:banking-system:financial-cycles-and-aggregate-credit-indicators"
+    }
+  },
+  "proposedPlacementQuestionIds": [
+    "cds-2025-ii-gk-118"
+  ],
+  "historicalRecordsProposedToMove": [],
+  "comparison": {
+    "existingCandidateQuestionCount": 78,
+    "agreeingQuestionCount": 78,
+    "disagreementQuestionIds": [],
+    "pilotReviewedSeparately": true
+  },
+  "totalQuestionCount": 79,
+  "rows": [
+    {
+      "questionId": "cds-2025-ii-gk-118",
+      "reviewedQuestionSha256": "9df0a248bfca94739043b2c27c3e52d7b6b9daa387fe76b4e50130c6e62f41e6",
+      "outcome": "fits-proposed-leaf",
+      "confidence": "high",
+      "rationale": "The stem explicitly asks for an economy's position in its financial cycle. The aggregate credit-to-GDP ratio is the credit indicator among the four named economy-wide ratios."
+    },
+    {
+      "questionId": "cds-2025-i-gk-062",
+      "reviewedQuestionSha256": "72366157260b049575384e945c1525c572d81db214b50302c083e6b06fb7cac1",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests whether Project Nexus enables cross-border retail payments. Payment connectivity does not measure economy-wide credit or financial-cycle position."
+    },
+    {
+      "questionId": "cse-2013-gs-i-100",
+      "reviewedQuestionSha256": "476479da60615e55683676a418e31821c06970f06723ef423f3f97bd60ece0c6",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies institutions that provide direct credit assistance to rural households. The distinction concerns access and provider roles, without any aggregate credit measure."
+    },
+    {
+      "questionId": "cse-2013-gs-i-76",
+      "reviewedQuestionSha256": "105fbbab85f34676cb2b9f55898bdf2e995b092d2075cc0d74b30bdacf7c8b5e",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies borrowers and sectors covered by priority-sector rules. Lending eligibility is the point of the choices, independent of the overall cycle."
+    },
+    {
+      "questionId": "cse-2014-gs-i-28",
+      "reviewedQuestionSha256": "7ef08123ba46bac928bf3d3ee890a4231545dc3cff69a8d1a72d711d8857e6db",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Defines venture capital from financing alternatives distinguished by maturity, use and stage of business. No economy-wide credit series appears."
+    },
+    {
+      "questionId": "cse-2015-gs-i-100",
+      "reviewedQuestionSha256": "438886b8ba9352df42e37a87d00bfdd17ad526dab763f4124bd099346b11623b",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Checks whether IREDA is a government company and an NBFC. These are attributes of one institution."
+    },
+    {
+      "questionId": "cse-2015-gs-i-65",
+      "reviewedQuestionSha256": "4d11461bb2b8489465e1680c5809acd0e4243768ba13bace4c809e07eced525f",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies the purpose of Basel III as banking resilience and risk management. The options do not require reading the credit-to-GDP gap, bank credit growth, or a phase of the cycle."
+    },
+    {
+      "questionId": "cse-2016-gs-i-14",
+      "reviewedQuestionSha256": "9ac7d77d9ae1257c6af038efa13c91f2dec80c91380772468fd12ee5723a555f",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies a currency for the SDR basket. It concerns an international reserve arrangement rather than aggregate credit."
+    },
+    {
+      "questionId": "cse-2016-gs-i-15",
+      "reviewedQuestionSha256": "81f45a8f7dfb87cf98ff8ae30c86842edd1dba363723bc5e9eadde30e48f1ba5",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Evaluates the IMFC's advisory function and the World Bank's observer status. Global economic concerns are context for identifying institutional roles."
+    },
+    {
+      "questionId": "cse-2016-gs-i-26",
+      "reviewedQuestionSha256": "8b4091943d04ecfb00a825d14650f6e3ab53e570b8ab58011112d631539fc39c",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Checks the beneficiary groups and refinance mechanism of Stand Up India. It concerns the design of a targeted entrepreneurship programme."
+    },
+    {
+      "questionId": "cse-2016-gs-i-29",
+      "reviewedQuestionSha256": "c001987f0cf3f9053b308473e93a025ceb0f9e54d9ae1750b5357e0ccdff6fd0",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Reads statements about the scope of a bank branch network and other possible descriptions. The NPA and takeover reference is an alternative claim, without aggregate-cycle analysis."
+    },
+    {
+      "questionId": "cse-2016-gs-i-4",
+      "reviewedQuestionSha256": "7e3046fee7eb1097dcb9ed64f3f95451d6fcb29e8b81ae10c3a732dc9fa3fe4b",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests promoter eligibility and which services payments banks may offer. Whether the institution may lend concerns regulation and financial inclusion."
+    },
+    {
+      "questionId": "cse-2016-gs-i-43",
+      "reviewedQuestionSha256": "563eda0190282512852b95745093ff663e87b8d04cf027dbb8d6d15b63915026",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Examines how MCLR affects the transparency and fairness of bank lending rates. The mechanism is pricing advances, with no need to ascertain the national credit cycle."
+    },
+    {
+      "questionId": "cse-2016-gs-i-56",
+      "reviewedQuestionSha256": "6dd809b9a24203aa225d5290099423501b4012a70a818c8df778197d9b978251",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Checks who heads the council, its institutional home, and whether its duties include macroprudential supervision. The supervision term identifies a mandate rather than a measure diagnosing systemic risk."
+    },
+    {
+      "questionId": "cse-2016-gs-i-67",
+      "reviewedQuestionSha256": "4973ed82c11a3bb30ff3710fde39926bdd0a63fceb6501b640e65b84fb27002a",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Checks the institution that established the New Development Bank and the location of its headquarters. Neither claim uses an aggregate financial variable."
+    },
+    {
+      "questionId": "cse-2016-gs-i-71",
+      "reviewedQuestionSha256": "775ca6d2169112b649dfd709f1ce89d0ec61d433087fbace247da3ed15f1e4a4",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Checks policy objectives for gold mobilisation and import dependence. Household holdings are the subject of the programmes, without an economy-wide credit comparison."
+    },
+    {
+      "questionId": "cse-2016-gs-i-8",
+      "reviewedQuestionSha256": "a72d02ced87b871fbd4b5f5e926b4f159decfd495f0856ae2e23ac8a72b1cf81",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Checks the issuing institution, currency denomination and debt-financing role of Masala Bonds. It tests a security form rather than the path of national credit."
+    },
+    {
+      "questionId": "cse-2016-gs-i-82",
+      "reviewedQuestionSha256": "831df413fefc5736a8ec5f01e8e68e13d62aedb226af7b085132c44d31444a83",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies the European Stability Mechanism by its assistance function. Knowing this institution's general role does not require an indicator or cycle phase."
+    },
+    {
+      "questionId": "cse-2017-gs-i-40",
+      "reviewedQuestionSha256": "90614fa5af6ad4ab89bfa44bdf1511f14489d7a58bbad17f1b6b76bc36e3a6c9",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests which borrower groups and goals are served by small finance banks. Credit access to specified groups differs from a measure of total credit."
+    },
+    {
+      "questionId": "cse-2017-gs-i-43",
+      "reviewedQuestionSha256": "ff3b11119fc67e7066b26b1579f844dc9cb0b261801460e522e6a921ca472f8e",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Predicts a consequence of implementing UPI. The comparison concerns how electronic payments occur rather than total lending versus economic output."
+    },
+    {
+      "questionId": "cse-2017-gs-i-64",
+      "reviewedQuestionSha256": "4579b52c67e4361c1b70c33e6368805c5a18e4d3c3ad6cecb31f99eab0964c7e",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies the RBI mechanism for restructuring the finances of stressed corporate entities. Corporate restructuring is the framework tested, without a cycle estimate."
+    },
+    {
+      "questionId": "cse-2018-gs-i-15",
+      "reviewedQuestionSha256": "f362cc19a5c98540116a12695094ad59ec7d7144082433f6df0b144c7d8c1dd7",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies the provider of national ATM connectivity. It concerns payments infrastructure and institutional responsibility."
+    },
+    {
+      "questionId": "cse-2018-gs-i-16",
+      "reviewedQuestionSha256": "46ec4b478fb71a97c954f2c9142f293407bfa736e616c9b5f6d1d54b7f7e1369",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Evaluates the purpose of capital adequacy rules and who sets them. Required capital buffers at banks are a prudential standard rather than an indicator of aggregate credit relative to GDP."
+    },
+    {
+      "questionId": "cse-2018-gs-i-28",
+      "reviewedQuestionSha256": "c82ee54bf972d1ba49d61c1b234bd04977934eb1a6d805c66617ec87094170e1",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Checks BHIM transfer eligibility and a comparison of authentication factors. Both are digital payment functions with no credit-cycle observation."
+    },
+    {
+      "questionId": "cse-2018-gs-i-56",
+      "reviewedQuestionSha256": "959d8cd16af5570130949f0b646ccb2126081a7966c5d1b8efd8d7d9b7fb327f",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Evaluates the issuer, management, and discount issuance of government securities. These are public debt instrument properties rather than financial-cycle measures."
+    },
+    {
+      "questionId": "cse-2018-gs-i-6",
+      "reviewedQuestionSha256": "b1984a730ce7c3c929eec8ac3cca345c4b9f0e59294c8d79b92d5e011006bb30",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies who charges merchants for accepting card payments. It defines a payment fee, without an economy-wide credit ratio."
+    },
+    {
+      "questionId": "cse-2018-gs-i-96",
+      "reviewedQuestionSha256": "e3dcea9a2632cc71a8e5320d9339a81a33d65b891b8899b0edcf95237e5b0e55",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Checks government capital infusions and merger of SBI associate banks. Even a time trend for capital support here concerns governance, without assessing broad credit growth or its relation to output."
+    },
+    {
+      "questionId": "cse-2019-gs-i-61",
+      "reviewedQuestionSha256": "f0db715179233c7cbc592676bbae23a047b98eb45e43dff1696211d04186382c",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies the programme under which the Service Area Approach operated. This is allocation of local bank service responsibilities."
+    },
+    {
+      "questionId": "cse-2019-gs-i-64",
+      "reviewedQuestionSha256": "c8c8e376e4bf76fa05c5b39fe879e0eaedd858f69ccef900f0dd6050175d319c",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Classifies a deposit, advance, investment, or call-money position as a bank asset or liability. The balance-sheet perspective is that of an individual bank."
+    },
+    {
+      "questionId": "cse-2019-gs-i-67",
+      "reviewedQuestionSha256": "fd1cb6641972b7ad861349f270c0c0d77064e7477487074cf7aa093da8e331e0",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies the instrument through which eligible overseas investors obtain exposure via foreign portfolio investors. It asks about a security and access mechanism."
+    },
+    {
+      "questionId": "cse-2019-gs-i-71",
+      "reviewedQuestionSha256": "3a07bf601bd47de00470256df16d3734eb4ef4755dcbff4e526672b765084685",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests AIIB membership and shareholding. Relative shareholder size is a property of the institution, with no aggregate-credit indicator."
+    },
+    {
+      "questionId": "cse-2019-gs-i-72",
+      "reviewedQuestionSha256": "d0de54cd705350380dbc94be2a7ca8e62bd07504d2fe39ea1a03351ffd7b4300",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies the objective of faster consortium resolution of specified stressed assets. The amount threshold is a scheme parameter rather than a credit-to-output measure."
+    },
+    {
+      "questionId": "cse-2019-gs-i-73",
+      "reviewedQuestionSha256": "086e5b4647acfcaeb544567207b8d85176c92c7db6ee1e20bb00bc71a94ee223",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies the authority selecting public-sector bank chairmen. This is a governance appointment question."
+    },
+    {
+      "questionId": "cse-2019-gs-i-87",
+      "reviewedQuestionSha256": "ed1de6a3b15a193ea4ecfcd09bc2227f9a8915a8584b88376d66a734c8b81252",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests payment-data storage, ownership, and auditing requirements from RBI directives. It concerns data regulation rather than credit conditions."
+    },
+    {
+      "questionId": "cse-2020-gs-i-17",
+      "reviewedQuestionSha256": "23d36b86f00098f4aae917e16da03008a2b1cc310fc439f0bf986ca195f5f4a2",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies the international institution providing access to its reserve tranche. No systemic or national credit measure is compared."
+    },
+    {
+      "questionId": "cse-2020-gs-i-59",
+      "reviewedQuestionSha256": "8d516ea7faba174d2c2207c37e6653affeca3cc23a5d378688c601639143a942",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Compares lenders' roles in short-term agricultural credit and their funding relationship with primary societies. A sector delivery comparison is distinct from economy-wide credit relative to GDP or trend."
+    },
+    {
+      "questionId": "cse-2020-gs-i-62",
+      "reviewedQuestionSha256": "a9b0ace977a0df4b1cf18bfdc10ff77aca252c088bb57127a27b4a861a25ee99",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests an individual borrowing firm's capacity to service interest and the bank's borrower risk. It is the firm-specific ratio explicitly excluded by the boundary."
+    },
+    {
+      "questionId": "cse-2020-gs-i-70",
+      "reviewedQuestionSha256": "a12b81ac4d9cd3ee8518266f50635009f860042de897e870e00ac2674e9070c2",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Distinguishes money and debt instruments such as commercial paper and call money by issuer, tenor and use. No overall volume or cycle timing needs evaluation."
+    },
+    {
+      "questionId": "cse-2021-gs-i-13",
+      "reviewedQuestionSha256": "3282d4bd1cde953f3104b80bdb14474304619823c408cfd6e9ea4c7e7e54030f",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests retail access to government securities and identifies trading and deposit institutions. These are market participation and infrastructure facts."
+    },
+    {
+      "questionId": "cse-2021-gs-i-14",
+      "reviewedQuestionSha256": "5071646f684b6b89df4000819c1f97858eca782adac8ee012ec32aebfc42ac68",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Checks WaterCredit's use of microfinance, organisers, and intended beneficiaries. The application concerns a particular programme and access to water and sanitation."
+    },
+    {
+      "questionId": "cse-2021-gs-i-5",
+      "reviewedQuestionSha256": "5a9da53051caa6bfaef7fc8270db0929e9cb04b1b6b4d7bbffeb88e0a59837b4",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests the supervision, regulation, and funding securities of urban cooperative banks. It does not ask whether aggregate credit is expanding or contracting."
+    },
+    {
+      "questionId": "cse-2021-gs-i-6",
+      "reviewedQuestionSha256": "0a0dc969a98f68dfec05273394515055acb3de0221654bf7137dcdb6feaed74b",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies influences on Indian government bond yields, including central-bank actions and inflation. A yield mechanism is distinct from credit growth or the economy's financial-cycle position."
+    },
+    {
+      "questionId": "cse-2022-gs-i-1",
+      "reviewedQuestionSha256": "2c7cd5257817417d6917ecf105c7e97c969e6fdc97bf5b7460a1758fd9bd2b7b",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Matches two named emergency finance facilities to the IMF. Identifying the lender is sufficient."
+    },
+    {
+      "questionId": "cse-2022-gs-i-10",
+      "reviewedQuestionSha256": "906d76d6dff95beba5c840ee9ae42ed7cd432ce3b4bbe05f89b26f678541633c",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests how household savings feed government borrowing and what composes internal public debt. These are financing flows and composition statements without a private credit-to-output or cycle interpretation."
+    },
+    {
+      "questionId": "cse-2022-gs-i-5",
+      "reviewedQuestionSha256": "af0c947ab12e5e1b803b4f52df72708e9ce19fdff29bc9005f6f65530a2fbc98",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests the borrowing, inflation protection, and tax properties of a particular bond class. Inflation's role as an index for a security does not identify a credit cycle."
+    },
+    {
+      "questionId": "cse-2022-gs-i-63",
+      "reviewedQuestionSha256": "8e7fa568e91091f36125b5da672e8b140d3efdb4d1301bb7dc971720829f9fef",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests oversight and company attributes of credit-rating agencies. Credit rating here is a market service and regulator question."
+    },
+    {
+      "questionId": "cse-2022-gs-i-64",
+      "reviewedQuestionSha256": "00a3630bab8ec5af0de5a02537cd7fb0cdc88163ee7dae862e79efc5be7684df",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Checks the Banks Board Bureau's leadership and functions, including appointments and strategy. It tests bank governance."
+    },
+    {
+      "questionId": "cse-2022-gs-i-65",
+      "reviewedQuestionSha256": "8a3184f67f18c48afcf774075ae61c283802e8318b855a2129906df2fc6c84a6",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests lower coupons and conversion-to-equity features associated with convertible bonds. These terms describe a financing instrument, not a credit indicator."
+    },
+    {
+      "questionId": "cse-2022-gs-i-69",
+      "reviewedQuestionSha256": "7a2fa73c7645619c6063742b6f2633e7c8abf1ad85ac9d565e939cdeffaf958e",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Checks an NFT's representation, token identity and exchangeability. It tests properties of a class of digital assets."
+    },
+    {
+      "questionId": "cse-2022-gs-i-7",
+      "reviewedQuestionSha256": "2f94d4660b54ada8eaf9ad0754b2044d664c1616204c98aaf7271b293463b564",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Classifies production, lending and bond issuance between the real and financial sectors. The item tests activity types, without inspecting movement through a financial cycle."
+    },
+    {
+      "questionId": "cse-2023-gs-i-series-a-21",
+      "reviewedQuestionSha256": "2eefe634a16656721d1de3abb5cb3828e9fd734146936739d25eb99088036480",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Evaluates taxation of distributions and InvIT borrower recognition under a particular statute. Legal treatment of one investment vehicle does not establish economy-wide leverage."
+    },
+    {
+      "questionId": "cse-2023-gs-i-series-a-25",
+      "reviewedQuestionSha256": "53d3a44152542886ccfb786753be688df4763d04a7bf876ff161d8b28a6b06b3",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Distinguishes capital market from short-term money market instruments. It asks about market structure rather than trend or cycle data."
+    },
+    {
+      "questionId": "cse-2023-gs-i-series-a-71",
+      "reviewedQuestionSha256": "3b40d9a2153d8813e198abd339a078c77bc2a9b271ef40897a12f080bfbe5a58",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests the legal definition of MSME classes and whether their loans are priority-sector advances. Loan classification for designated borrowers is outside the aggregate measurement scope."
+    },
+    {
+      "questionId": "cse-2023-gs-i-series-a-73",
+      "reviewedQuestionSha256": "9f93f2048dd7bf2e9d7c980a6a6d64d0d7a239800899f368fae01ba4c3ef9786",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Defines beta as a particular security's sensitivity to market fluctuations. This remains an asset-risk measure even though an alternative mentions systemic risk."
+    },
+    {
+      "questionId": "cse-2023-gs-i-series-a-74",
+      "reviewedQuestionSha256": "0afc0adf43c89205b0bb42b9b4bad75563de4f1593c4ac8df7445c2c2ede90cf",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Checks the origin of the SHG programme, group responsibility for loans and bank support. The required knowledge concerns microcredit delivery."
+    },
+    {
+      "questionId": "cse-2024-gs-i-40",
+      "reviewedQuestionSha256": "9d6897688059083733a47147e79452cfee661f05a79d0c7114da4b126aec44ce",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies the market for collateralised short-term borrowing instruments. It asks about instrument classification, without use of an aggregate credit series."
+    },
+    {
+      "questionId": "cse-2024-gs-i-42",
+      "reviewedQuestionSha256": "66388f3c697634d7cb6a98232d9008f32b68b4dba7605521b396858dbb2ac3da",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests NBFC access to the liquidity window and who can hold or trade government securities. These are regulatory access and trading rules."
+    },
+    {
+      "questionId": "cse-2024-gs-i-43",
+      "reviewedQuestionSha256": "aef65602b8734a3ca2fd6e62d99456293e563346e48bb1d9163f500fb3de9272",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies institutional and retail participants permitted to trade debt securities. It concerns market access rather than private credit levels."
+    },
+    {
+      "questionId": "cse-2024-gs-i-44",
+      "reviewedQuestionSha256": "bf67497d6d4a2b1fb53abb26bf5f086c30e7fd00ec99937c58f6e3daa03bd8a3",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Distinguishes financial instruments from a physical asset. The classification does not require a financial-cycle measure."
+    },
+    {
+      "questionId": "cse-2024-gs-i-49",
+      "reviewedQuestionSha256": "16814308d4fd56d18629c56050f34e1fa50ae81b359a8204fa20846fa308b77d",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Checks capital and board-composition rules for wholly owned foreign banking subsidiaries. These regulatory requirements apply at the institutional level."
+    },
+    {
+      "questionId": "cse-2024-gs-i-51",
+      "reviewedQuestionSha256": "f37449512136d4b744cd6780e9facaf67c908d68f622d773b2ea00e4acc7c63a",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Examines sovereign-debt default claims and what backs US obligations. It tests the status of a sovereign security and repayment claims rather than aggregate bank credit dynamics."
+    },
+    {
+      "questionId": "cse-2024-gs-i-53",
+      "reviewedQuestionSha256": "b73aa0674b01a2bcd4c52edda9aee674bfc3b985e491c6e4cdd5aaea7d643d0c",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests which digital-rupee claims about issuer, balance-sheet liability, inflation and convertibility are correct. These are monetary and instrument properties rather than indicators of a cycle."
+    },
+    {
+      "questionId": "cse-2025-gs-i-1",
+      "reviewedQuestionSha256": "7339cf1246c60c8ff3968bfa901a56d84bca35d5711d998d6604cbd7d9d27cc9",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Classifies hedge funds and venture capital among alternative investment categories. This is a market-product taxonomy question."
+    },
+    {
+      "questionId": "cse-2025-gs-i-4",
+      "reviewedQuestionSha256": "62a741fd56c976bf75ea625c5040249cff13bd98ce19d68b15c6b5a4c2c08aea",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests the regulatory mandate and kind of disclosure in Business Responsibility and Sustainability Reports. Firms' non-financial disclosures do not measure aggregate credit."
+    },
+    {
+      "questionId": "cse-2025-gs-i-68",
+      "reviewedQuestionSha256": "8865fcb909e1a6427f9f05d825870149c1d41a5340d937732a7972a6d3ce22d1",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Compares settlement timing, fees and operating hours for RTGS and NEFT. The measured attributes concern payment systems rather than total credit."
+    },
+    {
+      "questionId": "cse-2025-gs-i-69",
+      "reviewedQuestionSha256": "c1a46fcdab994ac00a4b21625c3fb9a18cee3ec619ca47ee2f801aca563c9d3d",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies overseas acceptance of UPI for merchant payments. Country coverage does not locate an economy in the financial cycle."
+    },
+    {
+      "questionId": "cse-2025-gs-i-7",
+      "reviewedQuestionSha256": "055912aa9ff631b1e82e9fe379d2600ebfef56b2d25b839f662faa1cc6e15673",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Compares creditors and equity owners of one company by the nature and priority of their claims. The question addresses company financing risk rather than aggregate lending."
+    },
+    {
+      "questionId": "cse-2025-gs-i-8",
+      "reviewedQuestionSha256": "ad96efd4a7ce72b9439f76909cc50faae374d66186de1605d46a9777d2385989",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Checks claims about option trading and equity market size and investor protection. Market turnover or size can be an aggregate, but these statements do not use aggregate credit or an asset-price series to diagnose a financial-cycle phase."
+    },
+    {
+      "questionId": "cse-2026-gs-i-90",
+      "reviewedQuestionSha256": "de2e3be2d5ba6f78f33f2283811ae6642423fa6213cd955dc6d7ab38e94fb32a",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Distinguishes UPI from the digital rupee by settlement, statements and liability. Both sides describe payment and monetary arrangements."
+    },
+    {
+      "questionId": "cse-2026-gs-i-91",
+      "reviewedQuestionSha256": "e8a18b5c7f06e9bd681a4e9648718d9a625fd960e78e557a3655f929e114bee7",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests characteristics and access implications of tokenising particular assets. Neither the technology nor investment access requires a national credit measure."
+    },
+    {
+      "questionId": "cse-2026-gs-i-92",
+      "reviewedQuestionSha256": "267d530f421719f2e12eea36f8c99c45fa3aae9787a906b1eb778f721966f253",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies a bond label from its qualifying use of proceeds. It concerns financing categories for projects rather than movements in total credit."
+    },
+    {
+      "questionId": "cse-2026-gs-i-93",
+      "reviewedQuestionSha256": "239ee4e1631f02d05541a227350211e4173ea048ec542dbaa0318fa71abfc722",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies M1xchange's function in MSME financing. Invoice discounting on a named platform is a financing mechanism for a segment rather than a cycle indicator."
+    },
+    {
+      "questionId": "cse-2026-gs-i-97",
+      "reviewedQuestionSha256": "ac155948cd6d04c7a4a1bae1bfe31fe168205210d296d899b6a82e68d8d925e6",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Checks the definition and financing procedures of web-based crowdfunding for particular projects. Funding access or funding cost for SMEs does not measure aggregate credit growth."
+    },
+    {
+      "questionId": "cse-2026-gs-i-98",
+      "reviewedQuestionSha256": "a495f9eeda026d8b16a02c2a6dbe22589f73c17b85de125590d002dd23bd6666",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Matches Indian financial committees to remits and parent bodies. Housing lending and microfinance in the table are mandate claims rather than sector quantities or cycle measures."
+    },
+    {
+      "questionId": "cse-2026-gs-i-99",
+      "reviewedQuestionSha256": "d76cbf029b9396ceb5166055f683772510493484bbeebe3b155042b29570358f",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Checks the rights, registration and insurance treatment of NBFCs. These statements focus on regulated entity rules."
+    },
+    {
+      "questionId": "nda-2014-i-59",
+      "reviewedQuestionSha256": "306ca3ca87b95bf9bb97de5f1f569d30fe6501de4dc323ab918ba51d53881f4d",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests what a financial-sector law-reform commission proposed about boards, judicial review and executive powers. The subject is the structure of regulation."
+    },
+    {
+      "questionId": "nda-2016-ii-123",
+      "reviewedQuestionSha256": "60905ae433370f85303032202fcafccf6656cc355711d5248b5fac87da424235",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies an RBI maturity threshold for a named offshore bond. It tests instrument regulations rather than financial-cycle data."
+    },
+    {
+      "questionId": "nda-2023-ii-149",
+      "reviewedQuestionSha256": "5846c43fc7e667a89fc8ae69dac88288e82937c9775b044a5ab9f571908c8bcf",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies a dashboard whose stated purpose is to monitor financial inclusion. Although the dashboard uses indicators, the stem does not interpret credit relative to output or systemic risk."
+    },
+    {
+      "questionId": "nda-2025-ii-150",
+      "reviewedQuestionSha256": "90142222184fd925157265198542a373af1dc812aa6b4a02692bffa5dffe110d",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies named examples of cryptocurrencies. It assesses the asset category rather than any aggregate measure."
+    }
+  ]
+}

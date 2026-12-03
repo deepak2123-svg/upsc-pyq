@@ -1,0 +1,1339 @@
+{
+  "schema": 1,
+  "status": "boundary-review-complete",
+  "reviewerId": "coverage_projection",
+  "proposalId": "comparative-chronology-of-indian-social-movements",
+  "proposalArtifact": "content/staging/cds-2025-ii-gk-taxonomy-boundaries-01.json",
+  "proposalArtifactSha256": "90cbd4ab083e9fe8763a797ed6905111ea28e42281f6c858bb1be58ff3ab27bf",
+  "sourcePacket": {
+    "file": "upscpuraan-cds-2025-ii-gk-verified-packets/cds-2025-ii-gk-packet-01.json",
+    "sha256": "18f5c5d560bd38a0f1bb5b72747542b5ff5e405f15beae2cf1aeefaa71155da2",
+    "pdfPage": 5
+  },
+  "method": "Independent full-stem and four-option read of the staged question and all existing candidates in the proposal. No previous per-question boundary review was used. Judgments concern conceptual fit under the specified boundary, independent of exam eligibility or answer adjudication.",
+  "boundary": {
+    "label": "Comparative chronology",
+    "testedConcept": "Ordering Indian social movements from different kinds or periods within modern Indian history, using independent landmarks from each movement.",
+    "inclusions": [
+      "Comparative sequencing that requires milestones from more than one movement family, including social and religious reform, agrarian resistance, and community environmental mobilisation.",
+      "Cross-independence sequences when meaningful discrimination requires both the earlier and later movements."
+    ],
+    "exclusions": [
+      "One movement’s founder, date, place, objective, or sequence internal to one movement.",
+      "Ordering events within a single narrower branch when that branch fully describes the tested concept, such as Gandhian chronology or chronology of reform societies.",
+      "Environmental science or conservation practice questions that merely provide a movement as an example."
+    ],
+    "siblingBoundary": "Social reform, agrarian resistance, Gandhian movements and community conservation retain their subject-specific questions. The new leaf requires comparative chronology across such branches."
+  },
+  "counts": {
+    "totalReviewed": 184,
+    "existingReviewed": 183,
+    "matches": 1,
+    "existingMatches": 0
+  },
+  "proposedPlacementQuestionIds": [
+    "cds-2025-ii-gk-010"
+  ],
+  "existingQuestionsProposedToMove": [],
+  "closestNonmatches": [
+    "cse-2018-gs-i-80",
+    "cse-2018-gs-i-91",
+    "cse-2019-gs-i-6",
+    "cse-2026-gs-i-9",
+    "nda-2017-ii-121",
+    "nda-2022-ii-89",
+    "nda-2024-i-95",
+    "nda-2026-ii-126"
+  ],
+  "determination": "Q10 alone fits the exact proposal. Its independently dated landmarks span anti-caste social reform, agrarian collective action and community environmental mobilisation. Existing chronological near misses order internal or connected anti-colonial campaigns, compare other kinds of events, or test date or leader associations separately.",
+  "rows": [
+    {
+      "questionId": "cds-2014-2014-15",
+      "reviewedTextSha256": "1a48c422a35b8c51252bfb74b4313d174f8b58484b4148fe7eed6217d83aed2d",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the boundary-delimitation mandate of the Radcliffe Committee under Partition."
+    },
+    {
+      "questionId": "cds-2018-2018-2-149",
+      "reviewedTextSha256": "4e64a15cdd0201594720da10c3411e8b3677fc9a1c7521bd0133b672f1b78b44",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the person associated with leadership of the Theosophical Society."
+    },
+    {
+      "questionId": "cds-2025-i-gk-095",
+      "reviewedTextSha256": "92679b07bf7f09bdb0428b22d634c5cdacdc685f0291717d46580d0de5e9a50f",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the individual responsible for the 1947 border demarcation."
+    },
+    {
+      "questionId": "cds-2025-i-gk-096",
+      "reviewedTextSha256": "20e829f31a63c11b471cbb8301f13f13e337d17c678cb0f3ae836ed5ff1f1a12",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Checks Muthulakshmi Reddy’s biography, career milestones and honours rather than movement order."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-010",
+      "reviewedTextSha256": "fe9c522a8d15cf00d3661effd254519583f7c902b1e27fb619c9990ae2244b96",
+      "evidenceType": "verified-source-packet",
+      "matchesProposedDefinition": true,
+      "rationale": "Orders the launches of a Maharashtra anti-caste reform society, an agrarian satyagraha and a later community environmental campaign. The independent dates span all three fields."
+    },
+    {
+      "questionId": "cse-2013-gs-i-20",
+      "reviewedTextSha256": "3da177d69bf62cbd3b5b47545db489437a8919fef62e0446f48e2b697774682e",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the sharecroppers’ demand in the Tebhaga movement."
+    },
+    {
+      "questionId": "cse-2013-gs-i-40",
+      "reviewedTextSha256": "49f588d709027ee4b2b2faeafe9ad47687a255aabde57d4d4ec87f087b699721",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the constitutional proposal that occasioned the launch of Quit India."
+    },
+    {
+      "questionId": "cse-2013-gs-i-80",
+      "reviewedTextSha256": "89e591d2f3d19d73231640ca9526d08951be01a52e4725319d397dd148efd990",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Checks Annie Besant’s three organizational associations and leadership roles."
+    },
+    {
+      "questionId": "cse-2013-gs-i-9",
+      "reviewedTextSha256": "edb30c3170451cfdc2c4f968e7697d3af49f956a6bb2acee593352922a63245a",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests how provincial Constituent Assembly representatives were selected."
+    },
+    {
+      "questionId": "cse-2014-gs-i-26",
+      "reviewedTextSha256": "d8abd529b423bfc7c8c3ed4ee01961c6c80eb6ed1423d102c3fb0ea3245ae6cd",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the communities linked to a recurring tree-planting festival."
+    },
+    {
+      "questionId": "cse-2014-gs-i-50",
+      "reviewedTextSha256": "c6775fb304597705bf7077588d8001cc5bb42bc74a24b36fe46cd84efe5de3bf",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests the conservation designation that accommodates traditional human activity."
+    },
+    {
+      "questionId": "cse-2014-gs-i-81",
+      "reviewedTextSha256": "72ecb7db24d336aa230e26ae8e2627b8e327c24abefca8ab45810b70a8fabf38",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies when and how the single Bengal partition was reversed."
+    },
+    {
+      "questionId": "cse-2014-gs-i-82",
+      "reviewedTextSha256": "9ce556136508b8dc532d95760ee543640975c13f428d4ed02be0afcd533dd824",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the resolution adopted at the 1929 Congress session."
+    },
+    {
+      "questionId": "cse-2015-gs-i-16",
+      "reviewedTextSha256": "73f9bb134d9ffbe7821adb655bc1241157740d58a6fd6f4e72a0824dec730136",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Checks recommendations, organizing resources, and timing attached to one satyagraha. The Simon Commission timing claim is subordinate to that event."
+    },
+    {
+      "questionId": "cse-2015-gs-i-26",
+      "reviewedTextSha256": "459564dca452a913904eef87e8abd1836d5ce0d382438e368daef97b261afb12",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests the programme and demands of the Congress Socialist Party."
+    },
+    {
+      "questionId": "cse-2015-gs-i-46",
+      "reviewedTextSha256": "788d4598957136d861f52bb5203413cadc526bfeada6715006962c1563254c1e",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the leader of a regional Salt Law march."
+    },
+    {
+      "questionId": "cse-2015-gs-i-48",
+      "reviewedTextSha256": "f15c61ad418986dc648c31f1cb789f1590bc8b354511506558c0fedc1b686343",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies first holders of two Congress presidency distinctions."
+    },
+    {
+      "questionId": "cse-2015-gs-i-68",
+      "reviewedTextSha256": "e5fafb6a8ec5add3c1ab1846637b8fe7d07912da7d679a07e97473ae0a28fa34",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Associates the moderate-extremist Congress split with the movement that contributed to it."
+    },
+    {
+      "questionId": "cse-2016-gs-i-27",
+      "reviewedTextSha256": "f4d5cf5694d543a6c72f4f8e3d3b976107c41275c4b4326ac716f88e5fa048a3",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests the objectives of a FAO agricultural heritage designation."
+    },
+    {
+      "questionId": "cse-2016-gs-i-49",
+      "reviewedTextSha256": "3d6901d5f52f45b6fb8fcb860956bba542a1495cb3a4081c514833687179a2b5",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the agitation in which two specified methods were first used."
+    },
+    {
+      "questionId": "cse-2016-gs-i-58",
+      "reviewedTextSha256": "7c6262ca92e5c95f0a2b8ba0dc0ab1d6e3e3471710d478b80819876fb079748d",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the reform society’s type of campaign and geographic context."
+    },
+    {
+      "questionId": "cse-2016-gs-i-69",
+      "reviewedTextSha256": "bfc151a5df1c5b2133f45219ed88ee61b2a9c72fcd9ad6822e94abd5f697972f",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Associates a named reformer with the establishment of institutions. No date order is required."
+    },
+    {
+      "questionId": "cse-2016-gs-i-92",
+      "reviewedTextSha256": "c5f58f7af057b1f66752f388df6922e61d82ab4ba0d6eb901df67815af5cade8",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests the cause of disagreement that led to the Surat split."
+    },
+    {
+      "questionId": "cse-2017-gs-i-15",
+      "reviewedTextSha256": "0d3d3de21fe6c5b7aaf59b01bd26ef17799b16d09757b12a318999ca3d24ac7d",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies provisions of a trade disputes statute."
+    },
+    {
+      "questionId": "cse-2017-gs-i-24",
+      "reviewedTextSha256": "39c9e211727b40fce5c59694ffc1dd90d30f24e0bbe181452d63abaa2c3bd7ec",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Checks the scope of a factory statute and Lokhande’s labour organizing role."
+    },
+    {
+      "questionId": "cse-2017-gs-i-37",
+      "reviewedTextSha256": "c95998b2fd2198f865ffb1eacee240f35e4502fa6a2f5f3f0364b00095ad1cca",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Matches people with positions or foundations of political associations."
+    },
+    {
+      "questionId": "cse-2018-gs-i-11",
+      "reviewedTextSha256": "f6a361cf39040901e4c731e22be59fda256e1c1b12bd113e410597561db456bf",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Uses biographical clues to identify an individual nationalist leader."
+    },
+    {
+      "questionId": "cse-2018-gs-i-51",
+      "reviewedTextSha256": "418ecd4791de9a23b9c07d141b77259ddc9cb2ddb5cb2b77ddf89bd64190a993",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests administrative and land-transfer responses to the Santhal uprising."
+    },
+    {
+      "questionId": "cse-2018-gs-i-69",
+      "reviewedTextSha256": "a720b4361e29f7147d936aac0b93e210773b96ad46aecb6e3a31e354b76ac377",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the distinctive contribution of the single Champaran campaign."
+    },
+    {
+      "questionId": "cse-2018-gs-i-70",
+      "reviewedTextSha256": "1b7532fa7bd86bef428a68402fc96431428610c17a34c81f882d4b32aa9f1050",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the founders of the Hind Mazdoor Sabha."
+    },
+    {
+      "questionId": "cse-2018-gs-i-80",
+      "reviewedTextSha256": "e340c794a289ac9112bf5487a021f31b5e8d44e0a44b215709181475fc8c295a",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Compares a reform-society founding with literary publications and a civil-service result. It does not order landmarks from multiple social movements."
+    },
+    {
+      "questionId": "cse-2018-gs-i-91",
+      "reviewedTextSha256": "7c236973fa8d560ac034d3e66ff44e1e6c78dae517b164459f172887a98811cb",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Orders post-independence governmental, banking, aviation and territorial events. The comparison is not about movement launches or landmarks."
+    },
+    {
+      "questionId": "cse-2019-gs-i-14",
+      "reviewedTextSha256": "f425a82b901eb9a69621e067041b72205bc4e07f7038cbee7d7d8ea174eedf9a",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Checks Gandhi’s distinct standpoints and actions plus a colonial reaction to Salt Law breaches. The options ask statement accuracy rather than sequence."
+    },
+    {
+      "questionId": "cse-2019-gs-i-15",
+      "reviewedTextSha256": "257e82b9c4302c5e41c61b9f3e82a061c1ddefdd29658ba1d8b870767aca1f1e",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Matches nationalist-era figures with organizations or offices."
+    },
+    {
+      "questionId": "cse-2019-gs-i-2",
+      "reviewedTextSha256": "d3c46524dc4ad93664b971c68aaccaeadec0935d5e7314954b1b828a9d293bbb",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests the substantive design and consequences of post-independence land reforms."
+    },
+    {
+      "questionId": "cse-2019-gs-i-5",
+      "reviewedTextSha256": "2c9919a4e672048ca8fc6917baa8d50c721d096fd8d91418fc8f27c94ec31303",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests the effects and institutional associations of Swadeshi alone."
+    },
+    {
+      "questionId": "cse-2019-gs-i-6",
+      "reviewedTextSha256": "71046d9e5ec9e9d0f143dde1e505100b7105ba64c5daf04db7aadc83f433e0b9",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Matches several movement families to their leaders, without requiring their dates or order."
+    },
+    {
+      "questionId": "cse-2020-gs-i-26",
+      "reviewedTextSha256": "ec40e4bf773ee49cca7c239974b23bab6602517d0f2be76fbd7083953c62f28b",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests the arguments, influence and regional reference in one nationalist book."
+    },
+    {
+      "questionId": "cse-2020-gs-i-28",
+      "reviewedTextSha256": "8655270d386296cb365a7a86b2ea50f4a964f3a6af22a9258dc7ce8e62e5865b",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the publisher of a particular anti-caste periodical."
+    },
+    {
+      "questionId": "cse-2020-gs-i-32",
+      "reviewedTextSha256": "541ab99ce1b7130d94ee2c9f595c9dbd832ba4d4ffac2d33722ddf043cb7443b",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Distinguishes the legal and social issues involved in a single court case."
+    },
+    {
+      "questionId": "cse-2020-gs-i-35",
+      "reviewedTextSha256": "74208dbf4ab0e8dd498625266d73ae3e41a9bf607638165725ee9c56dfad766b",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies which uprising was known as Ulgulan rather than ordering the candidate uprisings."
+    },
+    {
+      "questionId": "cse-2021-gs-i-36",
+      "reviewedTextSha256": "251fe16f40cc6966baeb586e6b1074fbb1da31fb4eb009d3e78b5f54ea64c8a9",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Matches a historic place to the activity that occurred there. The initiatives listed serve as alternative place associations."
+    },
+    {
+      "questionId": "cse-2021-gs-i-43",
+      "reviewedTextSha256": "96d07b35c9c9d86ae31c6aabd77b66c18a67253a64cd97a0d9e1b885b829d787",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the event on a specific date, 8 August 1942."
+    },
+    {
+      "questionId": "cse-2021-gs-i-44",
+      "reviewedTextSha256": "cc00cdb4bec8fbca1fb0d7f739e17f87324539eea7e0ac0eb8e79163976f8e8e",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies who translated a particular collection."
+    },
+    {
+      "questionId": "cse-2021-gs-i-46",
+      "reviewedTextSha256": "7f9134c643bcac777dcd15bcf8524d98eba174bc0f6a2342d977feba4c768850",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests one reformer’s institutional role at a girls’ school."
+    },
+    {
+      "questionId": "cse-2023-gs-i-83",
+      "reviewedTextSha256": "bc8fd1e4dca3eb3c2252e2cd1846d3fd740a230471b312588a2e870460f7500f",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Connects the date of one movement’s launch to its later commemoration. National Handloom Day is not a second social movement."
+    },
+    {
+      "questionId": "cse-2025-gs-i-11",
+      "reviewedTextSha256": "69a8159362cf4beb8dac7dbb8f642250d1bcb1978ecec2347262096e79cf285b",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests a reformer’s intellectual views and values."
+    },
+    {
+      "questionId": "cse-2025-gs-i-12",
+      "reviewedTextSha256": "eade926f7e09a411f500660def43d9fea05dd132175b83a85b7cb98d639fec9e",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies components of the Non-Cooperation programme."
+    },
+    {
+      "questionId": "cse-2025-gs-i-20",
+      "reviewedTextSha256": "d5d7b91248af5fca41f604b170e1426dcb185fef75c7ee4815713773006f3b8c",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Checks the objective and staged implementation of one movement."
+    },
+    {
+      "questionId": "cse-2025-gs-i-71",
+      "reviewedTextSha256": "ac5913789c6c333f9b7f363663204c92dd865e1d99e723f464e29bb52a939f25",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the occasion associated with a quotation."
+    },
+    {
+      "questionId": "cse-2025-gs-i-73",
+      "reviewedTextSha256": "0407c7d5324757b32d79c51d9390817971762a8004956ec1472d543a03fe439d",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the lawyers who defended people arrested after the Chauri Chaura incident."
+    },
+    {
+      "questionId": "cse-2025-gs-i-74",
+      "reviewedTextSha256": "86fc9125e784ad7a9faa36e2e19b5c7e81763a0acf801f7667c284ec80112ccc",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the antecedent of Gandhi’s decision to incorporate an anti-untouchability initiative. It asks for a specific historical link, not a comparative order."
+    },
+    {
+      "questionId": "cse-2025-gs-i-78",
+      "reviewedTextSha256": "af496e98295d66044b8a8c2a4e317d1043a985c9f15871371c04a2ec2b838094",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the founder of the Self-Respect Movement."
+    },
+    {
+      "questionId": "cse-2026-gs-i-16",
+      "reviewedTextSha256": "8db7230da2c379d90caa09a0f45f0a43d5e9f57584c98db35a855b79578dd6d3",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests causes and political alliances associated with formation of the Forward Bloc."
+    },
+    {
+      "questionId": "cse-2026-gs-i-27",
+      "reviewedTextSha256": "d12fc691b289ee36cae9eb86b09c090b9ccfe238003e3fd095402391163fdbf4",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests the conservation effect of community participation in one migratory-bird case."
+    },
+    {
+      "questionId": "cse-2026-gs-i-9",
+      "reviewedTextSha256": "e8800c7626e1113f0a5b14ea3f609d51b34ad6424979067087e92d5154264bfb",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Compares two peasant movements by grievances, participants and geography rather than order."
+    },
+    {
+      "questionId": "nda-2014-i-51",
+      "reviewedTextSha256": "edabda1604fd1f5947bba31efc76d1e91c64047e2addcb931c74b8f7b73873bf",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests the social and literary stance of a writers’ organization."
+    },
+    {
+      "questionId": "nda-2014-i-52",
+      "reviewedTextSha256": "98ef53c0663facec836e0a20d8324c14bc2df6c0e639331e75440752b8b16a8a",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests a reformer’s involvement with specified movements rather than their independent chronology."
+    },
+    {
+      "questionId": "nda-2014-i-53",
+      "reviewedTextSha256": "a66c3e30efc43c19eed370b7fa0f57d64555bfd8a69809b8f21baf671f1d59af",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Distinguishes structures and properties of carbon allotropes."
+    },
+    {
+      "questionId": "nda-2014-i-54",
+      "reviewedTextSha256": "fe5ca7aebd8755cc36f50e9f9da7401c756258e8b3455a1c1f5edbce71cdaf9b",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests the stated objectives of Gandhi’s Harijan Campaign."
+    },
+    {
+      "questionId": "nda-2014-i-55",
+      "reviewedTextSha256": "c9ae122334ccaad501e465a646b982a4dfd2f4d0059615e7ce759709d629f164",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Checks the reach and participation of one Salt Satyagraha campaign."
+    },
+    {
+      "questionId": "nda-2014-i-57",
+      "reviewedTextSha256": "140386920870a373130c4ae46d0999f486db4fcb78e4a748262a456069b87dff",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies actions of tribal participants during Civil Disobedience."
+    },
+    {
+      "questionId": "nda-2014-i-58",
+      "reviewedTextSha256": "bc40e79b4c97274d26daa9670c0753967da869d97c62c2afc7cd48f4a0844f2f",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests participant groups and geographic spread as features of Quit India."
+    },
+    {
+      "questionId": "nda-2014-i-60",
+      "reviewedTextSha256": "915a17f30a31bc86d43262977f86a4c9f395cf58c34cbf3f632063b75f26ade5",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the geographic centres of Swadeshi support."
+    },
+    {
+      "questionId": "nda-2014-i-61",
+      "reviewedTextSha256": "5cf963cfa57c90da0e52214108087a3a8f96b47bc56dbc887410fe88402e0534",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the leader associated with the Gudem-Rampa Rebellion."
+    },
+    {
+      "questionId": "nda-2014-i-69",
+      "reviewedTextSha256": "0e0a8458c7a23581ca81be541e7cf94bbc9c79b17757d927827e95c750954349",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the event that caused withdrawal of Non-Cooperation."
+    },
+    {
+      "questionId": "nda-2015-i-140",
+      "reviewedTextSha256": "025df2020166fd5e7f7b3921afbf10120cddbcd12588f03abe749abb0199f579",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Attributes a colonial official’s description of the Indian National Congress."
+    },
+    {
+      "questionId": "nda-2015-i-143",
+      "reviewedTextSha256": "bb69dc25bf5387bc881842671d0d69ae6160c14aea6d81be8665bec36f2b2998",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the central theme of Hind Swaraj."
+    },
+    {
+      "questionId": "nda-2015-i-145",
+      "reviewedTextSha256": "5d993507c072a4b3a8b4166b5d8312c688e7f9d1e04513a843f45315248483d5",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the single movement launched at a specified location and date."
+    },
+    {
+      "questionId": "nda-2015-i-146",
+      "reviewedTextSha256": "2b1b25b6fea0ac4f48884847f7685bd9062824c191f3c489b3caf20b29693a8a",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies who was associated with the Sarvodaya movement."
+    },
+    {
+      "questionId": "nda-2015-ii-130",
+      "reviewedTextSha256": "2f319c0f33168164316ba291b916becd9157c0a78ce48611a0778ad0960601be",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Checks the demands, leadership, mobilizing symbolism and conference decisions of Khilafat."
+    },
+    {
+      "questionId": "nda-2015-ii-141",
+      "reviewedTextSha256": "ca5a9b0e75aea0127f4f4925a80ee82a481ed7d624a96102fa7e764553324511",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the founder of a specific widow-remarriage reform association."
+    },
+    {
+      "questionId": "nda-2016-i-122",
+      "reviewedTextSha256": "847612008f31015737eb71b54cd3dd58e0fc6ca0e9d5583c3db5d160ff167be2",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests Parliament’s state-reorganization power and Jammu and Kashmir’s constitutional status."
+    },
+    {
+      "questionId": "nda-2016-i-139",
+      "reviewedTextSha256": "fcfdb3860b829f747080afcdc1a93fdb8a610bf3153d666c12f38c74f5bdca33",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests the earliest action within the 1857 revolt, which is chronology internal to one uprising."
+    },
+    {
+      "questionId": "nda-2016-i-140",
+      "reviewedTextSha256": "3a6deeca660cda4c4e400be7bebf937270e0805cbad2abf6d6185601ecd1240a",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests the political and civilizational arguments in Hind Swaraj."
+    },
+    {
+      "questionId": "nda-2016-i-145",
+      "reviewedTextSha256": "273876d18eb9705924f4757b32ffae5091012c9efc65a7d1a6ff18ef4dab79ef",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies intellectual influences on Gandhi, with no comparison of movement launches."
+    },
+    {
+      "questionId": "nda-2016-i-149",
+      "reviewedTextSha256": "18f1b8103968707a39e556e54a604347c930aff6c2464c86345e7707bb070db6",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Checks the Brahmo Samaj’s marriage reforms, an internal division, and its social reach."
+    },
+    {
+      "questionId": "nda-2016-ii-119",
+      "reviewedTextSha256": "82e6435cc734ed43051292da7f298aaa459aa6dd2011163ccc3bc4aa278a69d1",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the organization started by a named reformer in a specified year."
+    },
+    {
+      "questionId": "nda-2016-ii-120",
+      "reviewedTextSha256": "b3d7fb26a56cb150d1ee165c24dd35f565eb47d833f3fe94bd7a9234380baf40",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies who popularized the English term Industrial Revolution."
+    },
+    {
+      "questionId": "nda-2016-ii-150",
+      "reviewedTextSha256": "e6d51f510275bebe1674fe0957b675bfb1e736ed63a1074001efaa97af5d5ad8",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Checks class and occupational participation within Civil Disobedience."
+    },
+    {
+      "questionId": "nda-2016-ii-56",
+      "reviewedTextSha256": "69387ce4a748cf906b204ec256fa8f0e05fd31b462f44e741ea3895bbcdff41f",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests an assertion and explanation about nineteenth-century British political reform and labour organization. It does not order Indian movements."
+    },
+    {
+      "questionId": "nda-2017-i-113",
+      "reviewedTextSha256": "b5366934feade4331f03f2e1ee4c817273a83f49a475c5d4cd2655b899157c2e",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Distinguishes purported causes and beliefs associated with the 1857 revolt."
+    },
+    {
+      "questionId": "nda-2017-i-128",
+      "reviewedTextSha256": "f567854aa5c97f3915e854b57f4ac16567716439a3e46dddc9de0448f515bab6",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies an author of a revolutionary political work."
+    },
+    {
+      "questionId": "nda-2017-i-129",
+      "reviewedTextSha256": "00fd71c82f0f67a232ea359c8ecf9e9c9007dd37effdf4361a8f2f4434286303",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests the Chittagong group’s membership, leadership and plans."
+    },
+    {
+      "questionId": "nda-2017-i-130",
+      "reviewedTextSha256": "0a5638810cebcc8505dbbbea101af76bbbd7c427f402ecbd5b3dcb8eb2842c2e",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies a characteristic institutional outcome of Quit India."
+    },
+    {
+      "questionId": "nda-2017-i-131",
+      "reviewedTextSha256": "492148833087bac63b5f680fa27c3072258bdc944d49f0437ccd79a04953ed26",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Checks the support, demands, leadership and alliance of the individual Khilafat campaign."
+    },
+    {
+      "questionId": "nda-2017-i-134",
+      "reviewedTextSha256": "30bc57edc1013ede78376e57cf40afa81dffd784c9946138111ef840406acaa8",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the leader who launched Bardoli Satyagraha on the specified date."
+    },
+    {
+      "questionId": "nda-2017-i-135",
+      "reviewedTextSha256": "931f1b920b8963d31fa4b685e91146b243c847e542e55238dbe1cd3a33c0815a",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies which princely state did not support one Civil Disobedience campaign."
+    },
+    {
+      "questionId": "nda-2017-i-136",
+      "reviewedTextSha256": "e4ef5a2d1677d3567698bbef25324e40ccafa50094bcfb36bebd5f4467ce29e3",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests an individual reformer’s thought about education and ethics."
+    },
+    {
+      "questionId": "nda-2017-ii-121",
+      "reviewedTextSha256": "e60bf470266475d57e9520251ea935e45f8d7f8bead1b7f30605843fb86f7ab0",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Orders peasant resistance and satyagrahas within the concentrated anti-colonial mobilisations of 1917–1930. It is a close chronology case, but the items are confined to an existing anti-colonial movement period and do not compare that sequence with a separate social-reform or conservation tradition."
+    },
+    {
+      "questionId": "nda-2017-ii-122",
+      "reviewedTextSha256": "7f15e1f72e6dea565a7f50db134e84990035fb784529583f55b78fa66d3eaf79",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the travelogue that describes Muhammad bin Tughlaq’s reign."
+    },
+    {
+      "questionId": "nda-2017-ii-123",
+      "reviewedTextSha256": "65f5f4a3a9ecc7373fcf7f11f8987ed52333be7ed7da16b9ee5e0463a959f6a7",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Distinguishes which saint belongs to a particular Sufi order."
+    },
+    {
+      "questionId": "nda-2017-ii-124",
+      "reviewedTextSha256": "a3448d46714599ac1df3d87e780774414c6f5c622cabbd1719950d60a17605c8",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the satyagraha commemorated by a centenary."
+    },
+    {
+      "questionId": "nda-2017-ii-134",
+      "reviewedTextSha256": "2f88d262e6903581335ba2a0966a12b6a08380f7edf3ebdfb78b2b5e36ca8cbe",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests the distribution and architectural features of Nagara temples."
+    },
+    {
+      "questionId": "nda-2017-ii-135",
+      "reviewedTextSha256": "9daeb65e92abae5a9a35c7f0ed31a0089fb9aac3cd777135658283e209f9aef3",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies an edict that evidences Ashoka’s relation to Buddhism."
+    },
+    {
+      "questionId": "nda-2017-ii-150",
+      "reviewedTextSha256": "8ea0af295e64be8c4b26a83e3ba2a954b025a373b967f06d92b762254bc09a58",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the Mesopotamian name for the Indus Valley region."
+    },
+    {
+      "questionId": "nda-2017-ii-53",
+      "reviewedTextSha256": "4e566dbabd660b77516cb7c5f02bd54308d2eecd6057ae379b02c1ba46aa0f7d",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the author credited with the English term Industrial Revolution."
+    },
+    {
+      "questionId": "nda-2017-ii-54",
+      "reviewedTextSha256": "36edc1f48d575e96bbe0c908943114ba598c342baef74db8ed861a3553d976a0",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Attributes a book on the national movement to its author."
+    },
+    {
+      "questionId": "nda-2017-ii-55",
+      "reviewedTextSha256": "a7202f20912564a6b93c69f979a8bb6da13bf16445b42698f3baa01f9ddb870f",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Checks the location, participants and methods of the specified Swadeshi campaign."
+    },
+    {
+      "questionId": "nda-2017-ii-56",
+      "reviewedTextSha256": "fca1f66c2eba5c30f659e62a0362350e84d7ee55c89d52d1a720700e13a359b0",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the one association Naoroji founded in London."
+    },
+    {
+      "questionId": "nda-2017-ii-86",
+      "reviewedTextSha256": "106bb88d567103bb4443b3d93df72db87f5398af0ddf453cff84922434ef572e",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the proposal made in the Ilbert Bill."
+    },
+    {
+      "questionId": "nda-2017-ii-88",
+      "reviewedTextSha256": "4367073d99062aa8c05277d7672a79c9dd4b3650431f79bfaab9772945821e6a",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the individual believed to have led the specified anti-British group."
+    },
+    {
+      "questionId": "nda-2017-ii-89",
+      "reviewedTextSha256": "2b62ba0d6e5bd2ce42870bb33acdb8c68fd985344debc5be7b47062ec4b33c8e",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the founder of the eighteenth-century Awadh kingdom."
+    },
+    {
+      "questionId": "nda-2017-ii-90",
+      "reviewedTextSha256": "44e686df3d80b0d933fdddaaa46619fa6cbdee4f237f2d3254bf3d497e6186bd",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the founder of one reform movement."
+    },
+    {
+      "questionId": "nda-2017-ii-91",
+      "reviewedTextSha256": "843797086c02e1df83db48e8a520e754d0003a6d96c940b150c29aeea6a3f2ab",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Checks timing and political or worker participation within Quit India."
+    },
+    {
+      "questionId": "nda-2018-i-101",
+      "reviewedTextSha256": "ec8b96f50cb98254c041de4b1249042e521b2811541bf2825cec9b77ac492949",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests which physical quantities specific heat depends on."
+    },
+    {
+      "questionId": "nda-2018-i-103",
+      "reviewedTextSha256": "d665a44f2dfb5c64f6ffbf1fe5af36aaa76e2ad3e6cf567169421b8ff8929af5",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests the refractive index of a material relative to air."
+    },
+    {
+      "questionId": "nda-2018-i-104",
+      "reviewedTextSha256": "034eeaa9d305377020b22400fd4aba00bbe39833dbcefb64dfc91929529686bc",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests properties and geometry of magnetic field lines."
+    },
+    {
+      "questionId": "nda-2018-i-107",
+      "reviewedTextSha256": "e5783c8c11da4027386ec5f2b72940b9145434fd397864e84a0e7c33ac048ab7",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies a metal used in a specified alloy."
+    },
+    {
+      "questionId": "nda-2018-i-108",
+      "reviewedTextSha256": "e39e2c6a78b56dc5d6eab56a1a4b10882ea25f16890a5f586091fd6b690894c7",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the material used in a specified photoelectric component."
+    },
+    {
+      "questionId": "nda-2018-i-117",
+      "reviewedTextSha256": "5713dd980f3c998462b0c0fcafb47048ad4f8467c76a51d434eb5e322b7a23b9",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Checks the theme and organizer of a particular edition of Aadi Mahotsav."
+    },
+    {
+      "questionId": "nda-2018-i-121",
+      "reviewedTextSha256": "9931dd282a849147a1f60c6a62624eb34a6f134d5959d8746fd82097e004c64a",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the English-language author associated with the term Industrial Revolution."
+    },
+    {
+      "questionId": "nda-2018-i-124",
+      "reviewedTextSha256": "ea43fa9052d8a17c22ae5507e1d3c2ef5f2dee20298ddc3b848437a7b7c66a40",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Checks defining characteristics of European Renaissance humanism."
+    },
+    {
+      "questionId": "nda-2018-i-126",
+      "reviewedTextSha256": "0ceee98dc84c79217680906cb9867ead2568897db4ea5e4819e111b689906452",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the robe of honour in the Mughal court."
+    },
+    {
+      "questionId": "nda-2018-i-127",
+      "reviewedTextSha256": "cecfe0e4c7cf1bc87da4b3c1373e03b66010b420f8c6a05ac7f6a6a41503e3ac",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies who started a particular widow-remarriage organization in Maharashtra."
+    },
+    {
+      "questionId": "nda-2018-i-128",
+      "reviewedTextSha256": "88ead235cc1e614bb3521c85683f2306c650c55fc2fa9f999b8e2d41e54ee5e9",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the landlord-interest association founded in Calcutta in 1851."
+    },
+    {
+      "questionId": "nda-2018-i-129",
+      "reviewedTextSha256": "f6a03eb4b5dedf5f6c2a910ca7b87cc62a2b75c679bc7f2d944fde5202a4055e",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the official associated with the Permanent Settlement."
+    },
+    {
+      "questionId": "nda-2018-i-130",
+      "reviewedTextSha256": "cb70e86488205a8a0baa909807d991df93b94902a943efd4288f8b472510e45c",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the participant in one battle during the 1857 revolt."
+    },
+    {
+      "questionId": "nda-2018-i-136",
+      "reviewedTextSha256": "3e92e12dc0833ccddc2945fe7b254c744d0b539f7fc5ea0e09272624087ab289",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the author of Humayun Nama."
+    },
+    {
+      "questionId": "nda-2018-ii-105",
+      "reviewedTextSha256": "1567b6b706487385f2be62c527754f4fb8a8c3fb48e80032aefc63424fecfeff",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Distinguishes agricultural chemicals by whether they are used as fertilisers."
+    },
+    {
+      "questionId": "nda-2018-ii-106",
+      "reviewedTextSha256": "37caaa0b6f118c1c6f2d71bc366d52b3579842b24f2d0fc44351a34ec328b8b3",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the composition represented by gypsum’s chemical formula."
+    },
+    {
+      "questionId": "nda-2018-ii-107",
+      "reviewedTextSha256": "6720fcf4476874a4080e7a83844db8ddb1dc1ef3425d43256627060e00502a1f",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Distinguishes the law of conservation of mass from related chemical laws."
+    },
+    {
+      "questionId": "nda-2018-ii-131",
+      "reviewedTextSha256": "02064c5f1b5fe3074769a72042e4a1cedf9fa30f971d1dea0501fcfd2247c5b9",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Matches Indian nationalist authors and their books rather than ordering movement milestones."
+    },
+    {
+      "questionId": "nda-2018-ii-137",
+      "reviewedTextSha256": "0ce625efa265ef89df6872117239923fc0cb1fee00adaad274b13a7bc18bed49",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the leader who started the named Home Rule League."
+    },
+    {
+      "questionId": "nda-2018-ii-142",
+      "reviewedTextSha256": "b38fd3a058727b5621267386f524f4c0479da110d360696e6393f6216860e7c9",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the name of a specific English East India Company settlement."
+    },
+    {
+      "questionId": "nda-2018-ii-147",
+      "reviewedTextSha256": "30ed9209148c649fa1e4de9b6e2229fdf9f550470ad0dd4d63b6463627092f94",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the institution founded by Bindeshwar Pathak. There is no comparison with any other organization’s founding date."
+    },
+    {
+      "questionId": "nda-2018-ii-150",
+      "reviewedTextSha256": "2b9c4be96e3873508b5a7ac10d518c28d5fc13b981bf52f8d325a5a245f0c99e",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies Bipin Chandra Pal’s political affiliation."
+    },
+    {
+      "questionId": "nda-2018-ii-53",
+      "reviewedTextSha256": "857f00500259994a3f48a4d388a418cd3125e07f28c2b78df397ac41c6dae1f0",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Checks central and provincial provisions of the Government of India Act 1935."
+    },
+    {
+      "questionId": "nda-2018-ii-54",
+      "reviewedTextSha256": "a58ec5c01ae3e1155e69f091e10fa7ca96a55bad94a382d0088d06c5009e0c19",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests developments in Mughal painting during two rulers’ reigns rather than any comparative social movement chronology."
+    },
+    {
+      "questionId": "nda-2019-i-125",
+      "reviewedTextSha256": "5ce87153c68ecb5285fe744339310704e8b486d2bd1154fda860db997176dabe",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the economic programme of the Karachi Congress resolution."
+    },
+    {
+      "questionId": "nda-2019-i-73",
+      "reviewedTextSha256": "5b01b5685227fe425411af0191bac5c07771cfa631b1128c79061fd68d4b54ab",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies a demand in a single proclamation associated with the 1857 uprising."
+    },
+    {
+      "questionId": "nda-2019-i-74",
+      "reviewedTextSha256": "3fd5c10e831f1435a809c261c108a9e648fb57bafa2e80248b5f49b08a776a4d",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Attributes a quotation to a British viceroy."
+    },
+    {
+      "questionId": "nda-2019-i-75",
+      "reviewedTextSha256": "4c4ea2a3a4b462cd7270c66baded797a7f996abb83f4dd04bb967845060c69a1",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies a businessman associated with Gandhi and a specified economic view."
+    },
+    {
+      "questionId": "nda-2019-i-92",
+      "reviewedTextSha256": "dc2f5b223832941c0c2f5251e48454a5b5e5b9cb1be0645b91ad2f742ae77e3a",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Attributes a specific historiographical interpretation of Quit India."
+    },
+    {
+      "questionId": "nda-2019-i-94",
+      "reviewedTextSha256": "41b4e93b9e19f32e84897f96af85b31a576683437e5d6e70d201f08bbb12d5f8",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests the Kisan Sabha manifesto and organizational relationship with Congress."
+    },
+    {
+      "questionId": "nda-2019-ii-107",
+      "reviewedTextSha256": "8e6418a2b6590b9ac8c16cceca9bcc0fa44d1ff3ef764a587a2cbadd2e61acc5",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies a Gandhian satyagraha by the industrial workers it involved."
+    },
+    {
+      "questionId": "nda-2019-ii-123",
+      "reviewedTextSha256": "8262447048fd6d0070b6690015d3b6e0c1a9209d48ce3a3e7e62b8d4b752d914",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies a minister in independent India’s first Cabinet."
+    },
+    {
+      "questionId": "nda-2019-ii-124",
+      "reviewedTextSha256": "98c9ddd49b726591c59013b882d1792b70c55946eaad0761236dde2dfcbf641f",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies which person died in exile."
+    },
+    {
+      "questionId": "nda-2019-ii-134",
+      "reviewedTextSha256": "362f86b24065a927ea4f7ee7d82b864fe8b7c98636365441544aef1cf1accc7a",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests Dayanand’s conception of caste and his approach to social reform."
+    },
+    {
+      "questionId": "nda-2019-ii-142",
+      "reviewedTextSha256": "2dd6661f1d43604ea2d80b5637e4503b85589c364e56cdbe914bbade4bf6025b",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the first principal of a National College established during Swadeshi."
+    },
+    {
+      "questionId": "nda-2020-i-ii-111",
+      "reviewedTextSha256": "3660c3d1769bf4a0d0cf06062f371e40ed860e4a6e8959b738d7725438572608",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies how Damin-i-Koh was designated in the Rajmahal area."
+    },
+    {
+      "questionId": "nda-2020-i-ii-112",
+      "reviewedTextSha256": "2c23804453c768a48461d2e7fdcedd8c3766e1e68bf0715414c825e7b2fe81c4",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests the character and appeals of the 1857 revolt, including organization and suppression."
+    },
+    {
+      "questionId": "nda-2020-i-ii-60",
+      "reviewedTextSha256": "56511f5fb595a09a7eeef7639cd101ed00454d65ffd7f500713896654fe3e23b",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Checks Jaipal Singh’s offices, pursuits and advocacy. An organizational role is one biographical statement."
+    },
+    {
+      "questionId": "nda-2020-i-ii-82",
+      "reviewedTextSha256": "543bfc2faf0949ffd0438fb220d35664c4db0734d04554cfcb72bf03f1b36536",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies where Gandhi developed the method of satyagraha."
+    },
+    {
+      "questionId": "nda-2020-i-ii-83",
+      "reviewedTextSha256": "78a6eea7547aa52c25e04cb1514e7483b3a209104967a3f8603010f9f5268efa",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the viceroy during the Dandi March."
+    },
+    {
+      "questionId": "nda-2020-i-ii-84",
+      "reviewedTextSha256": "9e92eea3c00c5a663989da9d0cde1a535b3a32de4c15d46689ed8580862d41bc",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the publication whose reporting changed during the Dandi March."
+    },
+    {
+      "questionId": "nda-2021-i-117",
+      "reviewedTextSha256": "b564340015b1925ffab996ef1893585514b002e7b8332dfb137225390e9cf05d",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Checks Dayanand Saraswati’s religious beliefs and personal interactions."
+    },
+    {
+      "questionId": "nda-2021-i-118",
+      "reviewedTextSha256": "4216dabd694bf0e90bc3f644580c9da33d1ce14e5c30f665e7012f334443c54d",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests the founder and funding base of the Muhammadan Anglo-Oriental College."
+    },
+    {
+      "questionId": "nda-2021-i-125",
+      "reviewedTextSha256": "3e820b53244783da849f09ba3d460fca316da6882cb3b9c73ddfedad9095273d",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies Gandhi’s first public appearance in India after his return, using place-date alternatives."
+    },
+    {
+      "questionId": "nda-2021-i-126",
+      "reviewedTextSha256": "95533423312f9bbefeaf8405fd39b1e35ca336e6951004b45e5dd49452d89ecf",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the date and place of one Congress demand."
+    },
+    {
+      "questionId": "nda-2021-ii-72",
+      "reviewedTextSha256": "cbe959316afb7f35b614a29288484a70b3205d79c090781e9003c8a673bb98af",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the language or sources used by the Tattvabodhini Patrika."
+    },
+    {
+      "questionId": "nda-2021-ii-73",
+      "reviewedTextSha256": "7b654b29c395f823ff1d4a5728075073629693c7673f7b4cb9457bec6758b9cd",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the year of a specified colonial land designation."
+    },
+    {
+      "questionId": "nda-2021-ii-80",
+      "reviewedTextSha256": "3cdd7e36b43bbaf2c335dbe8f153dfc98f0622089671daccea7a5c0ebb0964b3",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Checks an institution and the textual rationale associated with Gandhi’s anti-untouchability campaign."
+    },
+    {
+      "questionId": "nda-2021-ii-81",
+      "reviewedTextSha256": "2693a987ebe8ba6a3ec1f5ae0b53133507f73588ed9e48b3a1857c2aa7f7ff53",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the beliefs and practices of one reform association."
+    },
+    {
+      "questionId": "nda-2021-ii-82",
+      "reviewedTextSha256": "553ab988abc846a3ca7b0357f6500ffcea753ab985056e81a823964067a92f0c",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the message of proclamations issued during the 1857 revolt."
+    },
+    {
+      "questionId": "nda-2021-ii-89",
+      "reviewedTextSha256": "2782340533dd58e2d4d40746ed4e5def37d5eef6923d1f99383b3b18538c965f",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests the rights and economic ideas in a single Congress resolution and one party’s reaction."
+    },
+    {
+      "questionId": "nda-2022-i-123",
+      "reviewedTextSha256": "fce8f98e790ad4fbae2be5cc83d451c70a11ffa9b9474789622acd6a1a2a5ff4",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the organizer of Khudai Khidmatgar."
+    },
+    {
+      "questionId": "nda-2022-i-124",
+      "reviewedTextSha256": "95266a86273481ee64970cf4532dba520ae3a2ddfd1231874e015c1b77b83ccb",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the organizer of the one Mahad Satyagraha."
+    },
+    {
+      "questionId": "nda-2022-i-125",
+      "reviewedTextSha256": "951cec90bce5703fc18579e1d14853c0f181b48873b627f053d54966076c919c",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the founder of Satyashodhak Samaj without asking its date relative to other movements."
+    },
+    {
+      "questionId": "nda-2022-ii-122",
+      "reviewedTextSha256": "b75d16926d7f883c61bc2ab5243560ad44e72a8e8a7ee1838a2b0a15983f311f",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies who initiated Bhoodan. The names of other historical figures are distractors."
+    },
+    {
+      "questionId": "nda-2022-ii-88",
+      "reviewedTextSha256": "41008295c6f80c298a1f377e4b1e530a0534b6e8eac245811763e4cacc1f2440",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies who moved a specific resolution on the stipulated date."
+    },
+    {
+      "questionId": "nda-2022-ii-89",
+      "reviewedTextSha256": "e81238271c500eba448122fb15ab30aac5a7f9cb8ef098ced37812f4b3f19c7d",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Orders agrarian Gandhian campaigns and ensuing constitutional negotiations within the nationalist/Gandhian sequence. The named political events do not represent a second independent social movement tradition."
+    },
+    {
+      "questionId": "nda-2022-ii-90",
+      "reviewedTextSha256": "16f5a69ddb95e29880fb7b9124a774feac99ae16195ca59597ece4aa365d7f59",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests the Unionist Party’s constituency and position on Partition."
+    },
+    {
+      "questionId": "nda-2023-i-116",
+      "reviewedTextSha256": "0a40414e7003a88932e84187afaa9b2688bd69247360299ae438ec61c62f71de",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the district where a specified 1947 referendum took place."
+    },
+    {
+      "questionId": "nda-2023-i-79",
+      "reviewedTextSha256": "a2ea8a91c00cf374ab66ac80862c2905585b91a310224f8fd4b57c0e375139a8",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the campaign in which Kanaklata Barua died."
+    },
+    {
+      "questionId": "nda-2023-ii-136",
+      "reviewedTextSha256": "015a2f4eeb1b1afeaf7bd894576393f6de1f57fd378e8deac25b76afb42ab05a",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Checks relationships, participation and the first land donation within the Bhoodan campaign."
+    },
+    {
+      "questionId": "nda-2023-ii-76",
+      "reviewedTextSha256": "b70aa1977ffa9584b4ef6bff42e7111f930640dada09ad146416c64ab530c07a",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Associates a quotation from a resolution with its campaign."
+    },
+    {
+      "questionId": "nda-2024-i-137",
+      "reviewedTextSha256": "558180b1fac54c2de54a8158f59bc758e255389a3943e3453eed15d738a195d2",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Matches women’s associations to their associates. Their founding years are given labels and no ordering is asked."
+    },
+    {
+      "questionId": "nda-2024-i-138",
+      "reviewedTextSha256": "fcd92900b37c534c4d3fa2405d7aaab27059ba03870d975472f1f25d55d9a7dd",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Checks positions on separate electorates and the scope of the Communal Award. The sequence of those events is not asked."
+    },
+    {
+      "questionId": "nda-2024-i-95",
+      "reviewedTextSha256": "0fe386a4adf67e66879708d59a1befd9da662f29c1f891bfc5323f854c2a82a7",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Orders connected events from the Rowlatt agitation through the Khilafat and Non-Cooperation mobilisations. This is an existing tightly linked phase of the Gandhian independence movement."
+    },
+    {
+      "questionId": "nda-2024-ii-101",
+      "reviewedTextSha256": "79361a17a5253620f797fd9f0a02ba767298fb5ec11a52f8210664a229aa64a9",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Checks Gandhi’s opinion and the Constituent Assembly’s position on linguistic reorganization."
+    },
+    {
+      "questionId": "nda-2024-ii-102",
+      "reviewedTextSha256": "17b4125df3be7a5afc5614154696133293cbf19f0bddb1fa598e3cbec592b09a",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the start and end points of Rajagopalachari’s regional Salt March."
+    },
+    {
+      "questionId": "nda-2024-ii-103",
+      "reviewedTextSha256": "ae3990481132f07db1102d642ef58ac8ce9bd52c661453dfff7afe717fac57ed",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the location of one formative milestone of Bhoodan."
+    },
+    {
+      "questionId": "nda-2024-ii-134",
+      "reviewedTextSha256": "c7f6d586b7336fc50c2d18921fd5c483870d2046734a49bc1c21894537cd114b",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the independence campaign in which a specific figure died."
+    },
+    {
+      "questionId": "nda-2024-ii-74",
+      "reviewedTextSha256": "ef5032b2d9fcc36777f356b599c4f1defae752178760b1e4bcd769bc24b2e247",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the last holder of one constitutional office."
+    },
+    {
+      "questionId": "nda-2025-i-55",
+      "reviewedTextSha256": "702c8ed9b5739a78c6f9bdfdcd67cfd07fb90fcf56283821a57e2eb2f0807fe3",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies a statute from its detention provisions."
+    },
+    {
+      "questionId": "nda-2025-ii-76",
+      "reviewedTextSha256": "2c10e547e2d643ef7cecaaeca5e882dc6dcb9d4284d9c855227cac79bc5daa52",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the presiding officer at the first session of the All India Kisan Sabha."
+    },
+    {
+      "questionId": "nda-2025-ii-77",
+      "reviewedTextSha256": "8416041c0c6d56252d49bc0d48099b50abaf2a0ea0f23d86f262b78f850e49af",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the founder of the Self-Respect Movement."
+    },
+    {
+      "questionId": "nda-2025-ii-80",
+      "reviewedTextSha256": "151f2ef363c50bb9d3a48a45c9938e65f102078d797b9001d080a11336c61816",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Checks Vidyasagar’s career roles and institutional associations."
+    },
+    {
+      "questionId": "nda-2025-ii-81",
+      "reviewedTextSha256": "044fe188a0d11fb45986be101ec2979a512ac155ff94ab29d56643e5fae13ef8",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Matches reformers with activities and writings rather than ordering their movements."
+    },
+    {
+      "questionId": "nda-2026-i-124",
+      "reviewedTextSha256": "2c6b6347f6db86fbe398f2a3b70eeb5bb0fa34d835b9acabb3b3acd190620d2a",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests the passage, powers and protest response of one colonial law."
+    },
+    {
+      "questionId": "nda-2026-ii-121",
+      "reviewedTextSha256": "7d8b7c828395b102a8e708dc8718dab0af4246b166fed6e5de7d7a395a68224f",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the venue of one Congress session."
+    },
+    {
+      "questionId": "nda-2026-ii-126",
+      "reviewedTextSha256": "3c0f20d64967248a7fe05001ac186befce1237dc7bd33e9c77482b76f780a53e",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Matches four colonial-era reform, language and biographical events individually to years. It does not order the launches or milestones of distinct kinds of social movement."
+    },
+    {
+      "questionId": "nda-2026-ii-129",
+      "reviewedTextSha256": "308aba1781bd22ab0c56adb86297be67c5d93e6cf7681e98175c5a90878e39ac",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Checks the decisions and observance plans of the Lahore Session."
+    }
+  ]
+}

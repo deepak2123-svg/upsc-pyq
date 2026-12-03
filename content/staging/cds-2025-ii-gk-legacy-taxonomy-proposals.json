@@ -1,0 +1,816 @@
+{
+  "schema": 1,
+  "status": "proposed",
+  "reviewerId": "coverage_projection",
+  "paperId": "cds-2025-ii-gk",
+  "sourceEvidence": {
+    "crosswalk": {
+      "path": "content/staging/cds-2025-ii-gk-legacy-crosswalk-review.json",
+      "sha256": "29312841e80ae1fc96513c9444933eab5304dbaecb49dae54ecc0b1551d56b9e"
+    },
+    "legacyBaseline": {
+      "path": "C:\\Users\\iamdj\\AppData\\Local\\Temp/upscpuraan-count-fix-full-inventory.json",
+      "sha256": "c8d7e085acbe963daac742e000f0195a16a7c5636aedfa95e1e27c761c5745b7"
+    },
+    "currentLegacyRegistry": {
+      "path": "content/taxonomy/upsc-prelims-v2-draft.json",
+      "sha256": "8a93406f711a471cf93ac435c373f289f3c5cd0d8319272863c13b682a1d6ae1"
+    },
+    "normalizedPdf": {
+      "path": "C:\\Users\\iamdj\\AppData\\Local\\Temp/upscpuraan-cds-2025-ii-gk-verified-evidence.json",
+      "sha256": "496b26925ad5a5cdaf363a08e23425866b54644482028f6684a5bcd88389011d"
+    }
+  },
+  "counts": {
+    "olderExceptionRoles": 23,
+    "coveredByExistingLeafCandidate": 3,
+    "requiringAProposedLegacyLeaf": 20,
+    "proposedLegacyLeaves": 5,
+    "approvedPdfRolesAtReview": 375,
+    "unresolvedPdfDecisionsAtReview": 0,
+    "historicalPrintedCandidates": 8558
+  },
+  "proposals": [
+    {
+      "proposalId": "post-independence-chronology",
+      "status": "proposed",
+      "existingParentId": "head:history:modern-india-national-movement",
+      "existingRegistryParentId": "syllabus:history/modern-india-national-movement",
+      "newChapter": {
+        "id": "topic:history:modern-india-national-movement:post-independence-india",
+        "registryId": "syllabus:history/modern-india-national-movement/post-independence-india",
+        "parentId": "head:history:modern-india-national-movement",
+        "registryParentId": "syllabus:history/modern-india-national-movement",
+        "label": "Post-Independence India",
+        "order": 14
+      },
+      "leaf": {
+        "id": "subtopic:history:modern-india-national-movement:post-independence-india:post-independence-chronology",
+        "registryId": "syllabus:history/modern-india-national-movement/post-independence-india/post-independence-chronology",
+        "parentId": "topic:history:modern-india-national-movement:post-independence-india",
+        "registryParentId": "syllabus:history/modern-india-national-movement/post-independence-india",
+        "label": "Post-independence chronology",
+        "order": 1
+      },
+      "definition": {
+        "rationale": "Q1 orders landmark events across several periods of post-1947 Indian international and strategic history. Their dates are fixed historical facts.",
+        "includes": [
+          "Ordering two or more confirmed landmarks in independent India across diplomacy, internal consolidation, strategic milestones, political changes and economic institutions.",
+          "Matching relative chronology when it is the common solving concept across the listed events."
+        ],
+        "excludes": [
+          "Single-event location, responsibility or policy effects, which belong to the established issue-specific leaf.",
+          "A chronology fully explained by a single established policy or event family.",
+          "A contemporary news question that depends on developments as of a specified recent date."
+        ],
+        "positiveExamples": [
+          {
+            "questionId": "cds-2025-ii-gk-001",
+            "reason": "Orders historical diplomacy and strategic events after 1947."
+          },
+          {
+            "questionId": "cse-2018-gs-i-91",
+            "reason": "Orders landmark political, banking, aviation and territorial events in post-independence India."
+          }
+        ],
+        "nearMisses": [
+          {
+            "questionId": "nda-2019-ii-123",
+            "reason": "Identifies one office-holder in the first Cabinet, without a comparative sequence."
+          },
+          {
+            "questionId": "cds-2025-ii-gk-010",
+            "reason": "The dates are milestones of social movements across multiple periods, so the comparative social-movement chronology leaf owns it."
+          }
+        ],
+        "primaryConceptSources": []
+      },
+      "triggerSources": [
+        {
+          "questionId": "cds-2025-ii-gk-001",
+          "sourcePdfPage": 3,
+          "packet": {
+            "path": "C:\\Users\\iamdj\\AppData\\Local\\Temp/upscpuraan-cds-2025-ii-gk-verified-packets/cds-2025-ii-gk-packet-01.json",
+            "sha256": "18f5c5d560bd38a0f1bb5b72747542b5ff5e405f15beae2cf1aeefaa71155da2"
+          },
+          "reviewedTextSha256": "2f091b2c631619f9400147cad5e98799b3cc5c58b54b63973894a4e969b7d883"
+        }
+      ],
+      "placementCandidates": [
+        {
+          "questionId": "cds-2025-ii-gk-001",
+          "viewId": "cds-gk",
+          "role": "primary",
+          "pdfLeafId": "pdf-gs:history/modern-india/16/reviewed/post-independence-chronology",
+          "legacyProposedLeafId": "subtopic:history:modern-india-national-movement:post-independence-india:post-independence-chronology",
+          "status": "candidate"
+        },
+        {
+          "questionId": "cds-2025-ii-gk-001",
+          "viewId": "cse-gs",
+          "role": "primary",
+          "pdfLeafId": "pdf-gs:history/modern-india/16/reviewed/post-independence-chronology",
+          "legacyProposedLeafId": "subtopic:history:modern-india-national-movement:post-independence-india:post-independence-chronology",
+          "status": "candidate"
+        },
+        {
+          "questionId": "cds-2025-ii-gk-001",
+          "viewId": "nda-gs",
+          "role": "primary",
+          "pdfLeafId": "pdf-gs:history/modern-india/16/reviewed/post-independence-chronology",
+          "legacyProposedLeafId": "subtopic:history:modern-india-national-movement:post-independence-india:post-independence-chronology",
+          "status": "candidate"
+        }
+      ],
+      "boundaryReviewScope": {
+        "status": "awaiting-independent-review",
+        "method": "Union of scoped legacy neighbour membership, eligible canonical text and options matches, and published calibration examples.",
+        "neighbouringLegacyLeafIds": [
+          "subtopic:current-affairs:national-affairs:national-and-state-developments:national-milestones",
+          "subtopic:history:modern-india-national-movement:constitutional-developments:chronology-of-constitutional-politics"
+        ],
+        "corpusRecallPattern": "post[- ]independen|independent India|Simla Agreement|Agra Summit|SAARC Charter|Air India was nationalised",
+        "corpusRecallQuestionIds": [
+          "cse-2018-gs-i-91",
+          "cse-2019-gs-i-2",
+          "cse-2025-csat-21",
+          "cse-2025-csat-22",
+          "nda-2018-ii-150",
+          "nda-2019-ii-123",
+          "nda-2020-i-ii-115",
+          "nda-2022-i-128",
+          "nda-2023-ii-144"
+        ],
+        "existingQuestionIds": [
+          "cse-2017-gs-i-26",
+          "cse-2017-gs-i-93",
+          "cse-2018-gs-i-91",
+          "cse-2019-gs-i-2",
+          "cse-2025-csat-21",
+          "cse-2025-csat-22",
+          "nda-2018-ii-150",
+          "nda-2019-i-144",
+          "nda-2019-ii-123",
+          "nda-2020-i-ii-115",
+          "nda-2022-i-128",
+          "nda-2023-ii-144",
+          "nda-2024-i-138",
+          "nda-2024-ii-145",
+          "nda-2025-i-65"
+        ]
+      }
+    },
+    {
+      "proposalId": "nationalist-and-reform-writings",
+      "status": "proposed",
+      "existingParentId": "head:history:modern-india-national-movement",
+      "existingRegistryParentId": "syllabus:history/modern-india-national-movement",
+      "newChapter": {
+        "id": "topic:history:modern-india-national-movement:nationalist-and-reform-writings",
+        "registryId": "syllabus:history/modern-india-national-movement/nationalist-and-reform-writings",
+        "parentId": "head:history:modern-india-national-movement",
+        "registryParentId": "syllabus:history/modern-india-national-movement",
+        "label": "Nationalist and Reform Writings",
+        "order": 15
+      },
+      "leaf": {
+        "id": "subtopic:history:modern-india-national-movement:nationalist-and-reform-writings:works-and-attribution",
+        "registryId": "syllabus:history/modern-india-national-movement/nationalist-and-reform-writings/works-and-attribution",
+        "parentId": "topic:history:modern-india-national-movement:nationalist-and-reform-writings",
+        "registryParentId": "syllabus:history/modern-india-national-movement/nationalist-and-reform-writings",
+        "label": "Works and attribution",
+        "order": 1
+      },
+      "definition": {
+        "rationale": "The common solving knowledge is identifying Indian nationalist or reform writings by their creators, contents or historical meanings.",
+        "includes": [
+          "Authorship, editorship, founding and attribution of newspapers, poems, pamphlets and books associated with late-colonial Indian reform and anti-colonial mobilisation.",
+          "Identifying a historical work from its defining nationalist or reform symbolism or arguments."
+        ],
+        "excludes": [
+          "Press legislation and colonial censorship when law or regulation is the tested concept.",
+          "Organizers, dates or actions of a movement when the text is an incidental reference.",
+          "General literary attribution without a needed historical connection, including the separately routed NDA Books and Authors question.",
+          "Texts used to interrogate one named economic grievance, where a source-specific economic history leaf is available."
+        ],
+        "positiveExamples": [
+          {
+            "questionId": "cds-2025-ii-gk-052",
+            "reason": "Matches four reform or nationalist-era publications to their authors, editors or founders."
+          },
+          {
+            "questionId": "cds-2025-ii-gk-059",
+            "reason": "Attributes the patriotic poem about Jhansi in its historical-literature scope for CDS and CSE."
+          },
+          {
+            "questionId": "cds-2025-ii-gk-065",
+            "reason": "Identifies Anandamath from its nationalist literary symbolism."
+          },
+          {
+            "questionId": "cse-2020-gs-i-28",
+            "reason": "Attributes an anti-caste periodical identified in the question by its audience. Existing placement requires independent boundary review before any move."
+          }
+        ],
+        "nearMisses": [
+          {
+            "questionId": "cse-2021-gs-i-44",
+            "reason": "Attributes a translation of ancient devotional lyrics. The author’s role as a nationalist is incidental to the work’s subject."
+          },
+          {
+            "questionId": "cds-2025-ii-gk-063",
+            "reason": "The play is a specific historical testimony of colonial indigo exploitation and belongs in that narrower boundary."
+          }
+        ],
+        "primaryConceptSources": []
+      },
+      "triggerSources": [
+        {
+          "questionId": "cds-2025-ii-gk-052",
+          "sourcePdfPage": 17,
+          "packet": {
+            "path": "C:\\Users\\iamdj\\AppData\\Local\\Temp/upscpuraan-cds-2025-ii-gk-verified-packets/cds-2025-ii-gk-packet-03.json",
+            "sha256": "735300f188bda573db69c216d242e3488ae0798782d7208b5869854881c446b2"
+          },
+          "reviewedTextSha256": "2e2817538d9febedd45bb1e8c1ccb1ffe145278d325d67091f69040a885cad02"
+        },
+        {
+          "questionId": "cds-2025-ii-gk-059",
+          "sourcePdfPage": 19,
+          "packet": {
+            "path": "C:\\Users\\iamdj\\AppData\\Local\\Temp/upscpuraan-cds-2025-ii-gk-verified-packets/cds-2025-ii-gk-packet-03.json",
+            "sha256": "735300f188bda573db69c216d242e3488ae0798782d7208b5869854881c446b2"
+          },
+          "reviewedTextSha256": "bb97cfc6660be5c6c935e151563a6ef0ca34e8499587883a3f57df25290607ba"
+        },
+        {
+          "questionId": "cds-2025-ii-gk-065",
+          "sourcePdfPage": 21,
+          "packet": {
+            "path": "C:\\Users\\iamdj\\AppData\\Local\\Temp/upscpuraan-cds-2025-ii-gk-verified-packets/cds-2025-ii-gk-packet-03.json",
+            "sha256": "735300f188bda573db69c216d242e3488ae0798782d7208b5869854881c446b2"
+          },
+          "reviewedTextSha256": "09e68ca4bc3fd8ea2b2671ac03bb05bc2272208488517123e7b31c0f709a8301"
+        }
+      ],
+      "placementCandidates": [
+        {
+          "questionId": "cds-2025-ii-gk-052",
+          "viewId": "cds-gk",
+          "role": "primary",
+          "pdfLeafId": "pdf-gs:history/modern-india/06/reviewed/nationalist-writings-and-authors",
+          "legacyProposedLeafId": "subtopic:history:modern-india-national-movement:nationalist-and-reform-writings:works-and-attribution",
+          "status": "candidate"
+        },
+        {
+          "questionId": "cds-2025-ii-gk-052",
+          "viewId": "cse-gs",
+          "role": "primary",
+          "pdfLeafId": "pdf-gs:history/modern-india/06/reviewed/nationalist-writings-and-authors",
+          "legacyProposedLeafId": "subtopic:history:modern-india-national-movement:nationalist-and-reform-writings:works-and-attribution",
+          "status": "candidate"
+        },
+        {
+          "questionId": "cds-2025-ii-gk-052",
+          "viewId": "nda-gs",
+          "role": "primary",
+          "pdfLeafId": "pdf-gs:history/modern-india/06/reviewed/nationalist-writings-and-authors",
+          "legacyProposedLeafId": "subtopic:history:modern-india-national-movement:nationalist-and-reform-writings:works-and-attribution",
+          "status": "candidate"
+        },
+        {
+          "questionId": "cds-2025-ii-gk-059",
+          "viewId": "cds-gk",
+          "role": "primary",
+          "pdfLeafId": "pdf-gs:history/modern-india/06/reviewed/nationalist-writings-and-authors",
+          "legacyProposedLeafId": "subtopic:history:modern-india-national-movement:nationalist-and-reform-writings:works-and-attribution",
+          "status": "candidate"
+        },
+        {
+          "questionId": "cds-2025-ii-gk-059",
+          "viewId": "cse-gs",
+          "role": "primary",
+          "pdfLeafId": "pdf-gs:history/modern-india/06/reviewed/nationalist-writings-and-authors",
+          "legacyProposedLeafId": "subtopic:history:modern-india-national-movement:nationalist-and-reform-writings:works-and-attribution",
+          "status": "candidate"
+        },
+        {
+          "questionId": "cds-2025-ii-gk-065",
+          "viewId": "cds-gk",
+          "role": "primary",
+          "pdfLeafId": "pdf-gs:history/modern-india/06/reviewed/nationalist-writings-and-authors",
+          "legacyProposedLeafId": "subtopic:history:modern-india-national-movement:nationalist-and-reform-writings:works-and-attribution",
+          "status": "candidate"
+        },
+        {
+          "questionId": "cds-2025-ii-gk-065",
+          "viewId": "cse-gs",
+          "role": "primary",
+          "pdfLeafId": "pdf-gs:history/modern-india/06/reviewed/nationalist-writings-and-authors",
+          "legacyProposedLeafId": "subtopic:history:modern-india-national-movement:nationalist-and-reform-writings:works-and-attribution",
+          "status": "candidate"
+        },
+        {
+          "questionId": "cds-2025-ii-gk-065",
+          "viewId": "nda-gs",
+          "role": "primary",
+          "pdfLeafId": "pdf-gs:history/modern-india/06/reviewed/nationalist-writings-and-authors",
+          "legacyProposedLeafId": "subtopic:history:modern-india-national-movement:nationalist-and-reform-writings:works-and-attribution",
+          "status": "candidate"
+        }
+      ],
+      "boundaryReviewScope": {
+        "status": "awaiting-independent-review",
+        "method": "Union of scoped legacy neighbour membership, eligible canonical text and options matches, and published calibration examples.",
+        "neighbouringLegacyLeafIds": [
+          "subtopic:current-affairs:sports-culture-recognition:books-and-authors:authors-and-works",
+          "subtopic:history:modern-india-national-movement:colonial-administration:press-policies",
+          "subtopic:history:modern-india-national-movement:social-and-religious-reform:anti-caste-movements"
+        ],
+        "corpusRecallPattern": "Kudi Arasu|Kisan Bulletin|Bombay Chronicle|Bhawani Mandir|Vital-Vidhvansak|Anand[a]?math|Khoob ladi mardani|Desher Katha|nationalist (?:writing|press|journal|literature)|patriotic poem",
+        "corpusRecallQuestionIds": [
+          "capf-2023-i-59",
+          "cse-2018-gs-i-80",
+          "cse-2020-gs-i-26",
+          "cse-2020-gs-i-28"
+        ],
+        "existingQuestionIds": [
+          "capf-2023-i-59",
+          "cse-2016-gs-i-58",
+          "cse-2018-gs-i-80",
+          "cse-2019-gs-i-6",
+          "cse-2020-gs-i-26",
+          "cse-2020-gs-i-28",
+          "cse-2021-gs-i-44",
+          "cse-2024-gs-i-86",
+          "cse-2025-gs-i-74",
+          "cse-2025-gs-i-78",
+          "nda-2014-i-52",
+          "nda-2014-i-54",
+          "nda-2014-i-70",
+          "nda-2015-ii-147",
+          "nda-2021-ii-81",
+          "nda-2022-i-124",
+          "nda-2022-i-125",
+          "nda-2024-i-138",
+          "nda-2024-i-150",
+          "nda-2025-ii-77"
+        ]
+      }
+    },
+    {
+      "proposalId": "indigo-cultivation-and-literary-sources",
+      "status": "proposed",
+      "existingParentId": "topic:history:modern-india-national-movement:colonial-economy",
+      "existingRegistryParentId": "syllabus:history/modern-india-national-movement/colonial-economy",
+      "newChapter": null,
+      "leaf": {
+        "id": "subtopic:history:modern-india-national-movement:colonial-economy:indigo-cultivation-and-literary-sources",
+        "registryId": "syllabus:history/modern-india-national-movement/colonial-economy/indigo-cultivation-and-literary-sources",
+        "parentId": "topic:history:modern-india-national-movement:colonial-economy",
+        "registryParentId": "syllabus:history/modern-india-national-movement/colonial-economy",
+        "label": "Indigo cultivation and literary sources",
+        "order": 9
+      },
+      "definition": {
+        "rationale": "Identifying the translation of Neel Darpan tests a historical source specifically associated with colonial indigo cultivation and planter exploitation.",
+        "includes": [
+          "Recognizing the author, translator, publication or historical subject of texts directly documenting or criticizing the colonial indigo system.",
+          "Identifying material named in a question as evidence for planter–cultivator relations or the grievances of indigo growers."
+        ],
+        "excludes": [
+          "Explaining agricultural commercialisation, market shifts or competing dyes without a source-attribution component.",
+          "Grouping an uprising by its leaders, place, causes, mobilization or outcomes when no historical source is tested.",
+          "A general nationalist or reform publication whose historical importance lies outside the indigo system."
+        ],
+        "positiveExamples": [
+          {
+            "questionId": "cds-2025-ii-gk-063",
+            "reason": "Identifies the translator of the period play that depicts planter exploitation."
+          },
+          {
+            "questionId": "nda-2016-ii-118",
+            "reason": "Identifies the original author of the same play, a different attribution fact of the same specific literary source."
+          }
+        ],
+        "nearMisses": [
+          {
+            "questionId": "cse-2020-gs-i-33",
+            "reason": "Asks why indigo cultivation declined, a market or production fact."
+          },
+          {
+            "questionId": "capf-2017-i-24",
+            "reason": "Asks about the direct character and support of an uprising rather than attribution of a source documenting indigo exploitation."
+          }
+        ],
+        "primaryConceptSources": [
+          {
+            "title": "1861 English edition of Nil Darpan",
+            "url": "https://www.gutenberg.org/cache/epub/54027/pg54027-images.html",
+            "reason": "The work and its preface establish the historical source and subject. The title page attributes the translation to ‘a Native’. It does not independently settle the name of the translator."
+          }
+        ]
+      },
+      "triggerSources": [
+        {
+          "questionId": "cds-2025-ii-gk-063",
+          "sourcePdfPage": 21,
+          "packet": {
+            "path": "C:\\Users\\iamdj\\AppData\\Local\\Temp/upscpuraan-cds-2025-ii-gk-verified-packets/cds-2025-ii-gk-packet-03.json",
+            "sha256": "735300f188bda573db69c216d242e3488ae0798782d7208b5869854881c446b2"
+          },
+          "reviewedTextSha256": "280edeb1e68ce30b2f530e75b1cebbce23f30d4ec0bd9d1e4dbdcf9748c4772c"
+        }
+      ],
+      "placementCandidates": [
+        {
+          "questionId": "cds-2025-ii-gk-063",
+          "viewId": "cds-gk",
+          "role": "primary",
+          "pdfLeafId": "pdf-gs:history/modern-india/03/reviewed/indigo-cultivation-and-its-critics",
+          "legacyProposedLeafId": "subtopic:history:modern-india-national-movement:colonial-economy:indigo-cultivation-and-literary-sources",
+          "status": "candidate"
+        },
+        {
+          "questionId": "cds-2025-ii-gk-063",
+          "viewId": "cse-gs",
+          "role": "primary",
+          "pdfLeafId": "pdf-gs:history/modern-india/03/reviewed/indigo-cultivation-and-its-critics",
+          "legacyProposedLeafId": "subtopic:history:modern-india-national-movement:colonial-economy:indigo-cultivation-and-literary-sources",
+          "status": "candidate"
+        },
+        {
+          "questionId": "cds-2025-ii-gk-063",
+          "viewId": "nda-gs",
+          "role": "primary",
+          "pdfLeafId": "pdf-gs:history/modern-india/03/reviewed/indigo-cultivation-and-its-critics",
+          "legacyProposedLeafId": "subtopic:history:modern-india-national-movement:colonial-economy:indigo-cultivation-and-literary-sources",
+          "status": "candidate"
+        }
+      ],
+      "boundaryReviewScope": {
+        "status": "awaiting-independent-review",
+        "method": "Union of scoped legacy neighbour membership, eligible canonical text and options matches, and published calibration examples.",
+        "neighbouringLegacyLeafIds": [
+          "subtopic:history:modern-india-national-movement:colonial-economy:commercialisation-of-agriculture",
+          "subtopic:history:modern-india-national-movement:popular-resistance:peasant-movements",
+          "subtopic:history:medieval-india:mughal-empire:akbar"
+        ],
+        "corpusRecallPattern": "n[e]?[ei]l\\s*darpan|nil\\s*durpan|indigo (?:planting mirror|play|plantation|cultivat|revolt)",
+        "corpusRecallQuestionIds": [
+          "capf-2017-i-24",
+          "cse-2018-gs-i-80",
+          "cse-2020-gs-i-33",
+          "cse-2020-gs-i-35",
+          "nda-2016-ii-118"
+        ],
+        "existingQuestionIds": [
+          "capf-2017-i-24",
+          "cse-2013-gs-i-20",
+          "cse-2014-gs-i-93",
+          "cse-2018-gs-i-52",
+          "cse-2018-gs-i-68",
+          "cse-2018-gs-i-80",
+          "cse-2019-gs-i-6",
+          "cse-2020-gs-i-33",
+          "cse-2020-gs-i-35",
+          "cse-2022-gs-i-94",
+          "cse-2026-gs-i-9",
+          "nda-2014-ii-137",
+          "nda-2015-ii-140",
+          "nda-2016-ii-118",
+          "nda-2017-i-111",
+          "nda-2017-i-137",
+          "nda-2017-i-145",
+          "nda-2017-i-146",
+          "nda-2019-i-93",
+          "nda-2021-i-105",
+          "nda-2021-i-116"
+        ]
+      }
+    },
+    {
+      "proposalId": "natural-hazards-by-physical-process",
+      "status": "proposed",
+      "existingParentId": "head:geography:physical-geography",
+      "existingRegistryParentId": "syllabus:geography/physical-geography",
+      "newChapter": {
+        "id": "topic:geography:physical-geography:natural-hazard-classification",
+        "registryId": "syllabus:geography/physical-geography/natural-hazard-classification",
+        "parentId": "head:geography:physical-geography",
+        "registryParentId": "syllabus:geography/physical-geography",
+        "label": "Natural Hazard Classification",
+        "order": 12
+      },
+      "leaf": {
+        "id": "subtopic:geography:physical-geography:natural-hazard-classification:hazards-by-physical-process",
+        "registryId": "syllabus:geography/physical-geography/natural-hazard-classification/hazards-by-physical-process",
+        "parentId": "topic:geography:physical-geography:natural-hazard-classification",
+        "registryParentId": "syllabus:geography/physical-geography/natural-hazard-classification",
+        "label": "Hazards by physical process",
+        "order": 1
+      },
+      "definition": {
+        "rationale": "The question distinguishes hazard classes by the mechanism of the phenomenon, including primarily atmospheric events and a slope mass movement.",
+        "includes": [
+          "Recognizing a requested category among natural hazards by the physical process that constitutes each event.",
+          "Distinguishing atmospheric conditions and precipitation from an observed slope or other terrestrial process, including events weather can trigger."
+        ],
+        "excludes": [
+          "Single-event formation, effects, risk, response and preparedness when the item is fully covered by a specific hazard leaf.",
+          "Questions where one trigger merely illustrates one hazard’s causal chain.",
+          "Date- and place-specific disaster news and questions on disaster-management agencies."
+        ],
+        "positiveExamples": [
+          {
+            "questionId": "cds-2025-ii-gk-104",
+            "reason": "Compares atmospheric hazard examples with a gravitational movement of snow on a slope."
+          },
+          {
+            "kind": "primary-source-calibration",
+            "reason": "A process-classification comparison of hail falling from cloud and snow moving downslope fits this leaf. The two UNDRR profiles document the physical distinction."
+          }
+        ],
+        "nearMisses": [
+          {
+            "questionId": "nda-2022-i-120",
+            "reason": "Recognizes one slope process from its physical description. It is fully covered by Mass movements."
+          },
+          {
+            "questionId": "nda-2022-i-107",
+            "reason": "Identifies Cloudburst characteristics and its downstream effects. Precipitation is the specific concept."
+          }
+        ],
+        "primaryConceptSources": [
+          {
+            "title": "UNDRR Hail hazard information profile",
+            "url": "https://www.undrr.org/understanding-disaster-risk/terminology/hips/mh0404",
+            "reason": "Hail is atmospheric precipitation."
+          },
+          {
+            "title": "UNDRR Avalanche hazard information profile",
+            "url": "https://www.undrr.org/understanding-disaster-risk/terminology/hips/mh0801",
+            "reason": "Avalanche is the mass movement of snow and ice down a slope. Weather can trigger it. The process distinction is narrower than the report’s umbrella hazard category."
+          }
+        ]
+      },
+      "pdfCompanion": {
+        "existingParentId": "pdf-gs:environment/topics/14",
+        "existingPlaceholderId": "pdf-gs:environment/topics/14/scope",
+        "proposedLeafId": "pdf-gs:environment/topics/14/reviewed/natural-hazards-by-physical-process",
+        "status": "candidate",
+        "reason": "The same boundary would give the PDF layout a concrete leaf with the currently approved parent. Resolve the placeholder during the same review."
+      },
+      "triggerSources": [
+        {
+          "questionId": "cds-2025-ii-gk-104",
+          "sourcePdfPage": 37,
+          "packet": {
+            "path": "C:\\Users\\iamdj\\AppData\\Local\\Temp/upscpuraan-cds-2025-ii-gk-verified-packets/cds-2025-ii-gk-packet-05.json",
+            "sha256": "97cf10e1743d03eae0908843648f7d342afe6570df4ced60dac3c59e1e664b57"
+          },
+          "reviewedTextSha256": "3d7e5aba5f3956f07a537c6aff85b4c9e46c601711a81d0c25db53e6bfbbcac0"
+        }
+      ],
+      "placementCandidates": [
+        {
+          "questionId": "cds-2025-ii-gk-104",
+          "viewId": "cds-gk",
+          "role": "primary",
+          "pdfLeafId": "pdf-gs:environment/topics/14/scope",
+          "legacyProposedLeafId": "subtopic:geography:physical-geography:natural-hazard-classification:hazards-by-physical-process",
+          "status": "candidate"
+        },
+        {
+          "questionId": "cds-2025-ii-gk-104",
+          "viewId": "cse-gs",
+          "role": "primary",
+          "pdfLeafId": "pdf-gs:environment/topics/14/scope",
+          "legacyProposedLeafId": "subtopic:geography:physical-geography:natural-hazard-classification:hazards-by-physical-process",
+          "status": "candidate"
+        },
+        {
+          "questionId": "cds-2025-ii-gk-104",
+          "viewId": "nda-gs",
+          "role": "primary",
+          "pdfLeafId": "pdf-gs:environment/topics/14/scope",
+          "legacyProposedLeafId": "subtopic:geography:physical-geography:natural-hazard-classification:hazards-by-physical-process",
+          "status": "candidate"
+        }
+      ],
+      "boundaryReviewScope": {
+        "status": "awaiting-independent-review",
+        "method": "Union of scoped legacy neighbour membership, eligible canonical text and options matches, and published calibration examples.",
+        "neighbouringLegacyLeafIds": [
+          "subtopic:geography:physical-geography:geomorphic-processes-and-landforms:mass-movements",
+          "subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:precipitation",
+          "subtopic:current-affairs:environment-geography:disasters-and-places-in-news:disaster-events",
+          "subtopic:geography:indian-geography:natural-hazards-and-disaster-risk:drought",
+          "subtopic:geography:indian-geography:natural-hazards-and-disaster-risk:landslides"
+        ],
+        "corpusRecallPattern": "atmospheric natural disaster|meteorological (?:hazard|disaster)|natural hazard|avalanche|cloudburst|hailstorm",
+        "corpusRecallQuestionIds": [
+          "cds-2014-2-30",
+          "cds-2017-1-39",
+          "nda-2022-i-107",
+          "nda-2022-i-120",
+          "nda-2022-i-37"
+        ],
+        "existingQuestionIds": [
+          "capf-2020-i-40",
+          "capf-2021-i-111",
+          "capf-2021-i-116",
+          "capf-2022-i-119",
+          "capf-2024-i-37",
+          "capf-2025-i-73",
+          "cds-2014-2-30",
+          "cds-2017-1-39",
+          "cds-2017-2-98",
+          "cse-2025-gs-i-85",
+          "nda-2014-ii-113",
+          "nda-2017-ii-149",
+          "nda-2018-ii-100",
+          "nda-2019-i-71",
+          "nda-2020-i-ii-105",
+          "nda-2022-i-107",
+          "nda-2022-i-118",
+          "nda-2022-i-119",
+          "nda-2022-i-120",
+          "nda-2022-i-129",
+          "nda-2022-i-131",
+          "nda-2022-i-133",
+          "nda-2022-i-37",
+          "nda-2025-i-92",
+          "nda-2026-ii-117"
+        ]
+      }
+    },
+    {
+      "proposalId": "global-capability-centres",
+      "status": "proposed",
+      "existingParentId": "topic:economy:industry-services-infrastructure:industry-and-enterprise",
+      "existingRegistryParentId": "syllabus:economy/industry-services-infrastructure/industry-and-enterprise",
+      "newChapter": null,
+      "leaf": {
+        "id": "subtopic:economy:industry-services-infrastructure:industry-and-enterprise:global-capability-centres",
+        "registryId": "syllabus:economy/industry-services-infrastructure/industry-and-enterprise/global-capability-centres",
+        "parentId": "topic:economy:industry-services-infrastructure:industry-and-enterprise",
+        "registryParentId": "syllabus:economy/industry-services-infrastructure/industry-and-enterprise",
+        "label": "Global Capability Centres",
+        "order": 10
+      },
+      "definition": {
+        "rationale": "The currently approved PDF primary tests the roles of Global Capability Centres in Indian and multinational enterprise development. The old development leaf housed a founding-company question but had no specific GCC boundary.",
+        "includes": [
+          "Recognizing Global Capability Centres as enterprises delivering functions for parent firms’ global operations, and comparing their role or distinctive operating model.",
+          "India’s development of GCCs, including their historical establishment and growth when GCCs themselves are the tested entities."
+        ],
+        "excludes": [
+          "Industrial policy, corporate regulation, ordinary service exports or general outsourcing when GCCs are incidental.",
+          "Specific IT, analytics or engineering techniques when the work arrangement is background.",
+          "Any unrelated portal, scheme or medical platform mentioned in the same question."
+        ],
+        "positiveExamples": [
+          {
+            "questionId": "cds-2025-ii-gk-119",
+            "reason": "The first independent pair tests the economic function or role of GCCs."
+          },
+          {
+            "questionId": "cds-2025-i-gk-064",
+            "reason": "Tests early establishment of GCCs in India, a direct historical development question for the same enterprise form."
+          }
+        ],
+        "nearMisses": [
+          {
+            "questionId": "cse-2017-gs-i-34",
+            "reason": "Tests policy commitments and the responsible department for intellectual property rights, under the established Industrial policy leaf."
+          }
+        ],
+        "primaryConceptSources": [
+          {
+            "title": "Economic Survey 2024–25, Services, paragraph 8.30",
+            "url": "https://indiabudget.gov.in/budget2025-26/economicsurvey/doc/eschapter/echap08.pdf#page=15",
+            "reason": "Its GCC discussion describes their corporate role and establishment. The other statement in Q119 concerns U-WIN and is outside the new legacy primary."
+          }
+        ]
+      },
+      "triggerSources": [
+        {
+          "questionId": "cds-2025-ii-gk-119",
+          "sourcePdfPage": 43,
+          "packet": {
+            "path": "C:\\Users\\iamdj\\AppData\\Local\\Temp/upscpuraan-cds-2025-ii-gk-verified-packets/cds-2025-ii-gk-packet-05.json",
+            "sha256": "97cf10e1743d03eae0908843648f7d342afe6570df4ced60dac3c59e1e664b57"
+          },
+          "reviewedTextSha256": "0a6fa6df09b66086e5367e3f804ed6006119866fdd2e91c4fac235ad279298bc"
+        }
+      ],
+      "placementCandidates": [
+        {
+          "questionId": "cds-2025-ii-gk-119",
+          "viewId": "cds-gk",
+          "role": "primary",
+          "pdfLeafId": "pdf-gs:development/topics/12/reviewed/global-capability-centres",
+          "legacyProposedLeafId": "subtopic:economy:industry-services-infrastructure:industry-and-enterprise:global-capability-centres",
+          "status": "candidate"
+        },
+        {
+          "questionId": "cds-2025-ii-gk-119",
+          "viewId": "cse-gs",
+          "role": "primary",
+          "pdfLeafId": "pdf-gs:development/topics/12/reviewed/global-capability-centres",
+          "legacyProposedLeafId": "subtopic:economy:industry-services-infrastructure:industry-and-enterprise:global-capability-centres",
+          "status": "candidate"
+        },
+        {
+          "questionId": "cds-2025-ii-gk-119",
+          "viewId": "nda-gs",
+          "role": "primary",
+          "pdfLeafId": "pdf-gs:development/topics/12/reviewed/global-capability-centres",
+          "legacyProposedLeafId": "subtopic:economy:industry-services-infrastructure:industry-and-enterprise:global-capability-centres",
+          "status": "candidate"
+        }
+      ],
+      "boundaryReviewScope": {
+        "status": "awaiting-independent-review",
+        "method": "Union of scoped legacy neighbour membership, eligible canonical text and options matches, and published calibration examples.",
+        "neighbouringLegacyLeafIds": [
+          "subtopic:economy:industry-services-infrastructure:industry-and-enterprise:industrial-history-and-development",
+          "subtopic:economy:industry-services-infrastructure:industry-and-enterprise:industrial-policy"
+        ],
+        "corpusRecallPattern": "global capability cent(?:re|er)s?|global in-house cent(?:re|er)s?",
+        "corpusRecallQuestionIds": [
+          "cds-2025-i-gk-064"
+        ],
+        "existingQuestionIds": [
+          "cds-2025-i-gk-064",
+          "cse-2017-gs-i-34",
+          "cse-2023-gs-i-88",
+          "cse-2024-gs-i-50",
+          "cse-2025-gs-i-57"
+        ]
+      }
+    }
+  ],
+  "existingLeafCandidates": [
+    {
+      "questionId": "cds-2025-ii-gk-068",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "role": "primary",
+      "legacyCandidateLeafId": "subtopic:history:modern-india-national-movement:social-and-religious-reform:anti-caste-movements",
+      "competingLeafId": "subtopic:history:modern-india-national-movement:participation-in-nationalism:dalit-movements",
+      "status": "candidate",
+      "reason": "The location is relevant specifically as the site of a campaign to remove caste exclusion from worship. The direct anti-caste reform leaf captures the tested historical association. The Dalit movements leaf is the strongest competing home, but the item does not test the wider political programme, organizations or representation in nationalist politics.",
+      "primarySource": {
+        "title": "Ambedkar’s March 1930 letter on the Kalaram Temple entry satyagraha",
+        "url": "https://www.mea.gov.in/Images/attach/amb/Volume_17_01.pdf#page=227"
+      }
+    }
+  ],
+  "unchangedApprovedRolesOutsideAmendments": [
+    {
+      "questionId": "cds-2025-ii-gk-059",
+      "exam": "CDS",
+      "year": 2025,
+      "viewId": "nda-gs",
+      "leafId": "pdf-gs:exam-specific/books-and-authors/subtopic:current-affairs:sports-culture-recognition:books-and-authors:authors-and-works",
+      "role": "primary"
+    },
+    {
+      "questionId": "cds-2025-ii-gk-119",
+      "exam": "CDS",
+      "year": 2025,
+      "viewId": "cds-gk",
+      "leafId": "pdf-gs:science/topics/10/subtopic:science:health-biotechnology:medical-technologies:public-health-technology",
+      "role": "additional"
+    },
+    {
+      "questionId": "cds-2025-ii-gk-119",
+      "exam": "CDS",
+      "year": 2025,
+      "viewId": "cse-gs",
+      "leafId": "pdf-gs:science/topics/10/subtopic:science:health-biotechnology:medical-technologies:public-health-technology",
+      "role": "additional"
+    },
+    {
+      "questionId": "cds-2025-ii-gk-119",
+      "exam": "CDS",
+      "year": 2025,
+      "viewId": "nda-gs",
+      "leafId": "pdf-gs:science/topics/10/subtopic:current-affairs:science-technology-health:biotechnology-and-public-health:vaccination-developments",
+      "role": "additional"
+    },
+    {
+      "questionId": "cds-2025-ii-gk-119",
+      "exam": "CDS",
+      "year": 2025,
+      "viewId": "nda-science",
+      "leafId": "subtopic:science:health-biotechnology:medical-technologies:public-health-technology",
+      "role": "primary"
+    }
+  ],
+  "gate": "The taxonomy and question candidates are staging evidence. Before publication, independently read the complete affected stems and options, record the impact on existing memberships, review the concrete PDF hazard leaf, and preserve the existing roles listed here."
+}

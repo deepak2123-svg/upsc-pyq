@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import test from 'node:test';
+import { acceptedAnswerOptions } from '../lib/answer-options.ts';
 import { getReviewedThematicLinks, preparationPathResolver } from '../lib/preparation-catalog.ts';
 import { restoreFrozenSelection } from '../lib/practice-draft-membership.ts';
 import { historicalPyqQuestions } from '../lib/pyq-catalog.ts';
@@ -50,6 +51,7 @@ function placement(question, to, from) {
   return {
     questionId: question.id, target: 'CSE', viewId: 'cse-gs', expectedSourceTextHash: question.sourceTextHash,
     expectedOptionsHash: createHash('sha256').update(JSON.stringify(question.options)).digest('hex'),
+    expectedAnswerHash: createHash('sha256').update(JSON.stringify(acceptedAnswerOptions(question).sort())).digest('hex'),
     ...fields(pdfId), legacy: fields(id => id),
   };
 }
@@ -103,6 +105,7 @@ test('invalid thematic releases fail before changing the baseline', () => {
   const run = (...rows) => applyThematicPlacementReleases(before, questions, undefined, release(...rows));
   assert.throws(() => run({ ...row, expectedSourceTextHash: '0'.repeat(64) }), /evidence changed/);
   assert.throws(() => run({ ...row, expectedOptionsHash: '0'.repeat(64) }), /evidence changed/);
+  assert.throws(() => run({ ...row, expectedAnswerHash: '0'.repeat(64) }), /evidence changed/);
   assert.throws(() => run(row, row), /duplicate thematic release placement/);
   assert.throws(() => run(placement(capf, csatLeaf)), /Invalid thematic leaf selection/);
   assert.throws(() => run(placement(capf, 'absent-leaf')), /Invalid thematic leaf selection/);
