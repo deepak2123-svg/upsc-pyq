@@ -3,4 +3,6 @@ import capf2025 from '../content/capf-2025-i-official-paper.json' with { type: '
 
 import capf2024 from '../content/capf-2024-i-official-paper.json' with { type: 'json' };
 
-export const reviewedCapfReleases = [capf2026, capf2025, capf2024] as const;
+import capf2023 from '../content/capf-2023-i-official-paper.json' with { type: 'json' };
+
+export const reviewedCapfReleases = [capf2026, capf2025, capf2024, capf2023] as const;
