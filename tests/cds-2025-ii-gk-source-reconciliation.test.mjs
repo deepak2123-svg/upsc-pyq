@@ -1,7 +1,12 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import evidence from '../content/staging/cds-2025-ii-gk-source-reconciliation.json' with { type: 'json' };
 import second from '../content/staging/cds-2025-ii-gk-second-visual-review.json' with { type: 'json' };
+import { getPreparationInventory, getLegacyPreparationInventory } from '../lib/preparation-catalog.ts';
 import { formatPracticePrompt } from '../lib/practice-prompt.ts';
 import { buildCds2025IiGkReviewPackets, buildCds2025IiGkSourceRoster, readArchivedCds2025IiGkTranscript } from '../scripts/build-cds-2025-ii-gk-review-packet.mjs';
 
@@ -83,4 +88,40 @@ test('the pilot source roster retains booklet numbering, marking rules and the o
   assert.equal(roster.questions.map(question => question.acceptedAnswers[0]).join(''), evidence.answerKey.archivedColumnTranscription.join(''));
   assert.equal(roster.questions[115].options.B, '2 and 3 only');
   assert.ok(roster.questions.every(question => /^[a-f0-9]{64}$/.test(question.answerHash) && !('taxonomyId' in question)));
+});
+
+test('the full pilot PDF ledger verifies against the actual syllabus with defence leaves correctly scoped', () => {
+  process.env.UPSC_PDF_GS_PREVIEW = '1';
+  const leaves = [];
+  for (const exam of ['NDA', 'CDS', 'CSE']) {
+    const projected = getPreparationInventory(exam);
+    const legacy = getLegacyPreparationInventory(exam);
+    for (const inventory of [projected, legacy]) {
+      const institute = inventory.nodes.find(node => node.id.endsWith(':national-academic-and-public-service-institutions'));
+      const book = inventory.nodes.find(node => /[:/]military-books-and-authors$/.test(node.id));
+      assert.equal(Boolean(institute), exam !== 'CSE');
+      assert.equal(Boolean(book), exam === 'CDS');
+    }
+    for (const view of projected.preparationViews) {
+      for (const node of projected.nodes) {
+        if (node.kind === 'subtopic' && !node.legacyOnly && view.subjectIds.includes(node.subjectId)) {
+          leaves.push({ viewId: view.id, leafId: node.id });
+        }
+      }
+    }
+  }
+  const dir = mkdtempSync(join(tmpdir(), 'cds-thematic-evidence-test-'));
+  try {
+    const inventoryPath = join(dir, 'inventory.json');
+    const outputPath = join(dir, 'evidence.json');
+    writeFileSync(inventoryPath, JSON.stringify({ leaves }));
+    const result = spawnSync(process.execPath, ['scripts/build-cds-2025-ii-gk-thematic-evidence.mjs', inventoryPath, outputPath], { encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr + result.stdout);
+    assert.deepEqual(JSON.parse(result.stdout), {
+      counts: { papers: 1, expectedSlots: 120, eligibleSlots: 120, withdrawnSlots: 0, destinationDecisions: 1080, approvedMemberships: 375 },
+      errors: [],
+    });
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
