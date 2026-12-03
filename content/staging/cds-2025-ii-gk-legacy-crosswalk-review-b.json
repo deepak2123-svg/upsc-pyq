@@ -1,0 +1,550 @@
+{
+  "schema": "cds-2025-ii-gk-legacy-crosswalk-review-v1",
+  "status": "independent-semantic-pass-complete",
+  "paperId": "cds-2025-ii-gk",
+  "reviewerId": "cds_pilot_evidence",
+  "candidateReviewerId": "coverage_projection",
+  "reviewedAt": "2026-12-03T16:51:12.074Z",
+  "evidence": {
+    "candidateArtifact": {
+      "path": "content/staging/cds-2025-ii-gk-legacy-crosswalk-review.json",
+      "sha256": "29312841e80ae1fc96513c9444933eab5304dbaecb49dae54ecc0b1551d56b9e"
+    },
+    "legacyBaseline": {
+      "file": "upscpuraan-count-fix-full-inventory.json",
+      "sha256": "c8d7e085acbe963daac742e000f0195a16a7c5636aedfa95e1e27c761c5745b7",
+      "taxonomyVersions": {
+        "NDA": "upsc-prelims-v2-draft:preparation-v1.2-nda-science:NDA",
+        "CDS": "upsc-prelims-v2-draft:preparation-v1.2-nda-science:CDS",
+        "CSE": "upsc-prelims-v2-draft:preparation-v1.2-nda-science:CSE:placement-review-2026-12"
+      }
+    },
+    "legacyRegistry": {
+      "path": "content/taxonomy/upsc-prelims-v2-draft.json",
+      "sha256": "8a93406f711a471cf93ac435c373f289f3c5cd0d8319272863c13b682a1d6ae1",
+      "version": "upsc-prelims-v2-draft"
+    },
+    "normalizedPdf": {
+      "file": "upscpuraan-cds-2025-ii-gk-verified-evidence.json",
+      "sha256": "496b26925ad5a5cdaf363a08e23425866b54644482028f6684a5bcd88389011d",
+      "approvedRoles": 375
+    },
+    "verifiedPackets": [
+      {
+        "name": "cds-2025-ii-gk-packet-01.json",
+        "sha256": "18f5c5d560bd38a0f1bb5b72747542b5ff5e405f15beae2cf1aeefaa71155da2"
+      },
+      {
+        "name": "cds-2025-ii-gk-packet-02.json",
+        "sha256": "3c0e27eb74066f5239ac7012cecf485d18487fe2e3f6437a5ab1c00385d2c905"
+      },
+      {
+        "name": "cds-2025-ii-gk-packet-03.json",
+        "sha256": "735300f188bda573db69c216d242e3488ae0798782d7208b5869854881c446b2"
+      },
+      {
+        "name": "cds-2025-ii-gk-packet-04.json",
+        "sha256": "a019ea1c66321974cb2acba5f12c3f6b5b3c13a16d4df8469f5df72a722432b4"
+      },
+      {
+        "name": "cds-2025-ii-gk-packet-05.json",
+        "sha256": "97cf10e1743d03eae0908843648f7d342afe6570df4ced60dac3c59e1e664b57"
+      }
+    ]
+  },
+  "method": "Read each full stem and ordered option set from the source-verified packets. Apply the exact legacy subpart definition and its ancestry to the solving concept. Check visibility in every proposed target. A PDF role being approved is evidence of the placement under review and does not itself approve a legacy role.",
+  "scope": "The 26 conceptCandidates groups in the candidate artifact, spanning 64 roles. Separately reviewed structural roles and other candidate findings are outside this pass.",
+  "counts": {
+    "uniqueQuestions": 24,
+    "decisionGroups": 26,
+    "reviewedRoles": 64,
+    "supportedRoles": 62,
+    "gapRoles": 2
+  },
+  "rows": [
+    {
+      "questionId": "cds-2025-ii-gk-004",
+      "number": 4,
+      "questionSourcePage": 3,
+      "sourceTextSha256": "05faa83b6e47d3cf04825393894ec875712121913a652a75e97cad4065010fe2",
+      "optionsSha256": "346398744542a690049dca466b855d4263ed70cf76d6495837e2fd3fe83f8d5f",
+      "viewIds": [
+        "cse-gs"
+      ],
+      "role": "primary",
+      "pdfLeafId": "pdf-gs:polity/topics/20/reviewed/women-s-legislative-reservation",
+      "legacyLeafId": "subtopic:polity:elections:electoral-system:franchise-and-representation",
+      "registryLeafId": "syllabus:polity-governance/elections/electoral-system/franchise-and-representation",
+      "outcome": "supported",
+      "confidence": "high",
+      "rationale": "All three statements distinguish where the Constitution reserves women's seats in elected bodies. The common concept is electoral representation across levels, including local bodies."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-004",
+      "number": 4,
+      "questionSourcePage": 3,
+      "sourceTextSha256": "05faa83b6e47d3cf04825393894ec875712121913a652a75e97cad4065010fe2",
+      "optionsSha256": "346398744542a690049dca466b855d4263ed70cf76d6495837e2fd3fe83f8d5f",
+      "viewIds": [
+        "cds-gk",
+        "nda-gs"
+      ],
+      "role": "primary",
+      "pdfLeafId": "pdf-gs:polity/topics/20/scope",
+      "legacyLeafId": "subtopic:polity:elections:electoral-system:franchise-and-representation",
+      "registryLeafId": "syllabus:polity-governance/elections/electoral-system/franchise-and-representation",
+      "outcome": "supported",
+      "confidence": "high",
+      "rationale": "All three statements distinguish where the Constitution reserves women's seats in elected bodies. The common concept is electoral representation across levels, including local bodies."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-015",
+      "number": 15,
+      "questionSourcePage": 7,
+      "sourceTextSha256": "98ee4da424ac4268d0807eaaa3e39c55bcf83de1ae8d96cbf0d530bf57f0e2bd",
+      "optionsSha256": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "role": "additional",
+      "pdfLeafId": "pdf-gs:polity/topics/02/reviewed/political-ideas-and-constitutions",
+      "legacyLeafId": "subtopic:polity:constitutional-foundations:political-concepts:political-theory",
+      "registryLeafId": "syllabus:polity-governance/constitutional-foundations/political-concepts/political-theory",
+      "outcome": "supported",
+      "confidence": "high",
+      "rationale": "One statement separately asks who originated Integral Humanism. Attribution of a named political philosophy requires political theory knowledge independent of the Bharat Ratna statement."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-017",
+      "number": 17,
+      "questionSourcePage": 7,
+      "sourceTextSha256": "8a0509638c95d575a0dcccafe1d9d2168c65deff82498c10b4f31fde5041f982",
+      "optionsSha256": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+      "viewIds": [
+        "nda-gs"
+      ],
+      "role": "primary",
+      "pdfLeafId": "pdf-gs:exam-specific/culture-and-heritage-recognition/reviewed/tribal-and-cultural-festivals",
+      "legacyLeafId": "subtopic:history:art-culture:living-heritage:festivals-and-rituals",
+      "registryLeafId": "syllabus:history/art-culture/living-heritage/festivals-and-rituals",
+      "outcome": "supported",
+      "confidence": "high",
+      "rationale": "Both statements ask which communities or locations are associated with named living festivals. The exact legacy leaf covers festival identity and observance in each target."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-017",
+      "number": 17,
+      "questionSourcePage": 7,
+      "sourceTextSha256": "8a0509638c95d575a0dcccafe1d9d2168c65deff82498c10b4f31fde5041f982",
+      "optionsSha256": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs"
+      ],
+      "role": "primary",
+      "pdfLeafId": "pdf-gs:history/medieval-india/10/reviewed/intangible-heritage",
+      "legacyLeafId": "subtopic:history:art-culture:living-heritage:festivals-and-rituals",
+      "registryLeafId": "syllabus:history/art-culture/living-heritage/festivals-and-rituals",
+      "outcome": "supported",
+      "confidence": "high",
+      "rationale": "Both statements ask which communities or locations are associated with named living festivals. The exact legacy leaf covers festival identity and observance in each target."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-018",
+      "number": 18,
+      "questionSourcePage": 9,
+      "sourceTextSha256": "9093d2e23229cf46bc2133e1389f2bf97c3d5af013b42a5d674e0eb6e409c29c",
+      "optionsSha256": "3983499d8834b92ab996606cd8eaacab201e58ceddd42a834add0dbdb10ea5ce",
+      "viewIds": [
+        "cse-gs"
+      ],
+      "role": "primary",
+      "pdfLeafId": "pdf-gs:current-events/topics/18/reviewed/military-exercises",
+      "legacyLeafId": "subtopic:current-affairs:defence-security:exercises-and-operations:military-exercises",
+      "registryLeafId": "syllabus:current-affairs/defence-security/exercises-and-operations/military-exercises",
+      "outcome": "supported",
+      "confidence": "high",
+      "rationale": "Identifying the bilateral partner for the named Maitree exercise directly tests military exercises. This is public defence affairs within the reviewed CSE GS scope."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-020",
+      "number": 20,
+      "questionSourcePage": 9,
+      "sourceTextSha256": "18443d0d8ae1df573c10a1881886f7cca30376a6b90b090850ba0471394bdece",
+      "optionsSha256": "935a308686252ddb6bee8c720b9b4f10b300c35ea26e25d91411cfa4362eb9a4",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "role": "primary",
+      "pdfLeafId": "pdf-gs:history/modern-india/06/reviewed/congress-socialist-party",
+      "legacyLeafId": "subtopic:history:modern-india-national-movement:participation-in-nationalism:socialist-and-communist-currents",
+      "registryLeafId": "syllabus:history/modern-india-national-movement/participation-in-nationalism/socialist-and-communist-currents",
+      "outcome": "supported",
+      "confidence": "high",
+      "rationale": "Identifying the Congress Socialist Party's founder requires knowledge of the organised socialist current within the national movement."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-036",
+      "number": 36,
+      "questionSourcePage": 13,
+      "sourceTextSha256": "dd2cbc912c995f75faaae61491dc3a5fead5f1551af0e48870374c26fa839861",
+      "optionsSha256": "c6adfb72b129541efc61e177ddf19c88fa0c42cab82f59d77585fe521be52145",
+      "viewIds": [
+        "cds-gk"
+      ],
+      "role": "primary",
+      "pdfLeafId": "pdf-gs:science/topics/11/scope",
+      "legacyLeafId": "subtopic:economy:agriculture:agricultural-economy:inputs",
+      "registryLeafId": "syllabus:economy/agriculture/agricultural-economy/inputs",
+      "outcome": "gap",
+      "confidence": "high",
+      "rationale": "Classifying compounds shown as chemical formulas by whether they serve as nitrogen fertilisers tests applied fertiliser chemistry. Agricultural Economy Inputs is about farm inputs as an economic subject and does not provide a specific home for the assessed chemical distinction.",
+      "reopening": "Review a narrow Nitrogen fertilisers and plant nutrients leaf under Science & Technology → Chemistry → Materials and Applications for CDS GK. Industrial chemistry requires a separate check of whether its calibrated scope reaches fertiliser identification."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-051",
+      "number": 51,
+      "questionSourcePage": 17,
+      "sourceTextSha256": "1fee9e01a9ca964973aa316d739d390f93e39fbfb85d7c58512af61a883b1268",
+      "optionsSha256": "67a9b9537cd643d930923d7779aaae4633cf8c1dadf447ac7ee156580877f881",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "role": "primary",
+      "pdfLeafId": "pdf-gs:history/modern-india/03/reviewed/permanent-settlement",
+      "legacyLeafId": "subtopic:history:modern-india-national-movement:colonial-economy:land-revenue-settlements",
+      "registryLeafId": "syllabus:history/modern-india-national-movement/colonial-economy/land-revenue-settlements",
+      "outcome": "supported",
+      "confidence": "high",
+      "rationale": "The named land settlement underpins all four claims about Bengal's zamindars, village power relations, property and sharecropping."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-056",
+      "number": 56,
+      "questionSourcePage": 19,
+      "sourceTextSha256": "f97dafe1f73810d39e7283939ff7e2c1de3dd2e981f91a87ea884b3d135a7ee0",
+      "optionsSha256": "e43f382e843899f12d8e1e3b0dc105dba0908c6ae2b8746bc8c193c14f26bc5d",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "role": "primary",
+      "pdfLeafId": "pdf-gs:history/modern-india/13/reviewed/late-colonial-chronology",
+      "legacyLeafId": "subtopic:history:modern-india-national-movement:constitutional-developments:chronology-of-constitutional-politics",
+      "registryLeafId": "syllabus:history/modern-india-national-movement/constitutional-developments/chronology-of-constitutional-politics",
+      "outcome": "supported",
+      "confidence": "high",
+      "rationale": "The learner orders four interrelated late-colonial political milestones, including negotiation, civil disobedience and constitutional proposals. The legacy definition explicitly covers comparative national-movement chronology across separate milestones."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-057",
+      "number": 57,
+      "questionSourcePage": 19,
+      "sourceTextSha256": "45e3190bde7a9a83b52ce9f27ceae18783e8b1249a8d7f357dab7e3b10727587",
+      "optionsSha256": "8bd90d3e4bd3614fbb7484b2e7dc20f4d9affd2164763f42f8cf7c8df6cebfc6",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "role": "primary",
+      "pdfLeafId": "pdf-gs:history/ancient-india/19/reviewed/archaeological-sites-and-crafts",
+      "legacyLeafId": "subtopic:history:ancient-india:sources-and-chronology:archaeology-and-dating",
+      "registryLeafId": "syllabus:history/ancient-india/sources-and-chronology/archaeology-and-dating",
+      "outcome": "supported",
+      "confidence": "high",
+      "rationale": "The task matches sites to evidential remains such as a terracotta model, a sculpture and an inscription. Archaeological provenance is the common skill, even though the learner does not date any object. Historical geography would better fit a location-only question."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-060",
+      "number": 60,
+      "questionSourcePage": 19,
+      "sourceTextSha256": "b6fe1dbc8d3e82a7b9d30895ad7e587e3d69f496fd2052fee7316605617db05b",
+      "optionsSha256": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "role": "primary",
+      "pdfLeafId": "pdf-gs:history/ancient-india/11/reviewed/rock-cut-architecture",
+      "legacyLeafId": "subtopic:history:art-culture:architecture:rock-cut-architecture",
+      "registryLeafId": "syllabus:history/art-culture/architecture/rock-cut-architecture",
+      "outcome": "supported",
+      "confidence": "high",
+      "rationale": "The Ellora comparison requires recognising the composition of the rock-cut complex and the excavation technique of its Kailasa temple."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-061",
+      "number": 61,
+      "questionSourcePage": 21,
+      "sourceTextSha256": "98ece06da194955bdc4d7c7d2d76ea3ce3a98676d0c84f1b5e41dff87eb134e4",
+      "optionsSha256": "7db0190120968c9116f5b7a2e3f4cdfddda34a7ca40af63d394865b1dd316814",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "role": "primary",
+      "pdfLeafId": "pdf-gs:history/ancient-india/11/reviewed/rock-cut-and-buddhist-sites",
+      "legacyLeafId": "subtopic:history:ancient-india:sources-and-chronology:historical-geography",
+      "registryLeafId": "syllabus:history/ancient-india/sources-and-chronology/historical-geography",
+      "outcome": "supported",
+      "confidence": "high",
+      "rationale": "The question asks for the state containing the named Buddhist caves. The location is the entire task, with architecture serving only to identify the site."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-062",
+      "number": 62,
+      "questionSourcePage": 21,
+      "sourceTextSha256": "39a74d32c350e47b40c1d48634c3086306cafa3ffc41b72a436316de9ba0127b",
+      "optionsSha256": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "role": "primary",
+      "pdfLeafId": "pdf-gs:history/ancient-india/11/reviewed/ajanta-murals",
+      "legacyLeafId": "subtopic:history:art-culture:painting:murals",
+      "registryLeafId": "syllabus:history/art-culture/painting/murals",
+      "outcome": "supported",
+      "confidence": "high",
+      "rationale": "Both statements test the visual content or technique of Ajanta's wall murals."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-064",
+      "number": 64,
+      "questionSourcePage": 21,
+      "sourceTextSha256": "c2959cf0fc0b6d8e42d74be4a3769a232d08bd727f03b4c5fd11102879abd759",
+      "optionsSha256": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "role": "primary",
+      "pdfLeafId": "pdf-gs:history/modern-india/05/reviewed/resistance-in-1857",
+      "legacyLeafId": "subtopic:history:modern-india-national-movement:popular-resistance:revolt-of-1857",
+      "registryLeafId": "syllabus:history/modern-india-national-movement/popular-resistance/revolt-of-1857",
+      "outcome": "supported",
+      "confidence": "high",
+      "rationale": "The question identifies the mobilisation and leaders of distinct areas during the Revolt of 1857. The named regional contexts instantiate the same revolt."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-067",
+      "number": 67,
+      "questionSourcePage": 23,
+      "sourceTextSha256": "c563775113642f49ecf0c29101956b542025df86cb1ceee843e79661dc1b6d39",
+      "optionsSha256": "3c3d2633ce3b54b1ea07a7c3d5b6093b14094604362c75c6ffe75f1290781598",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "role": "primary",
+      "pdfLeafId": "pdf-gs:history/modern-india/10/reviewed/civil-disobedience-movement",
+      "legacyLeafId": "subtopic:history:modern-india-national-movement:gandhian-movements:civil-disobedience",
+      "registryLeafId": "syllabus:history/modern-india-national-movement/gandhian-movements/civil-disobedience",
+      "outcome": "supported",
+      "confidence": "high",
+      "rationale": "The stem identifies Sanikatta through its role in the Salt Satyagraha, part of the Civil Disobedience Movement. The location is tested as a landmark of that campaign."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-069",
+      "number": 69,
+      "questionSourcePage": 23,
+      "sourceTextSha256": "b644dccd254b8c2077b7cf7ee92961570ee88b5e5fc278d57300d4efc05d9d5f",
+      "optionsSha256": "58d72802bf229dc8795fb824b56f5a5c622319a691162ebdc3c9a9a4be9a8a2f",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "role": "primary",
+      "pdfLeafId": "pdf-gs:history/modern-india/10/reviewed/quit-india-movement",
+      "legacyLeafId": "subtopic:history:modern-india-national-movement:gandhian-movements:quit-india",
+      "registryLeafId": "syllabus:history/modern-india-national-movement/gandhian-movements/quit-india",
+      "outcome": "supported",
+      "confidence": "high",
+      "rationale": "Both named participants are used to identify the Quit India Movement. Status as a freedom fighter alone cannot answer this question."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-071",
+      "number": 71,
+      "questionSourcePage": 23,
+      "sourceTextSha256": "9f5be4d6d18086957a11b0ea2c483cf11375ac8735081b1d85488bb257220e71",
+      "optionsSha256": "52e990bd784bc1c65bb7b5eef15b31e9edc7d28b0f442bb0c46b0c3fb19a4301",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "role": "primary",
+      "pdfLeafId": "pdf-gs:development/topics/11/reviewed/markets-and-competition",
+      "legacyLeafId": "subtopic:economy:economic-foundations:core-concepts:markets-and-competition",
+      "registryLeafId": "syllabus:economy/economic-foundations/core-concepts/markets-and-competition",
+      "outcome": "supported",
+      "confidence": "high",
+      "rationale": "The alternatives compare firm behaviour and efficiency across oligopoly, monopoly, monopolistic competition and perfect competition."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-072",
+      "number": 72,
+      "questionSourcePage": 23,
+      "sourceTextSha256": "c0474863e0fbdfbf948caa8b6f9198d17493cb3c41225a4cfad36a9ba21d08e5",
+      "optionsSha256": "fb8d9ec978a320a147c5fed219a7193a29f403eab197e706f59a8deed33a087c",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "role": "primary",
+      "pdfLeafId": "pdf-gs:development/topics/03/reviewed/foreign-investment",
+      "legacyLeafId": "subtopic:economy:external-sector:trade-and-exchange-rates:foreign-investment",
+      "registryLeafId": "syllabus:economy/external-sector/trade-and-exchange-rates/foreign-investment",
+      "outcome": "supported",
+      "confidence": "high",
+      "rationale": "The stated change concerns which sector was opened to a higher foreign direct investment ceiling. The budget provides the date and policy context."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-074",
+      "number": 74,
+      "questionSourcePage": 25,
+      "sourceTextSha256": "d98ecdb4a1bfc550c3374f1afeee8675d9c8ffc54ff912ab1520985f38da9265",
+      "optionsSha256": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "role": "primary",
+      "pdfLeafId": "pdf-gs:current-events/topics/06/reviewed/economic-rankings-and-indices",
+      "legacyLeafId": "subtopic:current-affairs:economy-development:economic-reports-and-indices:economic-rankings",
+      "registryLeafId": "syllabus:current-affairs/economy-development/economic-reports-and-indices/economic-rankings",
+      "outcome": "supported",
+      "confidence": "high",
+      "rationale": "The specifically named Global Innovation Index ranking and India's movement in it are directly tested in the first statement. The funding statement does not erase that ranking component."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-077",
+      "number": 77,
+      "questionSourcePage": 25,
+      "sourceTextSha256": "896891f97a882112bee6c009ce835d285fbdca066ca8f9494767d991d4fa4697",
+      "optionsSha256": "0d53d76682167774af59ba7f8431241d4b85e5e1bb17f371314dc4909edd529e",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "role": "primary",
+      "pdfLeafId": "pdf-gs:development/topics/03/reviewed/trade-policy",
+      "legacyLeafId": "subtopic:economy:external-sector:trade-and-exchange-rates:trade-policy",
+      "registryLeafId": "syllabus:economy/external-sector/trade-and-exchange-rates/trade-policy",
+      "outcome": "supported",
+      "confidence": "high",
+      "rationale": "The choices test district export promotion objectives and their relationship with India's Foreign Trade Policy, including the scope of the export initiative."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-102",
+      "number": 102,
+      "questionSourcePage": 35,
+      "sourceTextSha256": "0be113618fcce52d6ec66a516620686a4960bb85c9b5c6348c2c1b0ebf7001c3",
+      "optionsSha256": "f30366b327e27fafe5f7be955eb4818ea561e6ddfaf9c180d47f3605eae43ad0",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "role": "primary",
+      "pdfLeafId": "pdf-gs:geography/indian-geography/12/reviewed/national-transport-networks",
+      "legacyLeafId": "subtopic:geography:indian-geography:industry-and-transport:road-and-rail-networks",
+      "registryLeafId": "syllabus:geography/indian-geography/industry-and-transport/road-and-rail-networks",
+      "outcome": "supported",
+      "confidence": "high",
+      "rationale": "Answering requires knowing which cities lie on a specific Indian national highway network."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-103",
+      "number": 103,
+      "questionSourcePage": 37,
+      "sourceTextSha256": "1a9c2e911ff4aee5c5bc164e3cf9dedc013e2865c9a70031b01f70f9201dae07",
+      "optionsSha256": "f30366b327e27fafe5f7be955eb4818ea561e6ddfaf9c180d47f3605eae43ad0",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs",
+        "nda-gs"
+      ],
+      "role": "primary",
+      "pdfLeafId": "pdf-gs:geography/indian-geography/12/reviewed/indian-ports",
+      "legacyLeafId": "subtopic:geography:indian-geography:industry-and-transport:ports-and-waterways",
+      "registryLeafId": "syllabus:geography/indian-geography/industry-and-transport/ports-and-waterways",
+      "outcome": "supported",
+      "confidence": "high",
+      "rationale": "The test is locating named major ports relative to their coastal features, so Ports and waterways captures the transport-geography knowledge."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-111",
+      "number": 111,
+      "questionSourcePage": 39,
+      "sourceTextSha256": "2f8a13452dbe1c2758d478a620bde37f17701d0982c45b1b1c7d11de1b49b9d7",
+      "optionsSha256": "8670d6b6c33ea9b328b97b3043bc32a760508f4acafdcc972efe56fcdebb0855",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs"
+      ],
+      "role": "primary",
+      "pdfLeafId": "pdf-gs:polity/topics/16/reviewed/operational-developments",
+      "legacyLeafId": "subtopic:current-affairs:defence-security:exercises-and-operations:operational-developments",
+      "registryLeafId": "syllabus:current-affairs/defence-security/exercises-and-operations/operational-developments",
+      "outcome": "supported",
+      "confidence": "high",
+      "rationale": "The comparison identifies which named operations were undertaken by India. Attribution of public military operations fits Operational developments in both audited GK destinations."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-112",
+      "number": 112,
+      "questionSourcePage": 39,
+      "sourceTextSha256": "2414ac1c88204cbdbcdeec46842371c5a13edf419ee086ecbfaaf055f779b767",
+      "optionsSha256": "19fa372ca3edc0e07b71067249f2a94cea2ecdb45e70e44a8f2b6983c0fb872d",
+      "viewIds": [
+        "cds-gk",
+        "cse-gs"
+      ],
+      "role": "primary",
+      "pdfLeafId": "pdf-gs:science/topics/08/reviewed/defence-production",
+      "legacyLeafId": "subtopic:current-affairs:defence-security:defence-cooperation:defence-production",
+      "registryLeafId": "syllabus:current-affairs/defence-security/defence-cooperation/defence-production",
+      "outcome": "supported",
+      "confidence": "high",
+      "rationale": "Two substantive statements ask about indigenous design and how defence platform construction was organised. The fort name is a supporting detail, so the production leaf captures the primary concept in the two audited views."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-117",
+      "number": 117,
+      "questionSourcePage": 43,
+      "sourceTextSha256": "b6c9bf1e224f9cafa44fda3733b3434a8385f671e1b437882394e141e56cecde",
+      "optionsSha256": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+      "viewIds": [
+        "cse-gs"
+      ],
+      "role": "primary",
+      "pdfLeafId": "pdf-gs:science/topics/11/reviewed/crop-genomics",
+      "legacyLeafId": "subtopic:science:health-biotechnology:biotechnology:genome-technologies",
+      "registryLeafId": "syllabus:science-technology/health-biotechnology/biotechnology/genome-technologies",
+      "outcome": "gap",
+      "confidence": "high",
+      "rationale": "The stem already identifies the plants as genome-edited. The statements ask about developer attribution and a reported maturity trait of the named releases. These facts do not require knowledge of genome technology itself, so a static genome-technologies placement is not established by the existing PDF approval.",
+      "reopening": "Adjudicate CSE GS against the existing Biotechnology advances event-based leaf, which captures the published application and is visible in that view. Reconcile the approved PDF crop-genomics role if the concept definition requires understanding of genome methods.",
+      "alternativeLegacyLeafId": "subtopic:current-affairs:science-technology-health:biotechnology-and-public-health:biotechnology-advances"
+    }
+  ],
+  "releaseState": "This staged review supports the matching legacy roles and identifies two unresolved roles for adjudication. No runtime placement is applied."
+}

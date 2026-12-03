@@ -1,0 +1,570 @@
+{
+  "schema": "cds-2025-ii-gk-legacy-boundary-review-v1",
+  "status": "independent-boundary-review-complete",
+  "reviewPass": "B",
+  "reviewerId": "coverage_validator",
+  "paperId": "cds-2025-ii-gk",
+  "sourceScope": {
+    "path": "content/staging/cds-2025-ii-gk-legacy-taxonomy-proposals.json",
+    "sha256": "379ac008017b2cb731eaed12402ef8fab0ab06a7853a30a54f3d04cd3df2cf1d"
+  },
+  "catalogueCommit": "8a2a43ed4066b734b17c8c7c1247ab47e6527cec",
+  "reviewMethod": "Reviewed each question from its complete stem, answer options and any shared context against the published proposal definitions. Decisions were recorded before inspecting the first boundary review. A historical boundary match identifies a placement candidate and carries no migration approval.",
+  "totals": {
+    "reviewedProposalQuestionPairs": 48,
+    "distinctReviewedQuestionIds": 48,
+    "existingCandidateReviews": 46,
+    "pilotTriggerReviews": 2,
+    "pilotNearMissReviews": 0,
+    "historicalMigrationsApproved": 0
+  },
+  "proposals": [
+    {
+      "proposalId": "indigo-cultivation-and-literary-sources",
+      "status": "boundary-review-complete",
+      "proposedLeafId": "subtopic:history:modern-india-national-movement:colonial-economy:indigo-cultivation-and-literary-sources",
+      "reviewedExistingCandidates": 21,
+      "reviewedPilotTriggers": 1,
+      "reviewedPilotNearMisses": 0,
+      "pilotFitQuestionIds": [
+        "cds-2025-ii-gk-063"
+      ],
+      "historicalCandidatesRequiringIndependentReview": [
+        "nda-2016-ii-118"
+      ],
+      "historicalMigrationsApproved": [],
+      "reviewedPilotPlacementCandidates": [
+        {
+          "questionId": "cds-2025-ii-gk-063",
+          "viewId": "cds-gk",
+          "role": "primary",
+          "pdfLeafId": "pdf-gs:history/modern-india/03/reviewed/indigo-cultivation-and-its-critics",
+          "legacyProposedLeafId": "subtopic:history:modern-india-national-movement:colonial-economy:indigo-cultivation-and-literary-sources",
+          "status": "semantic-fit-confirmed"
+        },
+        {
+          "questionId": "cds-2025-ii-gk-063",
+          "viewId": "cse-gs",
+          "role": "primary",
+          "pdfLeafId": "pdf-gs:history/modern-india/03/reviewed/indigo-cultivation-and-its-critics",
+          "legacyProposedLeafId": "subtopic:history:modern-india-national-movement:colonial-economy:indigo-cultivation-and-literary-sources",
+          "status": "semantic-fit-confirmed"
+        },
+        {
+          "questionId": "cds-2025-ii-gk-063",
+          "viewId": "nda-gs",
+          "role": "primary",
+          "pdfLeafId": "pdf-gs:history/modern-india/03/reviewed/indigo-cultivation-and-its-critics",
+          "legacyProposedLeafId": "subtopic:history:modern-india-national-movement:colonial-economy:indigo-cultivation-and-literary-sources",
+          "status": "semantic-fit-confirmed"
+        }
+      ],
+      "rows": [
+        {
+          "questionId": "cds-2025-ii-gk-063",
+          "sourceRole": "pilot-trigger",
+          "reviewedTextSha256": "280edeb1e68ce30b2f530e75b1cebbce23f30d4ec0bd9d1e4dbdcf9748c4772c",
+          "sourcePacket": "cds-2025-ii-gk-packet-03.json",
+          "sourcePacketSha256": "735300f188bda573db69c216d242e3488ae0798782d7208b5869854881c446b2",
+          "sourcePdfPage": 21,
+          "outcome": "fits-proposed-leaf",
+          "confidence": "high",
+          "rationale": "The question identifies the English translator of Neel Darpan, the period play documenting exploitation under colonial indigo cultivation. The attribution of this particular historical source is the solving concept. The category can be settled without a finding about the official answer key.",
+          "references": [
+            {
+              "title": "Nil Darpan, 1861 English edition",
+              "url": "https://www.gutenberg.org/files/54027/old/54027-h/54027-h.htm",
+              "supports": "The title page and preface show that this is a translated drama about the indigo system. The title page does not name the translator."
+            }
+          ]
+        },
+        {
+          "questionId": "capf-2017-i-24",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "1fe3de6d6828e236d41071907895d429d02e024b98748ba7744e1b9093d38e1d",
+          "catalogueSourceTextHash": "a1445416cc1d9e64b6074dc2301c2dabfeae6d0d4a39f01f705b9230f3679e9a",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Tests which claim about the 1859 Indigo Revolt is correct, including the revolt's geography, target and Bengal intelligentsia's support. It does not ask how a period publication documented the uprising or the indigo system."
+        },
+        {
+          "questionId": "cse-2013-gs-i-20",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "3da177d69bf62cbd3b5b47545db489437a8919fef62e0446f48e2b697774682e",
+          "catalogueSourceTextHash": "b2185ba092f555c0ea03cfe13446afca605f5b4290375ece811aa07f84d5c855",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Tests the change in crop share demanded by the Tebhaga peasant movement. A later sharecroppers' campaign has its own mobilisation and demands, with no indigo-specific work or planter–cultivator evidence."
+        },
+        {
+          "questionId": "cse-2014-gs-i-93",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "b41ed473a6bc77882089cccd69d9fde4151857c98e71b5144c3923be7e8179d4",
+          "catalogueSourceTextHash": "2046989c29de6d20a6cbddfbb23baa4cc67dd08e7edf1596a04581dde25ae6a0",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Identifies the religious-discussion institution at Akbar's Fatehpur Sikri. Mughal religious and court history is unrelated to colonial indigo or its period sources."
+        },
+        {
+          "questionId": "cse-2018-gs-i-52",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "3c19d143f2e6e1f41bf9f75b2171df3e3a8a20580c090cfea34da5e5622ad63e",
+          "catalogueSourceTextHash": "30f907d635a716a0e67bf9a424d9afd4e2c1d27aea9e878b8d4821878fe04fcc",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Recognises commercialisation of agriculture as an economic consequence of nineteenth-century British rule. The options and stem require a broad economic effect and identify no indigo historical source."
+        },
+        {
+          "questionId": "cse-2018-gs-i-68",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "4debd0dfe7e91ee93988bb6e15a271935372bc94c4b2be69c40c2262c380c8b0",
+          "catalogueSourceTextHash": "913bc214f6684adbf8ab73de94668317ab98c49f325da358b829d4df551b9cc2",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Identifies the East India Company's mid-eighteenth-century Bengal commodities. The question concerns patterns of trade and requires no publication or direct evidence about indigo relations."
+        },
+        {
+          "questionId": "cse-2018-gs-i-80",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "e340c794a289ac9112bf5487a021f31b5e8d44e0a44b215709181475fc8c295a",
+          "catalogueSourceTextHash": "a7767f859a85bb31126e746e0052d3970a858cda23bc20de769c42709151bc29",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Compares dates for a reform organisation, two authored works and an Indian Civil Service milestone. The association of Neeldarpan with its author is supplied and the indigo system does not help choose which event occurred first."
+        },
+        {
+          "questionId": "cse-2019-gs-i-6",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "71046d9e5ec9e9d0f143dde1e505100b7105ba64c5daf04db7aadc83f433e0b9",
+          "catalogueSourceTextHash": "a19ce3dced122a0f2b89fcdcb9e304154ab60dbc1d3105a1f39ea2a88415a831",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Matches leaders to the Anti-Untouchability League, Kisan Sabha and Self-Respect Movement. None of the required relationships is attribution of an indigo literary source."
+        },
+        {
+          "questionId": "cse-2020-gs-i-33",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "7f46480075ea8fa2284d0765338f2d9384f151e240cc38a6f7c478a05e4a0734",
+          "catalogueSourceTextHash": "1cef735c42845270e8a80938bc2524190707508d524f5979359bc82ec8b98bed",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Explains the decline of commercial indigo cultivation through production economics and competing dyes in the world market. No source or testimony is tested."
+        },
+        {
+          "questionId": "cse-2020-gs-i-35",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "74208dbf4ab0e8dd498625266d73ae3e41a9bf607638165725ee9c56dfad766b",
+          "catalogueSourceTextHash": "aeab8ca399dccd0a65a94e5804bde16ad252b7f2793bd7d7b1eb26588acecffb",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Identifies Ulgulan as a named uprising. The Indigo Revolt is a competing option and knowledge of its literary documentation is unnecessary."
+        },
+        {
+          "questionId": "cse-2022-gs-i-94",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "3b98da4c1d1c79cd5e553eee1eeb642c87b4716df5248d7d7c649ae01226f5bc",
+          "catalogueSourceTextHash": "7a5436286ef97330425f3f8f2a2e672ca688b250d699d3f33b510215f6ec4087",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Dates a Persian translation of Yogavāsistha by identifying the reigning Mughal ruler. It is source attribution in a different historical period and domain."
+        },
+        {
+          "questionId": "cse-2026-gs-i-9",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "e8800c7626e1113f0a5b14ea3f609d51b34ad6424979067087e92d5154264bfb",
+          "catalogueSourceTextHash": "fba6e53343d232ba9bfa86bf0450a725b20a6706536c40d3fbf15ff4c7f768a5",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Compares the Eka Movement and Bardoli Satyagraha by their demands, leadership, locations and political support. Solving the distinctions requires no indigo-specific source or plantation evidence."
+        },
+        {
+          "questionId": "nda-2014-ii-137",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "af0727a2b3efae11917005d14f4167c6233f0895e0445ac85bff92acc574d08a",
+          "catalogueSourceTextHash": "7f45d1b9fa8992f140618371df4ca1bd99f7bc699416c576650f575a31cb016b",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Identifies a late-nineteenth-century commodity production and export pattern. This is an economic trade question with no demand to identify an indigo source."
+        },
+        {
+          "questionId": "nda-2015-ii-140",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "d38ce92297c7147f3738d3b57dc37f66eb1a2e92ff40839a1ee3509cf776e941",
+          "catalogueSourceTextHash": "11d83a50cbe4162249f7cee6dbeeeb0e247ac728509657d3d1849bd5694b75b2",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Identifies the Senia musical tradition through its reference to Tansen. A theatrical work attributed to a later reform figure is merely a distractor, with no link to indigo."
+        },
+        {
+          "questionId": "nda-2016-ii-118",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "6aa04b005a96802ee5c31e765aaf954a309a61dec464342070a011f8d0e9368c",
+          "catalogueSourceTextHash": "893a5de38a3434396f185c2c1559afc3a0965838095b0bb0e9ad06e49fc37664",
+          "outcome": "fits-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Identifies Dinabandhu Mitra as the original author of Neel Darpan. Authorship of the play that documented colonial indigo exploitation is directly tested and complements, without duplicating, the pilot question's translation attribution.",
+          "references": [
+            {
+              "title": "Nil Darpan, 1861 English edition",
+              "url": "https://www.gutenberg.org/files/54027/old/54027-h/54027-h.htm",
+              "supports": "The title page and preface show that this is a translated drama about the indigo system. The title page does not name the translator."
+            }
+          ]
+        },
+        {
+          "questionId": "nda-2017-i-111",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "814ea6da177dc94661792ffedc6afd53bf8f8be8d57768e23247567690fc0730",
+          "catalogueSourceTextHash": "3818e78fb34cc9266059d14f1f845a5ec4ec79ddfe5feff507e2ecaf18f69ca5",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Checks Vijayanagara court history through Krishnadevaraya's language, literature and foreign visitors. The competing literary claim is about Amuktamalyada, unrelated to colonial indigo."
+        },
+        {
+          "questionId": "nda-2017-i-137",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "58997f225124d2a25986974fb87f383ed76f8da2b598fb078b5c2f212f1733b0",
+          "catalogueSourceTextHash": "bec4158fdaa3ffaf7a3b107f73d057a710b6b30a791c7922a7f1636ffc3f19c0",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Identifies an Akbar-era calligrapher by his title. It tests a Mughal court attribution rather than colonial plantation evidence."
+        },
+        {
+          "questionId": "nda-2017-i-145",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "0c9d4c1180ea4dd63a2c4546baf78e64e1dc218a7158ec9dee555b2d9a41c65b",
+          "catalogueSourceTextHash": "7105e423f4f4569e0272f32a6e37cd2a390a71ae2e0c378f398c1c42a57ec553",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Identifies the author of Badshah Nama. Historical literary attribution is central, but the work is a Mughal chronicle independent of colonial indigo cultivation."
+        },
+        {
+          "questionId": "nda-2017-i-146",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "21e56b8a8fec585057ff552e265ad51f283e7806888360e9eceb23f138724de5",
+          "catalogueSourceTextHash": "776c19a3c91bc206a3981f3bd2b1593f0c557843231f29b4260add0ec12a601d",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Checks the location, buildings, purpose and capital chronology of Fatehpur Sikri. It is a Mughal architecture and court question that requires no indigo source knowledge."
+        },
+        {
+          "questionId": "nda-2019-i-93",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "cc93b17deed02ad32fb92151486902cd01946676c440cd54bb01b73a8ad506ae",
+          "catalogueSourceTextHash": "b9fa0358d6d60bfd5f81be22df3a888b3ed81ecb16a9b62a7db38628b9bb2dd9",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Assesses the explanatory relationship between Akbar's view of Abul Fazl and Abul Fazl's political role. It supplies no colonial cultivation or source concept."
+        },
+        {
+          "questionId": "nda-2021-i-105",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "32e279413a3dd88735c006fa5938f42aab9a8b73ca52595ac329b5f2c46b735c",
+          "catalogueSourceTextHash": "320da1e29c0775c4b751fce2363b51a028c94fe9c9f620c33ba2787b90761b5e",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Assesses the scope of the Deccan Riots Commission's inquiries and what testimony the commission recorded. Historical evidence about ryots is directly relevant, but it is a different agrarian conflict, not documentation of colonial indigo cultivation."
+        },
+        {
+          "questionId": "nda-2021-i-116",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "f34c141374d7768c75699b84ab54fd21a4f7d1bbaff15506a586af9a0ed63efe",
+          "catalogueSourceTextHash": "56ff5674e95b649acc379edc8df77a98f256f9cdedec596a4032651cc4b4ea55",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Tests authorship, scope, relation to Akbar Nama and possible later revision of Ain-i-Akbari. This is a specific Mughal source independent of indigo cultivation and of colonial planter–cultivator relations."
+        }
+      ]
+    },
+    {
+      "proposalId": "natural-hazards-by-physical-process",
+      "status": "boundary-review-complete",
+      "proposedLeafId": "subtopic:geography:physical-geography:natural-hazard-classification:hazards-by-physical-process",
+      "reviewedExistingCandidates": 25,
+      "reviewedPilotTriggers": 1,
+      "reviewedPilotNearMisses": 0,
+      "pilotFitQuestionIds": [
+        "cds-2025-ii-gk-104"
+      ],
+      "historicalCandidatesRequiringIndependentReview": [],
+      "historicalMigrationsApproved": [],
+      "reviewedPilotPlacementCandidates": [
+        {
+          "questionId": "cds-2025-ii-gk-104",
+          "viewId": "cds-gk",
+          "role": "primary",
+          "pdfLeafId": "pdf-gs:environment/topics/14/scope",
+          "legacyProposedLeafId": "subtopic:geography:physical-geography:natural-hazard-classification:hazards-by-physical-process",
+          "status": "semantic-fit-confirmed"
+        },
+        {
+          "questionId": "cds-2025-ii-gk-104",
+          "viewId": "cse-gs",
+          "role": "primary",
+          "pdfLeafId": "pdf-gs:environment/topics/14/scope",
+          "legacyProposedLeafId": "subtopic:geography:physical-geography:natural-hazard-classification:hazards-by-physical-process",
+          "status": "semantic-fit-confirmed"
+        },
+        {
+          "questionId": "cds-2025-ii-gk-104",
+          "viewId": "nda-gs",
+          "role": "primary",
+          "pdfLeafId": "pdf-gs:environment/topics/14/scope",
+          "legacyProposedLeafId": "subtopic:geography:physical-geography:natural-hazard-classification:hazards-by-physical-process",
+          "status": "semantic-fit-confirmed"
+        }
+      ],
+      "rows": [
+        {
+          "questionId": "cds-2025-ii-gk-104",
+          "sourceRole": "pilot-trigger",
+          "reviewedTextSha256": "3d7e5aba5f3956f07a537c6aff85b4c9e46c601711a81d0c25db53e6bfbbcac0",
+          "sourcePacket": "cds-2025-ii-gk-packet-05.json",
+          "sourcePacketSha256": "97cf10e1743d03eae0908843648f7d342afe6570df4ced60dac3c59e1e664b57",
+          "sourcePdfPage": 37,
+          "outcome": "fits-proposed-leaf",
+          "confidence": "high",
+          "rationale": "The item compares natural hazards by what physically constitutes each event. Hail and frost are atmospheric phenomena and drought involves a sustained precipitation deficit, while the avalanche is a gravitational downslope movement of snow and ice. The cross-process distinction solves the question even though weather can trigger an avalanche.",
+          "references": [
+            {
+              "title": "UNDRR Hail hazard profile",
+              "url": "https://www.undrr.org/understanding-disaster-risk/terminology/hips/mh0404",
+              "supports": "Hail is atmospheric precipitation."
+            },
+            {
+              "title": "UNDRR Avalanche hazard profile",
+              "url": "https://www.undrr.org/understanding-disaster-risk/terminology/hips/mh0801",
+              "supports": "Avalanches are movements of snow and ice downslope. The profile describes weather as a possible trigger."
+            }
+          ]
+        },
+        {
+          "questionId": "capf-2020-i-40",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "c3af361b5f3047fd6d4bee4a549c1efb495bbcb1f2e4d31fc0a4a551472eb793",
+          "catalogueSourceTextHash": "cba5bd0d9814ebbd329920b2f6cd0d02baacaf6be2de2cfb7a0e48f4555c6f87",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Identifies which country provided the name of Cyclone Amphan. The naming and dated event are the tested facts, regardless of the cyclone's physical mechanism."
+        },
+        {
+          "questionId": "capf-2021-i-111",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "dd9ea778df8cf323e1a767132487119ffe5624252b6d2e6fa4abee4848b6c9cf",
+          "catalogueSourceTextHash": "45271d7d01aa1274036cc90e0968b5efa26ae9148944de93e51cb3d663dfd0fa",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Identifies the country containing Mount Merapi. The eruption date locates the reference and knowledge of volcanic or atmospheric process types is unnecessary."
+        },
+        {
+          "questionId": "capf-2021-i-116",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "4831010b0f3b310427332d14d88cced6724bd74d62e34c7e50ff14a4f03d5803",
+          "catalogueSourceTextHash": "7af5d45db3261f55bc688fdf4e8103073f0720e9203c8648c9a631c7f0b7efc3",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Identifies the country that supplied the name Tauktae. The naming fact does not require comparing hazard processes."
+        },
+        {
+          "questionId": "capf-2022-i-119",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "9c7835bc1899823232930d9a258dfc84f61084d2aa33c17b2411139420e9c512",
+          "catalogueSourceTextHash": "719c7d5e061216fadded65100339063f30d58515399fa54be832b89bcab3c73f",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Identifies environments associated with solifluction. Location and conditions for one type of soil movement are covered by that specific geomorphic process."
+        },
+        {
+          "questionId": "capf-2024-i-37",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "576be05b713561b3c42dfc5dd8d7b26be98353adf9c8369089bd697d01106a1c",
+          "catalogueSourceTextHash": "7dd521390dd35d3d4f04a91d7b2e3395a5273847ba2f51cf83896b4e0b22b953",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Evaluates hailstone clouds, structure and formation conditions. It stays within one precipitation mechanism and never asks the learner to compare separate natural hazard classes."
+        },
+        {
+          "questionId": "capf-2025-i-73",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "6144f0abde2bb6b7733b722898b4c74958d38188aee371db3b38e9651b15cd71",
+          "catalogueSourceTextHash": "4f1490b3bb9677a6d01a8c68cded709a3c5ea8b7b40400db632a103d16800aa7",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Classifies types of mass movements by speed. All four options involve a single existing family of slope processes, so the Mass movements leaf provides the specific boundary."
+        },
+        {
+          "questionId": "cds-2014-2-30",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "48fbf974fde7108e82edaeb643f69ab0641b2d9f7d6f491b3ecf369656fe7af4",
+          "catalogueSourceTextHash": "ede278eed682be7494882642d41b22eb649d468e7872928bae3e8edd8727daf7",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Identifies why flooding becomes damaging in one river valley from vulnerability and catchment conditions. Rain, landslides and exposure are possible influences on one hazard, not separate hazard classes being identified."
+        },
+        {
+          "questionId": "cds-2017-1-39",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "3143a1969e12776820d4be6ebd937e4d2351a2a59789e94ccf8392107b793469",
+          "catalogueSourceTextHash": "9ce379641d3ab220728869d460ed83d733c61fc6446d60caa6f1aed27ebbc5af",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Evaluates the definition, environment, intensity and timing of cloudbursts. It tests one precipitation hazard and does not require cross-process classification."
+        },
+        {
+          "questionId": "cds-2017-2-98",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "8f3d8dc3a01d0e2ba54557082e9493129866e21afc3e51b0957d42f3f0b88eba",
+          "catalogueSourceTextHash": "aae14c9db78f4a799466268d1be6b2a809e88a21ff31269b498b59abbfbe1760",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Tests effects of latitude on climate and daylight, along with the location of Indira Point. The three claims do not ask about classification of natural hazards."
+        },
+        {
+          "questionId": "cse-2025-gs-i-85",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "d483f2a9bbf9c263f71b4d9993ccf1e68bdbc1e6e31676edc5f932274af25b05",
+          "catalogueSourceTextHash": "d90cbf78c6fb10d5e8d034546c00f9b51ca223d5ecb86b88116e625888b3c7f5",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Recognises the chemical agents used in cloud seeding. The question concerns an artificial intervention within one atmospheric process, independent of natural hazard class membership."
+        },
+        {
+          "questionId": "nda-2014-ii-113",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "a39c83ce1a3b43ea41c227859f439c561cc05f9f3a5acd9bc481793806d9c4d5",
+          "catalogueSourceTextHash": "a2992d3288328891ff5b98fa6d16fa067c8ed864a005484f16ee1fae3540d6f8",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Recognises the sequence linking air movement to a heavy downpour. All options are mechanisms proposed for precipitation and do not compare hazard classes."
+        },
+        {
+          "questionId": "nda-2017-ii-149",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "e6fd86e7b5c407789e25eeda006fd68b7ab83f4bc9ff66d6be88d70b11eb686b",
+          "catalogueSourceTextHash": "d37afb5111cdfd2fb92a745bca7c74f8c18b91bfdcf9f0698fdf5819093520f4",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Identifies a stage of tropical cyclone development from atmospheric and ocean conditions. These conditions define one hazard's development sequence."
+        },
+        {
+          "questionId": "nda-2018-ii-100",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "6ba2ea859f8930c974061f741470e78380aba723dc6f124e8a3712b1b0fd4245",
+          "catalogueSourceTextHash": "9eb0f61ad9353e53464fed16d13770251da6781e5d7c27f8c2d1b3324c14e1da",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Matches sustained precipitation to a cloud type. It is a specific cloud and precipitation question with no comparison of natural disaster processes."
+        },
+        {
+          "questionId": "nda-2019-i-71",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "e561d5d01a92bf7db426b9c1dc8be139a1eb663807aae868903e5c7638709b6c",
+          "catalogueSourceTextHash": "09a0a73279447e0cfe2308d6cc590c6d398692a1c9d87d682b3f519767794cbf",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Identifies the rainfall mechanism associated with rainfall inversion. The alternatives are all within precipitation and involve no classification of a distinct natural hazard."
+        },
+        {
+          "questionId": "nda-2020-i-ii-105",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "06faaefdc96ca4027087843e76bf26e7de9515e51a9c1fb796651ab8f8a911f1",
+          "catalogueSourceTextHash": "19f0ec636d87009b46049fec9c23eab6067269d1d0c92eab56575fbe4d8aee95",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Identifies the irrigation coverage criterion for excluding an area from a drought-prone designation. The question uses a single hazard's risk criteria rather than comparing physical disaster processes."
+        },
+        {
+          "questionId": "nda-2022-i-107",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "c743bc75f41341bb4be47f5964b924526496dbc17351b6c9c4a29a178f3f2373",
+          "catalogueSourceTextHash": "78655f407e55995bfb798f543c43e037200bbf3680068062d35914691eba4aaa",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Identifies features of a cloudburst, with downstream flooding and landslides as effects. The question still requires confirming the characteristics and consequences of a single intense rainfall event."
+        },
+        {
+          "questionId": "nda-2022-i-118",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "a4042c597c7a503db4b5660ed92ceddc9ee76781aace81b66c0f06d186561096",
+          "catalogueSourceTextHash": "6f482a02c94d617cc9d827afea3a207f70d89c1718c0ace761bd6ae80c96cc31",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Identifies mass wasting when a rain-loosened boulder moves downslope. Erosion and weathering are rival descriptions of one geomorphic occurrence, and the weather is a trigger rather than a second hazard under classification."
+        },
+        {
+          "questionId": "nda-2022-i-119",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "375aed502671e830f946241725ab48e3f902e6e233f2c056edef0375e9ed949e",
+          "catalogueSourceTextHash": "0d19d46d4e9a53dff9b4c2cdc31d20f730cfbd7a2a727d273ab63067d9385a15",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Checks conditions and triggers of landslides. Clay-rich terrain and earthquakes are considered as influences on one gravity-driven slope hazard."
+        },
+        {
+          "questionId": "nda-2022-i-120",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "00f0abaf57e05635679507f816572535d1527d588a1634c4d2888d31d61b67cb",
+          "catalogueSourceTextHash": "dd398f3982748f3b3b14cb84e09d456ab9c509ba4c530baf62cc106895789e79",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Identifies an avalanche from down-slope movement of snow and ice. Avalanche and the other choices are rival interpretations within mass movements, independent of any comparison with atmospheric hazards."
+        },
+        {
+          "questionId": "nda-2022-i-129",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "36fdd8740fb02e7d3a4927b67ced9e11168ec39fa1e3d2d0d6ff2717153048c3",
+          "catalogueSourceTextHash": "2fc3c6466200c160383c1841c27ae79876085fb57eb68f7f4319effbbfe2263b",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Identifies a group of named tropical cyclones. Recognition of their proper names solves the item, without distinguishing their mechanism from that of a different hazard."
+        },
+        {
+          "questionId": "nda-2022-i-131",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "6f61ab8ff50237ff9d4f45549bbd2fd8f9ec56e0885a457d995a458575fd15c6",
+          "catalogueSourceTextHash": "de30ec49df82c7d63e517b88b2a04af89f10ab092218e6843fbecb340d75f9a9",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Identifies why three forest regions were in the news. This is dated event recognition, with other forest problems as possible answers rather than hazard mechanisms to compare."
+        },
+        {
+          "questionId": "nda-2022-i-133",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "86761238ea3faf45abf552f017546435715fa14be22583590adc45dd414c44c9",
+          "catalogueSourceTextHash": "03c335c2f374de5a3b9ebcc816f762d4a959762b5d532da8f320909c367615db",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Groups snow, sleet and hail under precipitation. The question classifies forms within the single hydrometeorological process and the alternatives are stages of the water cycle rather than different hazards."
+        },
+        {
+          "questionId": "nda-2022-i-37",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "3723edf8061896f9c9eb64fa830a5132ae9c366bb9be6c8647cf2496f06d77a5",
+          "reviewedSharedContextSha256": "52d92d1b12d754e8da3a23e49578e9fd3cf9f61b69bd224bd4910530e3a1830d",
+          "catalogueSourceTextHash": "564ae3a44a6608409523391dab91e82b8cb7001d9b0547d42916bbf656db8db7",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Uses the supplied English directions to select an antonym for deluge. The severe-weather words are vocabulary choices, and their disaster mechanisms are not needed."
+        },
+        {
+          "questionId": "nda-2025-i-92",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "4af8ad70be021ad41dd687891e0310aa770ec27247aaa6d319b10ae38ee39a32",
+          "catalogueSourceTextHash": "5fbc1ed38a21d1379323f1765db5645f6861686e89b2cfad5890bb16b15c8a00",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Checks sleet composition and the thermal layers associated with its formation. This is one precipitation type without a cross-hazard distinction."
+        },
+        {
+          "questionId": "nda-2026-ii-117",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "34b9f6c250f11345295eb4d45fb9772466f55c1cbf7459fa020c79ec363704c7",
+          "catalogueSourceTextHash": "69f469242cc13d881f20c10bc94023794c1d8279e9a283f1d5d1f13e841661dd",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Identifies meteorological drought from a sustained rainfall deficit. The alternatives are subtypes of drought, so the specific drought boundary covers the whole question."
+        }
+      ]
+    }
+  ]
+}
