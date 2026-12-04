@@ -27,6 +27,8 @@ for(const {paperId,source,evidence,questions} of releases) {
     await expect(print.getByRole('button',{name:'Print / Save as PDF'})).toBeEnabled({timeout:40_000});
     const printed=print.locator('.print-question');
     await expect(printed).toHaveCount(120);
+    const tableQuestion=questions.find(q=>q.promptLines.some(line=>line.startsWith('|')));
+    if(tableQuestion) await expect(printed.nth(tableQuestion.questionNumber-1).locator('.question-data-table')).toBeVisible();
     for(const number of evidence.droppedQuestions) await expect(printed.nth(number-1)).toContainText('Dropped by UPSC');
     const figureQuestions=questions.filter(q=>q.figureKey);
     for(const q of figureQuestions) await expect(printed.nth(q.questionNumber-1).getByRole('img')).toBeVisible();
@@ -60,6 +62,12 @@ for(const {paperId,source,evidence,questions} of releases) {
       await navigate(peer.questionNumber);
       await page.setViewportSize({width:390,height:844});
       await expect(page.locator('.practice-question')).toContainText(/following|next|questions/i);
+    }
+    if(tableQuestion){
+      await page.setViewportSize({width:1600,height:1000});
+      await navigate(tableQuestion.questionNumber);
+      await page.setViewportSize({width:390,height:844});
+      await expect(page.locator('.practice-question .question-data-table')).toBeVisible();
     }
     await page.setViewportSize({width:1600,height:1000});
     await page.getByRole('button',{name:'Finish',exact:true}).click();

@@ -31,6 +31,7 @@ import cse2026Gs from '../content/cse-2026-gs-i-official-paper.json' with {type:
 import nda2022IIMathematics from '../content/nda-2022-ii-mathematics-official-paper.json' with {type:'json'};
 import nda2022IMathematics from '../content/nda-2022-i-mathematics-official-paper.json' with {type:'json'};
 import nda2021IIMathematics from '../content/nda-2021-ii-mathematics-official-paper.json' with {type:'json'};
+import nda2021IMathematics from '../content/nda-2021-i-mathematics-official-paper.json' with {type:'json'};
 import nda2023IMathematics from '../content/nda-2023-i-mathematics-official-paper.json' with {type:'json'};
 import nda2024IMathematics from '../content/nda-2024-i-mathematics-official-paper.json' with {type:'json'};
 import { reviewedCapfReleases } from './reviewed-capf-papers.ts';
@@ -107,6 +108,7 @@ const reviewedNdaMathematicsPapers = new Map<string, ReviewedNdaMathematicsRelea
   ['NDA:II:Mathematics:2022', nda2022IIMathematics],
   ['NDA:I:Mathematics:2022', nda2022IMathematics],
   ['NDA:II:Mathematics:2021', nda2021IIMathematics],
+  ['NDA:I:Mathematics:2021', nda2021IMathematics],
   ['NDA:I:Mathematics:2023', nda2023IMathematics],
   ['NDA:I:Mathematics:2024', nda2024IMathematics],
 ]);
