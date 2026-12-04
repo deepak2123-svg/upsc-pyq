@@ -87,7 +87,7 @@ test('shared GS restores reviewed CAPF sources to their exact PDF leaves in ever
       && !node.legacyOnly && subj(exam).includes(node.subjectId));
     const eligible = new Set(sharedLeaves.flatMap(node => node.questionIdsByExam.CAPF));
     assert.ok(eligible.size > 0, exam);
-    assert.ok(!eligible.has('capf-2024-i-10'), 'archive-only physics requires its own thematic approval');
+    assert.equal(eligible.has('capf-2024-i-10'), exam !== 'NDA', 'induction is approved for CDS and CSE GS, and NDA Science');
     const leaf = sharedLeaves.find(node => node.id === leafId);
     assert.ok(leaf?.questionIdsByExam.CAPF.includes(id));
     const result = await request(url, { ...recipe(exam, [leaf], 'CAPF'), yearsByExam: { CAPF: [2024] } });
@@ -150,6 +150,40 @@ test('reviewed probability and comprehension transfer with original source ident
   for (const id of questionIds) {
     assert.equal(result.feedback[id].disposition, 'scored');
     assert.equal(result.feedback[id].correctAnswer, answers[id]);
+  }
+});
+
+test('Science placement corrections launch exact original source and score all options', async () => {
+  const examples = [
+    ['capf-2024-i-10', 'CAPF', 2024, 10, 'subtopic:science:physics:magnetism-and-induction:electromagnetic-induction', 'D'],
+    ['nda-2019-ii-54', 'NDA', 2019, 54, 'subtopic:science:physics:current-electricity:ohm-s-law-and-resistivity', 'D'],
+    ['nda-2015-ii-103', 'NDA', 2015, 103, 'subtopic:science:biology:circulation-and-excretion:blood-heart-and-vessels', 'C'],
+    ['nda-2018-ii-105', 'NDA', 2018, 105, 'subtopic:science:chemistry:everyday-and-industrial-chemistry:fertilisers', 'B'],
+  ];
+  const data = inventory.get('NDA');
+  for (const [id, exam, year, questionNumber, leafId] of examples) {
+    const leaf = data.nodes.find(node => node.id === leafId);
+    assert.ok(leaf.questionIdsByExam[exam].includes(id));
+    const response = await request(url, { ...recipe('NDA', [leaf], exam), yearsByExam: { [exam]: [year] } });
+    assert.equal(response.status, 201);
+    const snapshot = await response.json();
+    assert.deepEqual(snapshot.questions.map(question => question.id).sort(),
+      leaf.questionIdsByExam[exam].filter(id => data.questionYearsById[id] === year).sort());
+    const question = snapshot.questions.find(question => question.id === id);
+    assert.deepEqual([question.exam, question.year, question.questionNumber, question.subtopic], [exam, year, questionNumber, leaf.label]);
+    assert.ok(!('answer' in question) && !('acceptedAnswers' in question));
+  }
+  for (const option of ['A', 'B', 'C', 'D']) {
+    const response = await request('/api/practice/grade', {
+      questionIds: examples.map(([id]) => id),
+      answers: Object.fromEntries(examples.map(([id]) => [id, option])),
+    });
+    assert.equal(response.status, 200);
+    const { feedback } = await response.json();
+    for (const [id, , , , , answer] of examples) {
+      assert.equal(feedback[id].correctAnswer, answer);
+      assert.equal(feedback[id].correct, option === answer);
+    }
   }
 });
 

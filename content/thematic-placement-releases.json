@@ -6624,6 +6624,237 @@
           "tag": "Static"
         }
       ]
+    },
+    {
+      "revision": "reviewed-science-library-corrections-v1",
+      "placements": [
+        {
+          "questionId": "capf-2024-i-10",
+          "target": "CDS",
+          "viewId": "cds-gk",
+          "expectedSourceTextHash": "65d684f0e417199b4d1d3149361b1f21eb7a75fd4b7b622e30b3a52655ff5189",
+          "expectedOptionsHash": "be63e9eb8af2471d11da80fa33e6fc686a3bf60d5fcafdd6b17a34f4a289cda0",
+          "expectedAnswerHash": "c0d0faedd6703d39dff44e6ffbac65557276f70323f093bad30d813b38657407",
+          "primaryLeafId": "pdf-gs:science/topics/01/subtopic:science:physics:light-and-electricity:magnetism",
+          "additionalLeafIds": [],
+          "previousLeafIds": [],
+          "legacy": {
+            "primaryLeafId": "subtopic:science:physics:light-and-electricity:magnetism",
+            "additionalLeafIds": [],
+            "previousLeafIds": []
+          }
+        },
+        {
+          "questionId": "capf-2024-i-10",
+          "target": "CSE",
+          "viewId": "cse-gs",
+          "expectedSourceTextHash": "65d684f0e417199b4d1d3149361b1f21eb7a75fd4b7b622e30b3a52655ff5189",
+          "expectedOptionsHash": "be63e9eb8af2471d11da80fa33e6fc686a3bf60d5fcafdd6b17a34f4a289cda0",
+          "expectedAnswerHash": "c0d0faedd6703d39dff44e6ffbac65557276f70323f093bad30d813b38657407",
+          "primaryLeafId": "pdf-gs:science/topics/01/subtopic:science:physics:light-and-electricity:magnetism",
+          "additionalLeafIds": [],
+          "previousLeafIds": [],
+          "legacy": {
+            "primaryLeafId": "subtopic:science:physics:light-and-electricity:magnetism",
+            "additionalLeafIds": [],
+            "previousLeafIds": []
+          }
+        },
+        {
+          "questionId": "capf-2024-i-10",
+          "target": "NDA",
+          "viewId": "nda-science",
+          "expectedSourceTextHash": "65d684f0e417199b4d1d3149361b1f21eb7a75fd4b7b622e30b3a52655ff5189",
+          "expectedOptionsHash": "be63e9eb8af2471d11da80fa33e6fc686a3bf60d5fcafdd6b17a34f4a289cda0",
+          "expectedAnswerHash": "c0d0faedd6703d39dff44e6ffbac65557276f70323f093bad30d813b38657407",
+          "primaryLeafId": "subtopic:science:physics:magnetism-and-induction:electromagnetic-induction",
+          "additionalLeafIds": [],
+          "previousLeafIds": [],
+          "legacy": {
+            "primaryLeafId": "subtopic:science:physics:magnetism-and-induction:electromagnetic-induction",
+            "additionalLeafIds": [],
+            "previousLeafIds": []
+          }
+        },
+        {
+          "questionId": "nda-2015-ii-103",
+          "target": "CDS",
+          "viewId": "cds-gk",
+          "expectedSourceTextHash": "612f8998fbb1ddfe3508929b4c14f5928f66b825320a184c9000c36cfc56882b",
+          "expectedOptionsHash": "cba503bf85e83d210d58fe8f39fd9c7b7dc9714a8dc1718bfb05ad449b65c297",
+          "expectedAnswerHash": "2ad97e2df80496508ed3df0a1571e0b904b1d6377195bfb24f221a2e7359835e",
+          "primaryLeafId": "pdf-gs:science/topics/03/subtopic:science:biology:human-physiology:circulation",
+          "additionalLeafIds": [],
+          "previousLeafIds": [],
+          "legacy": {
+            "primaryLeafId": "subtopic:science:biology:human-physiology:circulation",
+            "additionalLeafIds": [],
+            "previousLeafIds": [
+              "subtopic:science:chemistry:materials-and-applications:fuels"
+            ]
+          }
+        },
+        {
+          "questionId": "nda-2015-ii-103",
+          "target": "CSE",
+          "viewId": "cse-gs",
+          "expectedSourceTextHash": "612f8998fbb1ddfe3508929b4c14f5928f66b825320a184c9000c36cfc56882b",
+          "expectedOptionsHash": "cba503bf85e83d210d58fe8f39fd9c7b7dc9714a8dc1718bfb05ad449b65c297",
+          "expectedAnswerHash": "2ad97e2df80496508ed3df0a1571e0b904b1d6377195bfb24f221a2e7359835e",
+          "primaryLeafId": "pdf-gs:science/topics/03/subtopic:science:biology:human-physiology:circulation",
+          "additionalLeafIds": [],
+          "previousLeafIds": [],
+          "legacy": {
+            "primaryLeafId": "subtopic:science:biology:human-physiology:circulation",
+            "additionalLeafIds": [],
+            "previousLeafIds": []
+          }
+        },
+        {
+          "questionId": "nda-2015-ii-103",
+          "target": "NDA",
+          "viewId": "nda-science",
+          "expectedSourceTextHash": "612f8998fbb1ddfe3508929b4c14f5928f66b825320a184c9000c36cfc56882b",
+          "expectedOptionsHash": "cba503bf85e83d210d58fe8f39fd9c7b7dc9714a8dc1718bfb05ad449b65c297",
+          "expectedAnswerHash": "2ad97e2df80496508ed3df0a1571e0b904b1d6377195bfb24f221a2e7359835e",
+          "primaryLeafId": "subtopic:science:biology:circulation-and-excretion:blood-heart-and-vessels",
+          "additionalLeafIds": [],
+          "previousLeafIds": [
+            "subtopic:science:chemistry:materials-and-applications:fuels"
+          ],
+          "legacy": {
+            "primaryLeafId": "subtopic:science:biology:circulation-and-excretion:blood-heart-and-vessels",
+            "additionalLeafIds": [],
+            "previousLeafIds": [
+              "subtopic:science:chemistry:materials-and-applications:fuels"
+            ]
+          }
+        },
+        {
+          "questionId": "nda-2018-ii-105",
+          "target": "CDS",
+          "viewId": "cds-gk",
+          "expectedSourceTextHash": "5d0b8645481fbc9c2c61bc79dee75c966af3771c934db7ed7f605af225a8572b",
+          "expectedOptionsHash": "c4aba16d39d9c9b80da445c92970069a8dd7dafd0c242968bb45542ebacb576d",
+          "expectedAnswerHash": "a1c69ab8192836489304dbe2e21027d59850019ee150fdefba58d5b9bb3a14a3",
+          "primaryLeafId": "pdf-gs:science/topics/02/subtopic:science:chemistry:materials-and-applications:fertiliser-chemistry",
+          "additionalLeafIds": [],
+          "previousLeafIds": [],
+          "legacy": {
+            "primaryLeafId": "subtopic:science:chemistry:materials-and-applications:fertiliser-chemistry",
+            "additionalLeafIds": [],
+            "previousLeafIds": [
+              "subtopic:history:modern-india-national-movement:early-nationalism:congress-foundation"
+            ]
+          }
+        },
+        {
+          "questionId": "nda-2018-ii-105",
+          "target": "CSE",
+          "viewId": "cse-gs",
+          "expectedSourceTextHash": "5d0b8645481fbc9c2c61bc79dee75c966af3771c934db7ed7f605af225a8572b",
+          "expectedOptionsHash": "c4aba16d39d9c9b80da445c92970069a8dd7dafd0c242968bb45542ebacb576d",
+          "expectedAnswerHash": "a1c69ab8192836489304dbe2e21027d59850019ee150fdefba58d5b9bb3a14a3",
+          "primaryLeafId": "pdf-gs:science/topics/02/subtopic:science:chemistry:materials-and-applications:fertiliser-chemistry",
+          "additionalLeafIds": [],
+          "previousLeafIds": [],
+          "legacy": {
+            "primaryLeafId": "subtopic:science:chemistry:materials-and-applications:fertiliser-chemistry",
+            "additionalLeafIds": [],
+            "previousLeafIds": [
+              "subtopic:history:modern-india-national-movement:early-nationalism:congress-foundation"
+            ]
+          }
+        },
+        {
+          "questionId": "nda-2018-ii-105",
+          "target": "NDA",
+          "viewId": "nda-gs",
+          "expectedSourceTextHash": "5d0b8645481fbc9c2c61bc79dee75c966af3771c934db7ed7f605af225a8572b",
+          "expectedOptionsHash": "c4aba16d39d9c9b80da445c92970069a8dd7dafd0c242968bb45542ebacb576d",
+          "expectedAnswerHash": "a1c69ab8192836489304dbe2e21027d59850019ee150fdefba58d5b9bb3a14a3",
+          "primaryLeafId": null,
+          "additionalLeafIds": [],
+          "previousLeafIds": [],
+          "legacy": {
+            "primaryLeafId": null,
+            "additionalLeafIds": [],
+            "previousLeafIds": [
+              "subtopic:history:modern-india-national-movement:early-nationalism:congress-foundation"
+            ]
+          }
+        },
+        {
+          "questionId": "nda-2018-ii-105",
+          "target": "NDA",
+          "viewId": "nda-science",
+          "expectedSourceTextHash": "5d0b8645481fbc9c2c61bc79dee75c966af3771c934db7ed7f605af225a8572b",
+          "expectedOptionsHash": "c4aba16d39d9c9b80da445c92970069a8dd7dafd0c242968bb45542ebacb576d",
+          "expectedAnswerHash": "a1c69ab8192836489304dbe2e21027d59850019ee150fdefba58d5b9bb3a14a3",
+          "primaryLeafId": "subtopic:science:chemistry:everyday-and-industrial-chemistry:fertilisers",
+          "additionalLeafIds": [],
+          "previousLeafIds": [],
+          "legacy": {
+            "primaryLeafId": "subtopic:science:chemistry:everyday-and-industrial-chemistry:fertilisers",
+            "additionalLeafIds": [],
+            "previousLeafIds": []
+          }
+        },
+        {
+          "questionId": "nda-2019-ii-54",
+          "target": "CDS",
+          "viewId": "cds-gk",
+          "expectedSourceTextHash": "cf681f212ab89bc879e7de81c526f6ae85afef430a5d55bd10b41d13154fa261",
+          "expectedOptionsHash": "f24de1e41128cdaddf30931fd5489f1584071f0bcb3f271d3e52faa49dbfe28c",
+          "expectedAnswerHash": "c0d0faedd6703d39dff44e6ffbac65557276f70323f093bad30d813b38657407",
+          "primaryLeafId": "pdf-gs:science/topics/01/subtopic:science:physics:light-and-electricity:current-electricity",
+          "additionalLeafIds": [],
+          "previousLeafIds": [],
+          "legacy": {
+            "primaryLeafId": "subtopic:science:physics:light-and-electricity:current-electricity",
+            "additionalLeafIds": [],
+            "previousLeafIds": [
+              "subtopic:science:physics:light-and-electricity:current-electricity"
+            ]
+          }
+        },
+        {
+          "questionId": "nda-2019-ii-54",
+          "target": "CSE",
+          "viewId": "cse-gs",
+          "expectedSourceTextHash": "cf681f212ab89bc879e7de81c526f6ae85afef430a5d55bd10b41d13154fa261",
+          "expectedOptionsHash": "f24de1e41128cdaddf30931fd5489f1584071f0bcb3f271d3e52faa49dbfe28c",
+          "expectedAnswerHash": "c0d0faedd6703d39dff44e6ffbac65557276f70323f093bad30d813b38657407",
+          "primaryLeafId": "pdf-gs:science/topics/01/subtopic:science:physics:light-and-electricity:current-electricity",
+          "additionalLeafIds": [],
+          "previousLeafIds": [],
+          "legacy": {
+            "primaryLeafId": "subtopic:science:physics:light-and-electricity:current-electricity",
+            "additionalLeafIds": [],
+            "previousLeafIds": []
+          }
+        },
+        {
+          "questionId": "nda-2019-ii-54",
+          "target": "NDA",
+          "viewId": "nda-science",
+          "expectedSourceTextHash": "cf681f212ab89bc879e7de81c526f6ae85afef430a5d55bd10b41d13154fa261",
+          "expectedOptionsHash": "f24de1e41128cdaddf30931fd5489f1584071f0bcb3f271d3e52faa49dbfe28c",
+          "expectedAnswerHash": "c0d0faedd6703d39dff44e6ffbac65557276f70323f093bad30d813b38657407",
+          "primaryLeafId": "subtopic:science:physics:current-electricity:ohm-s-law-and-resistivity",
+          "additionalLeafIds": [],
+          "previousLeafIds": [
+            "subtopic:science:physics:light-and-electricity:current-electricity"
+          ],
+          "legacy": {
+            "primaryLeafId": "subtopic:science:physics:current-electricity:ohm-s-law-and-resistivity",
+            "additionalLeafIds": [],
+            "previousLeafIds": [
+              "subtopic:science:physics:light-and-electricity:current-electricity"
+            ]
+          }
+        }
+      ]
     }
   ]
 }

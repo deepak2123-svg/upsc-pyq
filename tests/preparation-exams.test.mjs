@@ -68,7 +68,7 @@ test('NDA Science has detailed section-local chapters with immutable concept mem
   const chapters=nda.nodes.filter(n=>n.parentId===head.id).sort((a,b)=>a.order-b.order);
   assert.equal(chapters.length,count);
   assert.deepEqual(chapters.map(n=>n.order),Array.from({length:count},(_,i)=>i+1));
-  for(const chapter of chapters){const parts=nda.nodes.filter(n=>n.parentId===chapter.id).sort((a,b)=>a.order-b.order);assert.ok(parts.length);assert.deepEqual(parts.map(n=>n.order),Array.from({length:parts.length},(_,i)=>i+1));}
+  for(const chapter of chapters){const parts=nda.nodes.filter(n=>n.parentId===chapter.id&&!n.legacyOnly).sort((a,b)=>a.order-b.order);assert.ok(parts.length);assert.deepEqual(parts.map(n=>n.order),Array.from({length:parts.length},(_,i)=>i+1));}
  }
  const optics=nda.nodes.find(n=>n.id==='subtopic:science:physics:light-and-electricity:optics');
  const chapter=nda.nodes.find(n=>n.id===optics.parentId);
@@ -116,10 +116,11 @@ test('three target syllabuses expose the agreed paper structure and bounded empt
     const ids = new Set([...data.subjects, ...data.nodes].map(n => n.id));
     assert.equal(ids.size, data.subjects.length + data.nodes.length);
     assert.ok(data.nodes.every(n => ids.has(n.parentId)));
-    const all = new Set(data.nodes.filter(n => n.kind === 'subtopic').flatMap(n => sources.flatMap(e => n.questionIdsByExam[e])));
+    const activeLeaves = data.nodes.filter(n => n.kind === 'subtopic' && !n.legacyOnly);
+    const all = new Set(activeLeaves.flatMap(n => sources.flatMap(e => n.questionIdsByExam[e])));
     assert.equal(all.size, data.totalCount);
     for (const subject of data.subjects) {
-      const leaves = data.nodes.filter(n => n.kind === 'subtopic' && n.subjectId === subject.id);
+      const leaves = activeLeaves.filter(n => n.subjectId === subject.id);
       for (const exam of sources) assert.equal(subject.examCounts[exam], new Set(leaves.flatMap(n => n.questionIdsByExam[exam])).size);
     }
     const physicalLeaves = data.nodes.filter(n => n.subjectId === 'subject:geography' && n.kind === 'subtopic' && n.id.includes(':physical-geography:'));
@@ -144,7 +145,7 @@ test('CSE science admits only reviewed cross-source questions and NDA retains it
   const cse = await inventory('CSE'), nda = await inventory('NDA');
   const cseIds = new Set(cse.nodes.filter(n => n.kind === 'subtopic').flatMap(n => sources.flatMap(e => n.questionIdsByExam[e])));
   assert.ok(!cseIds.has('nda-2026-i-51'));
-  const crossSourceScience = cse.nodes.filter(n => n.subjectId === 'subject:science' && n.kind === 'subtopic')
+  const crossSourceScience = cse.nodes.filter(n => n.subjectId === 'subject:science' && n.kind === 'subtopic' && !n.legacyOnly)
     .flatMap(n => ['NDA', 'CDS', 'CAPF'].flatMap(exam => n.questionIdsByExam[exam]));
   const reviewed = thematicLedger.releases.flatMap(release => release.placements)
     .filter(row => row.viewId === 'cse-gs' && !row.questionId.startsWith('cse-'))

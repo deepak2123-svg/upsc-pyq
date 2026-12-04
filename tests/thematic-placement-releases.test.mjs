@@ -173,3 +173,55 @@ test('the reviewed library corrections add exactly six memberships and keep sour
     else process.env.UPSC_PDF_GS_PREVIEW = previous;
   }
 });
+
+test('the Science corrections affect only four verified questions in the intended views', () => {
+  const revision = 'reviewed-science-library-corrections-v1';
+  const release = buildReviewedLibraryCorrections('science');
+  assert.deepEqual(released.releases.find(row => row.revision === revision), release);
+  const paper = [
+    ['capf-2024-i-10', 'CAPF', 'Electromagnetic induction', 'Magnetism'],
+    ['nda-2019-ii-54', 'NDA', 'Ohm’s law and resistivity', 'Current electricity'],
+    ['nda-2015-ii-103', 'NDA', 'Blood, heart and vessels', 'Circulation'],
+    ['nda-2018-ii-105', 'NDA', 'Fertilisers', 'Fertiliser chemistry'],
+  ];
+  const prior = released.releases.filter(row => row.revision !== revision);
+  const catalogue = new Map(historicalPyqQuestions.map(question => [question.id, question]));
+  const beforePreview = process.env.UPSC_PDF_GS_PREVIEW;
+  try {
+    for (const preview of ['0', '1']) {
+      process.env.UPSC_PDF_GS_PREVIEW = preview;
+      const pdf = preview === '1' ? 'prelims-pdf-v1' : undefined;
+      for (const [target, viewId] of [['NDA', 'nda-science'], ['CDS', 'cds-gk'], ['CSE', 'cse-gs']]) {
+        const inventory = getPreparationInventory(target);
+        const baseline = applyThematicPlacementReleases(beforeThematicPlacementReleases(inventory), catalogue, pdf, prior);
+        const memberships = data => new Map(data.nodes.filter(node => node.questionIdsByExam && !node.legacyOnly)
+          .flatMap(node => Object.entries(node.questionIdsByExam).flatMap(([exam, ids]) => ids.map(id =>
+            [JSON.stringify([exam, id, node.id]), id]))));
+        const old = memberships(baseline);
+        const current = memberships(inventory);
+        const expectedAdds = new Set();
+        const expectedRemovals = new Set();
+        for (const row of release.placements.filter(row => row.target === target)) {
+          const place = pdf ? row : row.legacy;
+          const question = catalogue.get(row.questionId);
+          const key = leafId => JSON.stringify([question.exam, question.id, leafId]);
+          if (place.primaryLeafId && !place.previousLeafIds.includes(place.primaryLeafId)) expectedAdds.add(key(place.primaryLeafId));
+          place.previousLeafIds.filter(leaf => leaf !== place.primaryLeafId).forEach(leaf => expectedRemovals.add(key(leaf)));
+        }
+        assert.deepEqual(new Set([...current.keys()].filter(key => !old.has(key))), expectedAdds);
+        assert.deepEqual(new Set([...old.keys()].filter(key => !current.has(key))), expectedRemovals);
+        const resolve = preparationPathResolver(inventory);
+        for (const [id, source, ndaLabel, sharedLabel] of paper) {
+          const question = catalogue.get(id);
+          assert.equal(question.exam, source);
+          const row = release.placements.find(candidate => candidate.viewId === viewId && candidate.questionId === id);
+          const leaf = (pdf ? row : row.legacy).primaryLeafId;
+          assert.equal(resolve(question, { viewId, scopeIds: [leaf] }).subtopic, target === 'NDA' ? ndaLabel : sharedLabel);
+        }
+      }
+    }
+  } finally {
+    if (beforePreview === undefined) delete process.env.UPSC_PDF_GS_PREVIEW;
+    else process.env.UPSC_PDF_GS_PREVIEW = beforePreview;
+  }
+});
