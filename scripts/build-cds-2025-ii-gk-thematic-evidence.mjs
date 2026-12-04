@@ -200,14 +200,79 @@ function validatedTimeliness(paperId, questions, { first, second, adjudication }
     }
     return [number, {
       classificationTag, ...(eventDate ? { eventDate } : {}), ...(eventPeriod ? { eventPeriod } : {}),
-      ...(eventSources ? { eventSources } : {}),
+      ...(eventSources ? { eventSources: eventSources.map(url => ({ url })) } : {}),
       timelinessReviews: [left, right].map((review, index) => ({ reviewerId: ledgers[index].reviewerId, ...review.get(number) })),
       ...(deciding.has(number) ? { timelinessAdjudication: { reviewerId: adjudication.reviewerId, ...decision } } : {}),
     }];
   }));
 }
 
-export function buildCds2025IiGkThematicEvidence({ source, archivedBytes, first, second, adjudications, boundaryResolutions = [], reopened = [], reopenResolutions, timeliness, leaves }) {
+function staticPlacementCorrections(ledger, source, questions, timing, leaves) {
+  const corrections = new Map();
+  if (!ledger) return corrections;
+  const { paperId, sourcePdfSha256, classificationTag, reviewedOn, reviewers, adjudicatorId, rows } = ledger;
+  assert.equal(paperId, source.paperId);
+  assert.equal(sourcePdfSha256, source.sourceIdentity.questionPaperSha256);
+  assert.equal(classificationTag, 'Static');
+  assert.match(reviewedOn, /^\d{4}-\d{2}-\d{2}$/);
+  assert.equal(reviewers.length, 2);
+  const identities = [adjudicatorId, ...reviewers.map(review => review.reviewerId)];
+  assert.ok(identities.every(id => id?.trim()) && new Set(identities.map(id => id.trim().toLowerCase())).size === 3,
+    'Static corrections require two distinct reviewers and a separate adjudicator');
+  assert.ok(reviewers.every(review => review.method?.trim()));
+  const views = ['nda-gs', 'cds-gk', 'cse-gs'];
+  const available = new Set(leaves.map(({ viewId, leafId }) => tuple(viewId, leafId)));
+  function byView(groups) {
+    const mapped = new Map(groups.flatMap(group => group.viewIds.map(viewId => [viewId, group])));
+    assert.equal(mapped.size, groups.flatMap(group => group.viewIds).length, 'Repeated Static correction view');
+    assert.deepEqual([...mapped.keys()].sort(), [...views].sort(), 'Missing Static correction view');
+    for (const group of groups) {
+      assert.ok(group.rationale?.trim());
+      const { placements } = group;
+      assert.ok(placements.length <= 2 && placements.every(({ pdfLeafId, legacyLeafId, role }) =>
+        pdfLeafId.startsWith('pdf-gs:') && legacyLeafId.startsWith('subtopic:') && ['primary', 'additional'].includes(role)));
+      assert.equal(placements.filter(item => item.role === 'primary').length, Number(placements.length > 0));
+      assert.equal(new Set(placements.map(item => item.pdfLeafId)).size, placements.length);
+      assert.equal(new Set(placements.map(item => item.legacyLeafId)).size, placements.length);
+    }
+    return mapped;
+  }
+  for (const row of rows) {
+    const { number, expectedSourceTextHash, expectedOptionsHash, expectedAnswerHash, reviewProposals, adjudication } = row;
+    const question = questions[number - 1];
+    assert.ok(question && !corrections.has(number), 'Unknown or repeated Static correction: ' + number);
+    assert.deepEqual([expectedSourceTextHash, expectedOptionsHash, expectedAnswerHash],
+      [question.sourceTextHash, question.optionsHash, question.answerHash], 'Static correction source evidence changed: ' + number);
+    assert.equal(timing?.get(number)?.classificationTag, classificationTag, 'Static correction requires an agreed Static tag: ' + number);
+    assert.equal(reviewProposals.length, reviewers.length);
+    const proposals = reviewProposals.map(byView);
+    const final = byView(adjudication);
+    corrections.set(number, new Map(views.map(viewId => {
+      const deciding = final.get(viewId);
+      assert.ok(deciding.competingRationale?.trim() && deciding.priorPdfLeafIds.length > 0);
+      assert.ok(deciding.placements.every(({ pdfLeafId }) => !pdfLeafId.startsWith('pdf-gs:current-events/') && available.has(tuple(viewId, pdfLeafId))),
+        'Static correction requires a visible non-Current Events leaf: ' + number + ' in ' + viewId);
+      const reviewFor = (proposal, { reviewerId, method }) => {
+        const placements = proposal.placements.map(({ pdfLeafId, role }) => ({ leafId: pdfLeafId, role }));
+        const ready = placements.every(({ leafId }) => available.has(tuple(viewId, leafId)));
+        return { reviewerId, method, rationale: proposal.rationale, confidence: 'high',
+          decision: !ready ? 'gap' : placements.length ? 'approved' : 'no-fit', placements: ready ? placements : [] };
+      };
+      const reviews = proposals.map((proposal, index) => ({ ...reviewers[index], ...proposal.get(viewId) }));
+      return [viewId, {
+        reviews: reviews.map(review => reviewFor(review, review)),
+        adjudication: { ...reviewFor(deciding, { reviewerId: adjudicatorId, method: 'Reviewed both placement proposals and their strongest competing leaves.' }),
+          competingRationale: deciding.competingRationale },
+        staticPlacementCorrection: { reviewedOn, reviewProposals: reviews, legacyPlacements: deciding.placements.map(({ legacyLeafId, role }) => ({ leafId: legacyLeafId, role })),
+          ...(row.sources ? { sources: row.sources } : {}) },
+        priorPdfLeafIds: deciding.priorPdfLeafIds,
+      }];
+    })));
+  }
+  return corrections;
+}
+
+export function buildCds2025IiGkThematicEvidence({ source, archivedBytes, first, second, adjudications, boundaryResolutions = [], reopened = [], reopenResolutions, timeliness, staticPlacements, leaves }) {
   const numbers = Array.from({ length: source.sourceIdentity.expectedSlots }, (_, index) => index + 1);
   const { questions: questionsBySource } = buildCds2025IiGkSourceRoster({ archivedBytes, evidence: source });
   const sourcePdfSha256 = source.sourceIdentity.questionPaperSha256;
@@ -243,6 +308,7 @@ export function buildCds2025IiGkThematicEvidence({ source, archivedBytes, first,
 
   const paperId = source.paperId;
   const timing = timeliness && validatedTimeliness(paperId, questionsBySource, timeliness);
+  const staticCorrections = staticPlacementCorrections(staticPlacements, source, questionsBySource, timing, leaves);
   const { exam, year, bookletSeries, questionPaperUrl } = source.sourceIdentity;
   const { url: answerKeyUrl, sha256: answerKeySha256 } = source.answerKey;
   const reviewerRows = [first, second].map(reviewer => {
@@ -266,6 +332,8 @@ export function buildCds2025IiGkThematicEvidence({ source, archivedBytes, first,
     questions: questionsBySource.map(question => {
       const resolution = reviewedReopenings.get(question.questionNumber);
       const tag = timing?.get(question.questionNumber);
+      const eventSources = [...new Map([...(tag?.eventSources ?? []), ...(resolution?.eventSources ?? [])]
+        .map(reference => [reference.url, reference])).values()];
       if (resolution && tag) {
         assert.equal(tag.classificationTag, resolution.classificationTag);
         assert.equal(tag.eventDate, resolution.eventDate);
@@ -279,9 +347,10 @@ export function buildCds2025IiGkThematicEvidence({ source, archivedBytes, first,
         expectedAnswerHash: question.answerHash,
         ...(resolution ? {
           classificationTag: resolution.classificationTag,
-          ...(resolution.eventDate ? { eventDate: resolution.eventDate, eventSources: resolution.eventSources } : {}),
+          ...(resolution.eventDate ? { eventDate: resolution.eventDate } : {}),
         } : {}),
         ...tag,
+        ...(eventSources.length ? { eventSources } : {}),
         decisions: THEMATIC_TARGETS.map(viewId => {
           const reviews = reviewerRows.map(({ reviewerId, rows }) => {
             const decision = rows.get(question.questionNumber)[viewId];
@@ -290,6 +359,14 @@ export function buildCds2025IiGkThematicEvidence({ source, archivedBytes, first,
           const key = tuple(question.questionNumber, viewId);
           const adjudication = decisions.get(key);
           const historicalDecision = { reviews, ...(adjudication ? { adjudication } : {}) };
+          const correction = staticCorrections.get(question.questionNumber)?.get(viewId);
+          if (correction) {
+            const { priorPdfLeafIds, staticPlacementCorrection, ...final } = correction;
+            const prior = (adjudication ?? reviews[0]).placements.map(({ leafId }) => leafId);
+            assert.deepEqual(prior, priorPdfLeafIds, 'Previous Static placement changed: ' + question.questionNumber + ' in ' + viewId);
+            assert.ok(!reopenedCases.has(key), 'Two corrections target the same placement');
+            return { viewId, ...final, staticPlacementCorrection: { ...staticPlacementCorrection, historicalDecision } };
+          }
           return applyReopenResolution(viewId, historicalDecision, reopenedCases.get(key), resolution);
         }),
       };
@@ -324,6 +401,7 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
       reopened: staged('reopened-placements').rows,
       reopenResolutions: staged('reopened-resolutions'),
       timeliness: { first: staged('timeliness-review-a'), second: staged('timeliness-review-b'), adjudication: staged('timeliness-adjudication') },
+      staticPlacements: staged('static-placement-adjudication'),
       boundaryResolutions: [
         ...(hasLeaf(q73.proposedLeaf.leafIds.pdf) ? shrinkflationBoundary(staged('taxonomy-boundaries-02'), q73) : []),
         ...(hasLeaf(q16.proposedLeaf.leafIds.pdf) ? institutesBoundary(JSON.parse(q16First), q16, q16First) : []),

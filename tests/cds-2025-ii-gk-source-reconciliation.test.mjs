@@ -128,7 +128,7 @@ test('the two reopened decisions use the correct leaves in both layouts and pres
     assert.equal(result.status, 0, result.stderr + result.stdout);
     const report = JSON.parse(result.stdout);
     assert.deepEqual(report.counts, {
-      papers: 1, expectedSlots: 120, eligibleSlots: 120, withdrawnSlots: 0, destinationDecisions: 1080, approvedMemberships: 374,
+      papers: 1, expectedSlots: 120, eligibleSlots: 120, withdrawnSlots: 0, destinationDecisions: 1080, approvedMemberships: 373,
     });
     assert.deepEqual(report.errors, []);
     const { questions } = JSON.parse(readFileSync(outputPath, 'utf8'));

@@ -46,7 +46,7 @@ Empty concepts remain visible with disabled test actions. Existing unreviewed le
 - **11. Participation in Nationalism:** Workers and trade unions; Peasants; Women; Dalit movements; Socialist and communist currents.
 - **12. Independence and Integration:** Partition; Transfer of power; Princely state integration; Constituent Assembly context; Reorganisation background; Bhoodan and land reform movements.
 - **13. Chronology of Indian social movements:** Comparative chronology.
-- **14. Post-Independence India:** Post-independence chronology.
+- **14. Post-Independence India:** Post-independence chronology; Post-independence diplomatic agreements; History of civilian honours.
 - **15. Nationalist and Reform Writings:** Works and attribution.
 ### Art & Culture
 
@@ -242,7 +242,7 @@ Empty concepts remain visible with disabled test actions. Existing unreviewed le
 - **1. Demography and Development:** Population measures; Age structure; Demographic dividend; Migration and development; Human development indicators.
 ### Poverty & Inclusion
 
-- **1. Poverty and Inequality:** Multidimensional poverty; Social exclusion; Deprivation; Social protection; Inclusive development.
+- **1. Poverty and Inequality:** Multidimensional poverty; Social exclusion; Deprivation; Social protection; Inclusive development; Poverty alleviation and livelihoods programmes.
 ### Education
 
 - **1. Education Systems:** School education; Higher education; Literacy; Learning outcomes; Digital access; Education policy.

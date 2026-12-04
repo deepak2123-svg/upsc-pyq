@@ -62,7 +62,7 @@ function correctionEvidence(row) {
       reviewerId, confidence, rationale, decision: 'approved', placements: [{ leafId: placements[viewId], role: 'primary' }],
     })),
   }));
-  return { questionId, paperId, number, expectedSourceTextHash, expectedOptionsHash, decisions };
+  return { questionId, paperId, number, expectedSourceTextHash, expectedOptionsHash, expectedAnswerHash: row.expectedAcceptedAnswersHash, decisions };
 }
 
 function captureBaseline(preview) {

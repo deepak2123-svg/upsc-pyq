@@ -3783,7 +3783,9 @@
       "label": "Post-Independence India",
       "order": 14,
       "includes": [
-        "Post-independence chronology"
+        "Post-independence chronology",
+        "Post-independence diplomatic agreements",
+        "History of civilian honours"
       ],
       "boundary": "Questions testing Post-Independence India in Modern India & National Movement; incidental mentions do not justify placement. Review neighbouring chapters before approving overlaps.",
       "reviewStatus": "editorial-draft"
@@ -3813,6 +3815,56 @@
         "nda-2019-ii-123: Identifies one office-holder in the first Cabinet, without a comparative sequence.",
         "cds-2025-ii-gk-010: The dates are milestones of social movements across multiple periods, so the comparative social-movement chronology leaf owns it."
       ]
+    },
+    {
+      "id": "syllabus:history/modern-india-national-movement/post-independence-india/post-independence-diplomatic-agreements",
+      "parentId": "syllabus:history/modern-india-national-movement/post-independence-india",
+      "kind": "subpart",
+      "label": "Post-independence diplomatic agreements",
+      "order": 2,
+      "includes": [
+        "Parties, terms and immediate historical purpose of a named diplomatic agreement or peace settlement involving independent India"
+      ],
+      "excludes": [
+        "Comparing the dates of different kinds of post-1947 events",
+        "General bilateral relationships",
+        "Recent negotiations or treaty updates"
+      ],
+      "placementRule": "Use when a specific historical agreement’s parties, terms or settlement identify the answer. Use post-independence chronology when ordering several distinct events is the solving task.",
+      "editorialExampleStatus": "source-question-reviewed",
+      "representativeQuestions": [
+        "cds-2025-ii-gk-011: Identifies the two parties to the Tashkent Agreement.",
+        "nda-2024-ii-133: Distinguishes the five principles of the 1954 India–China Panchsheel agreement from an unrelated policy."
+      ],
+      "nearMissQuestions": [
+        "cds-2025-ii-gk-001: The Simla Agreement is one of four milestones whose chronological order is tested."
+      ],
+      "classificationTag": "Static"
+    },
+    {
+      "id": "syllabus:history/modern-india-national-movement/post-independence-india/history-of-civilian-honours",
+      "parentId": "syllabus:history/modern-india-national-movement/post-independence-india",
+      "kind": "subpart",
+      "label": "History of civilian honours",
+      "order": 3,
+      "includes": [
+        "Institution of India’s national civilian honours, inaugural or historical recipients, and historical discontinuations or changes"
+      ],
+      "excludes": [
+        "Recipients announced in a contemporary awards cycle",
+        "Constitutional treatment of titles when award history is incidental",
+        "Military gallantry awards"
+      ],
+      "placementRule": "Use for established facts about the origin and history of civilian honours. Add a separate political or legal placement only if the question independently tests it.",
+      "editorialExampleStatus": "source-question-reviewed",
+      "representativeQuestions": [
+        "cds-2025-ii-gk-015: One statement tests Rajagopalachari’s place among the inaugural Bharat Ratna recipients.",
+        "cse-2021-gs-i-96: One statement requires knowing the year of institution and interruptions in the Padma awards."
+      ],
+      "nearMissQuestions": [
+        "nda-2019-ii-148: Asks how many people received Bharat Ratna alongside Pranab Mukherjee in that examination year’s award cycle."
+      ],
+      "classificationTag": "Static"
     },
     {
       "id": "syllabus:history/modern-india-national-movement/nationalist-and-reform-writings",
@@ -18307,7 +18359,8 @@
         "Social exclusion",
         "Deprivation",
         "Social protection",
-        "Inclusive development"
+        "Inclusive development",
+        "Poverty alleviation and livelihoods programmes"
       ],
       "boundary": "Questions testing Poverty and Inequality in Poverty & Inclusion; incidental mentions do not justify placement. Review neighbouring chapters before approving overlaps.",
       "reviewStatus": "editorial-draft"
@@ -18391,6 +18444,31 @@
       ],
       "placementRule": "Require complete-stem and option review plus a written concept-specific rationale; additional placements require independent material relevance.",
       "editorialExampleStatus": "pending-real-question-pilot"
+    },
+    {
+      "id": "syllabus:social-development/poverty-inclusion/poverty-and-inequality/poverty-alleviation-and-livelihoods-programmes",
+      "parentId": "syllabus:social-development/poverty-inclusion/poverty-and-inequality",
+      "kind": "subpart",
+      "label": "Poverty alleviation and livelihoods programmes",
+      "order": 6,
+      "includes": [
+        "Programme objectives, target groups and components of established rural and urban poverty-alleviation and livelihoods missions"
+      ],
+      "excludes": [
+        "Poverty-line calculation and deprivation metrics",
+        "General credit or self-help-group mechanisms without a programme attribution task",
+        "Edition-specific uptake figures, allocations or announcements"
+      ],
+      "placementRule": "Use when a named scheme’s scope or an exact component determines the answer. Distinguish programme design from general welfare administration and inclusive-development mechanisms.",
+      "editorialExampleStatus": "source-question-reviewed",
+      "representativeQuestions": [
+        "cds-2025-ii-gk-120: Identifies the livelihoods programme responsible for the SM&ID component.",
+        "capf-2022-i-54: Distinguishes established rural and urban employment programmes and their programme history."
+      ],
+      "nearMissQuestions": [
+        "nda-2025-ii-144: Asks for the district coverage of MGNREGA in the specific 2024–25 reporting period."
+      ],
+      "classificationTag": "Static"
     },
     {
       "id": "syllabus:social-development/education",

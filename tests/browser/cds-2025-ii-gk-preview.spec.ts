@@ -3,6 +3,38 @@ import release from '../../content/staging/cds-2025-ii-gk-official-paper.json' w
 
 test.skip(process.env.UPSC_CDS_GK_PILOT_PREVIEW !== '1', 'Requires the opt-in CDS GK source preview.');
 
+test('a published CDS question reaches the same mobile syllabus leaf and source-filtered test', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/?q=Neel+Darpan&exam=CDS');
+  const card = page.locator('.pyq-search-card').filter({ hasText: 'CDS 2025 · II · Q63' });
+  const link = card.getByRole('link', { name: /Open Indigo cultivation and its critics in the CDS syllabus/i });
+  await expect(link).toBeVisible();
+  await link.click();
+  await expect(page.locator('.scope-cards-heading h3')).toHaveText('Indigo cultivation and its critics');
+  const sources = page.getByRole('group', { name: 'Included exam sources' });
+  const source = sources.getByRole('button', { name: /^CDS,/ });
+  await expect(source).toBeEnabled();
+  if (await source.getAttribute('aria-pressed') !== 'true') await source.click();
+  for (const exam of ['CSE', 'CAPF', 'NDA']) {
+    const button = sources.getByRole('button', { name: new RegExp('^' + exam + ',') });
+    if (await button.isEnabled() && await button.getAttribute('aria-pressed') === 'true') await button.click();
+  }
+  await page.getByRole('button', { name: 'Add entire folder', exact: true }).click();
+  await page.locator('.scope-mobile-bar').getByRole('button', { name: 'Finalise test →', exact: true }).click();
+  const dialog = page.getByRole('dialog', { name: 'Finalise test' });
+  await dialog.getByRole('button', { name: 'All', exact: true }).click();
+  const created = page.waitForResponse(response => response.url().endsWith('/api/practice-snapshots') && response.request().method() === 'POST');
+  await dialog.getByRole('button', { name: 'Start test →', exact: true }).click();
+  const response = await created;
+  expect(response.status()).toBe(201);
+  const snapshot = await response.json();
+  const question = snapshot.questions.find((question: { id: string }) => question.id === 'cds-2025-ii-gk-063');
+  expect(question).toMatchObject({ exam: 'CDS', year: 2025, paper: 'II', questionNumber: 63, subtopic: 'Indigo cultivation and its critics' });
+  expect(question.options).toEqual(release.questions[62].options);
+  expect(question).not.toHaveProperty('answer');
+  await expect(page).toHaveURL(/\/practice\//);
+});
+
 test('the source paper launches from the bank and keeps its mobile answers and marks on reload', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));

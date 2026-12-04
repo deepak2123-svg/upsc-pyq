@@ -23,7 +23,15 @@ type ReleasedPlacement = Placement & {
   legacy?: Placement;
 };
 
-export type ThematicPlacementRelease = { revision: string; placements: ReleasedPlacement[] };
+type SourceClassification = {
+  questionId: string;
+  scope: 'prelims' | 'defence-only' | 'original-paper-only';
+  tag: 'Static' | 'Event-based';
+  eventDate?: string;
+  eventPeriod?: string;
+};
+
+export type ThematicPlacementRelease = { revision: string; placements: ReleasedPlacement[]; sourceClassifications?: SourceClassification[] };
 type LeafMembership = Record<PyqExam, string[]>;
 
 export type ReviewedThematicLeaf = { viewId: string; leafId: string; role: 'primary' | 'additional' };

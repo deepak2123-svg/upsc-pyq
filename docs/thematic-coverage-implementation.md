@@ -2,7 +2,27 @@
 
 The preparation exam selects a syllabus. The source filters select which original exams supply questions that match that syllabus. A CAPF probability question can therefore appear in NDA Mathematics with its CAPF paper and question number intact. Official-paper practice, including source order and scoring, continues to follow the original paper.
 
-## Current coverage
+## CDS II 2025 General Knowledge release
+
+The Series A source has 120 numbered questions and 480 offered choices. Two visual passes checked the full booklet, the generated source roster records 13 reproduction corrections, and two key transcriptions agreed on all 120 official-final answers. The source register has 120 new canonical occurrences, zero reuse, zero aliases and zero withdrawals or quarantines. The source release keeps the printed 120-minute limit, the exact 100-mark scale and the one-third penalty for incorrect responses.
+
+The final PDF and legacy evidence each reconcile all 1,080 question-by-view decisions. The release contains 364 primary placements and nine independently necessary secondary placements. There are 107 Static and 13 Event-based questions, with three timeliness adjudications. The scope totals are 117 Prelims, three defence-only and zero original-paper-only. Several questions fit multiple preparation views. All memberships retain CDS as the source.
+
+| Preparation view | Questions | Additional placements |
+|---|---:|---:|
+| CDS General Knowledge | 120 | 3 |
+| CDS Elementary Mathematics | 1 | 0 |
+| CSE GS Paper I | 117 | 3 |
+| CSE CSAT | 2 | 0 |
+| NDA GAT GS | 85 | 3 |
+| NDA GAT Science | 38 | 0 |
+| NDA Mathematics | 1 | 0 |
+
+The post-review corrections put the Tashkent Agreement under Post-independence diplomatic agreements and the established DAY-NULM component under Poverty alleviation and livelihoods programmes. Q15 leads with Political theory and has a secondary History of civilian honours placement. Q18 remains in NDA and CDS Defence Awareness. The fertiliser chemistry and rice-variety decisions also carry their own reviewed boundaries. Six earlier legacy migration candidates have separate evidence and remain outside this paper release.
+
+Run `node scripts/build-cds-2025-ii-gk-source-release.mjs --check --out content/staging` to verify the original roster and policy. Run `node --import tsx scripts/build-cds-2025-ii-gk-release.mjs --check` to reproduce the placement and scope ledger. The automated checks cover answer-free exact snapshots, all 480 grading choices, both inventory layouts, custom test selection, search links and the native CDS Trends totals. Chromium checks cover the original-paper entry point, a timed phone-sized session and answer recovery, final marks, a CDS-filtered thematic session and the A4 export. Both UPSC source documents matched their recorded SHA-256 hashes. All 13 exported pages were visually inspected. Five final answer rows continue onto page 13.
+
+## Earlier production baseline
 
 The deployed question bank contains 8,683 canonical records, of which 8,629 are eligible for new practice. The oldest record is from 2013. Unique IDs in the PDF-backed thematic catalogue are shown below. A question may appear in multiple views.
 
@@ -28,7 +48,7 @@ The PDF-backed GS projection uses source pools for CSE, CDS and NDA and explicit
 | NDA 2019 II GAT Q54, Ohm's law | Present under broad Current electricity. The Ohm's law and resistivity leaf is empty. |
 | NDA Science source counts | Fixed 47 chapter source counts by removing shared mutable count objects. Each chapter now counts the union of the question IDs below it. |
 
-## Pilot progress
+## Earlier pilot checkpoints
 
 CDS II 2025 General Knowledge Series A has 120 source slots. Two visual passes checked all 120 stems and 480 options. Two readings agreed on all 120 final UPSC key cells, with no withdrawals. There are 13 staged reproduction corrections, including an option change in Q116. Two blind reviews each evaluated every question against all nine preparation views. Of 1,080 view decisions, 146 initially required adjudication. An additional agreed decision was reopened because the chosen NDA GS leaf did not reflect Q80's question about a digital health service. After the scoped boundary reviews and adjudication, the PDF-layout verifier resolved all 1,080 decisions and produced 375 approved membership rows. The pilot still needs signed legacy placements and original-paper integration before it can ship.
 
@@ -61,9 +81,9 @@ Zero missing slots or memberships is an automated release gate. Correct topic in
 
 GitHub update `7a18bf7` deployed to production. The versioned response header matched the commit on all three full and nine compact inventory requests. The inventories agreed across all nine views and 4,281 leaves, covering 15,445 question-to-leaf memberships. The production build and 437 automated tests passed. Eleven Chromium scenarios passed locally and on production. Two production scenarios passed on an isolated retry after initial navigation timeouts.
 
-The pilot is on GitHub branch `codex/thematic-cds-pilot`. Its 120 questions are staged. Final release depends on closing the reopened cases, recording the approved legacy evidence, and verifying original-paper scoring and exports with the complete roster.
+The initial pilot evidence was staged on GitHub branch `codex/thematic-cds-pilot`. The release section above records the final review and checks for this paper.
 
-### Pilot release checks still open
+### Verification criteria tracked during the pilot
 
 - Use the original-paper V5 recipe for the canonical Series A roster. The paper bank needs the verified 120-question availability and a link to the paper's timing, export and source evidence.
 - Use the booklet's published maximum of 100 marks and one-third wrong-answer penalty. The verified roster carries the exact fractions of 100/120 per accepted answer and 100/360 per incorrect answer. Existing CDS GK results use different default values.

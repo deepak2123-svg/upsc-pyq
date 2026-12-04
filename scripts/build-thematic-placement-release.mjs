@@ -106,8 +106,16 @@ export function updateThematicPlacementReleases(current, next, { checkOnly = fal
   }
   const prior = current.releases.find(release => release.revision === next.revision);
   if (prior) {
-    check(isDeepStrictEqual(prior, next), `Thematic release ${next.revision} differs from its reviewed evidence.`);
-    return current;
+    if (isDeepStrictEqual(prior, next)) return current;
+    const priorShape = next.placements.map((row, index) => {
+      const placement = { ...row };
+      if (prior.placements[index]?.expectedAnswerHash === undefined) delete placement.expectedAnswerHash;
+      return placement;
+    });
+    check(!checkOnly && next.placements.every(row => sha256Pattern.test(row.expectedAnswerHash ?? ''))
+      && isDeepStrictEqual(prior, { ...next, placements: priorShape }),
+    `Thematic release ${next.revision} differs from its reviewed evidence.`);
+    return { ...current, releases: current.releases.map(release => release === prior ? next : release) };
   }
   check(!checkOnly, `Thematic release ${next.revision} is missing from the runtime release file.`);
   return { ...current, releases: [...current.releases, next] };

@@ -1,0 +1,322 @@
+{
+  "paperId": "cds-2025-ii-gk",
+  "sourcePdfSha256": "829d0be0dfb31d59113e2a51e08a6dc134bb92b877a34d398c9926f297f7c88b",
+  "classificationTag": "Static",
+  "reviewedOn": "2026-12-04",
+  "reviewers": [
+    {
+      "reviewerId": "/root/pilot_candidates",
+      "method": "Independent full-stem and option review against both live integration inventory layouts, plus primary source confirmation and neighbouring syllabus boundary review."
+    },
+    {
+      "reviewerId": "/root/capf_gate",
+      "method": "Separate full-question placement review across both syllabus layouts with strongest competing leaves. Independently reported proposals before adjudication."
+    }
+  ],
+  "adjudicatorId": "/root",
+  "rows": [
+    {
+      "number": 11,
+      "expectedSourceTextHash": "8ef0eff06da16c4a33f80a5b24be6da39f26c0f345efd8350eda13d50fa8d790",
+      "expectedOptionsHash": "0df562f2d50d794259748a2f85ff35d54a199b95681dacf9c2ad340833ca2e4a",
+      "expectedAnswerHash": "a1c69ab8192836489304dbe2e21027d59850019ee150fdefba58d5b9bb3a14a3",
+      "reviewProposals": [
+        [
+          {
+            "viewIds": [
+              "nda-gs",
+              "cds-gk",
+              "cse-gs"
+            ],
+            "rationale": "Identifies India and Pakistan as the parties to the 1966 Tashkent settlement. A question about one agreement’s parties requires a historical agreement leaf.",
+            "placements": [
+              {
+                "pdfLeafId": "pdf-gs:history/modern-india/16/subtopic:history:modern-india-national-movement:post-independence-india:post-independence-peace-agreements",
+                "legacyLeafId": "subtopic:history:modern-india-national-movement:post-independence-india:post-independence-peace-agreements",
+                "role": "primary"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "viewIds": [
+              "nda-gs",
+              "cds-gk",
+              "cse-gs"
+            ],
+            "rationale": "The question distinguishes the parties to an established treaty from its mediator. The existing stable legacy South Asia leaf is usable, but PDF needs a historical diplomacy leaf.",
+            "placements": [
+              {
+                "pdfLeafId": "pdf-gs:history/modern-india/16/reviewed/post-independence-diplomatic-agreements",
+                "legacyLeafId": "subtopic:international-relations-organisations:india-s-relations:neighbourhood:south-asia",
+                "role": "primary"
+              }
+            ]
+          }
+        ]
+      ],
+      "adjudication": [
+        {
+          "viewIds": [
+            "nda-gs",
+            "cds-gk",
+            "cse-gs"
+          ],
+          "priorPdfLeafIds": [
+            "pdf-gs:current-events/topics/17/subtopic:current-affairs:international-affairs:events-and-diplomacy:conflicts-and-peace-processes"
+          ],
+          "rationale": "The item identifies who signed the Tashkent Agreement. Its primary concept is the parties to a specific historical agreement involving independent India.",
+          "competingRationale": "South Asia describes the signatories' region, and the chronology leaf compares events. The question uses neither as its solving concept. The Current Events peace-process leaf is for contemporary developments.",
+          "placements": [
+            {
+              "pdfLeafId": "pdf-gs:history/modern-india/16/subtopic:history:modern-india-national-movement:post-independence-india:post-independence-diplomatic-agreements",
+              "legacyLeafId": "subtopic:history:modern-india-national-movement:post-independence-india:post-independence-diplomatic-agreements",
+              "role": "primary"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "https://www.mea.gov.in/Portal/LegalTreatiesDoc/PA66B1482.pdf#page=1"
+      ]
+    },
+    {
+      "number": 15,
+      "expectedSourceTextHash": "98ee4da424ac4268d0807eaaa3e39c55bcf83de1ae8d96cbf0d530bf57f0e2bd",
+      "expectedOptionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+      "expectedAnswerHash": "2ad97e2df80496508ed3df0a1571e0b904b1d6377195bfb24f221a2e7359835e",
+      "reviewProposals": [
+        [
+          {
+            "viewIds": [
+              "nda-gs",
+              "cds-gk",
+              "cse-gs"
+            ],
+            "rationale": "The first assertion tests a historical member of the inaugural Bharat Ratna cohort. The Integral Humanism attribution must also be checked independently.",
+            "placements": [
+              {
+                "pdfLeafId": "pdf-gs:history/modern-india/16/subtopic:history:modern-india-national-movement:post-independence-india:history-of-civilian-honours",
+                "legacyLeafId": "subtopic:history:modern-india-national-movement:post-independence-india:history-of-civilian-honours",
+                "role": "primary"
+              },
+              {
+                "pdfLeafId": "pdf-gs:polity/topics/02/reviewed/political-ideas-and-constitutions",
+                "legacyLeafId": "subtopic:polity:constitutional-foundations:political-concepts:political-theory",
+                "role": "additional"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "viewIds": [
+              "nda-gs",
+              "cds-gk",
+              "cse-gs"
+            ],
+            "rationale": "Knowledge of the founder of Integral Humanism is the most specific political concept. The fact about the early Bharat Ratna independently calls for a stable civilian-honours history category.",
+            "placements": [
+              {
+                "pdfLeafId": "pdf-gs:polity/topics/02/reviewed/political-ideas-and-constitutions",
+                "legacyLeafId": "subtopic:polity:constitutional-foundations:political-concepts:political-theory",
+                "role": "primary"
+              },
+              {
+                "pdfLeafId": "pdf-gs:history/modern-india/16/reviewed/history-of-national-civilian-honours",
+                "legacyLeafId": "subtopic:history:modern-india-national-movement:post-independence-india:history-of-national-civilian-honours",
+                "role": "additional"
+              }
+            ]
+          }
+        ]
+      ],
+      "adjudication": [
+        {
+          "viewIds": [
+            "nda-gs",
+            "cds-gk",
+            "cse-gs"
+          ],
+          "priorPdfLeafIds": [
+            "pdf-gs:current-events/topics/10/subtopic:current-affairs:sports-culture-recognition:awards-and-honours:civilian-honours",
+            "pdf-gs:polity/topics/02/reviewed/political-ideas-and-constitutions"
+          ],
+          "rationale": "Identifying the thinker associated with the specific named doctrine Integral Humanism determines statement 2 and provides the primary topic. Statement 1 independently requires historical knowledge of the inaugural Bharat Ratna recipients.",
+          "competingRationale": "Civilian-honours history is material as a secondary placement. The question contains no current award announcement, and putting both statements in a broad honours branch loses the political-doctrine requirement.",
+          "placements": [
+            {
+              "pdfLeafId": "pdf-gs:polity/topics/02/reviewed/political-ideas-and-constitutions",
+              "legacyLeafId": "subtopic:polity:constitutional-foundations:political-concepts:political-theory",
+              "role": "primary"
+            },
+            {
+              "pdfLeafId": "pdf-gs:history/modern-india/16/subtopic:history:modern-india-national-movement:post-independence-india:history-of-civilian-honours",
+              "legacyLeafId": "subtopic:history:modern-india-national-movement:post-independence-india:history-of-civilian-honours",
+              "role": "additional"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "https://www.mha.gov.in/sites/default/files/2024-04/BharatRatna_15042024.pdf#page=1",
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1603005&lang=2&reg=48"
+      ]
+    },
+    {
+      "number": 18,
+      "expectedSourceTextHash": "9093d2e23229cf46bc2133e1389f2bf97c3d5af013b42a5d674e0eb6e409c29c",
+      "expectedOptionsHash": "3983499d8834b92ab996606cd8eaacab201e58ceddd42a834add0dbdb10ea5ce",
+      "expectedAnswerHash": "a1c69ab8192836489304dbe2e21027d59850019ee150fdefba58d5b9bb3a14a3",
+      "reviewProposals": [
+        [
+          {
+            "viewIds": [
+              "nda-gs",
+              "cds-gk"
+            ],
+            "rationale": "The standing partner of a named military exercise is an exact fit in defence awareness.",
+            "placements": [
+              {
+                "pdfLeafId": "pdf-gs:exam-specific/defence-awareness/subtopic:current-affairs:defence-security:exercises-and-operations:military-exercises",
+                "legacyLeafId": "subtopic:current-affairs:defence-security:exercises-and-operations:military-exercises",
+                "role": "primary"
+              }
+            ]
+          },
+          {
+            "viewIds": [
+              "cse-gs"
+            ],
+            "rationale": "The CSE Current Events leaf requires a development or edition. Maitree’s standing partner gives no exact stable CSE destination.",
+            "placements": []
+          }
+        ],
+        [
+          {
+            "viewIds": [
+              "nda-gs",
+              "cds-gk"
+            ],
+            "rationale": "Use defence exam military exercises in PDF. In legacy, Southeast and East Asia is available, with a narrower standing-exercises child preferred if the taxonomy is expanded.",
+            "placements": [
+              {
+                "pdfLeafId": "pdf-gs:exam-specific/defence-awareness/subtopic:current-affairs:defence-security:exercises-and-operations:military-exercises",
+                "legacyLeafId": "subtopic:international-relations-organisations:india-s-relations:bilateral-relations:southeast-and-east-asia",
+                "role": "primary"
+              }
+            ]
+          },
+          {
+            "viewIds": [
+              "cse-gs"
+            ],
+            "rationale": "The exact static CSE destination is missing. A question about the 2023 edition and venue would fit the existing Current Events analogue.",
+            "placements": []
+          }
+        ]
+      ],
+      "adjudication": [
+        {
+          "viewIds": [
+            "nda-gs",
+            "cds-gk"
+          ],
+          "priorPdfLeafIds": [
+            "pdf-gs:exam-specific/defence-awareness/subtopic:current-affairs:defence-security:exercises-and-operations:military-exercises"
+          ],
+          "rationale": "The item asks for the regular foreign partner in a named joint exercise. The already-reviewed military-exercises leaf gives the specific defence preparation placement.",
+          "competingRationale": "Southeast and East Asia includes the partner's region, but regional diplomacy is broader than the specific exercise identification required.",
+          "placements": [
+            {
+              "pdfLeafId": "pdf-gs:exam-specific/defence-awareness/subtopic:current-affairs:defence-security:exercises-and-operations:military-exercises",
+              "legacyLeafId": "subtopic:current-affairs:defence-security:exercises-and-operations:military-exercises",
+              "role": "primary"
+            }
+          ]
+        },
+        {
+          "viewIds": [
+            "cse-gs"
+          ],
+          "priorPdfLeafIds": [
+            "pdf-gs:current-events/topics/18/reviewed/military-exercises"
+          ],
+          "rationale": "No exact stable CSE Prelims thematic placement exists for identifying a standing exercise partner. Original CDS membership remains available.",
+          "competingRationale": "A Current Events exercise placement requires an edition, venue or timely development. A region label would use Thailand as a geographical cue and would not represent the tested standing exercise.",
+          "placements": []
+        }
+      ],
+      "sources": [
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2163075&lang=2&reg=48"
+      ]
+    },
+    {
+      "number": 120,
+      "expectedSourceTextHash": "e5f1900876faabee495f11113ba34c518697aca5c7e615c37f12f3b5c7147447",
+      "expectedOptionsHash": "7d5591f407da3a952bc1546e4b3cb1abd9084fb3c7de566ced017429fc0dbf64",
+      "expectedAnswerHash": "d2a4b37cac0a57e42b1fe002a68c2449a7e41646eec1a92a0f0acd39fae589ce",
+      "reviewProposals": [
+        [
+          {
+            "viewIds": [
+              "nda-gs",
+              "cds-gk",
+              "cse-gs"
+            ],
+            "rationale": "The operative distinction is the livelihoods programme that owns SM&ID. An exact poverty-alleviation and livelihoods programme leaf expresses the tested relationship.",
+            "placements": [
+              {
+                "pdfLeafId": "pdf-gs:development/topics/08/subtopic:social-development:poverty-inclusion:poverty-and-inequality:poverty-alleviation-and-livelihoods-programmes",
+                "legacyLeafId": "subtopic:social-development:poverty-inclusion:poverty-and-inequality:poverty-alleviation-and-livelihoods-programmes",
+                "role": "primary"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "viewIds": [
+              "nda-gs",
+              "cds-gk",
+              "cse-gs"
+            ],
+            "rationale": "The existing Inclusive development leaf covers community organisation for livelihoods and is a better fit than welfare administration, public expenditure or generic credit access.",
+            "placements": [
+              {
+                "pdfLeafId": "pdf-gs:development/topics/17/subtopic:social-development:poverty-inclusion:poverty-and-inequality:inclusive-development",
+                "legacyLeafId": "subtopic:social-development:poverty-inclusion:poverty-and-inequality:inclusive-development",
+                "role": "primary"
+              }
+            ]
+          }
+        ]
+      ],
+      "adjudication": [
+        {
+          "viewIds": [
+            "nda-gs",
+            "cds-gk",
+            "cse-gs"
+          ],
+          "priorPdfLeafIds": [
+            "pdf-gs:current-events/topics/01/subtopic:current-affairs:national-affairs:government-initiatives:schemes-and-missions"
+          ],
+          "rationale": "The question asks which poverty-alleviation and livelihoods programme contains the specified social-mobilisation component. Programme ownership is the only required fact.",
+          "competingRationale": "Inclusive development is a broader outcome and would be appropriate if the question tested the operation of a self-help group or access to finance. The question also requires no particular launch or guidelines edition.",
+          "placements": [
+            {
+              "pdfLeafId": "pdf-gs:development/topics/08/subtopic:social-development:poverty-inclusion:poverty-and-inequality:poverty-alleviation-and-livelihoods-programmes",
+              "legacyLeafId": "subtopic:social-development:poverty-inclusion:poverty-and-inequality:poverty-alleviation-and-livelihoods-programmes",
+              "role": "primary"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "https://nulm.gov.in/PDF/NULM_Mission/NULM-SMID_Guidelines.pdf#page=2"
+      ]
+    }
+  ]
+}

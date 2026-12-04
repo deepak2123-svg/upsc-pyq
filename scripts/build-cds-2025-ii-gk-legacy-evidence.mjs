@@ -182,12 +182,30 @@ export function buildCds2025IiGkLegacyEvidence(official, baseline) {
       'GCC review requires its independently tested immunisation platform role: ' + expected.viewId);
   }
   const direct = indexRows([...crosswalkProofs(source), ...proofs], row => row.key);
+  const staticReference = evidenceRef(readStage('static-placement-adjudication'));
   const projected = [];
   const questions = official.questions.map(question => {
     const candidate = source.get(question.questionId);
     assert.deepEqual([question.number, question.expectedSourceTextHash, question.expectedOptionsHash, question.expectedAnswerHash],
       [candidate.questionNumber, candidate.sourceTextHash, candidate.optionsHash, candidate.answerHash]);
     const decisions = question.decisions.map(row => {
+      if (row.staticPlacementCorrection) {
+        const { viewId, staticPlacementCorrection: correction } = row;
+        const visible = placement => leaves.has(tuple(viewId, placement.leafId));
+        const reviews = correction.reviewProposals.map(({ reviewerId, method, rationale, placements }) => {
+          const legacy = placements.map(({ legacyLeafId, role }) => ({ leafId: legacyLeafId, role }));
+          const available = legacy.every(visible);
+          return { reviewerId, method, rationale, confidence: 'high', decision: !available ? 'gap' : legacy.length ? 'approved' : 'no-fit',
+            placements: available ? legacy : [] };
+        });
+        assert.ok(correction.legacyPlacements.every(visible), 'Missing stable legacy leaf: ' + question.questionId + ' in ' + viewId);
+        for (const item of correction.legacyPlacements) projected.push({
+          questionId: question.questionId, viewId, ...item, references: [staticReference],
+          method: 'reviewed-layout-equivalence',
+        });
+        return { viewId, reviews, sourceReviews: row.reviews, staticPlacementCorrection: correction,
+          adjudication: { ...row.adjudication, placements: correction.legacyPlacements } };
+      }
       function forRole(placement) {
         const key = roleKey(question.questionId, row.viewId, placement.role, placement.leafId);
         const lateProof = late.get(placement.leafId);

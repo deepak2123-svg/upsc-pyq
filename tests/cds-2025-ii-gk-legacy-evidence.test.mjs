@@ -1,49 +1,17 @@
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
 import test from 'node:test';
-import { getLegacyPreparationInventory, getPreparationInventory } from '../lib/preparation-catalog.ts';
-import { beforeThematicPlacementReleases } from '../lib/thematic-placement-releases.ts';
 import { buildCds2025IiGkLegacyEvidence } from '../scripts/build-cds-2025-ii-gk-legacy-evidence.mjs';
-import { buildThematicPlacementRelease } from '../scripts/build-thematic-placement-release.mjs';
-
-function baselineFor(inventoryFor) {
-  const leaves = [], runtime = [];
-  for (const exam of ['CSE', 'CDS', 'NDA']) {
-    const inventory = beforeThematicPlacementReleases(inventoryFor(exam));
-    for (const view of inventory.preparationViews) for (const node of inventory.nodes) {
-      if (node.kind !== 'subtopic' || node.legacyOnly || !view.subjectIds.includes(node.subjectId)) continue;
-      leaves.push({ viewId: view.id, leafId: node.id });
-      for (const questionId of node.questionIdsByExam.CDS.filter(id => id.startsWith('cds-2025-ii-gk-'))) {
-        runtime.push({ questionId, viewId: view.id, leafId: node.id, exam: 'CDS', year: inventory.questionYearsById[questionId] });
-      }
-    }
-  }
-  return { leaves, runtime };
-}
+import { buildCds2025IiGkRelease } from '../scripts/build-cds-2025-ii-gk-release.mjs';
+import ledger from '../content/thematic-placement-releases.json' with { type: 'json' };
 
 test('the publisher compiles both exact pilot layouts from independent reviewed evidence', () => {
-  process.env.UPSC_PDF_GS_PREVIEW = '1';
-  const officialBaseline = baselineFor(getPreparationInventory);
-  const legacyBaseline = baselineFor(getLegacyPreparationInventory);
-  const scratch = mkdtempSync(join(tmpdir(), 'cds-gk-legacy-evidence-'));
-  let officialEvidence;
-  try {
-    const base = join(scratch, 'pdf-baseline.json');
-    const output = join(scratch, 'pdf-evidence.json');
-    writeFileSync(base, JSON.stringify(officialBaseline));
-    const command = spawnSync(process.execPath, ['scripts/build-cds-2025-ii-gk-thematic-evidence.mjs', base, output], { encoding: 'utf8' });
-    assert.equal(command.status, 0, command.stdout + command.stderr);
-    officialEvidence = JSON.parse(readFileSync(output, 'utf8'));
-  } finally {
-    rmSync(scratch, { recursive: true, force: true });
-  }
-  const { evidence, report } = buildCds2025IiGkLegacyEvidence(officialEvidence, legacyBaseline);
+  const { release, officialEvidence, legacyEvidence: evidence, legacyBaseline, report } = buildCds2025IiGkRelease();
+  const publishedRelease = ledger.releases.find(row => row.revision === release.revision);
+  assert.ok(publishedRelease, 'Missing pilot release: ' + release.revision);
+  assert.deepEqual(publishedRelease, release);
   assert.deepEqual(report.errors, []);
   assert.deepEqual(report.counts, { papers: 1, expectedSlots: 120, eligibleSlots: 120, withdrawnSlots: 0,
-    destinationDecisions: 1080, approvedMemberships: 374 });
+    destinationDecisions: 1080, approvedMemberships: 373 });
   assert.equal(evidence.questions.filter(question => question.classificationTag === 'Static').length, 107);
   assert.equal(evidence.questions.filter(question => question.classificationTag === 'Event-based').length, 13);
   assert.deepEqual(evidence.questions.filter(question => question.timelinessAdjudication).map(question => question.number), [78, 101, 119]);
@@ -60,11 +28,40 @@ test('the publisher compiles both exact pilot layouts from independent reviewed 
   assert.ok(evidence.historicalMigrationCandidates.every(row => new Set(row.reviewerIds).size === 2));
   assert.ok(evidence.historicalMigrationCandidates.every(row => !report.approved.some(member => member.questionId === row.questionId)));
 
-  const release = buildThematicPlacementRelease({
-    revision: 'cds-2025-ii-gk-pilot', officialEvidence, officialBaseline, legacyEvidence: evidence, legacyBaseline,
-  });
-  assert.equal(release.placements.length, 365);
+  assert.equal(release.placements.length, 364);
   assert.equal(release.placements.filter(row => row.additionalLeafIds.length).length, 9);
+  const history = 'subtopic:history:modern-india-national-movement:post-independence-india:';
+  const diplomacy = history + 'post-independence-diplomatic-agreements';
+  const honours = history + 'history-of-civilian-honours';
+  const livelihoods = 'subtopic:social-development:poverty-inclusion:poverty-and-inequality:poverty-alleviation-and-livelihoods-programmes';
+  const militaryExercises = 'subtopic:current-affairs:defence-security:exercises-and-operations:military-exercises';
+  const correctedPlacements = [
+    [11, 'pdf-gs:history/modern-india/16/' + diplomacy, diplomacy],
+    [15, 'pdf-gs:polity/topics/02/reviewed/political-ideas-and-constitutions', 'subtopic:polity:constitutional-foundations:political-concepts:political-theory'],
+    [18, 'pdf-gs:exam-specific/defence-awareness/' + militaryExercises, militaryExercises],
+    [120, 'pdf-gs:development/topics/08/' + livelihoods, livelihoods],
+  ];
+  for (const [number, pdfLeaf, legacyLeaf] of correctedPlacements) {
+    const question = officialEvidence.questions.find(row => row.number === number);
+    const published = release.placements.filter(row => row.questionId === question.questionId);
+    assert.equal(question.classificationTag, 'Static');
+    assert.deepEqual(published.map(row => row.viewId), number === 18 ? ['cds-gk', 'nda-gs'] : ['cds-gk', 'cse-gs', 'nda-gs']);
+    for (const row of published) {
+      assert.equal(row.primaryLeafId, pdfLeaf);
+      assert.equal(row.legacy.primaryLeafId, legacyLeaf);
+      assert.deepEqual(row.additionalLeafIds, number === 15 ? ['pdf-gs:history/modern-india/16/' + honours] : []);
+      assert.deepEqual(row.legacy.additionalLeafIds, number === 15 ? [honours] : []);
+    }
+    for (const row of question.decisions.filter(decision => decision.staticPlacementCorrection)) {
+      assert.equal(new Set([...row.reviews, row.adjudication].map(review => review.reviewerId)).size, 3);
+      assert.equal(row.staticPlacementCorrection.historicalDecision.reviews.length, 2);
+      assert.ok(row.adjudication.placements.every(placement => !placement.leafId.startsWith('pdf-gs:current-events/')));
+    }
+  }
+  const originalExercise = officialEvidence.questions.find(question => question.number === 18);
+  const cseExercise = originalExercise.decisions.find(row => row.viewId === 'cse-gs');
+  assert.equal(cseExercise.adjudication.decision, 'no-fit');
+  assert.ok(cseExercise.staticPlacementCorrection.historicalDecision.reviews.some(review => review.decision === 'approved'));
   const q119 = release.placements.find(row => row.questionId.endsWith('-119') && row.viewId === 'cds-gk');
   assert.match(q119.legacy.primaryLeafId, /services-and-infrastructure:global-capability-centres$/);
   assert.deepEqual(q119.legacy.additionalLeafIds, ['subtopic:science:health-biotechnology:medical-technologies:public-health-technology']);
