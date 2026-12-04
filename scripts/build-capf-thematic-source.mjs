@@ -15,7 +15,7 @@ const materialFields = [
   'options', 'sharedContext', 'figureKey', 'optionFigures', 'requiresFigure', 'acceptedAnswers', 'answer',
 ];
 
-function reconcileKey(paper, key, expectedNumbers, scored) {
+function reconcileKey(paper, key, expectedNumbers, scored, rowsPerColumn) {
   const { evidence } = paper;
   const archivedKey = readFileSync(new URL('../public' + evidence.asset, import.meta.url));
   assert.equal(sha256(archivedKey), key.keyPdfSha256, 'Archived final key PDF changed.');
@@ -27,11 +27,15 @@ function reconcileKey(paper, key, expectedNumbers, scored) {
 
   const horizontal = key.transcriptions.horizontal.map(row => row.trim().split(/\s+/));
   const vertical = key.transcriptions.vertical.map(column => column.trim().split(/\s+/));
-  assert.deepEqual(horizontal.map(row => row.length), [...Array(5).fill(7), ...Array(15).fill(6)]);
-  assert.deepEqual(vertical.map(column => column.length), [...Array(6).fill(20), 5]);
+  const { length: cellCount } = expectedNumbers;
+  const expectedRowSizes = Array.from({ length: rowsPerColumn }, (_, row) => Math.ceil((cellCount - row) / rowsPerColumn));
+  const expectedColumnSizes = Array.from({ length: Math.ceil(cellCount / rowsPerColumn) }, (_, column) =>
+    Math.min(rowsPerColumn, cellCount - column * rowsPerColumn));
+  assert.deepEqual(horizontal.map(row => row.length), expectedRowSizes, 'Archived final key row layout changed.');
+  assert.deepEqual(vertical.map(column => column.length), expectedColumnSizes, 'Archived final key column layout changed.');
   return expectedNumbers.map((number, index) => {
-    const row = index % 20;
-    const column = Math.floor(index / 20);
+    const row = index % rowsPerColumn;
+    const column = Math.floor(index / rowsPerColumn);
     const token = horizontal[row][column];
     assert.equal(token, vertical[column][row], `Archived final key readings differ in printed Q${number}.`);
     assert.match(token, /^(?:[ABCD]{1,4}|X)$/);
@@ -42,7 +46,7 @@ function reconcileKey(paper, key, expectedNumbers, scored) {
 }
 
 export function capfThematicSourceEvidence({ paper, key, policy, year, bookletCode, materialHash,
-  droppedQuestions, additionalMaterialFields = [] }, sourcePdf) {
+  droppedQuestions, additionalMaterialFields = [], keyRowsPerColumn = 20 }, sourcePdf) {
   const { paperId, source: booklet, evidence, questions } = paper;
   assert.deepEqual([paperId, booklet.exam, booklet.year, booklet.paperNumber, booklet.expectedQuestions, booklet.bookletSeries, booklet.bookletCode],
     [`capf-${year}-i`, 'CAPF', year, 'I', 125, 'A', bookletCode]);
@@ -55,7 +59,7 @@ export function capfThematicSourceEvidence({ paper, key, policy, year, bookletCo
   assert.deepEqual(questions.map(question => question.questionNumber), expectedQuestionNumbers);
   assert.deepEqual(Object.keys(policy).sort(), questions.map(question => question.id).sort());
   const scored = booklet.expectedQuestions - droppedQuestions.length;
-  const answers = reconcileKey(paper, key, expectedQuestionNumbers, scored);
+  const answers = reconcileKey(paper, key, expectedQuestionNumbers, scored, keyRowsPerColumn);
   const catalogue = new Map(historicalPyqQuestions.map(question => [question.id, question]));
   const questionSlots = [];
 

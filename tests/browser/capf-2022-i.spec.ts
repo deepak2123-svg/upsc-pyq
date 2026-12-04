@@ -46,3 +46,41 @@ test('CAPF 2022 shows the archived final key, all original numbers and unscored 
   await expect(page.getByRole('link', { name: '2022', exact: true })).toHaveAttribute('href', '/papers/capf-2022-i');
   await expect(page.locator('.trends-table thead tr').nth(1).getByRole('columnheader').nth(4)).toHaveText('124 / 125');
 });
+
+test.describe('CAPF source in phone-sized CDS Mathematics practice', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+  test('opens a CAPF solid-volume question from search and keeps its original source in practice', async ({ page }) => {
+    await page.goto('/?' + new URLSearchParams({ q: 'A solid spherical ball made of iron', exam: 'CAPF' }));
+    const card = page.locator('.pyq-search-card').filter({ hasText: 'CAPF 2022 · I · Q3' });
+    await expect(card).toBeVisible();
+    const locations = card.getByText('More syllabus locations', { exact: true });
+    if (await locations.count()) await locations.click();
+    await card.locator('a[href*="view=cds-maths"]').click();
+    await expect(page.locator('.scope-cards-heading h3')).toHaveText('Volumes of solids');
+
+    const sources = page.getByRole('group', { name: 'Included exam sources', exact: true });
+    for (const exam of ['CAPF', 'CSE', 'CDS', 'NDA']) {
+      const source = sources.getByRole('button', { name: new RegExp(`^${exam},`) });
+      if (exam === 'CAPF') await expect(source).toBeEnabled();
+      if (await source.isEnabled() && (await source.getAttribute('aria-pressed') === 'true') !== (exam === 'CAPF')) {
+        await source.click();
+      }
+    }
+    await page.getByRole('button', { name: 'Add entire folder', exact: true }).click();
+    await page.locator('.scope-mobile-bar').getByRole('button', { name: 'Finalise test →', exact: true }).click();
+    const dialog = page.getByRole('dialog', { name: 'Finalise test' });
+    await dialog.getByRole('button', { name: 'All', exact: true }).click();
+    const opened = page.waitForResponse(response => response.url().endsWith('/api/practice-snapshots') && response.request().method() === 'POST');
+    await dialog.getByRole('button', { name: 'Start test →', exact: true }).click();
+    const response = await opened;
+    expect(response.status()).toBe(201);
+    const { questions } = await response.json();
+    expect(questions.every((question: { exam: string }) => question.exam === 'CAPF')).toBe(true);
+    expect(questions).toContainEqual(expect.objectContaining({
+      id: 'capf-2022-i-3', exam: 'CAPF', year: 2022, questionNumber: 3, subtopic: 'Volumes of solids',
+    }));
+    expect(questions.find((question: { id: string }) => question.id === 'capf-2022-i-3')).not.toHaveProperty('answer');
+    await expect(page).toHaveURL(/\/practice\//);
+  });
+});

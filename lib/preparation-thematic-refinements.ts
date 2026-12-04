@@ -21,7 +21,7 @@ const defence = ['NDA', 'CDS'] as const;
 const sharedScience = ['CDS', 'CSE'] as const;
 
 // These declarations define empty leaves. Reviewed releases supply their exact question memberships.
-const legacyAdditions = [
+const legacyAdditions: readonly Addition[] = [
   legacyLeaf('science:chemistry:matter-and-reactions', 'states-of-matter', 'States of matter and phase changes', sharedScience),
   legacyLeaf('science:health-biotechnology:biotechnology', 'milestones', 'Biotechnology milestones'),
   legacyLeaf('science:space:space-science', 'solar-system-origins', 'Origin of the Solar System', ['NDA']),
@@ -43,6 +43,30 @@ const legacyAdditions = [
   legacyLeaf('history:ancient-india:sources-and-chronology', 'archaeological-pottery', 'Archaeological pottery'),
   legacyLeaf('history:ancient-india:post-mauryan-states', 'vakatakas', 'Vakatakas'),
   legacyLeaf('international-relations-organisations:india-s-relations:bilateral-relations', 'recurring-military-exercises', 'Recurring military exercises', defence),
+  legacyLeaf('environment:biodiversity:species-and-relationships', 'extremophiles-and-habitat-tolerances', 'Extremophiles and habitat tolerances'),
+  legacyLeaf('science:biology:genetics', 'crop-hybridisation', 'Crop hybridisation', ['NDA']),
+  legacyLeaf('science:biology:cell-and-genetics', 'crop-hybridisation', 'Crop hybridisation', sharedScience),
+  { id: 'head:polity:defence-and-security', parentId: 'subject:polity', label: 'Defence and security', kind: 'head' },
+  { id: 'topic:polity:defence-and-security:technology-and-platforms', parentId: 'head:polity:defence-and-security', label: 'Technology and platforms', kind: 'topic' },
+  legacyLeaf('polity:defence-and-security:technology-and-platforms', 'naval-aviation-systems', 'Naval aviation systems'),
+  legacyLeaf('polity:defence-and-security:technology-and-platforms', 'missile-classification', 'Missile classification'),
+  legacyLeaf('polity:defence-and-security:technology-and-platforms', 'military-aircraft-recognition', 'Military aircraft recognition', defence),
+  legacyLeaf('polity:defence-and-security:technology-and-platforms', 'missile-platform-recognition', 'Missile platform recognition', defence),
+  { id: 'topic:polity:defence-and-security:security-institutions', parentId: 'head:polity:defence-and-security', label: 'Security institutions', kind: 'topic', targets: defence },
+  legacyLeaf('polity:defence-and-security:security-institutions', 'central-police-and-paramilitary-institutions', 'Central police and paramilitary institutions', defence),
+  legacyLeaf('polity:federalism-local-government:union-state-relations', 'features-of-federal-systems', 'Features of federal systems'),
+  legacyLeaf('history:art-culture:painting', 'malwa-sultanate-painting', 'Malwa Sultanate painting'),
+  legacyLeaf('history:modern-india-national-movement:colonial-economy', 'colonial-agency-houses', 'Colonial agency houses'),
+  legacyLeaf('geography:indian-geography:population-and-settlements', 'linguistic-geography', 'Linguistic geography'),
+  legacyLeaf('polity:constitutional-foundations:constitutional-structure', 'sources-of-indian-law', 'Sources of Indian law'),
+  legacyLeaf('economy:industry-services-infrastructure:services-and-infrastructure', 'urban-infrastructure-programmes', 'Urban infrastructure programmes'),
+  legacyLeaf('history:art-culture:painting', 'colonial-painting-and-patronage', 'Colonial painting and patronage'),
+  legacyLeaf('history:modern-india-national-movement:independence-and-integration', 'partition-narratives', 'Partition narratives'),
+  legacyLeaf('international-relations-organisations:regional-groupings:regional-and-plurilateral-forums', 'regional-organisation-headquarters', 'Regional organisation headquarters'),
+  legacyLeaf('geography:indian-geography:industry-and-transport', 'road-infrastructure-agencies', 'Road infrastructure agencies'),
+  legacyLeaf('current-affairs:science-technology-health:discoveries-and-innovation', 'cybersecurity-directions', 'Cybersecurity directions'),
+  legacyLeaf('economy:development:development-policy', 'sdg-performance-measurement', 'SDG performance measurement'),
+  legacyLeaf('economy:external-sector:trade-and-exchange-rates', 'regional-trade-partners', 'Regional trade partners'),
 ];
 
 const pdfAdditions: readonly Addition[] = [
@@ -69,6 +93,30 @@ const pdfAdditions: readonly Addition[] = [
   pdfLeaf('history/ancient-india/prehistoric-cultures', 'neolithic-farming-and-settlement', 'Neolithic farming and settlement'),
   pdfLeaf('history/ancient-india/19', 'archaeological-pottery', 'Archaeological pottery'),
   pdfLeaf('history/ancient-india/06', 'vakatakas', 'Vakatakas'),
+  pdfLeaf('environment/topics/03', 'extremophiles-and-habitat-tolerances', 'Extremophiles and habitat tolerances'),
+  pdfLeaf('science/topics/03', 'crop-hybridisation', 'Crop hybridisation', sharedScience),
+  pdfLeaf('science/topics/08', 'naval-aviation-systems', 'Naval aviation systems'),
+  pdfLeaf('exam-specific/defence-awareness', 'military-aircraft-recognition', 'Military aircraft recognition', defence),
+  pdfLeaf('exam-specific/defence-awareness', 'missile-platform-recognition', 'Missile platform recognition', defence),
+  pdfLeaf('exam-specific/defence-awareness', 'central-police-and-paramilitary-institutions', 'Central police and paramilitary institutions', ['CDS']),
+  pdfLeaf('history/medieval-india/10/painting', 'malwa-sultanate-painting', 'Malwa Sultanate painting'),
+  pdfLeaf('history/modern-india/03/colonial-economy', 'colonial-agency-houses', 'Colonial agency houses'),
+  pdfLeaf('geography/indian-geography/18', 'linguistic-geography', 'Linguistic geography'),
+  pdfLeaf('polity/topics/02', 'sources-of-indian-law', 'Sources of Indian law'),
+  pdfLeaf('development/topics/12', 'urban-infrastructure-programmes', 'Urban infrastructure programmes'),
+  { id: 'pdf-gs:history/modern-india/art-and-visual-culture', parentId: 'pdf-gs:history/modern-india', label: 'Art and visual culture', kind: 'topic' },
+  pdfLeaf('history/modern-india/art-and-visual-culture', 'colonial-painting-and-patronage', 'Colonial painting and patronage'),
+  pdfLeaf('history/modern-india/art-and-visual-culture', 'bengal-school-and-nationalist-painting', 'Bengal School and nationalist painting'),
+  pdfLeaf('history/modern-india/09', 'colonial-press-regulation', 'Colonial press regulation'),
+  pdfLeaf('history/modern-india/13', 'partition-narratives', 'Partition narratives'),
+  pdfLeaf('history/modern-india/09', 'colonial-census-and-surveys', 'Colonial census and surveys'),
+  pdfLeaf('geography/world-geography/05', 'regional-organisation-headquarters', 'Regional organisation headquarters'),
+  pdfLeaf('geography/indian-geography/12', 'road-infrastructure-agencies', 'Road infrastructure agencies'),
+  pdfLeaf('polity/topics/17', 'human-rights-commissions', 'Human rights commissions'),
+  { id: 'pdf-gs:exam-specific/defence-awareness/subtopic:current-affairs:defence-security:exercises-and-operations:participating-forces', parentId: 'pdf-gs:exam-specific/defence-awareness', label: 'Participating forces', kind: 'subtopic', targets: ['CDS'] },
+  pdfLeaf('current-events/topics/12', 'cybersecurity-directions', 'Cybersecurity directions'),
+  pdfLeaf('development/topics/18', 'sdg-performance-measurement', 'SDG performance measurement'),
+  pdfLeaf('development/topics/03', 'regional-trade-partners', 'Regional trade partners'),
 ];
 
 export function thematicSyllabusAdditions(
