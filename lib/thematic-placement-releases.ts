@@ -3,6 +3,7 @@ import released from '../content/thematic-placement-releases.json' with { type: 
 import { acceptedAnswerOptions } from './answer-options';
 import type { PreparationInventory } from './preparation-catalog';
 import { isPreparationExam, type PreparationExam } from './preparation-exams';
+import type { ReviewedQuestionClassification } from './practice-types';
 import type { ExamCounts, PracticeInventoryNode, PracticeSubject, PyqQuestion } from './pyq-catalog';
 import { PYQ_EXAMS, type PyqExam } from './pyq-exams';
 import { questionEligible, questionReview } from './question-review';
@@ -23,13 +24,8 @@ type ReleasedPlacement = Placement & {
   legacy?: Placement;
 };
 
-type SourceClassification = {
-  questionId: string;
-  scope: 'prelims' | 'defence-only' | 'original-paper-only';
-  tag: 'Static' | 'Event-based';
-  eventDate?: string;
-  eventPeriod?: string;
-};
+type SourceClassification = Omit<ReviewedQuestionClassification, 'revision'> & { questionId: string };
+type PublishedClassification = { classification: ReviewedQuestionClassification; evidence: ReleasedPlacement };
 
 export type ThematicPlacementRelease = { revision: string; placements: ReleasedPlacement[]; sourceClassifications?: SourceClassification[] };
 type LeafMembership = Record<PyqExam, string[]>;
@@ -38,11 +34,12 @@ export type ReviewedThematicLeaf = { viewId: string; leafId: string; role: 'prim
 
 const releases = released.releases as ThematicPlacementRelease[];
 if (released.version !== 1 || !Array.isArray(releases)) throw new Error('Invalid thematic placement release format.');
-validateReleases(releases);
+const classificationsByQuestion = new Map<string, PublishedClassification>();
+validateReleases(releases, classificationsByQuestion);
 
-function validateReleases(releases: readonly ThematicPlacementRelease[]) {
+function validateReleases(releases: readonly ThematicPlacementRelease[], classifications?: Map<string, PublishedClassification>) {
   const revisions = new Set<string>();
-  for (const { revision, placements } of releases) {
+  for (const { revision, placements, sourceClassifications } of releases) {
     if (typeof revision !== 'string' || !/^[a-z0-9-]+$/.test(revision) || revisions.has(revision) ||
         !Array.isArray(placements) || !placements.length) {
       throw new Error('Invalid thematic placement release revision.');
@@ -59,7 +56,50 @@ function validateReleases(releases: readonly ThematicPlacementRelease[]) {
       }
       seen.add(key);
     }
+    if (sourceClassifications === undefined) continue;
+    if (!Array.isArray(sourceClassifications)) throw new Error('Invalid thematic source classifications.');
+    const placementsByQuestion = Map.groupBy(placements, row => row.questionId);
+    const seenClassifications = new Set<string>();
+    for (const { questionId, scope, tag, eventDate, eventPeriod } of sourceClassifications) {
+      const rows = placementsByQuestion.get(questionId) ?? [];
+      const placed = rows.filter(row => row.primaryLeafId !== null);
+      const expectedScope = placed.some(row => row.target === 'CSE') ? 'prelims' : placed.length ? 'defence-only' : 'original-paper-only';
+      const invalidTiming = (eventDate !== undefined && (typeof eventDate !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(eventDate))) ||
+        (eventPeriod !== undefined && (typeof eventPeriod !== 'string' || !eventPeriod.trim())) ||
+        (tag === 'Static' && (eventDate !== undefined || eventPeriod !== undefined));
+      const evidence = rows[0];
+      if (typeof questionId !== 'string' || !questionId || seenClassifications.has(questionId) || scope !== expectedScope ||
+          (tag !== 'Static' && tag !== 'Event-based') || invalidTiming || rows.some(row =>
+            row.expectedSourceTextHash !== evidence.expectedSourceTextHash ||
+            row.expectedOptionsHash !== evidence.expectedOptionsHash || row.expectedAnswerHash !== evidence.expectedAnswerHash)) {
+        throw new Error('Invalid thematic source classification: ' + questionId);
+      }
+      seenClassifications.add(questionId);
+      if (!evidence) {
+        // Original-only records with no before-state placement lack a runtime evidence row.
+        classifications?.delete(questionId);
+        continue;
+      }
+      classifications?.set(questionId, { evidence, classification: { revision, scope, tag,
+        ...(eventDate ? { eventDate } : {}), ...(eventPeriod ? { eventPeriod } : {}),
+      } });
+    }
   }
+}
+
+function matchesEvidence(question: PyqQuestion, evidence: ReleasedPlacement) {
+  return question.sourceTextHash === evidence.expectedSourceTextHash &&
+    createHash('sha256').update(JSON.stringify(question.options)).digest('hex') === evidence.expectedOptionsHash &&
+    createHash('sha256').update(JSON.stringify(acceptedAnswerOptions(question).sort())).digest('hex') === evidence.expectedAnswerHash;
+}
+
+export function reviewedThematicClassification(question: PyqQuestion): ReviewedQuestionClassification | undefined {
+  const reviewed = classificationsByQuestion.get(question.id);
+  if (!reviewed) return undefined;
+  if (!questionEligible(question.id) || !matchesEvidence(question, reviewed.evidence)) {
+    throw new Error('Question evidence changed or is ineligible for thematic classification: ' + question.id);
+  }
+  return reviewed.classification;
 }
 
 const targetsByQuestion = new Map<string, Set<PreparationExam>>();
@@ -74,6 +114,7 @@ export function thematicReleaseTargets(questionId: string): ReadonlySet<Preparat
 }
 
 const baselineByRelease = new WeakMap<PreparationInventory, PreparationInventory>();
+const revisionByInventory = new WeakMap<PreparationInventory, string>();
 const reviewedLeaves = new WeakMap<PreparationInventory, Map<string, Map<string, ReviewedThematicLeaf[]>>>();
 const keysFor = (nodes: readonly string[]) => [...nodes].sort().join('\n');
 const memberArrays = (): LeafMembership => ({ CSE: [], CAPF: [], CDS: [], NDA: [] });
@@ -84,6 +125,10 @@ export function reviewedThematicLeaves(inventory: PreparationInventory, question
 
 export function beforeThematicPlacementReleases(inventory: PreparationInventory): PreparationInventory {
   return baselineByRelease.get(inventory) ?? inventory;
+}
+
+export function thematicClassificationRevision(inventory: PreparationInventory): string | undefined {
+  return revisionByInventory.get(inventory);
 }
 
 function withCounts<T extends PracticeInventoryNode | PracticeSubject>(node: T, ids?: Map<string, PyqExam>): T {
@@ -101,9 +146,15 @@ export function applyThematicPlacementReleases(
   releaseInput: readonly ThematicPlacementRelease[] = releases,
 ): PreparationInventory {
   if (releaseInput !== releases) validateReleases(releaseInput);
+  const classificationRows: SourceClassification[] = [];
   const batches = releaseInput.flatMap(release => {
     const placements = release.placements.filter(row => row.target === inventory.preparationExam);
-    return placements.length ? [{ revision: release.revision, placements }] : [];
+    if (!placements.length) return [];
+    if (release.sourceClassifications?.length) {
+      const questionIds = new Set(placements.map(row => row.questionId));
+      classificationRows.push(...release.sourceClassifications.filter(row => questionIds.has(row.questionId)));
+    }
+    return [{ revision: release.revision, placements }];
   });
   if (!batches.length) return inventory;
 
@@ -126,9 +177,7 @@ export function applyThematicPlacementReleases(
   for (const { placements } of batches) for (const row of placements) {
     const question = questions.get(row.questionId);
     if (!question || !questionReview(question.id) || !questionEligible(question.id) ||
-        question.sourceTextHash !== row.expectedSourceTextHash ||
-        createHash('sha256').update(JSON.stringify(question.options)).digest('hex') !== row.expectedOptionsHash ||
-        createHash('sha256').update(JSON.stringify(acceptedAnswerOptions(question).sort())).digest('hex') !== row.expectedAnswerHash ||
+        !matchesEvidence(question, row) ||
         inventory.questionYearsById[question.id] !== question.year) {
       throw new Error('Question evidence changed or is ineligible for thematic release: ' + row.questionId);
     }
@@ -216,6 +265,10 @@ export function applyThematicPlacementReleases(
     links: nodes.map(node => ({ source: node.parentId!, target: node.id, subjectId: node.subjectId,
       questionCount: node.questionCount, examCounts: node.examCounts })) };
   baselineByRelease.set(projected, inventory);
+  const classificationRevision = classificationRows.length
+    ? 'thematic-' + createHash('sha256').update(revision).update(JSON.stringify(classificationRows)).digest('hex').slice(0, 20)
+    : revision;
+  revisionByInventory.set(projected, classificationRevision);
   reviewedLeaves.set(projected, published);
   return projected;
 }

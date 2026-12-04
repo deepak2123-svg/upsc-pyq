@@ -115,6 +115,19 @@ const legacyAdditions: readonly Addition[] = [
   legacyLeaf('history:ancient-india:indus-valley-civilisation', 'harappan-script', 'Harappan script'),
   legacyLeaf('history:modern-india-national-movement:social-and-religious-reform', 'western-indian-reform-associations', 'Western Indian reform associations'),
   legacyLeaf('history:ancient-india:sangam-age', 'historical-geography-of-tamilakam', 'Historical geography of Tamilakam'),
+  legacyLeaf('science:physics:electromagnetic-waves', 'nature-and-properties', 'Electromagnetic wave properties', ['NDA']),
+  legacyLeaf('science:physics:light-and-electricity', 'electromagnetic-wave-properties', 'Electromagnetic wave properties', sharedScience),
+  legacyLeaf('science:chemistry:matter-atoms-and-molecules', 'compound-formulae-and-constituent-elements', 'Compound formulae and constituent elements', ['NDA']),
+  legacyLeaf('science:space:space-science', 'planetary-groups-and-orbits', 'Planetary groups and orbits', ['NDA']),
+  legacyLeaf('environment:climate-change:climate-science', 'palaeoclimate-proxies-and-reconstruction', 'Palaeoclimate proxies and reconstruction'),
+  legacyLeaf('economy:economic-foundations:core-concepts', 'production-functions-and-marginal-product', 'Production functions and marginal product'),
+  legacyLeaf('economy:economic-foundations:core-concepts', 'price-ceilings-and-floors', 'Price ceilings and floors'),
+  legacyLeaf('economy:money-banking:banking-system', 'nominal-and-real-interest-rates', 'Nominal and real interest rates'),
+  { id: 'topic:polity:institutions:state-honours-and-distinctions', parentId: 'head:polity:institutions', label: 'State honours and distinctions', kind: 'topic', targets: defence },
+  legacyLeaf('polity:institutions:state-honours-and-distinctions', 'foreign-civilian-state-honours', 'Foreign civilian state honours', defence),
+  legacyLeaf('polity:governance:public-policy-and-administration', 'bureaucratic-theory', 'Bureaucratic theory'),
+  legacyLeaf('science:research-innovation:research-institutions-and-systems', 'science-education-and-research-pathways', 'Science education and research pathways'),
+  legacyLeaf('history:modern-india-national-movement:social-and-religious-reform', 'reform-association-chronology', 'Chronology of reform associations'),
 ];
 
 const pdfAdditions: readonly Addition[] = [
@@ -211,6 +224,16 @@ const pdfAdditions: readonly Addition[] = [
   pdfLeaf('history/ancient-india/01', 'harappan-script', 'Harappan script'),
   pdfLeaf('history/modern-india/04/social-and-religious-reform', 'western-indian-reform-associations', 'Western Indian reform associations'),
   pdfLeaf('history/ancient-india/07', 'historical-geography-of-tamilakam', 'Historical geography of Tamilakam'),
+  pdfLeaf('science/topics/01', 'electromagnetic-wave-properties', 'Electromagnetic wave properties', sharedScience),
+  pdfLeaf('environment/topics/06', 'palaeoclimate-proxies-and-reconstruction', 'Palaeoclimate proxies and reconstruction'),
+  pdfLeaf('development/economic-fundamentals', 'production-functions-and-marginal-product', 'Production functions and marginal product'),
+  pdfLeaf('development/economic-fundamentals', 'price-ceilings-and-floors', 'Price ceilings and floors'),
+  pdfLeaf('development/topics/06', 'nominal-and-real-interest-rates', 'Nominal and real interest rates'),
+  pdfLeaf('exam-specific/culture-and-heritage-recognition', 'foreign-civilian-state-honours', 'Foreign civilian state honours', defence),
+  pdfLeaf('polity/topics/16', 'bureaucratic-theory', 'Bureaucratic theory'),
+  pdfLeaf('science/topics/04', 'science-education-and-research-pathways', 'Science education and research pathways', sharedScience),
+  pdfLeaf('history/modern-india/04/social-and-religious-reform', 'reform-association-chronology', 'Chronology of reform associations'),
+  pdfLeaf('history/modern-india/11', 'early-regional-anti-colonial-resistance', 'Early regional anti-colonial resistance'),
 ];
 
 export function thematicSyllabusAdditions(

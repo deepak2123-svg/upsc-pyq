@@ -75,6 +75,14 @@ export function practiceDurationMinutes(recipe: PracticeRecipe): number | null {
 
 export type PracticeQuestionFigure = {src:string;alt:string;after?:string};
 
+export type ReviewedQuestionClassification = {
+  revision: string;
+  scope: 'prelims' | 'defence-only' | 'original-paper-only';
+  tag: 'Static' | 'Event-based';
+  eventDate?: string;
+  eventPeriod?: string;
+};
+
 export type PracticeQuestion = {
   id: string;
   exam: PyqExam;
@@ -96,6 +104,7 @@ export type PracticeQuestion = {
   codeColumns?: string[];
   options: Record<string, string>;
   sourceTextHash: string;
+  classification?: ReviewedQuestionClassification;
   /** Evidence label only; never exposes the accepted answer. */
   answerKeyStatus?: 'official-provisional' | 'reasoned-verified' | CsePaperExclusionStatus;
   contentRevision?: number;
@@ -110,6 +119,8 @@ export type PracticeSnapshot = {
   contentVersion: string;
   createdAt: string;
   recipe: PracticeRecipe;
+  taxonomyVersion?: string;
+  classificationRevision?: string;
   questions: PracticeQuestion[];
   matchingCount?: number;
   sourceExclusions?: PracticeSourceExclusion[];

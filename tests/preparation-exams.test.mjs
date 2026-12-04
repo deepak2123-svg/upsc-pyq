@@ -155,8 +155,17 @@ test('three target syllabuses expose the agreed paper structure and bounded empt
   assert.ok(cse.nodes.some(n => n.label === 'Data Interpretation'));
   for (const data of [nda, cds]) {
     const english = data.subjects.find(node => node.id === 'subject:english');
-    assert.deepEqual(english.examCounts, { NDA: 1250, CSE: 29, CDS: 0, CAPF: 0 });
-    assert.equal(english.questionCount, 1279);
+    const viewId = data.preparationExam.toLowerCase() + '-english';
+    const reviewed = new Map(thematicLedger.releases.flatMap(release => release.placements)
+      .filter(row => row.viewId === viewId && row.questionId.startsWith('capf-')).map(row => [row.questionId, row]));
+    const approvedCapf = [...reviewed.values()].filter(row => (row.legacy ?? row).primaryLeafId).map(row => row.questionId);
+    const capfIds = new Set(data.nodes.filter(node => node.kind === 'subtopic' && node.subjectId === english.id && !node.legacyOnly)
+      .flatMap(node => node.questionIdsByExam.CAPF));
+    assert.deepEqual(capfIds, new Set(approvedCapf));
+    assert.ok(data.nodes.find(node => node.id === 'subtopic:english:vocabulary:word-meanings:antonyms')
+      .questionIdsByExam.CAPF.includes('capf-2019-i-81'));
+    assert.deepEqual(english.examCounts, { NDA: 1250, CSE: 29, CDS: 0, CAPF: approvedCapf.length });
+    assert.equal(english.questionCount, 1279 + approvedCapf.length);
   }
 });
 

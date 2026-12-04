@@ -12,6 +12,7 @@ import { buildSelectionIndex } from "../../../lib/practice-selection";
 import { PYQ_EXAMS, getExamQuestions, getLegacyQuestionPath, getSubjectPracticeInventory, isPyqExam, pyqQuestions, type PracticeInventoryNode, type PyqExam, type PyqQuestion } from "../../../lib/pyq-catalog";
 import {paperExclusionStatus,isPaperPracticeKey,resolvePaperKeys} from '../../../lib/paper-practice-catalog';
 import { practiceQuestionMedia } from '../../../lib/practice-question-media';
+import { reviewedThematicClassification, thematicClassificationRevision } from '../../../lib/thematic-placement-releases';
 import type { CustomPracticeAllocation, CustomPracticeQuota, PracticeFrozenScope, PracticePathSelection, PracticeQuestion, PracticeRecipe, PracticeRecipeV2, PracticeRecipeV5, PracticeRecipeV6, PracticeSnapshot } from "../../../lib/practice-types";
 
 function seededShuffle<T>(items: T[], seed: string) {
@@ -167,6 +168,7 @@ export async function POST(request: Request) {
   let selectedYearsByExam: Partial<Record<PyqExam, number[]>> | undefined;
   let topicAllocations: CustomPracticeAllocation[] | undefined;
   let customMatchingCount: number | undefined;
+  let restoredMembership = false;
   const id = crypto.randomUUID();
 
   if (input.version === 6) {
@@ -217,16 +219,24 @@ export async function POST(request: Request) {
       try {frozenScopes=readFrozenScopes(input.frozenScopes);} catch {return NextResponse.json({error:'Choose a valid saved question membership.'},{status:400});}
       const eligibleById=new Map(questionPool.map(question=>[question.id,question]));
       for(const scope of frozenScopes) {
-        if(!allowedSubjects.has(scope.subjectId)||(!subtopics.has(scope.id)&&!scope.id.startsWith('draft:'))||(subtopics.has(scope.id)&&subtopics.get(scope.id)!.subjectId!==scope.subjectId))return NextResponse.json({error:'Every saved scope must belong to a selected subject.'},{status:400});
-        for(const exam of PYQ_EXAMS)for(const id of scope.questionIdsByExam[exam]) {
-          const question=eligibleById.get(id);
-          if(!question)return NextResponse.json({error:'Some saved questions are no longer eligible. Refresh the library to review the selection.'},{status:409});
-          if(question.exam!==exam)return NextResponse.json({error:'A saved question has a different examination source.'},{status:400});
-          const movedFromGeography = scope.subjectId === 'subject:geography'
-            && geomorphicReviewPlacements.get(id)?.scope === 'prelims';
-          const movedFromCseGs = preparationExam === 'CSE' && wasCseGsPlacementSubject(id, scope.subjectId);
-          if (preparationExam && !preparationSubjectIds.get(scope.subjectId)?.has(id) && !movedFromGeography && !movedFromCseGs) {
-            return NextResponse.json({ error: 'A saved question does not belong to this preparation subject.' }, { status: 400 });
+        const current = subtopics.get(scope.id);
+        if (!allowedSubjects.has(scope.subjectId) || (current ? current.subjectId !== scope.subjectId : !scope.id.startsWith('draft:'))) {
+          return NextResponse.json({ error: 'Every saved scope must belong to a selected subject.' }, { status: 400 });
+        }
+        if (!current || current.legacyOnly) restoredMembership = true;
+        for (const exam of PYQ_EXAMS) {
+          const liveIds = preparationExam && !restoredMembership ? new Set(current?.questionIdsByExam?.[exam]) : undefined;
+          for (const id of scope.questionIdsByExam[exam]) {
+            const question = eligibleById.get(id);
+            if (!question) return NextResponse.json({ error: 'Some saved questions are no longer eligible. Refresh the library to review the selection.' }, { status: 409 });
+            if (question.exam !== exam) return NextResponse.json({ error: 'A saved question has a different examination source.' }, { status: 400 });
+            const movedFromGeography = scope.subjectId === 'subject:geography'
+              && geomorphicReviewPlacements.get(id)?.scope === 'prelims';
+            const movedFromCseGs = preparationExam === 'CSE' && wasCseGsPlacementSubject(id, scope.subjectId);
+            if (preparationExam && !preparationSubjectIds.get(scope.subjectId)?.has(id) && !movedFromGeography && !movedFromCseGs) {
+              return NextResponse.json({ error: 'A saved question does not belong to this preparation subject.' }, { status: 400 });
+            }
+            if (liveIds && !liveIds.has(id)) restoredMembership = true;
           }
         }
       }
@@ -321,11 +331,13 @@ export async function POST(request: Request) {
     const selection: Omit<PracticeRecipeV2, "version"> = { subjectIds, paths, count: requestedCount, order };
     const durationMinutes = typeof input.durationMinutes === "number" ? input.durationMinutes : null;
     if (input.version === 4) {
+      const taxonomyVersion = frozenScopes.length && typeof input.taxonomyVersion === 'string'
+        ? input.taxonomyVersion : inventory.taxonomyVersion;
       recipe = {
         ...selection,
         version: 4,
         durationMinutes,
-        taxonomyVersion: inventory.taxonomyVersion,
+        taxonomyVersion,
         ...(preparationExam ? { preparationExam } : {}),
         ...(sourceExam ? { sourceExam } : {}),
         ...(input.frozenScopes !== undefined ? { frozenScopes } : {}),
@@ -367,8 +379,13 @@ export async function POST(request: Request) {
   }
 
   const version = 'version' in recipe ? recipe.version : undefined;
-  const selectedPreparation = 'version' in recipe && recipe.version === 6 ? recipe.preparationExam : preparationExam;
-  const resolvePath=preparationPathResolver(selectedPreparation?getPreparationInventory(selectedPreparation):undefined);
+  const selectedPreparation = 'version' in recipe && (recipe.version === 6 || recipe.version === 4) ? recipe.preparationExam : undefined;
+  const selectedInventory = selectedPreparation ? getPreparationInventory(selectedPreparation) : undefined;
+  const taxonomyVersion = selectedInventory && 'version' in recipe && (recipe.version === 6 || recipe.version === 4)
+    ? recipe.taxonomyVersion : undefined;
+  const classificationRevision = selectedInventory && taxonomyVersion === selectedInventory.taxonomyVersion && !restoredMembership
+    ? thematicClassificationRevision(selectedInventory) : undefined;
+  const resolvePath = preparationPathResolver(selectedInventory);
   const resolveCsePaperPath = version === 5 && eligible.some(question => question.exam === 'CSE')
     ? preparationPathResolver(getPreparationInventory('CSE')) : undefined;
   const scopeByQuestion = new Map(topicAllocations?.flatMap(allocation => allocation.questionIds.map(questionId => [questionId, allocation.scopeId] as const)));
@@ -385,6 +402,7 @@ export async function POST(request: Request) {
     const reviewStatus = questionReview(question.id)?.status;
     const answerKeyStatus = paperExclusionStatus(question.id)
       ?? (reviewStatus === 'official-provisional' || reviewStatus === 'reasoned-verified' ? reviewStatus : undefined);
+    const classification = classificationRevision ? reviewedThematicClassification(question) : undefined;
     return {
       id: question.id,
       exam: question.exam,
@@ -406,10 +424,15 @@ export async function POST(request: Request) {
       options: question.options,
       sourceTextHash: question.sourceTextHash,
       contentRevision: questionContentRevision(question.id),
+      ...(classification ? { classification } : {}),
       ...(answerKeyStatus ? {answerKeyStatus} : {}),
       ...practiceQuestionMedia(question),
     };
   });
-  const snapshot: PracticeSnapshot = { id, contentVersion: "pyq-2026-10-physical-v1.2", createdAt: new Date().toISOString(), recipe, matchingCount, questions, ...(topicAllocations ? { topicAllocations } : {}) };
+  const snapshot: PracticeSnapshot = {
+    id, contentVersion: "pyq-2026-10-physical-v1.2", createdAt: new Date().toISOString(), recipe, matchingCount, questions,
+    ...(taxonomyVersion ? { taxonomyVersion } : {}), ...(classificationRevision ? { classificationRevision } : {}),
+    ...(topicAllocations ? { topicAllocations } : {}),
+  };
   return NextResponse.json(snapshot, { status: 201 });
 }

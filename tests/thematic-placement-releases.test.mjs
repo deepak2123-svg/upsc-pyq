@@ -7,7 +7,7 @@ import { getPreparationInventory, getReviewedThematicLinks, preparationPathResol
 import { restoreFrozenSelection } from '../lib/practice-draft-membership.ts';
 import { historicalPyqQuestions } from '../lib/pyq-catalog.ts';
 import { searchPyqs } from '../lib/pyq-search.ts';
-import { applyThematicPlacementReleases, beforeThematicPlacementReleases } from '../lib/thematic-placement-releases.ts';
+import { applyThematicPlacementReleases, beforeThematicPlacementReleases, reviewedThematicClassification, thematicClassificationRevision } from '../lib/thematic-placement-releases.ts';
 import { buildReviewedLibraryCorrections } from '../scripts/build-reviewed-library-corrections.mjs';
 
 const nda = historicalPyqQuestions.find(question => question.id === 'nda-2019-ii-54');
@@ -114,7 +114,41 @@ test('invalid thematic releases fail before changing the baseline', () => {
   assert.throws(() => run(placement(capf, 'absent-leaf')), /Invalid thematic leaf selection/);
   assert.throws(() => run(placement(nda, scienceLeaf)), /Previous thematic placements changed/);
   assert.throws(() => run(placement(nda, scienceLeaf, secondaryLeaf)), /Previous thematic placements changed/);
+  const sourceClassifications = [{ questionId: capf.id, tag: 'Static', scope: 'defence-only' }];
+  assert.throws(() => applyThematicPlacementReleases(before, questions, undefined, [{
+    ...release(row)[0], sourceClassifications,
+  }]), /Invalid thematic source classification/);
   assert.deepEqual(before.nodes[0].questionIdsByExam.NDA, [nda.id]);
+});
+
+test('CAPF 2019 search reports the signed source tag with the reviewed syllabus links', () => {
+  const revision = 'capf-2019-i-thematic-v1';
+  const fixtures = [
+    { number: 29, query: 'Kandhamal Haldi', scope: 'prelims', subtopic: 'Commercial crops' },
+    { number: 124, query: 'Apache Guardian helicopter', scope: 'defence-only', subtopic: 'Military aircraft recognition' },
+  ];
+  for (const { number, query, scope, subtopic } of fixtures) {
+    const id = `capf-2019-i-${number}`;
+    const result = searchPyqs(query, { exam: 'CAPF' }).results.find(question => question.id === id);
+    assert.deepEqual(result?.classification, { revision, scope, tag: 'Static' });
+    assert.equal(result.exam, 'CAPF');
+    assert.equal(result.syllabus.subtopic, subtopic);
+    if (scope === 'defence-only') assert.ok([result.syllabus, ...result.additionalSyllabuses].every(link => link.target !== 'CSE'));
+  }
+  const original = historicalPyqQuestions.find(question => question.id === 'capf-2019-i-29');
+  assert.throws(() => reviewedThematicClassification({ ...original, sourceTextHash: '0'.repeat(64) }), /evidence changed/);
+});
+
+test('event metadata changes the classification revision without changing the selection taxonomy', () => {
+  const before = fixture();
+  const [published] = release(placement(capf, scienceLeaf));
+  const apply = eventDate => applyThematicPlacementReleases(before, questions, undefined, [{ ...published,
+    sourceClassifications: [{ questionId: capf.id, scope: 'prelims', tag: 'Event-based', eventDate }],
+  }]);
+  const initial = apply('2024-01-01');
+  const corrected = apply('2024-02-01');
+  assert.equal(corrected.taxonomyVersion, initial.taxonomyVersion);
+  assert.notEqual(thematicClassificationRevision(corrected), thematicClassificationRevision(initial));
 });
 
 test('an explicit reviewed no-fit decision removes only the current membership', () => {

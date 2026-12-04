@@ -5,7 +5,7 @@ import { geomorphicReviewPlacements } from './geomorphic-review-placements';
 import {getPreparationInventory, getReviewedThematicLinks, preparationPathResolver} from './preparation-catalog';
 import { isPreparationExam, type PreparationExam } from './preparation-exams';
 import {isReviewedCapfPaperQuestion,isReviewedCsePaperQuestion,isReviewedNdaMathematicsQuestion} from './paper-practice-catalog';
-import {thematicReleaseTargets} from './thematic-placement-releases';
+import {reviewedThematicClassification, thematicReleaseTargets} from './thematic-placement-releases';
 import {practiceQuestionMedia} from './practice-question-media';
 import type {PracticeQuestion} from './practice-types';
 
@@ -20,7 +20,7 @@ type SearchSyllabus = {
 };
 
 export type PyqSearchResult = Pick<PyqQuestion,'id'|'exam'|'year'|'paper'|'questionNumber'|'subject'|'topic'|'promptLines'|'options'|'sharedContext'|'underlined'|'boldItalic'|'codeColumns'>
-  & Pick<PracticeQuestion,'figure'|'optionFigures'> & {
+  & Pick<PracticeQuestion,'figure'|'optionFigures'|'classification'> & {
     detailsPath?: string;
     contentRevision: number;
     syllabus: SearchSyllabus | null;
@@ -92,6 +92,7 @@ export function searchPyqs(rawQuery: string, filters: { exam?: string; page?: st
       : null;
     const main = reviewed.find(link => link.target === question.exam) ?? native ?? reviewed[0] ?? null;
     const additional = reviewed.filter(link => !main || link.view !== main.view || link.scopeId !== main.scopeId);
+    const classification = reviewed.length ? reviewedThematicClassification(question) : undefined;
     return {
       id: question.id,
       exam: question.exam,
@@ -110,6 +111,7 @@ export function searchPyqs(rawQuery: string, filters: { exam?: string; page?: st
       detailsPath: (isReviewedCsePaperQuestion(question.id) || isReviewedCapfPaperQuestion(question.id) || isReviewedNdaMathematicsQuestion(question.id)) ? '/pyqs/' + question.exam + '/' + question.year + '/' + question.id : undefined,
       contentRevision: questionContentRevision(question.id),
       syllabus: main,
+      ...(classification ? { classification } : {}),
       ...(additional.length ? { additionalSyllabuses: additional } : {}),
     };
   });
