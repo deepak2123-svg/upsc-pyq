@@ -1,0 +1,769 @@
+{
+  "paperId": "cse-2025-csat",
+  "reviewerId": "codex_root_csat_adjudicator",
+  "questions": [
+    {
+      "number": 5,
+      "questionId": "cse-2025-csat-5",
+      "sourceTextHash": "16bd792c3e77541412a1afbc7a37abc044912b9c8aee26884f315b80b66fe73e",
+      "views": {
+        "cse-csat": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:csat:basic-numeracy:number-system:divisibility",
+          "rationale": "Test each feasible divisor triple and use the requirement that each summand divides the same integer.",
+          "competingRationale": "Counting records the number of qualifying integers but does not introduce a separate combinatorial selection rule."
+        },
+        "nda-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:nda-mathematics:nda-mathematics:set-relation-function-and-number-system:logarithms-and-number-systems",
+          "rationale": "Characterise eligible integers by their proper divisors and test whether three distinct divisors have the required sum.",
+          "competingRationale": "A bounded count is the requested output. Detecting the allowed factor triples is the decisive number-system step; a general counting principle contributes no independent concept.",
+          "reviewerId": "/root/pilot_candidates"
+        }
+      }
+    },
+    {
+      "number": 6,
+      "questionId": "cse-2025-csat-6",
+      "sourceTextHash": "6747f055b5b3f8610f9cd83ac2de6d837d6a1a0b9c221d4bc8b06782f0edbee5",
+      "views": {
+        "cse-csat": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:sequences-and-patterns",
+          "rationale": "The difference equality makes the middle prime the average of the other two and makes the sum three times that middle value.",
+          "competingRationale": "Counting distinct sums follows directly from testing admissible middle primes, without a separate arrangements concept."
+        }
+      }
+    },
+    {
+      "number": 7,
+      "questionId": "cse-2025-csat-7",
+      "sourceTextHash": "138aab223df989eca22de92cc8ee12b7c62ffd4da047c96dc8038c97522869c1",
+      "views": {
+        "nda-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:nda-mathematics:nda-mathematics:set-relation-function-and-number-system:logarithms-and-number-systems",
+          "rationale": "Order the positive integer denominators, bound the smallest by the reciprocal sum and use divisibility to resolve the remaining integer pairs.",
+          "competingRationale": "The inequality used to bound the smallest denominator is a short elimination step. The task is to enumerate discrete unit-fraction representations of one, not solve a continuous inequality.",
+          "reviewerId": "/root/pilot_candidates"
+        }
+      }
+    },
+    {
+      "number": 9,
+      "questionId": "cse-2025-csat-9",
+      "sourceTextHash": "d387177cc50c277a67bec7419dbbc426b5ffa3ea3b58026a7745bce999652c0e",
+      "views": {
+        "cds-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:cds-mathematics:arithmetic:commercial-arithmetic:percentages",
+          "rationale": "Translate the stated decreases in overs and increases in run rate, exposing that the figures are numerically redundant.",
+          "competingRationale": "A separate ratio method would restate the same percentage conversions. The problem's data-sufficiency format does not create a distinct CDS topic."
+        },
+        "cse-csat": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:data-sufficiency",
+          "additionalLeafId": "subtopic:csat:basic-numeracy:commercial-arithmetic:percentages",
+          "rationale": "The two relative percentages imply the same target total for all run rates, so the runs remain unknown. Computing the reduced overs and increased run rate is independently necessary.",
+          "competingRationale": "Ratio and proportion describes the general rescaling. The actual derived numbers are specified as percent changes and require no separate proportion placement."
+        },
+        "nda-maths": {
+          "decision": "no-fit",
+          "confidence": "high",
+          "rationale": "Both run-rate conditions imply the same proportional relationship. Comparing a rate with the overs needed at another rate does not identify the total score.",
+          "competingRationale": "Writing this as simultaneous equations shows their redundancy, but the item does not test the syllabus techniques of matrices or Cramer’s rule. Standalone run-rate scaling and data sufficiency have no matching NDA Mathematics topic.",
+          "reviewerId": "/root/pilot_candidates"
+        }
+      }
+    },
+    {
+      "number": 10,
+      "questionId": "cse-2025-csat-10",
+      "sourceTextHash": "2eaca265efa4605f7e204012a2cad3a327f5ba9b5042a238649d3fa0535b45a4",
+      "views": {
+        "cds-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:cds-mathematics:arithmetic:commercial-arithmetic:percentages",
+          "additionalLeafId": "subtopic:cds-mathematics:algebra:expressions-and-equations:polynomials-and-identities",
+          "rationale": "Successive increases and decreases set the four percentage multipliers; factor-pair simplification is needed to match the equation options.",
+          "competingRationale": "Using only the net percentage misses the explicit algebraic comparison and solving a linear equation is insufficient."
+        },
+        "cse-csat": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:csat:basic-numeracy:commercial-arithmetic:percentages",
+          "additionalLeafId": "subtopic:csat:basic-numeracy:expressions-and-equations:algebraic-expressions-and-simplification",
+          "rationale": "Apply four successive relative factors, then collapse each increase-decrease pair by the difference of squares to match the displayed formula.",
+          "competingRationale": "A pure percentage leaf alone omits the algebraic identity required to distinguish the proposed equations; linear equations do not model the repeated factors."
+        },
+        "nda-maths": {
+          "decision": "no-fit",
+          "confidence": "high",
+          "rationale": "Apply alternating percentage price multipliers twice to obtain the compounded change in price.",
+          "competingRationale": "Expanding or factoring the paired multipliers is elementary simplification. The problem does not require a binomial expansion method, polynomial roots or a growth-and-decay differential equation.",
+          "reviewerId": "/root/pilot_candidates"
+        }
+      }
+    },
+    {
+      "number": 16,
+      "questionId": "cse-2025-csat-16",
+      "sourceTextHash": "c35256ae7bd31ba529dfc53e61d932bd978fa299ed307bf8e7f80cc5e6f218b4",
+      "views": {
+        "cds-maths": {
+          "decision": "no-fit",
+          "confidence": "high",
+          "rationale": "The examples do not state an arithmetic operation. The task is to infer a bespoke coded rule from examples.",
+          "competingRationale": "Evaluating a square root may check one inferred rule, but the question tests rule identification rather than ordinary exponent or root computation."
+        },
+        "nda-maths": {
+          "decision": "no-fit",
+          "confidence": "high",
+          "rationale": "Infer a convention for an undefined operator from sample numerical input–output pairs.",
+          "competingRationale": "The familiar square-root-of-sum-of-squares rule makes one suggested answer work. No triangle, coordinates or given algebraic function is being analysed, so the primarily tested skill remains rule discovery.",
+          "reviewerId": "/root/pilot_candidates"
+        }
+      }
+    },
+    {
+      "number": 17,
+      "questionId": "cse-2025-csat-17",
+      "sourceTextHash": "7cb13e2610a3b38999c77e234a7583ee1a263f3d98ac180003b832ddb6bfad6d",
+      "views": {
+        "cds-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:cds-mathematics:arithmetic:commercial-arithmetic:percentages",
+          "additionalLeafId": "subtopic:cds-mathematics:arithmetic:commercial-arithmetic:ratio-and-proportion",
+          "rationale": "Calculate the change in petrol price from 10 percent and rescale permitted travel inversely under the same fuel cost.",
+          "competingRationale": "The travel story alone is not speed and distance, because no time or speed enters. Both percentage change and inverse proportion matter."
+        },
+        "cse-csat": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:csat:basic-numeracy:commercial-arithmetic:percentages",
+          "additionalLeafId": "subtopic:csat:basic-numeracy:commercial-arithmetic:ratio-and-proportion",
+          "rationale": "The 10 percent rise sets the price multiplier and a fixed petrol budget makes travel distance inversely proportional to price at unchanged mileage.",
+          "competingRationale": "The mileage alone does not make this a speed or distance-rate problem. Inverse scaling at fixed spending is independently necessary."
+        },
+        "nda-maths": {
+          "decision": "no-fit",
+          "confidence": "high",
+          "rationale": "Keep fuel spending fixed while price rises and rescale road distance inversely at unchanged mileage.",
+          "competingRationale": "The per-litre price and mileage permit a proportion calculation without any trigonometric height-and-distance or coordinate-geometry concept. Fixed-budget commercial arithmetic is the entire task.",
+          "reviewerId": "/root/pilot_candidates"
+        }
+      }
+    },
+    {
+      "number": 18,
+      "questionId": "cse-2025-csat-18",
+      "sourceTextHash": "bb07d0c1f31b9f36645664d2d82780c5ac44b155eb90485c886e8d82f1fe52d6",
+      "views": {
+        "cds-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:cds-mathematics:arithmetic:number-system:hcf-and-lcm",
+          "rationale": "Use the common offset of two with each remainder to reduce the task to a least common multiple.",
+          "competingRationale": "No independent rule for a single divisor is needed once the shared multiple condition has been recognized."
+        },
+        "cse-csat": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:csat:basic-numeracy:number-system:hcf-and-lcm",
+          "rationale": "Adding two makes the given number divisible by all four divisors. The least four-digit admissible number follows from their least common multiple.",
+          "competingRationale": "The individual remainders encode one common multiple condition; there is no independent divisibility test to justify a second location."
+        },
+        "nda-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:nda-mathematics:nda-mathematics:set-relation-function-and-number-system:logarithms-and-number-systems",
+          "rationale": "Adding two converts the congruences into divisibility by the four given numbers. Find the smallest eligible multiple of their LCM.",
+          "competingRationale": "Unlike a set-union counting task, the four divisibility conditions must all hold and are resolved directly by one common multiple.",
+          "reviewerId": "/root/pilot_candidates"
+        }
+      }
+    },
+    {
+      "number": 20,
+      "questionId": "cse-2025-csat-20",
+      "sourceTextHash": "87c6cdc447ca9bdccd0eb3589d388d14553ea5f5bd638ad46b5cf6d2280d83c4",
+      "views": {
+        "cse-csat": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:csat:basic-numeracy:number-system:place-value-and-digit-constraints",
+          "rationale": "Use that a factor ending in five retains a units digit of five when multiplied by each odd factor.",
+          "competingRationale": "Divisibility only supplies a familiar observation about parity; the task asks for a decimal units digit."
+        },
+        "nda-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:nda-mathematics:nda-mathematics:set-relation-function-and-number-system:logarithms-and-number-systems",
+          "rationale": "Use the factor of five and the parity of every factor to identify the product’s decimal units digit.",
+          "competingRationale": "The factors happen to be listed in an arithmetic progression, but their common difference is not a concept the solver must apply to determine the last digit.",
+          "reviewerId": "/root/pilot_candidates"
+        }
+      }
+    },
+    {
+      "number": 25,
+      "questionId": "cse-2025-csat-25",
+      "sourceTextHash": "0f20a77f469a0449bb49358203370234788d1cf781e1ca1e098f8bd6e9c4984a",
+      "views": {
+        "cds-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:cds-mathematics:arithmetic:number-system:divisibility",
+          "rationale": "Identify the integers that fail each given divisibility condition, handling overlapping exclusions.",
+          "competingRationale": "Using LCM to combine multiples is one method of accounting for overlap, but enumeration with the stated divisors suffices."
+        },
+        "nda-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:nda-mathematics:nda-mathematics:set-relation-function-and-number-system:sets-and-venn-diagrams",
+          "rationale": "Count the complement of the union of overlapping sets of multiples. The multiples of nine are already included among multiples of three.",
+          "competingRationale": "Divisibility defines membership of the sets and simple common multiples give intersection sizes. These are inputs to the union count; there is no separate number-system result to establish.",
+          "reviewerId": "/root/pilot_candidates"
+        }
+      }
+    },
+    {
+      "number": 27,
+      "questionId": "cse-2025-csat-27",
+      "sourceTextHash": "0239346c3bcd5f0e3bd4c679ace40ceb7a45c03b45429fa6b70766c661b49efc",
+      "views": {
+        "cse-csat": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:csat:basic-numeracy:number-system:divisibility",
+          "rationale": "Use parity of prime factors and inspect which prime sums can stay prime below the bound.",
+          "competingRationale": "Enumerating the surviving cases uses the primality constraints directly and needs no separate permutation technique."
+        },
+        "nda-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:nda-mathematics:nda-mathematics:set-relation-function-and-number-system:logarithms-and-number-systems",
+          "rationale": "Use prime constraints and parity to limit candidates for the prime expression below 30.",
+          "competingRationale": "The number of admissible primes is the requested output. Independent permutations or combination counting rules are not needed.",
+          "reviewerId": "/root/pilot_candidates"
+        }
+      }
+    },
+    {
+      "number": 28,
+      "questionId": "cse-2025-csat-28",
+      "sourceTextHash": "f7b54529c8f38d8d15cf22ec4ff214d73864540e3b31240bc0632ca0cc846abe",
+      "views": {
+        "cse-csat": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:csat:basic-numeracy:number-system:hcf-and-lcm",
+          "additionalLeafId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+          "rationale": "Translate the prescribed gcd and lcm into the intersection and union of prime supports. Then count the distinct eligible unordered triples.",
+          "competingRationale": "Divisibility alone would find possible factors but would not count the different admissible selections."
+        },
+        "nda-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:nda-mathematics:nda-mathematics:set-relation-function-and-number-system:logarithms-and-number-systems",
+          "rationale": "Factor 1001 and reason about divisors that collectively contain each prime while avoiding any factor shared by the whole triple.",
+          "competingRationale": "Counting the resulting admissible sets is subordinate to the HCF/LCM conditions. In particular, establishing more than eight by constructing admissible sets needs no independent combinations formula.",
+          "reviewerId": "/root/pilot_candidates"
+        }
+      }
+    },
+    {
+      "number": 29,
+      "questionId": "cse-2025-csat-29",
+      "sourceTextHash": "04d43395e6a0852e893fc9ff2eac4e66e47d5a2406717bfd087110538159dc77",
+      "views": {
+        "cds-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:cds-mathematics:arithmetic:number-system:place-value-and-digit-constraints",
+          "rationale": "Expand both decimal strings positionally and apply borrowing and distinct-digit constraints to identify admissible pairs.",
+          "competingRationale": "The resulting equation is a way to express digit conditions; generic linear equations do not teach how to decode the numeral strings or handle column borrowing."
+        },
+        "nda-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:nda-mathematics:nda-mathematics:set-relation-function-and-number-system:logarithms-and-number-systems",
+          "rationale": "Expand the digit-coded numerals into base-ten place values and apply column subtraction, borrowing and distinct-digit restrictions.",
+          "competingRationale": "This is not an arbitrary symbol cipher: each letter stands for a digit in a positional numeral. The digit count follows from those arithmetic constraints.",
+          "reviewerId": "/root/pilot_candidates"
+        }
+      }
+    },
+    {
+      "number": 35,
+      "questionId": "cse-2025-csat-35",
+      "sourceTextHash": "5314f0a873baf3589cc358ec5bfd3a850dfbce8af1eae9de6c2ffc8af721717c",
+      "views": {
+        "cds-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:cds-mathematics:arithmetic:number-system:divisibility",
+          "rationale": "Determine how many groups of five and seven are present to test divisibility by a power of 35.",
+          "competingRationale": "The displayed powers mark factor multiplicities. The solve does not need an independent powers, roots or logarithms topic."
+        },
+        "cse-csat": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:csat:basic-numeracy:number-system:divisibility",
+          "rationale": "Compare the exponent counts of the prime factors five and seven in the product to see how many copies of 35 divide it.",
+          "competingRationale": "The exponents describe multiplicities; no roots, logarithms, or independent laws-of-indices problem is required."
+        },
+        "nda-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:nda-mathematics:nda-mathematics:set-relation-function-and-number-system:logarithms-and-number-systems",
+          "rationale": "Compare the prime-factor exponents of five and seven to determine the highest power of 35 dividing the product.",
+          "competingRationale": "An index written in exponential form does not require logarithms as a separate method. The divisibility is controlled by integer prime factorisation.",
+          "reviewerId": "/root/pilot_candidates"
+        }
+      }
+    },
+    {
+      "number": 36,
+      "questionId": "cse-2025-csat-36",
+      "sourceTextHash": "2eb828a46b91cc7e690600d2ea1f13b6ca4b225b1afa17fbe8ba3edd7a87a64e",
+      "views": {
+        "cds-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:cds-mathematics:algebra:sequences:arithmetic-progressions",
+          "rationale": "Complete the numerical sequence by recognizing that consecutive term ratios increase by one-half from one step to the next.",
+          "competingRationale": "The original terms are neither in an arithmetic nor a geometric progression. The progression is in the consecutive ratios, which does the actual solving work."
+        },
+        "nda-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:nda-mathematics:nda-mathematics:sequence-and-series:arithmetic-progressions",
+          "rationale": "The known successive quotients are 1.5, 2 and 2.5. Extending their constant difference identifies the missing term from the arithmetic progression of multipliers.",
+          "competingRationale": "The listed terms are not themselves an AP or a GP. The intended rule uses the AP in consecutive quotients, which is why Arithmetic progressions is the material solving concept.",
+          "reviewerId": "/root/pilot_candidates"
+        }
+      }
+    },
+    {
+      "number": 37,
+      "questionId": "cse-2025-csat-37",
+      "sourceTextHash": "b5f42c92895492951f402defced9b94b94f2593a37ae2b52e1c5b64e7185af5f",
+      "views": {
+        "nda-maths": {
+          "decision": "no-fit",
+          "confidence": "high",
+          "rationale": "Add the lap rates for opposite directions and count encounter times within the given interval.",
+          "competingRationale": "Although the encounter timestamps are equally spaced, finding their spacing is the relative-speed task. No circle geometry, angular trigonometry or independently tested progression property is needed.",
+          "reviewerId": "/root/pilot_candidates"
+        }
+      }
+    },
+    {
+      "number": 38,
+      "questionId": "cse-2025-csat-38",
+      "sourceTextHash": "d46c42cf26e39a28be55c2f742f1c7c6ad52c32bebb463dcdd4c697d91f1ebab",
+      "views": {
+        "cds-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:cds-mathematics:arithmetic:number-system:integers-and-fractions",
+          "rationale": "The code explicitly supplies each operator. Test the four expressions with ordinary order of operations on integers.",
+          "competingRationale": "The rule does not need to be inferred from examples. Once symbols are substituted, the decisive knowledge is evaluating ordinary arithmetic."
+        },
+        "nda-maths": {
+          "decision": "no-fit",
+          "confidence": "high",
+          "rationale": "Decode the four operator symbols and evaluate each candidate expression using ordinary precedence.",
+          "competingRationale": "The notation is assigned explicitly, and none of the alternatives requires functions, equations to solve, logarithms or a property of a numerical representation. This is operator-code reasoning.",
+          "reviewerId": "/root/pilot_candidates"
+        }
+      }
+    },
+    {
+      "number": 39,
+      "questionId": "cse-2025-csat-39",
+      "sourceTextHash": "88fab4c560ca97c068e2fbd0d36769f68edd214358c46819f3a09b4f26bdeca7",
+      "views": {
+        "nda-maths": {
+          "decision": "no-fit",
+          "confidence": "high",
+          "rationale": "Equate the length travelled at each relative speed during overtaking and convert time and distance to consistent units.",
+          "competingRationale": "The resulting scalar equation is direct bookkeeping from speed and time. No matrix method, coordinate distance relation or independent NDA algebra concept is required.",
+          "reviewerId": "/root/pilot_candidates"
+        }
+      }
+    },
+    {
+      "number": 40,
+      "questionId": "cse-2025-csat-40",
+      "sourceTextHash": "0cbd10d3f26b77c8135eab3534ca08859a6473334a21497dab7e05af1b18c1c5",
+      "views": {
+        "nda-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:nda-mathematics:nda-mathematics:set-relation-function-and-number-system:logarithms-and-number-systems",
+          "rationale": "Bound the square root by consecutive powers of ten to infer the number of decimal digits.",
+          "competingRationale": "The stem provides a square, but there is no quadratic equation method to apply. Positional bounds alone determine the answer.",
+          "reviewerId": "/root/pilot_candidates"
+        }
+      }
+    },
+    {
+      "number": 45,
+      "questionId": "cse-2025-csat-45",
+      "sourceTextHash": "528adf8c3816ca17dd08dc0fd348fff9677f03d0c289515292b0a9932bcc7f34",
+      "views": {
+        "nda-maths": {
+          "decision": "no-fit",
+          "confidence": "high",
+          "rationale": "Compute tank fractions filled and emptied per minute, scale for the open pipes, and add the signed rates.",
+          "competingRationale": "The fixed filling and draining rates yield a single work-rate proportion. A differential equation or its technique is unnecessary, and the official syllabus has no standalone pipes and cisterns topic.",
+          "reviewerId": "/root/pilot_candidates"
+        }
+      }
+    },
+    {
+      "number": 46,
+      "questionId": "cse-2025-csat-46",
+      "sourceTextHash": "1f6fcd438ba36aa1522a6f6d0af93796511061ae0f885154757b5561ea112ba5",
+      "views": {
+        "nda-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:nda-mathematics:nda-mathematics:set-relation-function-and-number-system:logarithms-and-number-systems",
+          "rationale": "Reduce the given powers modulo four and distinguish the first positive exponent from subsequent ones.",
+          "competingRationale": "No counting formula or progression property independently affects the possible residues; their variety follows from divisibility by four.",
+          "reviewerId": "/root/pilot_candidates"
+        }
+      }
+    },
+    {
+      "number": 47,
+      "questionId": "cse-2025-csat-47",
+      "sourceTextHash": "fbc1af9a0ca8306cb4b69f3882c0d8d6d7c37e2df7c39bceebb81182efa2aef1",
+      "views": {
+        "cse-csat": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:csat:basic-numeracy:number-system:hcf-and-lcm",
+          "additionalLeafId": "subtopic:csat:basic-numeracy:number-system:place-value-and-digit-constraints",
+          "rationale": "The solve uses the HCF of 481 with a decimal repeated-digit number, which first must be recognized as 111 times Q.",
+          "competingRationale": "The repeated numeral is not a decorative variable name. Place-value expansion provides the common factor structure independently of the HCF operation."
+        },
+        "nda-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:nda-mathematics:nda-mathematics:set-relation-function-and-number-system:logarithms-and-number-systems",
+          "rationale": "Represent the repeated-digit numeral as 111 times its digit and compare the factorisation with 481 to find the common factor.",
+          "competingRationale": "The letters encode ordinary decimal place value with a fixed repeated digit. This is factorisation and HCF, not inference of an arbitrary code.",
+          "reviewerId": "/root/pilot_candidates"
+        }
+      }
+    },
+    {
+      "number": 48,
+      "questionId": "cse-2025-csat-48",
+      "sourceTextHash": "002d82fdab796bd6395b1ca22bbf8dd4768895894411316c10fa4d9c88b207fa",
+      "views": {
+        "cds-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:cds-mathematics:arithmetic:number-system:place-value-and-digit-constraints",
+          "rationale": "Partition the written decimal sequence into blocks by numeral length and locate the requested digit within its containing integer.",
+          "competingRationale": "This is a decimal place-value task. It needs no general combinatorial enumeration or logarithm evaluation."
+        },
+        "cse-csat": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:csat:basic-numeracy:number-system:place-value-and-digit-constraints",
+          "rationale": "Locate the digit via the one-, two- and three-digit blocks and then use its position inside the relevant number.",
+          "competingRationale": "Block sizes follow directly from place value and natural-number ranges; a separate arrangements rule is unnecessary."
+        },
+        "nda-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:nda-mathematics:nda-mathematics:set-relation-function-and-number-system:logarithms-and-number-systems",
+          "rationale": "Group concatenated integers by their number of base-ten digits and locate the specified position within the relevant digit block.",
+          "competingRationale": "The block lengths are determined by place value. Counting positions is subordinate to the digit-representation task and needs no combinations technique.",
+          "reviewerId": "/root/pilot_candidates"
+        }
+      }
+    },
+    {
+      "number": 58,
+      "questionId": "cse-2025-csat-58",
+      "sourceTextHash": "b924b3611f4f4d001c60edcd594c072c76ea2db9e655d18dba5b38cb320b5b97",
+      "views": {
+        "cds-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:cds-mathematics:arithmetic:number-system:place-value-and-digit-constraints",
+          "rationale": "Use the first and last digits and the fixed differences among the others to enumerate admissible decimal numeral strings.",
+          "competingRationale": "General permutations would not determine which digits satisfy the linked inequalities. Place constraints and admissible digits decide the count."
+        },
+        "nda-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:nda-mathematics:nda-mathematics:permutation-and-combination:fundamental-counting-principle",
+          "rationale": "Enumerate feasible nonzero first and final digit choices and the constrained middle choices, then enforce the no-repetition condition.",
+          "competingRationale": "The decimal numeral is the object being constructed. No separate divisibility, remainder or base-conversion fact is tested.",
+          "reviewerId": "/root/pilot_candidates"
+        }
+      }
+    },
+    {
+      "number": 59,
+      "questionId": "cse-2025-csat-59",
+      "sourceTextHash": "dae2de82b86d082b0d3a2aaee0cd6236bcd4cd96a650678cbcdd45dba6d92076",
+      "views": {
+        "nda-maths": {
+          "decision": "no-fit",
+          "confidence": "high",
+          "rationale": "Convert the stated partial completions into daily work rates, remove the known solo contribution and solve for the shared work time.",
+          "competingRationale": "A linear expression can record the work balance, but there is no substantive systems-of-equations or differential-equation method. The target is work-rate arithmetic.",
+          "reviewerId": "/root/pilot_candidates"
+        }
+      }
+    },
+    {
+      "number": 63,
+      "questionId": "cse-2025-csat-63",
+      "sourceTextHash": "c6d1ac77c79ce7a0102a6e4a31d8b66356bacbed83365ca0f1db4720f86a8da0",
+      "views": {
+        "nda-english": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:english:comprehension:reading-passages:inference-and-tone",
+          "rationale": "The sentence implies what a buffer of voluntary groups accomplishes for the relatively weak individual. That implication is inferred from the metaphor.",
+          "competingRationale": "The task asks for an interpretation of how the groups work, beyond repeating explicit information. No political doctrine is independently required."
+        },
+        "cds-english": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:english:comprehension:reading-passages:inference-and-tone",
+          "rationale": "The sentence implies what a buffer of voluntary groups accomplishes for the relatively weak individual. That implication is inferred from the metaphor.",
+          "competingRationale": "The task asks for an interpretation of how the groups work, beyond repeating explicit information. No political doctrine is independently required."
+        },
+        "cse-csat": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:csat:comprehension-and-communication:reading-comprehension:paraphrasing-and-meaning-in-context",
+          "rationale": "Identify the alternative that expresses the buffer metaphor within the supplied sentence and relates associations to otherwise isolated individuals.",
+          "competingRationale": "Political theory is unnecessary. The requested best explanation turns on interpreting the sentence's meaning in context."
+        }
+      }
+    },
+    {
+      "number": 64,
+      "questionId": "cse-2025-csat-64",
+      "sourceTextHash": "00b8501473c8653a62df0872b5a4f10d010591b21a871d9edf659b7be4fe23a1",
+      "views": {
+        "nda-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:nda-mathematics:nda-mathematics:set-relation-function-and-number-system:logarithms-and-number-systems",
+          "rationale": "Translate the increases into multipliers and test existence by comparing divisor counts for an original integer and the corresponding larger integer.",
+          "competingRationale": "The given percentages only define two numerical transformations. Whether divisor counts can be preserved is the independent tested property.",
+          "reviewerId": "/root/pilot_candidates"
+        }
+      }
+    },
+    {
+      "number": 65,
+      "questionId": "cse-2025-csat-65",
+      "sourceTextHash": "ed9ef6eb00f0d4e86559cc15a5a193917df3b27d5093212ba90d6fd265d81bb5",
+      "views": {
+        "cds-maths": {
+          "decision": "no-fit",
+          "confidence": "high",
+          "rationale": "The problem reconstructs a map from cardinal directions and asks for the distance along connected roads.",
+          "competingRationale": "The sum of road lengths is incidental to the directional reconstruction. The problem does not test a plane-geometry theorem, mensuration formula, or speed–time relation."
+        },
+        "cse-csat": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:directions-and-relations",
+          "rationale": "Derive relative positions from the cardinal directions, reconstruct the possible roads, and add the specified segment lengths.",
+          "competingRationale": "Adding the known distances supplies the result after solving the directional relations; the item tests neither geometrical measurement nor a volume calculation."
+        },
+        "nda-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:nda-mathematics:nda-mathematics:cartesian-coordinates-and-straight-lines:cartesian-coordinates-and-distance",
+          "rationale": "Use signed horizontal and vertical offsets to reconstruct the points and obtain the missing road length. Adding the segment lengths then gives the same distance on the possible routes.",
+          "competingRationale": "Vector notation is optional. The material computation is planar coordinate distance, rather than a distinct vector identity or standalone speed task.",
+          "reviewerId": "/root/pilot_candidates"
+        }
+      }
+    },
+    {
+      "number": 66,
+      "questionId": "cse-2025-csat-66",
+      "sourceTextHash": "c406730244e036c56fe7fd8745e784a01fe90bae4237c05f6ce4718c650b45cf",
+      "views": {
+        "nda-maths": {
+          "decision": "no-fit",
+          "confidence": "high",
+          "rationale": "Infer the code pattern from two examples. The intended convention transforms the cube root and then cubes the result.",
+          "competingRationale": "Recognising perfect cubes is a clue for uncovering an unspecified code. The task does not examine complex cube roots of unity, a defined function’s properties, or a prescribed number representation.",
+          "reviewerId": "/root/pilot_candidates"
+        }
+      }
+    },
+    {
+      "number": 67,
+      "questionId": "cse-2025-csat-67",
+      "sourceTextHash": "f5071999e3a7e7dc097055091379a4cfd183f995b39bbe00addbcad616ef5caa",
+      "views": {
+        "cds-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:cds-mathematics:arithmetic:number-system:divisibility",
+          "rationale": "Classify each power as an odd multiple of three, then combine the equal remainders modulo six.",
+          "competingRationale": "The power notation supplies the terms; this divisibility argument does not require an independent laws-of-indices or logarithms calculation."
+        },
+        "cse-csat": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:csat:basic-numeracy:number-system:divisibility",
+          "rationale": "Each power of nine is an odd multiple of three, so each has the same remainder modulo six. Count the terms to find the total remainder.",
+          "competingRationale": "No expansion or complex exponent law beyond preservation of oddness is required."
+        },
+        "nda-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:nda-mathematics:nda-mathematics:set-relation-function-and-number-system:logarithms-and-number-systems",
+          "rationale": "Reduce each power of nine modulo six and aggregate the common residue for the fixed number of terms.",
+          "competingRationale": "The expression is a geometric sum in form, but finding its remainder needs no geometric-series sum formula. The decisive structure is modular.",
+          "reviewerId": "/root/pilot_candidates"
+        }
+      }
+    },
+    {
+      "number": 68,
+      "questionId": "cse-2025-csat-68",
+      "sourceTextHash": "53956bc4d1cd944ed39ec78da2a8ab4e38129a4ca9ad698ca6cedb230d261d2e",
+      "views": {
+        "nda-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:nda-mathematics:nda-mathematics:set-relation-function-and-number-system:logarithms-and-number-systems",
+          "rationale": "Check the divisor counts of the smallest one-digit integers until the minimum with exactly four distinct factors is identified.",
+          "competingRationale": "The statement comparison is a response format. The factor structure of the integers by itself provides the deciding answer.",
+          "reviewerId": "/root/pilot_candidates"
+        }
+      }
+    },
+    {
+      "number": 69,
+      "questionId": "cse-2025-csat-69",
+      "sourceTextHash": "1683eb50340ccc0b2b9a59a9c48e7c98e72a929628e220d99d95bc0478018a6f",
+      "views": {
+        "cds-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:cds-mathematics:arithmetic:number-system:place-value-and-digit-constraints",
+          "rationale": "Expand the repeated-digit factors and use the digit restrictions to see what each supplied statement makes determinable.",
+          "competingRationale": "A statement-sufficiency skill frames the item, but identifying valid decimal products depends on place value and arithmetic rather than solving ordinary linear equations."
+        },
+        "nda-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:nda-mathematics:nda-mathematics:set-relation-function-and-number-system:logarithms-and-number-systems",
+          "rationale": "Apply the base-ten repeated-digit identities and finite digit bounds to see whether the original multiplication already determines the unknown.",
+          "competingRationale": "The format asks about sufficiency, but the underlying unsupplied test is positional arithmetic and repeated-digit multiplication. There is no second mathematical concept in the two clues.",
+          "reviewerId": "/root/pilot_candidates"
+        }
+      }
+    },
+    {
+      "number": 76,
+      "questionId": "cse-2025-csat-76",
+      "sourceTextHash": "f79890f81764c597dbc9af11a1fbcabd3b33637dbda101549f3381f3e5cf54c9",
+      "views": {
+        "cds-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:cds-mathematics:algebra:expressions-and-equations:polynomials-and-identities",
+          "additionalLeafId": "subtopic:cds-mathematics:algebra:expressions-and-equations:simultaneous-equations-and-inequalities",
+          "rationale": "Rewrite the fixed-sum product using a square identity to find its maximum, then check that the attaining pair is allowed under both lower-bound systems.",
+          "competingRationale": "Isolated single-variable arithmetic cannot establish both constrained maxima; the alternative bounds independently determine feasible pairs."
+        }
+      }
+    },
+    {
+      "number": 77,
+      "questionId": "cse-2025-csat-77",
+      "sourceTextHash": "e2a8a0fe478c4c718b253db4430ee40eb42d3888e19f35fd4716588d811319c7",
+      "views": {
+        "cds-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:cds-mathematics:statistics:data-summaries:mean-median-and-mode",
+          "rationale": "Compute the least mean from the first permissible consecutive block and compare it with the minimum product attained by including zero.",
+          "competingRationale": "A separate AP formula is unnecessary. Symmetry of the consecutive block or direct calculation gives its mean."
+        },
+        "cse-csat": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:csat:basic-numeracy:applied-arithmetic:averages-and-mixtures",
+          "rationale": "The minimum mean comes from the smallest consecutive block. The smallest nonnegative starting block yields a zero product for comparison.",
+          "competingRationale": "The allowed integer bounds are inputs; no independent fractions or integer computation technique is needed beyond the comparison."
+        }
+      }
+    },
+    {
+      "number": 78,
+      "questionId": "cse-2025-csat-78",
+      "sourceTextHash": "d8d14b5e16125e6c6f3850a218a5211df494900e9dadc6cbf0e21e8b27b92032",
+      "views": {
+        "cds-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:cds-mathematics:statistics:data-summaries:mean-median-and-mode",
+          "rationale": "Use the definition of the arithmetic mean and the fact that the deviations of two numbers balance.",
+          "competingRationale": "No ratios, mixtures or amalgamation of groups enter; the question uses the mean as a measure of central tendency."
+        }
+      }
+    },
+    {
+      "number": 79,
+      "questionId": "cse-2025-csat-79",
+      "sourceTextHash": "de7418cd84e767ae9e6a936b2b9ecb8ed53644160e77a5b73d91081a01e4a63a",
+      "views": {
+        "cse-csat": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:csat:basic-numeracy:number-system:powers-roots-and-logarithms",
+          "rationale": "Use the behavior of powers and square roots on the interval from zero to one to compare both statements.",
+          "competingRationale": "The two inequalities express the results of the power comparisons. Solving simultaneous constraints is unnecessary."
+        }
+      }
+    },
+    {
+      "number": 80,
+      "questionId": "cse-2025-csat-80",
+      "sourceTextHash": "92c5f45e6b7ea8aa347ee70d16025075073e5768b961745e7fe313f0d4c64020",
+      "views": {
+        "nda-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:nda-mathematics:nda-mathematics:set-relation-function-and-number-system:logarithms-and-number-systems",
+          "rationale": "Use the spacing of multiples of five and the possible endpoint residues to determine how many consecutive multiples lie strictly between the two numbers.",
+          "competingRationale": "The multiples form a progression, but an AP formula or sum is unnecessary. The number of interior multiples depends on the endpoints’ residue classes.",
+          "reviewerId": "/root/pilot_candidates"
+        }
+      }
+    }
+  ],
+  "reviewedOn": "2026-12-04"
+}

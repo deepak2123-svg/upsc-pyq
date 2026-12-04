@@ -5,7 +5,7 @@ import { printPromptLines } from '../lib/print-shared-context.ts';
 
 const read = path => JSON.parse(readFileSync(path, 'utf8'));
 const paper = read('content/cse-2025-csat-official-paper.json');
-const placements = read('content/cse-2025-csat-preparation-placements.json');
+const release = read('content/thematic-placement-releases.json').releases.find(row => row.revision === 'cse-2025-csat-thematic-v1');
 const {options:key} = read('content/audits/cse-2025-csat-key-transcriptions.json');
 const worker = import('../dist/server/index.js');
 const recipe = {version:5,paperKeys:['CSE:csat:2025'],count:'all',order:'newest',durationMinutes:120};
@@ -49,13 +49,17 @@ test('2025 CSAT has a separate answer-free paper, unique placements and correct 
   assert.deepEqual(shuffled.questions.find(item=>item.questionNumber===12).sharedContext,paper.questions[11].sharedContext);
 
   const inventory = await (await send('/api/pyqs/inventory?preparationExam=CSE')).json();
-  const leaves = inventory.nodes.filter(node=>node.subjectId==='subject:csat'&&node.kind==='subtopic');
-  const placements2025 = leaves.flatMap(node=>node.questionIdsByExam.CSE).filter(id=>id.startsWith('cse-2025-csat-'));
-  assert.deepEqual(placements2025.sort(),[...ids].sort());
+  const leaves = inventory.nodes.filter(node=>node.subjectId==='subject:csat'&&node.kind==='subtopic'&&!node.legacyOnly);
+  const byId = new Map(snapshot.questions.map(question => [question.id, question]));
+  const placements = release.placements.filter(row => row.viewId === 'cse-csat');
+  assert.deepEqual(placements.map(row => row.questionId).sort(), [...ids].sort());
   for (const placement of placements) {
-    assert.ok(leaves.find(node=>node.id===placement.subtopicId)?.questionIdsByExam.CSE.includes(placement.questionId));
+    const expected = [placement.primaryLeafId, ...placement.additionalLeafIds].sort();
+    const actual = leaves.filter(leaf => leaf.questionIdsByExam.CSE.includes(placement.questionId)).map(leaf => leaf.id).sort();
+    assert.deepEqual(actual, expected);
+    assert.equal(byId.get(placement.questionId).subtopic, leaves.find(leaf => leaf.id === placement.primaryLeafId).label);
   }
-  assert.equal(placements.find(placement=>placement.questionId===ids[14]).subtopicId.split(':').at(-1),'cubes-and-spatial-reasoning');
+  assert.equal(placements.find(placement=>placement.questionId===ids[14]).primaryLeafId.split(':').at(-1),'cubes-and-spatial-reasoning');
   const gs = await (await send('/api/practice-snapshots',{...recipe,paperKeys:['CSE:paper:2025']})).json();
   assert.equal(gs.questions.length,100);
   assert.ok(gs.questions.every(question=>!ids.includes(question.id)));

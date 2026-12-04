@@ -27,6 +27,26 @@ The paper uses 120 minutes, a correct award of 2.5 marks, a wrong-answer penalty
 - [Key readings](../content/audits/cse-2025-csat-key-transcriptions.json)
 - [Question ledger](../content/audits/cse-2025-csat-review.json)
 
+## Cross-exam thematic review
+
+Two independent reviews assessed all 80 questions against all nine preparation views. They agreed with high confidence on 652 of 720 view decisions. The remaining 68 received adjudication across 37 questions. All 80 are Static. The 29 reading questions fit each defence English syllabus because their passages provide the knowledge needed to solve them.
+
+The CDS Number system gained **Place value and digit constraints**. It covers decimal digit restrictions, carrying and borrowing, repeated-digit arithmetic, and positions in strings of written numbers. Q29 on column borrowing and Q48 on locating a digit in a concatenated number sequence are positive examples. Q35 instead requires prime-factor multiplicity and belongs in Divisibility. Q58 and Q69 also test this boundary. Arithmetic operations and decimal representation sit within the official CDS Arithmetic syllabus. [UPSC CDS syllabus](https://upsc.gov.in/uploads/2026/05/Combined-Defence-Services-Examination-I-2026-Notice-E.pdf#page=19)
+
+The NDA review used the 24 existing chapters. Standalone commercial percentages and work-rate questions stay in the applicable CSAT and CDS categories. The NDA number-system leaf covers digit structure and divisibility alongside logarithms. [UPSC NDA syllabus](https://upsc.gov.in/uploads/2026/07/Notific-NDA-NA-I-2025-Engl-11122024F-1.pdf#page=18)
+
+- [Independent review A](../content/staging/cse-2025-csat-thematic-review-a.json)
+- [Independent review B](../content/staging/cse-2025-csat-thematic-review-b.json)
+- [Adjudicated decisions](../content/staging/cse-2025-csat-thematic-adjudication.json)
+
+The release confirms 227 memberships, including 150 additions and seven former CSAT memberships retired. The CSE CSAT library keeps all 80 questions. NDA Maths gains 30 unique questions and CDS Maths gains 38. Each defence English library has 29, including the two already published. Question text, passages, options and official answers retain their source hashes.
+
+Run the read-only publisher check to reproduce the placements from the review decisions.
+
+```sh
+node --import tsx scripts/build-cse-2025-csat-thematic-release.mjs --check content/staging/cse-2025-csat-thematic-review-a.json content/staging/cse-2025-csat-thematic-review-b.json content/staging/cse-2025-csat-thematic-adjudication.json
+```
+
 ## Local release verification
 
 The production build and 316 automated tests passed. Eight Chromium scenarios across the four published or candidate CSE papers passed in the isolated preview, including a timed 2025 CSAT PDF, answer reload, results, coverage and the Trends topic link. The 13-page PDF was visually inspected. Its 80 source headings, 320 option labels and 80 answer-key cells were checked against the reviewed ledger.

@@ -6,6 +6,7 @@ import { geomorphicReviewPlacements } from '../../../lib/geomorphic-review-place
 import { getPreparationInventory, preparationQuestionIds, getPreparationQuestions, preparationPathResolver } from '../../../lib/preparation-catalog';
 import { isPreparationExam } from '../../../lib/preparation-exams';
 import { wasCseGsPlacementSubject } from '../../../lib/prelims-pdf-projection';
+import { isCseCsat } from '../../../lib/cse-paper';
 import { allocateCustomPractice, CUSTOM_PRACTICE_MAX_QUESTIONS, customPracticeMix, customPracticePool, customPracticeViews } from "../../../lib/custom-practice";
 import { buildSelectionIndex } from "../../../lib/practice-selection";
 import { PYQ_EXAMS, getExamQuestions, getLegacyQuestionPath, getSubjectPracticeInventory, isPyqExam, pyqQuestions, type PracticeInventoryNode, type PyqExam, type PyqQuestion } from "../../../lib/pyq-catalog";
@@ -378,7 +379,9 @@ export async function POST(request: Request) {
       : 'version' in recipe && recipe.version === 4 && !recipe.frozenScopes?.some(scope => scope.id.startsWith('draft:') && scope.questionIdsByExam[question.exam].includes(question.id))
         ? { scopeIds: recipe.paths.filter(item => item.exams.includes(question.exam)).map(item => item.subtopicId) }
         : undefined;
-    const path = question.exam === 'CSE' && resolveCsePaperPath ? resolveCsePaperPath(question) : resolvePath(question, selection);
+    const path = question.exam === 'CSE' && resolveCsePaperPath
+      ? resolveCsePaperPath(question, isCseCsat(question) ? { viewId: 'cse-csat' } : undefined)
+      : resolvePath(question, selection);
     const reviewStatus = questionReview(question.id)?.status;
     const answerKeyStatus = paperExclusionStatus(question.id)
       ?? (reviewStatus === 'official-provisional' || reviewStatus === 'reasoned-verified' ? reviewStatus : undefined);

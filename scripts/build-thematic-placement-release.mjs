@@ -17,8 +17,9 @@ function check(condition, message) {
   if (!condition) throw new Error(message);
 }
 
-function loadLayout(label, evidence, baseline, correctionScope) {
-  const { errors, approved } = verifyThematicEvidence({ ...evidence, leaves: baseline?.leaves }, { requirePaperScope: true, correctionScope });
+function loadLayout(label, evidence, baseline, verifierOptions) {
+  const { errors, approved } = verifyThematicEvidence({ ...evidence, leaves: baseline?.leaves }, { ...verifierOptions, requirePaperScope: true });
+  const { correctionScope } = verifierOptions;
   check(errors.length === 0, `${label} evidence failed verification:\n${errors.join('\n')}`);
   check(Array.isArray(baseline?.runtime), `Missing ${label} baseline runtime memberships.`);
   const leaves = new Set(baseline.leaves.map(row => key(row.viewId, row.leafId)));
@@ -64,10 +65,10 @@ function loadLayout(label, evidence, baseline, correctionScope) {
 }
 
 /** Compile release rows exclusively from verified semantic evidence. */
-export function buildThematicPlacementRelease({ revision, officialEvidence, officialBaseline, legacyEvidence, legacyBaseline }, { correctionScope } = {}) {
+export function buildThematicPlacementRelease({ revision, officialEvidence, officialBaseline, legacyEvidence, legacyBaseline }, verifierOptions = {}) {
   check(typeof revision === 'string' && revisionPattern.test(revision), 'Invalid thematic release revision.');
-  const official = loadLayout('PDF syllabus', officialEvidence, officialBaseline, correctionScope);
-  const legacy = loadLayout('Legacy syllabus', legacyEvidence, legacyBaseline, correctionScope);
+  const official = loadLayout('PDF syllabus', officialEvidence, officialBaseline, verifierOptions);
+  const legacy = loadLayout('Legacy syllabus', legacyEvidence, legacyBaseline, verifierOptions);
   check(isDeepStrictEqual(official.occurrences, legacy.occurrences), 'The two layouts disagree on source slots or dispositions.');
   check(isDeepStrictEqual(official.hashes, legacy.hashes), 'The two layouts disagree on source question IDs or hashes.');
   for (const id of new Set([...official.placements.keys(), ...legacy.placements.keys()])) {

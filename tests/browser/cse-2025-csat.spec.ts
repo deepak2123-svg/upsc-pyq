@@ -62,8 +62,10 @@ test('2025 CSAT coverage appears independently in Papers and Trends', async ({pa
   await expect(cart.getByRole('link')).toHaveCount(0);
   await page.goto('/trends?exam=CSE&view=cse-csat');
   expect(await page.getByRole('columnheader',{name:'80 / 80',exact:true}).count()).toBeGreaterThanOrEqual(2);
-  await expect(page.getByText(/\d+ questions · 6 components/)).toBeVisible();
+  const chart = page.getByRole('region',{name:'Annual ranking chart'});
+  await expect(chart.getByRole('button',{name:/Basic Numeracy · 2025 · 30 questions/})).toBeVisible();
+  await expect(chart.getByRole('button',{name:/Comprehension and Communication · 2025 · 29 questions/})).toBeVisible();
   await expect(page.getByRole('link',{name:'2025',exact:true})).toHaveAttribute('href','/papers/cse-2025-csat');
-  await page.getByRole('button',{name:/Comprehension and Communication/}).click();
+  await page.getByRole('table').getByRole('button',{name:/Comprehension and Communication/}).click();
   await expect(page.getByRole('link',{name:'Reading comprehension'})).toHaveAttribute('href',/view=cse-csat.*reading-comprehension/);
 });

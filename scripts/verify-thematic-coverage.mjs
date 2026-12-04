@@ -45,7 +45,7 @@ function requireSet(expected, actual, label, errors) {
   }
 }
 
-function checkReview(review, leaves, label, errors, { tentative = false } = {}) {
+function checkReview(review, leaves, label, errors, { tentative = false, adjudicateUnavailableProposals = false } = {}) {
   if (!hasEvidence(review?.reviewerId) || !reviewDecisions.has(review.decision) || !hasEvidence(review.rationale)) {
     errors.push(`Incomplete semantic review for ${label}.`);
     return;
@@ -65,8 +65,9 @@ function checkReview(review, leaves, label, errors, { tentative = false } = {}) 
   } else if (rows.size) {
     errors.push(`A ${review.decision} review cannot contain approved placements for ${label}.`);
   }
-  for (const placement of rows.values()) {
-    if (!leaves.has(placement.leafId)) errors.push(`Invalid destination leaf for ${label}: ${placement.leafId}.`);
+  const unavailablePlacements = [...rows.keys()].filter(leafId => !leaves.has(leafId));
+  if (!tentative || !adjudicateUnavailableProposals) {
+    for (const leafId of unavailablePlacements) errors.push(`Invalid destination leaf for ${label}: ${leafId}.`);
   }
   return {
     identity: review.reviewerId.trim().toLowerCase(),
@@ -74,16 +75,17 @@ function checkReview(review, leaves, label, errors, { tentative = false } = {}) 
     decision: review.decision,
     confidence: review.confidence,
     placements: [...rows.values()],
+    unavailablePlacements,
   };
 }
 
-function decide(row, leaves, label, errors) {
+function decide(row, leaves, label, errors, adjudicateUnavailableProposals) {
   const rows = list(row.reviews, `reviews for ${label}`, errors);
   if (rows.length !== 2) {
     errors.push(`Expected two semantic reviews for ${label}.`);
     return;
   }
-  const [first, second] = rows.map(review => checkReview(review, leaves, label, errors, { tentative: true }));
+  const [first, second] = rows.map(review => checkReview(review, leaves, label, errors, { tentative: true, adjudicateUnavailableProposals }));
   if (!first || !second) return;
   if (first.identity === second.identity) {
     errors.push(`Reviewer identities must differ for ${label}.`);
@@ -94,7 +96,7 @@ function decide(row, leaves, label, errors) {
     return;
   }
   const needsAdjudication = first.outcome !== second.outcome
-    || [first, second].some(review => review.decision === 'gap' || review.confidence !== 'high' || review.placements.length > 2);
+    || [first, second].some(review => review.decision === 'gap' || review.confidence !== 'high' || review.placements.length > 2 || review.unavailablePlacements.length);
   if (!row.adjudication) {
     if (!needsAdjudication) return first;
     errors.push(`Adjudication required for ${label}.`);
@@ -113,7 +115,7 @@ function decide(row, leaves, label, errors) {
   return final;
 }
 
-function reviewEvidence(input, { requirePaperScope = false, correctionScope } = {}) {
+function reviewEvidence(input, { requirePaperScope = false, correctionScope, adjudicateUnavailableProposals = false } = {}) {
   const errors = [];
   const expectedTargets = new Set(THEMATIC_TARGETS);
   const targets = indexBy(input?.targets === undefined ? THEMATIC_TARGETS : input.targets,
@@ -203,7 +205,7 @@ function reviewEvidence(input, { requirePaperScope = false, correctionScope } = 
     requireSet(questionTargets, decisions, `destination decision for ${questionId}`, errors);
     for (const [viewId, row] of decisions) {
       if (!leaves.has(viewId)) continue;
-      const final = decide(row, leaves.get(viewId), `${questionId} in ${viewId}`, errors);
+      const final = decide(row, leaves.get(viewId), `${questionId} in ${viewId}`, errors, adjudicateUnavailableProposals);
       if (!final) continue;
       destinationDecisions += 1;
       for (const { leafId, role } of final.placements) {

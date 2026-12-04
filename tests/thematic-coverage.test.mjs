@@ -170,6 +170,22 @@ test('fails on a leaf outside the approved destination', () => {
   assert.match(errors, /Invalid entry in runtime memberships/);
 });
 
+test('explicitly enabling unavailable proposals preserves reviewer evidence and still requires a valid final leaf', () => {
+  const input = fixture();
+  const decision = input.questions[0].decisions[0];
+  const unavailable = { leafId: 'unavailable', role: 'primary' };
+  decision.reviews[0].placements = [unavailable];
+  decision.reviews[1].placements = [unavailable];
+  const options = { adjudicateUnavailableProposals: true };
+  assert.match(verifyThematicEvidence(input, options).errors.join('\n'), /Adjudication required/);
+  decision.adjudication = { ...review('Reviewer C', 'approved', [unavailable]),
+    competingRationale: 'The ordering skill needs the registered counting leaf.' };
+  assert.match(verifyThematicEvidence(input, options).errors.join('\n'), /Invalid destination leaf for adjudication/);
+  decision.adjudication.placements = [primary, additional];
+  assert.deepEqual(verifyThematicCoverage(input, options).errors, []);
+  assert.match(verifyThematicEvidence(input).errors.join('\n'), /Invalid destination leaf/);
+});
+
 test('catches an unapproved replacement even when the runtime membership count matches', () => {
   const input = fixture();
   input.runtime[0].year = 2024;

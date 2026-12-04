@@ -42,9 +42,10 @@ export const englishSyllabus: readonly SyllabusSection[] = [
     ['Cloze passages', ['Grammar in context', 'Vocabulary in context', 'Logical connections']],
   ]],
 ];
+const placeValueAndDigitConstraints = 'Place value and digit constraints';
 export const elementaryMaths: readonly SyllabusSection[] = [
   ['Arithmetic', [
-    ['Number system', ['Integers and fractions', 'HCF and LCM', 'Divisibility', 'Powers, roots and logarithms']],
+    ['Number system', ['Integers and fractions', 'HCF and LCM', 'Divisibility', 'Powers, roots and logarithms', placeValueAndDigitConstraints]],
     ['Commercial arithmetic', ['Ratio and proportion', 'Percentages', 'Profit and loss', 'Simple and compound interest']],
     ['Applied arithmetic', ['Time and work', 'Speed, time and distance', 'Averages and mixtures']],
   ]],
@@ -83,7 +84,7 @@ export const csatSyllabus: readonly SyllabusSection[] = [
   ]],
   ['Basic Numeracy', [
     ...elementaryMaths[0][1].map(([chapter, leaves]): [string, readonly string[]] => [chapter,
-      chapter === 'Number system' ? [...leaves, 'Counting and arrangements', 'Place value and digit constraints']
+      chapter === 'Number system' ? [...leaves.filter(leaf => leaf !== placeValueAndDigitConstraints), 'Counting and arrangements', placeValueAndDigitConstraints]
         : chapter === 'Commercial arithmetic' ? [...leaves, 'Discount', 'Partnership']
         : chapter === 'Applied arithmetic' ? [...leaves, 'Probability', 'Pipes and cisterns', 'Boats and streams'] : leaves]),
     ['Expressions and equations', ['Simultaneous equations and inequalities', 'Algebraic expressions and simplification']],

@@ -141,8 +141,8 @@ test('three target syllabuses expose the agreed paper structure and bounded empt
   assert.ok(cse.nodes.some(n => n.label === 'Data Interpretation'));
   for (const data of [nda, cds]) {
     const english = data.subjects.find(node => node.id === 'subject:english');
-    assert.deepEqual(english.examCounts, { NDA: 1250, CSE: 2, CDS: 0, CAPF: 0 });
-    assert.equal(english.questionCount, 1252);
+    assert.deepEqual(english.examCounts, { NDA: 1250, CSE: 29, CDS: 0, CAPF: 0 });
+    assert.equal(english.questionCount, 1279);
   }
 });
 

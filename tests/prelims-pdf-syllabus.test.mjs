@@ -187,6 +187,33 @@ test('Science placement corrections launch exact original source and score all o
   }
 });
 
+test('2025 CSAT Maths launches from reviewed NDA and CDS leaves with CSE attribution', async () => {
+  const cases = [
+    ['NDA', 'subtopic:nda-mathematics:nda-mathematics:set-relation-function-and-number-system:logarithms-and-number-systems', [28]],
+    ['CDS', 'subtopic:cds-mathematics:arithmetic:number-system:place-value-and-digit-constraints', [29, 48, 58, 69]],
+  ];
+  for (const [exam, leafId, numbers] of cases) {
+    const data = inventory.get(exam);
+    const leaf = data.nodes.find(node => node.id === leafId);
+    assert.ok(leaf, leafId);
+    const response = await request(url, { ...recipe(exam, [leaf], 'CSE'), yearsByExam: { CSE: [2025] } });
+    assert.equal(response.status, 201);
+    const { questions } = await response.json();
+    assert.deepEqual(questions.map(question => question.id).sort(),
+      leaf.questionIdsByExam.CSE.filter(id => data.questionYearsById[id] === 2025).sort());
+    if (exam === 'CDS') assert.equal(questions.length, numbers.length);
+    for (const number of numbers) {
+      const id = 'cse-2025-csat-' + number;
+      const question = questions.find(question => question.id === id);
+      const original = csat2025.questions.find(question => question.id === id);
+      assert.deepEqual([question.exam, question.year, question.paper, question.questionNumber, question.subtopic],
+        ['CSE', 2025, original.paper, number, leaf.label]);
+      assert.deepEqual(question.options, original.options);
+      assert.ok(!('answer' in question) && !('acceptedAnswers' in question));
+    }
+  }
+});
+
 test('two PDF placements build one answer-free question with source and year filters',async()=>{
   const id = 'cse-2013-gs-i-54';
   const nodes = ['12','13'].map(n=>leaves('CSE','pdf-gs:geography/physical-geography/'+n)
