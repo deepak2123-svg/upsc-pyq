@@ -6,7 +6,7 @@ type Release={
   source:{year:number;session:string;originalPdfUrl:string};
   evidence:{scored:number;droppedQuestions:number[]};
   questions:{
-    id:string;questionNumber:number;acceptedAnswers:string[];figureKey?:string;figureAfter?:string;
+    id:string;questionNumber:number;acceptedAnswers:string[];figureKey?:string;figureAfter?:string;optionFigures?:Record<string,string>;
     promptLines:string[];sharedContext?:{id:string;promptLines:string[]};source:{originalPage:number;editorialCaveat?:string};
   }[];
 };
@@ -43,6 +43,14 @@ for(const {paperId,source,evidence,questions} of releases) {
       else await expect(figure).toBeVisible();
       if(sharedFigure) printedFigureContexts.add(sharedFigure);
     }
+    const visualOptionQuestions=questions.filter(q=>q.optionFigures);
+    for(const question of visualOptionQuestions){
+      const item=printed.nth(question.questionNumber-1);
+      for(const [letter,path] of Object.entries(question.optionFigures!)){
+        await expect(item.locator('[data-option-key="'+letter+'"] img')).toHaveAttribute('src',path);
+      }
+      await expect(item).toHaveAttribute('data-keep-together','true');
+    }
     const printedKey=await print.locator('.print-answer-key tbody tr').evaluateAll(rows=>rows.flatMap(row=>{
       const cells=Array.from(row.querySelectorAll('td'),cell=>cell.textContent.trim());
       return [0,3].filter(index=>Number(cells[index])).map(index=>[Number(cells[index]),cells[index+1]] as const);
@@ -76,6 +84,17 @@ for(const {paperId,source,evidence,questions} of releases) {
     if(figureQuestions.length){
       await page.setViewportSize({width:390,height:844});
       await expect(page.locator('.practice-question').getByRole('img')).toBeVisible();
+      await page.setViewportSize({width:1600,height:1000});
+    }
+    for(const question of visualOptionQuestions){
+      await navigate(question.questionNumber);
+      await page.setViewportSize({width:390,height:844});
+      for(const [letter,path] of Object.entries(question.optionFigures!)){
+        const buttons=page.getByRole('group',{name:'Answer options'}).getByRole('button');
+        const option=buttons.nth('ABCD'.indexOf(letter)).getByRole('img');
+        await expect(option).toHaveAttribute('src',path);
+        await expect.poll(()=>option.evaluate(element=>element instanceof HTMLImageElement&&element.complete&&element.naturalWidth>0)).toBe(true);
+      }
       await page.setViewportSize({width:1600,height:1000});
     }
     const shared=questions.find(q=>q.sharedContext);

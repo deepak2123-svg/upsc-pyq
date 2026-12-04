@@ -48,6 +48,12 @@ for(const release of releases){
         assert.equal(createHash('sha256').update(readFileSync('public'+published.figureKey)).digest('hex'),published.source.figureSha256);
         assert.deepEqual(q.figure, {src:published.figureKey,alt:published.figureAlt,...(published.figureAfter && {after:published.figureAfter})});
       }
+      if(published.optionFigures){
+        assert.deepEqual(q.optionFigures,published.optionFigures);
+        for(const [label,path] of Object.entries(published.optionFigures)){
+          assert.equal(createHash('sha256').update(readFileSync('public'+path)).digest('hex'),published.source.optionFigureSha256[label]);
+        }
+      }
     }
     const [nda,...others]=await inventories;
     const prefix=paperId.replace(/mathematics$/,'maths-');

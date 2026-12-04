@@ -47,6 +47,10 @@ const questions = reviewed.map(row => {
   const sourceText = promptLines.join('\n');
   const status = answers.length ? 'official-final' : 'withdrawn';
   const figureSha256 = row.figureKey && sha256(readFileSync('public' + row.figureKey));
+  const optionFigureSha256 = row.optionFigures && Object.fromEntries(Object.entries(row.optionFigures).map(([letter,path])=>{
+    assert.ok(Object.hasOwn(row.options,letter));
+    return [letter,sha256(readFileSync('public' + path))];
+  }));
   const originalPages = row.pdfPages ?? [row.pdfPage];
   assert.ok(originalPages.includes(row.pdfPage));
   return {
@@ -63,11 +67,13 @@ const questions = reviewed.map(row => {
       : 'UPSC dropped this question from scoring.',
     requiresFigure:Boolean(row.figureKey), figureKey:row.figureKey ?? null, figureAlt:row.figureAlt ?? null,
     ...(row.figureAfter && {figureAfter:row.figureAfter}),
+    ...(row.optionFigures && {optionFigures:row.optionFigures}),
     additionalPaths:[], preparationScope:'maths', classificationTags:['Static'],
     source:{
       dataset:book, exam:'NDA', year, session, paper,
       questionNumber:row.number, questionPaperUrl:source.originalPdfUrl, originalPdfSha256:source.originalPdfSha256,
       originalPage:row.pdfPage, originalPages, printedPage:row.printedPage ?? row.pdfPage, ...(figureSha256 && {figureSha256}),
+      ...(optionFigureSha256 && {optionFigureSha256}),
       bookletSeries:'A', paperCode:source.bookletCode, examDate:source.examinationDate, answerStatus:status,
       answerSource:key.url, keyPage:1, keySha256:key.sha256, officialAcceptedOptions:answers, displayedAcceptedOptions:answers,
       optionsReordered:false, classificationRationale:row.rationale, secondPass:row.placementReview, reviewedAt,
@@ -97,7 +103,9 @@ const placements = questions.filter(q => q.acceptedAnswers.length).map(q => ({
 const slots = questions.map(q => ({
   number:q.questionNumber, canonicalQuestionId:q.id, accountingAction:'new',
   disposition:q.source.answerStatus, sourcePages:q.source.originalPages,
-  reproduction:{sourceTextHash:q.sourceTextHash, optionsHash:sha256(JSON.stringify(q.options)), ...(q.source.figureSha256 && {figureKey:q.figureKey,figureSha256:q.source.figureSha256})},
+  reproduction:{sourceTextHash:q.sourceTextHash, optionsHash:sha256(JSON.stringify(q.options)),
+    ...(q.source.figureSha256 && {figureKey:q.figureKey,figureSha256:q.source.figureSha256}),
+    ...(q.source.optionFigureSha256 && {optionFigures:q.optionFigures,optionFigureSha256:q.source.optionFigureSha256})},
   classification:{primaryId:q.taxonomyId, rationale:q.source.classificationRationale, secondPass:q.source.secondPass},
   answerEvidence:{
     page:1, acceptedOptions:q.acceptedAnswers, optionTexts:q.acceptedAnswers.map(letter => q.options[letter]),

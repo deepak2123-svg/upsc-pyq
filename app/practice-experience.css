@@ -426,6 +426,7 @@
 .print-question-prompt .question-figure:has(img[src^="/question-figures/cse-"]) { width: min(100%, 73mm); }
 .print-question-prompt .question-figure img[src^="/question-figures/cse-"] { max-height: 82mm; object-fit: contain; }
 .print-option-list .practice-option-image { max-height: 13mm; }
+.print-option-list .practice-option-image[src^="/question-figures/nda-"] { max-height: 21mm; }
 .print-option-list { display: grid; grid-template-columns: 1fr; gap: 2px; margin: 6px 0 0; break-before: avoid; break-inside: avoid; page-break-before: avoid; page-break-inside: avoid; font-family: var(--font-reading), Georgia, serif; font-size: 10.5px; line-height: 1.3; }
 .print-option-list > div { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 2px; }
 .print-option-list b { font-weight: 650; }
