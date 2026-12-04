@@ -1,0 +1,1064 @@
+[
+  {
+    "questionId": "nda-2022-i-maths-1",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:matrices-and-determinants:determinants-and-properties",
+    "rationale": "Relate the two arrays by transposition and an even column permutation, then factor their common determinant.",
+    "confidence": "high",
+    "secondPass": "A cyclic permutation of three columns preserves the determinant, whose expansion is the negative half of a sum of squared differences."
+  },
+  {
+    "questionId": "nda-2022-i-maths-2",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:matrices-and-determinants:determinants-and-properties",
+    "rationale": "Factor a variable from each column, then evaluate the remaining determinant of differences.",
+    "confidence": "high",
+    "secondPass": "The degrees in each column give a common factor, leaving the Vandermonde determinant in the printed variable order."
+  },
+  {
+    "questionId": "nda-2022-i-maths-3",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:matrices-and-determinants:determinants-and-properties",
+    "rationale": "Factor the cyclic determinant to test each proposed zero condition.",
+    "confidence": "high",
+    "secondPass": "The three statements can be compared directly with the linear and quadratic factors of the determinant."
+  },
+  {
+    "questionId": "nda-2022-i-maths-4",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:matrices-and-determinants:types-and-operations",
+    "rationale": "Compute compatible row and column products and check left distributivity.",
+    "confidence": "high",
+    "secondPass": "The order of multiplication affects the shape and entries, and the third statement invokes the distributive law."
+  },
+  {
+    "questionId": "nda-2022-i-maths-5",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:matrices-and-determinants:adjoint-and-inverse",
+    "rationale": "Evaluate the determinant and apply the identity for a matrix multiplied by its adjugate.",
+    "confidence": "high",
+    "secondPass": "The adjugate product identity determines which scalar multiple of the identity matrix is obtained."
+  },
+  {
+    "questionId": "nda-2022-i-maths-6",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:matrices-and-determinants:determinants-and-properties",
+    "rationale": "Simplify the double-angle expressions to identify a row dependence and determine singularity.",
+    "confidence": "high",
+    "secondPass": "The first row is twice the second after applying the two equivalent double-angle expressions, making the determinant vanish regardless of the third row."
+  },
+  {
+    "questionId": "nda-2022-i-maths-7",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:matrices-and-determinants:adjoint-and-inverse",
+    "rationale": "Use the identities for products of a nonsingular matrix and its adjugate to evaluate the three claims.",
+    "confidence": "high",
+    "secondPass": "Nonsingularity makes the determinant nonzero and the products in both orders equal to a scalar identity."
+  },
+  {
+    "questionId": "nda-2022-i-maths-8",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:matrices-and-determinants:types-and-operations",
+    "rationale": "Test whether zero products and identity products imply the stated conclusions for square matrices.",
+    "confidence": "high",
+    "secondPass": "The item asks how null and identity matrices behave under multiplication, including the product in reverse order."
+  },
+  {
+    "questionId": "nda-2022-i-maths-9",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:matrices-and-determinants:determinants-and-properties",
+    "rationale": "Recognize that transposition preserves the identity, then evaluate the determinant of the sum.",
+    "confidence": "high",
+    "secondPass": "The three equal diagonal entries determine the value of the determinant of the scaled identity."
+  },
+  {
+    "questionId": "nda-2022-i-maths-10",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:matrices-and-determinants:adjoint-and-inverse",
+    "rationale": "Cancel the nonsingular matrices using their inverses and then check the two remaining identities.",
+    "confidence": "high",
+    "secondPass": "The two products reduce to identities by inverse multiplication, which is the decisive use of the nonsingularity assumption."
+  },
+  {
+    "questionId": "nda-2022-i-maths-11",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:binomial-theorem-and-mathematical-induction:binomial-expansion",
+    "rationale": "Combine the conjugate binomial factors and count the nonzero terms after expansion.",
+    "confidence": "high",
+    "secondPass": "Combining the factors before expanding gives the actual number of distinct powers."
+  },
+  {
+    "questionId": "nda-2022-i-maths-12",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:binomial-theorem-and-mathematical-induction:general-and-middle-terms",
+    "rationale": "Locate the middle coefficient and compare the two coefficients placed symmetrically in the expansion.",
+    "confidence": "high",
+    "secondPass": "The sixth term is the middle one in degree ten, and the third and ninth terms are symmetric."
+  },
+  {
+    "questionId": "nda-2022-i-maths-13",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:permutation-and-combination:combinations",
+    "rationale": "Use complementary selection counts to deduce the integer n and calculate the requested combination.",
+    "confidence": "high",
+    "secondPass": "The equality compares two distinct selection sizes from a fixed number of elements, leading to the complement rule."
+  },
+  {
+    "questionId": "nda-2022-i-maths-14",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:permutation-and-combination:combinations",
+    "rationale": "Pair each alternating term with the combination whose selection size is complementary.",
+    "confidence": "high",
+    "secondPass": "Replacing a selected subset with its complement gives the equal pairings with opposite signs."
+  },
+  {
+    "questionId": "nda-2022-i-maths-15",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:permutation-and-combination:fundamental-counting-principle",
+    "rationale": "Fix the hundreds digit, count allowed odd units digits, then choose an unused tens digit.",
+    "confidence": "high",
+    "secondPass": "Each digit position contributes an allowed choice, with order and the no-repeat condition already encoded by the positions."
+  },
+  {
+    "questionId": "nda-2022-i-maths-16",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:permutation-and-combination:permutations",
+    "rationale": "Arrange the two vowels in distinct odd positions and then arrange the remaining letters.",
+    "confidence": "high",
+    "secondPass": "The constraint attaches to the positions of individual letters, so their order matters."
+  },
+  {
+    "questionId": "nda-2022-i-maths-17",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:polynomials-quadratic-equations-and-inequalities:quadratic-equations",
+    "rationale": "Use the sum and product of the original roots to compute the coefficients for the cubes specified as roots of the second equation.",
+    "confidence": "high",
+    "secondPass": "The two new roots are cubes of the original roots, linking the coefficients through the cube-sum identity."
+  },
+  {
+    "questionId": "nda-2022-i-maths-18",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:polynomials-quadratic-equations-and-inequalities:quadratic-equations",
+    "rationale": "Express the sum and product of a and b in terms of the displayed roots, then form their monic quadratic.",
+    "confidence": "high",
+    "secondPass": "The target polynomial is reconstructed from the elementary relations between roots and coefficients."
+  },
+  {
+    "questionId": "nda-2022-i-maths-19",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:polynomials-quadratic-equations-and-inequalities:quadratic-equations",
+    "rationale": "Set the discriminant to zero and factor the resulting expression in a, b and c.",
+    "confidence": "high",
+    "secondPass": "Equal roots require a vanishing discriminant, which yields the displayed linear condition."
+  },
+  {
+    "questionId": "nda-2022-i-maths-20",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:polynomials-quadratic-equations-and-inequalities:quadratic-equations",
+    "rationale": "Combine the difference of squared roots with their known sum and then determine their product.",
+    "confidence": "high",
+    "secondPass": "The original coefficients determine the sum, allowing the difference-of-squares condition to fix the constant term."
+  },
+  {
+    "questionId": "nda-2022-i-maths-21",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:set-relation-function-and-number-system:logarithms-and-number-systems",
+    "rationale": "Count the factors of five in the factorial sum after removing its common factorial factor.",
+    "confidence": "high",
+    "secondPass": "This tests divisibility and the highest power of a prime in an integer."
+  },
+  {
+    "questionId": "nda-2022-i-maths-22",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:sequence-and-series:series-and-summation",
+    "rationale": "Rewrite each factorial-weighted summand as the difference of consecutive factorials.",
+    "confidence": "high",
+    "secondPass": "The printed products form a telescoping finite series after factorial notation is recognized."
+  },
+  {
+    "questionId": "nda-2022-i-maths-23",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:set-relation-function-and-number-system:sets-and-venn-diagrams",
+    "rationale": "Count subsets of the outer set, whose sole element is itself a set.",
+    "confidence": "high",
+    "secondPass": "The nested braces distinguish one element from the three entries inside that element."
+  },
+  {
+    "questionId": "nda-2022-i-maths-24",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:sequence-and-series:geometric-progressions",
+    "rationale": "Check the common ratio after squaring, reciprocating and taking square roots of the terms.",
+    "confidence": "high",
+    "secondPass": "Each assertion is about preserving multiplicative ratios under the stated positive-term transformations."
+  },
+  {
+    "questionId": "nda-2022-i-maths-25",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:sequence-and-series:harmonic-progressions",
+    "rationale": "Take reciprocals of the three given terms and use the middle-term relation for an arithmetic progression.",
+    "confidence": "high",
+    "secondPass": "The harmonic progression condition is the starting test, yielding a relation between the original a, b and c."
+  },
+  {
+    "questionId": "nda-2022-i-maths-26",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:trigonometry-ratios-identities-and-equations:compound-and-multiple-angles",
+    "rationale": "Use the double-angle identity to express the squared tangent and cotangent sum at the given angle.",
+    "confidence": "high",
+    "secondPass": "Combining the two ratios reduces the calculation to the sine of twice 15 degrees."
+  },
+  {
+    "questionId": "nda-2022-i-maths-28",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:trigonometry-ratios-identities-and-equations:compound-and-multiple-angles",
+    "rationale": "Use tangent subtraction to recover the tangent of beta, then apply the double-angle identity.",
+    "confidence": "high",
+    "secondPass": "The two successive angle operations, a difference and a doubling, determine the requested ratio."
+  },
+  {
+    "questionId": "nda-2022-i-maths-29",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:trigonometry-ratios-identities-and-equations:trigonometric-equations",
+    "rationale": "Rewrite the tangent of the compound angle and solve the equation on the specified interval.",
+    "confidence": "high",
+    "secondPass": "The interval constrains the values of the angle that can satisfy the displayed equation."
+  },
+  {
+    "questionId": "nda-2022-i-maths-30",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:trigonometry-ratios-identities-and-equations:trigonometric-equations",
+    "rationale": "Express cosine as sine of the complementary angle and use acuteness to determine theta.",
+    "confidence": "high",
+    "secondPass": "Solving the trigonometric equality on the acute-angle interval is the substantive step before the supplied exact sine."
+  },
+  {
+    "questionId": "nda-2022-i-maths-31",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:trigonometry-ratios-identities-and-equations:ratios-and-identities",
+    "rationale": "Obtain the magnitude of sine from tangent and use its possible signs in the relevant quadrants.",
+    "confidence": "high",
+    "secondPass": "A negative tangent allows two quadrants, whose sine values have the same magnitude and opposite signs."
+  },
+  {
+    "questionId": "nda-2022-i-maths-32",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:trigonometry-ratios-identities-and-equations:compound-and-multiple-angles",
+    "rationale": "Convert the fourth powers to squared double-angle expressions, using the supplementary arguments to simplify.",
+    "confidence": "high",
+    "secondPass": "The arguments make the magnitudes a complementary sine and cosine pair. The remaining product uses the double-angle identity."
+  },
+  {
+    "questionId": "nda-2022-i-maths-33",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:trigonometry-ratios-identities-and-equations:compound-and-multiple-angles",
+    "rationale": "Use the identity for the difference of squared sines to combine the two compound-angle terms.",
+    "confidence": "high",
+    "secondPass": "The sum and difference of the displayed arguments isolate a constant factor and the doubled angle."
+  },
+  {
+    "questionId": "nda-2022-i-maths-34",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:height-and-distance:height-and-distance-applications",
+    "rationale": "Set up tangent ratios for the flagstaff base and top from the same point, then eliminate the horizontal run.",
+    "confidence": "high",
+    "secondPass": "The measured elevations refer to two heights a known distance apart, and the sought quantity is the height of the tower."
+  },
+  {
+    "questionId": "nda-2022-i-maths-35",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:height-and-distance:height-and-distance-applications",
+    "rationale": "Express both shadow lengths using the fixed tower height and compare the new elevation with standard angles.",
+    "confidence": "high",
+    "secondPass": "The increase in ground shadow length gives the second tangent ratio in an elevation problem."
+  },
+  {
+    "questionId": "nda-2022-i-maths-36",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:properties-of-triangles-and-inverse-trigonometric-functions:inverse-trigonometric-functions",
+    "rationale": "Combine the two inverse tangents on the indicated branch to solve for x.",
+    "confidence": "high",
+    "secondPass": "The positive range of x establishes the principal angles being combined."
+  },
+  {
+    "questionId": "nda-2022-i-maths-37",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:properties-of-triangles-and-inverse-trigonometric-functions:inverse-trigonometric-functions",
+    "rationale": "Use the complementary relationship of principal inverse sine and inverse cosine, then find x.",
+    "confidence": "high",
+    "secondPass": "The two inverse ratios share one input, and their principal values add to a fixed angle."
+  },
+  {
+    "questionId": "nda-2022-i-maths-38",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:trigonometry-ratios-identities-and-equations:compound-and-multiple-angles",
+    "rationale": "Recognize the numerator and nonzero denominator of the tangent addition formula.",
+    "confidence": "high",
+    "secondPass": "The given relation directly determines the tangent of the sum, from which a listed representative angle follows."
+  },
+  {
+    "questionId": "nda-2022-i-maths-39",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:trigonometry-ratios-identities-and-equations:compound-and-multiple-angles",
+    "rationale": "Expand the product and identify the numerator and denominator of the tangent sum at theta plus nine theta.",
+    "confidence": "high",
+    "secondPass": "The requested angle is exactly the sum of the original arguments, so the tangent addition identity is decisive."
+  },
+  {
+    "questionId": "nda-2022-i-maths-40",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:trigonometry-ratios-identities-and-equations:angles-and-measures",
+    "rationale": "Pair the evenly spaced angles whose sines have equal magnitudes and opposite signs over a full turn.",
+    "confidence": "high",
+    "secondPass": "The full-cycle symmetry of sine cancels the terms without a summation formula for arbitrary angles."
+  },
+  {
+    "questionId": "nda-2022-i-maths-41",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:set-relation-function-and-number-system:sets-and-venn-diagrams",
+    "rationale": "Require 4 in each subset, then count the ways to choose the other elements of the four-element set.",
+    "confidence": "high",
+    "secondPass": "The defining condition is subset inclusion, with three memberships left free."
+  },
+  {
+    "questionId": "nda-2022-i-maths-42",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:set-relation-function-and-number-system:sets-and-venn-diagrams",
+    "rationale": "Test the two logical connectives using membership in unions and intersections.",
+    "confidence": "high",
+    "secondPass": "The distinction is between the negation of either membership and the negation of both memberships."
+  },
+  {
+    "questionId": "nda-2022-i-maths-43",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:set-relation-function-and-number-system:sets-and-venn-diagrams",
+    "rationale": "Compare what set equality implies for union, intersection and symmetric difference.",
+    "confidence": "high",
+    "secondPass": "Both assertions characterize equality using standard set operations."
+  },
+  {
+    "questionId": "nda-2022-i-maths-44",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:set-relation-function-and-number-system:relations-and-equivalence",
+    "rationale": "Factor the defining equation and check whether the resulting ordered pairs satisfy the three relation properties.",
+    "confidence": "high",
+    "secondPass": "The factored relation makes it possible to test reflexivity, symmetry and transitivity with concrete natural numbers."
+  },
+  {
+    "questionId": "nda-2022-i-maths-45",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:set-relation-function-and-number-system:relations-and-equivalence",
+    "rationale": "Reverse the ordered pairs that define the inverse relation and test preservation of the three properties.",
+    "confidence": "high",
+    "secondPass": "The question concerns how reflexivity, symmetry and transitivity behave when every ordered pair is reversed."
+  },
+  {
+    "questionId": "nda-2022-i-maths-46",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:complex-numbers:modulus-and-argument",
+    "rationale": "Rationalize the complex reciprocal and identify its principal angle from the signs of the components.",
+    "confidence": "high",
+    "secondPass": "The requested quantity is the angle of the complex number on its principal branch."
+  },
+  {
+    "questionId": "nda-2022-i-maths-47",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:complex-numbers:modulus-and-argument",
+    "rationale": "Find the modulus of the base and use the modulus-of-a-power identity.",
+    "confidence": "high",
+    "secondPass": "The high exponent can be handled through the base's distance from the origin."
+  },
+  {
+    "questionId": "nda-2022-i-maths-48",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:set-relation-function-and-number-system:logarithms-and-number-systems",
+    "rationale": "Reduce the factorial ratio to a product of integers and test the two claimed divisibilities.",
+    "confidence": "high",
+    "secondPass": "Both claims are about integer divisibility and can be checked at the first eligible values of n."
+  },
+  {
+    "questionId": "nda-2022-i-maths-49",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:permutation-and-combination:combinations",
+    "rationale": "Exclude the two named players and choose five unordered members from the remaining pool.",
+    "confidence": "high",
+    "secondPass": "The team is specified only by membership, so the order of the five players does not enter the count."
+  },
+  {
+    "questionId": "nda-2022-i-maths-50",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:binomial-theorem-and-mathematical-induction:general-and-middle-terms",
+    "rationale": "Locate the requested term in the binomial and calculate its coefficient and net exponent of x.",
+    "confidence": "high",
+    "secondPass": "The term indexed from the end is the middle term of an even exponent expansion."
+  },
+  {
+    "questionId": "nda-2022-i-maths-51",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:sequence-and-series:arithmetic-progressions",
+    "rationale": "Translate equality of the two partial sums into a restriction on two adjacent terms and apply the arithmetic sum formula.",
+    "confidence": "high",
+    "secondPass": "The terms beyond the first nine identify the centre of the first twenty-term progression."
+  },
+  {
+    "questionId": "nda-2022-i-maths-52",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:sequence-and-series:arithmetic-progressions",
+    "rationale": "Use the fifth and tenth terms to determine the first term and common difference, then find the fifty-term sum.",
+    "confidence": "high",
+    "secondPass": "Two indexed values uniquely identify the arithmetic progression needed for the sum."
+  },
+  {
+    "questionId": "nda-2022-i-maths-53",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:set-relation-function-and-number-system:binary-numbers",
+    "rationale": "Divide the two binary integers and express the quotient in base two.",
+    "confidence": "high",
+    "secondPass": "The stated operands and all choices are binary, so place-value interpretation is central."
+  },
+  {
+    "questionId": "nda-2022-i-maths-54",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:set-relation-function-and-number-system:binary-numbers",
+    "rationale": "Use the sum-of-cubes factorization and divide the stated binary values to obtain the requested expression.",
+    "confidence": "high",
+    "secondPass": "The algebra reduces the task to a quotient, whose base-two representation distinguishes the choices."
+  },
+  {
+    "questionId": "nda-2022-i-maths-55",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:polynomials-quadratic-equations-and-inequalities:inequalities",
+    "rationale": "Test the candidate coordinates against every strict linear inequality defining the common region.",
+    "confidence": "high",
+    "secondPass": "A point is eligible only if it belongs to the intersection of all four open half-planes."
+  },
+  {
+    "questionId": "nda-2022-i-maths-57",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:differential-equation:order-and-degree",
+    "rationale": "Clear the fractional derivative power and identify the degree in the highest-order derivative.",
+    "confidence": "high",
+    "secondPass": "The degree is read after the equation is polynomial in derivatives."
+  },
+  {
+    "questionId": "nda-2022-i-maths-58",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:differential-equation:growth-and-decay",
+    "rationale": "Model the decay using a first-order rate law and determine the coefficient from the stated half-life.",
+    "confidence": "high",
+    "secondPass": "The half-life condition fixes the constant in an exponential decay model."
+  },
+  {
+    "questionId": "nda-2022-i-maths-59",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:functions-limits-continuity-and-differentiability:domain-and-range",
+    "rationale": "Require the real square-root radicand to be nonnegative and account for the endpoints.",
+    "confidence": "high",
+    "secondPass": "The requested object is the full allowable real input interval."
+  },
+  {
+    "questionId": "nda-2022-i-maths-60",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:definite-integration-and-its-applications:area-under-curves",
+    "rationale": "Set up the bounded area between the parabola and its latus rectum to solve for its parameter.",
+    "confidence": "high",
+    "secondPass": "The latus rectum sets the straight boundary, and the given area provides the equation for the focal parameter."
+  },
+  {
+    "questionId": "nda-2022-i-maths-61",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:indefinite-integration:substitution",
+    "rationale": "Divides the sine-cosine denominator by cosine squared to expose a tangent substitution.",
+    "confidence": "high",
+    "secondPass": "The transformed differential is secant squared times dx, so substitution directly resolves the definite integral."
+  },
+  {
+    "questionId": "nda-2022-i-maths-62",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:indefinite-integration:substitution",
+    "rationale": "Rewrites the fractional trigonometric powers using tangent and substitutes tangent as the integration variable.",
+    "confidence": "high",
+    "secondPass": "The factor secant squared pairs with the tangent derivative and leaves an elementary power integral."
+  },
+  {
+    "questionId": "nda-2022-i-maths-63",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:indefinite-integration:standard-integrals",
+    "rationale": "Combines the two fractions by rewriting the first with denominator e to the power 2x plus 1.",
+    "confidence": "high",
+    "secondPass": "Linearity reduces the sum to the standard integral of a constant."
+  },
+  {
+    "questionId": "nda-2022-i-maths-64",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:definite-integration-and-its-applications:properties-of-definite-integrals",
+    "rationale": "Uses the negative integration interval to evaluate the absolute-value quotient throughout the bounds.",
+    "confidence": "high",
+    "secondPass": "The interval fixes a constant sign, and the definite integral is that constant times the interval length."
+  },
+  {
+    "questionId": "nda-2022-i-maths-65",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:applications-of-derivatives:maxima-and-minima",
+    "rationale": "Finds the stationary points of the trigonometric-plus-linear function in the specified open interval.",
+    "confidence": "high",
+    "secondPass": "Derivative sign changes determine how many extrema occur."
+  },
+  {
+    "questionId": "nda-2022-i-maths-66",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:applications-of-derivatives:maxima-and-minima",
+    "rationale": "Reduces the reciprocal of tangent plus cotangent to a product of sine and cosine before maximizing it.",
+    "confidence": "high",
+    "secondPass": "A double-angle identity aids the calculation, while the quantity requested is the maximum."
+  },
+  {
+    "questionId": "nda-2022-i-maths-67",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:set-relation-function-and-number-system:elementary-functions",
+    "rationale": "Evaluates the given functional relation at reciprocal arguments to isolate the requested value of f.",
+    "confidence": "high",
+    "secondPass": "The reciprocal input is an evaluation of the same function. No inverse function is defined."
+  },
+  {
+    "questionId": "nda-2022-i-maths-68",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:functions-limits-continuity-and-differentiability:composite-and-inverse-functions",
+    "rationale": "Applies the given affine function three times to the same initial value.",
+    "confidence": "high",
+    "secondPass": "The printed composition operator directly selects this leaf."
+  },
+  {
+    "questionId": "nda-2022-i-maths-69",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:derivatives:implicit-and-parametric-differentiation",
+    "rationale": "Takes logarithms of the equation linking x and y and differentiates implicitly at the given point.",
+    "confidence": "high",
+    "secondPass": "Both variables occur in the exponents, so y must be differentiated as a dependent variable."
+  },
+  {
+    "questionId": "nda-2022-i-maths-70",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:derivatives:rules-of-differentiation",
+    "rationale": "Takes the logarithm of a nested variable power and differentiates at x equal to one.",
+    "confidence": "high",
+    "secondPass": "The supplied expression gives y explicitly, making logarithmic differentiation the ordinary differentiation method."
+  },
+  {
+    "questionId": "nda-2022-i-maths-71",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:functions-limits-continuity-and-differentiability:continuity-and-differentiability",
+    "rationale": "Uses the constant value of the greatest-integer function within the specified open interval.",
+    "confidence": "high",
+    "secondPass": "Local differentiability at the stated point, including why the derivative vanishes there, governs the answer."
+  },
+  {
+    "questionId": "nda-2022-i-maths-72",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:differential-equation:growth-and-decay",
+    "rationale": "Solves a differential equation whose rate is proportional to the quantity and uses its initial value.",
+    "confidence": "high",
+    "secondPass": "The solution has constant exponential growth, so the growth-and-decay leaf is more specific than general first-order equations."
+  },
+  {
+    "questionId": "nda-2022-i-maths-73",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:functions-limits-continuity-and-differentiability:continuity-and-differentiability",
+    "rationale": "Checks the domain, continuity and differentiability of an exponential function.",
+    "confidence": "high",
+    "secondPass": "Two of the three printed statements specifically test continuity and differentiability."
+  },
+  {
+    "questionId": "nda-2022-i-maths-74",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:functions-limits-continuity-and-differentiability:limits",
+    "rationale": "Rewrites the expression as x times the square of x divided by sine x near the origin.",
+    "confidence": "high",
+    "secondPass": "The standard small-angle limit decides the indeterminate expression."
+  },
+  {
+    "questionId": "nda-2022-i-maths-75",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:functions-limits-continuity-and-differentiability:limits",
+    "rationale": "Factors the difference of cubes and rationalizes the square-root denominator near one.",
+    "confidence": "high",
+    "secondPass": "The algebra removes a zero-over-zero form to evaluate a limit."
+  },
+  {
+    "questionId": "nda-2022-i-maths-76",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:applications-of-derivatives:increasing-and-decreasing-functions",
+    "rationale": "Factors the derivative of the cubic and locates the interval on which it is negative.",
+    "confidence": "high",
+    "secondPass": "The requested information is a monotonicity interval."
+  },
+  {
+    "questionId": "nda-2022-i-maths-77",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:derivatives:rules-of-differentiation",
+    "rationale": "Differentiates the reciprocal and linear terms and examines what the derivative condition determines about their coefficients.",
+    "confidence": "high",
+    "secondPass": "No extremum is requested. The relationship follows entirely from differentiating and substituting the specified input."
+  },
+  {
+    "questionId": "nda-2022-i-maths-78",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:definite-integration-and-its-applications:area-under-curves",
+    "rationale": "Finds the intersection points of the line and cubic and integrates their vertical difference in the first quadrant.",
+    "confidence": "high",
+    "secondPass": "The enclosed region determines both the limits and integrand."
+  },
+  {
+    "questionId": "nda-2022-i-maths-79",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:polynomials-quadratic-equations-and-inequalities:inequalities",
+    "rationale": "Uses the arithmetic-geometric mean inequality to bound the sum of two positive integers with fixed product.",
+    "confidence": "high",
+    "secondPass": "The equality case is admissible for the given perfect-square product, so the inequality directly gives the discrete minimum."
+  },
+  {
+    "questionId": "nda-2022-i-maths-80",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:differential-equation:first-order-differential-equations",
+    "rationale": "Solves the separable equation to identify the geometric family represented by its solutions.",
+    "confidence": "high",
+    "secondPass": "The question starts from the differential equation and asks what it represents."
+  },
+  {
+    "questionId": "nda-2022-i-maths-81",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:cartesian-coordinates-and-straight-lines:slope-and-equations-of-lines",
+    "rationale": "Enforces collinearity of three listed coordinate pairs to find the product of the parameters.",
+    "confidence": "high",
+    "secondPass": "Equal slopes, or the equivalent straight-line determinant, do the work. No conic property is needed."
+  },
+  {
+    "questionId": "nda-2022-i-maths-82",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:cartesian-coordinates-and-straight-lines:slope-and-equations-of-lines",
+    "rationale": "Writes the line in intercept form with equal intercepts and substitutes the point it passes through.",
+    "confidence": "high",
+    "secondPass": "The geometric constraint selects a straight-line form and determines its intercept."
+  },
+  {
+    "questionId": "nda-2022-i-maths-83",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:circles:tangents-and-chords",
+    "rationale": "Uses tangency to both coordinate axes and a horizontal line to fix the centre and radius.",
+    "confidence": "high",
+    "secondPass": "The equation is obtained from three distance-to-tangent conditions."
+  },
+  {
+    "questionId": "nda-2022-i-maths-84",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:conics-parabola-ellipse-and-hyperbola:parabola",
+    "rationale": "Uses the focus-directrix definition to recover the axis, orientation and parameter.",
+    "confidence": "high",
+    "secondPass": "The defining distance relation is specific to the parabola."
+  },
+  {
+    "questionId": "nda-2022-i-maths-85",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:conics-parabola-ellipse-and-hyperbola:ellipse",
+    "rationale": "Reads the semiaxes from the equation and uses their squares to calculate the focal separation.",
+    "confidence": "high",
+    "secondPass": "The relationship between axes and foci is an ellipse-specific property."
+  },
+  {
+    "questionId": "nda-2022-i-maths-86",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:properties-of-triangles-and-inverse-trigonometric-functions:properties-and-solution-of-triangles",
+    "rationale": "Connects the tangent of the half-angle with the inradius and semiperimeter, then relates area to their product.",
+    "confidence": "high",
+    "secondPass": "The half-angle formula is applied to triangle side and area relationships."
+  },
+  {
+    "questionId": "nda-2022-i-maths-87",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:cartesian-coordinates-and-straight-lines:intersections-and-families-of-lines",
+    "rationale": "Finds the common point of the two lines and uses the fourth-quadrant intercept condition on a third line.",
+    "confidence": "high",
+    "secondPass": "The shared intersection is the defining input for the required straight line."
+  },
+  {
+    "questionId": "nda-2022-i-maths-88",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:cartesian-coordinates-and-straight-lines:slope-and-equations-of-lines",
+    "rationale": "Compares the slopes implied by the two coefficient arrangements to obtain the condition.",
+    "confidence": "high",
+    "secondPass": "The parallel-direction test is a direct application of slope in the general line equation."
+  },
+  {
+    "questionId": "nda-2022-i-maths-89",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:cartesian-coordinates-and-straight-lines:cartesian-coordinates-and-distance",
+    "rationale": "Computes the midpoint of the two axis intercepts and eliminates the common line parameter.",
+    "confidence": "high",
+    "secondPass": "The midpoint formula produces the locus, with the intercept form only giving its endpoints."
+  },
+  {
+    "questionId": "nda-2022-i-maths-90",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:cartesian-coordinates-and-straight-lines:cartesian-coordinates-and-distance",
+    "rationale": "Equates the squared distances from the variable point to the two fixed planar points.",
+    "confidence": "high",
+    "secondPass": "The underlying condition is equidistance in Cartesian coordinates."
+  },
+  {
+    "questionId": "nda-2022-i-maths-91",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:3d-geometry:spheres",
+    "rationale": "Uses the intersection of the sphere with the y-axis to find the nonzero y-intercept shared with the plane.",
+    "confidence": "high",
+    "secondPass": "Sphere membership forces the intercept that determines the unknown plane coefficient."
+  },
+  {
+    "questionId": "nda-2022-i-maths-92",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:3d-geometry:lines-and-planes",
+    "rationale": "Finds the sphere centre, then substitutes it into the perpendicular point-to-plane distance formula.",
+    "confidence": "high",
+    "secondPass": "The plane-distance formula determines the required interval after the centre is known."
+  },
+  {
+    "questionId": "nda-2022-i-maths-93",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:3d-geometry:lines-and-planes",
+    "rationale": "Finds the sphere centre and writes the symmetric equation of the line through that point and the origin.",
+    "confidence": "high",
+    "secondPass": "The final step is constructing a three-dimensional line from two points."
+  },
+  {
+    "questionId": "nda-2022-i-maths-94",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:3d-geometry:direction-cosines-and-ratios",
+    "rationale": "Finds the unknown plane coefficient using the given point and reads the normal’s direction ratios.",
+    "confidence": "high",
+    "secondPass": "The requested triple is obtained directly from the normal coefficients of the plane."
+  },
+  {
+    "questionId": "nda-2022-i-maths-95",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:3d-geometry:lines-and-planes",
+    "rationale": "Uses the known point to fix the plane and sets the other coordinates to zero for each axis intercept.",
+    "confidence": "high",
+    "secondPass": "The target is the intercept form of a plane, whereas its normal direction is incidental."
+  },
+  {
+    "questionId": "nda-2022-i-maths-96",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:vectors:components-and-magnitude",
+    "rationale": "Uses the two collinear vectors’ third components to determine the scale relating their first and second components.",
+    "confidence": "high",
+    "secondPass": "Proportional coordinates supply both requested component values."
+  },
+  {
+    "questionId": "nda-2022-i-maths-97",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:vectors:geometrical-applications",
+    "rationale": "Constructs the centroid’s position vector, then subtracts the position vector of vertex A.",
+    "confidence": "high",
+    "secondPass": "The centroid and directed segment make this a vector application to triangle geometry."
+  },
+  {
+    "questionId": "nda-2022-i-maths-98",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:vectors:cross-product",
+    "rationale": "Tests distributivity of both products and whether the vector cross product is associative.",
+    "confidence": "high",
+    "secondPass": "Two of the three claims concern vector cross product laws, which distinguish the correct statement set."
+  },
+  {
+    "questionId": "nda-2022-i-maths-99",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:vectors:cross-product",
+    "rationale": "Compares uniqueness of the output with recovery of an input when a parallel component can be varied.",
+    "confidence": "high",
+    "secondPass": "The cross product’s zero value on parallel vectors explains why an input is not uniquely determined."
+  },
+  {
+    "questionId": "nda-2022-i-maths-100",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:vectors:dot-product",
+    "rationale": "Expands the squared norm of the difference of two unit vectors using the dot product and a half-angle identity.",
+    "confidence": "high",
+    "secondPass": "The dot product relates the vector-length bound to the angle between the vectors."
+  },
+  {
+    "questionId": "nda-2022-i-maths-101",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:probability-and-probability-distribution:sample-spaces-and-events",
+    "rationale": "Counts unordered digit pairs whose product ends in zero among all equally likely two-element selections.",
+    "confidence": "high",
+    "secondPass": "The event condition is divisibility by ten, and its probability is found by a favourable-outcome count."
+  },
+  {
+    "questionId": "nda-2022-i-maths-102",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:statistics:central-tendency",
+    "rationale": "Interprets left skew by comparing the positions of the mean, median and mode.",
+    "confidence": "high",
+    "secondPass": "The options compare three measures of central tendency for the stated distribution shape."
+  },
+  {
+    "questionId": "nda-2022-i-maths-103",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:statistics:variance-and-standard-deviation",
+    "rationale": "Substitutes the four given observations and the unknown one into the population-variance formula.",
+    "confidence": "high",
+    "secondPass": "The variance constraint and positivity determine which candidate value is allowed."
+  },
+  {
+    "questionId": "nda-2022-i-maths-104",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:sequence-and-series:arithmetic-progressions",
+    "rationale": "Uses the first and last terms of the specified AP to find the average of all fifty terms.",
+    "confidence": "high",
+    "secondPass": "The progression’s equal spacing makes its arithmetic mean the midpoint of its endpoints."
+  },
+  {
+    "questionId": "nda-2022-i-maths-105",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:statistics:variance-and-standard-deviation",
+    "rationale": "Computes absolute deviations about the arithmetic mean and divides their average by that mean.",
+    "confidence": "high",
+    "secondPass": "The requested coefficient is a relative dispersion measure under the existing statistics leaf."
+  },
+  {
+    "questionId": "nda-2022-i-maths-106",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:statistics:central-tendency",
+    "rationale": "Subtracts the two totals of signed deviations to recover the sample size and then its mean.",
+    "confidence": "high",
+    "secondPass": "The mean is determined from signed deviations about assumed centres."
+  },
+  {
+    "questionId": "nda-2022-i-maths-107",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:statistics:central-tendency",
+    "rationale": "Uses the dataset mean to determine the signed deviation sum when the reference value is 99.",
+    "confidence": "high",
+    "secondPass": "The signed total tests the arithmetic mean’s zero-sum property."
+  },
+  {
+    "questionId": "nda-2022-i-maths-108",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:statistics:central-tendency",
+    "rationale": "Solves for the assumed centre from the specified algebraic sum of deviations.",
+    "confidence": "high",
+    "secondPass": "The problem uses how a change in reference value shifts the signed deviation totals."
+  },
+  {
+    "questionId": "nda-2022-i-maths-109",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:sequence-and-series:arithmetic-progressions",
+    "rationale": "Finds the mean from the first and last terms of the fifty-one-term arithmetic progression.",
+    "confidence": "high",
+    "secondPass": "The marks are described entirely by the AP, whose symmetric term pairs give their arithmetic mean."
+  },
+  {
+    "questionId": "nda-2022-i-maths-110",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:statistics:central-tendency",
+    "rationale": "Identifies the twenty-sixth ordered observation as the median of fifty-one students’ marks.",
+    "confidence": "high",
+    "secondPass": "A progression formula supplies the observation, while its middle rank determines the statistic asked for."
+  },
+  {
+    "questionId": "nda-2022-i-maths-111",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:statistics:central-tendency",
+    "rationale": "Pairs observations equidistant from the median to cancel their signed deviations.",
+    "confidence": "high",
+    "secondPass": "The result follows from the mean and median agreeing for this symmetric list."
+  },
+  {
+    "questionId": "nda-2022-i-maths-112",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:probability-and-probability-distribution:sample-spaces-and-events",
+    "rationale": "Finds the cell for graduates with less than three years of experience and divides its count by all applicants.",
+    "confidence": "high",
+    "secondPass": "The event is an intersection read directly from the table and compared with the full sample space."
+  },
+  {
+    "questionId": "nda-2022-i-maths-113",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:probability-and-probability-distribution:conditional-probability",
+    "rationale": "Restricts the sample to applicants with less than three years of experience before finding the graduate share.",
+    "confidence": "high",
+    "secondPass": "Conditioning changes the denominator from the full sample to the total for a single row."
+  },
+  {
+    "questionId": "nda-2022-i-maths-114",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:probability-and-probability-distribution:conditional-probability",
+    "rationale": "Restricts the sample to non-graduates before calculating the share with less than three years of experience.",
+    "confidence": "high",
+    "secondPass": "The table’s non-graduate column gives the conditional event denominator."
+  },
+  {
+    "questionId": "nda-2022-i-maths-115",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:probability-and-probability-distribution:random-variables-and-binomial-distribution",
+    "rationale": "Computes the probability of exactly three cases in six trials using the common printed incidence rate.",
+    "confidence": "high",
+    "secondPass": "A fixed number of binary trials and an exact count make this a binomial calculation."
+  },
+  {
+    "questionId": "nda-2022-i-maths-116",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:probability-and-probability-distribution:random-variables-and-binomial-distribution",
+    "rationale": "Evaluates the zero-case probability of the same six-trial binomial model.",
+    "confidence": "high",
+    "secondPass": "The event is the zero endpoint of the binomial count for the supplied setting."
+  },
+  {
+    "questionId": "nda-2022-i-maths-117",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:probability-and-probability-distribution:random-variables-and-binomial-distribution",
+    "rationale": "Finds the chance of a positive count by taking the complement of the zero-case binomial event.",
+    "confidence": "high",
+    "secondPass": "The complement simplifies this binomial tail without changing the probability model."
+  },
+  {
+    "questionId": "nda-2022-i-maths-118",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:statistics:central-tendency",
+    "rationale": "Combines the total frequency with the grouped midpoint mean to recover the parameter p.",
+    "confidence": "high",
+    "secondPass": "The weighted mean supplies a required independent equation for the unknown frequencies."
+  },
+  {
+    "questionId": "nda-2022-i-maths-119",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:statistics:central-tendency",
+    "rationale": "Uses the grouped midpoint mean and total frequency to isolate the parameter q.",
+    "confidence": "high",
+    "secondPass": "The arithmetic mean determines how the altered frequencies on either side of the central class balance."
+  },
+  {
+    "questionId": "nda-2022-i-maths-120",
+    "target": "NDA",
+    "status": "approved",
+    "subtopicId": "subtopic:nda-mathematics:nda-mathematics:statistics:central-tendency",
+    "rationale": "Recognizes that doubling every grouped frequency doubles both numerator and denominator of the mean.",
+    "confidence": "high",
+    "secondPass": "The question tests scale invariance of a weighted mean under common frequency multiplication."
+  }
+]

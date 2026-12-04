@@ -64,6 +64,7 @@ for(const {paperId,source,evidence,questions} of releases) {
     await page.getByRole('button',{name:'Finish and view results'}).click();
     await expect(page.locator('.result-final-score strong')).toHaveText('2.50 / '+evidence.scored*2.5);
     await page.goto('/trends?exam=NDA&view=nda-maths');
+    await page.getByRole('button',{name:'All years',exact:true}).click();
     const headerName=source.session+' · '+evidence.scored+' / 120';
     const coverage=page.getByRole('columnheader',{name:headerName,exact:true}).filter({
       has:page.locator('a[href="/papers/'+paperId+'"]'),
