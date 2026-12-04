@@ -46,3 +46,42 @@ test('CAPF 2024 shows the archived final key, all original numbers and unscored 
   await expect(page.getByRole('link', { name: '2024', exact: true })).toHaveAttribute('href', '/papers/capf-2024-i');
   await expect(page.locator('.trends-table thead tr').nth(1).getByRole('columnheader').nth(2)).toHaveText('124 / 125');
 });
+
+test.describe('CAPF source in the phone-sized NDA Maths library', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+  test('both probability PYQs retain their CAPF source and year in one thematic test', async ({ page }) => {
+    await page.goto('/?' + new URLSearchParams({ q: 'fair coin is tossed three times', exam: 'CAPF' }).toString());
+    const card = page.locator('.pyq-search-card').filter({ hasText: 'CAPF 2024 · I · Q65' });
+    await expect(card).toBeVisible();
+    const alternatives = card.getByText('More syllabus locations', { exact: true });
+    if (await alternatives.count()) await alternatives.click();
+    await card.locator('a[href*="view=nda-maths"]').click();
+    await expect(page.locator('.scope-cards-heading h3')).toHaveText('Sample spaces and events');
+
+    const sources = page.getByRole('group', { name: 'Included exam sources', exact: true });
+    const capf = sources.getByRole('button', { name: /^CAPF,/ });
+    await expect(capf).toBeEnabled();
+    if (await capf.getAttribute('aria-pressed') !== 'true') await capf.click();
+    for (const exam of ['CSE', 'CDS', 'NDA']) {
+      const other = sources.getByRole('button', { name: new RegExp(`^${exam},`) });
+      if (await other.isEnabled() && await other.getAttribute('aria-pressed') === 'true') await other.click();
+    }
+    await page.getByRole('button', { name: 'Add entire folder', exact: true }).click();
+    await page.locator('.scope-mobile-bar').getByRole('button', { name: 'Finalise test →', exact: true }).click();
+    const dialog = page.getByRole('dialog', { name: 'Finalise test' });
+    await dialog.getByRole('button', { name: 'All', exact: true }).click();
+    const created = page.waitForResponse(response => response.url().endsWith('/api/practice-snapshots') && response.request().method() === 'POST');
+    await dialog.getByRole('button', { name: 'Start test →', exact: true }).click();
+    const response = await created;
+    expect(response.status()).toBe(201);
+    const { questions } = await response.json();
+    expect(questions.every((question: { exam: string }) => question.exam === 'CAPF')).toBe(true);
+    for (const [id, year, number] of [['capf-2022-i-43', 2022, 43], ['capf-2024-i-65', 2024, 65]]) {
+      const question = questions.find((item: { id: string }) => item.id === id);
+      expect(question).toMatchObject({ id, exam: 'CAPF', year, questionNumber: number, subtopic: 'Sample spaces and events' });
+      expect(question).not.toHaveProperty('answer');
+    }
+    await expect(page).toHaveURL(/\/practice\//);
+  });
+});

@@ -128,7 +128,7 @@ test('three target syllabuses expose the agreed paper structure and bounded empt
       const leaves = activeLeaves.filter(n => n.subjectId === subject.id);
       for (const exam of sources) assert.equal(subject.examCounts[exam], new Set(leaves.flatMap(n => n.questionIdsByExam[exam])).size);
     }
-    const physicalLeaves = data.nodes.filter(n => n.subjectId === 'subject:geography' && n.kind === 'subtopic' && n.id.includes(':physical-geography:'));
+    const physicalLeaves = activeLeaves.filter(n => n.subjectId === 'subject:geography' && n.id.includes(':physical-geography:'));
     const hazards = 'subtopic:geography:physical-geography:natural-hazard-classification:hazards-by-physical-process';
     assert.equal(physicalLeaves.length, 94);
     assert.ok(physicalLeaves.some(n => n.id === hazards));
@@ -152,8 +152,9 @@ test('CSE science admits only reviewed cross-source questions and NDA retains it
   assert.ok(!cseIds.has('nda-2026-i-51'));
   const crossSourceScience = cse.nodes.filter(n => n.subjectId === 'subject:science' && n.kind === 'subtopic' && !n.legacyOnly)
     .flatMap(n => ['NDA', 'CDS', 'CAPF'].flatMap(exam => n.questionIdsByExam[exam]));
-  const reviewed = thematicLedger.releases.flatMap(release => release.placements)
-    .filter(row => row.viewId === 'cse-gs' && !row.questionId.startsWith('cse-'))
+  const latest = new Map(thematicLedger.releases.flatMap(release => release.placements)
+    .filter(row => row.viewId === 'cse-gs' && !row.questionId.startsWith('cse-')).map(row => [row.questionId, row]));
+  const reviewed = [...latest.values()]
     .flatMap(row => [row.legacy.primaryLeafId, ...row.legacy.additionalLeafIds]
       .filter(leaf => leaf?.startsWith('subtopic:science:')).map(() => row.questionId));
   assert.deepEqual(crossSourceScience.sort(), ['nda-2018-ii-122', ...reviewed].sort());

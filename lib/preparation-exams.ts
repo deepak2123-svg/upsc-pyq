@@ -5,7 +5,7 @@ export function isPreparationExam(value: unknown): value is PreparationExam {
   return typeof value === 'string' && PREPARATION_EXAMS.includes(value as PreparationExam);
 }
 export type PreparationView = { id: string; paper: string; label: string; subjectIds: string[] };
-export const PREPARATION_VERSION = 'preparation-v1.3-thematic-boundaries';
+export const PREPARATION_VERSION = 'preparation-v1.4-thematic-boundaries';
 export function preparationDraftKey(exam: PreparationExam) { return `upsc-pyq-builder:preparation-v1:${exam}`; }
 /** NDA's Mathematics view opens its chapters; other single-subject views open their sections. */
 export function preparationLandingScope(exam:PreparationExam|undefined,view:PreparationView|undefined){

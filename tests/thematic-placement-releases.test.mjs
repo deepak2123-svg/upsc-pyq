@@ -184,7 +184,8 @@ test('the Science corrections affect only four verified questions in the intende
     ['nda-2015-ii-103', 'NDA', 'Blood, heart and vessels', 'Circulation'],
     ['nda-2018-ii-105', 'NDA', 'Fertilisers', 'Fertiliser chemistry'],
   ];
-  const prior = released.releases.filter(row => row.revision !== revision);
+  const index = released.releases.findIndex(row => row.revision === revision);
+  const prior = released.releases.slice(0, index);
   const catalogue = new Map(historicalPyqQuestions.map(question => [question.id, question]));
   const beforePreview = process.env.UPSC_PDF_GS_PREVIEW;
   try {
@@ -192,8 +193,9 @@ test('the Science corrections affect only four verified questions in the intende
       process.env.UPSC_PDF_GS_PREVIEW = preview;
       const pdf = preview === '1' ? 'prelims-pdf-v1' : undefined;
       for (const [target, viewId] of [['NDA', 'nda-science'], ['CDS', 'cds-gk'], ['CSE', 'cse-gs']]) {
-        const inventory = getPreparationInventory(target);
-        const baseline = applyThematicPlacementReleases(beforeThematicPlacementReleases(inventory), catalogue, pdf, prior);
+        const initial = beforeThematicPlacementReleases(getPreparationInventory(target));
+        const baseline = applyThematicPlacementReleases(initial, catalogue, pdf, prior);
+        const inventory = applyThematicPlacementReleases(initial, catalogue, pdf, released.releases.slice(0, index + 1));
         const memberships = data => new Map(data.nodes.filter(node => node.questionIdsByExam && !node.legacyOnly)
           .flatMap(node => Object.entries(node.questionIdsByExam).flatMap(([exam, ids]) => ids.map(id =>
             [JSON.stringify([exam, id, node.id]), id]))));

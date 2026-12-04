@@ -1,0 +1,2063 @@
+{
+  "paperId": "capf-2024-i",
+  "reviewerId": "capf_2024_senior_adjudicator",
+  "questions": [
+    {
+      "number": 1,
+      "questionId": "capf-2024-i-1",
+      "sourceTextHash": "9c0a2e6ca6fdd1bc0891cd09087ccb0cc7e137d3c717f162efef9cacd37d2566",
+      "views": {
+        "nda-science": {
+          "decision": "no-fit",
+          "confidence": "high",
+          "rationale": "The choices require distinguishing programming paradigms of specific languages, including LISP, Python, Prolog and ML.",
+          "competingRationale": "Basic computers and Information Technology are broader candidate paths. Knowing how digital systems are used is insufficient to resolve the language-paradigm distinctions."
+        },
+        "cds-gk": {
+          "decision": "no-fit",
+          "confidence": "high",
+          "rationale": "The choices require distinguishing programming paradigms of specific languages, including LISP, Python, Prolog and ML.",
+          "competingRationale": "Basic computers and Information Technology are broader candidate paths. Knowing how digital systems are used is insufficient to resolve the language-paradigm distinctions."
+        },
+        "cse-gs": {
+          "decision": "no-fit",
+          "confidence": "high",
+          "rationale": "The choices require distinguishing programming paradigms of specific languages, including LISP, Python, Prolog and ML.",
+          "competingRationale": "Basic computers and Information Technology are broader candidate paths. Knowing how digital systems are used is insufficient to resolve the language-paradigm distinctions."
+        }
+      }
+    },
+    {
+      "number": 2,
+      "questionId": "capf-2024-i-2",
+      "sourceTextHash": "33c14c6d726c11bee5e6d5ee43bf8fc607ddbfddb759c1366c04b36367920dc2",
+      "views": {
+        "nda-science": {
+          "decision": "no-fit",
+          "confidence": "high",
+          "rationale": "The learner has to recognize three named video codecs and historical compression standards.",
+          "competingRationale": "A general communication technology leaf concerns transmission or usage. This item turns on specialist identification of individual encoding standards."
+        },
+        "cds-gk": {
+          "decision": "no-fit",
+          "confidence": "high",
+          "rationale": "The learner has to recognize three named video codecs and historical compression standards.",
+          "competingRationale": "A general communication technology leaf concerns transmission or usage. This item turns on specialist identification of individual encoding standards."
+        },
+        "cse-gs": {
+          "decision": "no-fit",
+          "confidence": "high",
+          "rationale": "The learner has to recognize three named video codecs and historical compression standards.",
+          "competingRationale": "A general communication technology leaf concerns transmission or usage. This item turns on specialist identification of individual encoding standards."
+        }
+      }
+    },
+    {
+      "number": 3,
+      "questionId": "capf-2024-i-3",
+      "sourceTextHash": "9abd2a96970a3745724d184f238118b9210b1b15e6febedf6e3799c531c3c816",
+      "views": {
+        "nda-science": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The ordering of the listed radiation bands by frequency determines their photon energies.",
+          "competingRationale": "Visible-light optics addresses propagation or image formation. The alternatives span the full electromagnetic spectrum, outside visible light.",
+          "primaryLeafId": "subtopic:science:physics:electromagnetic-waves:spectrum-and-applications"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "Comparing X-rays, UV, visible light and infrared requires the spectrum order and the relation between photon energy and frequency.",
+          "competingRationale": "Radiation protection and nuclear sources describe uses or production. Neither determines the ordering of these bands.",
+          "primaryLeafId": "pdf-gs:science/topics/01/subtopic:science:physics:light-and-electricity:electromagnetic-spectrum"
+        }
+      }
+    },
+    {
+      "number": 4,
+      "questionId": "capf-2024-i-4",
+      "sourceTextHash": "c4c42382f21be59130e3d93a17071208e0186ce5d0f3ffb84388381515ed0b76",
+      "views": {
+        "nda-science": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The entry distinguishes the equilibrium positions on opposite sides of the Sun–Earth system and uses their spacing to select a distance scale.",
+          "competingRationale": "Motion under gravity is a broader background mechanism. The question asks for the geometry of orbital equilibria without calculating a free-fall trajectory.",
+          "primaryLeafId": "subtopic:science:space:space-science:orbits"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "Space science includes the relative location and approximate spacing of Sun–Earth equilibrium points, concepts used to explain mission orbits.",
+          "competingRationale": "The stem does not ask about a named spacecraft or launch. No mission name or recent development is needed.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:science/topics/05/subtopic:science:space:space-science:orbits",
+            "legacy": "subtopic:science:space:space-science:orbits"
+          }
+        },
+        "cds-gk": {
+          "decision": "no-fit",
+          "confidence": "high",
+          "rationale": "The numerical separation of two specifically indexed Sun–Earth equilibrium points assumes specialised orbital awareness beyond the CDS GK everyday science outcome.",
+          "competingRationale": "The Space Science orbits leaf describes the topic, but knowing a specialised pair of solar equilibrium points is a stronger prerequisite than ordinary observation of orbiting bodies."
+        }
+      }
+    },
+    {
+      "number": 5,
+      "questionId": "capf-2024-i-5",
+      "sourceTextHash": "7e94d0617785d9b80a62a084c5a0866688c84915bd8264aa23fdfa5bee5a2f42",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The alternatives differ in which wavelengths pass into the chamber and which wavelengths fail to escape, the simplified radiative screening model of the greenhouse effect.",
+          "competingRationale": "The broader warming leaf covers this mechanism together with its long-term outcomes. The current layout has a dedicated mechanism leaf, and the broader legacy leaf directly includes it.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:environment/topics/07/reviewed/greenhouse-effect",
+            "legacy": "subtopic:geography:physical-geography:the-atmosphere-insolation-heat-budget-and-temperature:greenhouse-effect-and-global-warming"
+          }
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The alternatives differ in which wavelengths pass into the chamber and which wavelengths fail to escape, the simplified radiative screening model of the greenhouse effect.",
+          "competingRationale": "The broader warming leaf covers this mechanism together with its long-term outcomes. The current layout has a dedicated mechanism leaf, and the broader legacy leaf directly includes it.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:environment/topics/07/reviewed/greenhouse-effect",
+            "legacy": "subtopic:geography:physical-geography:the-atmosphere-insolation-heat-budget-and-temperature:greenhouse-effect-and-global-warming"
+          }
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The alternatives differ in which wavelengths pass into the chamber and which wavelengths fail to escape, the simplified radiative screening model of the greenhouse effect.",
+          "competingRationale": "The broader warming leaf covers this mechanism together with its long-term outcomes. The current layout has a dedicated mechanism leaf, and the broader legacy leaf directly includes it.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:environment/topics/07/reviewed/greenhouse-effect",
+            "legacy": "subtopic:geography:physical-geography:the-atmosphere-insolation-heat-budget-and-temperature:greenhouse-effect-and-global-warming"
+          }
+        },
+        "nda-science": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The glass chamber separates transmission of incoming and outgoing radiation according to wavelength, an application of radiative heat transfer.",
+          "competingRationale": "Photonic wavelength distinctions matter for the heat exchanged with the surroundings. The problem does not ask to identify the position of a wave band on the spectrum.",
+          "primaryLeafId": "subtopic:science:physics:heat-and-temperature:heat-transfer"
+        }
+      }
+    },
+    {
+      "number": 8,
+      "questionId": "capf-2024-i-8",
+      "sourceTextHash": "a23861b8b3a15a2ca8c4b8595198b7b719f2fb42fcceea77ecf00ff505d21732",
+      "views": {
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The question contrasts transfer through matter with electromagnetic radiation, which can carry energy across an empty space.",
+          "competingRationale": "Electromagnetic-spectrum ordering is unnecessary. The alternatives are mechanisms for transferring thermal energy.",
+          "primaryLeafId": "pdf-gs:science/topics/01/subtopic:science:physics:heat-and-waves:temperature-and-heat"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The question contrasts transfer through matter with electromagnetic radiation, which can carry energy across an empty space.",
+          "competingRationale": "Electromagnetic-spectrum ordering is unnecessary. The alternatives are mechanisms for transferring thermal energy.",
+          "primaryLeafId": "pdf-gs:science/topics/01/subtopic:science:physics:heat-and-waves:temperature-and-heat"
+        }
+      }
+    },
+    {
+      "number": 9,
+      "questionId": "capf-2024-i-9",
+      "sourceTextHash": "4b5eb8cdf5c58b7859308369d94d4b853a25be6b81bfc73f0d13a2a124ecfd3a",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The learner relates the June and December solstices to the opposite arrival of summer in the northern and southern hemispheres.",
+          "competingRationale": "Earth rotation changes local time, while the seasonal contrast depends on axial tilt over Earth’s revolution.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:geography/physical-geography/08/reviewed/solstices-and-seasons",
+            "legacy": "subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:revolution-and-seasons"
+          }
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The learner relates the June and December solstices to the opposite arrival of summer in the northern and southern hemispheres.",
+          "competingRationale": "Earth rotation changes local time, while the seasonal contrast depends on axial tilt over Earth’s revolution.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:geography/physical-geography/08/reviewed/solstices-and-seasons",
+            "legacy": "subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:revolution-and-seasons"
+          }
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The learner relates the June and December solstices to the opposite arrival of summer in the northern and southern hemispheres.",
+          "competingRationale": "Earth rotation changes local time, while the seasonal contrast depends on axial tilt over Earth’s revolution.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:geography/physical-geography/08/reviewed/solstices-and-seasons",
+            "legacy": "subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:revolution-and-seasons"
+          }
+        }
+      }
+    },
+    {
+      "number": 10,
+      "questionId": "capf-2024-i-10",
+      "sourceTextHash": "65d684f0e417199b4d1d3149361b1f21eb7a75fd4b7b622e30b3a52655ff5189",
+      "views": {
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The comparison between transformer, induction cooktop, galvanometer and electron microscope depends on whether induction participates in the operation.",
+          "competingRationale": "The nearby electricity category covers ordinary circuits and current. The concept distinguishing the devices is the relationship between changes in magnetic flux and induced effects.",
+          "primaryLeafId": "pdf-gs:science/topics/01/subtopic:science:physics:light-and-electricity:magnetism"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The comparison between transformer, induction cooktop, galvanometer and electron microscope depends on whether induction participates in the operation.",
+          "competingRationale": "The nearby electricity category covers ordinary circuits and current. The concept distinguishing the devices is the relationship between changes in magnetic flux and induced effects.",
+          "primaryLeafId": "pdf-gs:science/topics/01/subtopic:science:physics:light-and-electricity:magnetism"
+        }
+      }
+    },
+    {
+      "number": 11,
+      "questionId": "capf-2024-i-11",
+      "sourceTextHash": "a6737100d99faaebe945fe155a55ad65d938ee58dd9451758f2280f42bf90278",
+      "views": {
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The statements compare how particles behave and how energy changes during melting, vaporization and deposition.",
+          "competingRationale": "A general heat-transfer leaf concerns modes of energy transmission. The correct distinction needs physical states and their transitions.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:science/topics/02/reviewed/states-of-matter",
+            "legacy": "subtopic:science:chemistry:matter-and-reactions:states-of-matter"
+          }
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The statements compare how particles behave and how energy changes during melting, vaporization and deposition.",
+          "competingRationale": "A general heat-transfer leaf concerns modes of energy transmission. The correct distinction needs physical states and their transitions.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:science/topics/02/reviewed/states-of-matter",
+            "legacy": "subtopic:science:chemistry:matter-and-reactions:states-of-matter"
+          }
+        }
+      }
+    },
+    {
+      "number": 13,
+      "questionId": "capf-2024-i-13",
+      "sourceTextHash": "15f664d2e67d97d38ba0e405a01cd7e7d655dfffdb3ec3e46291a7e6025e0cb1",
+      "views": {
+        "nda-science": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "Water’s dipole moment is the molecular property that enables stabilization of dissolved ions.",
+          "competingRationale": "Solutions and suspensions describes the resulting mixture. The alternatives ask which molecular property makes water act as the solvent.",
+          "primaryLeafId": "subtopic:science:chemistry:chemical-bonding:molecular-structure"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "Water solvates ions because of its charge distribution, so the decisive concept is molecular polarity and interactions with ionic compounds.",
+          "competingRationale": "Mixture classes concern the type of mixture obtained. The alternatives propose competing properties of the solvent molecule.",
+          "primaryLeafId": "pdf-gs:science/topics/02/subtopic:science:chemistry:matter-and-reactions:chemical-bonding"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "Water solvates ions because of its charge distribution, so the decisive concept is molecular polarity and interactions with ionic compounds.",
+          "competingRationale": "Mixture classes concern the type of mixture obtained. The alternatives propose competing properties of the solvent molecule.",
+          "primaryLeafId": "pdf-gs:science/topics/02/subtopic:science:chemistry:matter-and-reactions:chemical-bonding"
+        }
+      }
+    },
+    {
+      "number": 14,
+      "questionId": "capf-2024-i-14",
+      "sourceTextHash": "4eb338781fe8f923d353eaa5d2d4b42e1e43697f3f1ee0e656a95af72b9c2857",
+      "views": {
+        "nda-science": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "Recognizing ethyne as an alkyne identifies the characteristic carbon–carbon triple bond.",
+          "competingRationale": "The covalent-bonding chapter supplies bond-order vocabulary. The name and structure of this specific hydrocarbon family are decisive.",
+          "primaryLeafId": "subtopic:science:chemistry:carbon-and-organic-compounds:hydrocarbons-and-functional-groups"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The question asks for the defining carbon–carbon bond of ethyne, a basic structural property of alkynes.",
+          "competingRationale": "General chemical bonding supplies the names of single, double and triple bonds, without identifying which one defines an alkyne.",
+          "primaryLeafId": "pdf-gs:science/topics/02/subtopic:science:chemistry:materials-and-applications:carbon-compounds"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The question asks for the defining carbon–carbon bond of ethyne, a basic structural property of alkynes.",
+          "competingRationale": "General chemical bonding supplies the names of single, double and triple bonds, without identifying which one defines an alkyne.",
+          "primaryLeafId": "pdf-gs:science/topics/02/subtopic:science:chemistry:materials-and-applications:carbon-compounds"
+        }
+      }
+    },
+    {
+      "number": 15,
+      "questionId": "capf-2024-i-15",
+      "sourceTextHash": "77b2841004109ac7b841ed8851b28fd92af9ddf95cf57410414265086887e362",
+      "views": {
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The alternatives list batch ingredients for manufacturing glass, an everyday manufactured material.",
+          "competingRationale": "General mineral resources can identify silica as a raw material, but the answer requires distinguishing processing inputs such as fluxes and recycled cullet.",
+          "primaryLeafId": "pdf-gs:science/topics/02/subtopic:science:chemistry:materials-and-applications:industrial-chemistry"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The alternatives list batch ingredients for manufacturing glass, an everyday manufactured material.",
+          "competingRationale": "General mineral resources can identify silica as a raw material, but the answer requires distinguishing processing inputs such as fluxes and recycled cullet.",
+          "primaryLeafId": "pdf-gs:science/topics/02/subtopic:science:chemistry:materials-and-applications:industrial-chemistry"
+        }
+      }
+    },
+    {
+      "number": 16,
+      "questionId": "capf-2024-i-16",
+      "sourceTextHash": "9c628c3e3b621a3494bc179a59256c0abfd4301b0d4f1f78dd464662879aa563",
+      "views": {
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The task distinguishes atomic number from mass number and from electron or neutron counts by identifying the number of protons.",
+          "competingRationale": "Periodic classification uses atomic number, but no periodic group, period or trend is needed here.",
+          "primaryLeafId": "pdf-gs:science/topics/02/subtopic:science:chemistry:matter-and-reactions:atomic-and-molecular-structure"
+        }
+      }
+    },
+    {
+      "number": 17,
+      "questionId": "capf-2024-i-17",
+      "sourceTextHash": "5b37f233be4bcfe3cde92189c58603340b84eb1cc06d8ea0de308a2974c95485",
+      "views": {
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "Sorting photosynthesis, combustion, neutralization and respiration requires identifying which process takes in energy.",
+          "competingRationale": "Photosynthesis biology explains how plants produce carbohydrates. The question uses it to compare thermal or energetic reaction categories.",
+          "primaryLeafId": "pdf-gs:science/topics/02/subtopic:science:chemistry:matter-and-reactions:reaction-types"
+        }
+      }
+    },
+    {
+      "number": 18,
+      "questionId": "capf-2024-i-18",
+      "sourceTextHash": "fc81647d5b6dee07e9c8bdc985b36f958393072bcc65562592c859fdfe8ebf4e",
+      "views": {
+        "cds-gk": {
+          "decision": "no-fit",
+          "confidence": "high",
+          "rationale": "Discriminating between four specific oxides as additives in ultraviolet-protective glass requires specialist materials manufacturing knowledge.",
+          "competingRationale": "Industrial chemistry is a broad candidate because glass is manufactured. The stem requires neither a standard bulk glass ingredient nor a general principle of ultraviolet radiation protection."
+        },
+        "cse-gs": {
+          "decision": "no-fit",
+          "confidence": "high",
+          "rationale": "Discriminating between four specific oxides as additives in ultraviolet-protective glass requires specialist materials manufacturing knowledge.",
+          "competingRationale": "Industrial chemistry is a broad candidate because glass is manufactured. The stem requires neither a standard bulk glass ingredient nor a general principle of ultraviolet radiation protection."
+        }
+      }
+    },
+    {
+      "number": 19,
+      "questionId": "capf-2024-i-19",
+      "sourceTextHash": "f25d2992dfa9f2f81f363b9587d2776bdf203cb52fa58b562c4230efb3501ee8",
+      "views": {
+        "cds-gk": {
+          "decision": "no-fit",
+          "confidence": "high",
+          "rationale": "The learner must classify four paint pigments using a technical taxonomy of natural, synthetic, reactive and inert formulations.",
+          "competingRationale": "Everyday chemicals includes common materials and uses; this item requires technical paint formulation categories beyond common observation."
+        }
+      }
+    },
+    {
+      "number": 20,
+      "questionId": "capf-2024-i-20",
+      "sourceTextHash": "93986a3cc3146f4527dc0cdaad534aa9f184a6df4c414a40ad306780c75257d4",
+      "views": {
+        "cds-gk": {
+          "decision": "no-fit",
+          "confidence": "high",
+          "rationale": "Matching the four elements to counts of unpaired electrons requires orbital filling and spin-pairing details.",
+          "competingRationale": "Basic atomic structure can distinguish protons, neutrons and electrons. It does not resolve exact occupancies in individual atomic orbitals."
+        }
+      }
+    },
+    {
+      "number": 22,
+      "questionId": "capf-2024-i-22",
+      "sourceTextHash": "f8d6a301eedd049709082e66417fb975b25ebf04bd67b599895c957629f35ff5",
+      "views": {
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The Garden Pea experiment is the classic introductory basis of Mendelian inheritance and the task identifies its experimental organism.",
+          "competingRationale": "This is not identification of crop families or growing conditions. The tested association is with the inheritance experiments.",
+          "primaryLeafId": "pdf-gs:science/topics/03/subtopic:science:biology:cell-and-genetics:heredity"
+        }
+      }
+    },
+    {
+      "number": 23,
+      "questionId": "capf-2024-i-23",
+      "sourceTextHash": "f0576eaf25bd139fd55cddf35f47f4115fc864fee70333a52c3a46a434acbe60",
+      "views": {
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "Recognizing guard cells as components of the epidermal tissue around stomata distinguishes them from mesophyll and xylem.",
+          "competingRationale": "Gas exchange background is relevant, but the options ask for a tissue layer rather than the mechanics of a stoma opening.",
+          "primaryLeafId": "pdf-gs:science/topics/03/subtopic:science:biology:plants-and-microorganisms:plant-tissues"
+        }
+      }
+    },
+    {
+      "number": 24,
+      "questionId": "capf-2024-i-24",
+      "sourceTextHash": "5cc7f8fc61293a11e3d059ec19c7739fa2a31739a2ae6eaead6ff0e8275c111a",
+      "views": {
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "Choosing among the four orderings requires knowing the relative prevalence of methane, carbon dioxide and trace gases in biogas.",
+          "competingRationale": "Biomass energy is an application context. The question requires fuel composition and neither biomass resource identification nor an environmental energy policy.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:science/topics/02/subtopic:science:chemistry:materials-and-applications:fuels",
+            "legacy": "subtopic:science:chemistry:materials-and-applications:fuels"
+          }
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "Choosing among the four orderings requires knowing the relative prevalence of methane, carbon dioxide and trace gases in biogas.",
+          "competingRationale": "Biomass energy is an application context. The question requires fuel composition and neither biomass resource identification nor an environmental energy policy.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:science/topics/02/subtopic:science:chemistry:materials-and-applications:fuels",
+            "legacy": "subtopic:science:chemistry:materials-and-applications:fuels"
+          }
+        },
+        "nda-gs": {
+          "decision": "no-fit",
+          "confidence": "high",
+          "rationale": "The task compares the proportions of constituent gases in a combustible mixture. NDA Science covers that fuel chemistry.",
+          "competingRationale": "Biomass Energy in NDA GS can include energy sources and deployment. The fact that biogas is a biomass fuel alone does not determine the relative concentrations."
+        }
+      }
+    },
+    {
+      "number": 25,
+      "questionId": "capf-2024-i-25",
+      "sourceTextHash": "68778f88ecb5e2082a8b045055c2931b9e5eaf6b72961df8c2f78748413f2149",
+      "views": {
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The alternatives compare frequency cutoffs for normal human hearing, the standard audible sound band.",
+          "competingRationale": "The human sense organ is the context. The distinguishing knowledge is the frequency range of sound, rather than ear anatomy.",
+          "primaryLeafId": "pdf-gs:science/topics/01/subtopic:science:physics:heat-and-waves:sound"
+        }
+      }
+    },
+    {
+      "number": 26,
+      "questionId": "capf-2024-i-26",
+      "sourceTextHash": "98fe6b6557439023d2ac07809afe68cf28b64e51169bf192863139304d8d2d08",
+      "views": {
+        "nda-science": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The learner identifies the storage carbohydrate formed from surplus glucose in humans, distinguishing glycogen from plant starch and simple sugars.",
+          "competingRationale": "Nutrition and digestion covers absorption and use of food. The tested identity is the carbohydrate form in which glucose is stored.",
+          "primaryLeafId": "subtopic:science:biology:cell-and-genetics:biomolecules"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The item asks which biological polymer stores glucose in humans, distinguishing animal glycogen from starch and free monosaccharides.",
+          "competingRationale": "Nutrition supplies a setting but neither dietary requirements nor digestion distinguishes the four biomolecules.",
+          "primaryLeafId": "pdf-gs:science/topics/03/subtopic:science:biology:cell-and-genetics:biomolecules"
+        }
+      }
+    },
+    {
+      "number": 27,
+      "questionId": "capf-2024-i-27",
+      "sourceTextHash": "a6955473eabe9c37d76abfd0243b6823f4bb9bd35d22666f166b8c906a0ab839",
+      "views": {
+        "nda-gs": {
+          "decision": "no-fit",
+          "confidence": "high",
+          "rationale": "The three statements test bringing a research product to market through development, startup formation and technology incubation.",
+          "competingRationale": "Biotechnology is the setting and the parks support innovation. The item requires the technology transfer process without a biological method, institution’s remit or general patent issue."
+        },
+        "nda-science": {
+          "decision": "no-fit",
+          "confidence": "high",
+          "rationale": "The three statements test bringing a research product to market through development, startup formation and technology incubation.",
+          "competingRationale": "Biotechnology is the setting and the parks support innovation. The item requires the technology transfer process without a biological method, institution’s remit or general patent issue."
+        },
+        "cds-gk": {
+          "decision": "no-fit",
+          "confidence": "high",
+          "rationale": "The three statements test bringing a research product to market through development, startup formation and technology incubation.",
+          "competingRationale": "Biotechnology is the setting and the parks support innovation. The item requires the technology transfer process without a biological method, institution’s remit or general patent issue."
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "Biotechnology Parks are research and innovation institutions whose commercialization model combines development, enterprise and incubation.",
+          "competingRationale": "The topic is the innovation ecosystem rather than the technical mechanisms of biotechnology such as genetic manipulation or fermentation.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:science/topics/04/reviewed/science-and-innovation-institutions",
+            "legacy": "subtopic:science:research-innovation:research-institutions-and-systems:innovation-institutions"
+          }
+        }
+      }
+    },
+    {
+      "number": 28,
+      "questionId": "capf-2024-i-28",
+      "sourceTextHash": "2aaeca79768c7c629b64876937e40ff75f34bf7fb1ce6b097e4b47567f2b2437",
+      "views": {
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "All the alternatives reorder milestones linking plasmids and DNA structure with DNA fingerprinting and animal cloning.",
+          "competingRationale": "Cloning is only one item in the chronology. A method-specific leaf would obscure the cross-method history needed to order all four events.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:science/topics/03/reviewed/biotechnology-milestones",
+            "legacy": "subtopic:science:health-biotechnology:biotechnology:milestones"
+          }
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "All the alternatives reorder milestones linking plasmids and DNA structure with DNA fingerprinting and animal cloning.",
+          "competingRationale": "Cloning is only one item in the chronology. A method-specific leaf would obscure the cross-method history needed to order all four events.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:science/topics/03/reviewed/biotechnology-milestones",
+            "legacy": "subtopic:science:health-biotechnology:biotechnology:milestones"
+          }
+        },
+        "nda-science": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The chronological order of discoveries and applications is the same basic biotechnology history concept in this view.",
+          "competingRationale": "The question asks for the sequence of widely recognized milestones. No one method such as cloning or fingerprinting can determine all the relative positions.",
+          "primaryLeafId": "subtopic:science:health-biotechnology:biotechnology:milestones"
+        }
+      }
+    },
+    {
+      "number": 30,
+      "questionId": "capf-2024-i-30",
+      "sourceTextHash": "8c2cfbd20865e191c4fa5375bbcb5e94c7581eaa267a008cb9c1ca00b2273e0d",
+      "views": {
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The decisive foundational distinction is which cellular structure prokaryotes lack compared with eukaryotic cells.",
+          "competingRationale": "The items listed are cell components. No classification of species or practical microbiological method is needed.",
+          "primaryLeafId": "pdf-gs:science/topics/03/subtopic:science:biology:cell-and-genetics:cell-structure"
+        }
+      }
+    },
+    {
+      "number": 34,
+      "questionId": "capf-2024-i-34",
+      "sourceTextHash": "3da3dbcd788caa094f52a24b7cfe783d0c3304c8b8744ba38debdbe075e0c021",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "pdf-gs:geography/indian-geography/04/subtopic:geography:indian-geography:soils:soil-formation-processes",
+          "rationale": "Podsolization is a soil-forming process associated with the climatic and vegetative setting in the choices.",
+          "competingRationale": "Soil types and distribution lists where named soils occur. This item asks which environmental setting permits the process of podsolization."
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "pdf-gs:geography/indian-geography/04/subtopic:geography:indian-geography:soils:soil-formation-processes",
+          "rationale": "Podsolization is a soil-forming process associated with the climatic and vegetative setting in the choices.",
+          "competingRationale": "Soil types and distribution lists where named soils occur. This item asks which environmental setting permits the process of podsolization."
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "pdf-gs:geography/indian-geography/04/subtopic:geography:indian-geography:soils:soil-formation-processes",
+          "rationale": "Podsolization is a soil-forming process associated with the climatic and vegetative setting in the choices.",
+          "competingRationale": "Soil types and distribution lists where named soils occur. This item asks which environmental setting permits the process of podsolization."
+        }
+      }
+    },
+    {
+      "number": 35,
+      "questionId": "capf-2024-i-35",
+      "sourceTextHash": "276c860d052adedf986de9cc87df807baacde4ba70d0ecde696103ef4596dffe",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "pdf-gs:science/topics/05/subtopic:geography:physical-geography:universe-solar-system-shape-and-size-of-earth:universe-and-origin-theories",
+          "rationale": "The statements compare stages of the nebular hypothesis from the contracting and rotating nebula to a disk and the formation of planets.",
+          "competingRationale": "The general Orbits category covers motions in an established system. The decisive knowledge is the formation mechanism of that system."
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "pdf-gs:science/topics/05/subtopic:geography:physical-geography:universe-solar-system-shape-and-size-of-earth:universe-and-origin-theories",
+          "rationale": "The statements compare stages of the nebular hypothesis from the contracting and rotating nebula to a disk and the formation of planets.",
+          "competingRationale": "The general Orbits category covers motions in an established system. The decisive knowledge is the formation mechanism of that system."
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "pdf-gs:science/topics/05/subtopic:geography:physical-geography:universe-solar-system-shape-and-size-of-earth:universe-and-origin-theories",
+          "rationale": "The statements compare stages of the nebular hypothesis from the contracting and rotating nebula to a disk and the formation of planets.",
+          "competingRationale": "The general Orbits category covers motions in an established system. The decisive knowledge is the formation mechanism of that system."
+        },
+        "nda-science": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The choices test the formation of the solar system from a nebula, proto-Sun and orbiting planet-forming material.",
+          "competingRationale": "Orbits describe motion after bodies form. The origin story and condensation of material set the correct statement apart.",
+          "primaryLeafId": "subtopic:science:space:space-science:solar-system-origins"
+        }
+      }
+    },
+    {
+      "number": 36,
+      "questionId": "capf-2024-i-36",
+      "sourceTextHash": "3e98f10ed56b2d34830cbcdc36453ddaffd7d580ed0de9192ca1c83ca819316e",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "pdf-gs:geography/physical-geography/19/subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:rotation-and-time",
+          "rationale": "Relating simultaneous civil dates in New Zealand, Hawaii and Alaska requires the date line and the difference in local time zones. The time of day is unstated, but this remains the tested concept.",
+          "competingRationale": "A date appears as an input to the exercise. The knowledge required is independent of any historical or current occurrence on that date."
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "pdf-gs:geography/physical-geography/19/subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:rotation-and-time",
+          "rationale": "Relating simultaneous civil dates in New Zealand, Hawaii and Alaska requires the date line and the difference in local time zones. The time of day is unstated, but this remains the tested concept.",
+          "competingRationale": "A date appears as an input to the exercise. The knowledge required is independent of any historical or current occurrence on that date."
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "pdf-gs:geography/physical-geography/19/subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:rotation-and-time",
+          "rationale": "Relating simultaneous civil dates in New Zealand, Hawaii and Alaska requires the date line and the difference in local time zones. The time of day is unstated, but this remains the tested concept.",
+          "competingRationale": "A date appears as an input to the exercise. The knowledge required is independent of any historical or current occurrence on that date."
+        }
+      }
+    },
+    {
+      "number": 38,
+      "questionId": "capf-2024-i-38",
+      "sourceTextHash": "5b27ff128c671b7acd3689f54c17a3878d2d413d67ce3ea4af90310a9f516403",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "pdf-gs:geography/physical-geography/12/subtopic:geography:physical-geography:oceanography:ocean-currents",
+          "rationale": "The matching pairs associate four named currents with their ocean basins. No current front, slope or coastal feature supplies the answer.",
+          "competingRationale": "The editorial Ocean currents path repeats the same concept. The registered Ocean Currents leaf has the exact equivalent in the legacy layout and covers the current names and locations."
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "pdf-gs:geography/physical-geography/12/subtopic:geography:physical-geography:oceanography:ocean-currents",
+          "rationale": "The matching pairs associate four named currents with their ocean basins. No current front, slope or coastal feature supplies the answer.",
+          "competingRationale": "The editorial Ocean currents path repeats the same concept. The registered Ocean Currents leaf has the exact equivalent in the legacy layout and covers the current names and locations."
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "pdf-gs:geography/physical-geography/12/subtopic:geography:physical-geography:oceanography:ocean-currents",
+          "rationale": "The matching pairs associate four named currents with their ocean basins. No current front, slope or coastal feature supplies the answer.",
+          "competingRationale": "The editorial Ocean currents path repeats the same concept. The registered Ocean Currents leaf has the exact equivalent in the legacy layout and covers the current names and locations."
+        }
+      }
+    },
+    {
+      "number": 39,
+      "questionId": "capf-2024-i-39",
+      "sourceTextHash": "90d20cc0445802841f399fd0af6d274543ea922884b24a9a9d51cd1dd82c4d30",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "pdf-gs:environment/topics/03/subtopic:environment:biodiversity:species-and-relationships:species-distribution",
+          "rationale": "The decisive information is the identity of the melanistic form and its concentration in the Similipal population.",
+          "competingRationale": "Similipal identifies the population’s site. The question asks neither about legal protection nor the inventory or management of tiger reserves."
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "pdf-gs:environment/topics/03/subtopic:environment:biodiversity:species-and-relationships:species-distribution",
+          "rationale": "The decisive information is the identity of the melanistic form and its concentration in the Similipal population.",
+          "competingRationale": "Similipal identifies the population’s site. The question asks neither about legal protection nor the inventory or management of tiger reserves."
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "pdf-gs:environment/topics/03/subtopic:environment:biodiversity:species-and-relationships:species-distribution",
+          "rationale": "The decisive information is the identity of the melanistic form and its concentration in the Similipal population.",
+          "competingRationale": "Similipal identifies the population’s site. The question asks neither about legal protection nor the inventory or management of tiger reserves."
+        }
+      }
+    },
+    {
+      "number": 40,
+      "questionId": "capf-2024-i-40",
+      "sourceTextHash": "147a8cf04db2dc0a5ccf468b180de155430b37e5ace37bcf25d9c6078b8874e7",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "pdf-gs:development/topics/11/subtopic:economy:industry-services-infrastructure:industry-and-enterprise:public-enterprises",
+          "rationale": "The alternatives test ownership, official recognition, production scale and business diversification of a specific public coal enterprise.",
+          "competingRationale": "Coal resources concerns deposits and types of coal. The mineral produced supplies context for the company’s organizational characteristics."
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "pdf-gs:development/topics/11/subtopic:economy:industry-services-infrastructure:industry-and-enterprise:public-enterprises",
+          "rationale": "The alternatives test ownership, official recognition, production scale and business diversification of a specific public coal enterprise.",
+          "competingRationale": "Coal resources concerns deposits and types of coal. The mineral produced supplies context for the company’s organizational characteristics."
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "pdf-gs:development/topics/11/subtopic:economy:industry-services-infrastructure:industry-and-enterprise:public-enterprises",
+          "rationale": "The alternatives test ownership, official recognition, production scale and business diversification of a specific public coal enterprise.",
+          "competingRationale": "Coal resources concerns deposits and types of coal. The mineral produced supplies context for the company’s organizational characteristics."
+        }
+      }
+    },
+    {
+      "number": 43,
+      "questionId": "capf-2024-i-43",
+      "sourceTextHash": "6e0ae35dc336e007dea42fc709240995206256039d7b8c343043b9035941a95c",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "pdf-gs:geography/indian-geography/04/subtopic:geography:indian-geography:soils:properties-and-crops",
+          "rationale": "The explanation connects moisture retention by black soil to crop survival under rain-fed conditions.",
+          "competingRationale": "Soil types and distribution explains occurrence and spatial spread. No location or map is needed to infer the agricultural effect of retaining water."
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "pdf-gs:geography/indian-geography/04/subtopic:geography:indian-geography:soils:properties-and-crops",
+          "rationale": "The explanation connects moisture retention by black soil to crop survival under rain-fed conditions.",
+          "competingRationale": "Soil types and distribution explains occurrence and spatial spread. No location or map is needed to infer the agricultural effect of retaining water."
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "pdf-gs:geography/indian-geography/04/subtopic:geography:indian-geography:soils:properties-and-crops",
+          "rationale": "The explanation connects moisture retention by black soil to crop survival under rain-fed conditions.",
+          "competingRationale": "Soil types and distribution explains occurrence and spatial spread. No location or map is needed to infer the agricultural effect of retaining water."
+        }
+      }
+    },
+    {
+      "number": 44,
+      "questionId": "capf-2024-i-44",
+      "sourceTextHash": "ec863e66a096fed327b1a8b38cf7421727fb6704e2264153322eeec1ab36bf84",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "pdf-gs:geography/world-geography/05/subtopic:geography:world-geography:world-mapping:regions-and-countries",
+          "rationale": "The countries are classified by whether they belong to the Arabian Peninsula, a political map distinction among West Asian and African countries.",
+          "competingRationale": "Islands and peninsulas addresses geographic landform identification. The task requires mapping countries into a known region."
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "pdf-gs:geography/world-geography/05/subtopic:geography:world-geography:world-mapping:regions-and-countries",
+          "rationale": "The countries are classified by whether they belong to the Arabian Peninsula, a political map distinction among West Asian and African countries.",
+          "competingRationale": "Islands and peninsulas addresses geographic landform identification. The task requires mapping countries into a known region."
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "pdf-gs:geography/world-geography/05/subtopic:geography:world-geography:world-mapping:regions-and-countries",
+          "rationale": "The countries are classified by whether they belong to the Arabian Peninsula, a political map distinction among West Asian and African countries.",
+          "competingRationale": "Islands and peninsulas addresses geographic landform identification. The task requires mapping countries into a known region."
+        }
+      }
+    },
+    {
+      "number": 45,
+      "questionId": "capf-2024-i-45",
+      "sourceTextHash": "9f843327247fbde66e72564c90d69bef815996280506c043720a0ce269a5cd7c",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "pdf-gs:geography/world-geography/01/subtopic:geography:world-geography:continents-and-regions:oceania",
+          "rationale": "The claims concern one coast’s ocean-facing position and the seasonal calendar for southern Australia.",
+          "competingRationale": "A general climate classification cannot establish which ocean borders this coast. The regional geography leaf captures both claims."
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "pdf-gs:geography/world-geography/01/subtopic:geography:world-geography:continents-and-regions:oceania",
+          "rationale": "The claims concern one coast’s ocean-facing position and the seasonal calendar for southern Australia.",
+          "competingRationale": "A general climate classification cannot establish which ocean borders this coast. The regional geography leaf captures both claims."
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "pdf-gs:geography/world-geography/01/subtopic:geography:world-geography:continents-and-regions:oceania",
+          "rationale": "The claims concern one coast’s ocean-facing position and the seasonal calendar for southern Australia.",
+          "competingRationale": "A general climate classification cannot establish which ocean borders this coast. The regional geography leaf captures both claims."
+        }
+      }
+    },
+    {
+      "number": 46,
+      "questionId": "capf-2024-i-46",
+      "sourceTextHash": "0770c21296e04631d069a5dc0449c6db4aae455015fefa3b36ad69aba676b731",
+      "views": {
+        "nda-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The solution counts factors of two in successive factorials and applies integer remainders modulo eight.",
+          "competingRationale": "Factorials here are products whose divisibility changes with the last factor. The learner does not count permutations or use an arithmetic or geometric progression.",
+          "primaryLeafId": "subtopic:nda-mathematics:nda-mathematics:set-relation-function-and-number-system:logarithms-and-number-systems"
+        }
+      }
+    },
+    {
+      "number": 49,
+      "questionId": "capf-2024-i-49",
+      "sourceTextHash": "04cfabd18be4f9e46d524f15dd99041951aafd45cccae877aa8d47fbf44c1d17",
+      "views": {
+        "nda-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The two statements ask whether proposed arithmetic means are correct, first for a small list and then for the three distinct integers constrained by a sum/product identity.",
+          "competingRationale": "The integer equation is an intermediate condition in the second statement. The same statistical operation determines the asserted mean in both.",
+          "primaryLeafId": "subtopic:nda-mathematics:nda-mathematics:statistics:central-tendency"
+        }
+      }
+    },
+    {
+      "number": 50,
+      "questionId": "capf-2024-i-50",
+      "sourceTextHash": "7ed06b9b463fdf7b107b90ea3dd2763714b7f89f3afc4bb4b773dcff7533c3db",
+      "views": {
+        "nda-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The continued ratio means the three ages are consecutive terms of a geometric progression, with the middle age as the geometric mean of the outer ages.",
+          "competingRationale": "Ordinary two-quantity proportion is insufficient. The essential relation combines both adjacent ratios to constrain the outer terms.",
+          "primaryLeafId": "subtopic:nda-mathematics:nda-mathematics:sequence-and-series:geometric-progressions"
+        }
+      }
+    },
+    {
+      "number": 60,
+      "questionId": "capf-2024-i-60",
+      "sourceTextHash": "d7fa2bff5815f7d9a05482a690a50d3c0f8059f43f1da633672d13eacb23e14d",
+      "views": {
+        "cds-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "Profit allocation depends on the ratio of the partners’ capital multiplied by their respective investments’ durations.",
+          "competingRationale": "Profit-and-loss questions normally ask about selling prices or a rate of return. This problem divides an already known profit in weighted proportion.",
+          "primaryLeafId": "subtopic:cds-mathematics:arithmetic:commercial-arithmetic:ratio-and-proportion"
+        }
+      }
+    },
+    {
+      "number": 61,
+      "questionId": "capf-2024-i-61",
+      "sourceTextHash": "5a8d8a1160c558d60923ceb2e262da10a3c851b3254d0770228c458641419952",
+      "views": {
+        "cse-csat": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The current age sum and earlier age product give simultaneous constraints. Their joint solution or equivalent sum/product identity determines the age difference.",
+          "competingRationale": "Routine expression simplification supplies arithmetic steps, while modelling the two age constraints is necessary to set the problem up.",
+          "primaryLeafId": "subtopic:csat:basic-numeracy:expressions-and-equations:simultaneous-equations-and-inequalities"
+        }
+      }
+    },
+    {
+      "number": 63,
+      "questionId": "capf-2024-i-63",
+      "sourceTextHash": "b113afe116da325d031624b16db5d89ad48d043a89462d6f978e5ebae4b6b69a",
+      "views": {
+        "cds-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The number outside all three sports comes from the complement of the union and accounting for the two-way and three-way intersections.",
+          "competingRationale": "Counting arrangements counts distinct orders. The count here is about overlapping categories of students under the CDS syllabus item for set language and notation.",
+          "primaryLeafId": "subtopic:cds-mathematics:algebra:sets:sets-and-venn-diagrams"
+        }
+      }
+    },
+    {
+      "number": 65,
+      "questionId": "capf-2024-i-65",
+      "sourceTextHash": "d3ff950c21efbeeead69bc7e54d1a648a5dc69f67f1f357219e5a1eaa2dafd35",
+      "views": {
+        "nda-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "Three fair tosses have eight equally likely outcomes. The event of exactly two heads is the three distinct positions of the tail.",
+          "competingRationale": "A binomial formula is an optional shortcut. This three-trial question requires an event probability and no general distribution, expectation or random-variable property.",
+          "primaryLeafId": "subtopic:nda-mathematics:nda-mathematics:probability-and-probability-distribution:sample-spaces-and-events",
+          "reopenReason": "A later coherence check found distinct source occurrence CAPF 2022 I Q43 tests precisely the same three-toss event. The exact consistency decision uses both complete stems and options."
+        }
+      }
+    },
+    {
+      "number": 66,
+      "questionId": "capf-2024-i-66",
+      "sourceTextHash": "b44a1ea00e5dd3320e43690738acc7e539a71d8981af9779d3b7547340f0668e",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The claims are about stitched clothing and hair decoration in fourth- to seventh-century India.",
+          "competingRationale": "A general ancient society or craft leaf may mention dress. The tested cultural traits are specifically garments and adornment within the stated period.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:history/ancient-india/14/reviewed/historical-dress-and-adornment",
+            "legacy": "subtopic:history:art-culture:living-heritage:historical-dress-and-adornment"
+          }
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The claims are about stitched clothing and hair decoration in fourth- to seventh-century India.",
+          "competingRationale": "A general ancient society or craft leaf may mention dress. The tested cultural traits are specifically garments and adornment within the stated period.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:history/ancient-india/14/reviewed/historical-dress-and-adornment",
+            "legacy": "subtopic:history:art-culture:living-heritage:historical-dress-and-adornment"
+          }
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The claims are about stitched clothing and hair decoration in fourth- to seventh-century India.",
+          "competingRationale": "A general ancient society or craft leaf may mention dress. The tested cultural traits are specifically garments and adornment within the stated period.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:history/ancient-india/14/reviewed/historical-dress-and-adornment",
+            "legacy": "subtopic:history:art-culture:living-heritage:historical-dress-and-adornment"
+          }
+        }
+      }
+    },
+    {
+      "number": 67,
+      "questionId": "capf-2024-i-67",
+      "sourceTextHash": "b80651c306f876d41af4b3d1476e7d28513f568d1fbb80d2ebf2ece7d576ed90",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "pdf-gs:history/modern-india/09/subtopic:history:modern-india-national-movement:constitutional-developments:act-of-1935",
+          "rationale": "Three statements turn on the 1935 Act’s origins, the treatment of provincial autonomy, and governors’ emergency powers.",
+          "competingRationale": "The conference is independently needed to evaluate the claim about Congress attendance. It explains the political negotiations while the Act itself governs the other statements.",
+          "additionalLeafId": "pdf-gs:history/modern-india/10/subtopic:history:modern-india-national-movement:gandhian-movements:round-table-conferences"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "pdf-gs:history/modern-india/09/subtopic:history:modern-india-national-movement:constitutional-developments:act-of-1935",
+          "rationale": "Three statements turn on the 1935 Act’s origins, the treatment of provincial autonomy, and governors’ emergency powers.",
+          "competingRationale": "The conference is independently needed to evaluate the claim about Congress attendance. It explains the political negotiations while the Act itself governs the other statements.",
+          "additionalLeafId": "pdf-gs:history/modern-india/10/subtopic:history:modern-india-national-movement:gandhian-movements:round-table-conferences"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "pdf-gs:history/modern-india/09/subtopic:history:modern-india-national-movement:constitutional-developments:act-of-1935",
+          "rationale": "Three statements turn on the 1935 Act’s origins, the treatment of provincial autonomy, and governors’ emergency powers.",
+          "competingRationale": "The conference is independently needed to evaluate the claim about Congress attendance. It explains the political negotiations while the Act itself governs the other statements.",
+          "additionalLeafId": "pdf-gs:history/modern-india/10/subtopic:history:modern-india-national-movement:gandhian-movements:round-table-conferences"
+        }
+      }
+    },
+    {
+      "number": 68,
+      "questionId": "capf-2024-i-68",
+      "sourceTextHash": "07e3cd639d3617eddec3f8b933f2fdb3e52c79f8fe9c458791c9dc14a13ddcb4",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "pdf-gs:history/ancient-india/13/subtopic:history:art-culture:literature-and-languages:sanskrit-literature",
+          "rationale": "The solution requires recognizing individual Sanskrit texts and distinguishing subject matter in their literary or scholarly traditions.",
+          "competingRationale": "Ancient literary sources is an alternative label, but the works are being identified by subject rather than used as evidence to reconstruct a specific ancient event."
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "pdf-gs:history/ancient-india/13/subtopic:history:art-culture:literature-and-languages:sanskrit-literature",
+          "rationale": "The solution requires recognizing individual Sanskrit texts and distinguishing subject matter in their literary or scholarly traditions.",
+          "competingRationale": "Ancient literary sources is an alternative label, but the works are being identified by subject rather than used as evidence to reconstruct a specific ancient event."
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "pdf-gs:history/ancient-india/13/subtopic:history:art-culture:literature-and-languages:sanskrit-literature",
+          "rationale": "The solution requires recognizing individual Sanskrit texts and distinguishing subject matter in their literary or scholarly traditions.",
+          "competingRationale": "Ancient literary sources is an alternative label, but the works are being identified by subject rather than used as evidence to reconstruct a specific ancient event."
+        }
+      }
+    },
+    {
+      "number": 69,
+      "questionId": "capf-2024-i-69",
+      "sourceTextHash": "e8f35e3efe128161c1208be88211b61ee058563bbc325ffa6102f334441c93af",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:history/ancient-india/06/reviewed/calendars-and-eras",
+            "legacy": "subtopic:history:art-culture:living-heritage:calendars-and-eras"
+          },
+          "rationale": "The task converts the stated Saka year into its equivalent Common Era year by using the origin of the calendar.",
+          "competingRationale": "Rudradaman and the Junagarh inscription provide historical context. The asked result comes from calendar conversion and requires no dynastic fact."
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:history/ancient-india/06/reviewed/calendars-and-eras",
+            "legacy": "subtopic:history:art-culture:living-heritage:calendars-and-eras"
+          },
+          "rationale": "The task converts the stated Saka year into its equivalent Common Era year by using the origin of the calendar.",
+          "competingRationale": "Rudradaman and the Junagarh inscription provide historical context. The asked result comes from calendar conversion and requires no dynastic fact."
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:history/ancient-india/06/reviewed/calendars-and-eras",
+            "legacy": "subtopic:history:art-culture:living-heritage:calendars-and-eras"
+          },
+          "rationale": "The task converts the stated Saka year into its equivalent Common Era year by using the origin of the calendar.",
+          "competingRationale": "Rudradaman and the Junagarh inscription provide historical context. The asked result comes from calendar conversion and requires no dynastic fact."
+        }
+      }
+    },
+    {
+      "number": 71,
+      "questionId": "capf-2024-i-71",
+      "sourceTextHash": "0d425ca1c67ab210128a9a479cf329d69ec1aec62fd128ea525e1e6e4d4cb46d",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:history/ancient-india/13/reviewed/arthashastra",
+            "legacy": "subtopic:history:art-culture:literature-and-languages:sanskrit-literature"
+          },
+          "rationale": "The learner distinguishes the particular prescribed social order for conquered territories in Kautilya’s Arthashastra.",
+          "competingRationale": "Mauryan administration would address observed institutions and offices. The prompt asks for a prescription within a named work, so the text is the decisive source."
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:history/ancient-india/13/reviewed/arthashastra",
+            "legacy": "subtopic:history:art-culture:literature-and-languages:sanskrit-literature"
+          },
+          "rationale": "The learner distinguishes the particular prescribed social order for conquered territories in Kautilya’s Arthashastra.",
+          "competingRationale": "Mauryan administration would address observed institutions and offices. The prompt asks for a prescription within a named work, so the text is the decisive source."
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:history/ancient-india/13/reviewed/arthashastra",
+            "legacy": "subtopic:history:art-culture:literature-and-languages:sanskrit-literature"
+          },
+          "rationale": "The learner distinguishes the particular prescribed social order for conquered territories in Kautilya’s Arthashastra.",
+          "competingRationale": "Mauryan administration would address observed institutions and offices. The prompt asks for a prescription within a named work, so the text is the decisive source."
+        }
+      }
+    },
+    {
+      "number": 72,
+      "questionId": "capf-2024-i-72",
+      "sourceTextHash": "83fa6e5af28b9b53635777a22bb1571c3572281fc42dcd9af0140679a2293790",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:history/ancient-india/06/reviewed/calendars-and-eras",
+            "legacy": "subtopic:history:art-culture:living-heritage:calendars-and-eras"
+          },
+          "rationale": "The alternatives differ only in the ordering of commencement dates for the five named historical eras.",
+          "competingRationale": "Chronology of reigns gives relevant context for some eras, but a dynasty timeline alone cannot order the calendar systems used here."
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:history/ancient-india/06/reviewed/calendars-and-eras",
+            "legacy": "subtopic:history:art-culture:living-heritage:calendars-and-eras"
+          },
+          "rationale": "The alternatives differ only in the ordering of commencement dates for the five named historical eras.",
+          "competingRationale": "Chronology of reigns gives relevant context for some eras, but a dynasty timeline alone cannot order the calendar systems used here."
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:history/ancient-india/06/reviewed/calendars-and-eras",
+            "legacy": "subtopic:history:art-culture:living-heritage:calendars-and-eras"
+          },
+          "rationale": "The alternatives differ only in the ordering of commencement dates for the five named historical eras.",
+          "competingRationale": "Chronology of reigns gives relevant context for some eras, but a dynasty timeline alone cannot order the calendar systems used here."
+        }
+      }
+    },
+    {
+      "number": 74,
+      "questionId": "capf-2024-i-74",
+      "sourceTextHash": "7d889ac0775859d73b031d27c602284b5fc9e0e411a52bae6313624ed247233b",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The alternatives require identifying three Assamese apparel terms found in medieval biographies.",
+          "competingRationale": "Vaishnava biographies supply the words, but the question does not test the beliefs of the reformers or the literary form of their biographies.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:history/medieval-india/10/reviewed/historical-dress-and-adornment",
+            "legacy": "subtopic:history:art-culture:living-heritage:historical-dress-and-adornment"
+          }
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The alternatives require identifying three Assamese apparel terms found in medieval biographies.",
+          "competingRationale": "Vaishnava biographies supply the words, but the question does not test the beliefs of the reformers or the literary form of their biographies.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:history/medieval-india/10/reviewed/historical-dress-and-adornment",
+            "legacy": "subtopic:history:art-culture:living-heritage:historical-dress-and-adornment"
+          }
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The alternatives require identifying three Assamese apparel terms found in medieval biographies.",
+          "competingRationale": "Vaishnava biographies supply the words, but the question does not test the beliefs of the reformers or the literary form of their biographies.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:history/medieval-india/10/reviewed/historical-dress-and-adornment",
+            "legacy": "subtopic:history:art-culture:living-heritage:historical-dress-and-adornment"
+          }
+        }
+      }
+    },
+    {
+      "number": 76,
+      "questionId": "capf-2024-i-76",
+      "sourceTextHash": "723bc0bf516f6588d33591047fd2e0f5de07cb450365fcaf6492d1a76f3055ae",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:history/medieval-india/05/reviewed/hampi",
+            "legacy": "subtopic:history:medieval-india:regional-kingdoms:vijayanagara"
+          },
+          "rationale": "The location of the Mahanavami platform in the Vijayanagara site and its relationship to the Virupaksha temple are the two tested claims.",
+          "competingRationale": "Temple architecture generally would address stylistic or structural features. The question instead checks site-specific knowledge of Hampi."
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:history/medieval-india/05/reviewed/hampi",
+            "legacy": "subtopic:history:medieval-india:regional-kingdoms:vijayanagara"
+          },
+          "rationale": "The location of the Mahanavami platform in the Vijayanagara site and its relationship to the Virupaksha temple are the two tested claims.",
+          "competingRationale": "Temple architecture generally would address stylistic or structural features. The question instead checks site-specific knowledge of Hampi."
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:history/medieval-india/05/reviewed/hampi",
+            "legacy": "subtopic:history:medieval-india:regional-kingdoms:vijayanagara"
+          },
+          "rationale": "The location of the Mahanavami platform in the Vijayanagara site and its relationship to the Virupaksha temple are the two tested claims.",
+          "competingRationale": "Temple architecture generally would address stylistic or structural features. The question instead checks site-specific knowledge of Hampi."
+        }
+      }
+    },
+    {
+      "number": 77,
+      "questionId": "capf-2024-i-77",
+      "sourceTextHash": "3d2012cc4cec36fb0379545242b32d06cdcf5c11c5fbc04b4a25f2a72bbdc821",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "pdf-gs:history/medieval-india/06/subtopic:history:medieval-india:mughal-empire:aurangzeb",
+          "rationale": "The rebellion, revenue claim and attempted reconciliation concern Chhatrasal’s resistance and negotiations with Aurangzeb.",
+          "competingRationale": "Generic Maratha history would explain Shivaji and chauth references, but the statements all require the Bundelas’ relationship with the Mughal emperor."
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "pdf-gs:history/medieval-india/06/subtopic:history:medieval-india:mughal-empire:aurangzeb",
+          "rationale": "The rebellion, revenue claim and attempted reconciliation concern Chhatrasal’s resistance and negotiations with Aurangzeb.",
+          "competingRationale": "Generic Maratha history would explain Shivaji and chauth references, but the statements all require the Bundelas’ relationship with the Mughal emperor."
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "pdf-gs:history/medieval-india/06/subtopic:history:medieval-india:mughal-empire:aurangzeb",
+          "rationale": "The rebellion, revenue claim and attempted reconciliation concern Chhatrasal’s resistance and negotiations with Aurangzeb.",
+          "competingRationale": "Generic Maratha history would explain Shivaji and chauth references, but the statements all require the Bundelas’ relationship with the Mughal emperor."
+        }
+      }
+    },
+    {
+      "number": 81,
+      "questionId": "capf-2024-i-81",
+      "sourceTextHash": "e25c779b4ffda728a6d4ffebf1605b8684db0a4eda22d45ea602fb6a7746ca3a",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The tested knowledge is India’s identification of protected sectors for critical information infrastructure.",
+          "competingRationale": "Security agencies is a strong alternative because the question names a protection centre. The centre’s identity is supplied, while the official sector classification determines the answer.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:polity/topics/16/reviewed/critical-information-infrastructure",
+            "legacy": "subtopic:polity:governance:public-policy-and-administration:critical-information-infrastructure"
+          }
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The choices distinguish critical national sectors to which the information-infrastructure security framework applies.",
+          "competingRationale": "A generic security agencies leaf covers organizational identities and mandates. The sector designation within a specific cybersecurity framework supplies the distinction.",
+          "primaryLeafId": "pdf-gs:science/topics/07/subtopic:science:computing-emerging-technologies:digital-foundations:cybersecurity"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The choices distinguish critical national sectors to which the information-infrastructure security framework applies.",
+          "competingRationale": "A generic security agencies leaf covers organizational identities and mandates. The sector designation within a specific cybersecurity framework supplies the distinction.",
+          "primaryLeafId": "pdf-gs:science/topics/07/subtopic:science:computing-emerging-technologies:digital-foundations:cybersecurity"
+        },
+        "nda-science": {
+          "decision": "no-fit",
+          "confidence": "high",
+          "rationale": "Recognition of government-designated critical sectors requires policy scope rather than a technical cybersecurity mechanism or a school-level science concept.",
+          "competingRationale": "The sector examples may be associated with cyber incidents, but the question contains no technical protection, networking or computing task."
+        }
+      }
+    },
+    {
+      "number": 83,
+      "questionId": "capf-2024-i-83",
+      "sourceTextHash": "a9ca76cd4ee9c52e88e5cfd7ad35faa8c20278d22b239aa65b7863c5580948f4",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The two claims concern the Games’ official emblem and the public procedure used to select it for the Milano Cortina edition.",
+          "competingRationale": "The generic sports competitions path is a working legacy counterpart, but the Olympic and Paralympic events leaf in the current layout identifies the event family exactly.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:current-events/topics/11/reviewed/olympic-and-paralympic-events",
+            "legacy": "subtopic:current-affairs:sports-culture-recognition:sports:competitions-and-venues"
+          },
+          "eventBasis": "The IOC announced the Games emblem after its global public vote held from 7 to 25 March 2021 for the Milano Cortina 2026 Winter Games."
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The two claims concern the Games’ official emblem and the public procedure used to select it for the Milano Cortina edition.",
+          "competingRationale": "The generic sports competitions path is a working legacy counterpart, but the Olympic and Paralympic events leaf in the current layout identifies the event family exactly.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:current-events/topics/11/reviewed/olympic-and-paralympic-events",
+            "legacy": "subtopic:current-affairs:sports-culture-recognition:sports:competitions-and-venues"
+          },
+          "eventBasis": "The IOC announced the Games emblem after its global public vote held from 7 to 25 March 2021 for the Milano Cortina 2026 Winter Games."
+        },
+        "cse-gs": {
+          "decision": "no-fit",
+          "confidence": "high",
+          "rationale": "The item tests a specific foreign-hosted Games edition’s emblem name and design-voting procedure, a fine branding detail.",
+          "competingRationale": "The Olympic Games themselves fit the Significant sports events category. The decorative emblem selection is below the CSE general-awareness boundary for that category."
+        }
+      }
+    },
+    {
+      "number": 84,
+      "questionId": "capf-2024-i-84",
+      "sourceTextHash": "7d4d9d682094c7cbc0b09d6f94a7da2dbed5c8f775fd1e2f78d1b295b7416a09",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The alternatives distinguish the enduring purpose of the SAGAR framework of cooperation between India and other Indian Ocean countries.",
+          "competingRationale": "The existing Current Events maritime summits and agreements categories require the circumstances of a dated summit or decision. The question asks for the standing framework’s purpose, articulated in 2015 and described again in the 2024 parliamentary reply.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:geography/world-geography/05/reviewed/indian-ocean-cooperation-frameworks",
+            "legacy": "subtopic:international-relations-organisations:india-s-relations:neighbourhood:regional-cooperation"
+          }
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The alternatives distinguish the enduring purpose of the SAGAR framework of cooperation between India and other Indian Ocean countries.",
+          "competingRationale": "The existing Current Events maritime summits and agreements categories require the circumstances of a dated summit or decision. The question asks for the standing framework’s purpose, articulated in 2015 and described again in the 2024 parliamentary reply.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:geography/world-geography/05/reviewed/indian-ocean-cooperation-frameworks",
+            "legacy": "subtopic:international-relations-organisations:india-s-relations:neighbourhood:regional-cooperation"
+          }
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The alternatives distinguish the enduring purpose of the SAGAR framework of cooperation between India and other Indian Ocean countries.",
+          "competingRationale": "The existing Current Events maritime summits and agreements categories require the circumstances of a dated summit or decision. The question asks for the standing framework’s purpose, articulated in 2015 and described again in the 2024 parliamentary reply.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:geography/world-geography/05/reviewed/indian-ocean-cooperation-frameworks",
+            "legacy": "subtopic:international-relations-organisations:india-s-relations:neighbourhood:regional-cooperation"
+          }
+        }
+      }
+    },
+    {
+      "number": 88,
+      "questionId": "capf-2024-i-88",
+      "sourceTextHash": "ce114288dd94806f0f08f8046cb713111fae4f88296c8c32209fa991df4e501c",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "Both statements associate a public-administration reform with the commission or expert recommendation that prompted it.",
+          "competingRationale": "Budgeting and the audit system are context for one of the reforms. Neither fiscal arithmetic nor recruitment rules cover both independent recommendations.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:polity/topics/16/reviewed/administrative-reform",
+            "legacy": "subtopic:polity:governance:public-policy-and-administration:administrative-reform"
+          }
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "Both statements associate a public-administration reform with the commission or expert recommendation that prompted it.",
+          "competingRationale": "Budgeting and the audit system are context for one of the reforms. Neither fiscal arithmetic nor recruitment rules cover both independent recommendations.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:polity/topics/16/reviewed/administrative-reform",
+            "legacy": "subtopic:polity:governance:public-policy-and-administration:administrative-reform"
+          }
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "Both statements associate a public-administration reform with the commission or expert recommendation that prompted it.",
+          "competingRationale": "Budgeting and the audit system are context for one of the reforms. Neither fiscal arithmetic nor recruitment rules cover both independent recommendations.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:polity/topics/16/reviewed/administrative-reform",
+            "legacy": "subtopic:polity:governance:public-policy-and-administration:administrative-reform"
+          }
+        }
+      }
+    },
+    {
+      "number": 89,
+      "questionId": "capf-2024-i-89",
+      "sourceTextHash": "9cd460401e358a41b75838efd00efd1218dfc31d998588ff7139e17e5ab15c0b",
+      "views": {
+        "nda-gs": {
+          "decision": "no-fit",
+          "confidence": "high",
+          "rationale": "The alternatives ask for attribution of an isolated quotation to one of four historic administrative reports, including specialist British and US public-administration commissions.",
+          "competingRationale": "The quotation mentions budgeting’s role in demand, but knowing taxation and expenditure functions does not identify which report used the wording."
+        },
+        "cds-gk": {
+          "decision": "no-fit",
+          "confidence": "high",
+          "rationale": "The alternatives ask for attribution of an isolated quotation to one of four historic administrative reports, including specialist British and US public-administration commissions.",
+          "competingRationale": "The quotation mentions budgeting’s role in demand, but knowing taxation and expenditure functions does not identify which report used the wording."
+        },
+        "cse-gs": {
+          "decision": "no-fit",
+          "confidence": "high",
+          "rationale": "The alternatives ask for attribution of an isolated quotation to one of four historic administrative reports, including specialist British and US public-administration commissions.",
+          "competingRationale": "The quotation mentions budgeting’s role in demand, but knowing taxation and expenditure functions does not identify which report used the wording."
+        }
+      }
+    },
+    {
+      "number": 90,
+      "questionId": "capf-2024-i-90",
+      "sourceTextHash": "23047a91bea3da0e1ba87fc3330c2604f716d86e0b3bd772b80fbed07444242b",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The alternatives compare the G20 member list with the contemporary composition of the G7, BRICS, ASEAN and the permanent members of the UN Security Council.",
+          "competingRationale": "Generic regional bloc roles or a summit agenda do not resolve the set comparison. The G20 and G7 leaf explicitly covers membership questions.",
+          "primaryLeafId": "pdf-gs:current-events/topics/07/subtopic:international-relations-organisations:regional-groupings:regional-and-plurilateral-forums:g20-and-g7",
+          "eventBasis": "The January 2024 BRICS expansion included countries outside the G20. Whether the sets of members overlap as claimed depends on this dated membership change."
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The alternatives compare the G20 member list with the contemporary composition of the G7, BRICS, ASEAN and the permanent members of the UN Security Council.",
+          "competingRationale": "Generic regional bloc roles or a summit agenda do not resolve the set comparison. The G20 and G7 leaf explicitly covers membership questions.",
+          "primaryLeafId": "pdf-gs:current-events/topics/07/subtopic:international-relations-organisations:regional-groupings:regional-and-plurilateral-forums:g20-and-g7",
+          "eventBasis": "The January 2024 BRICS expansion included countries outside the G20. Whether the sets of members overlap as claimed depends on this dated membership change."
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The alternatives compare the G20 member list with the contemporary composition of the G7, BRICS, ASEAN and the permanent members of the UN Security Council.",
+          "competingRationale": "Generic regional bloc roles or a summit agenda do not resolve the set comparison. The G20 and G7 leaf explicitly covers membership questions.",
+          "primaryLeafId": "pdf-gs:current-events/topics/07/subtopic:international-relations-organisations:regional-groupings:regional-and-plurilateral-forums:g20-and-g7",
+          "eventBasis": "The January 2024 BRICS expansion included countries outside the G20. Whether the sets of members overlap as claimed depends on this dated membership change."
+        }
+      },
+      "tag": "Event-based",
+      "tagRationale": "The January 2024 BRICS expansion included countries outside the G20. Whether the sets of members overlap as claimed depends on this dated membership change.",
+      "eventPeriod": "January 2024 BRICS expansion"
+    },
+    {
+      "number": 92,
+      "questionId": "capf-2024-i-92",
+      "sourceTextHash": "a80b2527684ba3dd65f2ef469bb503533a8478c36f57f9ecd762b644073a8033",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The matching exercise distinguishes proposals for recruitment and assessment made by four committees on the civil-services examination.",
+          "competingRationale": "General administrative reform includes changes to many institutions. All four proposals here concern the civil-services examination process.",
+          "primaryLeafId": "pdf-gs:polity/topics/16/subtopic:polity:governance:public-policy-and-administration:civil-services"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The matching exercise distinguishes proposals for recruitment and assessment made by four committees on the civil-services examination.",
+          "competingRationale": "General administrative reform includes changes to many institutions. All four proposals here concern the civil-services examination process.",
+          "primaryLeafId": "pdf-gs:polity/topics/16/subtopic:polity:governance:public-policy-and-administration:civil-services"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The matching exercise distinguishes proposals for recruitment and assessment made by four committees on the civil-services examination.",
+          "competingRationale": "General administrative reform includes changes to many institutions. All four proposals here concern the civil-services examination process.",
+          "primaryLeafId": "pdf-gs:polity/topics/16/subtopic:polity:governance:public-policy-and-administration:civil-services"
+        }
+      }
+    },
+    {
+      "number": 94,
+      "questionId": "capf-2024-i-94",
+      "sourceTextHash": "6e63393763d1c306287485f66b6c08791822cd366b48dbbe5b5c5f135f3c992b",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The two statements concern transparency reform, including the RTI Act’s enactment and the reform commission’s recommendation to repeal an incompatible secrecy law.",
+          "competingRationale": "A general governance category cannot distinguish the transparency legislation and its directly associated secrecy reform.",
+          "primaryLeafId": "pdf-gs:polity/topics/16/subtopic:polity:governance:accountability-and-transparency:rti"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The two statements concern transparency reform, including the RTI Act’s enactment and the reform commission’s recommendation to repeal an incompatible secrecy law.",
+          "competingRationale": "A general governance category cannot distinguish the transparency legislation and its directly associated secrecy reform.",
+          "primaryLeafId": "pdf-gs:polity/topics/16/subtopic:polity:governance:accountability-and-transparency:rti"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The two statements concern transparency reform, including the RTI Act’s enactment and the reform commission’s recommendation to repeal an incompatible secrecy law.",
+          "competingRationale": "A general governance category cannot distinguish the transparency legislation and its directly associated secrecy reform.",
+          "primaryLeafId": "pdf-gs:polity/topics/16/subtopic:polity:governance:accountability-and-transparency:rti"
+        }
+      }
+    },
+    {
+      "number": 95,
+      "questionId": "capf-2024-i-95",
+      "sourceTextHash": "6bca06a5cc8a4616a9d96ffd8a499fad94c267ae263ddbb70f9831ce304ea8a9",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The options require identifying the category of system publicly associated with the named demonstration.",
+          "competingRationale": "General satellite or nuclear knowledge does not identify which category corresponds to the named demonstration.",
+          "primaryLeafId": "pdf-gs:science/topics/08/subtopic:current-affairs:defence-security:equipment-and-platforms:missiles",
+          "eventBasis": "Mission Shakti is the name of the specific demonstration announced on 27 March 2019, as documented by the Ministry of Defence. Identifying that event distinguishes the offered categories."
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The options require identifying the category of system publicly associated with the named demonstration.",
+          "competingRationale": "General satellite or nuclear knowledge does not identify which category corresponds to the named demonstration.",
+          "primaryLeafId": "pdf-gs:science/topics/08/subtopic:current-affairs:defence-security:equipment-and-platforms:missiles",
+          "eventBasis": "Mission Shakti is the name of the specific demonstration announced on 27 March 2019, as documented by the Ministry of Defence. Identifying that event distinguishes the offered categories."
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The options require identifying the category of system publicly associated with the named demonstration.",
+          "competingRationale": "General satellite or nuclear knowledge does not identify which category corresponds to the named demonstration.",
+          "primaryLeafId": "pdf-gs:science/topics/08/subtopic:current-affairs:defence-security:equipment-and-platforms:missiles",
+          "eventBasis": "Mission Shakti is the name of the specific demonstration announced on 27 March 2019, as documented by the Ministry of Defence. Identifying that event distinguishes the offered categories."
+        }
+      },
+      "tag": "Event-based",
+      "tagRationale": "Mission Shakti is the name of the specific demonstration announced on 27 March 2019, as documented by the Ministry of Defence. Identifying that event distinguishes the offered categories.",
+      "eventPeriod": "27 March 2019"
+    },
+    {
+      "number": 97,
+      "questionId": "capf-2024-i-97",
+      "sourceTextHash": "e5d940fd7baf3c35ecda0117cb014a8935d1d4113012a37ac98447c4f372faed",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The learner compares the directions of change in specific rural health indicators in two NFHS rounds.",
+          "competingRationale": "The surveys supply the data. Their sampling methods, administering bodies and collection process are not needed to compare these public-health outcomes.",
+          "primaryLeafId": "pdf-gs:development/topics/13/subtopic:social-development:health-nutrition:public-health:health-indicators"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The learner compares the directions of change in specific rural health indicators in two NFHS rounds.",
+          "competingRationale": "The surveys supply the data. Their sampling methods, administering bodies and collection process are not needed to compare these public-health outcomes.",
+          "primaryLeafId": "pdf-gs:development/topics/13/subtopic:social-development:health-nutrition:public-health:health-indicators"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The learner compares the directions of change in specific rural health indicators in two NFHS rounds.",
+          "competingRationale": "The surveys supply the data. Their sampling methods, administering bodies and collection process are not needed to compare these public-health outcomes.",
+          "primaryLeafId": "pdf-gs:development/topics/13/subtopic:social-development:health-nutrition:public-health:health-indicators"
+        }
+      }
+    },
+    {
+      "number": 98,
+      "questionId": "capf-2024-i-98",
+      "sourceTextHash": "b5957346921b20b2e003c30e17993ebefc4c5a7d0d9e55865f4cf5e271ecb28e",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The statements distinguish legal liability from the real burden of a commodity tax and relate that burden to the market’s demand and supply responses.",
+          "competingRationale": "Demand and supply broadly covers the response curves. The policy mechanism that determines why the curves matter here is tax incidence.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:development/topics/05/reviewed/tax-incidence",
+            "legacy": "subtopic:economy:public-finance:taxation:tax-incidence"
+          }
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The statements distinguish legal liability from the real burden of a commodity tax and relate that burden to the market’s demand and supply responses.",
+          "competingRationale": "Demand and supply broadly covers the response curves. The policy mechanism that determines why the curves matter here is tax incidence.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:development/topics/05/reviewed/tax-incidence",
+            "legacy": "subtopic:economy:public-finance:taxation:tax-incidence"
+          }
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The statements distinguish legal liability from the real burden of a commodity tax and relate that burden to the market’s demand and supply responses.",
+          "competingRationale": "Demand and supply broadly covers the response curves. The policy mechanism that determines why the curves matter here is tax incidence.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:development/topics/05/reviewed/tax-incidence",
+            "legacy": "subtopic:economy:public-finance:taxation:tax-incidence"
+          }
+        }
+      }
+    },
+    {
+      "number": 99,
+      "questionId": "capf-2024-i-99",
+      "sourceTextHash": "74431b672d5cc33e7ca11a88fc19480514aa81b7516b2705a34120352e71ea2f",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The four aggregate demand components are private consumption, investment, government consumption and net exports. The choice places their recent realized magnitudes in order.",
+          "competingRationale": "The question does not identify a particular monetary or fiscal action. The empirical ordering uses the national-income expenditure series.",
+          "primaryLeafId": "pdf-gs:development/topics/01/subtopic:economy:economic-foundations:national-income:income-accounting"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The four aggregate demand components are private consumption, investment, government consumption and net exports. The choice places their recent realized magnitudes in order.",
+          "competingRationale": "The question does not identify a particular monetary or fiscal action. The empirical ordering uses the national-income expenditure series.",
+          "primaryLeafId": "pdf-gs:development/topics/01/subtopic:economy:economic-foundations:national-income:income-accounting"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The four aggregate demand components are private consumption, investment, government consumption and net exports. The choice places their recent realized magnitudes in order.",
+          "competingRationale": "The question does not identify a particular monetary or fiscal action. The empirical ordering uses the national-income expenditure series.",
+          "primaryLeafId": "pdf-gs:development/topics/01/subtopic:economy:economic-foundations:national-income:income-accounting"
+        }
+      },
+      "tag": "Event-based",
+      "tagRationale": "The stem asks for the actual ranking of expenditure components in a recent period rather than their definitions or accounting identity. The stem does not identify a fiscal year."
+    },
+    {
+      "number": 102,
+      "questionId": "capf-2024-i-102",
+      "sourceTextHash": "929a1eeb9cc2622f9d81912f78619af538f32c5afdceeaf61eb54bf4b9b8e85d",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The policies in the alternatives are distinguished by their connection to logistics efficiency, transport costs and supply-chain competitiveness.",
+          "competingRationale": "A generic new-government-initiatives category would emphasize the launch. Most of the work here is recognising the policy objectives in the logistics sector.",
+          "primaryLeafId": "pdf-gs:development/topics/12/subtopic:economy:industry-services-infrastructure:services-and-infrastructure:transport"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The policies in the alternatives are distinguished by their connection to logistics efficiency, transport costs and supply-chain competitiveness.",
+          "competingRationale": "A generic new-government-initiatives category would emphasize the launch. Most of the work here is recognising the policy objectives in the logistics sector.",
+          "primaryLeafId": "pdf-gs:development/topics/12/subtopic:economy:industry-services-infrastructure:services-and-infrastructure:transport"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The policies in the alternatives are distinguished by their connection to logistics efficiency, transport costs and supply-chain competitiveness.",
+          "competingRationale": "A generic new-government-initiatives category would emphasize the launch. Most of the work here is recognising the policy objectives in the logistics sector.",
+          "primaryLeafId": "pdf-gs:development/topics/12/subtopic:economy:industry-services-infrastructure:services-and-infrastructure:transport"
+        }
+      }
+    },
+    {
+      "number": 103,
+      "questionId": "capf-2024-i-103",
+      "sourceTextHash": "0ab47770ce78247b3b1e738890f23c921c43fdf1417e92f86b51a55d733f7c9f",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "Statement 1 requires identifying the two defining properties of a public good, non-rivalry and non-excludability.",
+          "competingRationale": "The second statement requires separately evaluating the effect of externalities on market efficiency. Neither definition determines the truth of the other statement.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:development/economic-fundamentals/reviewed/public-goods",
+            "legacy": "subtopic:economy:economic-foundations:core-concepts:public-goods"
+          },
+          "additionalLeafId": {
+            "pdf": "pdf-gs:development/economic-fundamentals/reviewed/externalities",
+            "legacy": "subtopic:economy:economic-foundations:core-concepts:externalities"
+          }
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "Statement 1 requires identifying the two defining properties of a public good, non-rivalry and non-excludability.",
+          "competingRationale": "The second statement requires separately evaluating the effect of externalities on market efficiency. Neither definition determines the truth of the other statement.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:development/economic-fundamentals/reviewed/public-goods",
+            "legacy": "subtopic:economy:economic-foundations:core-concepts:public-goods"
+          },
+          "additionalLeafId": {
+            "pdf": "pdf-gs:development/economic-fundamentals/reviewed/externalities",
+            "legacy": "subtopic:economy:economic-foundations:core-concepts:externalities"
+          }
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "Statement 1 requires identifying the two defining properties of a public good, non-rivalry and non-excludability.",
+          "competingRationale": "The second statement requires separately evaluating the effect of externalities on market efficiency. Neither definition determines the truth of the other statement.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:development/economic-fundamentals/reviewed/public-goods",
+            "legacy": "subtopic:economy:economic-foundations:core-concepts:public-goods"
+          },
+          "additionalLeafId": {
+            "pdf": "pdf-gs:development/economic-fundamentals/reviewed/externalities",
+            "legacy": "subtopic:economy:economic-foundations:core-concepts:externalities"
+          }
+        }
+      }
+    },
+    {
+      "number": 105,
+      "questionId": "capf-2024-i-105",
+      "sourceTextHash": "2550f1ca4eacb87ed0f6305cb3a9f8ff631cb24e88256aa892665a44a67dd3e8",
+      "views": {},
+      "tag": "Static",
+      "tagRationale": "The options test the programme’s founding year, credit coverage, collateral treatment and operating rules. A particular news release or later programme expansion is not part of the question."
+    },
+    {
+      "number": 110,
+      "questionId": "capf-2024-i-110",
+      "sourceTextHash": "2a74574b02a4b8ef9450832b7d3bf2f2b3dc3fbcbe8ab5a66f9dba80b0b988f8",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The item ranks four taxation sources by their shares of central revenue in the stated fiscal year.",
+          "competingRationale": "Classifying taxes into direct and indirect describes the source categories, but the question requires comparing actual tax-revenue shares.",
+          "primaryLeafId": "pdf-gs:development/topics/05/subtopic:economy:public-finance:taxation:tax-revenue-indicators"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The item ranks four taxation sources by their shares of central revenue in the stated fiscal year.",
+          "competingRationale": "Classifying taxes into direct and indirect describes the source categories, but the question requires comparing actual tax-revenue shares.",
+          "primaryLeafId": "pdf-gs:development/topics/05/subtopic:economy:public-finance:taxation:tax-revenue-indicators"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The item ranks four taxation sources by their shares of central revenue in the stated fiscal year.",
+          "competingRationale": "Classifying taxes into direct and indirect describes the source categories, but the question requires comparing actual tax-revenue shares.",
+          "primaryLeafId": "pdf-gs:development/topics/05/subtopic:economy:public-finance:taxation:tax-revenue-indicators"
+        }
+      }
+    },
+    {
+      "number": 111,
+      "questionId": "capf-2024-i-111",
+      "sourceTextHash": "cd3879042dcdb64d9f6e20dc42e649bcee810d0adb3432116e48ff50344839e5",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The statements ask which agreements or MoUs were signed and what was deferred at one meeting.",
+          "competingRationale": "Bilateral developments also covers the meeting itself and its broader diplomatic relationship. The choices specifically distinguish newly signed instruments and the status of a treaty.",
+          "primaryLeafId": "pdf-gs:current-events/topics/08/subtopic:current-affairs:international-affairs:agreements-and-cooperation:new-agreements",
+          "eventBasis": "The stem expressly anchors the choices to the India–UAE bilateral talks held in February 2024."
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The statements ask which agreements or MoUs were signed and what was deferred at one meeting.",
+          "competingRationale": "Bilateral developments also covers the meeting itself and its broader diplomatic relationship. The choices specifically distinguish newly signed instruments and the status of a treaty.",
+          "primaryLeafId": "pdf-gs:current-events/topics/08/subtopic:current-affairs:international-affairs:agreements-and-cooperation:new-agreements",
+          "eventBasis": "The stem expressly anchors the choices to the India–UAE bilateral talks held in February 2024."
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The statements ask which agreements or MoUs were signed and what was deferred at one meeting.",
+          "competingRationale": "Bilateral developments also covers the meeting itself and its broader diplomatic relationship. The choices specifically distinguish newly signed instruments and the status of a treaty.",
+          "primaryLeafId": "pdf-gs:current-events/topics/08/subtopic:current-affairs:international-affairs:agreements-and-cooperation:new-agreements",
+          "eventBasis": "The stem expressly anchors the choices to the India–UAE bilateral talks held in February 2024."
+        }
+      }
+    },
+    {
+      "number": 112,
+      "questionId": "capf-2024-i-112",
+      "sourceTextHash": "3007e80d6a5d04205544d0184d41753c6403c795a9866096738dafe14e684290",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The alternatives identify the declared pillars of Foreign Trade Policy 2023 covering collaboration, procedures and emerging export controls.",
+          "competingRationale": "Exchange rates and customs practice are adjacent subjects. The tested framework is the published export and foreign-trade policy itself.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:development/topics/03/reviewed/trade-policy",
+            "legacy": "subtopic:economy:external-sector:trade-and-exchange-rates:trade-policy"
+          }
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The alternatives identify the declared pillars of Foreign Trade Policy 2023 covering collaboration, procedures and emerging export controls.",
+          "competingRationale": "Exchange rates and customs practice are adjacent subjects. The tested framework is the published export and foreign-trade policy itself.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:development/topics/03/reviewed/trade-policy",
+            "legacy": "subtopic:economy:external-sector:trade-and-exchange-rates:trade-policy"
+          }
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The alternatives identify the declared pillars of Foreign Trade Policy 2023 covering collaboration, procedures and emerging export controls.",
+          "competingRationale": "Exchange rates and customs practice are adjacent subjects. The tested framework is the published export and foreign-trade policy itself.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:development/topics/03/reviewed/trade-policy",
+            "legacy": "subtopic:economy:external-sector:trade-and-exchange-rates:trade-policy"
+          }
+        }
+      }
+    },
+    {
+      "number": 115,
+      "questionId": "capf-2024-i-115",
+      "sourceTextHash": "cc46f78b4ee0f2d1db69d293daf8e97441cf7ef64b3eb030889ca770a1978acd",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The choice picks a public enterprise recognized in the named international business award edition.",
+          "competingRationale": "The type of enterprise does not determine the award. The governing concept is recognition by the awarding body in a specific year.",
+          "primaryLeafId": "pdf-gs:current-events/topics/10/subtopic:current-affairs:sports-culture-recognition:awards-and-honours:international-awards",
+          "eventBasis": "The stem identifies the 2023 Brandon Hall Excellence in Technology awards. The answer depends on that particular edition’s recipient."
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The choice picks a public enterprise recognized in the named international business award edition.",
+          "competingRationale": "The type of enterprise does not determine the award. The governing concept is recognition by the awarding body in a specific year.",
+          "primaryLeafId": "pdf-gs:current-events/topics/10/subtopic:current-affairs:sports-culture-recognition:awards-and-honours:international-awards",
+          "eventBasis": "The stem identifies the 2023 Brandon Hall Excellence in Technology awards. The answer depends on that particular edition’s recipient."
+        },
+        "cse-gs": {
+          "decision": "no-fit",
+          "confidence": "high",
+          "rationale": "This is recall of a recipient in a commercial technology-award programme, with neither a policy outcome nor a scientific development in the stem.",
+          "competingRationale": "The CSE Major awards category focuses on awards of general national or international relevance. The award edition and specialist programme alone do not supply that syllabus fit."
+        }
+      }
+    },
+    {
+      "number": 116,
+      "questionId": "capf-2024-i-116",
+      "sourceTextHash": "74d9b8e3d59d4816ed599cfa2cf8fd1c52b854d2eca27ae3ede220932c2ca602",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The learner identifies the two sponsoring organisations behind an international tax administration and audit capacity programme.",
+          "competingRationale": "General international organisations describes the entities separately. The specific pairing depends on the tax cooperation initiative they jointly operate.",
+          "primaryLeafId": "pdf-gs:development/topics/05/subtopic:economy:public-finance:taxation:international-taxation"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The learner identifies the two sponsoring organisations behind an international tax administration and audit capacity programme.",
+          "competingRationale": "General international organisations describes the entities separately. The specific pairing depends on the tax cooperation initiative they jointly operate.",
+          "primaryLeafId": "pdf-gs:development/topics/05/subtopic:economy:public-finance:taxation:international-taxation"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The learner identifies the two sponsoring organisations behind an international tax administration and audit capacity programme.",
+          "competingRationale": "General international organisations describes the entities separately. The specific pairing depends on the tax cooperation initiative they jointly operate.",
+          "primaryLeafId": "pdf-gs:development/topics/05/subtopic:economy:public-finance:taxation:international-taxation"
+        }
+      }
+    },
+    {
+      "number": 118,
+      "questionId": "capf-2024-i-118",
+      "sourceTextHash": "dc5898956a65cabde5284abaac6046f7d2a89dcd2ce8a5a84f17b14ff50b3128",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The choices concern which country operates the JAYWAN domestic debit-card and payment system.",
+          "competingRationale": "A bilateral agreement is relevant context in the paper, but knowledge of the underlying diplomacy is unnecessary once the national payment network is identified.",
+          "primaryLeafId": "pdf-gs:development/topics/17/subtopic:economy:money-banking:financial-inclusion:payments"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The choices concern which country operates the JAYWAN domestic debit-card and payment system.",
+          "competingRationale": "A bilateral agreement is relevant context in the paper, but knowledge of the underlying diplomacy is unnecessary once the national payment network is identified.",
+          "primaryLeafId": "pdf-gs:development/topics/17/subtopic:economy:money-banking:financial-inclusion:payments"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The choices concern which country operates the JAYWAN domestic debit-card and payment system.",
+          "competingRationale": "A bilateral agreement is relevant context in the paper, but knowledge of the underlying diplomacy is unnecessary once the national payment network is identified.",
+          "primaryLeafId": "pdf-gs:development/topics/17/subtopic:economy:money-banking:financial-inclusion:payments"
+        }
+      }
+    },
+    {
+      "number": 119,
+      "questionId": "capf-2024-i-119",
+      "sourceTextHash": "05f0a8be12dff31dee533b699691ad530f53b0e5f2d926294e228d167b525038",
+      "views": {
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The question identifies the performance recipient at a particular edition of an international television arts award.",
+          "competingRationale": "The show or actor’s biography does not determine the category winner. This is dated cultural recognition.",
+          "primaryLeafId": "pdf-gs:current-events/topics/10/subtopic:current-affairs:sports-culture-recognition:awards-and-honours:arts-recognition",
+          "eventBasis": "The named 2023 International Emmy award edition fixes the award and recipient in the alternatives."
+        }
+      }
+    },
+    {
+      "number": 120,
+      "questionId": "capf-2024-i-120",
+      "sourceTextHash": "f5c4a1f6576f228c4f044548b69be8fc00252d16b11f6225e83bb7e0ffa12435",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The statements ask how a border adjustment changes the incentive for carbon leakage and improves the reach of climate policy.",
+          "competingRationale": "The named tool intersects with trade policy, but the options distinguish the direction of carbon leakage and the environmental goal rather than a country’s treaty or customs rule.",
+          "primaryLeafId": "pdf-gs:environment/topics/06/subtopic:environment:climate-change:climate-responses:climate-economics"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The statements ask how a border adjustment changes the incentive for carbon leakage and improves the reach of climate policy.",
+          "competingRationale": "The named tool intersects with trade policy, but the options distinguish the direction of carbon leakage and the environmental goal rather than a country’s treaty or customs rule.",
+          "primaryLeafId": "pdf-gs:environment/topics/06/subtopic:environment:climate-change:climate-responses:climate-economics"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The statements ask how a border adjustment changes the incentive for carbon leakage and improves the reach of climate policy.",
+          "competingRationale": "The named tool intersects with trade policy, but the options distinguish the direction of carbon leakage and the environmental goal rather than a country’s treaty or customs rule.",
+          "primaryLeafId": "pdf-gs:environment/topics/06/subtopic:environment:climate-change:climate-responses:climate-economics"
+        }
+      }
+    },
+    {
+      "number": 121,
+      "questionId": "capf-2024-i-121",
+      "sourceTextHash": "b10a3e7407df505d0edf7a1597e92855bdae1c8fefba2cf5c29b80b36e7b3ddf",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The two statements compare the 2023 Nobel Peace Prize recipient with the stated reason for the award.",
+          "competingRationale": "Awards to Indian recipients or a biography topic will not determine the recipient and citation for this named award edition.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:current-events/topics/10/reviewed/nobel-peace-prize",
+            "legacy": "subtopic:current-affairs:sports-culture-recognition:awards-and-honours:international-awards"
+          },
+          "eventBasis": "The Nobel Peace Prize announcement for 2023 supplies both the recipient and the cited work."
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The two statements compare the 2023 Nobel Peace Prize recipient with the stated reason for the award.",
+          "competingRationale": "Awards to Indian recipients or a biography topic will not determine the recipient and citation for this named award edition.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:current-events/topics/10/reviewed/nobel-peace-prize",
+            "legacy": "subtopic:current-affairs:sports-culture-recognition:awards-and-honours:international-awards"
+          },
+          "eventBasis": "The Nobel Peace Prize announcement for 2023 supplies both the recipient and the cited work."
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The two statements compare the 2023 Nobel Peace Prize recipient with the stated reason for the award.",
+          "competingRationale": "Awards to Indian recipients or a biography topic will not determine the recipient and citation for this named award edition.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:current-events/topics/10/reviewed/nobel-peace-prize",
+            "legacy": "subtopic:current-affairs:sports-culture-recognition:awards-and-honours:international-awards"
+          },
+          "eventBasis": "The Nobel Peace Prize announcement for 2023 supplies both the recipient and the cited work."
+        }
+      }
+    },
+    {
+      "number": 124,
+      "questionId": "capf-2024-i-124",
+      "sourceTextHash": "6d969ff6ef62689a0c63e02379c44d1df30271bc2b98920e9baf4b7816dfc981",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The deciding fact is which Union ministry oversees the National Council of Science Museums.",
+          "competingRationale": "Innovation institutions describes activities at the museums. The question asks where the organization sits in public administration.",
+          "primaryLeafId": "pdf-gs:polity/topics/16/subtopic:polity:governance:public-policy-and-administration:national-academic-and-public-service-institutions"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The deciding fact is which Union ministry oversees the National Council of Science Museums.",
+          "competingRationale": "Innovation institutions describes activities at the museums. The question asks where the organization sits in public administration.",
+          "primaryLeafId": "pdf-gs:polity/topics/16/subtopic:polity:governance:public-policy-and-administration:national-academic-and-public-service-institutions"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "Identifying the administering ministry of a national science-outreach body is part of recognizing the science-institution ecosystem.",
+          "competingRationale": "The science subject label of the institution’s work is not enough to infer the ministry. The relevant knowledge is the institutional arrangement.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:science/topics/04/reviewed/science-and-innovation-institutions",
+            "legacy": "subtopic:science:research-innovation:research-institutions-and-systems:innovation-institutions"
+          }
+        },
+        "nda-science": {
+          "decision": "no-fit",
+          "confidence": "high",
+          "rationale": "The institution’s ministry is a general-administration fact. No physical or life-science concept is needed.",
+          "competingRationale": "Science museums support scientific literacy, but their administrative placement is not an instructional science outcome."
+        }
+      }
+    },
+    {
+      "number": 125,
+      "questionId": "capf-2024-i-125",
+      "sourceTextHash": "53cf94f860596e4c25c25fe106b6d28bfc68753acc2ca2a319514ed48134b66a",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The learner distinguishes the city newly designated for music by UNESCO in the specified edition of the network.",
+          "competingRationale": "General arts awards also records cultural recognition, but the NDA UNESCO recognition path directly names the designating organization.",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:exam-specific/culture-and-heritage-recognition/reviewed/unesco-recognition",
+            "legacy": "subtopic:current-affairs:sports-culture-recognition:awards-and-honours:arts-recognition"
+          },
+          "eventBasis": "The stem anchors the question to UNESCO’s 2023 Creative Cities Network designations."
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The task asks about a particular international designation for a city’s musical culture.",
+          "competingRationale": "Geographical location or knowledge of a music tradition alone cannot establish UNESCO’s selected city in that edition.",
+          "primaryLeafId": "pdf-gs:current-events/topics/10/subtopic:current-affairs:sports-culture-recognition:awards-and-honours:arts-recognition",
+          "eventBasis": "The stem anchors the question to UNESCO’s 2023 Creative Cities Network designations."
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "rationale": "The task asks about a particular international designation for a city’s musical culture.",
+          "competingRationale": "Geographical location or knowledge of a music tradition alone cannot establish UNESCO’s selected city in that edition.",
+          "primaryLeafId": "pdf-gs:current-events/topics/10/subtopic:current-affairs:sports-culture-recognition:awards-and-honours:arts-recognition",
+          "eventBasis": "The stem anchors the question to UNESCO’s 2023 Creative Cities Network designations."
+        }
+      }
+    }
+  ]
+}

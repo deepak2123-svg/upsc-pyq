@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import test from 'node:test';
-import { captureThematicInventory, compareThematicInventories } from '../scripts/capture-thematic-inventory.mjs';
+import { captureThematicInventory, compareThematicInventories, verifyThematicInventoryDelta } from '../scripts/capture-thematic-inventory.mjs';
 
 const viewIds = {
   NDA: ['nda-maths', 'nda-english', 'nda-gs', 'nda-science'],
@@ -70,6 +70,24 @@ test('captures only registered question IDs from matching full and packed repres
 test('can capture IDs absent from the source register for whole-corpus comparison', () => {
   const result = compareThematicInventories(fixture(), evidence, { allMemberships: true });
   assert.deepEqual(result.runtime.map(row => row.questionId), ['approved', 'another']);
+});
+
+test('verifies a release delta and rejects an unrelated membership change or a leaked withdrawal', () => {
+  const before = compareThematicInventories(fixture(), evidence, { allMemberships: true });
+  const after = structuredClone(before);
+  after.runtime[0].leafId = 'second-nda-maths';
+  const placements = [{ questionId: 'approved', target: 'NDA', viewId: 'nda-maths', previousLeafIds: ['first-nda-maths'],
+    primaryLeafId: 'second-nda-maths', additionalLeafIds: [] }];
+  assert.deepEqual(verifyThematicInventoryDelta(before, after, placements, evidence), {
+    before: 2, after: 2, additions: 1, removals: 1, addedLeaves: [], removedLeaves: [],
+  });
+  assert.throws(() => verifyThematicInventoryDelta(before, after, [{ ...placements[0], previousLeafIds: [] }], evidence),
+    /Recorded before-state/);
+  const unrelatedChange = structuredClone(after);
+  unrelatedChange.runtime[1].leafId = 'first-nda-maths';
+  assert.throws(() => verifyThematicInventoryDelta(before, unrelatedChange, placements, evidence), /Published membership/);
+  after.runtime.push({ ...after.runtime[0], questionId: 'withdrawn' });
+  assert.throws(() => verifyThematicInventoryDelta(before, after, placements, evidence), /Ineligible source slot withdrawn/);
 });
 
 test('rejects swapped memberships with unchanged source and union counts', () => {

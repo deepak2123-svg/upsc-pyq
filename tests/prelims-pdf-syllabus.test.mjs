@@ -76,9 +76,9 @@ test('Geography and History lead the seven PDF headings and all 183 checklist to
   }
 });
 
-test('shared GS restores reviewed CAPF sources to their exact PDF leaves in every supported view', async () => {
+test('shared GS includes reviewed CAPF sources in the exact PDF leaf in every supported view', async () => {
   const id = 'capf-2024-i-85';
-  const leafId = 'pdf-gs:environment/topics/09/subtopic:environment:environmental-governance:international-framework:climate-conventions';
+  const leafId = 'pdf-gs:current-events/topics/07/subtopic:current-affairs:environment-geography:climate-and-conservation-developments:climate-negotiations';
   const original = capf2024.questions.find(question => question.id === id);
   assert.equal(original.preparationScope, 'gs');
 
@@ -107,8 +107,24 @@ test('shared GS restores reviewed CAPF sources to their exact PDF leaves in ever
 
   const search = await request('/?q=COP-29&exam=CAPF');
   assert.equal(search.status, 200);
-  const searchLeaf = 'pdf-gs:current-events/topics/07/subtopic:current-affairs:environment-geography:climate-and-conservation-developments:climate-negotiations';
-  assert.ok((await search.text()).includes(encodeURIComponent(searchLeaf)));
+  assert.ok((await search.text()).includes(encodeURIComponent(leafId)));
+});
+
+test('CAPF 2024 Q63 launches from CDS sets with the exact CAPF source and year', async () => {
+  const data = inventory.get('CDS');
+  const leaf = data.nodes.find(node => node.id === 'subtopic:cds-mathematics:algebra:sets:sets-and-venn-diagrams');
+  const id = 'capf-2024-i-63';
+  assert.ok(leaf?.questionIdsByExam.CAPF.includes(id));
+  const result = await request(url, { ...recipe('CDS', [leaf], 'CAPF'), yearsByExam: { CAPF: [2024] } });
+  assert.equal(result.status, 201);
+  const snapshot = await result.json();
+  assert.deepEqual(snapshot.questions.map(question => question.id), [id]);
+  const [question] = snapshot.questions;
+  const original = capf2024.questions.find(question => question.id === id);
+  assert.deepEqual([question.exam, question.year, question.paper, question.questionNumber, question.subtopic],
+    ['CAPF', 2024, 'I', 63, 'Sets and Venn diagrams']);
+  assert.deepEqual(question.options, original.options);
+  assert.ok(!('answer' in question) && !('acceptedAnswers' in question));
 });
 
 test('reviewed probability and comprehension transfer with original source identity and scoring', async () => {

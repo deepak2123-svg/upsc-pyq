@@ -15,6 +15,7 @@ const kinds = ['head', 'topic', 'subtopic'];
 const fullCommit = /^[a-f\d]{40}(?:[a-f\d]{24})?$/i;
 const hasText = value => typeof value === 'string' && value.trim().length > 0;
 const bySource = values => Object.fromEntries(sources.map((exam, index) => [exam, values[index]]));
+const membershipKey = ({ viewId, leafId, questionId, exam, year }) => JSON.stringify([viewId, leafId, questionId, exam, year]);
 
 function check(condition, message) {
   if (!condition) throw new Error(message);
@@ -79,10 +80,10 @@ function evidenceIdentities(evidence) {
     const { paperId, exam, year, questionSlots } = paper;
     check(hasText(paperId) && sources.includes(exam) && Number.isInteger(year) && Array.isArray(questionSlots),
       `Invalid source paper in evidence: ${paperId}.`);
-    for (const { questionId, number } of questionSlots) {
+    for (const { questionId, number, disposition } of questionSlots) {
       if (questionId === null || questionId === undefined) continue;
       check(hasText(questionId) && Number.isInteger(number) && !identities.has(questionId), `Invalid or duplicate source slot in evidence: ${questionId}.`);
-      identities.set(questionId, { paperId, exam, year, number });
+      identities.set(questionId, { paperId, exam, year, number, disposition });
     }
   }
   check(identities.size > 0, 'No canonical question IDs found in the evidence register.');
@@ -259,19 +260,79 @@ export async function captureThematicInventory(origin, evidence, options = {}) {
   return expectedCommit ? { ...report, catalogueCommit: expectedCommit } : report;
 }
 
+/** Verify that the reviewed release accounts for the entire change between two full captures. */
+export function verifyThematicInventoryDelta(before, after, releases, evidence, layout = 'pdf') {
+  check(layout === 'pdf' || layout === 'legacy', 'Expected pdf or legacy inventory layout.');
+  const identities = evidenceIdentities(evidence);
+  const original = uniqueSet(before.runtime.map(membershipKey), 'baseline memberships');
+  const published = uniqueSet(after.runtime.map(membershipKey), 'published memberships');
+  const leafKey = ({ viewId, leafId }) => JSON.stringify([viewId, leafId]);
+  const originalLeaves = uniqueSet(before.leaves.map(leafKey), 'baseline leaves');
+  const leaves = uniqueSet(after.leaves.map(leafKey), 'published leaves');
+  const expected = new Set(original);
+  const currentByViewAndQuestion = new Map();
+  const scopeKey = ({ viewId, questionId }) => JSON.stringify([viewId, questionId]);
+  for (const row of before.runtime) {
+    if (!identities.has(row.questionId)) continue;
+    const id = scopeKey(row);
+    const members = currentByViewAndQuestion.get(id) ?? [];
+    members.push(row.leafId);
+    currentByViewAndQuestion.set(id, members);
+  }
+  for (const { questionId } of after.runtime) {
+    const disposition = identities.get(questionId)?.disposition;
+    check(!['withdrawn', 'quarantined', 'duplicate'].includes(disposition), `Ineligible source slot ${questionId} reached thematic practice.`);
+  }
+  for (const row of releases) {
+    const { target, viewId, questionId } = row;
+    const source = identities.get(questionId);
+    check(source && viewsByExam[target]?.includes(viewId), `Invalid source or view in the reviewed release for ${questionId}.`);
+    const placement = layout === 'legacy' ? row.legacy ?? row : row;
+    const id = scopeKey(row);
+    const previous = uniqueSet(placement.previousLeafIds, `previous leaves for ${id}`);
+    compareSets(previous, new Set(currentByViewAndQuestion.get(id) ?? []), `Recorded before-state for ${id}`);
+    const next = uniqueSet([...(placement.primaryLeafId ? [placement.primaryLeafId] : []), ...placement.additionalLeafIds], `final leaves for ${id}`);
+    const key = leafId => membershipKey({ viewId, leafId, questionId, ...source });
+    for (const leafId of previous) check(expected.delete(key(leafId)), `Expected baseline membership for ${id} in ${leafId}.`);
+    for (const leafId of next) {
+      check(leaves.has(JSON.stringify([viewId, leafId])), `Missing released leaf ${leafId} in ${viewId}.`);
+      expected.add(key(leafId));
+    }
+    currentByViewAndQuestion.set(id, [...next]);
+  }
+  compareSets(expected, published, 'Published membership');
+  return {
+    before: original.size, after: published.size,
+    additions: [...published].filter(key => !original.has(key)).length,
+    removals: [...original].filter(key => !published.has(key)).length,
+    addedLeaves: after.leaves.filter(row => !originalLeaves.has(leafKey(row))),
+    removedLeaves: before.leaves.filter(row => !leaves.has(leafKey(row))),
+  };
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
     const { positionals, values } = parseArgs({
       allowPositionals: true,
-      options: { 'all-counts': { type: 'boolean' }, 'all-memberships': { type: 'boolean' }, commit: { type: 'string' } },
+      options: { 'all-counts': { type: 'boolean' }, 'all-memberships': { type: 'boolean' }, commit: { type: 'string' },
+        before: { type: 'string' }, release: { type: 'string' }, layout: { type: 'string', default: 'pdf' } },
     });
     const [origin, evidencePath, outputPath] = positionals;
     check(origin && evidencePath && positionals.length <= 3,
-      'Usage: node scripts/capture-thematic-inventory.mjs [--all-counts] [--all-memberships] [--commit FULL_SHA] ORIGIN EVIDENCE.json [OUTPUT.json]');
+      'Usage: node scripts/capture-thematic-inventory.mjs [--all-counts] [--all-memberships] [--commit FULL_SHA] [--before INVENTORY.json --release REVISION --layout pdf|legacy] ORIGIN EVIDENCE.json [OUTPUT.json]');
+    check(Boolean(values.before) === Boolean(values.release), 'Inventory comparison requires both --before and --release.');
     const evidence = JSON.parse(readFileSync(evidencePath, 'utf8'));
     const result = await captureThematicInventory(origin, evidence, {
-      allCounts: values['all-counts'], allMemberships: values['all-memberships'], commit: values.commit,
+      allCounts: Boolean(values.release) || values['all-counts'], allMemberships: Boolean(values.release) || values['all-memberships'], commit: values.commit,
     });
+    if (values.release) {
+      const released = JSON.parse(readFileSync(new URL('../content/thematic-placement-releases.json', import.meta.url), 'utf8'));
+      const revision = released.releases.find(row => row.revision === values.release);
+      check(revision, `Unknown thematic release ${values.release}.`);
+      const before = JSON.parse(readFileSync(values.before, 'utf8'));
+      result.verifiedDelta = verifyThematicInventoryDelta(before, result, revision.placements, evidence, values.layout);
+      if (outputPath) process.stdout.write(JSON.stringify(result.verifiedDelta) + '\n');
+    }
     const serialized = JSON.stringify(result, null, 2) + '\n';
     if (outputPath) writeFileSync(outputPath, serialized);
     else process.stdout.write(serialized);

@@ -52,6 +52,7 @@ export const elementaryMaths: readonly SyllabusSection[] = [
   ['Algebra', [
     ['Expressions and equations', ['Polynomials and identities', 'Linear equations', 'Quadratic equations', 'Simultaneous equations and inequalities']],
     ['Sequences', ['Arithmetic progressions', 'Geometric progressions']],
+    ['Sets', ['Sets and Venn diagrams']],
   ]],
   ['Trigonometry', [
     ['Trigonometric functions', ['Ratios and identities', 'Standard angles', 'Heights and distances']],

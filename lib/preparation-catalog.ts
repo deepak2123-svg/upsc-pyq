@@ -1,6 +1,7 @@
 import { getSubjectPracticeInventory, getQuestionPath, historicalPyqQuestions, type PyqQuestion, type SubjectPracticeInventory, type PracticeInventoryNode, type ExamCounts, type PyqExam } from './pyq-catalog';
 import { questionEligible, questionReview } from './question-review';
 import { PREPARATION_VERSION, type PreparationExam, type PreparationView } from './preparation-exams';
+import { thematicSyllabusAdditions } from './preparation-thematic-refinements';
 import { englishSyllabus, elementaryMaths, ndaMaths, csatSyllabus, defenceWorldHistory, type SyllabusSection } from './preparation-syllabus';
 import cse2022CsatPlacements from '../content/cse-2022-csat-preparation-placements.json' with {type:'json'};
 import cse2021CsatPlacements from '../content/cse-2021-csat-preparation-placements.json' with {type:'json'};
@@ -260,6 +261,7 @@ for (const row of [...cse2026CsatPlacements,...cse2025CsatPlacements,...cse2024C
     nodes = nodes.filter(node => node.id !== chapter && node.parentId !== chapter);
   }
   if(target==='NDA')nodes=organiseNdaScience(nodes);
+  nodes.push(...thematicSyllabusAdditions(target, 'legacy', subjects, nodes));
   const byId = new Map<string, { parentId?: string; examCounts: ExamCounts; questionCount: number }>([...subjects, ...nodes].map(n => [n.id, n]));
   const sets = new Map<string, Record<PyqExam, Set<string>>>();
   for (const leaf of nodes.filter(n => n.kind === 'subtopic')) {

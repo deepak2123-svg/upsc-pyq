@@ -6,6 +6,7 @@ import {prelimsPaths, subjectScopeKey} from './prelims-taxonomy.ts';
 import type {ExamCounts, PracticeInventoryNode, PracticeSubject, PyqExam, PyqQuestion} from './pyq-catalog';
 import type {PreparationExam} from './preparation-exams';
 import type {PreparationInventory} from './preparation-catalog';
+import { thematicSyllabusAdditions } from './preparation-thematic-refinements';
 import { PYQ_EXAMS } from './pyq-exams';
 
 export const PDF_GS_VIEW: Record<PreparationExam, string> = {NDA:'nda-gs', CDS:'cds-gk', CSE:'cse-gs'};
@@ -261,6 +262,7 @@ export function projectPdfGs(
     publishedSubjects.push({id:examSubjectId,label:target+'-specific topics',questionCount:0,examCounts:zero()});
   }
   const addedNodes = [...projected.values()];
+  addedNodes.push(...thematicSyllabusAdditions(target, 'pdf', publishedSubjects, addedNodes));
   markCounts(publishedSubjects,addedNodes);
   return {
     ...base,
