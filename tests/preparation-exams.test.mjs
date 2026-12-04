@@ -21,6 +21,11 @@ test('lean explorer omits graph edges without changing the public inventory cont
  const text=await response.text();
  assert.ok(text.includes('"links":[]'));
  assert.ok(Buffer.byteLength(text)<900000,'explorer payload must stay below its old 1.06 MB size after the 24-chapter Mathematics expansion');
+ const compact=await fetchApp('/api/pyqs/inventory?preparationExam=NDA&format=compact');
+ const explorer=unpackExplorerInventory(await compact.json());
+ const memberIds=new Set(explorer.nodes.flatMap(node=>Object.values(node.questionIdsByExam??{}).flat()));
+ assert.equal(Object.keys(explorer.questionYearsById).length,memberIds.size);
+ for(const id of memberIds) assert.equal(explorer.questionYearsById[id],full.questionYearsById[id],id);
  const repeat=await inventory('NDA');
  assert.deepEqual(repeat,full,'rendering must not mutate cached eligibility or membership');
 });

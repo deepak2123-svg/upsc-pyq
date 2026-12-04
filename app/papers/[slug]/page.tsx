@@ -138,7 +138,7 @@ function ReviewedNdaMathematicsPage({paper}:{paper:ReviewedNdaMathematicsPaper})
   <OfficialPaperLauncher choices={[{label:'Full Mathematics',count:resolvePaperKeys([paperKey]).length,recipe}]} paperTitle={title} timeLimitLabel="Mathematics"/>
   <details className="original-paper-provenance"><summary>Source and answer evidence</summary>
    <p><a href={source.originalPdfUrl}>Original bilingual booklet</a> · <a href={evidence.asset}>Preserved final key</a> · <a href={evidence.listingUrl}>Archived UPSC listing</a></p>
-   <p>{evidence.releaseDateBasis === 'issuer-filename' ? 'The archived UPSC key file is dated ' : 'UPSC listed the final key on '}{keyDate}.</p>
+   <p>{evidence.releaseDateBasis?.startsWith('issuer-') ? 'The archived UPSC key file is dated ' : 'UPSC listed the final key on '}{keyDate}.</p>
   </details>
   <p><Link href="/prepare/NDA?view=nda-maths" prefetch={false}>Practise by topic</Link> · <Link href="/trends?exam=NDA&amp;view=nda-maths" prefetch={false}>Mathematics trends</Link></p>
  </main></>;
