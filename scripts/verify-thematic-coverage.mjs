@@ -113,7 +113,7 @@ function decide(row, leaves, label, errors) {
   return final;
 }
 
-function reviewEvidence(input, { requirePaperScope = false } = {}) {
+function reviewEvidence(input, { requirePaperScope = false, correctionScope } = {}) {
   const errors = [];
   const expectedTargets = new Set(THEMATIC_TARGETS);
   const targets = indexBy(input?.targets === undefined ? THEMATIC_TARGETS : input.targets,
@@ -133,6 +133,10 @@ function reviewEvidence(input, { requirePaperScope = false } = {}) {
 
   const papers = indexBy(input?.papers, paper => hasText(paper?.paperId) ? paper.paperId : undefined, 'source papers', errors);
   const questions = indexBy(input?.questions, question => hasText(question?.questionId) ? question.questionId : undefined, 'source questions', errors);
+  if (correctionScope) {
+    if (!correctionScope.size) errors.push('The thematic correction scope is empty.');
+    requireSet(new Set(correctionScope.keys()), questions, 'correction question', errors);
+  }
   if (!papers.size) errors.push('The source paper register is empty.');
   if (requirePaperScope || input?.expectedPaperIds !== undefined) {
     const expected = indexBy(input?.expectedPaperIds, id => hasText(id) ? id : undefined, 'expected source papers', errors);
@@ -166,7 +170,9 @@ function reviewEvidence(input, { requirePaperScope = false } = {}) {
       }
       eligibleSlots += 1;
       if (!hasEvidence(slot.evidence)) errors.push(`Source disposition evidence missing for ${label}.`);
-      if (!hasText(slot.questionId) || !questions.has(slot.questionId)) errors.push(`Missing canonical question review for ${label}.`);
+      if (!hasText(slot.questionId) || ((!correctionScope || correctionScope.has(slot.questionId)) && !questions.has(slot.questionId))) {
+        errors.push(`Missing canonical question review for ${label}.`);
+      }
     }
   }
   if (input?.existingQuestionIds !== undefined) {
@@ -189,7 +195,12 @@ function reviewEvidence(input, { requirePaperScope = false } = {}) {
       continue;
     }
     const decisions = indexBy(question.decisions, row => hasText(row?.viewId) ? row.viewId : undefined, `destination decisions for ${questionId}`, errors);
-    requireSet(expectedTargets, decisions, `destination decision for ${questionId}`, errors);
+    const questionTargets = correctionScope ? correctionScope.get(questionId) : expectedTargets;
+    if (!questionTargets?.size || [...questionTargets].some(viewId => !expectedTargets.has(viewId))) {
+      errors.push(`Invalid thematic correction scope for ${questionId}.`);
+      continue;
+    }
+    requireSet(questionTargets, decisions, `destination decision for ${questionId}`, errors);
     for (const [viewId, row] of decisions) {
       if (!leaves.has(viewId)) continue;
       const final = decide(row, leaves.get(viewId), `${questionId} in ${viewId}`, errors);

@@ -2,10 +2,13 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import test from 'node:test';
 import { acceptedAnswerOptions } from '../lib/answer-options.ts';
-import { getReviewedThematicLinks, preparationPathResolver } from '../lib/preparation-catalog.ts';
+import released from '../content/thematic-placement-releases.json' with { type: 'json' };
+import { getPreparationInventory, getReviewedThematicLinks, preparationPathResolver } from '../lib/preparation-catalog.ts';
 import { restoreFrozenSelection } from '../lib/practice-draft-membership.ts';
 import { historicalPyqQuestions } from '../lib/pyq-catalog.ts';
-import { applyThematicPlacementReleases } from '../lib/thematic-placement-releases.ts';
+import { searchPyqs } from '../lib/pyq-search.ts';
+import { applyThematicPlacementReleases, beforeThematicPlacementReleases } from '../lib/thematic-placement-releases.ts';
+import { buildReviewedLibraryCorrections } from '../scripts/build-reviewed-library-corrections.mjs';
 
 const nda = historicalPyqQuestions.find(question => question.id === 'nda-2019-ii-54');
 const capf = historicalPyqQuestions.find(question => question.id === 'capf-2024-i-10');
@@ -121,4 +124,52 @@ test('an explicit reviewed no-fit decision removes only the current membership',
   assert.deepEqual(result.nodes.find(node => node.id === oldLeaf).questionIdsByExam.NDA, []);
   assert.deepEqual(result.nodes.find(node => node.id === 'thematic-history:' + oldLeaf).questionIdsByExam.NDA, [nda.id]);
   assert.deepEqual(getReviewedThematicLinks(result, nda), []);
+});
+
+test('the reviewed library corrections add exactly six memberships and keep source syllabus links in both layouts', () => {
+  const generated = buildReviewedLibraryCorrections();
+  assert.deepEqual(released.releases.find(row => row.revision === generated.revision), generated);
+  const expectedAdds = {
+    NDA: [
+      ['capf-2022-i-43', 'CAPF', 'subtopic:nda-mathematics:nda-mathematics:probability-and-probability-distribution:sample-spaces-and-events'],
+      ['cse-2025-csat-1', 'CSE', 'subtopic:english:comprehension:reading-passages:main-idea-and-purpose'],
+      ['cse-2025-csat-3', 'CSE', 'subtopic:english:comprehension:reading-passages:main-idea-and-purpose'],
+    ],
+    CDS: [
+      ['cse-2025-csat-1', 'CSE', 'subtopic:english:comprehension:reading-passages:main-idea-and-purpose'],
+      ['cse-2025-csat-3', 'CSE', 'subtopic:english:comprehension:reading-passages:main-idea-and-purpose'],
+    ],
+    CSE: [['capf-2022-i-43', 'CAPF', 'subtopic:csat:basic-numeracy:applied-arithmetic:probability']],
+  };
+  const searchCases = [
+    ['A coin is tossed 3 times', 'CAPF', 'capf-2022-i-43', ['cse-csat', 'nda-maths']],
+    ['Maintaining an ecosystem just to conserve biodiversity', 'CSE', 'cse-2025-csat-1', ['cds-english', 'cse-csat', 'nda-english']],
+    ['A late, more chaotic transition is costlier', 'CSE', 'cse-2025-csat-3', ['cds-english', 'cse-csat', 'nda-english']],
+  ];
+  const membershipKeys = inventory => new Set(inventory.nodes.filter(node => !node.legacyOnly && node.questionIdsByExam)
+    .flatMap(node => Object.entries(node.questionIdsByExam).flatMap(([exam, ids]) => ids.map(id => JSON.stringify([id, exam, node.id])))));
+  const catalogue = new Map(historicalPyqQuestions.map(question => [question.id, question]));
+  const previous = process.env.UPSC_PDF_GS_PREVIEW;
+  try {
+    for (const preview of ['0', '1']) {
+      process.env.UPSC_PDF_GS_PREVIEW = preview;
+      for (const [target, additions] of Object.entries(expectedAdds)) {
+        const baseline = beforeThematicPlacementReleases(getPreparationInventory(target));
+        const result = applyThematicPlacementReleases(baseline, catalogue, preview === '1' ? 'prelims-pdf-v1' : undefined, [generated]);
+        const before = membershipKeys(baseline);
+        const after = membershipKeys(result);
+        assert.deepEqual([...before].filter(key => !after.has(key)), []);
+        assert.deepEqual([...after].filter(key => !before.has(key)).sort(), additions.map(row => JSON.stringify(row)).sort());
+      }
+      for (const [query, exam, id, expectedViews] of searchCases) {
+        const result = searchPyqs(query, { exam }).results.find(question => question.id === id);
+        assert.equal(result?.exam, exam);
+        assert.deepEqual([result.syllabus, ...result.additionalSyllabuses].map(link => link.view).sort(), expectedViews);
+        if (exam === 'CSE') assert.equal(result.syllabus.view, 'cse-csat');
+      }
+    }
+  } finally {
+    if (previous === undefined) delete process.env.UPSC_PDF_GS_PREVIEW;
+    else process.env.UPSC_PDF_GS_PREVIEW = previous;
+  }
 });

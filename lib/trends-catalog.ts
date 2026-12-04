@@ -5,7 +5,7 @@ import {PREPARATION_EXAMS,type PreparationExam} from './preparation-exams';
 import {questionEligible} from './question-review';
 import {getQuestionPath,historicalPyqQuestions,type PyqQuestion} from './pyq-catalog';
 import { csePaperName } from './cse-paper';
-import type {PyqExam} from './pyq-exams';
+import {NDA_COMBINED_SESSION,type PyqExam} from './pyq-exams';
 
 export type TrendQuestion={exam:PyqExam;paper:string;branch:string;component:string;subcomponent:string;term:string;year:number;subject:string;topic:string;subtopic:string;taxonomyId?:string|null;studyPath?:string;count:number};
 type ThematicPlacement={paper:string;branch:string;component:string;subcomponent:string;studyPath?:string;path?:ReturnType<ReturnType<typeof preparationPathResolver>>};
@@ -48,6 +48,7 @@ function thematicPlacements(){
 }
 
 function termOf(question:{exam:string;paper:string}){
+ if(question.exam==='NDA' && question.paper===NDA_COMBINED_SESSION+' Mathematics')return NDA_COMBINED_SESSION;
  if(question.exam==='NDA')return /(^|\s|·)II(\s|·|$)/.test(question.paper)?'II':'I';
  if(question.exam==='CDS')return question.paper==='2'||/(^|\s|·)II(\s|·|$)/.test(question.paper)?'II':'I';
  return '—';

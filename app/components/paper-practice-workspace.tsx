@@ -14,7 +14,7 @@ type DisplayRow = PaperPracticeRow & { attempt: string; paper: string };
 function displayRow(row: PaperPracticeRow): DisplayRow {
   const parts = row.label.split(' · ');
   if (row.exam === 'NDA' || row.exam === 'CDS') {
-    return { ...row, attempt: parts[0].split(' ')[1] || '—', paper: parts.slice(1).join(' · ') };
+    return { ...row, attempt: parts[0].slice(row.exam.length + 1).trim() || '—', paper: parts.slice(1).join(' · ') };
   }
   return { ...row, attempt: '—', paper: parts.slice(1).join(' · ') || row.label };
 }

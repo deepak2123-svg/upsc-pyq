@@ -6,12 +6,12 @@ type Release={
   source:{year:number;session:string;originalPdfUrl:string};
   evidence:{scored:number;droppedQuestions:number[]};
   questions:{
-    id:string;questionNumber:number;acceptedAnswers:string[];figureKey?:string;
-    promptLines:string[];sharedContext?:{promptLines:string[]};source:{originalPage:number};
+    id:string;questionNumber:number;acceptedAnswers:string[];figureKey?:string;figureAfter?:string;
+    promptLines:string[];sharedContext?:{id:string;promptLines:string[]};source:{originalPage:number};
   }[];
 };
 const selected=process.env.NDA_MATH_PAPER;
-const files=readdirSync('content/staging').filter(file=>/^nda-(?:201[6-9]|202[0-2])-i{1,2}-mathematics-reviewed\.json$/.test(file));
+const files=readdirSync('content/staging').filter(file=>/^nda-(?:201[6-9]|202[0-2])-(?:i{1,2}|i-ii)-mathematics-reviewed\.json$/.test(file));
 const releases: Release[]=files.filter(file=>!selected||file===selected+'-reviewed.json').map(file=>
   JSON.parse(readFileSync('content/'+file.replace(/-reviewed\.json$/,'-official-paper.json'),'utf8')),
 );
@@ -28,10 +28,21 @@ for(const {paperId,source,evidence,questions} of releases) {
     const printed=print.locator('.print-question');
     await expect(printed).toHaveCount(120);
     const tableQuestion=questions.find(q=>q.promptLines.some(line=>line.startsWith('|')));
-    if(tableQuestion) await expect(printed.nth(tableQuestion.questionNumber-1).locator('.question-data-table')).toBeVisible();
+    if(tableQuestion){
+      const tableItem=printed.nth(tableQuestion.questionNumber-1);
+      await expect(tableItem.locator('.question-data-table')).toBeVisible();
+      await expect(tableItem).toHaveAttribute('data-keep-together','true');
+    }
     for(const number of evidence.droppedQuestions) await expect(printed.nth(number-1)).toContainText('Dropped by UPSC');
     const figureQuestions=questions.filter(q=>q.figureKey);
-    for(const q of figureQuestions) await expect(printed.nth(q.questionNumber-1).getByRole('img')).toBeVisible();
+    const printedFigureContexts=new Set<string>();
+    for(const q of figureQuestions) {
+      const figure=printed.nth(q.questionNumber-1).getByRole('img');
+      const sharedFigure=q.sharedContext?.promptLines.includes(q.figureAfter??'') ? q.sharedContext.id : undefined;
+      if(sharedFigure&&printedFigureContexts.has(sharedFigure)) await expect(figure).toHaveCount(0);
+      else await expect(figure).toBeVisible();
+      if(sharedFigure) printedFigureContexts.add(sharedFigure);
+    }
     const printedKey=await print.locator('.print-answer-key tbody tr').evaluateAll(rows=>rows.flatMap(row=>{
       const cells=Array.from(row.querySelectorAll('td'),cell=>cell.textContent.trim());
       return [0,3].filter(index=>Number(cells[index])).map(index=>[Number(cells[index]),cells[index+1]] as const);
@@ -55,6 +66,17 @@ for(const {paperId,source,evidence,questions} of releases) {
     for(const number of evidence.droppedQuestions) {
       await navigate(number);
       await expect(page.getByText('Dropped by UPSC',{exact:false}).first()).toBeVisible();
+    }
+    for(const question of figureQuestions) {
+      await navigate(question.questionNumber);
+      const figure=page.locator('.practice-question').getByRole('img');
+      await expect(figure).toHaveAttribute('src',question.figureKey!);
+      await expect.poll(()=>figure.evaluate(element=>element instanceof HTMLImageElement&&element.complete&&element.naturalWidth>0)).toBe(true);
+    }
+    if(figureQuestions.length){
+      await page.setViewportSize({width:390,height:844});
+      await expect(page.locator('.practice-question').getByRole('img')).toBeVisible();
+      await page.setViewportSize({width:1600,height:1000});
     }
     const shared=questions.find(q=>q.sharedContext);
     if(shared){
@@ -85,7 +107,22 @@ for(const {paperId,source,evidence,questions} of releases) {
     const column=await coverage.evaluate(th=>(th as HTMLTableCellElement).cellIndex);
     const counts=await page.locator('.trends-table .trend-component-row').evaluateAll((rows,index)=>rows.map(row=>Number(row.querySelectorAll('td')[index].textContent)||0),column);
     expect(counts.reduce((sum,count)=>sum+count,0)).toBe(evidence.scored);
+    if(source.session==='I & II'){
+      await expect(page.getByRole('columnheader',{name:String(source.year),exact:true})).toHaveAttribute('colspan','1');
+      const chartCounts=await page.locator('.trends-rank-point[data-year="'+source.year+'"]').evaluateAll(points=>points.map(point=>Number(point.getAttribute('data-count'))));
+      expect(chartCounts.reduce((sum,count)=>sum+count,0)).toBe(evidence.scored);
+      await page.goto('/papers');
+      const combined=page.getByRole('button',{name:/NDA I & II · Mathematics 2020, 120 questions/});
+      await expect(combined).toBeEnabled();
+      await combined.click();
+      await expect(page.getByRole('complementary',{name:'Selected paper'})).toContainText('Attempt I & II');
+    }
     await page.goto('/pyqs/NDA/'+source.year+'/'+scored.id);
     await expect(page.getByRole('link',{name:/Original question booklet/})).toHaveAttribute('href',source.originalPdfUrl+'#page='+scored.source.originalPage);
+    const sharedFigureQuestion=figureQuestions.find(q=>q.sharedContext&&q!==figureQuestions[0]);
+    if(sharedFigureQuestion){
+      await page.goto('/pyqs/NDA/'+source.year+'/'+sharedFigureQuestion.id);
+      await expect(page.locator('img[src="'+sharedFigureQuestion.figureKey+'"]')).toBeVisible();
+    }
   });
 }

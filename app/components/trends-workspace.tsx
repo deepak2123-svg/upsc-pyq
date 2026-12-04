@@ -6,6 +6,7 @@ import type {PreparationExam,PreparationView} from '../../lib/preparation-exams'
 import type {TrendQuestion} from '../../lib/trends-catalog';
 import type {PaperCoverage} from '../../lib/paper-practice-catalog';
 import {CSE_CSAT_PAPER} from '../../lib/cse-paper';
+import {NDA_COMBINED_SESSION} from '../../lib/pyq-exams';
 import {useHydrated} from '../../lib/use-hydrated';
 import {PreparationSelector} from './preparation-selector';
 import {TrendsRankChart} from './trends-rank-chart';
@@ -44,6 +45,11 @@ export function TrendsWorkspace({questions,initialExam,initialViewId,coverage}:{
  const components=useMemo(()=>[...new Set(available.map(q=>q.component))].sort((a,b)=>a.localeCompare(b)),[available]);
  const years=useMemo(()=>[...new Set(available.map(q=>q.year))].sort((a,b)=>b-a).slice(0,range||undefined),[available,range]);
  const terms=useMemo(()=>exam==='NDA'||exam==='CDS'?['I','II']:['—'],[exam]);
+ const ndaMathematics=exam==='NDA'&&activeView.id==='nda-maths';
+ const combinedCoverage=ndaMathematics ? coverage[`NDA:${NDA_COMBINED_SESSION}:Mathematics`] : undefined;
+ const yearGroups=years.map(year=>({year,terms:combinedCoverage?.[year]?[NDA_COMBINED_SESSION]:terms}));
+ const columns=yearGroups.flatMap(({year,terms:yearTerms})=>yearTerms.map(term=>({year,term,key:`${year}:${term}`})));
+ const chartTerms=useMemo(()=>combinedCoverage?[...terms,NDA_COMBINED_SESSION]:terms,[combinedCoverage,terms]);
  const rows=useMemo(()=>{
   const allowed=new Set(years),map=new Map<string,TrendRow>();
   for(const q of available){
@@ -79,7 +85,6 @@ export function TrendsWorkspace({questions,initialExam,initialViewId,coverage}:{
  const maxCell=Math.max(1,...componentRows.flatMap(row=>Object.values(row.cells)));
  const currentCoverage=exam==='CSE'?coverage[activeView.paper===CSE_CSAT_PAPER?'CSE:csat':'CSE:paper']:exam==='CAPF'?coverage['CAPF:paper']:undefined;
  function coverageLabel(year:number, term:string) {
-  const ndaMathematics = exam === 'NDA' && activeView.id === 'nda-maths';
   const cell = ndaMathematics ? coverage['NDA:'+term+':Mathematics']?.[year] : currentCoverage?.[year];
   if (!cell) return term === '—' ? 'Questions' : term;
   const count = cell.available + ' / ' + cell.printed;
@@ -94,18 +99,18 @@ export function TrendsWorkspace({questions,initialExam,initialViewId,coverage}:{
    <div className="trends-range" role="group" aria-label="Years">{ranges.map(value=><button type="button" key={value} aria-pressed={range===value} onClick={()=>setRange(value)}>{value?`Last ${value}`:'All years'}</button>)}</div>
   </div>
   <div className="trends-context"><h2>{exam} · {activeView.paper}{sectioned?` · ${activeView.label}`:''}</h2><span>{componentRows.length?`${format(selectedTotal)} questions · ${Math.min(...years)}–${Math.max(...years)}`:'No mapped questions'}</span></div>
-  {componentRows.length > 0 && <TrendsRankChart key={activeView.id} rows={componentRows} years={years} terms={terms} components={components}
+  {componentRows.length > 0 && <TrendsRankChart key={activeView.id} rows={componentRows} years={years} terms={chartTerms} components={components}
    abbreviate={activeView.id==='cse-gs'} ready={ready}/>}
   <section className="trends-table-section">
    {!componentRows.length?<div className="trends-empty">No official {exam} {activeView.label} questions have been imported yet.</div>:<>
     <h2>Question counts by year</h2>
     <div className="trends-table-scroll" role="region" aria-label="Detailed question counts" tabIndex={0}><table className="trends-table">
-    <thead><tr><th rowSpan={2}>Rank &amp; component</th>{years.map(year=><th key={year} colSpan={terms.length}>{currentCoverage?.[year]?.detailsPath?<Link href={currentCoverage[year].detailsPath!}>{year}</Link>:year}</th>)}<th rowSpan={2}>Total</th><th rowSpan={2}>Share</th></tr><tr>{years.flatMap(year=>terms.map(term=><th key={`${year}:${term}`}>{coverageLabel(year,term)}</th>))}</tr></thead>
+    <thead><tr><th rowSpan={2}>Rank &amp; component</th>{yearGroups.map(({year,terms:yearTerms})=><th key={year} colSpan={yearTerms.length}>{currentCoverage?.[year]?.detailsPath?<Link href={currentCoverage[year].detailsPath!}>{year}</Link>:year}</th>)}<th rowSpan={2}>Total</th><th rowSpan={2}>Share</th></tr><tr>{columns.map(({year,term,key})=><th key={key}>{coverageLabel(year,term)}</th>)}</tr></thead>
     <tbody>{componentRows.map((row,index)=>{
      const share=selectedTotal?row.total/selectedTotal*100:0,isExpanded=expandedComponent===row.component,children=subcomponentRows.get(row.component)||[];
      return <Fragment key={row.component}>
-      <tr className="trend-component-row"><th scope="row"><button type="button" className="trend-component-toggle" disabled={!ready} aria-expanded={isExpanded} onClick={()=>setExpandedComponent(current=>current===row.component?null:row.component)}><span className="trend-rank">{index+1}</span><strong>{row.component}</strong><span className="trend-chevron" aria-hidden="true">⌄</span></button><div className="trend-share-bar" aria-hidden="true"><i style={{width:`${share}%`}} /></div></th>{years.flatMap(year=>terms.map(term=>{const count=row.cells[`${year}:${term}`]||0;return <td key={`${year}:${term}`} className={count?'has-count':''} style={count?{'--heat':Math.max(.12,count/maxCell)} as React.CSSProperties:undefined}>{count||'—'}</td>}))}<td className="trend-total"><strong>{row.total}</strong></td><td className="trend-share"><strong>{share.toFixed(1)}%</strong></td></tr>
-      {isExpanded&&children.map(child=>{const childShare=selectedTotal?child.total/selectedTotal*100:0;return <tr className="trend-subcomponent-row" key={`${row.component}:${child.subcomponent}`}><th scope="row"><div className="trend-subcomponent-title"><span aria-hidden="true">↳</span><strong>{child.studyPath?<Link href={child.studyPath}>{child.subcomponent}</Link>:child.subcomponent}</strong></div></th>{years.flatMap(year=>terms.map(term=>{const count=child.cells[`${year}:${term}`]||0;return <td key={`${year}:${term}`} className={count?'has-count':''} style={count?{'--heat':Math.max(.1,count/maxCell)} as React.CSSProperties:undefined}>{count||'—'}</td>}))}<td className="trend-total"><strong>{child.total}</strong></td><td className="trend-share">{childShare.toFixed(1)}%</td></tr>})}
+      <tr className="trend-component-row"><th scope="row"><button type="button" className="trend-component-toggle" disabled={!ready} aria-expanded={isExpanded} onClick={()=>setExpandedComponent(current=>current===row.component?null:row.component)}><span className="trend-rank">{index+1}</span><strong>{row.component}</strong><span className="trend-chevron" aria-hidden="true">⌄</span></button><div className="trend-share-bar" aria-hidden="true"><i style={{width:`${share}%`}} /></div></th>{columns.map(({key})=>{const count=row.cells[key]||0;return <td key={key} className={count?'has-count':''} style={count?{'--heat':Math.max(.12,count/maxCell)} as React.CSSProperties:undefined}>{count||'—'}</td>})}<td className="trend-total"><strong>{row.total}</strong></td><td className="trend-share"><strong>{share.toFixed(1)}%</strong></td></tr>
+      {isExpanded&&children.map(child=>{const childShare=selectedTotal?child.total/selectedTotal*100:0;return <tr className="trend-subcomponent-row" key={`${row.component}:${child.subcomponent}`}><th scope="row"><div className="trend-subcomponent-title"><span aria-hidden="true">↳</span><strong>{child.studyPath?<Link href={child.studyPath}>{child.subcomponent}</Link>:child.subcomponent}</strong></div></th>{columns.map(({key})=>{const count=child.cells[key]||0;return <td key={key} className={count?'has-count':''} style={count?{'--heat':Math.max(.1,count/maxCell)} as React.CSSProperties:undefined}>{count||'—'}</td>})}<td className="trend-total"><strong>{child.total}</strong></td><td className="trend-share">{childShare.toFixed(1)}%</td></tr>})}
      </Fragment>;
     })}</tbody>
    </table></div></>}

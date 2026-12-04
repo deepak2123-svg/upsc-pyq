@@ -17,8 +17,8 @@ function check(condition, message) {
   if (!condition) throw new Error(message);
 }
 
-function loadLayout(label, evidence, baseline) {
-  const { errors, approved } = verifyThematicEvidence({ ...evidence, leaves: baseline?.leaves }, { requirePaperScope: true });
+function loadLayout(label, evidence, baseline, correctionScope) {
+  const { errors, approved } = verifyThematicEvidence({ ...evidence, leaves: baseline?.leaves }, { requirePaperScope: true, correctionScope });
   check(errors.length === 0, `${label} evidence failed verification:\n${errors.join('\n')}`);
   check(Array.isArray(baseline?.runtime), `Missing ${label} baseline runtime memberships.`);
   const leaves = new Set(baseline.leaves.map(row => key(row.viewId, row.leafId)));
@@ -44,6 +44,7 @@ function loadLayout(label, evidence, baseline) {
   for (const row of baseline.runtime) {
     const identity = identities.get(row?.questionId);
     check(eligible.has(identity?.disposition) && identity.exam === row.exam && identity.year === row.year
+      && (!correctionScope || correctionScope.get(row.questionId)?.has(row.viewId))
       && leaves.has(key(row.viewId, row.leafId)), `Invalid ${label} baseline membership: ${key(row?.questionId, row?.viewId, row?.leafId)}.`);
     const id = key(row.questionId, row.viewId);
     const set = previous.get(id) ?? new Set();
@@ -63,10 +64,10 @@ function loadLayout(label, evidence, baseline) {
 }
 
 /** Compile release rows exclusively from verified semantic evidence. */
-export function buildThematicPlacementRelease({ revision, officialEvidence, officialBaseline, legacyEvidence, legacyBaseline }) {
+export function buildThematicPlacementRelease({ revision, officialEvidence, officialBaseline, legacyEvidence, legacyBaseline }, { correctionScope } = {}) {
   check(typeof revision === 'string' && revisionPattern.test(revision), 'Invalid thematic release revision.');
-  const official = loadLayout('PDF syllabus', officialEvidence, officialBaseline);
-  const legacy = loadLayout('Legacy syllabus', legacyEvidence, legacyBaseline);
+  const official = loadLayout('PDF syllabus', officialEvidence, officialBaseline, correctionScope);
+  const legacy = loadLayout('Legacy syllabus', legacyEvidence, legacyBaseline, correctionScope);
   check(isDeepStrictEqual(official.occurrences, legacy.occurrences), 'The two layouts disagree on source slots or dispositions.');
   check(isDeepStrictEqual(official.hashes, legacy.hashes), 'The two layouts disagree on source question IDs or hashes.');
   for (const id of new Set([...official.placements.keys(), ...legacy.placements.keys()])) {
@@ -112,7 +113,11 @@ export function updateThematicPlacementReleases(current, next, { checkOnly = fal
   return { ...current, releases: [...current.releases, next] };
 }
 
-function publish(path, release) {
+export function writeThematicPlacementRelease(release, { path = defaultReleasePath, checkOnly = false } = {}) {
+  if (checkOnly) {
+    updateThematicPlacementReleases(readJson(path), release, { checkOnly });
+    return;
+  }
   const lockPath = path + '.lock';
   const lock = openSync(lockPath, 'wx');
   try {
@@ -143,9 +148,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       officialEvidence: readJson(officialEvidencePath), officialBaseline: readJson(officialBaselinePath),
       legacyEvidence: readJson(legacyEvidencePath), legacyBaseline: readJson(legacyBaselinePath),
     });
-    const path = output ? resolve(output) : defaultReleasePath;
-    if (values.check) updateThematicPlacementReleases(readJson(path), release, { checkOnly: true });
-    else publish(path, release);
+    writeThematicPlacementRelease(release, { path: output ? resolve(output) : undefined, checkOnly: values.check });
     process.stdout.write(JSON.stringify({ revision, placements: release.placements.length, checkOnly: values.check === true }) + '\n');
   } catch (error) {
     process.stderr.write(error.message + '\n');

@@ -130,7 +130,11 @@ test('three target syllabuses expose the agreed paper structure and bounded empt
   assert.ok(nda.nodes.some(n => n.label === 'Functions, Limits, Continuity and Differentiability'));
   assert.ok(!cds.nodes.some(n => n.label === 'Differential Calculus'));
   assert.ok(cse.nodes.some(n => n.label === 'Data Interpretation'));
-  assert.equal(nda.subjects.find(n => n.id === 'subject:english').questionCount, 1250);
+  for (const data of [nda, cds]) {
+    const english = data.subjects.find(node => node.id === 'subject:english');
+    assert.deepEqual(english.examCounts, { NDA: 1250, CSE: 2, CDS: 0, CAPF: 0 });
+    assert.equal(english.questionCount, 1252);
+  }
 });
 
 test('CSE science admits only the reviewed cross-source question and NDA retains its own science', async () => {
