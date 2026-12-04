@@ -52,6 +52,44 @@ test('search links open the matching PDF syllabus location',async({page})=>{
   await expect(page.locator('.scope-cards-heading h3')).toContainText('Ocean Currents');
 });
 
+test('a CAPF result links to the shared GS leaf and launches with the original source', async ({ page, request }) => {
+  const id = 'capf-2024-i-85';
+  const leafId = 'pdf-gs:current-events/topics/07/subtopic:current-affairs:environment-geography:climate-and-conservation-developments:climate-negotiations';
+  const inventory = await (await request.get('/api/pyqs/inventory?preparationExam=CSE')).json();
+  const leaf = inventory.nodes.find((node: { id: string }) => node.id === leafId);
+  expect(leaf.questionIdsByExam.CAPF).toContain(id);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/?q=COP-29&exam=CAPF');
+  const card = page.locator('.pyq-search-card').filter({ hasText: 'CAPF 2024' }).filter({ hasText: 'COP-29' }).first();
+  const syllabus = card.getByRole('link', { name: /Climate negotiations/i });
+  await expect(syllabus).toHaveAttribute('href', new RegExp(encodeURIComponent(leafId)));
+  await syllabus.click();
+  await expect(page.locator('.scope-cards-heading h3')).toHaveText('Climate negotiations');
+  const sources = page.getByRole('group', { name: 'Included exam sources', exact: true });
+  const capf = sources.getByRole('button', { name: /^CAPF,/ });
+  await expect(capf).toBeEnabled();
+  if (await capf.getAttribute('aria-pressed') !== 'true') await capf.click();
+  for (const name of ['CSE', 'CDS', 'NDA']) {
+    const button = sources.getByRole('button', { name: new RegExp('^' + name + ',') });
+    if (await button.isEnabled() && await button.getAttribute('aria-pressed') === 'true') await button.click();
+  }
+  await page.getByRole('button', { name: 'Add entire folder', exact: true }).click();
+  await page.locator('.scope-mobile-bar').getByRole('button', { name: 'Finalise test →', exact: true }).click();
+  const dialog = page.getByRole('dialog', { name: 'Finalise test' });
+  await dialog.getByRole('button', { name: 'All', exact: true }).click();
+  const created = page.waitForResponse(response => response.url().endsWith('/api/practice-snapshots') && response.request().method() === 'POST');
+  await dialog.getByRole('button', { name: 'Start test →', exact: true }).click();
+  const response = await created;
+  expect(response.status()).toBe(201);
+  const snapshot = await response.json();
+  expect(snapshot.questions.map((question: { id: string }) => question.id).sort()).toEqual([...leaf.questionIdsByExam.CAPF].sort());
+  expect(snapshot.questions.find((question: { id: string }) => question.id === id)).toMatchObject({
+    exam: 'CAPF', year: 2024, paper: 'I', questionNumber: 85,
+  });
+  await expect(page).toHaveURL(/\/practice\//);
+});
+
 
 test('the compact explorer restores the exact IDs of an older saved draft',async({page,request})=>{
   const data = await (await request.get('/api/pyqs/inventory?preparationExam=NDA')).json();

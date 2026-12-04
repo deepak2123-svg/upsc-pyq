@@ -3,6 +3,7 @@ import test from 'node:test';
 import syllabus from '../content/taxonomy/prelims-pdf-v1.json' with {type:'json'};
 import crosswalk from '../content/taxonomy/prelims-pdf-crosswalk.json' with {type:'json'};
 import legacy from '../content/taxonomy/upsc-prelims-v2-draft.json' with {type:'json'};
+import capf2024 from '../content/capf-2024-i-official-paper.json' with {type:'json'};
 
 delete process.env.UPSC_PDF_GS_PREVIEW;
 process.env.VERCEL_ENV = 'production';
@@ -58,12 +59,46 @@ test('Geography and History lead the seven PDF headings and all 183 checklist to
     for (const root of actual) {
       const rootLeaves = data.nodes.filter(node=>!node.legacyOnly && node.kind==='subtopic' && node.subjectId===root.id);
       for (const source of sources) assert.equal(root.examCounts[source],new Set(rootLeaves.flatMap(node=>node.questionIdsByExam[source])).size);
-      assert.equal(root.examCounts.CAPF,0);
     }
     const physicalKeys = new Set(data.nodes.filter(node=>node.id.startsWith('pdf-gs:') && node.id.includes('/subtopic:geography:physical-geography:'))
       .map(node=>node.id.slice(node.id.indexOf('/subtopic:')+1)));
     assert.equal(physicalKeys.size,93,'retain the original 92 Physical Geography filters and the reviewed arid-basin addition');
   }
+});
+
+test('shared GS restores reviewed CAPF sources to their exact PDF leaves in every supported view', async () => {
+  const id = 'capf-2024-i-85';
+  const leafId = 'pdf-gs:environment/topics/09/subtopic:environment:environmental-governance:international-framework:climate-conventions';
+  const original = capf2024.questions.find(question => question.id === id);
+  assert.equal(original.preparationScope, 'gs');
+
+  for (const [exam, data] of inventory) {
+    const sharedLeaves = data.nodes.filter(node => node.kind === 'subtopic'
+      && !node.legacyOnly && subj(exam).includes(node.subjectId));
+    const eligible = new Set(sharedLeaves.flatMap(node => node.questionIdsByExam.CAPF));
+    assert.ok(eligible.size > 0, exam);
+    assert.ok(!eligible.has('capf-2024-i-10'), 'archive-only physics requires its own thematic approval');
+    const leaf = sharedLeaves.find(node => node.id === leafId);
+    assert.ok(leaf?.questionIdsByExam.CAPF.includes(id));
+    const result = await request(url, { ...recipe(exam, [leaf], 'CAPF'), yearsByExam: { CAPF: [2024] } });
+    assert.equal(result.status, 201);
+    const snapshot = await result.json();
+    const expected = leaf.questionIdsByExam.CAPF.filter(questionId => data.questionYearsById[questionId] === 2024);
+    assert.deepEqual(snapshot.questions.map(question => question.id).sort(), expected.sort());
+    const question = snapshot.questions.find(question => question.id === id);
+    assert.deepEqual([question.exam, question.year, question.paper, question.questionNumber], ['CAPF', 2024, 'I', 85]);
+    assert.deepEqual(question.options, original.options);
+    assert.ok(!('answer' in question));
+    for (const view of data.preparationViews.filter(view => view.id !== views[exam])) {
+      assert.ok(data.nodes.filter(node => !node.legacyOnly && view.subjectIds.includes(node.subjectId))
+        .every(node => !node.questionIdsByExam?.CAPF.includes(id)));
+    }
+  }
+
+  const search = await request('/?q=COP-29&exam=CAPF');
+  assert.equal(search.status, 200);
+  const searchLeaf = 'pdf-gs:current-events/topics/07/subtopic:current-affairs:environment-geography:climate-and-conservation-developments:climate-negotiations';
+  assert.ok((await search.text()).includes(encodeURIComponent(searchLeaf)));
 });
 
 test('two PDF placements build one answer-free question with source and year filters',async()=>{

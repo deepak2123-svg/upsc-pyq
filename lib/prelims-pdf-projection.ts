@@ -6,6 +6,7 @@ import {prelimsPaths, subjectScopeKey} from './prelims-taxonomy.ts';
 import type {ExamCounts, PracticeInventoryNode, PracticeSubject, PyqExam, PyqQuestion} from './pyq-catalog';
 import type {PreparationExam} from './preparation-exams';
 import type {PreparationInventory} from './preparation-catalog';
+import { PYQ_EXAMS } from './pyq-exams';
 
 export const PDF_GS_VIEW: Record<PreparationExam, string> = {NDA:'nda-gs', CDS:'cds-gk', CSE:'cse-gs'};
 export const PDF_GS_VERSION = syllabus.version;
@@ -78,7 +79,7 @@ function markCounts(subjects:PracticeSubject[], nodes:PracticeInventoryNode[]) {
     if (!node.questionIdsByExam) continue;
     for (let ancestor = byId.get(node.id); ancestor; ancestor = 'parentId' in ancestor && typeof ancestor.parentId==='string' ? byId.get(ancestor.parentId) : undefined) {
       const ids = counts.get(ancestor.id) ?? new Map<string,PyqExam>();
-      for (const source of [...sourceExams,'CAPF'] as const) {
+      for (const source of PYQ_EXAMS) {
         for (const id of node.questionIdsByExam[source]) ids.set(id,source);
       }
       counts.set(ancestor.id,ids);
@@ -105,6 +106,9 @@ export function projectPdfGs(
 ):PreparationInventory {
   const target = base.preparationExam;
   const originalGs = pdfGsSubjectIds(base);
+  const visibleGsLeaves = base.nodes.filter(node =>
+    node.kind === 'subtopic' && !node.legacyOnly && originalGs.has(node.subjectId));
+  const previouslyAllowed = new Set(visibleGsLeaves.flatMap(node => Object.values(node.questionIdsByExam ?? {}).flat()));
   const subjects = base.subjects.map(subject=>originalGs.has(subject.id) ? {...subject,legacyOnly:true} : subject);
   const nodes = base.nodes.flatMap(node=>{
     if (!originalGs.has(node.subjectId)) return [node];
@@ -143,8 +147,8 @@ export function projectPdfGs(
     projected.set(id,topic);
     return topic;
   }
-  for (const source of base.nodes) {
-    if (source.kind !== 'subtopic' || !source.questionIdsByExam || !originalGs.has(source.subjectId)) continue;
+  for (const source of visibleGsLeaves) {
+    if (!source.questionIdsByExam) continue;
     const concept = concepts.get(source.id);
     let topic = concept?.topic ? topicNodes.get(concept.topic) : undefined;
     const members = empty();
@@ -157,6 +161,12 @@ export function projectPdfGs(
             || (isScience && target !== 'NDA' && reviewedScienceTransfers.has(target+':'+id)));
         });
       }
+      // CAPF has no preparation target of its own. Reuse the eligible CAPF
+      // members of this target's exact source leaf when it has a PDF crosswalk.
+      members.CAPF = source.questionIdsByExam.CAPF.filter(id => {
+        const decision = pdfDecisions.get(id);
+        return !decision || decision.retainCrosswalk;
+      });
     } else if (target !== 'CSE') {
       const extra = examTopics.find(item=>item.prefix && source.id.startsWith(item.prefix));
       if (!extra) continue;
@@ -180,8 +190,6 @@ export function projectPdfGs(
     projected.set(id,{id,label:source.label,kind:'subtopic',subjectId:topic.subjectId,parentId,order:source.order,questionIdsByExam:members,questionCount:0,examCounts:zero()});
   }
 
-  const previouslyAllowed = new Set(base.nodes.filter(node=>originalGs.has(node.subjectId))
-    .flatMap(node=>Object.values(node.questionIdsByExam ?? {}).flat()));
   for (const row of pdfDecisions.values()) {
     const question = questions.get(row.questionId)!;
     const exam = question.exam;
@@ -235,7 +243,7 @@ export function projectPdfGs(
   markCounts(publishedSubjects,addedNodes);
   return {
     ...base,
-    taxonomyVersion: base.taxonomyVersion+':'+PDF_GS_VERSION,
+    taxonomyVersion: base.taxonomyVersion+':capf-gs:'+PDF_GS_VERSION,
     preparationViews:base.preparationViews.map(view=> view.id===PDF_GS_VIEW[target] ? {...view,subjectIds:publishedSubjects.map(subject=>subject.id)} : view),
     subjects:[...publishedSubjects,...subjects],
     nodes:[...addedNodes,...nodes],
