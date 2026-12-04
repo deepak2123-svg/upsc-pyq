@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import cds2025IGkDraft from '../../../content/staging/cds-2025-i-gk-import-draft.json';
+import {cdsGkPilot} from '../../../lib/cds-gk-pilot-release';
 import {notFound} from 'next/navigation';
 import {SiteHeader} from '../../components/site-header';
 import {OfficialPaperLauncher} from '../../components/official-paper-launcher';
@@ -69,11 +70,14 @@ const papers:Record<string,{data:PaperData;title:string;summary:string;notice:st
  'nda-2024-ii-gat':{data:nda2024II,title:'NDA II 2024 · GAT',summary:'149 available / 150 source questions · Q123 withdrawn',notice:'The complete archived Series A key marks Q123 withdrawn; the other 149 questions are available for scored practice.'},
 };
 
-export function generateStaticParams(){return [...Object.keys(papers),...reviewedCsePaperSlugs()].map(slug=>({slug}));}
+export function generateStaticParams(){
+ return [...Object.keys(papers),...reviewedCsePaperSlugs(),...(cdsGkPilot ? [cdsGkPilot.release.paperId] : [])].map(slug=>({slug}));
+}
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}){
  const {slug}=await params;
  const cse=reviewedCsePaperBySlug(slug);
  if(cse)return {title:cseTitle(cse)};
+ if(cdsGkPilot?.release.paperId===slug)return {title:'CDS II 2025 · General Knowledge'};
  const capf = reviewedCapfPaperBySlug(slug);
  if (capf) return { title: `CAPF ${capf.release.source.year} · Paper I` };
  const paper=papers[slug];
@@ -84,6 +88,7 @@ export default async function PastPaperPage({params}:{params:Promise<{slug:strin
  const {slug}=await params;
  const cse=reviewedCsePaperBySlug(slug);
  if(cse)return <CsePastPaperPage paper={cse}/>;
+ if(cdsGkPilot?.release.paperId===slug)return <CdsGkPreview paper={cdsGkPilot}/>;
  const capf = reviewedCapfPaperBySlug(slug);
  if (capf) return <CapfPastPaperPage paper={capf}/>;
  const paper=papers[slug];
@@ -112,6 +117,30 @@ export default async function PastPaperPage({params}:{params:Promise<{slug:strin
 }
 
 type ReviewedCapfPaper = NonNullable<ReturnType<typeof reviewedCapfPaperBySlug>>;
+
+function CdsGkPreview({ paper }: { paper: NonNullable<typeof cdsGkPilot> }) {
+ const { paperKey, release: { source, evidence, scoring } } = paper;
+ const title = `CDS ${source.session} ${source.year} · ${source.paperName}`;
+ const count = resolvePaperKeys([paperKey]).length;
+ if (count !== source.expectedSlots) throw new Error('Incomplete CDS II 2025 General Knowledge preview.');
+ const recipe: PracticeRecipeV5 = {
+  version: 5, paperKeys: [paperKey], order: 'newest', count: 'all', durationMinutes: scoring.durationMinutes,
+ };
+ return <><SiteHeader/><main className="original-paper-page">
+  <Link href="/papers">← Practice official papers</Link>
+  <header><div className="eyebrow">Official UPSC final key · Series {source.bookletSeries}</div><h1>{title}</h1>
+    <p>{count} questions · {scoring.maximumMarks} marks · {scoring.durationMinutes} minutes</p></header>
+  <OfficialPaperLauncher choices={[{label:'Full General Knowledge',count,recipe}]} paperTitle={title} timeLimitLabel={source.paperName}/>
+  <details className="original-paper-provenance">
+    <summary>Source and answer evidence</summary>
+    <p><a href={source.questionPaperUrl} target="_blank" rel="noreferrer">Original UPSC booklet</a>
+      {' · '}<a href={evidence.url} target="_blank" rel="noreferrer">Official final answer key</a></p>
+    <p>The key accepts one option per question. Wrong answers deduct one third of the marks for the question.</p>
+    <p>Booklet SHA-256 <code>{source.questionPaperSha256}</code></p>
+    <p>Key SHA-256 <code>{evidence.sha256}</code></p>
+  </details>
+ </main></>;
+}
 
 function CapfPastPaperPage({ paper }: { paper: ReviewedCapfPaper }) {
  const { paperKey, release: { source, questions, evidence } } = paper;

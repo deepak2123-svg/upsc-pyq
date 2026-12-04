@@ -116,7 +116,7 @@ export function PrintPaperClient({ id }: { id: string }) {
         </div>
         {exclusionLabel && <p className="print-drop-note">{exclusionLabel} · No marks</p>}
         <PracticePromptView blocks={formatPracticePrompt(prompt, { options: question.options, sharedContext: question.sharedContext })}
-          className="print-question-prompt" figure={figure} underlined={question.underlined} />
+          className="print-question-prompt" figure={figure} underlined={question.underlined} boldItalic={question.boldItalic} codeColumns={question.codeColumns} />
         <div className="print-option-list">{options.map(([key, option]) =>
           <div key={key} data-option-key={key}><b>{key}.</b><span><PracticeOptionContent value={option} src={question.optionFigures?.[key]} /></span></div>
         )}</div>

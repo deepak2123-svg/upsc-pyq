@@ -67,7 +67,7 @@ export function getTrendQuestions():TrendQuestion[]{
  const placements=thematicPlacements();
  const rows=new Map<string,TrendQuestion>();
  for(const question of combinedQuestions){
-  if(!questionEligible(question.id))continue;
+  if(!questionEligible(question.id) || question.originalPaperOnly)continue;
   const placement=PREPARATION_EXAMS.includes(question.exam as PreparationExam)?placements.get(`${question.exam}:${question.id}`):undefined;
   const capfPath = question.exam === 'CAPF' ? getQuestionPath(question as PyqQuestion) : undefined;
   const studyPath = capfPath ? '/exams/CAPF?scope=' + encodeURIComponent(capfPath.topicId) : placement?.studyPath;

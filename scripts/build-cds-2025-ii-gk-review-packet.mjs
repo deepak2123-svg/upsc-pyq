@@ -37,6 +37,7 @@ function printedEmphasisFor(questionNumber, promptLines, sourceEmphasis) {
     const lineIndex = promptLines.findIndex(line => /\bnot\b/.test(line));
     assert.notEqual(lineIndex, -1, `Q${questionNumber} is missing its printed negative`);
     const offset = promptLines[lineIndex].search(/\bnot\b/);
+    assert.equal([...promptLines.join(' ').matchAll(/\bnot\b/g)].length, 1, `Q${questionNumber} has ambiguous printed emphasis`);
     emphasis.push({ lineIndex, offset, text: 'not', style: 'bold-italic' });
   }
 

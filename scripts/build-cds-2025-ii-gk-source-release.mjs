@@ -135,7 +135,7 @@ export function buildCds2025IiGkSourceRelease({ archivedBytes, sourceRegistryByt
   assert.deepEqual(slots.map((slot) => slot.number), Array.from({ length: 120 }, (_, index) => index + 1));
   assert.equal(new Set(slots.map((slot) => slot.questionId)).size, 120);
   const policy = Object.fromEntries(slots.map(({ questionId, disposition }) => [
-    questionId, { status: disposition, revision: 1, contentRevision: 0 },
+    questionId, { status: disposition, revision: 1, contentRevision: 0, preparationScope: 'original-paper-only' },
   ]));
 
   const marksPerQuestion = maximumMarks / questions.length;
@@ -168,25 +168,27 @@ export function buildCds2025IiGkSourceRelease({ archivedBytes, sourceRegistryByt
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
     const args = process.argv.slice(2);
-    assert.ok(args.length === 0 || (args.length === 1 && args[0] === '--check'),
-      'Usage: node scripts/build-cds-2025-ii-gk-source-release.mjs [--check]');
+    const check = args[0] === '--check';
+    const outputArgs = args.slice(check ? 1 : 0);
+    assert.ok(!outputArgs.length || (outputArgs.length === 2 && outputArgs[0] === '--out' && outputArgs[1]),
+      'Usage: node scripts/build-cds-2025-ii-gk-source-release.mjs [--check] [--out DIRECTORY]');
     const { release, policy } = buildCds2025IiGkSourceRelease({
       archivedBytes: readArchivedCds2025IiGkTranscript(),
       sourceRegistryBytes: readFileSync(new URL('../' + sourceRegistryPath, import.meta.url)),
       secondVisualBytes: readFileSync(new URL('../' + secondVisualPath, import.meta.url)),
     });
-    const outputDirectory = join(tmpdir(), 'upscpuraan-cds-2025-ii-gk-source-release');
-    if (!args.length) mkdirSync(outputDirectory, { recursive: true });
+    const outputDirectory = outputArgs[1] ?? join(tmpdir(), 'upscpuraan-cds-2025-ii-gk-source-release');
+    if (!check) mkdirSync(outputDirectory, { recursive: true });
     for (const [filename, data] of [
       [paperId + '-official-paper.json', release],
       [paperId + '-official-review-policy.json', policy],
     ]) {
       const path = join(outputDirectory, filename);
       const bytes = JSON.stringify(data, null, 2) + '\n';
-      if (args.length) assert.equal(readFileSync(path, 'utf8'), bytes, 'Stale staged artifact ' + path);
+      if (check) assert.equal(readFileSync(path, 'utf8'), bytes, 'Stale staged artifact ' + path);
       else writeFileSync(path, bytes);
     }
-    console.log(JSON.stringify({ outputDirectory, sourceSlots: release.questions.length, checked: args.length === 1 }));
+    console.log(JSON.stringify({ outputDirectory, sourceSlots: release.questions.length, checked: check }));
   } catch (error) {
     console.error(error instanceof Error ? error.message : String(error));
     process.exitCode = 1;

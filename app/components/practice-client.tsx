@@ -75,6 +75,7 @@ function storedReadingSize(): ReadingSize {
 }
 
 function paperSection(question: PracticeQuestion) {
+  if (question.sourcePaperName) return question.sourcePaperName;
   if (question.exam === "NDA") {
     if (question.subject === "Mathematics") return "Mathematics";
     if (question.subject === "English") return "English";
@@ -90,12 +91,13 @@ function paperSection(question: PracticeQuestion) {
 function officialPaperTitle(questions: PracticeQuestion[]) {
   const first = questions[0];
   if (!first) return "Official paper";
-  const singleSource = questions.every((question) => question.exam === first.exam && question.year === first.year && question.paper === first.paper);
+  const singleSource = questions.every((question) => question.exam === first.exam && question.year === first.year
+    && question.paper === first.paper && question.sourcePaperName === first.sourcePaperName);
   if (!singleSource) return "Combined official papers";
   const mathematics = questions.every((question) => question.subject === "Mathematics");
   if (first.exam === "NDA") return `NDA · ${mathematics ? "Mathematics" : "GAT"} ${first.paper} · ${first.year}`;
   if (first.exam === "CDS") {
-    const paperName = mathematics ? "Elementary Mathematics" : questions.every((question) => question.subject === "English") ? "English" : "General Knowledge";
+    const paperName = first.sourcePaperName ?? (mathematics ? "Elementary Mathematics" : questions.every((question) => question.subject === "English") ? "English" : "General Knowledge");
     return `CDS ${first.paper} · ${paperName} · ${first.year}`;
   }
   if (first.exam === "CAPF") return `CAPF · Paper ${first.paper} · ${first.year}`;
@@ -533,7 +535,7 @@ function PracticeAttempt({ id }: { id: string }) {
           <div className="question-copy">
             <div className="question-paper">
               {exclusionLabel && <p className="question-origin"><strong>{exclusionLabel}</strong> · Does not count toward your score.</p>}
-              <PracticePromptView blocks={prompt} className="practice-prompt" figure={question.figure} underlined={question.underlined} containerRef={promptRef} accessibleName={questionPosition} interactive />
+              <PracticePromptView blocks={prompt} className="practice-prompt" figure={question.figure} underlined={question.underlined} boldItalic={question.boldItalic} codeColumns={question.codeColumns} containerRef={promptRef} accessibleName={questionPosition} interactive />
               <p className="question-origin"><span aria-hidden="true" style={{ background: PYQ_EXAM_COLORS[question.exam] }} />First appeared: <strong>{sourceLabel}</strong></p>
               {questionCorrectionNotice(question) && <p className="question-origin">{questionCorrectionNotice(question)}</p>}
             </div>
