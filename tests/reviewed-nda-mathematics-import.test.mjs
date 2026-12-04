@@ -78,6 +78,7 @@ for(const release of releases){
         const feedback=result.feedback[q.id];
         assert.equal(feedback.correct,q.acceptedAnswers.length?q.acceptedAnswers.includes(option):null,q.id+' '+option);
         if(q.acceptedAnswers.length>1) assert.deepEqual(feedback.correctAnswers,q.acceptedAnswers);
+        if(q.source.editorialCaveat) assert.ok(feedback.explanation.includes(q.source.editorialCaveat));
       }
     }
   });
