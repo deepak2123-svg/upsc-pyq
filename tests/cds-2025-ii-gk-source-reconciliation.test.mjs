@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import evidence from '../content/staging/cds-2025-ii-gk-source-reconciliation.json' with { type: 'json' };
@@ -90,9 +90,14 @@ test('the pilot source roster retains booklet numbering, marking rules and the o
   assert.ok(roster.questions.every(question => /^[a-f0-9]{64}$/.test(question.answerHash) && !('taxonomyId' in question)));
 });
 
-test('the actual PDF syllabus verifies pilot records and blocks decisions reopened by the legacy review', () => {
+test('the two reopened decisions use the correct leaves in both layouts and preserve the earlier review history', () => {
   process.env.UPSC_PDF_GS_PREVIEW = '1';
   const leaves = [];
+  const fertiliserChemistry = 'subtopic:science:chemistry:materials-and-applications:fertiliser-chemistry';
+  const pdfFertiliser = 'pdf-gs:science/topics/02/' + fertiliserChemistry;
+  const ndaFertiliser = 'subtopic:science:chemistry:everyday-and-industrial-chemistry:fertilisers';
+  const biotechnology = 'subtopic:current-affairs:science-technology-health:biotechnology-and-public-health:biotechnology-advances';
+  const pdfBiotechnology = 'pdf-gs:current-events/topics/12/' + biotechnology;
   for (const exam of ['NDA', 'CDS', 'CSE']) {
     const projected = getPreparationInventory(exam);
     const legacy = getLegacyPreparationInventory(exam);
@@ -102,6 +107,10 @@ test('the actual PDF syllabus verifies pilot records and blocks decisions reopen
       assert.equal(Boolean(institute), exam !== 'CSE');
       assert.equal(Boolean(book), exam === 'CDS');
     }
+    assert.equal(legacy.nodes.some(node => node.id === fertiliserChemistry), exam !== 'NDA');
+    assert.equal(projected.nodes.some(node => node.id === pdfFertiliser), exam !== 'NDA');
+    assert.equal(projected.nodes.filter(node => node.id === ndaFertiliser).length, exam === 'NDA' ? 1 : 0);
+    assert.ok(legacy.nodes.some(node => node.id === biotechnology));
     for (const view of projected.preparationViews) {
       for (const node of projected.nodes) {
         if (node.kind === 'subtopic' && !node.legacyOnly && view.subjectIds.includes(node.subjectId)) {
@@ -116,18 +125,39 @@ test('the actual PDF syllabus verifies pilot records and blocks decisions reopen
     const outputPath = join(dir, 'evidence.json');
     writeFileSync(inventoryPath, JSON.stringify({ leaves }));
     const result = spawnSync(process.execPath, ['scripts/build-cds-2025-ii-gk-thematic-evidence.mjs', inventoryPath, outputPath], { encoding: 'utf8' });
-    assert.equal(result.status, 1, result.stderr + result.stdout);
+    assert.equal(result.status, 0, result.stderr + result.stdout);
     const report = JSON.parse(result.stdout);
     assert.deepEqual(report.counts, {
-      papers: 1, expectedSlots: 120, eligibleSlots: 120, withdrawnSlots: 0, destinationDecisions: 1075, approvedMemberships: 370,
+      papers: 1, expectedSlots: 120, eligibleSlots: 120, withdrawnSlots: 0, destinationDecisions: 1080, approvedMemberships: 374,
     });
-    assert.deepEqual(report.errors, [
-      'Reopened semantic decision for cds-2025-ii-gk-036 in cds-gk.',
-      'Reopened semantic decision for cds-2025-ii-gk-036 in cse-gs.',
-      'Reopened semantic decision for cds-2025-ii-gk-117 in cds-gk.',
-      'Reopened semantic decision for cds-2025-ii-gk-117 in cse-gs.',
-      'Reopened semantic decision for cds-2025-ii-gk-117 in nda-science.',
-    ]);
+    assert.deepEqual(report.errors, []);
+    const { questions } = JSON.parse(readFileSync(outputPath, 'utf8'));
+    const fertiliserQuestion = questions[35];
+    const riceQuestion = questions[116];
+    assert.equal(fertiliserQuestion.classificationTag, 'Static');
+    assert.equal(fertiliserQuestion.eventDate, undefined);
+    assert.equal(riceQuestion.classificationTag, 'Event-based');
+    assert.equal(riceQuestion.eventDate, '2025-05-04');
+    assert.ok(riceQuestion.eventSources.some(row => row.url.includes('PRID=2126802')));
+    for (const [question, pdfLeaf, legacyLeaf] of [
+      [fertiliserQuestion, pdfFertiliser, fertiliserChemistry],
+      [riceQuestion, pdfBiotechnology, biotechnology],
+    ]) {
+      for (const viewId of ['cds-gk', 'cse-gs']) {
+        const decision = question.decisions.find(row => row.viewId === viewId);
+        assert.equal(new Set(decision.reviews.map(review => review.reviewerId)).size, 2);
+        assert.ok(decision.reviews.every(review => review.decision === 'approved'));
+        assert.deepEqual(decision.reviews.map(review => review.placements),
+          [[{ leafId: pdfLeaf, role: 'primary' }], [{ leafId: pdfLeaf, role: 'primary' }]]);
+        assert.equal(decision.legacyPrimaryLeafId, legacyLeaf);
+        assert.deepEqual(decision.reopening.historicalDecision.reviews.map(review => review.reviewerId),
+          ['pilot_semantic_a', 'pilot_semantic_b']);
+      }
+    }
+    const scienceDecision = riceQuestion.decisions.find(row => row.viewId === 'nda-science');
+    assert.ok(scienceDecision.reviews.every(review => review.decision === 'no-fit' && review.placements.length === 0));
+    assert.equal(scienceDecision.legacyPrimaryLeafId, null);
+    assert.ok(scienceDecision.reopening.historicalDecision.reviews.every(review => review.decision === 'approved'));
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

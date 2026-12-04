@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "paperId": "cds-2025-ii-gk",
+  "sourcePdfSha256": "829d0be0dfb31d59113e2a51e08a6dc134bb92b877a34d398c9926f297f7c88b",
+  "reviewedAt": "2026-12-04",
+  "rows": [
+    {
+      "number": 36,
+      "expectedSourceTextHash": "dd2cbc912c995f75faaae61491dc3a5fead5f1551af0e48870374c26fa839861",
+      "expectedOptionsHash": "c6adfb72b129541efc61e177ddf19c88fa0c42cab82f59d77585fe521be52145",
+      "expectedAnswerHash": "2ad97e2df80496508ed3df0a1571e0b904b1d6377195bfb24f221a2e7359835e",
+      "classificationTag": "Static",
+      "competingRationale": "Agricultural Economy Inputs applies to the provision or management of inputs. Plant nutrition applies to uptake or physiological function. This question asks which listed chemical form is used as a nitrogen fertiliser.",
+      "legacyLeafIds": {
+        "cds-gk": "subtopic:science:chemistry:materials-and-applications:fertiliser-chemistry",
+        "cse-gs": "subtopic:science:chemistry:materials-and-applications:fertiliser-chemistry",
+        "nda-science": "subtopic:science:chemistry:everyday-and-industrial-chemistry:fertilisers"
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root",
+          "method": "Fresh semantic read of complete Series A question and chemical options.",
+          "rationale": "Distinguish compounds serving as nitrogen fertilisers from elemental nitrogen gas. The tested distinction is a chemical use and does not depend on farm policy.",
+          "confidence": "high",
+          "primaryLeafIds": {
+            "cds-gk": "pdf-gs:science/topics/02/subtopic:science:chemistry:materials-and-applications:fertiliser-chemistry",
+            "cse-gs": "pdf-gs:science/topics/02/subtopic:science:chemistry:materials-and-applications:fertiliser-chemistry",
+            "nda-gs": null,
+            "nda-science": "subtopic:science:chemistry:everyday-and-industrial-chemistry:fertilisers"
+          }
+        },
+        {
+          "reviewerId": "/root/pilot_candidates",
+          "method": "Fresh semantic read of the complete verified question, separate chemistry neighbour review, and comparison with the English scan at PDF page 13.",
+          "rationale": "Every option contains nitrogen. Resolving the exception requires recognising which chemical forms are used to supply plant nitrogen. General chemistry applies in CDS GK and CSE GS; NDA assesses this as school science in GAT Science.",
+          "confidence": "high",
+          "primaryLeafIds": {
+            "cds-gk": "pdf-gs:science/topics/02/subtopic:science:chemistry:materials-and-applications:fertiliser-chemistry",
+            "cse-gs": "pdf-gs:science/topics/02/subtopic:science:chemistry:materials-and-applications:fertiliser-chemistry",
+            "nda-gs": null,
+            "nda-science": "subtopic:science:chemistry:everyday-and-industrial-chemistry:fertilisers"
+          }
+        }
+      ],
+      "unappliedBoundaryCandidates": {
+        "method": "Read all 53 unique visible questions in the existing Everyday chemicals, Industrial chemistry, Plant nutrition, Agricultural Economy Inputs and NDA Fertilisers leaves across both layouts. Search the remaining canonical and pilot texts for compound and fertiliser terminology and review complete matched stems and options.",
+        "requires": "Two fresh reviews and exact view applicability before any existing question moves.",
+        "primaryCandidates": ["nda-2024-ii-117", "nda-2018-ii-105", "nda-2022-i-89", "nda-2026-i-84", "cse-2016-gs-i-24"],
+        "additionalCandidates": ["nda-2015-i-51", "cse-2020-gs-i-91"],
+        "nearMissExamples": [
+          { "questionId": "nda-2026-i-82", "rationale": "Identifies a reactant for industrial manufacture of a named fertiliser." },
+          { "questionId": "capf-2025-i-101", "rationale": "Matches compound names to formulas without requiring their agricultural use." },
+          { "questionId": "cse-2013-gs-i-33", "rationale": "Identifies organisms used as biofertilisers." }
+        ]
+      }
+    },
+    {
+      "number": 117,
+      "expectedSourceTextHash": "b6c9bf1e224f9cafa44fda3733b3434a8385f671e1b437882394e141e56cecde",
+      "expectedOptionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+      "expectedAnswerHash": "a1c69ab8192836489304dbe2e21027d59850019ee150fdefba58d5b9bb3a14a3",
+      "classificationTag": "Event-based",
+      "eventDate": "2025-05-04",
+      "eventSources": [
+        {
+          "url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2126802&lang=2&reg=48",
+          "locator": "4 May 2025 Ministry of Agriculture & Farmers Welfare release, Background, final paragraphs on the two varieties",
+          "finding": "ICAR-IIRR in Hyderabad developed Kamala from Samba Mahsuri and reported earlier maturity. ICAR-IARI in New Delhi developed Pusa DST Rice 1."
+        },
+        {
+          "url": "https://www.pib.gov.in/MediaInvitationShare.aspx?InvitationID=157676&lang=2&reg=48",
+          "locator": "Media invitation 157676, event and date",
+          "finding": "The announcement event was scheduled for 4 May 2025."
+        },
+        {
+          "url": "https://www.icar.gov.in/sites/default/files/2026-11/ICAR%20Annual%20Report%202025-26%20English.pdf#page=120",
+          "locator": "ICAR Annual Report 2025–26, Basic and Strategic Research, printed page 110, Research achievements",
+          "finding": "The two varieties were released on 4 May 2025 and Kamala is an early-maturity derivative of Samba Mahsuri."
+        }
+      ],
+      "competingRationale": "Genome technologies and crop genomics cover scientific principles or how an application works. The question supplies the method and asks who made the named varieties and whether one matures sooner.",
+      "legacyLeafIds": {
+        "cds-gk": "subtopic:current-affairs:science-technology-health:biotechnology-and-public-health:biotechnology-advances",
+        "cse-gs": "subtopic:current-affairs:science-technology-health:biotechnology-and-public-health:biotechnology-advances",
+        "nda-gs": "subtopic:current-affairs:science-technology-health:biotechnology-and-public-health:biotechnology-advances"
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root",
+          "method": "Fresh semantic read of the two complete Series A statements and their answer combinations against dated release evidence.",
+          "rationale": "The question turns on named varieties, their developing institutes and the reported maturity trait from a specific release. It fits biotechnology current affairs in the three general studies views.",
+          "confidence": "high",
+          "primaryLeafIds": {
+            "cds-gk": "pdf-gs:current-events/topics/12/subtopic:current-affairs:science-technology-health:biotechnology-and-public-health:biotechnology-advances",
+            "cse-gs": "pdf-gs:current-events/topics/12/subtopic:current-affairs:science-technology-health:biotechnology-and-public-health:biotechnology-advances",
+            "nda-gs": "pdf-gs:current-events/topics/12/subtopic:current-affairs:science-technology-health:biotechnology-and-public-health:biotechnology-advances",
+            "nda-science": null
+          }
+        },
+        {
+          "reviewerId": "/root/pilot_candidates",
+          "method": "Read the complete English scan at PDF page 43 and checked each statement and all A–D combinations against the 4 May 2025 PIB release and official final key.",
+          "rationale": "The two statements can be judged using the developers and early maturity reported on 4 May. The underlying genome-editing technique cannot determine either statement, so NDA includes the question in GS and excludes it from its school Science view.",
+          "confidence": "high",
+          "primaryLeafIds": {
+            "cds-gk": "pdf-gs:current-events/topics/12/subtopic:current-affairs:science-technology-health:biotechnology-and-public-health:biotechnology-advances",
+            "cse-gs": "pdf-gs:current-events/topics/12/subtopic:current-affairs:science-technology-health:biotechnology-and-public-health:biotechnology-advances",
+            "nda-gs": "pdf-gs:current-events/topics/12/subtopic:current-affairs:science-technology-health:biotechnology-and-public-health:biotechnology-advances",
+            "nda-science": null
+          }
+        }
+      ]
+    }
+  ]
+}

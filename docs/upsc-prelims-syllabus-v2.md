@@ -36,7 +36,7 @@ Empty concepts remain visible with disabled test actions. Existing unreviewed le
 - **1. European Companies:** Portuguese; Dutch and Danish; English and French; Factories and trading networks; Carnatic conflicts.
 - **2. British Expansion:** Bengal conquest; Anglo-Mysore wars; Anglo-Maratha wars; Anglo-Burmese wars; Subsidiary alliance; Annexation policies; Punjab conquest.
 - **3. Colonial Administration:** Company government; Crown rule and proclamations; Civil services; Census and surveys; Army and police; Judiciary; Education policies; Press policies; Local self-government.
-- **4. Colonial Economy:** Land revenue settlements; Commercialisation of agriculture; Deindustrialisation; Drain of wealth; Economic critics of colonialism; Transport and communications; Famine policies; Modern industries.
+- **4. Colonial Economy:** Land revenue settlements; Commercialisation of agriculture; Deindustrialisation; Drain of wealth; Economic critics of colonialism; Transport and communications; Famine policies; Modern industries; Indigo cultivation and literary sources.
 - **5. Social and Religious Reform:** Brahmo and Prarthana Samaj; Arya Samaj; Aligarh movement; Ramakrishna movement; Theosophical movement; Anti-caste movements; Women and reform.
 - **6. Popular Resistance:** Tribal uprisings; Peasant movements; Civil rebellions; Revolt of 1857; Resistance in princely states.
 - **7. Early Nationalism:** Political associations; Congress foundation; Moderates; Extremists; Partition of Bengal; Swadeshi movement.
@@ -45,6 +45,9 @@ Empty concepts remain visible with disabled test actions. Existing unreviewed le
 - **10. Constitutional Developments:** Acts before 1858; Acts of 1858 to 1909; Act of 1919; Simon Commission and Nehru Report; Act of 1935; Provincial autonomy and ministries; Cripps and Cabinet Mission; Independence Act; Chronology of constitutional politics.
 - **11. Participation in Nationalism:** Workers and trade unions; Peasants; Women; Dalit movements; Socialist and communist currents.
 - **12. Independence and Integration:** Partition; Transfer of power; Princely state integration; Constituent Assembly context; Reorganisation background; Bhoodan and land reform movements.
+- **13. Chronology of Indian social movements:** Comparative chronology.
+- **14. Post-Independence India:** Post-independence chronology.
+- **15. Nationalist and Reform Writings:** Works and attribution.
 ### Art & Culture
 
 - **1. Architecture:** Architectural elements; Stupas and monasteries; Rock-cut architecture; Nagara temples; Dravida temples; Vesara and regional temples; Indo-Islamic architecture; Colonial architecture.
@@ -70,6 +73,7 @@ Empty concepts remain visible with disabled test actions. Existing unreviewed le
 - **9. Condensation, Clouds, Precipitation, Air Masses, Fronts and Cyclones:** Evaporation and Condensation; Forms of Condensation Near the Ground; Clouds; Precipitation; Thunderstorms, Lightning and Tornadoes; Air Masses; Fronts; Temperate Cyclones; Tropical Cyclones; Anticyclones.
 - **10. World Climate Regions and the Köppen Classification:** Classification of Climates; Köppen's Scheme: Letters and Codes; Tropical Humid Climates; Dry Climates; Warm Temperate Climates; Cold Snow Forest Climates; Polar Climates; Highland Climates; Quick Comparison Tables.
 - **11. Oceanography:** Distribution of Oceans and Seas; Ocean Floor Relief; Temperature of Ocean Water; Salinity; Waves; Ocean Currents; Indian Ocean Dipole; Tides; Coral Reefs and Atolls; Marine Deposits and Resources; Marine Zones, Life and Law.
+- **12. Natural Hazard Classification:** Hazards by physical process.
 ### Indian Geography
 
 - **1. Location and Extent:** Latitudes and longitudes; Neighbours and boundaries; Standard time; States and union territories; Regional place mapping; Strategic locations.
@@ -127,18 +131,18 @@ Empty concepts remain visible with disabled test actions. Existing unreviewed le
 ### Governance
 
 - **1. Accountability and Transparency:** RTI; Citizen charters; Social audit; Anti-corruption institutions; Grievance redressal.
-- **2. Public Policy and Administration:** Policy implementation; Civil services; E-governance; Civil society; Welfare administration; Public service delivery.
+- **2. Public Policy and Administration:** Policy implementation; Civil services; E-governance; Civil society; Welfare administration; Public service delivery; National academic and public-service institutions.
 ## Economy
 
 ### Economic Foundations
 
 - **1. Core Concepts:** Scarcity and allocation; Demand and supply; Markets and competition; Factors of production; Sectors of economic activity; Real and financial sectors; Externalities; Public goods; Technological progress.
 - **2. National Income:** GDP and GVA; Nominal and real measures; Income accounting; Growth and development; Business cycles.
-- **3. Inflation:** Price indices; Causes; Distributional effects; Deflation and disinflation; Policy responses.
+- **3. Inflation:** Price indices; Causes; Distributional effects; Deflation and disinflation; Policy responses; Shrinkflation and effective unit prices.
 ### Money & Banking
 
 - **1. Money and Central Banking:** Money functions; Monetary aggregates; RBI functions; Monetary policy; Liquidity instruments; Money demand; Gold mobilisation.
-- **2. Banking System:** Commercial banks; Cooperatives; NBFCs; Prudential norms; NPAs; Deposit insurance; Payments banks; Core banking; Lending rates and benchmarks.
+- **2. Banking System:** Commercial banks; Cooperatives; NBFCs; Prudential norms; NPAs; Deposit insurance; Payments banks; Core banking; Lending rates and benchmarks; Financial cycles and aggregate credit indicators.
 - **3. Financial Markets:** Money market; Capital market; Bonds and yields; Equity; Derivatives; Financial regulators; Digital assets.
 - **4. Financial Inclusion:** Access and objectives; Payments; Digital finance; Credit access; Business correspondents; Insurance; Pensions.
 ### Public Finance
@@ -156,10 +160,10 @@ Empty concepts remain visible with disabled test actions. Existing unreviewed le
 ### Industry, Services & Infrastructure
 
 - **1. Industry and Enterprise:** Industrial policy; Industrial indicators; Industrial history and development; Industrial zones and SEZs; Mining policy and regulation; MSMEs; Public enterprises; Competition; Manufacturing.
-- **2. Services and Infrastructure:** Transport; Energy; Household energy access; Telecommunications; Tourism; Infrastructure finance; Public-private partnerships; Energy efficiency.
+- **2. Services and Infrastructure:** Transport; Energy; Household energy access; Telecommunications; Tourism; Infrastructure finance; Public-private partnerships; Energy efficiency; Global Capability Centres.
 ### Development
 
-- **1. Development Policy:** Planning institutions; Five Year Plans; Economic reforms; Inclusive growth; Sustainable development; Regional development.
+- **1. Development Policy:** Planning institutions; Five Year Plans; Economic reforms; Inclusive growth; Sustainable development; Regional development; Official statistics and national surveys.
 - **2. Labour and Distribution:** Employment measurement; Informal economy; Wages; Poverty measurement; Inequality.
 ### Current Affairs
 
@@ -206,7 +210,7 @@ Empty concepts remain visible with disabled test actions. Existing unreviewed le
 ### Chemistry
 
 - **1. Matter and Reactions:** Atomic and molecular structure; Periodic properties; Chemical bonding; Reaction types; Acids bases and salts; Electrochemistry; Surface chemistry and adsorption; Mixtures and separation.
-- **2. Materials and Applications:** Metals and alloys; Metallurgy and ores; Carbon compounds; Polymers; Fuels; Construction materials; Everyday chemicals; Industrial chemistry.
+- **2. Materials and Applications:** Metals and alloys; Metallurgy and ores; Carbon compounds; Polymers; Fuels; Construction materials; Everyday chemicals; Industrial chemistry; Fertiliser chemistry.
 ### Biology
 
 - **1. Cell and Genetics:** Cell structure; Biomolecules; Cell division; Heredity; Evolution.
@@ -303,6 +307,7 @@ Empty concepts remain visible with disabled test actions. Existing unreviewed le
 - **3. Defence Cooperation:** Procurement agreements; Military partnerships; Defence production; Strategic cooperation.
 - **4. Armed Forces and Institutions:** Commands and formations; Training institutions; Ranks and organisation; Military appointments.
 - **5. Internal and Maritime Security:** Security agencies; Border security; Maritime initiatives; Counter-terrorism developments.
+- **6. Military Literature:** Military books and authors.
 ### Sports, Culture & Recognition
 
 - **1. Sports:** Competitions and venues; Winners and records; Rules and terminology; Sports institutions.

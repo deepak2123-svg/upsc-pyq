@@ -92,7 +92,78 @@ function adjudicatedLateBoundary({ proposal, first, second, adjudication, second
   }));
 }
 
-export function buildCds2025IiGkThematicEvidence({ source, archivedBytes, first, second, adjudications, boundaryResolutions = [], reopened = [], leaves }) {
+function readReopenResolutions(registry, source, questions, reopened, earlierReviewerIds) {
+  const resolutions = new Map();
+  if (!registry) return resolutions;
+  assert.equal(registry.version, 1);
+  assert.equal(registry.paperId, source.paperId);
+  assert.equal(registry.sourcePdfSha256, source.sourceIdentity.questionPaperSha256);
+  assert.match(registry.reviewedAt, /^\d{4}-\d{2}-\d{2}$/);
+  const cases = new Map(reopened.map(row => [row.number, row]));
+  for (const row of registry.rows) {
+    const { number, reviews, legacyLeafIds, classificationTag, eventDate, eventSources } = row;
+    const original = cases.get(number);
+    const question = questions[number - 1];
+    assert.ok(original && !resolutions.has(number), 'Unexpected or repeated reopening resolution: ' + number);
+    assert.deepEqual([row.expectedSourceTextHash, row.expectedOptionsHash, row.expectedAnswerHash, original.sourcePdfPage],
+      [question.sourceTextHash, question.optionsHash, question.answerHash, question.sourcePdfPage], 'Reopened question evidence changed: ' + number);
+    assert.equal(classificationTag, original.classificationTag);
+    if (classificationTag === 'Event-based') {
+      assert.equal(eventDate, original.eventDate);
+      assert.match(eventDate, /^\d{4}-\d{2}-\d{2}$/);
+      assert.ok(eventSources?.length && eventSources.every(evidence => evidence.url.startsWith('https://') && evidence.locator && evidence.finding));
+    } else {
+      assert.equal(classificationTag, 'Static');
+      assert.equal(eventDate, undefined, 'Static question cannot have an event date');
+    }
+    assert.ok(row.competingRationale?.trim(), 'Missing competing rationale: ' + number);
+    assert.equal(reviews.length, 2, 'Reopening requires two fresh reviews');
+    const reviewerIds = reviews.map(review => review.reviewerId.trim().toLowerCase());
+    assert.equal(new Set([...earlierReviewerIds, ...reviewerIds]).size,
+      earlierReviewerIds.length + 2, 'Reopening reviewers must be distinct from each other and the original reviewers');
+    for (const review of reviews) assert.ok(review.method?.trim() && review.rationale?.trim() && review.confidence === 'high');
+    const primaryLeafIds = reviews[0].primaryLeafIds;
+    assert.deepEqual(primaryLeafIds, reviews[1].primaryLeafIds, 'Reopened reviews disagree: ' + number);
+    assert.ok(original.affectedViews.every(viewId => Object.hasOwn(primaryLeafIds, viewId)), 'Incomplete reopened view review');
+    assert.ok(Object.keys(primaryLeafIds).every(viewId => THEMATIC_TARGETS.includes(viewId)));
+    assert.deepEqual(Object.keys(legacyLeafIds).sort(), Object.keys(primaryLeafIds).filter(viewId => primaryLeafIds[viewId] !== null).sort());
+    assert.ok(Object.values(legacyLeafIds).every(leafId => typeof leafId === 'string' && leafId.startsWith('subtopic:')));
+    resolutions.set(number, { ...row, primaryLeafIds, reviewedAt: registry.reviewedAt });
+  }
+  return resolutions;
+}
+
+function applyReopenResolution(viewId, historicalDecision, reopenReason, resolution) {
+  if (!resolution || !Object.hasOwn(resolution.primaryLeafIds, viewId)) {
+    return { viewId, ...historicalDecision, ...(reopenReason ? { reopenReason } : {}) };
+  }
+  const leafId = resolution.primaryLeafIds[viewId];
+  assert.ok(leafId === null || typeof leafId === 'string' && leafId.trim(), 'Invalid reopened placement: ' + viewId);
+  const decision = leafId === null ? 'no-fit' : 'approved';
+  const placements = leafId === null ? [] : [{ leafId, role: 'primary' }];
+  if (!reopenReason) {
+    const { adjudication, reviews } = historicalDecision;
+    for (const existing of adjudication ? [adjudication] : reviews) {
+      assert.deepEqual({ decision: existing.decision, placements: existing.placements }, { decision, placements },
+        'Resolution cannot replace a decision that was not reopened: ' + viewId);
+    }
+    return { viewId, ...historicalDecision };
+  }
+  return {
+    viewId,
+    reviews: resolution.reviews.map(({ reviewerId, method, rationale, confidence }) =>
+      ({ reviewerId, method, rationale, confidence, decision, placements })),
+    legacyPrimaryLeafId: resolution.legacyLeafIds[viewId] ?? null,
+    reopening: {
+      reason: reopenReason,
+      reviewedAt: resolution.reviewedAt,
+      competingRationale: resolution.competingRationale,
+      historicalDecision,
+    },
+  };
+}
+
+export function buildCds2025IiGkThematicEvidence({ source, archivedBytes, first, second, adjudications, boundaryResolutions = [], reopened = [], reopenResolutions, leaves }) {
   const numbers = Array.from({ length: source.sourceIdentity.expectedSlots }, (_, index) => index + 1);
   const { questions: questionsBySource } = buildCds2025IiGkSourceRoster({ archivedBytes, evidence: source });
   const sourcePdfSha256 = source.sourceIdentity.questionPaperSha256;
@@ -123,6 +194,8 @@ export function buildCds2025IiGkThematicEvidence({ source, archivedBytes, first,
       reopenedCases.set(key, reason);
     }
   }
+  const earlierReviewerIds = new Set([first, second, ...adjudications].map(record => record.reviewerId.trim().toLowerCase()));
+  const reviewedReopenings = readReopenResolutions(reopenResolutions, source, questionsBySource, reopened, [...earlierReviewerIds]);
 
   const paperId = source.paperId;
   const { exam, year, bookletSeries, questionPaperUrl } = source.sourceIdentity;
@@ -145,23 +218,31 @@ export function buildCds2025IiGkThematicEvidence({ source, archivedBytes, first,
         evidence: `Series ${bookletSeries} official question PDF, page ${question.sourcePdfPage} (${questionPaperUrl}). Verified final key (${answerKeyUrl}), cell ${question.questionNumber}, option ${question.acceptedAnswers[0]}.`,
       })),
     }],
-    questions: questionsBySource.map(question => ({
-      questionId: question.id,
-      paperId,
-      number: question.questionNumber,
-      expectedSourceTextHash: question.sourceTextHash,
-      expectedOptionsHash: question.optionsHash,
-      expectedAnswerHash: question.answerHash,
-      decisions: THEMATIC_TARGETS.map(viewId => {
-        const reviews = reviewerRows.map(({ reviewerId, rows }) => {
-          const decision = rows.get(question.questionNumber)[viewId];
-          return { ...decision, reviewerId, placements: asPlacements(decision.placements) };
-        });
-        const adjudication = decisions.get(tuple(question.questionNumber, viewId));
-        const reopenReason = reopenedCases.get(tuple(question.questionNumber, viewId));
-        return { viewId, reviews, ...(adjudication ? { adjudication } : {}), ...(reopenReason ? { reopenReason } : {}) };
-      }),
-    })),
+    questions: questionsBySource.map(question => {
+      const resolution = reviewedReopenings.get(question.questionNumber);
+      return {
+        questionId: question.id,
+        paperId,
+        number: question.questionNumber,
+        expectedSourceTextHash: question.sourceTextHash,
+        expectedOptionsHash: question.optionsHash,
+        expectedAnswerHash: question.answerHash,
+        ...(resolution ? {
+          classificationTag: resolution.classificationTag,
+          ...(resolution.eventDate ? { eventDate: resolution.eventDate, eventSources: resolution.eventSources } : {}),
+        } : {}),
+        decisions: THEMATIC_TARGETS.map(viewId => {
+          const reviews = reviewerRows.map(({ reviewerId, rows }) => {
+            const decision = rows.get(question.questionNumber)[viewId];
+            return { ...decision, reviewerId, placements: asPlacements(decision.placements) };
+          });
+          const key = tuple(question.questionNumber, viewId);
+          const adjudication = decisions.get(key);
+          const historicalDecision = { reviews, ...(adjudication ? { adjudication } : {}) };
+          return applyReopenResolution(viewId, historicalDecision, reopenedCases.get(key), resolution);
+        }),
+      };
+    }),
   };
   return { evidence, report: verifyThematicEvidence(evidence, { requirePaperScope: true }) };
 }
@@ -190,6 +271,7 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
       source, archivedBytes, first: staged('thematic-review-a'), second: staged('thematic-review-b'),
       adjudications: ['01', '02', '03'].map(suffix => staged('adjudication-' + suffix)),
       reopened: staged('reopened-placements').rows,
+      reopenResolutions: staged('reopened-resolutions'),
       boundaryResolutions: [
         ...(hasLeaf(q73.proposedLeaf.leafIds.pdf) ? shrinkflationBoundary(staged('taxonomy-boundaries-02'), q73) : []),
         ...(hasLeaf(q16.proposedLeaf.leafIds.pdf) ? institutesBoundary(JSON.parse(q16First), q16, q16First) : []),

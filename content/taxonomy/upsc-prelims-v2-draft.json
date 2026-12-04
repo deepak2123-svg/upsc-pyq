@@ -2599,7 +2599,8 @@
         "Economic critics of colonialism",
         "Transport and communications",
         "Famine policies",
-        "Modern industries"
+        "Modern industries",
+        "Indigo cultivation and literary sources"
       ],
       "boundary": "Questions testing Colonial Economy in Modern India & National Movement; incidental mentions do not justify placement. Review neighbouring chapters before approving overlaps.",
       "reviewStatus": "editorial-draft"
@@ -2740,6 +2741,32 @@
       "editorialExampleStatus": "source-question-reviewed",
       "representativeQuestions": [
         "NDA II 2024 GAT Series A Q100: founder of the Bombay cotton mill"
+      ]
+    },
+    {
+      "id": "syllabus:history/modern-india-national-movement/colonial-economy/indigo-cultivation-and-literary-sources",
+      "parentId": "syllabus:history/modern-india-national-movement/colonial-economy",
+      "kind": "subpart",
+      "label": "Indigo cultivation and literary sources",
+      "order": 9,
+      "includes": [
+        "Recognizing the author, translator, publication or historical subject of texts directly documenting or criticizing the colonial indigo system.",
+        "Identifying material named in a question as evidence for planter–cultivator relations or the grievances of indigo growers."
+      ],
+      "excludes": [
+        "Explaining agricultural commercialisation, market shifts or competing dyes without a source-attribution component.",
+        "Grouping an uprising by its leaders, place, causes, mobilization or outcomes when no historical source is tested.",
+        "A general nationalist or reform publication whose historical importance lies outside the indigo system."
+      ],
+      "placementRule": "Identifying the translation of Neel Darpan tests a historical source specifically associated with colonial indigo cultivation and planter exploitation.",
+      "editorialExampleStatus": "source-question-reviewed",
+      "representativeQuestions": [
+        "cds-2025-ii-gk-063: Identifies the translator of the period play that depicts planter exploitation.",
+        "nda-2016-ii-118: Identifies the original author of the same play, a different attribution fact of the same specific literary source."
+      ],
+      "nearMissQuestions": [
+        "cse-2020-gs-i-33: Asks why indigo cultivation declined, a market or production fact.",
+        "capf-2017-i-24: Asks about the direct character and support of an uprising rather than attribution of a source documenting indigo exploitation."
       ]
     },
     {
@@ -3724,7 +3751,12 @@
       "parentId": "syllabus:history/modern-india-national-movement",
       "kind": "chapter",
       "label": "Chronology of Indian social movements",
-      "order": 13
+      "order": 13,
+      "includes": [
+        "Comparative chronology"
+      ],
+      "boundary": "Questions testing Chronology of Indian social movements in Modern India & National Movement; incidental mentions do not justify placement. Review neighbouring chapters before approving overlaps.",
+      "reviewStatus": "editorial-draft"
     },
     {
       "id": "syllabus:history/modern-india-national-movement/chronology-of-indian-social-movements/comparative-chronology",
@@ -3743,6 +3775,85 @@
       ],
       "placementRule": "The answer must require comparing milestones from more than one movement family.",
       "editorialExampleStatus": "reviewed-for-cds-2025-ii-gk-pilot"
+    },
+    {
+      "id": "syllabus:history/modern-india-national-movement/post-independence-india",
+      "parentId": "syllabus:history/modern-india-national-movement",
+      "kind": "chapter",
+      "label": "Post-Independence India",
+      "order": 14,
+      "includes": [
+        "Post-independence chronology"
+      ],
+      "boundary": "Questions testing Post-Independence India in Modern India & National Movement; incidental mentions do not justify placement. Review neighbouring chapters before approving overlaps.",
+      "reviewStatus": "editorial-draft"
+    },
+    {
+      "id": "syllabus:history/modern-india-national-movement/post-independence-india/post-independence-chronology",
+      "parentId": "syllabus:history/modern-india-national-movement/post-independence-india",
+      "kind": "subpart",
+      "label": "Post-independence chronology",
+      "order": 1,
+      "includes": [
+        "Ordering two or more confirmed landmarks in independent India across diplomacy, internal consolidation, strategic milestones, political changes and economic institutions.",
+        "Matching relative chronology when it is the common solving concept across the listed events."
+      ],
+      "excludes": [
+        "Single-event location, responsibility or policy effects, which belong to the established issue-specific leaf.",
+        "A chronology fully explained by a single established policy or event family.",
+        "A contemporary news question that depends on developments as of a specified recent date."
+      ],
+      "placementRule": "Q1 orders landmark events across several periods of post-1947 Indian international and strategic history. Their dates are fixed historical facts.",
+      "editorialExampleStatus": "source-question-reviewed",
+      "representativeQuestions": [
+        "cds-2025-ii-gk-001: Orders historical diplomacy and strategic events after 1947.",
+        "cse-2018-gs-i-91: Orders landmark political, banking, aviation and territorial events in post-independence India."
+      ],
+      "nearMissQuestions": [
+        "nda-2019-ii-123: Identifies one office-holder in the first Cabinet, without a comparative sequence.",
+        "cds-2025-ii-gk-010: The dates are milestones of social movements across multiple periods, so the comparative social-movement chronology leaf owns it."
+      ]
+    },
+    {
+      "id": "syllabus:history/modern-india-national-movement/nationalist-and-reform-writings",
+      "parentId": "syllabus:history/modern-india-national-movement",
+      "kind": "chapter",
+      "label": "Nationalist and Reform Writings",
+      "order": 15,
+      "includes": [
+        "Works and attribution"
+      ],
+      "boundary": "Questions testing Nationalist and Reform Writings in Modern India & National Movement; incidental mentions do not justify placement. Review neighbouring chapters before approving overlaps.",
+      "reviewStatus": "editorial-draft"
+    },
+    {
+      "id": "syllabus:history/modern-india-national-movement/nationalist-and-reform-writings/works-and-attribution",
+      "parentId": "syllabus:history/modern-india-national-movement/nationalist-and-reform-writings",
+      "kind": "subpart",
+      "label": "Works and attribution",
+      "order": 1,
+      "includes": [
+        "Authorship, editorship, founding and attribution of newspapers, poems, pamphlets and books associated with late-colonial Indian reform and anti-colonial mobilisation.",
+        "Identifying a historical work from its defining nationalist or reform symbolism or arguments."
+      ],
+      "excludes": [
+        "Press legislation and colonial censorship when law or regulation is the tested concept.",
+        "Organizers, dates or actions of a movement when the text is an incidental reference.",
+        "General literary attribution without a needed historical connection, including the separately routed NDA Books and Authors question.",
+        "Texts used to interrogate one named economic grievance, where a source-specific economic history leaf is available."
+      ],
+      "placementRule": "The common solving knowledge is identifying Indian nationalist or reform writings by their creators, contents or historical meanings.",
+      "editorialExampleStatus": "source-question-reviewed",
+      "representativeQuestions": [
+        "cds-2025-ii-gk-052: Matches four reform or nationalist-era publications to their authors, editors or founders.",
+        "cds-2025-ii-gk-059: Attributes the patriotic poem about Jhansi in its historical-literature scope for CDS and CSE.",
+        "cds-2025-ii-gk-065: Identifies Anandamath from its nationalist literary symbolism.",
+        "cse-2020-gs-i-28: Attributes an anti-caste periodical identified in the question by its audience. Existing placement requires independent boundary review before any move."
+      ],
+      "nearMissQuestions": [
+        "cse-2021-gs-i-44: Attributes a translation of ancient devotional lyrics. The author’s role as a nationalist is incidental to the work’s subject.",
+        "cds-2025-ii-gk-063: The play is a specific historical testimony of colonial indigo exploitation and belongs in that narrower boundary."
+      ]
     },
     {
       "id": "syllabus:history/art-culture",
@@ -6549,6 +6660,44 @@
       "placementRule": "Require complete-stem and option review plus a written concept-specific rationale; additional placements require independent material relevance.",
       "editorialExampleStatus": "pending-real-question-pilot",
       "legacyTaxonomyId": "physical-geography/oceanography/marine-zones-life-and-law"
+    },
+    {
+      "id": "syllabus:geography/physical-geography/natural-hazard-classification",
+      "parentId": "syllabus:geography/physical-geography",
+      "kind": "chapter",
+      "label": "Natural Hazard Classification",
+      "order": 12,
+      "includes": [
+        "Hazards by physical process"
+      ],
+      "boundary": "Questions testing Natural Hazard Classification in Physical Geography; incidental mentions do not justify placement. Review neighbouring chapters before approving overlaps.",
+      "reviewStatus": "existing-registry-preserved"
+    },
+    {
+      "id": "syllabus:geography/physical-geography/natural-hazard-classification/hazards-by-physical-process",
+      "parentId": "syllabus:geography/physical-geography/natural-hazard-classification",
+      "kind": "subpart",
+      "label": "Hazards by physical process",
+      "order": 1,
+      "includes": [
+        "Recognizing a requested category among natural hazards by the physical process that constitutes each event.",
+        "Distinguishing atmospheric conditions and precipitation from an observed slope or other terrestrial process, including events weather can trigger."
+      ],
+      "excludes": [
+        "Single-event formation, effects, risk, response and preparedness when the item is fully covered by a specific hazard leaf.",
+        "Questions where one trigger merely illustrates one hazard’s causal chain.",
+        "Date- and place-specific disaster news and questions on disaster-management agencies."
+      ],
+      "placementRule": "The question distinguishes hazard classes by the mechanism of the phenomenon, including primarily atmospheric events and a slope mass movement.",
+      "editorialExampleStatus": "source-question-reviewed",
+      "representativeQuestions": [
+        "cds-2025-ii-gk-104: Compares atmospheric hazard examples with a gravitational movement of snow on a slope.",
+        "undefined: A process-classification comparison of hail falling from cloud and snow moving downslope fits this leaf. The two UNDRR profiles document the physical distinction."
+      ],
+      "nearMissQuestions": [
+        "nda-2022-i-120: Recognizes one slope process from its physical description. It is fully covered by Mass movements.",
+        "nda-2022-i-107: Identifies Cloudburst characteristics and its downstream effects. Precipitation is the specific concept."
+      ]
     },
     {
       "id": "syllabus:geography/indian-geography",
@@ -10856,7 +11005,8 @@
         "E-governance",
         "Civil society",
         "Welfare administration",
-        "Public service delivery"
+        "Public service delivery",
+        "National academic and public-service institutions"
       ],
       "boundary": "Questions testing Public Policy and Administration in Governance; incidental mentions do not justify placement. Review neighbouring chapters before approving overlaps.",
       "reviewStatus": "editorial-draft"
@@ -11265,7 +11415,8 @@
         "Causes",
         "Distributional effects",
         "Deflation and disinflation",
-        "Policy responses"
+        "Policy responses",
+        "Shrinkflation and effective unit prices"
       ],
       "boundary": "Questions testing Inflation in Economic Foundations; incidental mentions do not justify placement. Review neighbouring chapters before approving overlaps.",
       "reviewStatus": "editorial-draft"
@@ -11532,7 +11683,8 @@
         "Deposit insurance",
         "Payments banks",
         "Core banking",
-        "Lending rates and benchmarks"
+        "Lending rates and benchmarks",
+        "Financial cycles and aggregate credit indicators"
       ],
       "boundary": "Questions testing Banking System in Money & Banking; incidental mentions do not justify placement. Review neighbouring chapters before approving overlaps.",
       "reviewStatus": "editorial-draft"
@@ -12958,7 +13110,8 @@
         "Tourism",
         "Infrastructure finance",
         "Public-private partnerships",
-        "Energy efficiency"
+        "Energy efficiency",
+        "Global Capability Centres"
       ],
       "boundary": "Questions testing Services and Infrastructure in Industry, Services & Infrastructure; incidental mentions do not justify placement. Review neighbouring chapters before approving overlaps.",
       "reviewStatus": "editorial-draft"
@@ -13098,6 +13251,31 @@
       ]
     },
     {
+      "id": "syllabus:economy/industry-services-infrastructure/services-and-infrastructure/global-capability-centres",
+      "parentId": "syllabus:economy/industry-services-infrastructure/services-and-infrastructure",
+      "kind": "subpart",
+      "label": "Global Capability Centres",
+      "order": 9,
+      "includes": [
+        "Recognizing Global Capability Centres as enterprises delivering functions for parent firms’ global operations, and comparing their role or distinctive operating model.",
+        "India’s development of GCCs, including their historical establishment and growth when GCCs themselves are the tested entities."
+      ],
+      "excludes": [
+        "Industrial policy, corporate regulation, ordinary service exports or general outsourcing when GCCs are incidental.",
+        "Specific IT, analytics or engineering techniques when the work arrangement is background.",
+        "Any unrelated portal, scheme or medical platform mentioned in the same question."
+      ],
+      "placementRule": "The currently approved PDF primary tests the roles of Global Capability Centres in Indian and multinational enterprise development. The old development leaf housed a founding-company question but had no specific GCC boundary.",
+      "editorialExampleStatus": "source-question-reviewed",
+      "representativeQuestions": [
+        "cds-2025-ii-gk-119: The first independent pair tests the economic function or role of GCCs.",
+        "cds-2025-i-gk-064: Tests early establishment of GCCs in India, a direct historical development question for the same enterprise form."
+      ],
+      "nearMissQuestions": [
+        "cse-2017-gs-i-34: Tests policy commitments and the responsible department for intellectual property rights, under the established Industrial policy leaf."
+      ]
+    },
+    {
       "id": "syllabus:economy/development",
       "parentId": "syllabus:economy",
       "kind": "section",
@@ -13116,7 +13294,8 @@
         "Economic reforms",
         "Inclusive growth",
         "Sustainable development",
-        "Regional development"
+        "Regional development",
+        "Official statistics and national surveys"
       ],
       "boundary": "Questions testing Development Policy in Development; incidental mentions do not justify placement. Review neighbouring chapters before approving overlaps.",
       "reviewStatus": "editorial-draft"
@@ -16240,7 +16419,8 @@
         "Fuels",
         "Construction materials",
         "Everyday chemicals",
-        "Industrial chemistry"
+        "Industrial chemistry",
+        "Fertiliser chemistry"
       ],
       "boundary": "Questions testing Materials and Applications in Chemistry; incidental mentions do not justify placement. Review neighbouring chapters before approving overlaps.",
       "reviewStatus": "editorial-draft"
@@ -16372,6 +16552,33 @@
       ],
       "placementRule": "Require complete-stem and option review plus a written concept-specific rationale; additional placements require independent material relevance.",
       "editorialExampleStatus": "pending-real-question-pilot"
+    },
+    {
+      "id": "syllabus:science-technology/chemistry/materials-and-applications/fertiliser-chemistry",
+      "parentId": "syllabus:science-technology/chemistry/materials-and-applications",
+      "kind": "subpart",
+      "label": "Fertiliser chemistry",
+      "order": 9,
+      "includes": [
+        "Chemical identity of fertilisers and the plant nutrients each supplies",
+        "Formulation properties that affect nutrient release or solubility"
+      ],
+      "excludes": [
+        "Manufacturing processes and feedstocks as the sole tested concept",
+        "Fertiliser pricing, subsidies and input management",
+        "Plant uptake, biological nitrogen fixation and pollution from overuse",
+        "Generic formula or percentage calculations that use a fertiliser as an example"
+      ],
+      "placementRule": "Use when distinguishing agricultural fertilisers by type, composition or formulation behaviour is necessary to answer the question. Review standalone industrial synthesis under Industrial chemistry and nutrient uptake under Plant nutrition.",
+      "editorialExampleStatus": "source-question-reviewed",
+      "representativeQuestions": [
+        "CDS II 2025 GK Series A Q36: identify chemical forms supplying nitrogen as fertiliser",
+        "NDA II 2024 GAT Q117: identify the fertiliser supplying nitrogen"
+      ],
+      "nearMissQuestions": [
+        "NDA I 2026 GAT Q82: identifies a reactant in the manufacture of a named phosphate fertiliser"
+      ],
+      "classificationTag": "Static"
     },
     {
       "id": "syllabus:science-technology/biology",
@@ -21125,31 +21332,6 @@
       "order": 6
     },
     {
-      "id": "syllabus:current-affairs/defence-security/military-literature",
-      "parentId": "syllabus:current-affairs/defence-security",
-      "kind": "chapter",
-      "label": "Military Literature",
-      "order": 6
-    },
-    {
-      "id": "syllabus:current-affairs/defence-security/military-literature/military-books-and-authors",
-      "parentId": "syllabus:current-affairs/defence-security/military-literature",
-      "kind": "subpart",
-      "label": "Military books and authors",
-      "order": 1,
-      "includes": [
-        "Identifying military strategy, doctrine or campaign histories and their authors",
-        "Distinguishing military works through title, author, subject or historical context"
-      ],
-      "excludes": [
-        "Organisational anniversary books when the question identifies the institution",
-        "Military operations, equipment or honours when the text is incidental",
-        "General literature and questions about a dated publication announcement"
-      ],
-      "placementRule": "Use in CDS General Knowledge when identification of a military text or its authorship is the tested concept.",
-      "editorialExampleStatus": "reviewed-for-cds-2025-ii-gk-pilot"
-    },
-    {
       "id": "syllabus:current-affairs/defence-security/exercises-and-operations",
       "parentId": "syllabus:current-affairs/defence-security",
       "kind": "chapter",
@@ -21560,6 +21742,36 @@
       ],
       "placementRule": "Require complete-stem and option review plus a written concept-specific rationale; additional placements require independent material relevance.",
       "editorialExampleStatus": "pending-real-question-pilot"
+    },
+    {
+      "id": "syllabus:current-affairs/defence-security/military-literature",
+      "parentId": "syllabus:current-affairs/defence-security",
+      "kind": "chapter",
+      "label": "Military Literature",
+      "order": 6,
+      "includes": [
+        "Military books and authors"
+      ],
+      "boundary": "Questions testing Military Literature in Defence & Security; incidental mentions do not justify placement. Review neighbouring chapters before approving overlaps.",
+      "reviewStatus": "editorial-draft"
+    },
+    {
+      "id": "syllabus:current-affairs/defence-security/military-literature/military-books-and-authors",
+      "parentId": "syllabus:current-affairs/defence-security/military-literature",
+      "kind": "subpart",
+      "label": "Military books and authors",
+      "order": 1,
+      "includes": [
+        "Identifying military strategy, doctrine or campaign histories and their authors",
+        "Distinguishing military works through title, author, subject or historical context"
+      ],
+      "excludes": [
+        "Organisational anniversary books when the question identifies the institution",
+        "Military operations, equipment or honours when the text is incidental",
+        "General literature and questions about a dated publication announcement"
+      ],
+      "placementRule": "Use in CDS General Knowledge when identification of a military text or its authorship is the tested concept.",
+      "editorialExampleStatus": "reviewed-for-cds-2025-ii-gk-pilot"
     },
     {
       "id": "syllabus:current-affairs/sports-culture-recognition",

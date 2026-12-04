@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { outline } from './prelims-syllabus-outline.mjs';
 import {sourceTopicSpecs} from './prelims-reviewed-source-topic-specs.mjs';
+import { legacyPilotAmendments } from './prelims-cds-2025-ii-gk-legacy-specs.mjs';
 
 const slug = value => value.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const legacy = JSON.parse(fs.readFileSync('content/taxonomy/upsc-geography-v1.2.json', 'utf8'));
@@ -20,14 +21,19 @@ for (const [subjectIndex, [subject, sections]] of Object.entries(outline).entrie
   for (const [sectionIndex, [section, source]] of entries.entries()) {
     const sectionId = `${subjectId}/${slug(section)}`;
     add(sectionId, subjectId, 'section', section, sectionIndex + 1);
-    const chapters = typeof source === 'string' ? source.trim().split('\n').map(line => {
+    const baselineChapters = typeof source === 'string' ? source.trim().split('\n').map(line => {
       const [name, leaves] = line.split('|');
       assert.ok(name && leaves, `Invalid chapter: ${line}`);
       return { name, subtopics: leaves.split(';').map(name => ({ name })) };
     }) : source;
+    const newChapters = legacyPilotAmendments.filter(({ newChapter }) => newChapter?.registryParentId === sectionId)
+      .map(({ newChapter }) => ({ name: newChapter.label, order: newChapter.order, subtopics: [] }));
+    const chapters = [...baselineChapters, ...newChapters];
     for (const [chapterIndex, chapter] of chapters.entries()) {
       const chapterId = `${sectionId}/${slug(chapter.name)}`;
-      const subparts = chapter.subtopics.map(part => typeof part === 'string' ? { name: part } : part);
+      const newLeaves = legacyPilotAmendments.filter(({ leaf }) => leaf.registryParentId === chapterId)
+        .map(({ leaf, spec }) => ({ name: leaf.label, order: leaf.order, addedInPrelims: true, spec }));
+      const subparts = [...chapter.subtopics.map(part => typeof part === 'string' ? { name: part } : part), ...newLeaves];
       if (chapterId === 'syllabus:geography/physical-geography/geomorphic-processes-and-landforms') {
         subparts.push({ name: 'Arid Basin Landforms', addedInPrelims: true });
       }
@@ -38,14 +44,13 @@ for (const [subjectIndex, [subject, sections]] of Object.entries(outline).entrie
       });
       for (const [partIndex, part] of subparts.entries()) {
         const legacyId = section === 'Physical Geography' && !part.addedInPrelims ? `${slug(section)}/${slug(chapter.name)}/${slug(part.name)}` : undefined;
+        const sourceSpec = sourceTopicSpecs[`${subject}/${section}/${chapter.name}/${part.name}`];
         add(`${chapterId}/${slug(part.name)}`, chapterId, 'subpart', part.name, part.order ?? partIndex + 1, {
           includes: [part.name],
           excludes: ['Incidental references without testing this concept', 'Unrelated neighbouring concepts'],
           placementRule: 'Require complete-stem and option review plus a written concept-specific rationale; additional placements require independent material relevance.',
           editorialExampleStatus: 'pending-real-question-pilot',
-          ...(sourceTopicSpecs[`${subject}/${section}/${chapter.name}/${part.name}`] ? {
-            ...sourceTopicSpecs[`${subject}/${section}/${chapter.name}/${part.name}`],editorialExampleStatus:'source-question-reviewed',
-          } : {}),
+          ...(sourceSpec ? {editorialExampleStatus:'source-question-reviewed', ...sourceSpec} : {}),
           ...(subject === 'Polity & Governance' && chapter.name === 'Judiciary' && part.name === 'Legal aid' ? {
             includes: ['Free and competent legal services', 'NALSA and State Legal Services Authorities', 'Legal-services programmes and implementation responsibilities'],
             excludes: ['Composition and jurisdiction of ordinary courts unless independently tested', 'General welfare schemes without a legal-services task', 'Constitutional directives tested only as abstract principles'],
@@ -53,10 +58,19 @@ for (const [subjectIndex, [subject, sections]] of Object.entries(outline).entrie
             representativeQuestions: ['CSE 2013 GS-I Series A Q71: NALSA objectives and guidelines for State Legal Services Authorities'],
             editorialExampleStatus: 'source-question-reviewed',
           } : {}),
+          ...(part.spec ?? {}),
           ...(legacyId ? { legacyTaxonomyId: legacyId } : {}),
         });
       }
     }
+  }
+}
+for (const { newChapter, leaf } of legacyPilotAmendments) {
+  for (const node of [newChapter, leaf].filter(Boolean)) {
+    assert.equal(nodes.find(candidate => candidate.id === node.registryId)?.parentId, node.registryParentId,
+      `Legacy pilot taxonomy parent changed: ${node.registryId}`);
+    assert.equal(nodes.filter(candidate => candidate.parentId === node.registryParentId && candidate.order === node.order).length,
+      1, `Legacy pilot taxonomy order is occupied: ${node.registryId}`);
   }
 }
 // Inherit concept boundaries and reviewed examples from the shared source.
