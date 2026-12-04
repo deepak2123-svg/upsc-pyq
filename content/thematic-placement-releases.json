@@ -1,4 +1,138 @@
 {
   "version": 1,
-  "releases": []
+  "releases": [
+    {
+      "revision": "reviewed-library-corrections-v1",
+      "placements": [
+        {
+          "questionId": "capf-2022-i-43",
+          "target": "CSE",
+          "viewId": "cse-csat",
+          "expectedSourceTextHash": "fe9c052b81065020d1c21131f0b55673b7dd8a8ae7ff0645f46923c4a2c6f622",
+          "expectedOptionsHash": "f479d11ceeb79373bee9a58b77d23a88b419f143ca2309dde92cbd6aad4b4c4b",
+          "primaryLeafId": "subtopic:csat:basic-numeracy:applied-arithmetic:probability",
+          "additionalLeafIds": [],
+          "previousLeafIds": [],
+          "legacy": {
+            "primaryLeafId": "subtopic:csat:basic-numeracy:applied-arithmetic:probability",
+            "additionalLeafIds": [],
+            "previousLeafIds": []
+          }
+        },
+        {
+          "questionId": "capf-2022-i-43",
+          "target": "NDA",
+          "viewId": "nda-maths",
+          "expectedSourceTextHash": "fe9c052b81065020d1c21131f0b55673b7dd8a8ae7ff0645f46923c4a2c6f622",
+          "expectedOptionsHash": "f479d11ceeb79373bee9a58b77d23a88b419f143ca2309dde92cbd6aad4b4c4b",
+          "primaryLeafId": "subtopic:nda-mathematics:nda-mathematics:probability-and-probability-distribution:sample-spaces-and-events",
+          "additionalLeafIds": [],
+          "previousLeafIds": [],
+          "legacy": {
+            "primaryLeafId": "subtopic:nda-mathematics:nda-mathematics:probability-and-probability-distribution:sample-spaces-and-events",
+            "additionalLeafIds": [],
+            "previousLeafIds": []
+          }
+        },
+        {
+          "questionId": "cse-2025-csat-1",
+          "target": "CDS",
+          "viewId": "cds-english",
+          "expectedSourceTextHash": "da595f2351fa572b37421e0196c7342816b5222887fff6d50a6d9e3755551b49",
+          "expectedOptionsHash": "0377de90ea79e9a8b472051610177fbf2a8c5a543f86eb2bbc7b19b1f4dc9f36",
+          "primaryLeafId": "subtopic:english:comprehension:reading-passages:main-idea-and-purpose",
+          "additionalLeafIds": [],
+          "previousLeafIds": [],
+          "legacy": {
+            "primaryLeafId": "subtopic:english:comprehension:reading-passages:main-idea-and-purpose",
+            "additionalLeafIds": [],
+            "previousLeafIds": []
+          }
+        },
+        {
+          "questionId": "cse-2025-csat-1",
+          "target": "CSE",
+          "viewId": "cse-csat",
+          "expectedSourceTextHash": "da595f2351fa572b37421e0196c7342816b5222887fff6d50a6d9e3755551b49",
+          "expectedOptionsHash": "0377de90ea79e9a8b472051610177fbf2a8c5a543f86eb2bbc7b19b1f4dc9f36",
+          "primaryLeafId": "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea",
+          "additionalLeafIds": [],
+          "previousLeafIds": [
+            "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea"
+          ],
+          "legacy": {
+            "primaryLeafId": "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea",
+            "additionalLeafIds": [],
+            "previousLeafIds": [
+              "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea"
+            ]
+          }
+        },
+        {
+          "questionId": "cse-2025-csat-1",
+          "target": "NDA",
+          "viewId": "nda-english",
+          "expectedSourceTextHash": "da595f2351fa572b37421e0196c7342816b5222887fff6d50a6d9e3755551b49",
+          "expectedOptionsHash": "0377de90ea79e9a8b472051610177fbf2a8c5a543f86eb2bbc7b19b1f4dc9f36",
+          "primaryLeafId": "subtopic:english:comprehension:reading-passages:main-idea-and-purpose",
+          "additionalLeafIds": [],
+          "previousLeafIds": [],
+          "legacy": {
+            "primaryLeafId": "subtopic:english:comprehension:reading-passages:main-idea-and-purpose",
+            "additionalLeafIds": [],
+            "previousLeafIds": []
+          }
+        },
+        {
+          "questionId": "cse-2025-csat-3",
+          "target": "CDS",
+          "viewId": "cds-english",
+          "expectedSourceTextHash": "f47306e42f9ce59d299b863e2d9fdae55b2a8506911e5480c7a6e6710519c88b",
+          "expectedOptionsHash": "c0083686fb3e1cae484acecfa7be1f9d74cfe72768cbd46bb64f309a21fea0a5",
+          "primaryLeafId": "subtopic:english:comprehension:reading-passages:main-idea-and-purpose",
+          "additionalLeafIds": [],
+          "previousLeafIds": [],
+          "legacy": {
+            "primaryLeafId": "subtopic:english:comprehension:reading-passages:main-idea-and-purpose",
+            "additionalLeafIds": [],
+            "previousLeafIds": []
+          }
+        },
+        {
+          "questionId": "cse-2025-csat-3",
+          "target": "CSE",
+          "viewId": "cse-csat",
+          "expectedSourceTextHash": "f47306e42f9ce59d299b863e2d9fdae55b2a8506911e5480c7a6e6710519c88b",
+          "expectedOptionsHash": "c0083686fb3e1cae484acecfa7be1f9d74cfe72768cbd46bb64f309a21fea0a5",
+          "primaryLeafId": "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea",
+          "additionalLeafIds": [],
+          "previousLeafIds": [
+            "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea"
+          ],
+          "legacy": {
+            "primaryLeafId": "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea",
+            "additionalLeafIds": [],
+            "previousLeafIds": [
+              "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea"
+            ]
+          }
+        },
+        {
+          "questionId": "cse-2025-csat-3",
+          "target": "NDA",
+          "viewId": "nda-english",
+          "expectedSourceTextHash": "f47306e42f9ce59d299b863e2d9fdae55b2a8506911e5480c7a6e6710519c88b",
+          "expectedOptionsHash": "c0083686fb3e1cae484acecfa7be1f9d74cfe72768cbd46bb64f309a21fea0a5",
+          "primaryLeafId": "subtopic:english:comprehension:reading-passages:main-idea-and-purpose",
+          "additionalLeafIds": [],
+          "previousLeafIds": [],
+          "legacy": {
+            "primaryLeafId": "subtopic:english:comprehension:reading-passages:main-idea-and-purpose",
+            "additionalLeafIds": [],
+            "previousLeafIds": []
+          }
+        }
+      ]
+    }
+  ]
 }

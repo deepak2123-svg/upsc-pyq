@@ -123,6 +123,25 @@ test('blocks publication if independently enumerated scope or semantic evidence 
   assert.throws(() => buildThematicPlacementRelease(input), /Expected two semantic reviews/);
 });
 
+test('an exact placement correction keeps the complete roster and excludes unreviewed destinations', () => {
+  const input = fixture();
+  const correctionScope = new Map([[questionId, new Set(['nda-maths'])]]);
+  for (const evidence of [input.officialEvidence, input.legacyEvidence]) {
+    const paper = evidence.papers[0];
+    const unrelatedId = 'capf-example-003';
+    paper.expectedQuestionNumbers.push(3);
+    paper.questionSlots.push({ number: 3, questionId: unrelatedId, disposition: 'official-final', evidence: 'Recorded in the published key.' });
+    evidence.existingQuestionIds.push(unrelatedId);
+    evidence.questions[0].decisions = evidence.questions[0].decisions.filter(row => row.viewId === 'nda-maths');
+  }
+  assert.throws(() => buildThematicPlacementRelease(input), /Missing canonical question review/);
+  assert.throws(() => buildThematicPlacementRelease(input, { correctionScope }), /Invalid PDF syllabus baseline membership/);
+  input.officialBaseline.runtime = input.officialBaseline.runtime.filter(row => row.viewId === 'nda-maths');
+  assert.deepEqual(buildThematicPlacementRelease(input, { correctionScope }).placements.map(row => row.viewId), ['nda-maths']);
+  input.legacyEvidence.papers[0].questionSlots.pop();
+  assert.throws(() => buildThematicPlacementRelease(input, { correctionScope }), /Missing source slot/);
+});
+
 test('rejects an invalid source attribution, duplicate or withdrawn baseline membership', () => {
   const input = fixture();
   const row = input.officialBaseline.runtime[0];

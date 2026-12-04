@@ -3,7 +3,9 @@ import test from 'node:test';
 import syllabus from '../content/taxonomy/prelims-pdf-v1.json' with {type:'json'};
 import crosswalk from '../content/taxonomy/prelims-pdf-crosswalk.json' with {type:'json'};
 import legacy from '../content/taxonomy/upsc-prelims-v2-draft.json' with {type:'json'};
+import capf2022 from '../content/capf-2022-i-official-paper.json' with {type:'json'};
 import capf2024 from '../content/capf-2024-i-official-paper.json' with {type:'json'};
+import csat2025 from '../content/cse-2025-csat-official-paper.json' with {type:'json'};
 
 delete process.env.UPSC_PDF_GS_PREVIEW;
 process.env.VERCEL_ENV = 'production';
@@ -99,6 +101,48 @@ test('shared GS restores reviewed CAPF sources to their exact PDF leaves in ever
   assert.equal(search.status, 200);
   const searchLeaf = 'pdf-gs:current-events/topics/07/subtopic:current-affairs:environment-geography:climate-and-conservation-developments:climate-negotiations';
   assert.ok((await search.text()).includes(encodeURIComponent(searchLeaf)));
+});
+
+test('reviewed probability and comprehension transfer with original source identity and scoring', async () => {
+  const coin = 'capf-2022-i-43';
+  const reading = ['cse-2025-csat-1', 'cse-2025-csat-3'];
+  const mathLeaf = 'subtopic:nda-mathematics:nda-mathematics:probability-and-probability-distribution:sample-spaces-and-events';
+  const englishLeaf = 'subtopic:english:comprehension:reading-passages:main-idea-and-purpose';
+  const cases = [
+    ['NDA', 'CAPF', 2022, mathLeaf, [coin]],
+    ['CSE', 'CAPF', 2022, 'subtopic:csat:basic-numeracy:applied-arithmetic:probability', [coin]],
+    ['NDA', 'CSE', 2025, englishLeaf, reading],
+    ['CDS', 'CSE', 2025, englishLeaf, reading],
+  ];
+  const originals = new Map([...capf2022.questions, ...csat2025.questions].map(question => [question.id, question]));
+  for (const [exam, source, year, leafId, ids] of cases) {
+    const data = inventory.get(exam);
+    const leaf = data.nodes.find(node => node.id === leafId);
+    const response = await request(url, { ...recipe(exam, [leaf], source), yearsByExam: { [source]: [year] } });
+    assert.equal(response.status, 201);
+    const snapshot = await response.json();
+    const expected = leaf.questionIdsByExam[source].filter(id => data.questionYearsById[id] === year);
+    assert.deepEqual(snapshot.questions.map(question => question.id).sort(), [...expected].sort());
+    for (const id of ids) {
+      const question = snapshot.questions.find(question => question.id === id);
+      const original = originals.get(id);
+      assert.deepEqual([question.exam, question.year, question.paper, question.questionNumber], [source, year, original.paper, original.questionNumber]);
+      assert.deepEqual(question.options, original.options);
+      assert.deepEqual(question.sharedContext, original.sharedContext);
+      assert.equal(question.subtopic, leaf.label);
+      assert.ok(!('answer' in question) && !('acceptedAnswers' in question));
+    }
+  }
+  const questionIds = [coin, ...reading];
+  const answers = Object.fromEntries(questionIds.map(id => [id, originals.get(id).answer]));
+  const grade = await request('/api/practice/grade', { questionIds, answers });
+  assert.equal(grade.status, 200);
+  const result = await grade.json();
+  assert.equal(result.correct, 3);
+  for (const id of questionIds) {
+    assert.equal(result.feedback[id].disposition, 'scored');
+    assert.equal(result.feedback[id].correctAnswer, answers[id]);
+  }
 });
 
 test('two PDF placements build one answer-free question with source and year filters',async()=>{

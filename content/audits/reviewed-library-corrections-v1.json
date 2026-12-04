@@ -1,0 +1,124 @@
+{
+  "revision": "reviewed-library-corrections-v1",
+  "papers": [
+    {
+      "id": "capf-2022-i",
+      "expectedQuestionCount": 125,
+      "questionPaperSha256": "2a77cdf144fdb94b38edc291c1cf91ed5d16a6fa290bf3a8156d29c791c0aa74",
+      "keySha256": "9b79749a7c6d0bddc1b7a494158a367ba804e76a82d3ae37f2fce3fd0118af98"
+    },
+    {
+      "id": "cse-2025-csat",
+      "expectedQuestionCount": 80,
+      "questionPaperSha256": "3460ec564c041873eda241230f8e8b1db3ac2c5d46c71986d9455f267e029eb6",
+      "keySha256": "f65bedecb46381be9ffb86c75e56684eeb834818eceda6580b4a5f90fa31791c"
+    }
+  ],
+  "questions": [
+    {
+      "paperId": "capf-2022-i",
+      "questionId": "capf-2022-i-43",
+      "number": 43,
+      "pages": [15],
+      "expectedSourceTextHash": "fe9c052b81065020d1c21131f0b55673b7dd8a8ae7ff0645f46923c4a2c6f622",
+      "expectedOptionsHash": "f479d11ceeb79373bee9a58b77d23a88b419f143ca2309dde92cbd6aad4b4c4b",
+      "expectedAcceptedAnswersHash": "a1c69ab8192836489304dbe2e21027d59850019ee150fdefba58d5b9bb3a14a3",
+      "expectedSharedContextHash": null,
+      "previous": { "nda-maths": [], "cse-csat": [] },
+      "reviews": [
+        {
+          "reviewerId": "/root/capf_gate",
+          "confidence": "high",
+          "rationale": "Three toss positions give eight equiprobable outcomes. The three outcomes with one tail define the event. Listing the sample space suffices without a binomial distribution or a separate combinations technique.",
+          "placements": {
+            "nda-maths": "subtopic:nda-mathematics:nda-mathematics:probability-and-probability-distribution:sample-spaces-and-events",
+            "cse-csat": "subtopic:csat:basic-numeracy:applied-arithmetic:probability"
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "The solution counts equal-probability ordered outcomes of repeated coin tosses and isolates outcomes with exactly two heads. This is a sample-space event and an instance of elementary probability.",
+          "placements": {
+            "nda-maths": "subtopic:nda-mathematics:nda-mathematics:probability-and-probability-distribution:sample-spaces-and-events",
+            "cse-csat": "subtopic:csat:basic-numeracy:applied-arithmetic:probability"
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "cse-2025-csat",
+      "questionId": "cse-2025-csat-1",
+      "number": 1,
+      "pages": [3],
+      "expectedSourceTextHash": "da595f2351fa572b37421e0196c7342816b5222887fff6d50a6d9e3755551b49",
+      "expectedOptionsHash": "0377de90ea79e9a8b472051610177fbf2a8c5a543f86eb2bbc7b19b1f4dc9f36",
+      "expectedAcceptedAnswersHash": "2ad97e2df80496508ed3df0a1571e0b904b1d6377195bfb24f221a2e7359835e",
+      "expectedSharedContextHash": "7e1747789e2295b70436b9e0132387654b125927e9c32966cff2b33f09470ba4",
+      "previous": {
+        "nda-english": [],
+        "cds-english": [],
+        "cse-csat": ["subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea"]
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/capf_gate",
+          "confidence": "high",
+          "rationale": "The question asks for the author's overall message. It requires integrating livelihood dependence, conservation and commercial exploitation across Passage 1, without invoking external ecology or rights doctrine.",
+          "placements": {
+            "nda-english": "subtopic:english:comprehension:reading-passages:main-idea-and-purpose",
+            "cds-english": "subtopic:english:comprehension:reading-passages:main-idea-and-purpose",
+            "cse-csat": "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea"
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "The correct choice captures the passage's main conflict between livelihoods and ecosystem degradation. Isolated claims about rights, dismissing conservation or stopping all exploitation do not represent that central message.",
+          "placements": {
+            "nda-english": "subtopic:english:comprehension:reading-passages:main-idea-and-purpose",
+            "cds-english": "subtopic:english:comprehension:reading-passages:main-idea-and-purpose",
+            "cse-csat": "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea"
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "cse-2025-csat",
+      "questionId": "cse-2025-csat-3",
+      "number": 3,
+      "pages": [3, 5],
+      "expectedSourceTextHash": "f47306e42f9ce59d299b863e2d9fdae55b2a8506911e5480c7a6e6710519c88b",
+      "expectedOptionsHash": "c0083686fb3e1cae484acecfa7be1f9d74cfe72768cbd46bb64f309a21fea0a5",
+      "expectedAcceptedAnswersHash": "c0d0faedd6703d39dff44e6ffbac65557276f70323f093bad30d813b38657407",
+      "expectedSharedContextHash": "bbd9b58e97628202e09a2d56ff25a4be1442bd70d303fc10144e5bf069a76a8f",
+      "previous": {
+        "nda-english": [],
+        "cds-english": [],
+        "cse-csat": ["subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea"]
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/capf_gate",
+          "confidence": "high",
+          "rationale": "The second passage contrasts early gradual adoption with a late disruptive transition. The requested central claim is about timing. The solar price example and path-dependent innovation explain the claim within the passage.",
+          "placements": {
+            "nda-english": "subtopic:english:comprehension:reading-passages:main-idea-and-purpose",
+            "cds-english": "subtopic:english:comprehension:reading-passages:main-idea-and-purpose",
+            "cse-csat": "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea"
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "The author builds toward the importance of timing the green transition. The choices about scale and innovation capture supporting points rather than the main argument. The question assesses understanding the passage as a whole.",
+          "placements": {
+            "nda-english": "subtopic:english:comprehension:reading-passages:main-idea-and-purpose",
+            "cds-english": "subtopic:english:comprehension:reading-passages:main-idea-and-purpose",
+            "cse-csat": "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea"
+          }
+        }
+      ]
+    }
+  ]
+}
