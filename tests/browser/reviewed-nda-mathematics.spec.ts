@@ -7,7 +7,7 @@ type Release={
   evidence:{scored:number;droppedQuestions:number[]};
   questions:{
     id:string;questionNumber:number;acceptedAnswers:string[];figureKey?:string;figureAfter?:string;
-    promptLines:string[];sharedContext?:{id:string;promptLines:string[]};source:{originalPage:number};
+    promptLines:string[];sharedContext?:{id:string;promptLines:string[]};source:{originalPage:number;editorialCaveat?:string};
   }[];
 };
 const selected=process.env.NDA_MATH_PAPER;
@@ -97,6 +97,11 @@ for(const {paperId,source,evidence,questions} of releases) {
     const maximumMarks=evidence.scored*2.5;
     const displayedMaximum=Number.isInteger(maximumMarks)?String(maximumMarks):maximumMarks.toFixed(2);
     await expect(page.locator('.result-final-score strong')).toHaveText('2.50 / '+displayedMaximum);
+    const caveatExample=questions.find(q=>q.source.editorialCaveat);
+    if(caveatExample){
+      await page.getByRole('button',{name:'Review question '+caveatExample.questionNumber,exact:true}).click();
+      await expect(page.locator('.result-answer-detail-row')).toContainText('Editorial note.');
+    }
     await page.goto('/trends?exam=NDA&view=nda-maths');
     await page.getByRole('button',{name:'All years',exact:true}).click();
     const headerName=source.session+' · '+evidence.scored+' / 120';

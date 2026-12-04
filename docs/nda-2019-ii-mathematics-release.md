@@ -1,0 +1,11 @@
+# NDA II 2019 Mathematics
+
+UPSC held NDA II 2019 on 17 November 2019. The supplied 48-page bilingual Series A booklet BEM-D-HTM matches UPSC’s copy byte for byte. It contains 120 Mathematics questions, worth 300 printed marks over 150 minutes. The cover corrects the printed subject label to Mathematics. The instructions specify one-third deduction for a wrong answer and zero for a blank. [UPSC booklet](https://www.upsc.gov.in/uploads/2026/07/mathematics-12.pdf) · [UPSC written-result notice](https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1596219&lang=2&reg=48)
+
+The archived final key matches the supplied key byte for byte. The issuer filename and archived HTTP response date the file to 28 September 2020. The archived UPSC listing identifies the matching paper. Both visual transcriptions agree on all 120 Series A cells, each with one accepted option. [Archived UPSC key listing](https://web.archive.org/web/20201004111857id_/https://upsc.gov.in/examinations/answer-keys) · [Archived issuer key](https://web.archive.org/web/20201123161243id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-19-Math-280920.pdf)
+
+The questions appear on PDF pages 3–41. The historical bank and prior reviewed imports contain zero matching records. The register accounts for 120 new occurrences with zero reused, aliased or unresolved slots. Two visual passes preserve the printed options, including Q53’s repeated pair of choices. The import keeps seven shared directions, the two-page references for Q78 and Q88, and the original frequency table in Q110. Each printed question has one reviewed primary placement in the existing NDA Mathematics syllabus.
+
+Editorial notes accompany the official scoring for Q107, Q110 and Q114. The Q110 table has 240 observations. Its 120th and 121st observations are 4 and 5, giving 4.5 by the usual even-sample definition. UPSC’s key accepts 5 as printed in option B.
+
+The production build and all 427 automated tests passed. The browser verified full-paper practice, navigation, reload, scoring, Results notes, the frequency table on mobile and in PDF, source links and Trends. All 12 exported pages were visually inspected. Changed-file lint reported zero errors and one pre-existing warning.

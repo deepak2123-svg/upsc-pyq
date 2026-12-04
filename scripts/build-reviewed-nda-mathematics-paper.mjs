@@ -59,6 +59,7 @@ const questions = reviewed.map(row => {
     options:row.options, answer:answers[0] ?? '', acceptedAnswers:answers,
     explanation:answers.length
       ? 'UPSC final key, Series A Q' + row.number + ': ' + answers.join(' / ') + '.'
+        + (row.editorialCaveat ? ' Editorial note. ' + row.editorialCaveat : '')
       : 'UPSC dropped this question from scoring.',
     requiresFigure:Boolean(row.figureKey), figureKey:row.figureKey ?? null, figureAlt:row.figureAlt ?? null,
     ...(row.figureAfter && {figureAfter:row.figureAfter}),
@@ -70,6 +71,7 @@ const questions = reviewed.map(row => {
       bookletSeries:'A', paperCode:source.bookletCode, examDate:source.examinationDate, answerStatus:status,
       answerSource:key.url, keyPage:1, keySha256:key.sha256, officialAcceptedOptions:answers, displayedAcceptedOptions:answers,
       optionsReordered:false, classificationRationale:row.rationale, secondPass:row.placementReview, reviewedAt,
+      ...(row.editorialCaveat && {editorialCaveat:row.editorialCaveat}),
     },
   };
 });
@@ -100,6 +102,7 @@ const slots = questions.map(q => ({
   answerEvidence:{
     page:1, acceptedOptions:q.acceptedAnswers, optionTexts:q.acceptedAnswers.map(letter => q.options[letter]),
     twoPassAudit:auditBase + '-key-transcriptions.json',
+    ...(q.source.editorialCaveat && {editorialCaveat:q.source.editorialCaveat}),
   },
 }));
 const register = {
