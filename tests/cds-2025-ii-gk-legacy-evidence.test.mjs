@@ -44,6 +44,10 @@ test('the publisher compiles both exact pilot layouts from independent reviewed 
   assert.deepEqual(report.errors, []);
   assert.deepEqual(report.counts, { papers: 1, expectedSlots: 120, eligibleSlots: 120, withdrawnSlots: 0,
     destinationDecisions: 1080, approvedMemberships: 374 });
+  assert.equal(evidence.questions.filter(question => question.classificationTag === 'Static').length, 107);
+  assert.equal(evidence.questions.filter(question => question.classificationTag === 'Event-based').length, 13);
+  assert.deepEqual(evidence.questions.filter(question => question.timelinessAdjudication).map(question => question.number), [78, 101, 119]);
+  assert.equal(evidence.questions.find(question => question.number === 117).eventDate, '2025-05-04');
   const q63 = evidence.questions.find(q => q.number === 63).decisions.find(row => row.viewId === 'cds-gk');
   assert.equal(q63.adjudication.reviewerId, 'codex_root_legacy_adjudicator');
   assert.equal(q63.adjudication.placements[0].leafId,

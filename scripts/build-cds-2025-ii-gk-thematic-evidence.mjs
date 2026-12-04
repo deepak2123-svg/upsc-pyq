@@ -163,7 +163,51 @@ function applyReopenResolution(viewId, historicalDecision, reopenReason, resolut
   };
 }
 
-export function buildCds2025IiGkThematicEvidence({ source, archivedBytes, first, second, adjudications, boundaryResolutions = [], reopened = [], reopenResolutions, leaves }) {
+function validatedTimeliness(paperId, questions, { first, second, adjudication }) {
+  const sources = new Map(questions.map(question => [question.questionNumber, question]));
+  const ledgers = [first, second, adjudication];
+  for (const record of ledgers) {
+    assert.equal(record.paperId, paperId);
+    assert.ok(record.reviewerId?.trim(), 'Timeliness reviewer identity is required');
+  }
+  assert.equal(new Set(ledgers.map(record => record.reviewerId.trim().toLowerCase())).size, 3, 'Timeliness reviewers must be distinct');
+  const reviewedRows = ledgers.map((record, index) => {
+    const rows = record.rows ?? record.records;
+    const mapped = new Map(rows.map(row => [row.number, row]));
+    assert.equal(mapped.size, rows.length, 'Repeated timeliness decision');
+    if (index < 2) assert.equal(mapped.size, sources.size, 'Incomplete timeliness review');
+    for (const [number, row] of mapped) {
+      const source = sources.get(number);
+      assert.ok(source && row.sourceTextHash === source.sourceTextHash, 'Timeliness source changed for ' + number);
+      if (row.optionsHash) assert.equal(row.optionsHash, source.optionsHash, 'Timeliness option order changed for ' + number);
+      if (row.questionId) assert.equal(row.questionId, source.id);
+      assert.ok(['Static', 'Event-based'].includes(row.classificationTag) && row.rationale?.trim(), 'Invalid timeliness decision for ' + number);
+    }
+    return mapped;
+  });
+  const [left, right, deciding] = reviewedRows;
+  const disagreements = [...sources.keys()].filter(number => left.get(number).classificationTag !== right.get(number).classificationTag);
+  assert.deepEqual([...deciding.keys()].sort((a, b) => a - b), disagreements, 'Timeliness adjudication must cover each disagreement');
+  return new Map([...sources.keys()].map(number => {
+    const decision = deciding.get(number) ?? left.get(number);
+    if (deciding.has(number)) assert.ok(decision.competingRationale?.trim(), 'Competing timeliness tag was not considered for ' + number);
+    const { classificationTag, eventDate, eventPeriod, eventSources } = decision;
+    if (classificationTag === 'Event-based') {
+      assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(eventDate ?? '') || eventPeriod?.trim(), 'Missing dated event or reporting period for ' + number);
+      assert.ok(eventSources?.length && eventSources.every(url => /^https:\/\//.test(url)), 'Missing event evidence for ' + number);
+    } else {
+      assert.ok(!eventDate && !eventPeriod, 'An event date or period was applied to a Static question');
+    }
+    return [number, {
+      classificationTag, ...(eventDate ? { eventDate } : {}), ...(eventPeriod ? { eventPeriod } : {}),
+      ...(eventSources ? { eventSources } : {}),
+      timelinessReviews: [left, right].map((review, index) => ({ reviewerId: ledgers[index].reviewerId, ...review.get(number) })),
+      ...(deciding.has(number) ? { timelinessAdjudication: { reviewerId: adjudication.reviewerId, ...decision } } : {}),
+    }];
+  }));
+}
+
+export function buildCds2025IiGkThematicEvidence({ source, archivedBytes, first, second, adjudications, boundaryResolutions = [], reopened = [], reopenResolutions, timeliness, leaves }) {
   const numbers = Array.from({ length: source.sourceIdentity.expectedSlots }, (_, index) => index + 1);
   const { questions: questionsBySource } = buildCds2025IiGkSourceRoster({ archivedBytes, evidence: source });
   const sourcePdfSha256 = source.sourceIdentity.questionPaperSha256;
@@ -198,6 +242,7 @@ export function buildCds2025IiGkThematicEvidence({ source, archivedBytes, first,
   const reviewedReopenings = readReopenResolutions(reopenResolutions, source, questionsBySource, reopened, [...earlierReviewerIds]);
 
   const paperId = source.paperId;
+  const timing = timeliness && validatedTimeliness(paperId, questionsBySource, timeliness);
   const { exam, year, bookletSeries, questionPaperUrl } = source.sourceIdentity;
   const { url: answerKeyUrl, sha256: answerKeySha256 } = source.answerKey;
   const reviewerRows = [first, second].map(reviewer => {
@@ -220,6 +265,11 @@ export function buildCds2025IiGkThematicEvidence({ source, archivedBytes, first,
     }],
     questions: questionsBySource.map(question => {
       const resolution = reviewedReopenings.get(question.questionNumber);
+      const tag = timing?.get(question.questionNumber);
+      if (resolution && tag) {
+        assert.equal(tag.classificationTag, resolution.classificationTag);
+        assert.equal(tag.eventDate, resolution.eventDate);
+      }
       return {
         questionId: question.id,
         paperId,
@@ -231,6 +281,7 @@ export function buildCds2025IiGkThematicEvidence({ source, archivedBytes, first,
           classificationTag: resolution.classificationTag,
           ...(resolution.eventDate ? { eventDate: resolution.eventDate, eventSources: resolution.eventSources } : {}),
         } : {}),
+        ...tag,
         decisions: THEMATIC_TARGETS.map(viewId => {
           const reviews = reviewerRows.map(({ reviewerId, rows }) => {
             const decision = rows.get(question.questionNumber)[viewId];
@@ -272,6 +323,7 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
       adjudications: ['01', '02', '03'].map(suffix => staged('adjudication-' + suffix)),
       reopened: staged('reopened-placements').rows,
       reopenResolutions: staged('reopened-resolutions'),
+      timeliness: { first: staged('timeliness-review-a'), second: staged('timeliness-review-b'), adjudication: staged('timeliness-adjudication') },
       boundaryResolutions: [
         ...(hasLeaf(q73.proposedLeaf.leafIds.pdf) ? shrinkflationBoundary(staged('taxonomy-boundaries-02'), q73) : []),
         ...(hasLeaf(q16.proposedLeaf.leafIds.pdf) ? institutesBoundary(JSON.parse(q16First), q16, q16First) : []),
