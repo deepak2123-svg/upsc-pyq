@@ -1,5 +1,49 @@
 // Concept boundaries established by full original-question review, not keywords.
 export const sourceTopicSpecs = {
+  'History/Modern India & National Movement/Chronology of Indian social movements/Comparative chronology': {
+    includes: ["Sequencing landmarks across different families of Indian social movements","Chronological comparisons that require developments on both sides of independence"],
+    excludes: ["A founder, place or date about one movement","A sequence inside one narrower historical branch","An environmental science question that uses a movement only as context"],
+    placementRule: "The answer must require comparing milestones from more than one movement family.",
+    editorialExampleStatus: "reviewed-for-cds-2025-ii-gk-pilot",
+  },
+  'Polity & Governance/Governance/Public Policy and Administration/National academic and public-service institutions': {
+    includes: ["Locating national multidisciplinary advanced-study bodies","Locating national scientific or research-administration bodies without a more specific sector leaf","Matching civil-service, diplomatic-service and public-administration training bodies to their cities or campuses"],
+    excludes: ["Locations of specialist cultural, religious, conservation and scientific institutions covered in their sector","Institutional mandates, founding history and service organisation when location is incidental"],
+    placementRule: "The location of the institution must be part of the tested concept.",
+    editorialExampleStatus: "reviewed-for-cds-2025-ii-gk-pilot",
+  },
+  'Economy/Economic Foundations/Inflation/Shrinkflation and effective unit prices': {
+    includes: ["Recognising shrinkflation when the quantity sold decreases and the sticker price stays constant","Comparing the unit prices of the same product before and after a quantity change"],
+    excludes: ["Ordinary discounts or price changes on a fixed amount","Comparing the prices of different products","Constructing a price index or explaining the causes and consequences of aggregate inflation"],
+    placementRule: "Require a change in the quantity of a comparable product and a corresponding explicit or implicit change in unit price.",
+    editorialExampleStatus: "reviewed-for-cds-2025-ii-gk-pilot",
+  },
+  'Economy/Money & Banking/Banking System/Financial cycles and aggregate credit indicators': {
+    includes: ["Interpreting economy-wide credit growth or aggregate credit relative to output","Using credit-to-GDP ratios and gaps to identify financial cycles or systemic risk"],
+    excludes: ["Real-economy business cycles without financial-cycle measurement","Financial ratios or creditworthiness of individual firms and borrowers","Credit access, banking operations or lending instruments when aggregate measures are incidental"],
+    placementRule: "Apply when the question requires an aggregate credit measure or directly assesses financial-cycle position.",
+    editorialExampleStatus: "reviewed-for-cds-2025-ii-gk-pilot",
+  },
+  'Economy/Development/Development Policy/Official statistics and national surveys': {
+    includes: ["Identifying the authorities responsible for recurring national statistical collections","Identifying what an official survey or census measures and how it classifies its observations"],
+    excludes: ["Dated findings and numerical results from a named survey or census","Computing economic indicators when the collection design is incidental","Institutions responsible for formulating or implementing development plans"],
+    placementRule: "Use when the question requires the ownership, coverage or design of the official statistical collection.",
+    editorialExampleStatus: "reviewed-for-cds-2025-ii-gk-pilot",
+  },
+  'Current Affairs/Defence & Security/Military Literature/Military books and authors': {
+    includes: ["Identifying military strategy, doctrine or campaign histories and their authors","Distinguishing military works through title, author, subject or historical context"],
+    excludes: ["Organisational anniversary books when the question identifies the institution","Military operations, equipment or honours when the text is incidental","General literature and questions about a dated publication announcement"],
+    placementRule: "Use in CDS General Knowledge when identification of a military text or its authorship is the tested concept.",
+    editorialExampleStatus: "reviewed-for-cds-2025-ii-gk-pilot",
+  },
+  'Science & Technology/Chemistry/Materials and Applications/Fertiliser chemistry': {
+    includes: ['Chemical identity of fertilisers and the plant nutrients each supplies', 'Formulation properties that affect nutrient release or solubility'],
+    excludes: ['Manufacturing processes and feedstocks as the sole tested concept', 'Fertiliser pricing, subsidies and input management', 'Plant uptake, biological nitrogen fixation and pollution from overuse', 'Generic formula or percentage calculations that use a fertiliser as an example'],
+    placementRule: 'Use when distinguishing agricultural fertilisers by type, composition or formulation behaviour is necessary to answer the question. Review standalone industrial synthesis under Industrial chemistry and nutrient uptake under Plant nutrition.',
+    representativeQuestions: ['CDS II 2025 GK Series A Q36: identify chemical forms supplying nitrogen as fertiliser', 'NDA II 2024 GAT Q117: identify the fertiliser supplying nitrogen'],
+    nearMissQuestions: ['NDA I 2026 GAT Q82: identifies a reactant in the manufacture of a named phosphate fertiliser'],
+    classificationTag: 'Static',
+  },
   'Geography/Physical Geography/Geomorphic Processes and Landforms/Arid Basin Landforms': {
     includes:['Playas, bolsons and other landforms shaped by runoff and sedimentation in enclosed dryland basins'],
     excludes:['Wind-shaped dunes and yardangs','Location of named deserts and world regions'],

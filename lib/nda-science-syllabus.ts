@@ -62,6 +62,10 @@ export const ndaScienceChapters:Record<string,readonly Chapter[]>={
  ],
 };
 const slug=(s:string)=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const sharedConceptIds: Readonly<Record<string, string>> = {
+  'subtopic:science:chemistry:everyday-and-industrial-chemistry:fertilisers':
+    'subtopic:science:chemistry:materials-and-applications:fertiliser-chemistry',
+};
 export function organiseNdaScience(nodes:PracticeInventoryNode[]):PracticeInventoryNode[]{
  const heads=nodes.filter(n=>n.kind==='head'&&n.subjectId==='subject:science'&&ndaScienceChapters[n.label]);
  const headIds=new Set(heads.map(n=>n.id));
@@ -80,7 +84,15 @@ export function organiseNdaScience(nodes:PracticeInventoryNode[]):PracticeInvent
     if(!leaf||used.has(leaf.id))throw new Error(`Unresolved NDA Science concept: ${head.label}/${name}`);
     used.add(leaf.id);result.push({...leaf,parentId:id,order:j+1});
    });
-   empty.forEach((name,j)=>result.push({...base(),id:`${id.replace(/^topic:/,'subtopic:')}:${slug(name)}`,parentId:id,label:name,kind:'subtopic',order:existing.length+j+1,questionIdsByExam:{CSE:[],CAPF:[],CDS:[],NDA:[]}}));
+   empty.forEach((name,j)=>{
+    const leafId=`${id.replace(/^topic:/,'subtopic:')}:${slug(name)}`;
+    const concept=old.find(n=>n.id===sharedConceptIds[leafId]);
+    if(concept)used.add(concept.id);
+    result.push({
+      ...base(),...concept,id:leafId,parentId:id,label:name,kind:'subtopic',order:existing.length+j+1,
+      questionIdsByExam:concept?.questionIdsByExam??{CSE:[],CAPF:[],CDS:[],NDA:[]},
+    });
+   });
   });
   if(used.size!==old.length)throw new Error(`Unplaced NDA Science concept under ${head.label}`);
  }

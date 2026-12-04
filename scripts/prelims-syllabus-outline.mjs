@@ -34,7 +34,8 @@ Revolutionary and Overseas Movements|Revolutionary organisations;Ghadar;Home Rul
 Gandhian Movements|Early satyagrahas;Rowlatt Satyagraha;Non-Cooperation and Khilafat;Congress sessions and resolutions;Civil Disobedience;Round Table Conferences;Quit India;Constructive programmes
 Constitutional Developments|Acts before 1858;Acts of 1858 to 1909;Act of 1919;Simon Commission and Nehru Report;Act of 1935;Provincial autonomy and ministries;Cripps and Cabinet Mission;Independence Act;Chronology of constitutional politics
 Participation in Nationalism|Workers and trade unions;Peasants;Women;Dalit movements;Socialist and communist currents
-Independence and Integration|Partition;Transfer of power;Princely state integration;Constituent Assembly context;Reorganisation background;Bhoodan and land reform movements`,
+Independence and Integration|Partition;Transfer of power;Princely state integration;Constituent Assembly context;Reorganisation background;Bhoodan and land reform movements
+Chronology of Indian social movements|Comparative chronology`,
     'Art & Culture': `Architecture|Architectural elements;Stupas and monasteries;Rock-cut architecture;Nagara temples;Dravida temples;Vesara and regional temples;Indo-Islamic architecture;Colonial architecture
 Sculpture and Iconography|Harappan objects;Mauryan sculpture;Gandhara and Mathura;Gupta sculpture;Bronze traditions;Buddhist Jain and Hindu iconography
 Painting|Prehistoric painting;Murals;Mughal miniatures;Rajput and Pahari schools;Deccan painting;Folk and tribal painting;Modern artists
@@ -85,14 +86,14 @@ State Government|Governor;Chief Minister and ministers;State legislature;Union t
 Local Government|Panchayats;Municipalities;Finance and devolution;Scheduled areas;Cooperative societies`,
     Elections: `Electoral System|Franchise and representation;Delimitation;Election procedures;Disqualification;Political parties;Electoral reforms`,
     Governance: `Accountability and Transparency|RTI;Citizen charters;Social audit;Anti-corruption institutions;Grievance redressal
-Public Policy and Administration|Policy implementation;Civil services;E-governance;Civil society;Welfare administration;Public service delivery`,
+Public Policy and Administration|Policy implementation;Civil services;E-governance;Civil society;Welfare administration;Public service delivery;National academic and public-service institutions`,
   },
   Economy: {
     'Economic Foundations': `Core Concepts|Scarcity and allocation;Demand and supply;Markets and competition;Factors of production;Sectors of economic activity;Real and financial sectors;Externalities;Public goods;Technological progress
 National Income|GDP and GVA;Nominal and real measures;Income accounting;Growth and development;Business cycles
-Inflation|Price indices;Causes;Distributional effects;Deflation and disinflation;Policy responses`,
+Inflation|Price indices;Causes;Distributional effects;Deflation and disinflation;Policy responses;Shrinkflation and effective unit prices`,
     'Money & Banking': `Money and Central Banking|Money functions;Monetary aggregates;RBI functions;Monetary policy;Liquidity instruments;Money demand;Gold mobilisation
-Banking System|Commercial banks;Cooperatives;NBFCs;Prudential norms;NPAs;Deposit insurance;Payments banks;Core banking;Lending rates and benchmarks
+Banking System|Commercial banks;Cooperatives;NBFCs;Prudential norms;NPAs;Deposit insurance;Payments banks;Core banking;Lending rates and benchmarks;Financial cycles and aggregate credit indicators
 Financial Markets|Money market;Capital market;Bonds and yields;Equity;Derivatives;Financial regulators;Digital assets
 Financial Inclusion|Access and objectives;Payments;Digital finance;Credit access;Business correspondents;Insurance;Pensions`,
     'Public Finance': `Budget and Fiscal Policy|Budget documents;Receipts and expenditure;Deficits;Public debt;Fiscal rules
@@ -103,7 +104,7 @@ Trade and Exchange Rates|Trade policy;World Trade Organization;Exchange-rate reg
 Allied Activities|Livestock;Dairy;Fisheries;Forestry economy;Food processing`,
     'Industry, Services & Infrastructure': `Industry and Enterprise|Industrial policy;Industrial indicators;Industrial history and development;Industrial zones and SEZs;Mining policy and regulation;MSMEs;Public enterprises;Competition;Manufacturing
 Services and Infrastructure|Transport;Energy;Household energy access;Telecommunications;Tourism;Infrastructure finance;Public-private partnerships;Energy efficiency`,
-    Development: `Development Policy|Planning institutions;Five Year Plans;Economic reforms;Inclusive growth;Sustainable development;Regional development
+    Development: `Development Policy|Planning institutions;Five Year Plans;Economic reforms;Inclusive growth;Sustainable development;Regional development;Official statistics and national surveys
 Labour and Distribution|Employment measurement;Informal economy;Wages;Poverty measurement;Inequality`,
   },
   'Environment & Ecology': {
@@ -128,7 +129,7 @@ Heat and Waves|Temperature and heat;Thermodynamics;Sound;Wave properties
 Light and Electricity|Optics;Electrostatics;Current electricity;Magnetism;Electromagnetic spectrum
 Modern Physics|Atomic structure;Nuclear physics;Radiation;Semiconductors;Measurement and units;Fundamental interactions;Particle physics;Relativity and gravitational waves`,
     Chemistry: `Matter and Reactions|Atomic and molecular structure;Periodic properties;Chemical bonding;Reaction types;Acids bases and salts;Electrochemistry;Surface chemistry and adsorption;Mixtures and separation
-Materials and Applications|Metals and alloys;Metallurgy and ores;Carbon compounds;Polymers;Fuels;Construction materials;Everyday chemicals;Industrial chemistry`,
+Materials and Applications|Metals and alloys;Metallurgy and ores;Carbon compounds;Polymers;Fuels;Construction materials;Everyday chemicals;Industrial chemistry;Fertiliser chemistry`,
     Biology: `Cell and Genetics|Cell structure;Biomolecules;Cell division;Heredity;Evolution
 Animal Biology|Animal diversity;Feeding and digestion;Reproductive strategies;Adaptations and behaviour
 Human Physiology|Nutrition and digestion;Respiration;Circulation;Excretion;Muscles and movement;Nervous and endocrine systems;Reproduction
@@ -182,7 +183,8 @@ Biotechnology and Public Health|Medical developments;Disease outbreaks;Vaccinati
 Equipment and Platforms|Aircraft;Ships and submarines;Missiles;Land systems;Defence technology
 Defence Cooperation|Procurement agreements;Military partnerships;Defence production;Strategic cooperation
 Armed Forces and Institutions|Commands and formations;Training institutions;Ranks and organisation;Military appointments
-Internal and Maritime Security|Security agencies;Border security;Maritime initiatives;Counter-terrorism developments`,
+Internal and Maritime Security|Security agencies;Border security;Maritime initiatives;Counter-terrorism developments
+Military Literature|Military books and authors`,
     'Sports, Culture & Recognition': `Sports|Competitions and venues;Winners and records;Rules and terminology;Sports institutions
 Awards and Honours|Civilian honours;International awards;Literary awards;Arts recognition;Recipients and institutions
 Books and Authors|Books in news;Authors and works;Publication milestones
