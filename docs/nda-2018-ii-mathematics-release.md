@@ -1,0 +1,11 @@
+# NDA II 2018 Mathematics
+
+UPSC held the examination on 9 September 2018. The supplied 48-page bilingual Series A booklet YPL-S-BLU matches UPSC’s copy byte for byte. Its English instructions specify 120 questions, 300 printed marks, 150 minutes, a one-third deduction for a wrong answer and zero for a blank. [UPSC booklet](https://www.upsc.gov.in/uploads/2026/07/mathematics-14.pdf) · [UPSC written-result notice](https://www.pib.gov.in/PressReleasePage.aspx?PRID=1554375&lang=2&reg=48)
+
+The supplied final key matches the archived issuer PDF byte for byte. The archived issuer’s response dates the file to 23 May 2019. Two visual key readings agree on all 120 Series A cells. UPSC dropped Q79 and scored 119 questions with one accepted choice each. The visible replacement entry for Q97 is A. The full paper and export retain Q79 with its original number, choices and dropped label. [Archived UPSC key listing](https://web.archive.org/web/20190717143129id_/https://upsc.gov.in/examinations/answer-keys/) · [Archived final key](https://web.archive.org/web/20190921171742id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-Math.pdf)
+
+The English questions appear on PDF pages 3–43. The historical bank and previous reviewed imports contain zero matching occurrences. The register accounts for 120 new questions and zero reused, aliased or unresolved slots. Two visual passes preserved the printed stems and choices, the shared survey for Q8–9 and the frequency table at Q116. In the booklet, the symbol definitions for Q4 and Q5 follow their choices. In practice, each appears at the end of its stem. Every printed question uses an existing primary NDA Mathematics subcategory.
+
+Results notes explain assumptions and ambiguities in Q8–9, Q19, Q27, Q71, Q85 and Q99. Q99 retains its two identical distractors as printed. For Q119, the scores follow UPSC’s answer D, with an editorial note showing equality is possible and explaining why A is the general statement.
+
+The production build and all 432 tests passed, including scoring of all 480 printed option choices and exact NDA subcategory membership. The browser checked the shared survey on mobile, the Q116 table, Q79 in practice and print, reload, results and Trends. The review inspected all 12 exported pages. Changed-file lint reported zero errors and one pre-existing warning.
