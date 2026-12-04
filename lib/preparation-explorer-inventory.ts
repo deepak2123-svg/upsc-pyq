@@ -34,6 +34,10 @@ export type CompactExplorerInventory = Omit<ExplorerInventory,'nodes'> & {
   packedNodes:ExplorerNode[];
 };
 
+export type PageExplorerInventory = Omit<CompactExplorerInventory, 'questionYearsById'> & {
+  questionIdsByYear: [year: number, ids: string[]][];
+};
+
 export function packExplorerInventory(inventory:ExplorerInventory):CompactExplorerInventory {
   const scopeIds = [...inventory.subjects.map(subject=>subject.id),...inventory.nodes.map(node=>node.id)];
   const index = new Map(scopeIds.map((id,position)=>[id,position]));
@@ -54,8 +58,23 @@ export function packExplorerInventory(inventory:ExplorerInventory):CompactExplor
   };
 }
 
-export function unpackExplorerInventory(inventory:ExplorerInventory|CompactExplorerInventory):ExplorerInventory {
+export function compactExplorerPage({ questionYearsById, ...inventory }: CompactExplorerInventory): PageExplorerInventory {
+  const idsByYear = new Map<number, string[]>();
+  for (const [id, year] of Object.entries(questionYearsById)) {
+    const group = idsByYear.get(year);
+    if (group) group.push(id);
+    else idsByYear.set(year, [id]);
+  }
+  return { ...inventory, questionIdsByYear: [...idsByYear] };
+}
+
+export function unpackExplorerInventory(inventory:ExplorerInventory|CompactExplorerInventory|PageExplorerInventory):ExplorerInventory {
   if (!('packedNodes' in inventory)) return inventory;
+  if ('questionIdsByYear' in inventory) {
+    const { questionIdsByYear, ...packed } = inventory;
+    const questionYearsById = Object.fromEntries(questionIdsByYear.flatMap(([year, ids]) => ids.map(id => [id, year])));
+    inventory = { ...packed, questionYearsById };
+  }
   const {scopeIds,packedNodes,...metadata} = inventory;
   const nodes = packedNodes.map((row,position):PracticeInventoryNode=>{
     const [label,kind,subject,parent,order,[CSE,CAPF,CDS,NDA],members,legacy,questionCount] = row;

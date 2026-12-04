@@ -66,7 +66,7 @@ import officialNda2017IIPlacements from '../content/nda-2017-ii-preparation-plac
 import {organiseNdaScience} from './nda-science-syllabus';
 import {migrateNdaMathematicsSubtopicId} from './nda-mathematics-taxonomy.ts';
 import { geomorphicDefenceTransfers, geomorphicReviewPlacements } from './geomorphic-review-placements.ts';
-import {packExplorerInventory, type CompactExplorerInventory} from './preparation-explorer-inventory.ts';
+import {compactExplorerPage, packExplorerInventory, type CompactExplorerInventory} from './preparation-explorer-inventory.ts';
 import {customPracticeViews} from './custom-practice';
 import {PDF_GS_VERSION, pdfGsSubjectIds, projectPdfGs, reviewedPdfPrimaryLeaf} from './prelims-pdf-projection.ts';
 import {applyThematicPlacementReleases, beforeThematicPlacementReleases, reviewedThematicLeaves} from './thematic-placement-releases';
@@ -138,12 +138,16 @@ export function getPreparationInventory(target: PreparationExam): PreparationInv
 }
 
 /** Explorer does not consume graph edges. Preserve the full API contract separately. */
-export function getPreparationExplorerInventory(target:PreparationExam) {
+export function getPreparationCompactInventory(target:PreparationExam) {
   const inventory = getPreparationInventory(target);
   return packExplorerInventory({
     ...inventory, links: [],
     questionYearsById: explorerQuestionYears(preparationQuestionIds(inventory), inventory.questionYearsById),
   });
+}
+
+export function getPreparationExplorerInventory(target: PreparationExam) {
+  return compactExplorerPage(getPreparationCompactInventory(target));
 }
 
 const paperExplorerInventories = new WeakMap<PreparationInventory, Map<string, CompactExplorerInventory | PreparationInventory>>();

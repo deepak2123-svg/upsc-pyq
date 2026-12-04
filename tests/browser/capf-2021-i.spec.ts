@@ -52,3 +52,47 @@ test('CAPF 2021 preserves all scored questions and the original clock figure', a
   await expect(page.getByRole('link', { name: '2021', exact: true })).toHaveAttribute('href', '/papers/capf-2021-i');
   await expect(page.locator('.trends-table thead tr').nth(1).getByRole('columnheader').nth(5)).toHaveText('125 / 125');
 });
+
+test.describe('CAPF source in phone-sized CSAT practice', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+  test('opens the mirror-clock question from search with its original figure', async ({ page }) => {
+    const params = new URLSearchParams({ q: 'image of a clock in a plane mirror', exam: 'CAPF' });
+    await page.goto('/?' + params);
+    const card = page.locator('.pyq-search-card').filter({ hasText: 'CAPF 2021 · I · Q19' });
+    await expect(card).toBeVisible();
+    const locations = card.getByText('More syllabus locations', { exact: true });
+    if (await locations.count()) await locations.click();
+    await card.locator('a[href*="view=cse-csat"]').click();
+    await expect(page.locator('.scope-cards-heading h3')).toHaveText('Mirror and water images');
+
+    const sources = page.getByRole('group', { name: 'Included exam sources', exact: true });
+    for (const exam of ['CAPF', 'CSE', 'CDS', 'NDA']) {
+      const source = sources.getByRole('button', { name: new RegExp(`^${exam},`) });
+      if (exam === 'CAPF') await expect(source).toBeEnabled();
+      if (await source.isEnabled() && (await source.getAttribute('aria-pressed') === 'true') !== (exam === 'CAPF')) {
+        await source.click();
+      }
+    }
+    await page.getByRole('button', { name: 'Add entire folder', exact: true }).click();
+    await page.locator('.scope-mobile-bar').getByRole('button', { name: 'Finalise test →', exact: true }).click();
+    const dialog = page.getByRole('dialog', { name: 'Finalise test' });
+    await dialog.getByRole('button', { name: 'All', exact: true }).click();
+    const opened = page.waitForResponse(response => response.url().endsWith('/api/practice-snapshots') && response.request().method() === 'POST');
+    await dialog.getByRole('button', { name: 'Start test →', exact: true }).click();
+    const response = await opened;
+    expect(response.status()).toBe(201);
+    const { id, questions } = await response.json();
+    expect(questions.every((question: { exam: string }) => question.exam === 'CAPF')).toBe(true);
+    const index = questions.findIndex((question: { id: string }) => question.id === 'capf-2021-i-19');
+    expect(index).toBeGreaterThanOrEqual(0);
+    expect(questions[index]).toMatchObject({ exam: 'CAPF', year: 2021, questionNumber: 19, subtopic: 'Mirror and water images',
+      figure: { src: '/question-figures/capf-2021-i-q19-clock.png', after: 'The following figure shows the image of a clock in a plane mirror :' } });
+    expect(questions[index]).not.toHaveProperty('answer');
+    await expect(page).toHaveURL(/\/practice\//);
+    if (index > 0) await page.goto(`/practice/${id}?q=${index}`);
+    const figure = page.locator('.practice-question').getByRole('img', { name: /short hand/ });
+    await expect(figure).toBeVisible();
+    await expect.poll(() => figure.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(150);
+  });
+});

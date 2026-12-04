@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { customPracticeViews } from '../lib/custom-practice.ts';
-import { unpackExplorerInventory } from '../lib/preparation-explorer-inventory.ts';
+import { compactExplorerPage, unpackExplorerInventory } from '../lib/preparation-explorer-inventory.ts';
 import thematicLedger from '../content/thematic-placement-releases.json' with { type: 'json' };
 
 const workerModule = import(new URL('../dist/server/index.js', import.meta.url).href);
@@ -20,9 +20,14 @@ test('lean explorer omits graph edges without changing the public inventory cont
  assert.equal(response.status,200);
  const text=await response.text();
  assert.ok(text.includes('"links":[]'));
+ assert.ok(text.includes('"questionIdsByYear":'));
  assert.ok(Buffer.byteLength(text)<900000,'explorer payload must stay below its old 1.06 MB size after the 24-chapter Mathematics expansion');
  const compact=await fetchApp('/api/pyqs/inventory?preparationExam=NDA&format=compact');
- const explorer=unpackExplorerInventory(await compact.json());
+ const packed=await compact.json();
+ assert.ok(packed.questionYearsById);
+ assert.ok(!Object.hasOwn(packed,'questionIdsByYear'));
+ const explorer=unpackExplorerInventory(packed);
+ assert.deepEqual(unpackExplorerInventory(compactExplorerPage(packed)),explorer);
  const memberIds=new Set(explorer.nodes.flatMap(node=>Object.values(node.questionIdsByExam??{}).flat()));
  assert.equal(Object.keys(explorer.questionYearsById).length,memberIds.size);
  for(const id of memberIds) assert.equal(explorer.questionYearsById[id],full.questionYearsById[id],id);
@@ -136,7 +141,9 @@ test('three target syllabuses expose the agreed paper structure and bounded empt
     }
     const physicalLeaves = activeLeaves.filter(n => n.subjectId === 'subject:geography' && n.id.includes(':physical-geography:'));
     const hazards = 'subtopic:geography:physical-geography:natural-hazard-classification:hazards-by-physical-process';
-    assert.equal(physicalLeaves.length, 95);
+    assert.equal(physicalLeaves.length, 97);
+    assert.ok(physicalLeaves.some(n => n.id.endsWith(':cyclone-name-origins') && n.questionIdsByExam.CAPF.includes('capf-2021-i-116')));
+    assert.ok(physicalLeaves.some(n => n.id.endsWith(':fluvial-sediment-transport') && n.questionIdsByExam.CAPF.includes('capf-2021-i-103')));
     assert.ok(physicalLeaves.some(n => n.id === hazards));
     assert.ok(physicalLeaves.some(n => n.id === 'subtopic:geography:physical-geography:rocks-and-minerals:rock-porosity-and-permeability'));
     assert.ok(physicalLeaves.some(n =>
