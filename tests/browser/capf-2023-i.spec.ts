@@ -60,3 +60,43 @@ test('CAPF 2023 keeps shared table data and three dropped questions in the full 
   await expect(page.getByRole('link', { name: '2023', exact: true })).toHaveAttribute('href', '/papers/capf-2023-i');
   await expect(page.locator('.trends-table thead tr').nth(1).getByRole('columnheader').nth(3)).toHaveText('122 / 125');
 });
+
+test.describe('CAPF source in phone-sized CSAT practice', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+  test('opens a CAPF table question from search and keeps the table in a new session', async ({ page }) => {
+    await page.goto('/?' + new URLSearchParams({ q: 'Among the three vowels', exam: 'CAPF' }).toString());
+    const card = page.locator('.pyq-search-card').filter({ hasText: 'CAPF 2023 · I · Q79' });
+    await expect(card).toBeVisible();
+    const locations = card.getByText('More syllabus locations', { exact: true });
+    if (await locations.count()) await locations.click();
+    await card.locator('a[href*="view=cse-csat"]').click();
+    await expect(page.locator('.scope-cards-heading h3')).toHaveText('Tables');
+
+    const sources = page.getByRole('group', { name: 'Included exam sources', exact: true });
+    const capf = sources.getByRole('button', { name: /^CAPF,/ });
+    await expect(capf).toBeEnabled();
+    if (await capf.getAttribute('aria-pressed') !== 'true') await capf.click();
+    for (const exam of ['CSE', 'CDS', 'NDA']) {
+      const other = sources.getByRole('button', { name: new RegExp(`^${exam},`) });
+      if (await other.isEnabled() && await other.getAttribute('aria-pressed') === 'true') await other.click();
+    }
+    await page.getByRole('button', { name: 'Add entire folder', exact: true }).click();
+    await page.locator('.scope-mobile-bar').getByRole('button', { name: 'Finalise test →', exact: true }).click();
+    const dialog = page.getByRole('dialog', { name: 'Finalise test' });
+    await dialog.getByRole('button', { name: 'All', exact: true }).click();
+    const opened = page.waitForResponse(response => response.url().endsWith('/api/practice-snapshots') && response.request().method() === 'POST');
+    await dialog.getByRole('button', { name: 'Start test →', exact: true }).click();
+    const response = await opened;
+    expect(response.status()).toBe(201);
+    const { questions } = await response.json();
+    expect(questions.every((question: { exam: string }) => question.exam === 'CAPF')).toBe(true);
+    for (const number of [79, 80]) {
+      const question = questions.find((item: { id: string }) => item.id === `capf-2023-i-${number}`);
+      expect(question).toMatchObject({ exam: 'CAPF', year: 2023, questionNumber: number, subtopic: 'Tables',
+        sharedContext: { id: 'capf-2023-i-78-80-vowel-table' } });
+      expect(question).not.toHaveProperty('answer');
+    }
+    await expect(page).toHaveURL(/\/practice\//);
+  });
+});

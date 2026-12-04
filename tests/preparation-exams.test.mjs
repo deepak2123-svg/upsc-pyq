@@ -46,8 +46,14 @@ test('paper-scoped inventories preserve memberships, years and empty topics for 
       const expectedNodes = explorer.nodes.filter(node => view.subjectIds.includes(node.subjectId));
       assert.deepEqual(scoped.nodes, expectedNodes);
       assert.deepEqual(scoped.links, []);
-      const ids = new Set(expectedNodes.flatMap(node => sources.flatMap(source => node.questionIdsByExam?.[source] ?? [])));
-      assert.equal(scoped.totalCount, ids.size);
+      const memberIds = nodes => new Set(nodes.flatMap(node => sources.flatMap(source => node.questionIdsByExam?.[source] ?? [])));
+      const ids = memberIds(expectedNodes);
+      const activeIds = memberIds(expectedNodes.filter(node => !node.id.startsWith('thematic-history:')));
+      assert.equal(scoped.totalCount, activeIds.size);
+      if (['cse-gs', 'nda-gat'].includes(viewId)) {
+        assert.ok(ids.has('capf-2023-i-44'), 'old Geography selections retain Q44');
+        assert.ok(!activeIds.has('capf-2023-i-44'), 'the geometry question is absent from active GS');
+      }
       assert.deepEqual(scoped.questionYearsById, Object.fromEntries([...ids].map(id => [id, full.questionYearsById[id]])));
       if (viewId === 'cse-csat') {
         assert.ok(JSON.stringify(packed).length < JSON.stringify(full).length / 4);
@@ -130,8 +136,9 @@ test('three target syllabuses expose the agreed paper structure and bounded empt
     }
     const physicalLeaves = activeLeaves.filter(n => n.subjectId === 'subject:geography' && n.id.includes(':physical-geography:'));
     const hazards = 'subtopic:geography:physical-geography:natural-hazard-classification:hazards-by-physical-process';
-    assert.equal(physicalLeaves.length, 94);
+    assert.equal(physicalLeaves.length, 95);
     assert.ok(physicalLeaves.some(n => n.id === hazards));
+    assert.ok(physicalLeaves.some(n => n.id === 'subtopic:geography:physical-geography:rocks-and-minerals:rock-porosity-and-permeability'));
     assert.ok(physicalLeaves.some(n =>
       n.label === 'Arid Basin Landforms' && n.parentId === 'topic:geography:physical-geography:geomorphic-processes-and-landforms'));
   }

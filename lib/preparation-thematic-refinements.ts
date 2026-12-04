@@ -5,7 +5,7 @@ type Addition = {
   id: string;
   parentId: string;
   label: string;
-  kind: 'head' | 'subtopic';
+  kind: 'head' | 'topic' | 'subtopic';
   targets?: readonly PreparationExam[];
 };
 
@@ -29,6 +29,20 @@ const legacyAdditions = [
   legacyLeaf('polity:governance:public-policy-and-administration', 'critical-information-infrastructure', 'Critical information infrastructure', ['NDA']),
   legacyLeaf('polity:governance:public-policy-and-administration', 'administrative-reform', 'Administrative reform'),
   legacyLeaf('economy:public-finance:taxation', 'tax-incidence', 'Tax incidence'),
+  legacyLeaf('economy:development:development-policy', 'high-frequency-indicators', 'High-frequency economic indicators'),
+  legacyLeaf('economy:economic-foundations:national-income', 'aggregate-demand-and-saving', 'Aggregate demand and saving'),
+  legacyLeaf('social-development:health-nutrition:nutrition', 'food-nutrient-profiles', 'Food nutrient profiles'),
+  legacyLeaf('geography:physical-geography:rocks-and-minerals', 'rock-porosity-and-permeability', 'Rock porosity and permeability'),
+  legacyLeaf('science:chemistry:materials-and-applications', 'carbon-allotropes', 'Carbon allotropes', sharedScience),
+  legacyLeaf('environment:pollution:pollutants-and-impacts', 'acid-rain', 'Acid rain'),
+  legacyLeaf('geography:indian-geography:industry-and-transport', 'indian-ports', 'Indian ports'),
+  legacyLeaf('history:ancient-india:sources-and-chronology', 'ancient-texts-and-chronology', 'Ancient texts and chronology'),
+  legacyLeaf('international-relations-organisations:regional-groupings:regional-and-plurilateral-forums', 'european-cooperative-security-organisations', 'European cooperative security organisations'),
+  legacyLeaf('international-relations-organisations:international-institutions:global-institutions', 'united-nations-operating-rules', 'United Nations operating rules'),
+  legacyLeaf('history:modern-india-national-movement:social-and-religious-reform', 'western-indian-social-reformers', 'Western Indian social reformers'),
+  legacyLeaf('history:ancient-india:sources-and-chronology', 'archaeological-pottery', 'Archaeological pottery'),
+  legacyLeaf('history:ancient-india:post-mauryan-states', 'vakatakas', 'Vakatakas'),
+  legacyLeaf('international-relations-organisations:india-s-relations:bilateral-relations', 'recurring-military-exercises', 'Recurring military exercises', defence),
 ];
 
 const pdfAdditions: readonly Addition[] = [
@@ -43,6 +57,18 @@ const pdfAdditions: readonly Addition[] = [
   { id: 'pdf-gs:development/economic-fundamentals', parentId: 'subject:pdf-gs:development', label: 'Economic fundamentals', kind: 'head' },
   pdfLeaf('development/economic-fundamentals', 'public-goods', 'Public goods'),
   pdfLeaf('development/economic-fundamentals', 'externalities', 'Externalities'),
+  pdfLeaf('development/topics/02', 'high-frequency-indicators', 'High-frequency economic indicators'),
+  pdfLeaf('development/topics/01', 'aggregate-demand-and-saving', 'Aggregate demand and saving'),
+  pdfLeaf('development/topics/13', 'food-nutrient-profiles', 'Food nutrient profiles'),
+  pdfLeaf('geography/physical-geography/06', 'rock-porosity-and-permeability', 'Rock porosity and permeability'),
+  pdfLeaf('science/topics/02', 'carbon-allotropes', 'Carbon allotropes', sharedScience),
+  pdfLeaf('geography/world-geography/05', 'european-cooperative-security-organisations', 'European cooperative security organisations'),
+  pdfLeaf('geography/world-geography/05', 'united-nations-operating-rules', 'United Nations operating rules'),
+  pdfLeaf('history/modern-india/04', 'western-indian-social-reformers', 'Western Indian social reformers'),
+  { id: 'pdf-gs:history/ancient-india/prehistoric-cultures', parentId: 'pdf-gs:history/ancient-india', label: 'Prehistoric cultures', kind: 'topic' },
+  pdfLeaf('history/ancient-india/prehistoric-cultures', 'neolithic-farming-and-settlement', 'Neolithic farming and settlement'),
+  pdfLeaf('history/ancient-india/19', 'archaeological-pottery', 'Archaeological pottery'),
+  pdfLeaf('history/ancient-india/06', 'vakatakas', 'Vakatakas'),
 ];
 
 export function thematicSyllabusAdditions(

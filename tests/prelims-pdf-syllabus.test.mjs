@@ -127,6 +127,30 @@ test('CAPF 2024 Q63 launches from CDS sets with the exact CAPF source and year',
   assert.ok(!('answer' in question) && !('acceptedAnswers' in question));
 });
 
+test('CAPF 2023 flags enter exact shared topics while rock permeability stays out of landforms', async () => {
+  const expected = [
+    [36, 'pdf-gs:geography/physical-geography/06/reviewed/rock-porosity-and-permeability'],
+    [40, 'pdf-gs:geography/world-geography/01/reviewed/transport-routes'],
+    [77, 'pdf-gs:geography/indian-geography/09/subtopic:geography:indian-geography:agriculture-and-irrigation:food-crops'],
+    [94, 'pdf-gs:development/topics/12/subtopic:economy:industry-services-infrastructure:services-and-infrastructure:energy'],
+  ];
+  for (const [exam, data] of inventory) {
+    for (const [number, leafId] of expected) {
+      const leaf = data.nodes.find(node => node.id === leafId);
+      const id = 'capf-2023-i-' + number;
+      assert.ok(leaf?.questionIdsByExam.CAPF.includes(id), `${exam} Q${number}`);
+      const result = await request(url, { ...recipe(exam, [leaf], 'CAPF'), yearsByExam: { CAPF: [2023] } });
+      assert.equal(result.status, 201);
+      const snapshot = await result.json();
+      assert.ok(snapshot.questions.some(question => question.id === id && question.questionNumber === number
+        && question.exam === 'CAPF' && question.year === 2023 && !Object.hasOwn(question, 'answer')));
+    }
+    const landforms = data.nodes.filter(node => !node.legacyOnly && node.kind === 'subtopic' && node.id.includes(':geomorphic-processes-and-landforms:'));
+    assert.ok(landforms.some(leaf => leaf.questionIdsByExam.CAPF.includes('capf-2023-i-93')));
+    assert.ok(landforms.every(leaf => !leaf.questionIdsByExam.CAPF.includes('capf-2023-i-36')));
+  }
+});
+
 test('reviewed probability and comprehension transfer with original source identity and scoring', async () => {
   const coin = 'capf-2022-i-43';
   const reading = ['cse-2025-csat-1', 'cse-2025-csat-3'];
