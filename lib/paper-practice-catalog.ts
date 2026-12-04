@@ -42,6 +42,7 @@ import nda2018IMathematics from '../content/nda-2018-i-mathematics-official-pape
 import nda2017IIMathematics from '../content/nda-2017-ii-mathematics-official-paper.json' with {type:'json'};
 import nda2017IMathematics from '../content/nda-2017-i-mathematics-official-paper.json' with {type:'json'};
 import nda2016IIMathematics from '../content/nda-2016-ii-mathematics-official-paper.json' with {type:'json'};
+import nda2016IMathematics from '../content/nda-2016-i-mathematics-official-paper.json' with {type:'json'};
 import nda2023IMathematics from '../content/nda-2023-i-mathematics-official-paper.json' with {type:'json'};
 import nda2023IIMathematics from '../content/nda-2023-ii-mathematics-official-paper.json' with {type:'json'};
 import nda2024IMathematics from '../content/nda-2024-i-mathematics-official-paper.json' with {type:'json'};
@@ -141,6 +142,7 @@ const reviewedNdaMathematicsPapers = new Map<string, ReviewedNdaMathematicsRelea
   ['NDA:II:Mathematics:2017', nda2017IIMathematics],
   ['NDA:I:Mathematics:2017', nda2017IMathematics],
   ['NDA:II:Mathematics:2016', nda2016IIMathematics],
+  ['NDA:I:Mathematics:2016', nda2016IMathematics],
   ['NDA:I:Mathematics:2023', nda2023IMathematics],
   ['NDA:I:Mathematics:2024', nda2024IMathematics],
 ]);

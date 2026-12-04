@@ -8,7 +8,7 @@ type Release={
   evidence:{scored:number;droppedQuestions:number[]};
   questions:{
     id:string;questionNumber:number;acceptedAnswers:string[];figureKey?:string;figureAfter?:string;optionFigures?:Record<string,string>;
-    promptLines:string[];sharedContext?:{id:string;promptLines:string[]};source:{originalPage:number;editorialCaveat?:string};
+    promptLines:string[];sharedContext?:{id:string;promptLines:string[]};source:{originalPage:number;originalPages?:number[];editorialCaveat?:string};
   }[];
 };
 const selected=process.env.NDA_MATH_PAPER;
@@ -98,10 +98,10 @@ for(const {paperId,source,evidence,questions} of releases) {
       }
       await page.setViewportSize({width:1600,height:1000});
     }
-    const shared=questions.find(q=>q.sharedContext);
+    const crossPageContext=questions.find(q=>q.sharedContext&&q.source.originalPages?.some(number=>number<q.source.originalPage));
+    const shared=crossPageContext??questions.findLast(q=>q.sharedContext);
     if(shared){
-      const peer=questions.find(q=>q.id!==shared.id&&q.sharedContext?.promptLines.join('\n')===shared.sharedContext?.promptLines.join('\n'))??shared;
-      await navigate(peer.questionNumber);
+      await navigate(shared.questionNumber);
       await page.setViewportSize({width:390,height:844});
       await expect(page.locator('.practice-question')).toContainText(/following|next|questions/i);
     }
