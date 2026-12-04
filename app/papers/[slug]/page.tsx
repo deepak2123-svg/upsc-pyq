@@ -28,13 +28,12 @@ import nda2026IIMathematics from '../../../content/nda-2026-ii-mathematics-offic
 import nda2026IMathematics from '../../../content/nda-2026-i-mathematics-official-paper.json';
 import nda2025IMathematics from '../../../content/nda-2025-i-mathematics-official-paper.json';
 import nda2025IIMathematics from '../../../content/nda-2025-ii-mathematics-official-paper.json';
-import nda2024IMathematics from '../../../content/nda-2024-i-mathematics-official-paper.json';
 import nda2024IIMathematics from '../../../content/nda-2024-ii-mathematics-official-paper.json';
 import nda2023IIMathematics from '../../../content/nda-2023-ii-mathematics-official-paper.json';
 import {getPreparationInventory} from '../../../lib/preparation-catalog';
 import {questionEligible} from '../../../lib/question-review';
 import type {PracticeRecipeV4,PracticeRecipeV5} from '../../../lib/practice-types';
-import {reviewedCapfPaperBySlug,reviewedCsePaperBySlug,reviewedCsePaperSlugs,resolvePaperKeys} from '../../../lib/paper-practice-catalog';
+import {reviewedCapfPaperBySlug,reviewedCsePaperBySlug,reviewedCsePaperSlugs,reviewedNdaMathematicsPaperBySlug,reviewedNdaMathematicsPaperSlugs,resolvePaperKeys} from '../../../lib/paper-practice-catalog';
 import {csePaperName,paperScoringExclusionNotice} from '../../../lib/cse-paper';
 
 type PaperQuestion={id:string;questionNumber:number;preparationScope:string};
@@ -70,13 +69,14 @@ const papers:Record<string,{data:PaperData;title:string;summary:string;notice:st
  'nda-2024-ii-gat':{data:nda2024II,title:'NDA II 2024 · GAT',summary:'149 available / 150 source questions · Q123 withdrawn',notice:'The complete archived Series A key marks Q123 withdrawn; the other 149 questions are available for scored practice.'},
 };
 
-export function generateStaticParams(){return [nda2024IMathematics.paperId,...Object.keys(papers),...reviewedCsePaperSlugs()].map(slug=>({slug}));}
+export function generateStaticParams(){return [...Object.keys(papers),...reviewedCsePaperSlugs(),...reviewedNdaMathematicsPaperSlugs()].map(slug=>({slug}));}
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}){
  const {slug}=await params;
  const cse=reviewedCsePaperBySlug(slug);
  if(cse)return {title:cseTitle(cse)};
  const capf = reviewedCapfPaperBySlug(slug);
- if (slug === nda2024IMathematics.paperId) return {title:'NDA I 2024 · Mathematics'};
+ const nda = reviewedNdaMathematicsPaperBySlug(slug);
+ if (nda) return {title:ndaMathematicsTitle(nda)};
  if (capf) return { title: `CAPF ${capf.release.source.year} · Paper I` };
  const paper=papers[slug];
  return paper?{title:`${paper.title} — full past paper`}:{};
@@ -87,7 +87,8 @@ export default async function PastPaperPage({params}:{params:Promise<{slug:strin
  const cse=reviewedCsePaperBySlug(slug);
  if(cse)return <CsePastPaperPage paper={cse}/>;
  const capf = reviewedCapfPaperBySlug(slug);
- if (slug === nda2024IMathematics.paperId) return <Nda2024IMathematicsPage/>;
+ const nda = reviewedNdaMathematicsPaperBySlug(slug);
+ if (nda) return <ReviewedNdaMathematicsPage paper={nda}/>;
  if (capf) return <CapfPastPaperPage paper={capf}/>;
  const paper=papers[slug];
  if(!paper)notFound();
@@ -114,19 +115,25 @@ export default async function PastPaperPage({params}:{params:Promise<{slug:strin
  </main></>;
 }
 
-function Nda2024IMathematicsPage() {
- const {source,evidence,questions} = nda2024IMathematics;
- const paperKey = 'NDA:I:Mathematics:2024';
- const title = 'NDA I 2024 · Mathematics';
+type ReviewedNdaMathematicsPaper = NonNullable<ReturnType<typeof reviewedNdaMathematicsPaperBySlug>>;
+
+function ndaMathematicsTitle({release:{source}}:ReviewedNdaMathematicsPaper) {
+ return 'NDA '+source.session+' '+source.year+' · Mathematics';
+}
+
+function ReviewedNdaMathematicsPage({paper}:{paper:ReviewedNdaMathematicsPaper}) {
+ const {paperKey,release:{source,evidence,questions}} = paper;
+ const title = ndaMathematicsTitle(paper);
+ const keyDate = new Intl.DateTimeFormat('en-GB',{dateStyle:'long',timeZone:'UTC'}).format(new Date(evidence.releasedAt));
  const recipe: PracticeRecipeV5 = {version:5,paperKeys:[paperKey],order:'newest',count:'all',durationMinutes:source.timeMinutes};
  return <><SiteHeader/><main className="original-paper-page">
   <Link href="/papers">← Practice official papers</Link>
   <header><div className="eyebrow">Archived UPSC final key · Series A</div><h1>{title}</h1><p>{evidence.scored} scored / {questions.length} printed</p></header>
-  <p className="original-paper-notice">UPSC dropped Q{evidence.droppedQuestions.join(', Q')}.</p>
+  {evidence.droppedQuestions.length > 0 && <p className="original-paper-notice">UPSC dropped Q{evidence.droppedQuestions.join(', Q')}.</p>}
   <OfficialPaperLauncher choices={[{label:'Full Mathematics',count:resolvePaperKeys([paperKey]).length,recipe}]} paperTitle={title} timeLimitLabel="Mathematics"/>
   <details className="original-paper-provenance"><summary>Source and answer evidence</summary>
    <p><a href={source.originalPdfUrl}>Original bilingual booklet</a> · <a href={evidence.asset}>Preserved final key</a> · <a href={evidence.listingUrl}>Archived UPSC listing</a></p>
-   <p>UPSC listed the final key on 4 November 2024. The preserved scan matches its listed size and covers all four booklet series.</p>
+   <p>UPSC listed the final key on {keyDate}.</p>
   </details>
   <p><Link href="/prepare/NDA?view=nda-maths" prefetch={false}>Practise by topic</Link> · <Link href="/trends?exam=NDA&amp;view=nda-maths" prefetch={false}>Mathematics trends</Link></p>
  </main></>;

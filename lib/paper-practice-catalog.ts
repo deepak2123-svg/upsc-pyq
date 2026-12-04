@@ -28,6 +28,7 @@ import cse2024Gs from '../content/cse-2024-gs-i-official-paper.json' with {type:
 import cse2025Gs from '../content/cse-2025-gs-i-official-paper.json' with {type:'json'};
 import cse2026Csat from '../content/cse-2026-csat-official-paper.json' with {type:'json'};
 import cse2026Gs from '../content/cse-2026-gs-i-official-paper.json' with {type:'json'};
+import nda2023IMathematics from '../content/nda-2023-i-mathematics-official-paper.json' with {type:'json'};
 import nda2024IMathematics from '../content/nda-2024-i-mathematics-official-paper.json' with {type:'json'};
 import { reviewedCapfReleases } from './reviewed-capf-papers.ts';
 import {CSE_CSAT_PAPER,CSE_GS_PAPER,isCseCsat,type CsePaperExclusionStatus,type PaperScoringExclusion} from './cse-paper';
@@ -95,9 +96,22 @@ export function reviewedCapfPaperBySlug(slug: string) {
   }
 }
 
-const reviewedNdaMathematicsPapers = new Map<string, ReviewedPaperRelease>([
+type ReviewedNdaMathematicsRelease = ReviewedPaperRelease & {
+  source: {session:string;timeMinutes:number};
+  evidence: {scored:number;listingUrl:string;releasedAt:string};
+};
+const reviewedNdaMathematicsPapers = new Map<string, ReviewedNdaMathematicsRelease>([
+  ['NDA:I:Mathematics:2023', nda2023IMathematics],
   ['NDA:I:Mathematics:2024', nda2024IMathematics],
 ]);
+export function reviewedNdaMathematicsPaperSlugs() {
+  return [...reviewedNdaMathematicsPapers.values()].map(release => release.paperId);
+}
+export function reviewedNdaMathematicsPaperBySlug(slug:string) {
+  for (const [paperKey, release] of reviewedNdaMathematicsPapers) {
+    if (release.paperId === slug) return { paperKey, release };
+  }
+}
 const reviewedNdaMathematicsQuestionIds = new Set([...reviewedNdaMathematicsPapers.values()].flatMap(paper => paper.questions.map(question => question.id)));
 export function isReviewedNdaMathematicsQuestion(id: string) { return reviewedNdaMathematicsQuestionIds.has(id); }
 
