@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {formatPracticePrompt} from '../lib/practice-prompt.ts';
 
 const worker=import('../dist/server/index.js');
-const matcher=/^nda-(?:201[6-9]|202[0-2])-i{1,2}-mathematics-reviewed\.json$/;
+const matcher=/^nda-(?:201[6-9]|202[0-2])-(?:i{1,2}|i-ii)-mathematics-reviewed\.json$/;
 const releases=readdirSync('content/staging').filter(file=>matcher.test(file)).sort().map(file=>{
   const paperId=file.replace(/-reviewed\.json$/,'');
   return JSON.parse(readFileSync('content/'+paperId+'-official-paper.json','utf8'));
@@ -46,7 +46,7 @@ for(const release of releases){
       for(const field of ['answer','correctAnswer','acceptedAnswers','explanation']) assert.ok(!Object.hasOwn(q,field));
       if(published.figureKey) {
         assert.equal(createHash('sha256').update(readFileSync('public'+published.figureKey)).digest('hex'),published.source.figureSha256);
-        assert.ok(q.figure);
+        assert.deepEqual(q.figure, {src:published.figureKey,alt:published.figureAlt,...(published.figureAfter && {after:published.figureAfter})});
       }
     }
     const [nda,...others]=await inventories;

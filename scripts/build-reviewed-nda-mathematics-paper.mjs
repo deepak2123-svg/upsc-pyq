@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { ndaMathematicsChapters, NDA_MATHEMATICS_HEAD, NDA_MATHEMATICS_TAXONOMY_VERSION } from '../lib/nda-mathematics-taxonomy.ts';
 
 const paperId = process.argv[2];
-assert.match(paperId ?? '', /^nda-\d{4}-i{1,2}-mathematics$/);
+assert.match(paperId ?? '', /^nda-\d{4}-(?:i{1,2}|i-ii)-mathematics$/);
 const read = path => JSON.parse(readFileSync(path, 'utf8'));
 const write = (path, value) => {
   const content = JSON.stringify(value, null, 2) + '\n';
@@ -26,7 +26,7 @@ const year = source.year;
 const session = source.session;
 const paper = session + ' Mathematics';
 const book = 'NDA ' + session + ' ' + year + ' Mathematics, Series ' + source.bookletSeries;
-assert.equal(paperId, 'nda-' + year + '-' + session.toLowerCase() + '-mathematics');
+assert.equal(paperId, 'nda-' + year + '-' + session.toLowerCase().replace(' & ', '-') + '-mathematics');
 const keyCells = key.firstPassColumns.flat();
 assert.deepEqual(reviewed.map(row => row.number), Array.from({length:count}, (_,i) => i + 1));
 assert.equal(sha256(readFileSync('public' + key.asset)), key.sha256);
@@ -61,11 +61,12 @@ const questions = reviewed.map(row => {
       ? 'UPSC final key, Series A Q' + row.number + ': ' + answers.join(' / ') + '.'
       : 'UPSC dropped this question from scoring.',
     requiresFigure:Boolean(row.figureKey), figureKey:row.figureKey ?? null, figureAlt:row.figureAlt ?? null,
+    ...(row.figureAfter && {figureAfter:row.figureAfter}),
     additionalPaths:[], preparationScope:'maths', classificationTags:['Static'],
     source:{
       dataset:book, exam:'NDA', year, session, paper,
       questionNumber:row.number, questionPaperUrl:source.originalPdfUrl, originalPdfSha256:source.originalPdfSha256,
-      originalPage:row.pdfPage, originalPages, printedPage:row.pdfPage, ...(figureSha256 && {figureSha256}),
+      originalPage:row.pdfPage, originalPages, printedPage:row.printedPage ?? row.pdfPage, ...(figureSha256 && {figureSha256}),
       bookletSeries:'A', paperCode:source.bookletCode, examDate:source.examinationDate, answerStatus:status,
       answerSource:key.url, keyPage:1, keySha256:key.sha256, officialAcceptedOptions:answers, displayedAcceptedOptions:answers,
       optionsReordered:false, classificationRationale:row.rationale, secondPass:row.placementReview, reviewedAt,
@@ -81,6 +82,7 @@ const evidence = {
   url:key.url, listingUrl:key.listingUrl, asset:key.asset, sha256:key.sha256, archived:true, page:1, series:'A',
   totalQuestions:count, droppedQuestions, scored:count-droppedQuestions.length, provenance:key.provenance,
   ...(key.officialUrl && {officialUrl:key.officialUrl}),
+  ...(key.releaseDateBasis && {releaseDateBasis:key.releaseDateBasis}),
 };
 const policy = Object.fromEntries(questions.map(q => [q.id,{
   status:q.source.answerStatus, revision:1, contentRevision:0, preparationScope:'maths',

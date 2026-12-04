@@ -106,8 +106,9 @@ export function PrintPaperClient({ id }: { id: string }) {
       const anchor = question.figure?.after;
       const sharedFigure = anchor && question.sharedContext?.promptLines.includes(anchor);
       const figure = sharedFigure && !prompt.includes(anchor) ? undefined : question.figure;
+      const blocks = formatPracticePrompt(prompt, {options:question.options, sharedContext:question.sharedContext});
       const textLength = prompt.join(" ").length + options.reduce((length, [, option]) => length + option.length, 0);
-      const keepTogether = Boolean(figure || question.optionFigures) || (prompt.length <= 4 && textLength <= 320);
+      const keepTogether = Boolean(figure || question.optionFigures) || blocks.some(block => block.kind === 'data-table') || (prompt.length <= 4 && textLength <= 320);
       return <li key={question.id} className="print-question"
         data-question-id={question.id} data-keep-together={keepTogether || undefined}>
         <div className="print-question-meta">
@@ -115,7 +116,7 @@ export function PrintPaperClient({ id }: { id: string }) {
           <span>{question.exam} {question.year} · {question.paper} · Q{question.questionNumber}</span>
         </div>
         {exclusionLabel && <p className="print-drop-note">{exclusionLabel} · No marks</p>}
-        <PracticePromptView blocks={formatPracticePrompt(prompt, { options: question.options, sharedContext: question.sharedContext })}
+        <PracticePromptView blocks={blocks}
           className="print-question-prompt" figure={figure} underlined={question.underlined} />
         <div className="print-option-list">{options.map(([key, option]) =>
           <div key={key} data-option-key={key}><b>{key}.</b><span><PracticeOptionContent value={option} src={question.optionFigures?.[key]} /></span></div>
