@@ -41,8 +41,15 @@ import nda2018IIMathematics from '../content/nda-2018-ii-mathematics-official-pa
 import nda2018IMathematics from '../content/nda-2018-i-mathematics-official-paper.json' with {type:'json'};
 import nda2017IIMathematics from '../content/nda-2017-ii-mathematics-official-paper.json' with {type:'json'};
 import nda2017IMathematics from '../content/nda-2017-i-mathematics-official-paper.json' with {type:'json'};
+import nda2016IIMathematics from '../content/nda-2016-ii-mathematics-official-paper.json' with {type:'json'};
 import nda2023IMathematics from '../content/nda-2023-i-mathematics-official-paper.json' with {type:'json'};
+import nda2023IIMathematics from '../content/nda-2023-ii-mathematics-official-paper.json' with {type:'json'};
 import nda2024IMathematics from '../content/nda-2024-i-mathematics-official-paper.json' with {type:'json'};
+import nda2024IIMathematics from '../content/nda-2024-ii-mathematics-official-paper.json' with {type:'json'};
+import nda2025IMathematics from '../content/nda-2025-i-mathematics-official-paper.json' with {type:'json'};
+import nda2025IIMathematics from '../content/nda-2025-ii-mathematics-official-paper.json' with {type:'json'};
+import nda2026IMathematics from '../content/nda-2026-i-mathematics-official-paper.json' with {type:'json'};
+import nda2026IIMathematics from '../content/nda-2026-ii-mathematics-official-paper.json' with {type:'json'};
 import { reviewedCapfReleases } from './reviewed-capf-papers.ts';
 import {CSE_CSAT_PAPER,CSE_GS_PAPER,isCseCsat,type CsePaperExclusionStatus,type PaperScoringExclusion} from './cse-paper';
 export type PaperPracticeExam='CSE'|'CAPF'|'CDS'|'NDA';
@@ -133,8 +140,18 @@ const reviewedNdaMathematicsPapers = new Map<string, ReviewedNdaMathematicsRelea
   ['NDA:I:Mathematics:2018', nda2018IMathematics],
   ['NDA:II:Mathematics:2017', nda2017IIMathematics],
   ['NDA:I:Mathematics:2017', nda2017IMathematics],
+  ['NDA:II:Mathematics:2016', nda2016IIMathematics],
   ['NDA:I:Mathematics:2023', nda2023IMathematics],
   ['NDA:I:Mathematics:2024', nda2024IMathematics],
+]);
+const ndaMathematicsCoveragePapers = new Map<string, Pick<ReviewedPaperRelease, 'paperId' | 'questions'>>([
+  ...reviewedNdaMathematicsPapers,
+  ['NDA:II:Mathematics:2023', nda2023IIMathematics],
+  ['NDA:II:Mathematics:2024', nda2024IIMathematics],
+  ['NDA:I:Mathematics:2025', nda2025IMathematics],
+  ['NDA:II:Mathematics:2025', nda2025IIMathematics],
+  ['NDA:I:Mathematics:2026', nda2026IMathematics],
+  ['NDA:II:Mathematics:2026', nda2026IIMathematics],
 ]);
 export function reviewedNdaMathematicsPaperSlugs() {
   return [...reviewedNdaMathematicsPapers.values()].map(release => release.paperId);
@@ -208,7 +225,7 @@ export function getPaperPracticeRows(): PaperPracticeRow[] {
     if (exam === 'NDA' && id.endsWith(':Mathematics')) {
       row.coverage = Object.fromEntries(years.flatMap(year => {
         const key = id + ':' + year;
-        const release = reviewedNdaMathematicsPapers.get(key);
+        const release = ndaMathematicsCoveragePapers.get(key);
         if (!release) return [];
         return [[year, {printed:release.questions.length, available:byCell.get(key)?.length ?? 0, detailsPath:'/papers/'+release.paperId}]];
       }));

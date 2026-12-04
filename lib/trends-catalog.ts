@@ -16,7 +16,8 @@ function thematicPlacements(){
  for(const exam of PREPARATION_EXAMS){
   const inventory=getPreparationInventory(exam),nodes=new Map(inventory.nodes.map(node=>[node.id,node]));
   const resolve=preparationPathResolver(inventory);
-  const csePaths=exam==='CSE' ? new Map(combinedQuestions.filter(question=>question.exam==='CSE')
+  const primaryPaths=exam==='CSE'||exam==='NDA' ? new Map(combinedQuestions
+   .filter(question=>question.exam===exam&&(exam==='CSE'||question.preparationScope==='maths'))
    .map(question=>[question.id,resolve(question as PyqQuestion)])) : undefined;
   const subjects=new Map(inventory.subjects.map(subject=>[subject.id,subject.label]));
   for(const leaf of inventory.nodes.filter(node=>node.kind==='subtopic'&&!node.legacyOnly)){
@@ -36,7 +37,7 @@ function thematicPlacements(){
     const key=`${exam}:${questionId}`;
     const reviewed = reviewedThematicLeaves(inventory, questionId).find(row=>row.viewId===view.id&&row.role==='primary');
     const question = questionsById.get(questionId);
-    const path=csePaths?.get(questionId);
+    const path=primaryPaths?.get(questionId);
     if (reviewed?.leafId===leaf.id && question && (!question.sourcePaperName || question.sourcePaperName===view.paper)) {
       placements.set(key,{...placement,path:resolve(question,{viewId:view.id,scopeIds:[leaf.id]})});
     } else if (!reviewed && leaf.id===path?.subtopicId) placements.set(key,{...placement,path});

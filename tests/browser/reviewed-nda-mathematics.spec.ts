@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync, readdirSync } from 'node:fs';
+import { migrateNdaMathematicsQuestion } from '../../lib/nda-mathematics-taxonomy';
 
 type Release={
   paperId:string;
@@ -27,8 +28,8 @@ for(const {paperId,source,evidence,questions} of releases) {
     await expect(print.getByRole('button',{name:'Print / Save as PDF'})).toBeEnabled({timeout:40_000});
     const printed=print.locator('.print-question');
     await expect(printed).toHaveCount(120);
-    const tableQuestion=questions.find(q=>q.promptLines.some(line=>line.startsWith('|')));
-    if(tableQuestion){
+    const tableQuestions=questions.filter(q=>q.promptLines.some(line=>line.startsWith('|')));
+    for (const tableQuestion of tableQuestions) {
       const tableItem=printed.nth(tableQuestion.questionNumber-1);
       await expect(tableItem.locator('.question-data-table')).toBeVisible();
       await expect(tableItem).toHaveAttribute('data-keep-together','true');
@@ -104,7 +105,7 @@ for(const {paperId,source,evidence,questions} of releases) {
       await page.setViewportSize({width:390,height:844});
       await expect(page.locator('.practice-question')).toContainText(/following|next|questions/i);
     }
-    if(tableQuestion){
+    for (const tableQuestion of tableQuestions) {
       await page.setViewportSize({width:1600,height:1000});
       await navigate(tableQuestion.questionNumber);
       await page.setViewportSize({width:390,height:844});
@@ -147,6 +148,48 @@ for(const {paperId,source,evidence,questions} of releases) {
     if(sharedFigureQuestion){
       await page.goto('/pyqs/NDA/'+source.year+'/'+sharedFigureQuestion.id);
       await expect(page.locator('img[src="'+sharedFigureQuestion.figureKey+'"]')).toBeVisible();
+    }
+    if (paperId === 'nda-2016-ii-mathematics') {
+      await page.goto('/pyqs/NDA/2016/nda-2016-ii-maths-87');
+      const stem = page.locator('.pyq-stem');
+      await expect(stem).toContainText('Consider the parabola');
+      await expect(stem).toContainText(/(?:nearest|closest) to the (?:straight )?line/i);
+      await expect(stem).toContainText('above point');
+    }
+  });
+}
+
+if (!selected || selected === 'nda-2016-ii-mathematics') {
+  test('NDA Mathematics Trends uses the primary chapter and links all published 2023–2026 papers', async ({page}) => {
+    await page.goto('/trends?exam=NDA&view=nda-maths');
+    const table=page.locator('.trends-table');
+    await table.getByRole('button',{name:/NDA Mathematics/}).click();
+    await expect(table.locator('.trend-subcomponent-row').first()).toBeVisible();
+    await expect(table.getByRole('link',{name:'Sequence and Series',exact:true})).toHaveAttribute(
+      'href', '/prepare/NDA?view=nda-maths&scope=topic%3Anda-mathematics%3Anda-mathematics%3Asequence-and-series',
+    );
+    for (const year of [2023,2024,2025,2026]) {
+      for (const session of ['i','ii']) {
+        const slug='nda-'+year+'-'+session+'-mathematics';
+        const header=table.locator('thead tr').nth(1).locator('th').filter({
+          has: page.locator('a[href="/papers/'+slug+'"]'),
+        });
+        await expect(header).toContainText('/ 120');
+        if (year!==2025) continue;
+        const column=await header.evaluate(th=>(th as HTMLTableCellElement).cellIndex);
+        const questions=JSON.parse(readFileSync('content/'+slug+'-official-paper.json','utf8')).questions;
+        const expected:Record<string,number>={};
+        for (const question of questions) {
+          if (!question.answer) continue;
+          const chapter=migrateNdaMathematicsQuestion(question).taxonomyChapter;
+          expected[chapter]=(expected[chapter]??0)+1;
+        }
+        const entries=await table.locator('.trend-subcomponent-row').evaluateAll((rows,index)=>rows.flatMap(row=>{
+          const count=Number(row.querySelectorAll('td')[index].textContent);
+          return count?[[row.querySelector('.trend-subcomponent-title strong')!.textContent,count] as const]:[];
+        }),column);
+        expect(Object.fromEntries(entries)).toEqual(expected);
+      }
     }
   });
 }
