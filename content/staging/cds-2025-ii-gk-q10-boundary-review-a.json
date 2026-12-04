@@ -1,0 +1,966 @@
+{
+  "schema": "cds-2025-ii-gk-q10-boundary-review-v1",
+  "status": "first-boundary-review-complete",
+  "reviewerId": "coverage_validator",
+  "paperId": "cds-2025-ii-gk",
+  "proposalReference": "content/staging/cds-2025-ii-gk-taxonomy-boundaries-01.json",
+  "proposalId": "comparative-chronology-of-indian-social-movements",
+  "baselineGitCommit": "8a2a43ed4066b734b17c8c7c1247ab47e6527cec",
+  "taxonomyVersions": {
+    "pdf": {
+      "NDA": "upsc-prelims-v2-draft:preparation-v1.2-nda-science:NDA:prelims-pdf-v1",
+      "CDS": "upsc-prelims-v2-draft:preparation-v1.2-nda-science:CDS:prelims-pdf-v1",
+      "CSE": "upsc-prelims-v2-draft:preparation-v1.2-nda-science:CSE:placement-review-2026-12:prelims-pdf-v1"
+    },
+    "legacy": {
+      "NDA": "upsc-prelims-v2-draft:preparation-v1.2-nda-science:NDA",
+      "CDS": "upsc-prelims-v2-draft:preparation-v1.2-nda-science:CDS",
+      "CSE": "upsc-prelims-v2-draft:preparation-v1.2-nda-science:CSE:placement-review-2026-12"
+    }
+  },
+  "proposedLeaf": {
+    "viewIds": [
+      "nda-gs",
+      "cds-gk",
+      "cse-gs"
+    ],
+    "leafIds": {
+      "pdf": "pdf-gs:history/modern-india/chronology-of-indian-social-movements/subtopic:history:modern-india-national-movement:chronology-of-indian-social-movements:comparative-chronology",
+      "legacy": "subtopic:history:modern-india-national-movement:chronology-of-indian-social-movements:comparative-chronology"
+    }
+  },
+  "method": "Read the complete stem, options and supplied shared directions for every existing candidate ID from the local bank and the source-verified Q10 packet. Judged whether a solution requires the relative chronology of different movement families. Read the boundary definition and source ID scope; did not consult a second boundary review.",
+  "verifiedTrigger": {
+    "questionId": "cds-2025-ii-gk-010",
+    "pdfPage": 5,
+    "packetReference": "upscpuraan-cds-2025-ii-gk-verified-packets/cds-2025-ii-gk-packet-01.json",
+    "packetSha256": "18f5c5d560bd38a0f1bb5b72747542b5ff5e405f15beae2cf1aeefaa71155da2"
+  },
+  "questionCount": 184,
+  "proposedNewLeafQuestionIds": [
+    "cds-2025-ii-gk-010"
+  ],
+  "historicalRecordsProposedToMove": [],
+  "rows": [
+    {
+      "questionId": "cds-2014-2014-15",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests why the Radcliffe Committee was appointed, specifically the partition boundary assignment. It does not order movement launches."
+    },
+    {
+      "questionId": "cds-2018-2018-2-149",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the leader of the Theosophical Society from four names. The work is one reform body's leadership."
+    },
+    {
+      "questionId": "cds-2025-i-gk-095",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the individual who demarcated the 1947 partition border. The year contextualises that single assignment."
+    },
+    {
+      "questionId": "cds-2025-i-gk-096",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests biographical claims about Muthulakshmi Reddy, including education, profession, office and honour. The options are statements to evaluate, not a sequence of movements."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-010",
+      "outcome": "fits-proposed-leaf",
+      "rationale": "The required ordering compares the launches of Satyashodhak Samaj, Bardoli Satyagraha, and Chipko. Social reform, agrarian mobilisation, and environmental mobilisation supply distinct chronological landmarks."
+    },
+    {
+      "questionId": "cse-2013-gs-i-20",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests the Tebhaga peasants' demand about the division of the crop. No other movement's date or launch is relevant."
+    },
+    {
+      "questionId": "cse-2013-gs-i-40",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests the proposal that prompted Quit India. It asks for a causal trigger within a single movement."
+    },
+    {
+      "questionId": "cse-2013-gs-i-80",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Checks Annie Besant's roles in Home Rule, the Theosophical Society, and Congress. The associations do not have to be ordered."
+    },
+    {
+      "questionId": "cse-2013-gs-i-9",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests how provincial representatives to the Constituent Assembly were selected. It concerns constitutional formation."
+    },
+    {
+      "questionId": "cse-2014-gs-i-26",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the communities responsible for a recurring tree-planting festival. The environmental practice is not compared historically with other campaigns."
+    },
+    {
+      "questionId": "cse-2014-gs-i-50",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Chooses a biodiversity conservation model compatible with traditional livelihoods. There is no historical movement sequence."
+    },
+    {
+      "questionId": "cse-2014-gs-i-81",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the event that ended the 1905 Partition of Bengal. The alternatives give possible endpoint events, while no launches of movements are ordered."
+    },
+    {
+      "questionId": "cse-2014-gs-i-82",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests the objective adopted by the 1929 Congress session. The movement references in other options do not require ordering."
+    },
+    {
+      "questionId": "cse-2015-gs-i-16",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests the law, organisation and historical context of the Rowlatt Satyagraha. The Simon Commission statement checks contemporaneity within that movement's context rather than ordering multiple movement launches."
+    },
+    {
+      "questionId": "cse-2015-gs-i-26",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests the programme of the Congress Socialist Party through statements on tactics and political aims. Founding dates and movement chronology are unnecessary."
+    },
+    {
+      "questionId": "cse-2015-gs-i-46",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the leader of the 1930 Tanjore salt march. The date is supplied and only one campaign is assessed."
+    },
+    {
+      "questionId": "cse-2015-gs-i-48",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies first office holders in two Congress presidency categories. Comparing people by historical firsts does not order different social campaigns."
+    },
+    {
+      "questionId": "cse-2015-gs-i-68",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies which movement contributed to the Congress split. It requires the causal association of one movement with the split."
+    },
+    {
+      "questionId": "cse-2016-gs-i-27",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests FAO agricultural heritage conservation goals. Community practices matter for programme purpose, not for historical sequencing."
+    },
+    {
+      "questionId": "cse-2016-gs-i-49",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests which agitation first adopted Swadeshi and boycott tactics. This identifies one phase of nationalist agitation rather than ordering socially distinct movements."
+    },
+    {
+      "questionId": "cse-2016-gs-i-58",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests the social objective and region associated with Satya Shodhak Samaj alone. No sequence of movements is needed."
+    },
+    {
+      "questionId": "cse-2016-gs-i-69",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Matches Keshab Chandra Sen to reform organisations he helped establish. The three bodies are compared by founder, not chronology."
+    },
+    {
+      "questionId": "cse-2016-gs-i-92",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests the organisational cause of the Surat split. It is a causal question about one Congress division."
+    },
+    {
+      "questionId": "cse-2017-gs-i-15",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the legal provisions of the 1929 Trade Disputes Act. It compares possible provisions rather than labour movements."
+    },
+    {
+      "questionId": "cse-2017-gs-i-24",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests a colonial factories statute and Lokhande's role in organised labour. Evaluating these statements does not require chronological order."
+    },
+    {
+      "questionId": "cse-2017-gs-i-37",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Matches leaders to early nationalist associations. The task concerns institutional office or founding attribution, not sequence."
+    },
+    {
+      "questionId": "cse-2018-gs-i-11",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies a nationalist through writings, travel, and office. Biographical clues are not events the learner must order."
+    },
+    {
+      "questionId": "cse-2018-gs-i-51",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests colonial measures responding to the Santhal Uprising. The timing before or after the uprising is given, and no other social mobilisation is sequenced."
+    },
+    {
+      "questionId": "cse-2018-gs-i-69",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests why Champaran mattered to the relationship between peasant unrest and nationalism. It concerns the character of one satyagraha."
+    },
+    {
+      "questionId": "cse-2018-gs-i-70",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies founders of the Hind Mazdoor Sabha and supplies its establishment year. No other labour or social movement must be dated."
+    },
+    {
+      "questionId": "cse-2018-gs-i-80",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Compares a reform society's foundation with two literary publications and an examination milestone. It has mixed chronological markers, but only one is a social movement."
+    },
+    {
+      "questionId": "cse-2018-gs-i-91",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Orders post-independence changes in government, banking, aviation and territorial integration. These are state and institutional milestones rather than comparative movement launches."
+    },
+    {
+      "questionId": "cse-2019-gs-i-14",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests specific facts about Gandhi's positions, indentured labour and the colonial response to the Salt Law. The statements do not ask for the order of social mobilisations."
+    },
+    {
+      "questionId": "cse-2019-gs-i-15",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Matches three political figures to offices across associations and government. Correct attribution is sufficient."
+    },
+    {
+      "questionId": "cse-2019-gs-i-2",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests the provisions and aims of post-independence land-reform laws. It does not date agrarian mobilisations."
+    },
+    {
+      "questionId": "cse-2019-gs-i-5",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests the Swadeshi Movement's effects on artisan production and national education. The sequence of other movements plays no role."
+    },
+    {
+      "questionId": "cse-2019-gs-i-6",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Several distinct movement kinds appear, but the task matches each with its leader. It does not order their launches or compare milestones."
+    },
+    {
+      "questionId": "cse-2020-gs-i-26",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests the content and cultural impact of Desher Katha in the Swadeshi context. Neither book publication order nor multiple movement launches is asked."
+    },
+    {
+      "questionId": "cse-2020-gs-i-28",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the publisher of a periodical addressed to people subjected to untouchability. It concerns reform publishing and authorship rather than chronology."
+    },
+    {
+      "questionId": "cse-2020-gs-i-32",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests the legal and social issues in the Rakhmabai case, including consent and conjugal rights. Different movements are not sequenced."
+    },
+    {
+      "questionId": "cse-2020-gs-i-35",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies which uprising was called Ulgulan. The options are alternative identities, not entries to put in chronological order."
+    },
+    {
+      "questionId": "cse-2021-gs-i-36",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Matches a place to its correct historical association. The different episodes in the options provide alternative place claims, not a sequence."
+    },
+    {
+      "questionId": "cse-2021-gs-i-43",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the event on a given date, 8 August 1942. The date is an input, and no different movements have to be ordered."
+    },
+    {
+      "questionId": "cse-2021-gs-i-44",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the translator associated with Songs from Prison. This is a work-to-person attribution."
+    },
+    {
+      "questionId": "cse-2021-gs-i-46",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the secretary of the institution later known as Bethune Female School. The change of school name is context."
+    },
+    {
+      "questionId": "cse-2023-gs-i-83",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests the commemorative relationship between National Handloom Day and the Swadeshi launch. One side is a commemorative observance rather than a distinct social movement."
+    },
+    {
+      "questionId": "cse-2025-gs-i-11",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests Raja Ram Mohan Roy's philosophical attitudes and principles of equality. No organisational dates or movement order are needed."
+    },
+    {
+      "questionId": "cse-2025-gs-i-12",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Checks which activities belonged to the Non-Cooperation Programme. It tests one movement's programme rather than outward chronology."
+    },
+    {
+      "questionId": "cse-2025-gs-i-20",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests the aim and planned phases of Non-Cooperation. Its internal sequence fits the movement-specific category."
+    },
+    {
+      "questionId": "cse-2025-gs-i-71",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Matches Gandhi's statement to the occasion on which it was made. The alternative campaigns are possible contexts rather than a required sequence."
+    },
+    {
+      "questionId": "cse-2025-gs-i-73",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the legal defence provided after the Chauri Chaura arrests. This asks for people associated with one incident."
+    },
+    {
+      "questionId": "cse-2025-gs-i-74",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the historical trigger for Gandhi to incorporate anti-untouchability work into his programme. The alternatives are causal candidates rather than movements to order."
+    },
+    {
+      "questionId": "cse-2025-gs-i-78",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the founder of the Self-Respect Movement. No second movement's chronology is involved."
+    },
+    {
+      "questionId": "cse-2026-gs-i-16",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Checks factors contributing to the Forward Bloc's formation. It assesses political alliances and opposition around one founding."
+    },
+    {
+      "questionId": "cse-2026-gs-i-27",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Assesses the effect of conservation work on migratory Amur Falcons and the meaning of the observed return. There is no historical comparison of movements."
+    },
+    {
+      "questionId": "cse-2026-gs-i-9",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Compares what two peasant movements were protesting and assertions about their leadership and location. It does not require their chronological order."
+    },
+    {
+      "questionId": "nda-2014-i-51",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Evaluates the Progressive Writers' Association's concerns and outlook. The political references in the statements do not require ordering literary and social movements."
+    },
+    {
+      "questionId": "nda-2014-i-52",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests the social movements and ideas associated with E. V. Ramaswami Naicker. It requires attribution to a reformer rather than chronology."
+    },
+    {
+      "questionId": "nda-2014-i-53",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests chemical bonding and properties of carbon allotropes. It has no social movement content."
+    },
+    {
+      "questionId": "nda-2014-i-54",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests the goals of Gandhi's Harijan Campaign, including access to public facilities and social work. It concerns one campaign's scope."
+    },
+    {
+      "questionId": "nda-2014-i-55",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Checks regional violations of salt laws and the participation of women and workers in Salt Satyagraha. No independent movements need sequencing."
+    },
+    {
+      "questionId": "nda-2014-i-57",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Checks how Chota Nagpur tribal participants acted during Civil Disobedience. The timeframe is one given movement."
+    },
+    {
+      "questionId": "nda-2014-i-58",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies features of Quit India, including industrial and princely-state mobilisation and Kisan Sabha activity. The statements ask what occurred, not how separate campaigns were ordered."
+    },
+    {
+      "questionId": "nda-2014-i-60",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the regions in which Swadeshi drew serious responses. It is a geographical distribution question within one movement."
+    },
+    {
+      "questionId": "nda-2014-i-61",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the leader associated with the Gudem–Rampa rebellion. The other figures are alternatives rather than chronological landmarks."
+    },
+    {
+      "questionId": "nda-2014-i-69",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the incident after which Non-Cooperation was withdrawn. Bardoli is a distractor and does not create a comparative chronology."
+    },
+    {
+      "questionId": "nda-2015-i-140",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the British official who made a remark about Congress's social base. The formation of Congress supplies context for the remark."
+    },
+    {
+      "questionId": "nda-2015-i-143",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Interprets the central subject of Hind Swaraj from competing readings. There is no chronological task."
+    },
+    {
+      "questionId": "nda-2015-i-145",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the event associated with Pochampally in April 1951. It asks about the launch location of Bhoodan, not its order relative to other movements."
+    },
+    {
+      "questionId": "nda-2015-i-146",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests which figures participated in Sarvodaya. No founding or participation dates need to be ordered."
+    },
+    {
+      "questionId": "nda-2015-ii-130",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests Khilafat aims, leaders and committee decisions. The reference to Non-Cooperation is historical context within the substantive Khilafat claims rather than a comparative sequence."
+    },
+    {
+      "questionId": "nda-2015-ii-141",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the founder of the Rajahmundri Social Reform Association. The year and reform aim are supplied as identifying context."
+    },
+    {
+      "questionId": "nda-2016-i-122",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests Parliament's powers over state formation and territorial changes together with an Article 370 claim. It concerns constitutional provisions, not movement chronology."
+    },
+    {
+      "questionId": "nda-2016-i-139",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests which incident is treated as the first act of one revolt. The competing events concern the outbreak of the same revolt."
+    },
+    {
+      "questionId": "nda-2016-i-140",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Checks civilisational, political and economic arguments in Hind Swaraj. It asks about the text's ideas, not the dated order of movements."
+    },
+    {
+      "questionId": "nda-2016-i-145",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies influences on Gandhi's political thought. The listed thinkers and religion are sources of ideas rather than movements to sequence."
+    },
+    {
+      "questionId": "nda-2016-i-149",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests legal, leadership and organisational developments in Brahmo Samaj. The split is internal to one reform movement."
+    },
+    {
+      "questionId": "nda-2016-ii-119",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the organisation founded by Jyotirao Phule in 1873. A specified founding year is context for one attribution."
+    },
+    {
+      "questionId": "nda-2016-ii-120",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests who popularised the English term Industrial Revolution. It concerns terminology and authorship rather than social mobilisation chronology."
+    },
+    {
+      "questionId": "nda-2016-ii-150",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests who participated in Civil Disobedience and what concurrent activity accompanied it. The question does not compare launch dates."
+    },
+    {
+      "questionId": "nda-2016-ii-56",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Evaluates an explanatory link between Chartism and the British trade union movement. Both histories are British, and their launches do not have to be sequenced."
+    },
+    {
+      "questionId": "nda-2017-i-113",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Separates claimed causes from noncauses of the Revolt of 1857. It assesses the background of one revolt."
+    },
+    {
+      "questionId": "nda-2017-i-128",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies an author of Philosophy of the Bomb. The task is attribution of revolutionary political writing."
+    },
+    {
+      "questionId": "nda-2017-i-129",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests membership, leadership, affiliations and plans of one Chittagong revolutionary group. No independent social campaigns need to be dated."
+    },
+    {
+      "questionId": "nda-2017-i-130",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies a characteristic of Quit India, such as the emergence of parallel governments. It tests events within one movement."
+    },
+    {
+      "questionId": "nda-2017-i-131",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Checks descriptions of Khilafat's aims, leaders, and political support. Its relationship with Non-Cooperation is a factual claim rather than a required sequence."
+    },
+    {
+      "questionId": "nda-2017-i-134",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the person who launched Bardoli on the date already supplied. The question tests one movement's leadership."
+    },
+    {
+      "questionId": "nda-2017-i-135",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies a princely state that did not support Congress during Civil Disobedience. It concerns political alignment within one movement."
+    },
+    {
+      "questionId": "nda-2017-i-136",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies a feature of Kandukuri Viresalingam's reform philosophy. The task assesses educational or social ideas rather than timing."
+    },
+    {
+      "questionId": "nda-2017-ii-121",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Orders four agrarian or civil-resistance campaigns within the pre-independence nationalist era. The shared narrower nationalist-struggle context accounts for all entries."
+    },
+    {
+      "questionId": "nda-2017-ii-122",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Matches a travelogue to the reign of Muhammad Bin Tughlaq. It tests medieval source attribution."
+    },
+    {
+      "questionId": "nda-2017-ii-123",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Distinguishes Sufi saints by the Chishti order. The options are people to identify rather than movements to order."
+    },
+    {
+      "questionId": "nda-2017-ii-124",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the one Gandhi event whose centenary was observed in April 2017. A single event date determines the result."
+    },
+    {
+      "questionId": "nda-2017-ii-134",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests the geographic range and tower form of Nagara temple architecture. It has no social movement chronology."
+    },
+    {
+      "questionId": "nda-2017-ii-135",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the Ashokan edict evidencing a connection with Buddhism. It tests a historical source rather than a sequence of campaigns."
+    },
+    {
+      "questionId": "nda-2017-ii-150",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies Mesopotamian terminology for the Harappans. It tests ancient records and place associations."
+    },
+    {
+      "questionId": "nda-2017-ii-53",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies an author credited with using Industrial Revolution in English. The date range refers to British industry rather than Indian movements."
+    },
+    {
+      "questionId": "nda-2017-ii-54",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the author of The Indian Struggle. The publication title's date range does not require movement ordering."
+    },
+    {
+      "questionId": "nda-2017-ii-55",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Checks the region, participants, aims and methods of the Swadeshi Campaign of 1896. The historical question stays within one campaign."
+    },
+    {
+      "questionId": "nda-2017-ii-56",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies which association Dadabhai Naoroji founded in London in 1866. Its founder, place and date are already given."
+    },
+    {
+      "questionId": "nda-2017-ii-86",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the proposal in the Ilbert Bill. It tests legal jurisdiction under colonial rule."
+    },
+    {
+      "questionId": "nda-2017-ii-88",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies a figure linked to the Sanyasis and Fakirs in the supplied 1857 context. It does not order separate mobilisations."
+    },
+    {
+      "questionId": "nda-2017-ii-89",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the founder of the Avadh Kingdom. This is a polity founder question."
+    },
+    {
+      "questionId": "nda-2017-ii-90",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the founder of the Young Bengal Movement. It addresses one movement's leadership."
+    },
+    {
+      "questionId": "nda-2017-ii-91",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Checks the timing, labour actions and party alignments of Quit India. The statements remain facts about one movement."
+    },
+    {
+      "questionId": "nda-2018-i-101",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests the physical meaning of specific heat, including whether it depends on mass or shape. It has no social movement content."
+    },
+    {
+      "questionId": "nda-2018-i-103",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests refractive index in an optical comparison. It has no historical sequencing task."
+    },
+    {
+      "questionId": "nda-2018-i-104",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the invalid statement about magnetic field lines. It tests physics rather than social mobilisation."
+    },
+    {
+      "questionId": "nda-2018-i-107",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies a metal alloyed with sodium for heat transfer in a nuclear reactor. It asks about materials in an engineering application."
+    },
+    {
+      "questionId": "nda-2018-i-108",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies a metal used in photoelectric cells. It tests materials and the conversion of light into electrical energy."
+    },
+    {
+      "questionId": "nda-2018-i-117",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Checks the theme and organiser of a particular Aadi Mahotsav. It is a question about a contemporary tribal festival, not environmental or social campaign chronology."
+    },
+    {
+      "questionId": "nda-2018-i-121",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests attribution of the first English usage of Industrial Revolution for British industrial change. It does not compare Indian movements."
+    },
+    {
+      "questionId": "nda-2018-i-124",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Checks defining ideas of Renaissance humanism. It concerns an intellectual movement in Europe and asks about values rather than dates."
+    },
+    {
+      "questionId": "nda-2018-i-126",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies a Mughal court robe of honour. It tests court vocabulary."
+    },
+    {
+      "questionId": "nda-2018-i-127",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the reformer who founded a widow-remarriage society in 1866. The date is supplied for a single founding attribution."
+    },
+    {
+      "questionId": "nda-2018-i-128",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies an association from its place, year and representative interests. The options do not ask for their order."
+    },
+    {
+      "questionId": "nda-2018-i-129",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the official who introduced the Permanent Settlement. It tests colonial land-revenue policy and its attribution."
+    },
+    {
+      "questionId": "nda-2018-i-130",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the rebel associated with the battle of Chinhat in the 1857 revolt. It concerns one battle inside one revolt."
+    },
+    {
+      "questionId": "nda-2018-i-136",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the author of Humayun Nama. No movements are compared."
+    },
+    {
+      "questionId": "nda-2018-ii-105",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Classifies chemical compounds by their use as fertilisers. It does not test the chronology of agricultural mobilisation."
+    },
+    {
+      "questionId": "nda-2018-ii-106",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests the chemical formula and water of crystallisation of gypsum. It is a mineral composition question."
+    },
+    {
+      "questionId": "nda-2018-ii-107",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Distinguishes conservation of mass from other laws of chemical combination. It has no historical movement requirement."
+    },
+    {
+      "questionId": "nda-2018-ii-131",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Matches four nationalist authors to books. The required relationships are attributions, not publication or movement chronology."
+    },
+    {
+      "questionId": "nda-2018-ii-137",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies a leader who started the Indian Home Rule League. It asks who founded one organisation."
+    },
+    {
+      "questionId": "nda-2018-ii-142",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the East India Company's Madras settlement. It tests a place name rather than social mobilisations."
+    },
+    {
+      "questionId": "nda-2018-ii-147",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the organisation founded by Bindeshwar Pathak. The prize year and several organisation names do not require ordering them."
+    },
+    {
+      "questionId": "nda-2018-ii-150",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies Bipin Chandra Pal's Congress grouping from alternative political and office claims. The question is biographical."
+    },
+    {
+      "questionId": "nda-2018-ii-53",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Evaluates dyarchy and provincial autonomy under one Government of India Act. It assesses constitutional arrangements rather than movement milestones."
+    },
+    {
+      "questionId": "nda-2018-ii-54",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests Mughal painting and patronage under named emperors. The statement/explanation structure does not ask for a movement sequence."
+    },
+    {
+      "questionId": "nda-2019-i-125",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the 1931 Karachi resolution's policy on state ownership or control. The date is supplied for a single resolution."
+    },
+    {
+      "questionId": "nda-2019-i-73",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests the emphasis of the Azamgarh Proclamation. It assesses the contents of a specific 1857 source."
+    },
+    {
+      "questionId": "nda-2019-i-74",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the Viceroy who made the quoted remark about Gandhi. It is a speaker attribution."
+    },
+    {
+      "questionId": "nda-2019-i-75",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies a businessman from his stated approach to capitalism and cooperation with Gandhi. It asks for one association."
+    },
+    {
+      "questionId": "nda-2019-i-92",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the historian who called Quit India a spontaneous revolution. No other movements must be understood or dated."
+    },
+    {
+      "questionId": "nda-2019-i-94",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Checks the demands of the Kisan manifesto and its association's ties to Congress. It concerns one agrarian organisation, not the sequence of other movements."
+    },
+    {
+      "questionId": "nda-2019-ii-107",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Distinguishes Gandhi-linked struggles by worker participation. Comparing several campaigns by social base does not require ordering their dates."
+    },
+    {
+      "questionId": "nda-2019-ii-123",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the first Cabinet's Education Minister. It tests office-holding rather than movement chronology."
+    },
+    {
+      "questionId": "nda-2019-ii-124",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies who died in exile. The alternatives are figures, not events to place in chronological sequence."
+    },
+    {
+      "questionId": "nda-2019-ii-134",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Checks Dayanand's views on merit and caste and the Vedic response to the West. It concerns one reformer's thought."
+    },
+    {
+      "questionId": "nda-2019-ii-142",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the National College principal during Swadeshi. The time period is given and no movements need sequencing."
+    },
+    {
+      "questionId": "nda-2020-i-ii-111",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the meaning and land purpose of Damin-i Koh. It is a colonial geography and land-policy question."
+    },
+    {
+      "questionId": "nda-2020-i-ii-112",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Checks factual accounts of organisation, proclamations and suppression in the 1857 revolt. It concerns one revolt's features."
+    },
+    {
+      "questionId": "nda-2020-i-ii-60",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Evaluates claims about Jaipal Singh's offices, sports and political activism. Founding a Sabha is one biographical claim rather than a sequence."
+    },
+    {
+      "questionId": "nda-2020-i-ii-82",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies where Gandhi initially formed Satyagraha methods. It compares candidate places, not movements with independent dates."
+    },
+    {
+      "questionId": "nda-2020-i-ii-83",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the Viceroy during the Dandi March. It requires aligning one officeholder with one movement milestone."
+    },
+    {
+      "questionId": "nda-2020-i-ii-84",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies a magazine from the change in its coverage of the Dandi March. It asks for a publication, with one week of editorial reaction as its clue."
+    },
+    {
+      "questionId": "nda-2021-i-117",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests Dayanand Saraswati's beliefs and an attributed meeting. The statements do not require a historical sequence."
+    },
+    {
+      "questionId": "nda-2021-i-118",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests the foundation of the Muhammadan Anglo-Oriental College and Sayyid Ahmad Khan's religious tolerance. It concerns one institution and reformer."
+    },
+    {
+      "questionId": "nda-2021-i-125",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies where and when Gandhi first appeared in public after returning. The possible occasions are alternatives for one biographical first."
+    },
+    {
+      "questionId": "nda-2021-i-126",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the Congress session and year of the Purna Swaraj demand. It asks for one event's place and timing."
+    },
+    {
+      "questionId": "nda-2021-ii-72",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests the reform periodical's language and approach to studying India's past. It is a publication-content question."
+    },
+    {
+      "questionId": "nda-2021-ii-73",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the year when a defined land area was demarcated for the Santhals. It assesses one colonial action rather than cross-movement sequencing."
+    },
+    {
+      "questionId": "nda-2021-ii-80",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests the Harijan Sevak Sangh and the stated grounds of Gandhi's anti-untouchability campaign. The tested association is within one campaign."
+    },
+    {
+      "questionId": "nda-2021-ii-81",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the principles attributed to Paramhansa Mandali's founders. No relative founding dates are required."
+    },
+    {
+      "questionId": "nda-2021-ii-82",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests what 1857 rebels' proclamations said about governance and communities. It concerns the messages of one revolt."
+    },
+    {
+      "questionId": "nda-2021-ii-89",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Evaluates claims about opposition to and content of the Karachi resolution. It assesses the fundamental-rights and economic provisions of one document."
+    },
+    {
+      "questionId": "nda-2022-i-123",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the organiser of Khudai Khidmatgar. It does not compare its dates with other movements."
+    },
+    {
+      "questionId": "nda-2022-i-124",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the organiser of the Mahad Satyagraha. Its date is supplied and the assessment is leadership."
+    },
+    {
+      "questionId": "nda-2022-i-125",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the founder of the Satyashodhak Samaj. No separate movement family is involved."
+    },
+    {
+      "questionId": "nda-2022-ii-122",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the initiator of Bhoodan. It asks for one participant attribution."
+    },
+    {
+      "questionId": "nda-2022-ii-88",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the mover of the Objective Resolution. The date is given for one constitutional event."
+    },
+    {
+      "questionId": "nda-2022-ii-89",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Orders two peasant campaigns and two negotiated political milestones of the same Gandhian nationalist era. Only the two agrarian entries are social movements, so the task remains within the narrower freedom-struggle chronology."
+    },
+    {
+      "questionId": "nda-2022-ii-90",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests the Unionist Party's constituency and position on Partition. It asks about the character of one political party."
+    },
+    {
+      "questionId": "nda-2023-i-116",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the district holding a 1947 referendum. It tests the geography of Partition rather than movements."
+    },
+    {
+      "questionId": "nda-2023-i-79",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Matches Kanaklata Barua's martyrdom to one nationalist movement. The alternative movements are identity choices and do not require ordering."
+    },
+    {
+      "questionId": "nda-2023-ii-136",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Checks Bhoodan's organisers, participation, and first land donation. All claims concern one social movement or its organisation."
+    },
+    {
+      "questionId": "nda-2023-ii-76",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the movement associated with a quoted resolution demanding the end of British rule. It is a source quotation association."
+    },
+    {
+      "questionId": "nda-2024-i-137",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Matches women's associations to their associates. The years attached to the names need not be compared."
+    },
+    {
+      "questionId": "nda-2024-i-138",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Checks the organisations' positions on separate electorate and the provisions of the Communal Award. It concerns representation and constitutional reform, without a sequence of movements."
+    },
+    {
+      "questionId": "nda-2024-i-95",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Orders the Rowlatt Act, Jallianwala Bagh, a Khilafat conference and the Non-Cooperation launch. Every event lies in the closely connected Gandhian mobilisation context; the Act and massacre are contextual events rather than different kinds of social movement."
+    },
+    {
+      "questionId": "nda-2024-ii-101",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Tests positions taken on linguistic reorganisation by Gandhi and the Constituent Assembly. It does not ask for an order of language or social movements."
+    },
+    {
+      "questionId": "nda-2024-ii-102",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the start and end locations of Rajagopalachari's salt march. It concerns the route of one nationalist campaign."
+    },
+    {
+      "questionId": "nda-2024-ii-103",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the site of the first Bhoodan land donation. It is a place attribution inside one movement."
+    },
+    {
+      "questionId": "nda-2024-ii-134",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Matches Kanaklata Barua's death to her movement. The choices provide alternative campaign identities rather than a chronology exercise."
+    },
+    {
+      "questionId": "nda-2024-ii-74",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the last holder of one constitutional office. An officeholder's historical first or last is not cross-movement sequence."
+    },
+    {
+      "questionId": "nda-2025-i-55",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies a colonial Act by its detention provisions. Multiple Acts appear as choices, without an ordering task."
+    },
+    {
+      "questionId": "nda-2025-ii-76",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the presiding figure at the first Kisan Sabha session. Its time and place contextualise one agrarian organisation."
+    },
+    {
+      "questionId": "nda-2025-ii-77",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the founder of the Self-Respect Movement from named reformers. Only one movement is tested."
+    },
+    {
+      "questionId": "nda-2025-ii-80",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Checks Vidyasagar's appointments and a founding claim. The answer requires biographical attribution rather than movement chronology."
+    },
+    {
+      "questionId": "nda-2025-ii-81",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Matches reform figures to a reform organisation or publication. It tests who was responsible for each item, not when these appeared."
+    },
+    {
+      "questionId": "nda-2026-i-124",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Evaluates the timing and scope of the Rowlatt Act and Gandhi's related action. It tests one legal and nationalist episode."
+    },
+    {
+      "questionId": "nda-2026-ii-121",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Identifies the venue of the December 1929 Congress session. It is a place-based historical recall item."
+    },
+    {
+      "questionId": "nda-2026-ii-126",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Matches dates for a reform bill, two societies and a reformer's death. The social and cultural landmarks belong to the existing narrower nineteenth-century reform history, without a comparative sequence across distinct social movement families."
+    },
+    {
+      "questionId": "nda-2026-ii-129",
+      "outcome": "outside-proposed-leaf",
+      "rationale": "Checks plans for Independence Day arising from the Lahore Session, including flags, songs and synchronised timing. All details belong to one Congress decision and its follow-through."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "paperId": "cds-2025-ii-gk",
+  "status": "pending-final-placement-review",
+  "rows": [
+    {
+      "number": 36,
+      "sourcePdfPage": 13,
+      "decision": "reopen",
+      "classificationTag": "Static",
+      "concept": "Identify nitrogen fertilisers from the compounds listed as options.",
+      "affectedViews": ["cds-gk", "cse-gs"],
+      "reason": "The task tests the chemical form of a plant nutrient. Agricultural Economy Inputs covers the economics or management of inputs, and Agricultural science scope is too broad.",
+      "candidate": {
+        "label": "Fertiliser chemistry",
+        "registryParentId": "syllabus:science-technology/chemistry/materials-and-applications",
+        "registryLeafId": "syllabus:science-technology/chemistry/materials-and-applications/fertiliser-chemistry",
+        "legacyLeafId": "subtopic:science:chemistry:materials-and-applications:fertiliser-chemistry",
+        "pdfParentId": "pdf-gs:science/topics/02/materials-and-applications",
+        "pdfLeafId": "pdf-gs:science/topics/02/subtopic:science:chemistry:materials-and-applications:fertiliser-chemistry",
+        "calibrationQuestionIds": ["nda-2024-ii-117", "nda-2018-ii-105", "nda-2022-i-89"],
+        "reviewBoundary": ["Everyday chemicals", "Industrial chemistry", "Plant nutrition", "Agricultural Economy Inputs"]
+      }
+    },
+    {
+      "number": 117,
+      "sourcePdfPage": 43,
+      "decision": "reopen",
+      "classificationTag": "Event-based",
+      "eventDate": "2025-05-04",
+      "concept": "Identify which institutes developed the newly released rice varieties and the reported maturity of one variety.",
+      "affectedViews": ["cds-gk", "cse-gs", "nda-science"],
+      "reason": "The dated release establishes the institutions and named variety traits. The method is supplied in the stem, so the mechanics of crop genomics cannot resolve the two statements.",
+      "candidate": {
+        "label": "Biotechnology advances",
+        "legacyLeafId": "subtopic:current-affairs:science-technology-health:biotechnology-and-public-health:biotechnology-advances",
+        "pdfLeafId": "pdf-gs:current-events/topics/12/subtopic:current-affairs:science-technology-health:biotechnology-and-public-health:biotechnology-advances",
+        "proposedViews": ["nda-gs", "cds-gk", "cse-gs"],
+        "reviewNoFitViews": ["nda-science"],
+        "eventSources": [
+          "https://www.pib.gov.in/MediaInvitationShare.aspx?InvitationID=157676&lang=2&reg=48",
+          "https://www.icar.gov.in/sites/default/files/2026-11/ICAR%20Annual%20Report%202025-26%20English.pdf#page=120"
+        ]
+      }
+    }
+  ]
+}

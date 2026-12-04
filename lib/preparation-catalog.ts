@@ -240,6 +240,13 @@ for (const row of [...cse2026CsatPlacements,...cse2025CsatPlacements,...cse2024C
       if (!members.includes(question.id)) members.push(question.id);
     }
   }
+  if (target === 'CSE') {
+    nodes = nodes.filter(node => node.id !== 'subtopic:polity:governance:public-policy-and-administration:national-academic-and-public-service-institutions');
+  }
+  if (target !== 'CDS') {
+    const chapter = 'topic:current-affairs:defence-security:military-literature';
+    nodes = nodes.filter(node => node.id !== chapter && node.parentId !== chapter);
+  }
   if(target==='NDA')nodes=organiseNdaScience(nodes);
   const byId = new Map<string, { parentId?: string; examCounts: ExamCounts; questionCount: number }>([...subjects, ...nodes].map(n => [n.id, n]));
   const sets = new Map<string, Record<PyqExam, Set<string>>>();

@@ -1,0 +1,714 @@
+{
+  "reviewerId": "coverage_validator",
+  "rows": [
+    {
+      "number": 80,
+      "viewId": "nda-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:development/topics/13/subtopic:social-development:health-nutrition:public-health:health-systems",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The named digital platform is a public-health delivery system for maintaining immunisation records for defined beneficiaries.",
+      "competingRationale": "Vaccination developments covers advances in vaccines and their evaluation. Identifying a government service platform tests the same kind of health administration as the Ayushman Bharat Digital Mission and eSanjeevani questions already in Health systems."
+    },
+    {
+      "number": 4,
+      "viewId": "nda-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:polity/topics/20/scope",
+          "role": "primary"
+        },
+        {
+          "leafId": "pdf-gs:polity/topics/10/subtopic:polity:federalism-local-government:local-government:panchayats",
+          "role": "additional"
+        }
+      ],
+      "rationale": "The first two statements assess the reach of the 106th constitutional amendment across legislative bodies. Panchayat reservation in the last statement requires a separate local-government rule.",
+      "competingRationale": "The Current Events amendment leaf reflects the enactment as news, while the task asks for standing constitutional provisions. The Polity amendment and Panchayat leaves match those two rules."
+    },
+    {
+      "number": 4,
+      "viewId": "cds-gk",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:polity/topics/20/scope",
+          "role": "primary"
+        },
+        {
+          "leafId": "pdf-gs:polity/topics/10/subtopic:polity:federalism-local-government:local-government:panchayats",
+          "role": "additional"
+        }
+      ],
+      "rationale": "The first two statements assess the reach of the 106th constitutional amendment across legislative bodies. Panchayat reservation in the last statement requires a separate local-government rule.",
+      "competingRationale": "The Current Events amendment leaf reflects the enactment as news, while the task asks for standing constitutional provisions. The Polity amendment and Panchayat leaves match those two rules."
+    },
+    {
+      "number": 10,
+      "viewId": "nda-gs",
+      "decision": "gap",
+      "confidence": "medium",
+      "placements": [],
+      "rationale": "Ordering Satyashodhak Samaj, Bardoli Satyagraha and Chipko requires comparative chronology spanning distinct social movements before and after independence. The Modern India taxonomy needs a cross-period social-movement chronology leaf.",
+      "competingRationale": "Anti-caste movements covers only Satyashodhak Samaj. Adding Peasant movements covers Bardoli and still leaves Chipko outside the classification. Post-independence chronology omits two movements."
+    },
+    {
+      "number": 10,
+      "viewId": "cds-gk",
+      "decision": "gap",
+      "confidence": "medium",
+      "placements": [],
+      "rationale": "Ordering Satyashodhak Samaj, Bardoli Satyagraha and Chipko requires comparative chronology spanning distinct social movements before and after independence. The Modern India taxonomy needs a cross-period social-movement chronology leaf.",
+      "competingRationale": "Anti-caste movements covers only Satyashodhak Samaj. Adding Peasant movements covers Bardoli and still leaves Chipko outside the classification. Post-independence chronology omits two movements."
+    },
+    {
+      "number": 10,
+      "viewId": "cse-gs",
+      "decision": "gap",
+      "confidence": "medium",
+      "placements": [],
+      "rationale": "Ordering Satyashodhak Samaj, Bardoli Satyagraha and Chipko requires comparative chronology spanning distinct social movements before and after independence. The Modern India taxonomy needs a cross-period social-movement chronology leaf.",
+      "competingRationale": "Anti-caste movements covers only Satyashodhak Samaj. Adding Peasant movements covers Bardoli and still leaves Chipko outside the classification. Post-independence chronology omits two movements."
+    },
+    {
+      "number": 11,
+      "viewId": "nda-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:current-events/topics/17/subtopic:current-affairs:international-affairs:events-and-diplomacy:conflicts-and-peace-processes",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The task identifies the parties to an India–Pakistan peace agreement. It directly tests the conflict-settlement context of the agreement.",
+      "competingRationale": "South Asia is a valid geographical grouping for the two signatories but covers the regional relationship more broadly. The identified agreement is specifically a bilateral peace process."
+    },
+    {
+      "number": 11,
+      "viewId": "cds-gk",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:current-events/topics/17/subtopic:current-affairs:international-affairs:events-and-diplomacy:conflicts-and-peace-processes",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The task identifies the parties to an India–Pakistan peace agreement. It directly tests the conflict-settlement context of the agreement.",
+      "competingRationale": "South Asia is a valid geographical grouping for the two signatories but covers the regional relationship more broadly. The identified agreement is specifically a bilateral peace process."
+    },
+    {
+      "number": 11,
+      "viewId": "cse-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:current-events/topics/17/subtopic:current-affairs:international-affairs:events-and-diplomacy:conflicts-and-peace-processes",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The task identifies the parties to an India–Pakistan peace agreement. It directly tests the conflict-settlement context of the agreement.",
+      "competingRationale": "South Asia is a valid geographical grouping for the two signatories but covers the regional relationship more broadly. The identified agreement is specifically a bilateral peace process."
+    },
+    {
+      "number": 14,
+      "viewId": "nda-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:polity/topics/05/subtopic:polity:federalism-local-government:state-government:chief-minister-and-ministers",
+          "role": "primary"
+        }
+      ],
+      "rationale": "Identifying the first woman Chief Minister of an Indian state is a milestone tied to the state executive and its Chief Minister office.",
+      "competingRationale": "The separately reviewed Chief Minister label is a parallel label for the same office. The established State Government leaf gives the office its explicit constitutional parent without duplicate placement."
+    },
+    {
+      "number": 14,
+      "viewId": "cds-gk",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:polity/topics/05/subtopic:polity:federalism-local-government:state-government:chief-minister-and-ministers",
+          "role": "primary"
+        }
+      ],
+      "rationale": "Identifying the first woman Chief Minister of an Indian state is a milestone tied to the state executive and its Chief Minister office.",
+      "competingRationale": "The separately reviewed Chief Minister label is a parallel label for the same office. The established State Government leaf gives the office its explicit constitutional parent without duplicate placement."
+    },
+    {
+      "number": 14,
+      "viewId": "cse-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:polity/topics/05/subtopic:polity:federalism-local-government:state-government:chief-minister-and-ministers",
+          "role": "primary"
+        }
+      ],
+      "rationale": "Identifying the first woman Chief Minister of an Indian state is a milestone tied to the state executive and its Chief Minister office.",
+      "competingRationale": "The separately reviewed Chief Minister label is a parallel label for the same office. The established State Government leaf gives the office its explicit constitutional parent without duplicate placement."
+    },
+    {
+      "number": 15,
+      "viewId": "nda-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:current-events/topics/10/subtopic:current-affairs:sports-culture-recognition:awards-and-honours:civilian-honours",
+          "role": "primary"
+        },
+        {
+          "leafId": "pdf-gs:polity/topics/02/reviewed/political-ideas-and-constitutions",
+          "role": "additional"
+        }
+      ],
+      "rationale": "One statement tests who received the Bharat Ratna among its earliest awards. The other independently tests the attribution of the Integral Humanism doctrine.",
+      "competingRationale": "Recipients and institutions is broader than the specific civilian honours category. Using either the awards or political-ideas branch alone would drop the independently tested claim in the other domain."
+    },
+    {
+      "number": 15,
+      "viewId": "cds-gk",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:current-events/topics/10/subtopic:current-affairs:sports-culture-recognition:awards-and-honours:civilian-honours",
+          "role": "primary"
+        },
+        {
+          "leafId": "pdf-gs:polity/topics/02/reviewed/political-ideas-and-constitutions",
+          "role": "additional"
+        }
+      ],
+      "rationale": "One statement tests who received the Bharat Ratna among its earliest awards. The other independently tests the attribution of the Integral Humanism doctrine.",
+      "competingRationale": "Recipients and institutions is broader than the specific civilian honours category. Using either the awards or political-ideas branch alone would drop the independently tested claim in the other domain."
+    },
+    {
+      "number": 15,
+      "viewId": "cse-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:current-events/topics/10/subtopic:current-affairs:sports-culture-recognition:awards-and-honours:civilian-honours",
+          "role": "primary"
+        },
+        {
+          "leafId": "pdf-gs:polity/topics/02/reviewed/political-ideas-and-constitutions",
+          "role": "additional"
+        }
+      ],
+      "rationale": "One statement tests who received the Bharat Ratna among its earliest awards. The other independently tests the attribution of the Integral Humanism doctrine.",
+      "competingRationale": "Recipients and institutions is broader than the specific civilian honours category. Using either the awards or political-ideas branch alone would drop the independently tested claim in the other domain."
+    },
+    {
+      "number": 16,
+      "viewId": "nda-gs",
+      "decision": "gap",
+      "confidence": "medium",
+      "placements": [],
+      "rationale": "The item directly matches three national research, public-administration and diplomatic-training institutions with their locations. Their institutional identification belongs in these general-knowledge views, but no existing leaf spans the three examples.",
+      "competingRationale": "Civil services describes administrative cadres or service organisation, while Cultural institutions covers only a different class of bodies. Neither represents location matching for all three institutions."
+    },
+    {
+      "number": 16,
+      "viewId": "cds-gk",
+      "decision": "gap",
+      "confidence": "medium",
+      "placements": [],
+      "rationale": "The item directly matches three national research, public-administration and diplomatic-training institutions with their locations. Their institutional identification belongs in these general-knowledge views, but no existing leaf spans the three examples.",
+      "competingRationale": "Civil services describes administrative cadres or service organisation, while Cultural institutions covers only a different class of bodies. Neither represents location matching for all three institutions."
+    },
+    {
+      "number": 16,
+      "viewId": "cse-gs",
+      "decision": "no-fit",
+      "confidence": "high",
+      "placements": [],
+      "rationale": "The stem requires recall of the addresses of three independently named institutes. It does not assess their public functions, a governance mechanism or a geographical pattern in the CSE thematic syllabus.",
+      "competingRationale": "A Public policy and governance placement would be justified by a question about what the institutions do or how they administer policy. Here their names are cues to locations alone."
+    },
+    {
+      "number": 17,
+      "viewId": "cds-gk",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:history/medieval-india/10/reviewed/intangible-heritage",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The associations are community and regional festival traditions. The existing Intangible heritage leaf already covers festival-to-community or place associations, including the 2018 CSE example on Chapchar Kut.",
+      "competingRationale": "Regional geography does not supply the festival associations, while the Culture and Heritage Recognition branch concerns institutions or recognition. An existing tradition-focused leaf makes a new gap unnecessary."
+    },
+    {
+      "number": 17,
+      "viewId": "cse-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:history/medieval-india/10/reviewed/intangible-heritage",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The associations are community and regional festival traditions. The existing Intangible heritage leaf already covers festival-to-community or place associations, including the 2018 CSE example on Chapchar Kut.",
+      "competingRationale": "Regional geography does not supply the festival associations, while the Culture and Heritage Recognition branch concerns institutions or recognition. An existing tradition-focused leaf makes a new gap unnecessary."
+    },
+    {
+      "number": 19,
+      "viewId": "nda-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:polity/topics/08/subtopic:polity:federalism-local-government:union-state-relations:financial-relations",
+          "role": "primary"
+        }
+      ],
+      "rationale": "Special Category Status identifies the criteria for differentiated assistance to Indian states, which is a question about Union–State fiscal relations.",
+      "competingRationale": "Terrain and tribal population are individual criteria rather than the governing concepts of geography or tribal policy. No separate knowledge of either field is needed to identify the fiscal classification."
+    },
+    {
+      "number": 19,
+      "viewId": "cds-gk",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:polity/topics/08/subtopic:polity:federalism-local-government:union-state-relations:financial-relations",
+          "role": "primary"
+        }
+      ],
+      "rationale": "Special Category Status identifies the criteria for differentiated assistance to Indian states, which is a question about Union–State fiscal relations.",
+      "competingRationale": "Terrain and tribal population are individual criteria rather than the governing concepts of geography or tribal policy. No separate knowledge of either field is needed to identify the fiscal classification."
+    },
+    {
+      "number": 19,
+      "viewId": "cse-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:polity/topics/08/subtopic:polity:federalism-local-government:union-state-relations:financial-relations",
+          "role": "primary"
+        }
+      ],
+      "rationale": "Special Category Status identifies the criteria for differentiated assistance to Indian states, which is a question about Union–State fiscal relations.",
+      "competingRationale": "Terrain and tribal population are individual criteria rather than the governing concepts of geography or tribal policy. No separate knowledge of either field is needed to identify the fiscal classification."
+    },
+    {
+      "number": 24,
+      "viewId": "nda-science",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "subtopic:science:physics:mechanics:work-energy-and-power",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The outcome follows from the force–displacement dot product. The string pulls radially while instantaneous displacement is tangential.",
+      "competingRationale": "Centripetal force supplies the direction of the pull. The question asks what work that force performs and does not ask about the acceleration or force magnitude."
+    },
+    {
+      "number": 25,
+      "viewId": "nda-science",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "subtopic:science:physics:mechanics:work-energy-and-power",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The rates are the mechanical powers of two processes, each given by work performed divided by elapsed time.",
+      "competingRationale": "The arithmetic produces the result only after the physics definition of power has been applied. That definition, which the question does not supply, is the tested rule."
+    },
+    {
+      "number": 25,
+      "viewId": "cds-gk",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:science/topics/01/subtopic:science:physics:mechanics:work-energy-and-power",
+          "role": "primary"
+        }
+      ],
+      "rationale": "Mechanical power connects the two work figures to their elapsed times, so the stated ratio of powers can determine the unknown time.",
+      "competingRationale": "Applied arithmetic describes the computation after the relationship has been established. The distinguishing knowledge is the physical meaning of power measured by work per unit time."
+    },
+    {
+      "number": 25,
+      "viewId": "cds-maths",
+      "decision": "no-fit",
+      "confidence": "high",
+      "placements": [],
+      "rationale": "The item gives work in joules and compares the delivered powers without stating their relationship to time. A physics definition is required before a proportion can be set up.",
+      "competingRationale": "Time-and-work aptitude applies when its rate model is the subject or the data supplies the relation. The numerical calculation here is incidental to a mechanical power concept."
+    },
+    {
+      "number": 25,
+      "viewId": "cse-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:science/topics/01/subtopic:science:physics:mechanics:work-energy-and-power",
+          "role": "primary"
+        }
+      ],
+      "rationale": "Mechanical power connects the two work figures to their elapsed times, so the stated ratio of powers can determine the unknown time.",
+      "competingRationale": "Applied arithmetic describes the computation after the relationship has been established. The distinguishing knowledge is the physical meaning of power measured by work per unit time."
+    },
+    {
+      "number": 25,
+      "viewId": "cse-csat",
+      "decision": "no-fit",
+      "confidence": "high",
+      "placements": [],
+      "rationale": "The item gives work in joules and compares the delivered powers without stating their relationship to time. A physics definition is required before a proportion can be set up.",
+      "competingRationale": "Time-and-work aptitude applies when its rate model is the subject or the data supplies the relation. The numerical calculation here is incidental to a mechanical power concept."
+    },
+    {
+      "number": 26,
+      "viewId": "nda-science",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "subtopic:science:physics:heat-and-waves:wave-properties",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The count of complete crest–trough cycles determines frequency. Wave speed divided by that frequency determines wavelength.",
+      "competingRationale": "The speed of this sound wave is given, so acoustic speed, medium effects and propagation mechanisms are not tested. The same wavelength–frequency relation applies to waves generally."
+    },
+    {
+      "number": 26,
+      "viewId": "cds-gk",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:science/topics/01/subtopic:science:physics:heat-and-waves:wave-properties",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The solver must calculate frequency from cycles per unit time and connect speed, frequency and wavelength.",
+      "competingRationale": "Sound is the example wave. No principle peculiar to sound production or its speed in a medium is needed to solve the stem."
+    },
+    {
+      "number": 26,
+      "viewId": "cse-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:science/topics/01/subtopic:science:physics:heat-and-waves:wave-properties",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The solver must calculate frequency from cycles per unit time and connect speed, frequency and wavelength.",
+      "competingRationale": "Sound is the example wave. No principle peculiar to sound production or its speed in a medium is needed to solve the stem."
+    },
+    {
+      "number": 30,
+      "viewId": "nda-science",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "subtopic:science:physics:electrostatics:charge-and-electric-field",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The question identifies the static electric charge accumulated by a Van de Graaff generator, which directly assesses electrostatic charge.",
+      "competingRationale": "Potential and capacitance explains an associated effect of the apparatus, but the official key identifies charge as the output and no potential or capacitance is determined."
+    },
+    {
+      "number": 31,
+      "viewId": "nda-gs",
+      "decision": "no-fit",
+      "confidence": "high",
+      "placements": [],
+      "rationale": "The tested concept is the industrial extraction of a metal by electrolysis. The NDA preparation library assigns school science to the separate GAT Science view.",
+      "competingRationale": "The PDF GS projection exposes broad General Science headings, but the extraction route belongs in GAT Science, and the presence of an industrial process does not make it an industrial-geography item."
+    },
+    {
+      "number": 31,
+      "viewId": "nda-science",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "subtopic:science:chemistry:metals-and-metallurgy:extraction-and-refining",
+          "role": "primary"
+        }
+      ],
+      "rationale": "Choosing the metal requires knowing which metal is industrially extracted from a molten compound by electrolysis. The question is about the extraction route.",
+      "competingRationale": "Electrolysis names the process in the stem. Neither an electrode reaction nor electrolysis itself has to be inferred, so the industrial metallurgy leaf is more specific."
+    },
+    {
+      "number": 31,
+      "viewId": "cds-gk",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:science/topics/02/subtopic:science:chemistry:materials-and-applications:metallurgy-and-ores",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The property queried is whether the listed metal is ordinarily extracted by the stated molten-salt process. This is identification of a metallurgical route.",
+      "competingRationale": "The stem supplies electrolysis as the method. Solving does not require an electrochemical cell calculation or a comparison between electrode processes."
+    },
+    {
+      "number": 31,
+      "viewId": "cse-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:science/topics/02/subtopic:science:chemistry:materials-and-applications:metallurgy-and-ores",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The property queried is whether the listed metal is ordinarily extracted by the stated molten-salt process. This is identification of a metallurgical route.",
+      "competingRationale": "The stem supplies electrolysis as the method. Solving does not require an electrochemical cell calculation or a comparison between electrode processes."
+    },
+    {
+      "number": 32,
+      "viewId": "nda-gs",
+      "decision": "no-fit",
+      "confidence": "high",
+      "placements": [],
+      "rationale": "The tested concept is the physical and electronic properties of graphene. The NDA preparation library assigns school science to the separate GAT Science view.",
+      "competingRationale": "The PDF GS projection exposes broad General Science headings, but advanced materials is a science topic, and the question does not ask about industry or policy."
+    },
+    {
+      "number": 32,
+      "viewId": "nda-science",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "subtopic:science:computing-emerging-technologies:emerging-technologies:advanced-materials",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The statements test graphene as a functional material through its thickness, transparency, conductivity and electronic band structure.",
+      "competingRationale": "Allotropes covers the identity or structure of carbon forms. Recognising graphene as a carbon allotrope alone does not determine the specific electronic and physical properties asked."
+    },
+    {
+      "number": 32,
+      "viewId": "cds-gk",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:science/topics/04/subtopic:science:computing-emerging-technologies:emerging-technologies:advanced-materials",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The distinction is among the physical and electronic properties of an advanced material, especially its conductivity and band gap.",
+      "competingRationale": "Carbon compounds is a broad composition family. The question gives the material by name and tests how that known material behaves."
+    },
+    {
+      "number": 32,
+      "viewId": "cse-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:science/topics/04/subtopic:science:computing-emerging-technologies:emerging-technologies:advanced-materials",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The distinction is among the physical and electronic properties of an advanced material, especially its conductivity and band gap.",
+      "competingRationale": "Carbon compounds is a broad composition family. The question gives the material by name and tests how that known material behaves."
+    },
+    {
+      "number": 33,
+      "viewId": "nda-gs",
+      "decision": "no-fit",
+      "confidence": "high",
+      "placements": [],
+      "rationale": "The tested concept is the chemical bonding behind persistence of polymer chains. The NDA preparation library assigns school science to the separate GAT Science view.",
+      "competingRationale": "The PDF GS projection exposes broad General Science headings, but the stem does not examine plastic waste policy or an environmental impact."
+    },
+    {
+      "number": 34,
+      "viewId": "nda-gs",
+      "decision": "no-fit",
+      "confidence": "high",
+      "placements": [],
+      "rationale": "The tested concept is recognition of the carboxyl functional group in a formula. The NDA preparation library assigns school science to the separate GAT Science view.",
+      "competingRationale": "The PDF GS projection exposes broad General Science headings, but identification by chemical formula belongs directly to the NDA Chemistry view."
+    },
+    {
+      "number": 35,
+      "viewId": "nda-gs",
+      "decision": "no-fit",
+      "confidence": "high",
+      "placements": [],
+      "rationale": "The tested concept is bonding, delocalisation and geometry in benzene. The NDA preparation library assigns school science to the separate GAT Science view.",
+      "competingRationale": "The PDF GS projection exposes broad General Science headings, but the molecular-structure question does not test industrial applications or a general-studies topic."
+    },
+    {
+      "number": 35,
+      "viewId": "nda-science",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "subtopic:science:chemistry:chemical-bonding:molecular-structure",
+          "role": "primary"
+        }
+      ],
+      "rationale": "Benzene ring geometry, sigma bonding, electron delocalisation and equalised bond lengths are all assertions about molecular structure.",
+      "competingRationale": "The hydrocarbon class is already given by the named molecule. Identifying a functional group or distinguishing categories of hydrocarbons will not resolve the structural assertions."
+    },
+    {
+      "number": 36,
+      "viewId": "nda-gs",
+      "decision": "no-fit",
+      "confidence": "high",
+      "placements": [],
+      "rationale": "The tested concept is chemical identification of nitrogen fertilisers. The NDA preparation library assigns school science to the separate GAT Science view.",
+      "competingRationale": "The PDF GS projection exposes broad General Science headings, but inputs are used as examples of chemical plant nutrients, with no agricultural economy or agricultural geography outcome tested."
+    },
+    {
+      "number": 36,
+      "viewId": "cds-gk",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:science/topics/11/scope",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The items are identified as nitrogen fertilisers by their agronomic role and chemical form. This fits the existing Agricultural science leaf in CDS GK.",
+      "competingRationale": "Agricultural Economy Inputs is better for the economics, supply or management of inputs. Here the distinction concerns chemical forms of plant nutrients and fertiliser identity."
+    },
+    {
+      "number": 37,
+      "viewId": "nda-gs",
+      "decision": "no-fit",
+      "confidence": "high",
+      "placements": [],
+      "rationale": "The tested concept is d-block electron configurations in periodic classification. The NDA preparation library assigns school science to the separate GAT Science view.",
+      "competingRationale": "The PDF GS projection exposes broad General Science headings, but element identification by electron occupancy belongs to Chemistry in GAT Science."
+    },
+    {
+      "number": 37,
+      "viewId": "nda-science",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "subtopic:science:chemistry:matter-and-reactions:periodic-properties",
+          "role": "primary"
+        }
+      ],
+      "rationale": "Recognising the incomplete inner d-subshell occupancy characteristic of transition elements directly tests their periodic properties.",
+      "competingRationale": "Periodic table and trends is a less specific fit because the task asks for the general electronic configuration of one element family, rather than a trend or the structure of the table."
+    },
+    {
+      "number": 38,
+      "viewId": "nda-gs",
+      "decision": "no-fit",
+      "confidence": "high",
+      "placements": [],
+      "rationale": "The tested concept is variable oxidation numbers of a transition metal. The NDA preparation library assigns school science to the separate GAT Science view.",
+      "competingRationale": "The PDF GS projection exposes broad General Science headings, but the stem asks about a chemical property, without testing minerals, geography or economic uses."
+    },
+    {
+      "number": 39,
+      "viewId": "nda-gs",
+      "decision": "no-fit",
+      "confidence": "high",
+      "placements": [],
+      "rationale": "The tested concept is recognition of an inorganic gas by its typical odour. The NDA preparation library assigns school science to the separate GAT Science view.",
+      "competingRationale": "The PDF GS projection exposes broad General Science headings, but the distinctive odour is an everyday chemistry property, without any pollution or environmental effect tested."
+    },
+    {
+      "number": 39,
+      "viewId": "nda-science",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "subtopic:science:chemistry:materials-and-applications:everyday-chemicals",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The question recognises a common inorganic gas by its characteristic everyday odour.",
+      "competingRationale": "Atomic structure or reaction classification would require a formula, bonding model or reaction equation. The question tests the observed identifying property alone."
+    },
+    {
+      "number": 39,
+      "viewId": "cds-gk",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:science/topics/02/subtopic:science:chemistry:materials-and-applications:everyday-chemicals",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The question tests the association of a common gas with a familiar observable property, which is ordinary chemical identification.",
+      "competingRationale": "Pollution and toxicology would require information about emissions, exposure or effects. The prompt merely distinguishes among the listed gases by odour."
+    },
+    {
+      "number": 39,
+      "viewId": "cse-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:science/topics/02/subtopic:science:chemistry:materials-and-applications:everyday-chemicals",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The question tests the association of a common gas with a familiar observable property, which is ordinary chemical identification.",
+      "competingRationale": "Pollution and toxicology would require information about emissions, exposure or effects. The prompt merely distinguishes among the listed gases by odour."
+    },
+    {
+      "number": 40,
+      "viewId": "nda-gs",
+      "decision": "no-fit",
+      "confidence": "high",
+      "placements": [],
+      "rationale": "The tested concept is classification of a precipitation reaction by double displacement. The NDA preparation library assigns school science to the separate GAT Science view.",
+      "competingRationale": "The PDF GS projection exposes broad General Science headings, but identifying the exchange of ions in the equation is a Chemistry outcome."
+    },
+    {
+      "number": 41,
+      "viewId": "nda-gs",
+      "decision": "no-fit",
+      "confidence": "high",
+      "placements": [],
+      "rationale": "The tested concept is the order of ranks in animal taxonomy. The NDA preparation library assigns school science to the separate GAT Science view.",
+      "competingRationale": "The PDF GS projection exposes broad General Science headings, but the task assesses classification ranks in Biology, without testing biodiversity distribution or conservation."
+    }
+  ]
+}

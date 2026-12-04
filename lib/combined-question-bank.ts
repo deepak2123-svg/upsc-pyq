@@ -75,6 +75,7 @@ import cds2025IGkDraft from '../content/staging/cds-2025-i-gk-import-draft.json'
 import { geomorphicClassificationRevision, geomorphicReviewPlacements, getGeomorphicDefencePath } from "./geomorphic-review-placements.ts";
 
 import { reviewedCapfReleases } from './reviewed-capf-papers.ts';
+import { cdsGkPilotQuestions } from './cds-gk-pilot-release.ts';
 
 // Bound the catalogue's TypeScript shape instead of constructing an exponentially
 // large union from every imported JSON variant. This does not discard runtime fields.
@@ -117,6 +118,12 @@ const freshPlacementIds=new Set([...capfQuestions,...cse2021Gs.questions,...cse2
 const officialQuestions:BankQuestion[]=([...officialNda2022IIMathematicsPaper.questions,...officialNda2022IMathematicsPaper.questions,...officialNda2021IIMathematicsPaper.questions,...officialNda2021IMathematicsPaper.questions,...officialNda2023IMathematicsPaper.questions,...officialNda2023IIMathematicsPaper.questions,...officialNda2024IMathematicsPaper.questions,...officialNda2024IIMathematicsPaper.questions,...officialNdaPaper.questions,...officialNda2025IIMathematicsPaper.questions,...officialNda2025IMathematicsPaper.questions,...officialNda2014IPaper.questions,...officialNda2014IIPaper.questions,...officialNdaIIPaper.questions,...officialNdaIMathematicsPaper.questions,...officialNdaIIMathematicsPaper.questions,...officialNda2025IIPaper.questions,...officialNda2025IPaper.questions,...reviewedNda2024IIPaper.questions,...officialNda2024IPaper.questions,...officialNda2023IIPaper.questions,...officialNda2023IPaper.questions,...officialNda2022IIPaper.questions,...officialNda2022IPaper.questions,...officialNda2021IIPaper.questions,...officialNda2021IPaper.questions,...officialNda2020CombinedPaper.questions,...officialNda2019IIPaper.questions,...officialNda2019IPaper.questions,...officialNda2018IIPaper.questions,...officialNda2018IPaper.questions,...officialNda2017IIPaper.questions,...officialNda2017IPaper.questions,...officialNda2016IPaper.questions,...officialNda2016IIPaper.questions,...officialNda2015IIPaper.questions,...officialNda2015IPaper.questions] as unknown as BankQuestion[]).map(q=>migrateNdaMathematicsQuestion(q));
 officialQuestions.push(...cds2025IGkDraft.questions as BankQuestion[],...cse2026Gs.questions as BankQuestion[],...cse2026Csat.questions as BankQuestion[],...cse2025Gs.questions as BankQuestion[],...cse2025Csat.questions as BankQuestion[],...cse2024Gs.questions as BankQuestion[],...cse2024Csat.questions as BankQuestion[],...cse2023Gs.questions as BankQuestion[],...cse2023Csat.questions as BankQuestion[],...cse2022Gs.questions as BankQuestion[],...cse2022Csat.questions as BankQuestion[],...cse2013Csat.questions as BankQuestion[],...cse2013Gs.questions as BankQuestion[],...cse2014Csat.questions as BankQuestion[],...cse2014Gs.questions as BankQuestion[],...cse2015Csat.questions as BankQuestion[],...cse2015Gs.questions as BankQuestion[],...cse2016Csat.questions as BankQuestion[],...cse2016Gs.questions as BankQuestion[],...cse2017Csat.questions as BankQuestion[],...cse2017Gs.questions as BankQuestion[],...cse2018Csat.questions as BankQuestion[],...cse2018Gs.questions as BankQuestion[],...cse2019Csat.questions as BankQuestion[],...cse2019Gs.questions as BankQuestion[],...cse2020Csat.questions as BankQuestion[],...cse2020Gs.questions as BankQuestion[],...cse2021Csat.questions as BankQuestion[],...cse2021Gs.questions as BankQuestion[]);
 officialQuestions.push(...capfQuestions);
+for (const question of cdsGkPilotQuestions) {
+  if (officialQuestions.some(existing => existing.id === question.id) || ids.has(question.id)) {
+    throw new Error('CDS II 2025 GK pilot collides with canonical question ' + question.id);
+  }
+}
+officialQuestions.push(...cdsGkPilotQuestions);
 const capfBaselines = reviewedCapfReleases.flatMap(paper => Object.entries(paper.baselines));
 const reviewedBaseById = new Map(reviewedBaseQuestions.map(question => [question.id, question]));
 for (const [id, baseline] of capfBaselines) {

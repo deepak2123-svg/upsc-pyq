@@ -25,6 +25,11 @@ export type PyqQuestion = {
   options: Record<string, string>;
   answer: string;
   acceptedAnswers?: string[];
+  originalPaperOnly?: boolean;
+  sourcePaperName?: string;
+  sourceMarking?: { positive: number; negative: number };
+  boldItalic?: string[];
+  codeColumns?: string[];
   explanation: string;
   taxonomyId?: string | null;
   taxonomyHead?: string | null;
@@ -161,6 +166,7 @@ function slug(value: string) {
 }
 
 function questionPath(question: PyqQuestion,canonicalLabels:boolean) {
+  if (question.originalPaperOnly) return null;
   if (
     question.subject === "General Studies" &&
     question.topic === "General" &&

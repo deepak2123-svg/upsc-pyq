@@ -31,12 +31,14 @@ function loadLayout(label, evidence, baseline) {
     }
   }
   const hashes = new Map();
-  for (const { questionId, expectedSourceTextHash, expectedOptionsHash } of evidence.questions) {
+  for (const { questionId, expectedSourceTextHash, expectedOptionsHash, expectedAnswerHash } of evidence.questions) {
     check(typeof expectedSourceTextHash === 'string' && sha256Pattern.test(expectedSourceTextHash),
       `Invalid expected source text hash for ${questionId} in ${label} evidence.`);
     check(typeof expectedOptionsHash === 'string' && sha256Pattern.test(expectedOptionsHash),
       `Invalid expected options hash for ${questionId} in ${label} evidence.`);
-    hashes.set(questionId, { expectedSourceTextHash, expectedOptionsHash });
+    check(typeof expectedAnswerHash === 'string' && sha256Pattern.test(expectedAnswerHash),
+      `Invalid expected accepted-answer hash for ${questionId} in ${label} evidence.`);
+    hashes.set(questionId, { expectedSourceTextHash, expectedOptionsHash, expectedAnswerHash });
   }
   const previous = new Map();
   for (const row of baseline.runtime) {

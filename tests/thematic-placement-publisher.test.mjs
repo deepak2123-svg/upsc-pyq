@@ -15,6 +15,7 @@ const evidenceId = 'capf-example';
 const source = { questionId, exam: 'CAPF', year: 2025 };
 const expectedSourceTextHash = 'a'.repeat(64);
 const expectedOptionsHash = 'c'.repeat(64);
+const expectedAnswerHash = 'e'.repeat(64);
 const before = { version: 1, releases: [] };
 
 function evidence(prefix) {
@@ -28,7 +29,7 @@ function evidence(prefix) {
       ],
     }],
     questions: [{
-      questionId, paperId: evidenceId, number: 1, expectedSourceTextHash, expectedOptionsHash,
+      questionId, paperId: evidenceId, number: 1, expectedSourceTextHash, expectedOptionsHash, expectedAnswerHash,
       decisions: THEMATIC_TARGETS.map(viewId => ({
         viewId,
         reviews: ['a-reviewer', 'b-reviewer'].map(reviewerId => ({
@@ -71,12 +72,12 @@ test('builds stable before guards and reviewed placements in both layouts', () =
     revision: 'pilot-1',
     placements: [
       {
-        questionId, target: 'NDA', viewId: 'nda-gs', expectedSourceTextHash, expectedOptionsHash,
+        questionId, target: 'NDA', viewId: 'nda-gs', expectedSourceTextHash, expectedOptionsHash, expectedAnswerHash,
         primaryLeafId: null, additionalLeafIds: [], previousLeafIds: ['pdf-nda-gs'],
         legacy: { primaryLeafId: null, additionalLeafIds: [], previousLeafIds: [] },
       },
       {
-        questionId, target: 'NDA', viewId: 'nda-maths', expectedSourceTextHash, expectedOptionsHash,
+        questionId, target: 'NDA', viewId: 'nda-maths', expectedSourceTextHash, expectedOptionsHash, expectedAnswerHash,
         primaryLeafId: 'pdf-nda-maths', additionalLeafIds: [], previousLeafIds: ['pdf-counting'],
         legacy: { primaryLeafId: 'legacy-nda-maths', additionalLeafIds: [], previousLeafIds: ['legacy-counting'] },
       },
@@ -103,6 +104,20 @@ test('requires the same options hash in both reviewed layouts', () => {
   assert.throws(() => buildThematicPlacementRelease(input), /disagree on source question IDs or hashes/);
   delete input.legacyEvidence.questions[0].expectedOptionsHash;
   assert.throws(() => buildThematicPlacementRelease(input), /Invalid expected options hash/);
+});
+
+test('requires the same accepted-answer hash in both reviewed layouts', () => {
+  const input = fixture();
+  input.legacyEvidence.questions[0].expectedAnswerHash = 'f'.repeat(64);
+  assert.throws(() => buildThematicPlacementRelease(input), /disagree on source question IDs or hashes/);
+  delete input.legacyEvidence.questions[0].expectedAnswerHash;
+  assert.throws(() => buildThematicPlacementRelease(input), /Invalid expected accepted-answer hash/);
+});
+
+test('blocks a reopened decision even if two previous reviewers agreed', () => {
+  const input = fixture();
+  input.officialEvidence.questions[0].decisions[0].reopenReason = 'The independent crosswalk found the stem tests a different concept.';
+  assert.throws(() => buildThematicPlacementRelease(input), /Reopened semantic decision/);
 });
 
 test('rejects divergent affirmative and no-fit decisions between layouts', () => {

@@ -89,6 +89,10 @@ function decide(row, leaves, label, errors) {
     errors.push(`Reviewer identities must differ for ${label}.`);
     return;
   }
+  if (row.reopenReason !== undefined) {
+    errors.push(hasEvidence(row.reopenReason) ? `Reopened semantic decision for ${label}.` : `Missing reopening reason for ${label}.`);
+    return;
+  }
   const needsAdjudication = first.outcome !== second.outcome
     || [first, second].some(review => review.decision === 'gap' || review.confidence !== 'high' || review.placements.length > 2);
   if (!row.adjudication) {

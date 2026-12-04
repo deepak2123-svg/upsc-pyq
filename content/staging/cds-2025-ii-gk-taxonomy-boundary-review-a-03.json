@@ -1,0 +1,1666 @@
+{
+  "schemaVersion": 1,
+  "paperId": "cds-2025-ii-gk",
+  "reviewerId": "cds_pilot_evidence",
+  "status": "first-semantic-pass-complete",
+  "reviewedAt": "2026-12-03T16:22:36.819Z",
+  "boundariesPath": "content/staging/cds-2025-ii-gk-taxonomy-boundaries-03.json",
+  "boundariesSha256": "fd531b9e42b88c092297cff4ca92c6d79a79f65e30a781be1ee127ffde0e840a",
+  "method": "Read each captured candidate stem and all displayed options from the combined question bank. Compare the solving concept to the proposal inclusions and exclusions. Existing leaf memberships define the candidate queue only.",
+  "outcomeMeaning": "Fits identifies a candidate for independent review. Outside means leave this migration unchanged. Needs-adjudication means the proposal boundary requires a deciding review. This staged pass does not approve taxonomy or question placements.",
+  "uniqueReviewedQuestionCount": 232,
+  "boundaryDecisionCount": 233,
+  "counts": {
+    "fits-proposed-leaf": 1,
+    "outside-proposed-leaf": 230,
+    "needs-adjudication": 2
+  },
+  "proposals": [
+    {
+      "number": 107,
+      "rows": [
+        {
+          "questionId": "capf-2019-i-27",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the theme of a specific UNFPA report edition.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "564e6533886b379a4e6b6123a91bb92293321f574518f4063bb4b3f688c739d5"
+        },
+        {
+          "questionId": "capf-2020-i-46",
+          "outcome": "needs-adjudication",
+          "rationale": "Tests the Census of India's worker classification scheme. The official-statistics scope may cover enumeration categories, though the draft specifies surveys.",
+          "confidence": "medium",
+          "reviewedQuestionSha256": "8f0ff958b4725d2aeedd4f4b84b244f6de6f56130c949881ec8813235001e185"
+        },
+        {
+          "questionId": "capf-2020-i-47",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the reported employment shares from one round of the PLFS.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "c7be6e5b8e8ed7075bb42bc63aff991ae39b670c834eb710e8a5b8dcfb9d78f0"
+        },
+        {
+          "questionId": "capf-2026-i-14",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests India's production rankings for milk, steel and wheat.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "64c32ec134872ef6c600fd71852c2a202056734b9a3f366e18801f29e3118cf6"
+        },
+        {
+          "questionId": "capf-2026-i-87",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Matches land ecosystem protection to its Sustainable Development Goal.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "bcf4893e7857cb94fd023036632c884fb78b4a462bf2d332cd35eb10a9d17202"
+        },
+        {
+          "questionId": "cds-2013-2013-69",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the National Development Council, constitutional planning powers and Panchayat planning responsibilities.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "72135a7244d46edca9b3b460252ce2444c2cbf62cf4b0f8915846c784473416f"
+        },
+        {
+          "questionId": "cds-2013-2013-98",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the composition of the National Development Council.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "b7bf6acd22a083d36bfa830019b8238fb23c5ebb4c2516e05e08dd4b030ecd43"
+        },
+        {
+          "questionId": "cds-2014-2014-57",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies institutions participating in economic planning in India.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "48a44a9a6cd0c4c9bfbd5177ae464529df84b24b43cf3ec7e2c48ef551a4c51c"
+        },
+        {
+          "questionId": "cds-2015-2015-42",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies which planning institution NITI Aayog replaced.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "5f1200f87f5339b457bc7caa31154b55b77cf84af85c3a675660392b765cf212"
+        },
+        {
+          "questionId": "cds-2017-2-27",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Compares horticultural production and acreage in a specified year.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "4d7ea35213ad535926ae49a938ef51353c86684c77249b552d81666f6b9e0451"
+        },
+        {
+          "questionId": "cds-2025-2025-1-62",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Matches Five-Year Plans with their economic and social objectives.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "3a7e9525c36d4c704fb021e251061681e68ebb7a4070b9a0f9c2ed98a964242c"
+        },
+        {
+          "questionId": "cds-2025-2025-2-145",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the NITI Aayog scheme supporting state institutions for transformation.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "8242cdcda8baf8a252be098e799878de68493ee8919731c0e5f4e082dac2b171"
+        },
+        {
+          "questionId": "cds-2025-i-gk-069",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Defines flexi workers by their employment arrangement.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "9feab7b7c4b1997ac73d68861f81039de2db4cdf3360d785480ccff60dc4876a"
+        },
+        {
+          "questionId": "cds-2025-i-gk-085",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests membership and chairmanship of the NITI Aayog Governing Council.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "17e24b68c5e68152f29830851bb7dec219d420e56b56c99718d863ef8adfe719"
+        },
+        {
+          "questionId": "cse-2013-gs-i-19",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests whether the planning and zonal bodies are named in the Constitution.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "1e42bfb11683bf8586b4847e6d326a2267e7f3955bb8d5b3c459c6f3051ca37d"
+        },
+        {
+          "questionId": "cse-2013-gs-i-67",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Defines disguised unemployment using marginal productivity.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "4726232e26f0830ba094641bf9e118919a73fee7fb17b62c8a47bb46c210cf9b"
+        },
+        {
+          "questionId": "cse-2013-gs-i-99",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the concept and boundaries of national income.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "33844b97a103f47d55b5f157de2aa25ec4b5ef843873c60de32d07926c1c7517"
+        },
+        {
+          "questionId": "cse-2014-gs-i-29",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the objective of the Twelfth Five-Year Plan.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "f20265523b17c26478470342cc6c48ccd9f3367ce6d7ce651bd595b13acb1074"
+        },
+        {
+          "questionId": "cse-2014-gs-i-4",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Matches drought and watershed programmes with their administering ministries.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "909149ddeccbd2fa9ffe06b464e84a2809e33f838fb44a46fd997305f843a573"
+        },
+        {
+          "questionId": "cse-2015-gs-i-43",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the purpose and identity of the Rio+20 conference.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "e921382ca5c0ee33467b4c46d90846aa031778a9b9988240fb15ae0f6f9d0f7d"
+        },
+        {
+          "questionId": "cse-2015-gs-i-62",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the purpose and launch of two irrigation and water-use programmes.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "8fc2d2f561ac08f0d7b0f040ad2317aad091db3c9e0599490c7ab7bfd30f1def"
+        },
+        {
+          "questionId": "cse-2015-gs-i-81",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Compares past trends in GDP levels and real growth rates.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "7994b12e27df667c46064a571e287095d568cdc321b3c9ffb262965d57522cd8"
+        },
+        {
+          "questionId": "cse-2016-gs-i-2",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests components of an international hunger index, with no Indian survey mandate at issue.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "5683dfd930ff9f5357798843ed6734c391a21fd2324ef123761a02b063934550"
+        },
+        {
+          "questionId": "cse-2016-gs-i-57",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests Agenda 21's origins and sustainable-development purpose.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "10c31946d56aa27e2547c539e93be8a31f50616a9117b81a9b8359cb07a28044"
+        },
+        {
+          "questionId": "cse-2016-gs-i-98",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the origin and adoption horizon of the SDGs.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "db082268c861305b408f5fac1c310961eea2557c88093a04639b58c934303e25"
+        },
+        {
+          "questionId": "cse-2017-gs-i-63",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the National Career Service's institutional ownership and programme objectives.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "5186d4525600c98cd8eea0e6caeaab34ec1c9bc69c32fdc1d799f387baf02ce8"
+        },
+        {
+          "questionId": "cse-2017-gs-i-77",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests changes in external trade, FDI and reserves after 1991 liberalisation.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "db8b53fe54c493809d8146af542217a0ae13e45e2c34686c63e09f97f7800d9b"
+        },
+        {
+          "questionId": "cse-2018-gs-i-3",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Compares social composition and income findings from a named agricultural household survey round.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "f0f5299f39d88afa18db741e4707626080ced33e4dae76bd29572cd54ff66380"
+        },
+        {
+          "questionId": "cse-2018-gs-i-70",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the founders of a labour union.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "1b7532fa7bd86bef428a68402fc96431428610c17a34c81f882d4b32aa9f1050"
+        },
+        {
+          "questionId": "cse-2019-gs-i-37",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the largest rice exporter in the specified period.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "c5c5b16900d8b598c74f8240c9de0da233a187433aeee281f79f0fc8a98d6893"
+        },
+        {
+          "questionId": "cse-2019-gs-i-70",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Compares policy priorities of the Second, Fourth and Fifth Plans.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "0febe9ff9ba8efc1e8161d0ff92180d225e8cf302265af4bb2bb9e4c3b9727eb"
+        },
+        {
+          "questionId": "cse-2019-gs-i-82",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the definition of PPP exchange rates and India's relative GDP ranking.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "47b72dfd5595783125bc50f6b2ad4aa600887d8ff4937b5a2b0a1b94fb630e6b"
+        },
+        {
+          "questionId": "cse-2019-gs-i-84",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the leading agricultural commodity import by value in the specified period.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "6af31b292fe6c5196eda6ebc294784fb80c30abff12e78617246eb6f09e3024f"
+        },
+        {
+          "questionId": "cse-2020-gs-i-15",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies implementation of public policy as a role of bureaucracy.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "921de3fba930f5064b8e4a272827a79cbc87591cd8e41eeafe99f8de19d2fa27"
+        },
+        {
+          "questionId": "cse-2020-gs-i-58",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests measured labour and rural-economy trends after liberalisation.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "8650e333f6d93c14d502cc3fa1aa17ac2680841686ff98b88d6f801f470a678c"
+        },
+        {
+          "questionId": "cse-2020-gs-i-90",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies farm practices according to their environmental sustainability.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "5b08ac77d933e9e1c48b65add116a414e15a182e0146b0eff6fe5006b4e53697"
+        },
+        {
+          "questionId": "cse-2022-gs-i-71",
+          "outcome": "fits-proposed-leaf",
+          "rationale": "Identifies the Labour Bureau as compiler of national industrial-dispute, closure, retrenchment and lay-off statistics. This directly tests the official statistical authority.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "1f821aeb1b373f576646aeed849773c193df6270cf6e217e71ad1ea7126606bb"
+        },
+        {
+          "questionId": "cse-2022-gs-i-74",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the funding and institutional roles of sanitation and urban-affairs organisations.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "400675dc2811f57c98db2e5133ae02c770d7cb02affc5c905f2b59c2b44f126c"
+        },
+        {
+          "questionId": "cse-2024-gs-i-5",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the countries leading in cocoa production.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "7f9e0479e8fec02d05eb11ae02169b97791f0bc6acbb8f7d6061ad7a64badbe3"
+        },
+        {
+          "questionId": "cse-2024-gs-i-50",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests legal rules on eligible CSR expenditures and minimum spending.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "e38097f584194a009b37198e26f6272c6e3c300abd091c1f9e57d0339cb39d7b"
+        },
+        {
+          "questionId": "cse-2025-gs-i-24",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests dated turmeric production, export and cultivation facts.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "c0fb4043f9a4dd937bf3e90efc87a3f737233e87de3f54a8841205be1ee6e541"
+        },
+        {
+          "questionId": "cse-2026-gs-i-92",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies a bond type by the environmental and social uses of its proceeds.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "18f721f02a4df6de7102d4db913070496302fe76aa7f664ab91c73ce6abe5b48"
+        },
+        {
+          "questionId": "nda-2015-i-131",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the development model underlying the Second Five-Year Plan.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "2c45e7b27cac8c581beb4d49cd7b2a6b395a99d4f4f8e29bdc95f65dc6794664"
+        },
+        {
+          "questionId": "nda-2015-ii-127",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests which agricultural components drove output growth during a specific plan period.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "7108d3134238b131e5a7e834577bed826898d38e647b94a7229db2b8339a4f9c"
+        },
+        {
+          "questionId": "nda-2015-ii-131",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests trends and levels in maternal, infant and wider health outcomes.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "1c4bcc574b543ab961dd4c2ce1e57a1575c0d45fd5c7cad5be7ea469ce75fa48"
+        },
+        {
+          "questionId": "nda-2015-ii-146",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the person who drafted the First Five-Year Plan.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "50355ca2d887ec655e86da9c39f2a96de437fa6aef4a8f5795a1e94c5fdb844d"
+        },
+        {
+          "questionId": "nda-2015-ii-53",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the launch year of the first Indian satellite.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "ac18685aceac668468e4769dd44ff63f53343dbc67b5eb662939d8126f7c283b"
+        },
+        {
+          "questionId": "nda-2016-i-127",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests industrial and public-sector features of the Nehru–Mahalanobis strategy.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "1883a451e5e390ffd5768a4d9dfb0178a55f383e8480e165139ac82b5e0940a7"
+        },
+        {
+          "questionId": "nda-2016-i-128",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Recognises the stated vision of the Twelfth Plan.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "97cddab470b8c18b9029dd0a214d42f742cd5be0c3d117b4a39ef140e7d1ed05"
+        },
+        {
+          "questionId": "nda-2016-i-141",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests specialisation and interdependence under division of labour.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "392e175cfe24a20947b122a508cd211ca4e219addf283c9c7f45a273de282cad"
+        },
+        {
+          "questionId": "nda-2016-ii-126",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Matches specific power projects with their states.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "c1663dc0183111baeb52ecae7ffaf6310495951b6867c77991300d1eb4eb1eb8"
+        },
+        {
+          "questionId": "nda-2017-i-80",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies a priority outside the Twelfth Plan's human-capabilities emphasis.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "496f548024d17ecfe09cef303b2e39bd3a9a4f7cbfff36730b9aca5bf77494e8"
+        },
+        {
+          "questionId": "nda-2017-i-81",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests sector growth and environmental targets of the Twelfth Plan.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "60ad1b2f2fae5a9e9522d14acfa05c0b8aec371c125b5f11de927bf278cc58ba"
+        },
+        {
+          "questionId": "nda-2017-ii-51",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the GDP growth target from the Twelfth Plan approach paper.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "62752110b767eb83a8c4998b1863dd43ade679cb379337f754adefbdc4549740"
+        },
+        {
+          "questionId": "nda-2018-ii-139",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the first plan applying the Nehru–Mahalanobis strategy.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "032cd463d8439db930e6495f77a0265089ddcd2168f50defbfee2d250d783a68"
+        },
+        {
+          "questionId": "nda-2019-ii-132",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests components of the Nehru–Mahalanobis economic-development strategy.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "ca1f1f7cea82075a6005ff6cd2e18c1d6a5dbe364b2203a6df130cfdaedceae3"
+        },
+        {
+          "questionId": "nda-2020-i-ii-54",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the country that introduced the first Five-Year Plan.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "dbf6f3c97da0a62bea27cfe8c6ca276da309fc312f652b48a71a62cca2aa8d70"
+        },
+        {
+          "questionId": "nda-2020-i-ii-55",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the plan that incorporated Garibi Hatao.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "e0ac27a664fa31a2f9f58eaff32806c83cd69f4914d2d5f84468b6fb56295d8b"
+        },
+        {
+          "questionId": "nda-2020-i-ii-56",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Matches plan objectives with the corresponding Five-Year Plans.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "268d481b684856b35be5e4cb3d82607aeb346b106f43dfc75a6a7fbe4fa8789f"
+        },
+        {
+          "questionId": "nda-2022-i-128",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the historical origins of planning in independent India.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "c17e728c7f814ea96b3a1a353a127c2056c25c8f29b3a417d4879130af38b6d5"
+        },
+        {
+          "questionId": "nda-2022-ii-52",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Orders historical events in the development of India's planning institutions.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "e6aeb6a257ccb4212c99841bf769d2260cda987465304e13bccf47807e95c401"
+        },
+        {
+          "questionId": "nda-2023-i-142",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Compares agriculture and irrigation allocations across plans.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "b73d61fb55aaba47221523806b4e06eb00b0525044eff1e6312945c6ddc3a39d"
+        },
+        {
+          "questionId": "nda-2023-ii-102",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests geographic, cultural and state-GDP facts. The GDP share is a reported value.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "6c5671ac081c7dad26d98c282b4945799d7d2f6588f336406d4c984bcb1d8d19"
+        },
+        {
+          "questionId": "nda-2023-ii-120",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the architect of Indian planning.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "03ccc1d2ffe152f0c4826bf68e3e6776318961509895874f13321185e41b1620"
+        },
+        {
+          "questionId": "nda-2023-ii-99",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the Five-Year Plan prioritising rapid industrialisation.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "31c99fa2e88c08b7648dfc02082997f7ce611d7aadaa663fb22e2c915a4314b0"
+        },
+        {
+          "questionId": "nda-2024-i-61",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests objectives of the Second Five-Year Plan.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "7be4521411f87cd6e0c85e5c827693e6376c31e19d9a8e38cb0141c08f76ae83"
+        },
+        {
+          "questionId": "nda-2024-ii-75",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the Planning Commission's founding mandate, including assessment of national resources.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "3c85721ec11f5deeb40728695229641eaaa0595f0a4c47c5ad5912d53b8b0287"
+        },
+        {
+          "questionId": "nda-2024-ii-76",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Compares the development priorities and strategy of multiple Five-Year Plans.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "5e9d8521d56adbb83e363dbb77911546222ec66cb43ded529189c5ac97d41e39"
+        },
+        {
+          "questionId": "nda-2024-ii-77",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies economic planning efforts preceding the First Five-Year Plan.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "1689e3e2b040779e9a1490ebde1a49235fbd8f61d24c2f982da6304f837ca455"
+        },
+        {
+          "questionId": "nda-2025-ii-89",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the plan commonly associated with Mahalanobis.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "02f1c9b1c06c6a83dbc3995df4270437eb7a2e74182475f4de2e4c4bc2b6998b"
+        },
+        {
+          "questionId": "nda-2025-ii-90",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the years in which India adopted Annual Plans.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "8078db58dc7e48a5fd94b2ae8f4f016589cac821fc411ae6eb65b7bc7b975bb8"
+        },
+        {
+          "questionId": "nda-2026-i-131",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the dates and policy content of multiple plans.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "1647660454e8b227a70643a63982c91222492bf60e732a000406f6769396b510"
+        },
+        {
+          "questionId": "nda-2026-i-135",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Matches social objectives with their Sustainable Development Goal numbers.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "bd3d3ae0aa082b13c53f2fe6b0fe9b51fbc573a9562634e591cfc11cc79a3d89"
+        },
+        {
+          "questionId": "nda-2026-i-142",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests which departments report to the Ministry of Home Affairs.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "602238f4f40b0b5bbf297b610f0f01ee98dda8c5c905a2b79244b397497f5c4b"
+        },
+        {
+          "questionId": "nda-2026-i-148",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Ranks cities by population under a specified urban definition. The test depends on population results.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "cbb27c1008906865d8cb06979a431840b3f43feb950abb4ed7e90c35a8d60a42"
+        },
+        {
+          "questionId": "nda-2026-ii-135",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies a named Five-Year Plan document by its title.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "afb1b01fcdb1afd50c6245e3e3d77af5eda17898697ff0e7fcab145a848c545d"
+        },
+        {
+          "questionId": "nda-2026-ii-137",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the legal status of named government bodies.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "d9ac8a5b82fb9e43be0375bf23022e30ae5176e7fe72accd9eaa5be36b7db746"
+        }
+      ]
+    },
+    {
+      "number": 110,
+      "rows": [
+        {
+          "questionId": "capf-2024-i-84",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the objective of the SAGAR maritime cooperation initiative.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "5c73c0075194edef16fc8b6ebc6c32229e63d15492267fd9c5dc01f828523a66"
+        },
+        {
+          "questionId": "cds-2015-2015-1-92",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the chair of the Chiefs of Staff Committee.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "2c93908cc87634546dce07b54f122799196e0e478a06105d25599818b927b506"
+        },
+        {
+          "questionId": "cds-2025-i-gk-111",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the Ministry of Defence's declared theme for 2025.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "249d53a0f3c5b249bf1269409596af8b91fedb4ebc95e1c8f283e6ce5732b035"
+        },
+        {
+          "questionId": "cds-2025-i-gk-118",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the partner country in the Surya Kiran exercise.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "ed81cfa9e827942718ca0206c183e159cdf8f5f29cba601013b8fb480a3d6bc6"
+        },
+        {
+          "questionId": "cse-2014-gs-i-37",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the classification and attributes of the Agni IV platform.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "d10ddadbeb9258551dae3f1e9588bd9b1ecdaa02a1808abb0843dff211f1001c"
+        },
+        {
+          "questionId": "cse-2016-gs-i-46",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the type and role of INS Astradharini.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "f8311e4a7200c90e8026fe47dce1702d90d8883f8eac4cb250c994175a46da6b"
+        },
+        {
+          "questionId": "cse-2018-gs-i-43",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the country and purpose of the THAAD system.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "fa3413c63eec92012aa735c55f9d9e01acc8d6d5d30abc6b418474b747e25c85"
+        },
+        {
+          "questionId": "cse-2021-gs-i-44",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests attribution of a translation of devotional lyrics.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "cc00cdb4bec8fbca1fb0d7f739e17f87324539eea7e0ac0eb8e79163976f8e8e"
+        },
+        {
+          "questionId": "cse-2022-gs-i-34",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the concept behind a named aerospace system.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "acd07c683f0dd8104b62e277f5abb4b36096c262937bf6a4c44187bd60a07dab"
+        },
+        {
+          "questionId": "cse-2023-gs-i-91",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests statutory authority and internal security roles of Home Guards.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "17bf164117cd3cccf8a6ec92f92c6579be9a9915d04cd6220183383c1cb644ac"
+        },
+        {
+          "questionId": "cse-2023-gs-i-series-a-58",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests differences between missile categories and the classification of named examples.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "5d12bd7ec83f352fb77b5981934199f230c7ab2ccbee4b6489b1b2bc667e856f"
+        },
+        {
+          "questionId": "cse-2024-gs-i-35",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Classifies named fighter aircraft by generation.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "8e17a2d3e6599a5f0f0544eb52e91800423a7e33aa8e5db706ce51248b041faa"
+        },
+        {
+          "questionId": "cse-2024-gs-i-69",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Matches equivalent ranks across India's armed services.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "21efa2d90378af28f0d28d521bfbff6598fa3ba9f1177832c184e6210cd284d5"
+        },
+        {
+          "questionId": "cse-2024-gs-i-77",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests statutory and advisory duties of the Chief of Defence Staff.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "f7dcec085cdd08b7d8f77d1ff5645448ff67774b96e6f79bca6c86f233405d21"
+        },
+        {
+          "questionId": "cse-2024-gs-i-78",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies an Army civic-support operation by its purpose.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "9150b1e1bdb01b5df240d609114d0e27c47a95ee4502872f46d9c45ac459c988"
+        },
+        {
+          "questionId": "cse-2024-gs-i-82",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests participants, venue and objectives of a specific joint exercise.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "d47fc78e5be811fb5282a180245ffae305d08d3bbbc1b7ddd6e5518a27e3c1d1"
+        },
+        {
+          "questionId": "cse-2024-gs-i-86",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the author of two foreign-policy books whose subject is wider than military literature.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "10c878553f0796797ac7ce14936a55d4606c9cb761fbe82d7a595ce43f8133a8"
+        },
+        {
+          "questionId": "cse-2025-gs-i-42",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests general capabilities and power sources of UAV categories.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "449f0ba4177a41f79bc064e4bf36139f9a8b8934d12f07ec515c1d01037e0c1e"
+        },
+        {
+          "questionId": "cse-2025-gs-i-46",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the broad application category of the listed materials.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "d2a31a9fd9e25cc3c307cbf859347c2e7785ba05102e2c287caf531a42631a1e"
+        },
+        {
+          "questionId": "cse-2025-gs-i-84",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Matches named defence aircraft with their roles.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "2f09de48e86a6c8f891ba1a3b591e41025874be20b1d1b6aa4f3522d225770fa"
+        },
+        {
+          "questionId": "cse-2026-gs-i-43",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests general physical characteristics of stealth technology.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "4dce7aa5bb8d066af7e9f5c66a9a8f79ca5a05f577df3e53f15471294d9d6709"
+        },
+        {
+          "questionId": "cse-2026-gs-i-44",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the function and construction of aircraft flight recorders.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "21d7e1cada22558781cb15f3a89e3feb274147952f0912a3ce0c953f1fc61194"
+        },
+        {
+          "questionId": "cse-2026-gs-i-47",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests concepts associated with coordinated drone swarms.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "af6c3381ed32ba78d40f08f7dec7d8c6ea0c4075d54c116793e51af147b49690"
+        },
+        {
+          "questionId": "cse-2026-gs-i-60",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the announced scope and objectives of a defence initiative.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "81862f21b42fd8113a785ed37b5952c3432f2125146325a3e01d1726e93e9713"
+        },
+        {
+          "questionId": "cse-2026-gs-i-68",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies which named defence platforms are manufactured in India.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "58496a0a46a26282960711b8e911a068598d9b9f8e2e2e477c76d4563a428a18"
+        },
+        {
+          "questionId": "cse-2026-gs-i-73",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Matches Indian Army corps with their headquarters.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "b60701bc65d96734f3bb9b016ceb04028c325b0456a45acddcf6cf1f1e478584"
+        },
+        {
+          "questionId": "cse-2026-gs-i-80",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the identity and aims of a recent equipment standard.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "6b6abd89beaac24dd73c88a5010454f218a386dc1ff00718a4fc8a178d45373e"
+        },
+        {
+          "questionId": "nda-2014-i-56",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the code name of an Indian Air Force operation in 1999.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "7e0321f71f9f968aea173b6bb97e38d74bad338c6b4c1529400c3d2c2a33dff6"
+        },
+        {
+          "questionId": "nda-2014-i-70",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests Ambedkar's authorship of a work of political and religious thought.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "8db9d8e5b3f25bf210b45bb16f9352b1bdfa5e69d130b925bfc2b194a895440a"
+        },
+        {
+          "questionId": "nda-2014-i-74",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the parties, location and edition of a Coast Guard exercise.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "424177e020365e704a907fc03688c42cd7f0564b0b661333655394262f3221a0"
+        },
+        {
+          "questionId": "nda-2014-ii-128",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the participants and location of a specific SIMBEX edition.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "9daff659270fe3f0dfef4a39cdd7f0190d4087493ee19f16e4d381bc63c15e48"
+        },
+        {
+          "questionId": "nda-2014-ii-130",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the attributes of a named missile platform.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "33ff4fa8f89159424ba5579a01e15a768d3b5c93570ca774bc98e2920b5458c1"
+        },
+        {
+          "questionId": "nda-2014-ii-132",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies countries whose cadets attended the NDA.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "98fb9bb5372adb40cb940e2ae8d6b5f719d2a1de0a358aadc993fb4e25045aca"
+        },
+        {
+          "questionId": "nda-2014-ii-133",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the country from which Indian troops were recalled before an exercise.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "e2f21983cd6aef9f8f549d3410e56bfafda99c812f27ac0654cb38799429781d"
+        },
+        {
+          "questionId": "nda-2015-i-125",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies a work by its environmental subject.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "14ac8d859c29783b32b5736f7104300c608fd45045ead459f6042096d22620e4"
+        },
+        {
+          "questionId": "nda-2015-ii-147",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the author of a book on Pakistan's broader political and social structures.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "14e12c6be5e3a781f78439141e9a37a2f2a66ddd60fa9337d007a59c452f51d8"
+        },
+        {
+          "questionId": "nda-2016-i-129",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies a service from its motto.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "1e02660fe2a57222bdc3a9c205e2ae36e3e3bbcd2b82c47ae0d1620756641418"
+        },
+        {
+          "questionId": "nda-2016-ii-122",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests specific NATO and Israeli international developments.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "37e80a5394dbb5d4a3dd4dc411e6c73d32a629aaaced124268e0dd6ce33c3168"
+        },
+        {
+          "questionId": "nda-2016-ii-125",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the winner of a badminton championship.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "61be876db5824e052c13b49535f0f830ba6dcfec7f5fc5efaa8a2fc9cbff8838"
+        },
+        {
+          "questionId": "nda-2016-ii-144",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies three people by their occupation as fighter pilots.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "b74883c91d181b313ccad9e12ab984d7cd24ecf1cc328610ecb0ac41785f6ac0"
+        },
+        {
+          "questionId": "nda-2016-ii-88",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies a journalist from biographical details and an award.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "1e1f72131aff25401023194410639f672f18c6c6cb6a90aff7b5e2f4f3cfd22b"
+        },
+        {
+          "questionId": "nda-2017-i-76",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the state linked to a proposed internal security law.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "db1447f64efa1a19ceb507f5bde4a9581fb54f31b11c64e7b18ec9f994d3a73b"
+        },
+        {
+          "questionId": "nda-2018-i-146",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the defence sector's foreign investment policy for 2017.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "8142daad956215fa0483733be0b4944a41285468ee3db81d12c9abcb61c7d10e"
+        },
+        {
+          "questionId": "nda-2018-i-147",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies a country absent from the specified Malabar exercise.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "8abbda5a851c834f3c960ff56c212fbd70ef5ed3808fc30a6b08452be680551d"
+        },
+        {
+          "questionId": "nda-2019-i-137",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies India's bilateral partner for the IMBEX exercise.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "ebf34cdd42838842bdc04048f5670c6a4633ff1fd433d1c8eb1b5ce0b8475d7e"
+        },
+        {
+          "questionId": "nda-2019-i-143",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the location of a private defence manufacturing unit.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "a50e6f46bdab5597df48c88127ce3e569287c3acdc20ff21da1bb31047b50438"
+        },
+        {
+          "questionId": "nda-2019-ii-140",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the parent force of the CORAS unit.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "22e3d76e79ea9887bc9768c663222a98b5c34ca40e11e6f513753e218ae6241f"
+        },
+        {
+          "questionId": "nda-2020-i-ii-63",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the host country of a named 2019 exercise.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "c12e15f59d316f0ecf38681d1b2aed9a47c883cc7bf3eac6b97a5109b8f8f71d"
+        },
+        {
+          "questionId": "nda-2020-i-ii-66",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the partner country for a bilateral naval exercise.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "47fd7a14d06376bb60be16b9ceccd87dcaffd7db7af8751342f61475942a2edb"
+        },
+        {
+          "questionId": "nda-2021-i-142",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the partner air force in Desert Knight 21.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "f21b4f5045cd4b690f707fb1dbb9267d1a946e0a700818fc1dc71575935b638b"
+        },
+        {
+          "questionId": "nda-2021-i-146",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies Indian services participating in Exercise Kavach.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "129251c658a7e675e3ae0b3af573698bf5880e90f9f9ebc32ec87ef71a7eb1ca"
+        },
+        {
+          "questionId": "nda-2021-ii-100",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the location of the first exercise with EUNAVFOR.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "565f7334e1860fd1914d34c6689759439ecc38c9361b78b79353b15c59649e5e"
+        },
+        {
+          "questionId": "nda-2022-i-142",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the first country to receive a specified Indian defence export.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "008a25b73e0c89ebb0fb75ebc4bbefbfa2133e52337fd3ba216b1e7e76da2884"
+        },
+        {
+          "questionId": "nda-2022-ii-117",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the naval ships decommissioned in a particular month.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "1fd1e7db672c7935a8d1469b401c4b12ba6044f7986a36c888e0d5d56100044a"
+        },
+        {
+          "questionId": "nda-2022-ii-118",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the supplier country in a naval helicopter agreement.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "b6af80aa0a475d883db7aba0f4cf93e552386632e0482ce997467eb3aa435a96"
+        },
+        {
+          "questionId": "nda-2022-ii-119",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the platform category of Surat and Udaygiri.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "f5333d413f639e29aeac01048e8dbc6644419f7809ba1cf7090c89dd042f97e1"
+        },
+        {
+          "questionId": "nda-2022-ii-85",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the author of a literary novel.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "7d66e45560eb60e2b4aba304946bef907f9e8dd14a5d978ce92bbcedf6bbdaaf"
+        },
+        {
+          "questionId": "nda-2023-i-131",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the location of a military training institution.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "9ee8a1f1399f637ae467000d8937cc864f34f5278914afedf91ffca4aa8a56d7"
+        },
+        {
+          "questionId": "nda-2023-i-63",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the countries in the Keen Sword 23 exercise.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "17054ac572c49343040c148b8695424ec05375411f69d03f60aa9ddeb3d6946a"
+        },
+        {
+          "questionId": "nda-2023-i-64",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the year of the Battle of Rezang La.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "0edb1fa709dd7c99b261b531bec9e5fcf0756ed272f2f6035475991bd7e5270a"
+        },
+        {
+          "questionId": "nda-2023-i-65",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the purpose and participating forces of Sea Vigil 22.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "23f1a4d50d3e037657435dd0f03723179ff9ce77b29b50a081a4a5ae0576d08e"
+        },
+        {
+          "questionId": "nda-2023-i-98",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the venue of a specific DUSTLIK edition.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "9f49495cc0dfda7fb11b2b6f45007882100dd86595383a478e6b69921ca244c8"
+        },
+        {
+          "questionId": "nda-2023-ii-143",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Matches bilateral military exercises with their partner countries.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "5bd830fe680534f2b6a49134d262379a483163bf379900f208efb11c9c23c93e"
+        },
+        {
+          "questionId": "nda-2023-ii-97",
+          "outcome": "needs-adjudication",
+          "rationale": "Identifies the security organisation whose history is recorded in a named book. The proposed military-history identification wording may cover this, while the documented boundary keeps institutional history separate.",
+          "confidence": "medium",
+          "reviewedQuestionSha256": "7e0d096f2a6455450c7146919b2f1581036d7ff657fd4d9cac37656eb8a9bcc1"
+        },
+        {
+          "questionId": "nda-2024-i-142",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the bilateral partner in Exercise Desert Cyclone.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "702b65d8fe3fb75da8695d7a71408de1396a79f26499c109e60146972016645a"
+        },
+        {
+          "questionId": "nda-2024-i-146",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies a naval research vessel and the purpose of a scientific mission.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "f748a69fe124e06ced712bce5da5240bb4fb6848268854d708372dd2991d966a"
+        },
+        {
+          "questionId": "nda-2024-i-148",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the location of the first all-girls' Sainik School.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "18576e75bcd43823fe8ff5e358a6464380d60886a6a6b0cac11178cc3363f0e3"
+        },
+        {
+          "questionId": "nda-2024-i-149",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the neighbouring country affected by the Free Movement Regime decision.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "093282530bf8a72ec6a2ee277ab2f35e12145f555236a591256be6af033a5843"
+        },
+        {
+          "questionId": "nda-2024-i-150",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the author of a general foreign-policy book.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "93e9411463685d349460701d63381d6be43ac05bd374062c0b136611d7d29520"
+        },
+        {
+          "questionId": "nda-2024-ii-145",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests several dated national and international events, including a military heritage festival.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "58ba534bf168442a6d0b02c7da7c13f5ea26e5f2a30ec271724cec50d5b23527"
+        },
+        {
+          "questionId": "nda-2024-ii-149",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies which listed exercises included the United States.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "d3ffa595604ecb1e24a97aeae04b200b1c3f6ffec719e6b4580dfa0e6dba251e"
+        },
+        {
+          "questionId": "nda-2025-i-123",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies an indigenously developed aero-engine by name.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "cc9563ac083170960a2785f8c06d4e77e4d6ad47cbf710009c57a7af93a1ff9c"
+        },
+        {
+          "questionId": "nda-2025-i-58",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the agency responsible for developing a police cooperation portal.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "76f95eda2115b469c5256a70c3e3b854d3d121cdff9c21307f0cce9f1e8b2c3b"
+        },
+        {
+          "questionId": "nda-2026-i-141",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests examples of India–Russia defence industrial cooperation.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "fdef9a51c576cd365beb72991b5ef7e2265c813dc8669c5df66da1870d6286df"
+        },
+        {
+          "questionId": "nda-2026-ii-141",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies countries party to named defence export agreements.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "b3cbc636540a5e2877074ba8368f47ba618edf9cb26c27f1757dcfb7ddbdada0"
+        },
+        {
+          "questionId": "nda-2026-ii-146",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the participants and general aim of the 2026 DUSTLIK exercise.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "a659d6689128d922125592755237e7a612adfb273953e17f846490c7fff391a5"
+        },
+        {
+          "questionId": "nda-2026-ii-147",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the venue and participant aircraft of a specific exercise.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "58ea8f8878b994ed7c75b401af49916d7f1c1b2b82f8e28493303b3b9900f217"
+        },
+        {
+          "questionId": "nda-2026-ii-150",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Compares claims about domestic production and policy direction in defence.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "4140905ac1f973f2507505e66757f3600fe95146326c16632add7f4c0ad3dc56"
+        }
+      ]
+    },
+    {
+      "number": 118,
+      "rows": [
+        {
+          "questionId": "cds-2025-i-gk-062",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the purpose of an international instant-payments project.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "74ae4fffa11855f3dff479e9a0c7ee0ecb4db92d7a3d56b8e389c3e1b79b1f52"
+        },
+        {
+          "questionId": "cse-2013-gs-i-100",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies institutions providing direct rural household credit.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "1a94fca80f45ce353dce45c364bfd8b51f1b10d4f8658a24761d9768e0c0a072"
+        },
+        {
+          "questionId": "cse-2013-gs-i-76",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests who qualifies for priority-sector lending.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "55ba7d70fb8e98ddaa761c7c68436359a1018859e04e0179bba1bd0f5e922c17"
+        },
+        {
+          "questionId": "cse-2014-gs-i-28",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Defines venture capital in terms of the funding recipient, purpose and horizon.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "c2c6164fb91f823f465f78d6f76d12345622eca53e5902190f00d647903d5627"
+        },
+        {
+          "questionId": "cse-2015-gs-i-100",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the legal and regulatory category of IREDA.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "ce325e6be12955ab9e067818f1233e08fd44c1df86e1cd6c8006deeec840645d"
+        },
+        {
+          "questionId": "cse-2015-gs-i-65",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the purpose of Basel III banking safeguards.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "db93cb6f9156b6b91c51f1020a1f87ebc4a8f25489cb14028aa760b605a5feb0"
+        },
+        {
+          "questionId": "cse-2016-gs-i-14",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies a currency proposed for inclusion in the IMF SDR basket.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "f91ea3f11dfbc7500fa216503931e5c113af260338f0f269a44cc52ebd4021b6"
+        },
+        {
+          "questionId": "cse-2016-gs-i-15",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the IMF advisory committee's purpose and observer arrangements.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "7c8da4c353e7d3fe7384c2be9994083f72c1a10fc5e78a5a19f901ca30c99a95"
+        },
+        {
+          "questionId": "cse-2016-gs-i-26",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests eligibility and refinance provisions of the Stand Up India scheme.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "5c44c3f103427fd77af9eeeb9341cebb0d89bcde1e160b4625927dae4b374022"
+        },
+        {
+          "questionId": "cse-2016-gs-i-29",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Defines a bank's integrated branch and account system.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "e1766326c4132178b1465f9921dbdd8b6de405fd9dfc53c45e1816a35b6c7c7d"
+        },
+        {
+          "questionId": "cse-2016-gs-i-4",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests promoter eligibility and payments-bank powers.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "c7d3e5baad9972e32f035567ae53c1a399494a4091523571a356c33d10000fc3"
+        },
+        {
+          "questionId": "cse-2016-gs-i-43",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests why RBI announced a benchmark for bank lending rates.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "dd00835b7080f5e352a900d05071408ce665f624cebb47fff3590387c5fddcf8"
+        },
+        {
+          "questionId": "cse-2016-gs-i-56",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests FSDC's institutional status, chair and supervisory mandate. It does not require a financial-cycle measure.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "7866fd7fa5655480df8cf8aaacea492ec5fc884f04b8be5d2b87c6026d9a59f3"
+        },
+        {
+          "questionId": "cse-2016-gs-i-67",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the founders and headquarters of the New Development Bank.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "7ad070753eca44cb070fbf7f0b8c748b581afdb3939fff8ec7ff5dc22b22371d"
+        },
+        {
+          "questionId": "cse-2016-gs-i-71",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests savings mobilisation and import objectives of Indian gold schemes.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "dc65d35455ccc8aa087f69f69eb0f21ba611ad88e481d401bb5f2fc22a3bf0a3"
+        },
+        {
+          "questionId": "cse-2016-gs-i-8",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the issuer, denomination and funding use of Masala bonds.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "12b9ee64b6e4656c60d55ccfc4a140c07edf7df84391c45400cc822c115944f4"
+        },
+        {
+          "questionId": "cse-2016-gs-i-82",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the euro area's financial-assistance institution.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "a5de4669d8e94e26791ad29886f4560fe197670d02a690c243dbe5fe5e8f9d9e"
+        },
+        {
+          "questionId": "cse-2017-gs-i-40",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the credit-access objectives of small finance banks.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "e069e86142390100197ea537c1d84dafbc5cb33687c395e6af0804a72df4bb5b"
+        },
+        {
+          "questionId": "cse-2017-gs-i-43",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests a consequence of an interoperable retail-payment system.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "b7134808786072e0fa6aed29c03f61e7a9b1cc51d7ab23e1b0113e8bb1d95972"
+        },
+        {
+          "questionId": "cse-2017-gs-i-64",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the purpose of a corporate stressed-asset restructuring scheme.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "801cc3bc51d7afe5981a0d835672f9d4ac36344df33b1be0c732c00677c3c7ad"
+        },
+        {
+          "questionId": "cse-2018-gs-i-15",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the organisation providing nationwide ATM interoperability.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "bf70246eaf8139db9b124c2ac670f2b40be6ea6006ecb38fc67d5890ba4b12a0"
+        },
+        {
+          "questionId": "cse-2018-gs-i-16",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the meaning and regulatory setting of bank capital adequacy.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "9c9927a22e9315e417f0d1a71a93e6c7e86bf3f24d829c5437098dc6cecfe21a"
+        },
+        {
+          "questionId": "cse-2018-gs-i-28",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the BHIM app's payment and authentication characteristics.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "6c10aa413684c38efc027b1db7f12ba5d2028bbce5d2126694326f10dac3663d"
+        },
+        {
+          "questionId": "cse-2018-gs-i-56",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the issuer, servicing and pricing of government securities and treasury bills.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "a929a48379f559f40910e51dde3be63b6ae33bd4cf3ee5afe603e8b4782bbb14"
+        },
+        {
+          "questionId": "cse-2018-gs-i-6",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Defines the charge levied on a merchant for card payments.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "0320e9f0ce6b52c82b6e6153cad2f5fab0a977fffa16d37af391e409c7e0d761"
+        },
+        {
+          "questionId": "cse-2018-gs-i-96",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests public-bank capital infusion and the merger of SBI associates.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "106aadba0a36d6773a19f1e3e3c12e9efcf2bce6df807f9b5248cbf4942bb863"
+        },
+        {
+          "questionId": "cse-2019-gs-i-61",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the banking scheme covering the Service Area Approach.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "143e594ae3cbad272b2d62308895a6d9aa0d708c4d15fa0f00a43b82e0bf8bda"
+        },
+        {
+          "questionId": "cse-2019-gs-i-64",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Distinguishes commercial-bank assets from deposit liabilities.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "e354ef7854edf0d77c427dd4120b18f67b42f0ef8b2fedb841e5eaf5586ff54c"
+        },
+        {
+          "questionId": "cse-2019-gs-i-67",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies an indirect vehicle for overseas investment in the Indian stock market.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "cafb2a78be5955a238c9b39d5c9f9b7fec7507f0b9e3cad438089cc580ec8785"
+        },
+        {
+          "questionId": "cse-2019-gs-i-71",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests AIIB membership and shareholding.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "3b3c6f168e242226b33c97e960f8cbc4f2dd5088113e703a1376b18fd6b00a15"
+        },
+        {
+          "questionId": "cse-2019-gs-i-72",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the purpose of an agreement for consortium resolution of stressed loans.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "3c8bae1f01df6071f1faeadf3aa69d40c8506ce62ac7f1730c621130ac6e60ea"
+        },
+        {
+          "questionId": "cse-2019-gs-i-73",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the organisation selecting public sector bank chairpersons.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "e1cfe020d6a0080b4ecd391813e2f9e3d67107342f34850a5e21950abd899d22"
+        },
+        {
+          "questionId": "cse-2019-gs-i-87",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests specific duties under RBI's payment data localisation directive.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "38b557181c337c8a068ae3e8596471a994486cd55c389467cb70505390a2ae88"
+        },
+        {
+          "questionId": "cse-2020-gs-i-17",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the financial institution associated with the reserve tranche.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "c12ff4bbc04a6823a4305c777062d6cb2fd8e6e5857e983710abbf072b4caabd"
+        },
+        {
+          "questionId": "cse-2020-gs-i-59",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests which banking channels serve short-term agricultural credit and the function of cooperatives.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "c923ad237196f72e6071618c8a9c9552b63f2280b8fe7816a1c5b08df05e1a13"
+        },
+        {
+          "questionId": "cse-2020-gs-i-62",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests an individual firm's interest coverage and debt service capacity.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "d9d3bd068d2ee7ff860d92cafb2c2f4c2f8ca84cbc03a2fce555134079040139"
+        },
+        {
+          "questionId": "cse-2020-gs-i-70",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Distinguishes short-term instruments and bonds by their contractual terms and issuers.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "3a17cef138af5f96be812c6da8ad3589582d8baceec1c47beffc105b4415bede"
+        },
+        {
+          "questionId": "cse-2021-gs-i-13",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests primary government-debt access, trading platforms and depository governance.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "abb30f5e47bea954e3e75352cf0ba5b170461f36db047eef8bc73f793e5c5e30"
+        },
+        {
+          "questionId": "cse-2021-gs-i-14",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the delivery and aims of a water-access microfinance initiative.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "ccbf264c806ed23034fa83969b75d98274eb98238e993428b3466ce47e870633"
+        },
+        {
+          "questionId": "cse-2021-gs-i-5",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the regulation and equity powers of urban cooperative banks.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "a92e381b495d8f8536048f1f8a2cda7934168b19e537975742aee73b6a06420b"
+        },
+        {
+          "questionId": "cse-2021-gs-i-6",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests how central bank policy, inflation and rates affect sovereign bond yields.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "db642152a3c96ef48e6c1bfe81ec7ad04703de81163f9515ead53e55bfd8d0b7"
+        },
+        {
+          "questionId": "cse-2022-gs-i-1",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the lender associated with particular emergency financing instruments.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "5437657d6c72ecf8501908be3a312463e4a863d27956897f7ae2d644453f8d23"
+        },
+        {
+          "questionId": "cse-2022-gs-i-10",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests sources of sovereign borrowing and composition of India's internal debt.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "01024af87522d8759f48a4e84451d7e385865e823a08833caab1794dbb02c490"
+        },
+        {
+          "questionId": "cse-2022-gs-i-5",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests investor protection and borrowing terms under inflation-indexed bonds.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "f4e58d7f17bc97a2ed34c42b9a9485537dfcaaa92a97145617da90c64dbe3614"
+        },
+        {
+          "questionId": "cse-2022-gs-i-63",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the identity and regulator of Indian credit rating agencies.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "1b86233131ac637f28e722e1cdd776eae8dcd7bcd87bb74d13258d96cd55e920"
+        },
+        {
+          "questionId": "cse-2022-gs-i-64",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the governance and appointment functions of the Banks Board Bureau.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "e1709d9e6a809c5de6ade06b085ba88ca9a7727a9c264013e5e2a17057a5c7ab"
+        },
+        {
+          "questionId": "cse-2022-gs-i-65",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the pricing and conversion terms of convertible bonds.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "1fca272a2810d6fcf320d17817a6e9900ef3712668ee47517da9641bb3b7164f"
+        },
+        {
+          "questionId": "cse-2022-gs-i-69",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the defining properties and fungibility of NFTs.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "c805dbfc65b101a8bc1abbc7c6bce7a5445a9c0ffc04400b54ec9df24813ff79"
+        },
+        {
+          "questionId": "cse-2022-gs-i-7",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Distinguishes financing activities from real production activities.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "44d7e56630640a4aeb4820503c0eb708c369f0847872f3122c7461ea050c32a8"
+        },
+        {
+          "questionId": "cse-2023-gs-i-series-a-21",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests InvIT taxation and legal coverage under a secured-lending statute.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "a40cfaa12404e3b520906c85cb7fcebd1bea860287b50d290160c28bad1f930e"
+        },
+        {
+          "questionId": "cse-2023-gs-i-series-a-25",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Classifies money-market versus capital-market venues.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "611a2efe7e1b2e1eef4abfbb5aadf6a29c2a6cc9b28ff584cc5e73886b847315"
+        },
+        {
+          "questionId": "cse-2023-gs-i-series-a-71",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests statutory MSME thresholds and bank priority-sector policy.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "acfacaee6f2ecd2964f47c29dfc09dca8ec78438f2c28981023be82eb1a16d17"
+        },
+        {
+          "questionId": "cse-2023-gs-i-series-a-73",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Defines the sensitivity of an individual security to broad equity-market movements.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "beb5e50f23a0000e163b975687debca49974cb2ee4e6c208aa0bc7f2c4bad3ce"
+        },
+        {
+          "questionId": "cse-2023-gs-i-series-a-74",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the origin, loan obligations and banking support of self-help groups.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "d2dceab6fe13572975cd3c3a151eb36d2bcf3c21de933a83e59ee455fbce0230"
+        },
+        {
+          "questionId": "cse-2024-gs-i-40",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the market for a collateralised short-term instrument.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "20ed3bc6a59b3104553f32dfc3ea743b11ac6b801614669856e1f0abf360ccf1"
+        },
+        {
+          "questionId": "cse-2024-gs-i-42",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests regulatory access to liquidity and eligibility to trade debt.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "c83194c68cf74de2fd951f565c1e6105c0d05dc1bc63a81c27d0fbdbfb433904"
+        },
+        {
+          "questionId": "cse-2024-gs-i-43",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests which investor categories may trade government and corporate debt securities.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "a220e3bf9c2b305c4b13f704b05856cf54bfd616aba4d882f232cdbb62670932"
+        },
+        {
+          "questionId": "cse-2024-gs-i-44",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies financial instruments among ETFs, tangible property and swaps.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "721189f2b430fdac7d4131fe9b85ba3853b82d72d21eeb80649577d19243b24b"
+        },
+        {
+          "questionId": "cse-2024-gs-i-49",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests requirements on bank capital and board composition for foreign subsidiaries.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "8041636e9e6ac8402a42bed99e48f0d0edba30faf811a0c994d859a5703ed33b"
+        },
+        {
+          "questionId": "cse-2024-gs-i-51",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests sovereign bondholder claims and the backing of U.S. debt.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "51be649aaa334e26064dc27e84add0024a2a8e518a6aae9a58c27ad7109f5dfd"
+        },
+        {
+          "questionId": "cse-2024-gs-i-53",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests status, balance-sheet treatment and convertibility of the digital rupee.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "0fd577e9aa91c817491ddf47644a94ef6d659afaafe3102e1b5a0e00b1dfb850"
+        },
+        {
+          "questionId": "cse-2025-gs-i-1",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Classifies selected investments as alternative investment funds.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "7524dc92292cc130e86392a7ddd5d0746c3d043ef03b32bd9185564d3eac317e"
+        },
+        {
+          "questionId": "cse-2025-gs-i-4",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests which regulator requires sustainability reporting and what the disclosure contains.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "e1634256263259ccef8d7f8fd4565da94fa60129c7d66635584eaf759222696a"
+        },
+        {
+          "questionId": "cse-2025-gs-i-68",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Compares settlement, charges and operating hours of RTGS and NEFT.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "cd0e081c99cdbe8a45a7f3ef7ee3a39572da0987fbdbd44283f8c321cb588106"
+        },
+        {
+          "questionId": "cse-2025-gs-i-69",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests country availability for cross-border UPI merchant payments.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "b4f3ba56c8d75f588aa05c821e75d261267856165ed270b982f90c580809704d"
+        },
+        {
+          "questionId": "cse-2025-gs-i-7",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests differences in ownership rights, repayment priority and risk for stock and bond holders.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "0d8e58b94bd02bcb9d229e48cf6a978b4c82f9c69e8763875050d98d7e560c45"
+        },
+        {
+          "questionId": "cse-2025-gs-i-8",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests a recent equity derivatives market trend and the regulator's investor-protection role.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "45006493f367f09b4ceb229e6eb8ee97f9b48c462e3924008e520c5c24bb9a6e"
+        },
+        {
+          "questionId": "cse-2026-gs-i-90",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Compares the mechanics and liabilities of UPI and digital rupee payments.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "ee470685b149c9253b026f1ad017c5db08a50ff8304df27257cc0b92f8a934cc"
+        },
+        {
+          "questionId": "cse-2026-gs-i-91",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the nature and financial-access implications of asset tokenisation.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "ef3ef8a4ef69ec7bed4fccb8fc9d143fc5b1a83e11ff7f0e9a824f1bb9ead117"
+        },
+        {
+          "questionId": "cse-2026-gs-i-92",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies a bond type by the environmental and social uses of its proceeds.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "18f721f02a4df6de7102d4db913070496302fe76aa7f664ab91c73ce6abe5b48"
+        },
+        {
+          "questionId": "cse-2026-gs-i-93",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies the invoice-discounting role of an MSME finance platform.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "367a2f54cf2baebef55d5e2b3281831ac021d70276961a0f01ebe20c37f172b9"
+        },
+        {
+          "questionId": "cse-2026-gs-i-97",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the definition and funding process of crowdfunding.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "2e172323e65e776666664f5be62538e2e8ec5fc8a4dff6dfa325acfc2b5b4674"
+        },
+        {
+          "questionId": "cse-2026-gs-i-98",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Matches financial-sector reform committees with their mandates and originating bodies.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "b2e5ec99898b35b5c48e7d501b06472e20311ffa1fe70daa90a63de0b061ef21"
+        },
+        {
+          "questionId": "cse-2026-gs-i-99",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests rules on NBFC deposits, registration, payment services and deposit insurance.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "6c56821434ac72452007003fa2380e9dd3e1f85db9003e435ef205976d3240ae"
+        },
+        {
+          "questionId": "nda-2014-i-59",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests recommendations for regulators in a financial legislation reform report.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "18b4f69d4842272ecb82dc5b4ab50d4d63ba7584c73456db7a3a6a63bb394278"
+        },
+        {
+          "questionId": "nda-2016-ii-123",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Tests the minimum tenure in RBI rules for offshore Masala bonds.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "203022337374f7f78a962489340e6c97c7dbc83468a2674bc411d33b0a34d7f0"
+        },
+        {
+          "questionId": "nda-2023-ii-149",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Identifies a dashboard for monitoring financial inclusion progress.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "5ab7304664e406be3b647f3b23ecbb1b8724a5a5acd087e1f3c568ef6b6890d4"
+        },
+        {
+          "questionId": "nda-2025-ii-150",
+          "outcome": "outside-proposed-leaf",
+          "rationale": "Classifies named digital assets as cryptocurrencies.",
+          "confidence": "high",
+          "reviewedQuestionSha256": "36abb2b6637cce13d6dc4bcddebb479b7a75d0469ea5f603d01679ba0156d8ff"
+        }
+      ]
+    }
+  ]
+}

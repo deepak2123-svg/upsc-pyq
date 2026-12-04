@@ -83,6 +83,8 @@ export type PracticeQuestion = {
   questionNumber: number;
   subject: string;
   sourceSubject?: string;
+  sourcePaperName?: string;
+  sourceMarking?: { positive: number; negative: number };
   section?: string;
   topic: string;
   subtopic: string;
@@ -90,6 +92,8 @@ export type PracticeQuestion = {
   sharedContext?: {id:string;label:string;promptLines:string[]};
   /** Exact underlined expressions from the original English paper. */
   underlined?: string[];
+  boldItalic?: string[];
+  codeColumns?: string[];
   options: Record<string, string>;
   sourceTextHash: string;
   /** Evidence label only; never exposes the accepted answer. */

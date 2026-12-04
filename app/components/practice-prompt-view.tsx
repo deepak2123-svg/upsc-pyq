@@ -4,7 +4,19 @@ import type {PracticeQuestionFigure} from '../../lib/practice-types';
 import {MathText} from './math-text';
 import { PracticeFigure, PracticeTable } from "./practice-media";
 
-function PromptText({value,underlined=[],interactive}:{value:string;underlined?:string[];interactive:boolean}){
+function PromptText({ value, underlined = [], boldItalic = [], interactive }: {
+  value: string;
+  underlined?: string[];
+  boldItalic?: string[];
+  interactive: boolean;
+}) {
+  const emphasis = boldItalic.filter(Boolean).map(word => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  if (emphasis.length) {
+    const pattern = new RegExp(`((?<![\\p{L}\\p{N}])(?:${emphasis.join('|')})(?![\\p{L}\\p{N}]))`, 'gu');
+    return <>{value.split(pattern).map((part, index) => index % 2
+      ? <strong key={index}><em>{part}</em></strong>
+      : <PromptText key={index} value={part} underlined={underlined} interactive={interactive}/>)}</>;
+  }
   const words=underlined.filter(Boolean).toSorted((a,b)=>b.length-a.length);
   if(!words.length)return <MathText value={value} interactive={interactive}/>;
   const expression=new RegExp(`(${words.map(word=>word.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')})`,'g');
@@ -15,18 +27,20 @@ function PromptTable({ interactive, label, children }: { interactive: boolean; l
   return interactive ? <PracticeTable label={label}>{children}</PracticeTable> : <div className="matching-list-scroll">{children}</div>;
 }
 
-export function PracticePromptView({ blocks, className, figure, underlined, interactive = false, containerRef, accessibleName }: {
+export function PracticePromptView({ blocks, className, figure, underlined, boldItalic, codeColumns, interactive = false, containerRef, accessibleName }: {
   blocks: PracticePromptBlock[];
   className: string;
   figure?: PracticeQuestionFigure;
   underlined?: string[];
+  boldItalic?: string[];
+  codeColumns?: string[];
   interactive?: boolean;
   containerRef?: Ref<HTMLDivElement>;
   accessibleName?: string;
 }) {
   const content = blocks.map((block, index) => {
-      if (block.kind === "statement") return <p className={block.marker.length>5?"paper-statement paper-statement-labelled":"paper-statement"} key={index}><b>{block.marker}</b><span><PromptText value={block.text} underlined={underlined} interactive={interactive}/></span></p>;
-      if (block.kind === "text") return <p key={index}><PromptText value={block.text} underlined={underlined} interactive={interactive}/></p>;
+      if (block.kind === "statement") return <p className={block.marker.length>5?"paper-statement paper-statement-labelled":"paper-statement"} key={index}><b>{block.marker}</b><span><PromptText value={block.text} underlined={underlined} boldItalic={boldItalic} interactive={interactive}/></span></p>;
+      if (block.kind === "text") return <p key={index}><PromptText value={block.text} underlined={underlined} boldItalic={boldItalic} interactive={interactive}/></p>;
       if (block.kind === "error-line") return <div className="paper-error-line" key={index}>{block.segments.map(segment=><span className="paper-error-segment" key={segment.marker}><span><PromptText value={segment.text} underlined={underlined} interactive={interactive}/></span><b>{segment.marker}</b></span>)}</div>;
       if (block.kind === "word-order") return <div className="paper-word-order" key={index}>{block.segments.map(segment=><span className="paper-word-order-segment" key={segment.marker}><span><PromptText value={segment.text} interactive={interactive}/></span><b>({segment.marker})</b></span>)}</div>;
       if (block.kind === "data-table") return <PromptTable interactive={interactive} label="Question table" key={index}>
@@ -76,5 +90,8 @@ export function PracticePromptView({ blocks, className, figure, underlined, inte
   }
   return <div className={className} ref={containerRef} tabIndex={-1} role={accessibleName ? "group" : undefined} aria-label={accessibleName}>
     {content}
+    {codeColumns?.length ? <p className="paper-code-columns">
+      <span className="visually-hidden">Code columns </span>{codeColumns.join('\u2003')}
+    </p> : null}
   </div>;
 }

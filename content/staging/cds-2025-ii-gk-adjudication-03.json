@@ -1,0 +1,552 @@
+{
+  "reviewerId": "cds_pilot_evidence",
+  "rows": [
+    {
+      "number": 83,
+      "viewId": "nda-maths",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "subtopic:nda-mathematics:nda-mathematics:set-relation-function-and-number-system:binary-numbers",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The calculation depends on expressing signed values in binary and subtracting with two’s complement. The printed width concern affects the answer convention, while the mathematical topic is clear.",
+      "competingRationale": "Counting or decimal arithmetic would not teach the binary representation required by the stem."
+    },
+    {
+      "number": 83,
+      "viewId": "nda-science",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "subtopic:science:computing-emerging-technologies:digital-foundations:computers",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The question tests how a fixed-width computer represents signed numbers and performs subtraction. The printed answer convention can be noted separately.",
+      "competingRationale": "Logic gates concern elementary Boolean operators. The stem works with a multibit representation and does not test a gate or circuit."
+    },
+    {
+      "number": 83,
+      "viewId": "cds-gk",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:science/topics/07/subtopic:science:computing-emerging-technologies:digital-foundations:computers",
+          "role": "primary"
+        }
+      ],
+      "rationale": "Two’s complement is a computing representation. Recognising the stated word width and signed subtraction method is the skill tested.",
+      "competingRationale": "Ordinary arithmetic does not supply the fixed-width encoding rule, so the computing leaf is more precise."
+    },
+    {
+      "number": 83,
+      "viewId": "cse-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:science/topics/07/subtopic:science:computing-emerging-technologies:digital-foundations:computers",
+          "role": "primary"
+        }
+      ],
+      "rationale": "Interpreting signed binary arithmetic in a four-bit computer is a digital foundations question. Any carry-bit ambiguity belongs in the source-answer note.",
+      "competingRationale": "The numerical appearance does not make this CSAT numeracy. The stem assumes knowledge of a computing-specific representation."
+    },
+    {
+      "number": 84,
+      "viewId": "nda-science",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "subtopic:science:physics:electronics:logic-gates",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The distinction is between the basic Boolean operations used by logic gates and an arithmetic operation.",
+      "competingRationale": "Digital Foundations > Computers is broader. No hardware architecture or number representation is asked."
+    },
+    {
+      "number": 84,
+      "viewId": "cds-gk",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:science/topics/07/subtopic:science:computing-emerging-technologies:digital-foundations:computers",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The question asks the learner to identify standard Boolean operators, a foundational digital-computing concept.",
+      "competingRationale": "A mathematics placement would treat division as the topic. Division is a contrasting option and no arithmetic is performed."
+    },
+    {
+      "number": 84,
+      "viewId": "cse-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:science/topics/07/subtopic:science:computing-emerging-technologies:digital-foundations:computers",
+          "role": "primary"
+        }
+      ],
+      "rationale": "Recognition of the vocabulary of Boolean operations belongs to digital foundations in General Science.",
+      "competingRationale": "The networking and communications leaves call for networking knowledge, which is unnecessary for identifying Boolean operators."
+    },
+    {
+      "number": 84,
+      "viewId": "cse-csat",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "subtopic:csat:logical-reasoning-and-analytical-ability:deductive-reasoning:logical-connectives",
+          "role": "primary"
+        }
+      ],
+      "rationale": "Distinguishing negation, conjunction and disjunction from division tests recognition of logical connectives.",
+      "competingRationale": "The item needs neither circuit knowledge nor a computation, so the connectives leaf is more specific than numeracy or general computing."
+    },
+    {
+      "number": 87,
+      "viewId": "nda-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:geography/world-geography/02/subtopic:geography:world-geography:world-physical-features:rivers-and-lakes",
+          "role": "primary"
+        }
+      ],
+      "rationale": "Verifying which city belongs with which North American Great Lake tests location knowledge within a major world lake system.",
+      "competingRationale": "The Indian Geography lakes leaf applies to Indian locations. None of the locations in this question is in India."
+    },
+    {
+      "number": 87,
+      "viewId": "cds-gk",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:geography/world-geography/02/subtopic:geography:world-geography:world-physical-features:rivers-and-lakes",
+          "role": "primary"
+        }
+      ],
+      "rationale": "Verifying which city belongs with which North American Great Lake tests location knowledge within a major world lake system.",
+      "competingRationale": "The Indian Geography lakes leaf applies to Indian locations. None of the locations in this question is in India."
+    },
+    {
+      "number": 87,
+      "viewId": "cse-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:geography/world-geography/02/subtopic:geography:world-geography:world-physical-features:rivers-and-lakes",
+          "role": "primary"
+        }
+      ],
+      "rationale": "Verifying which city belongs with which North American Great Lake tests location knowledge within a major world lake system.",
+      "competingRationale": "The Indian Geography lakes leaf applies to Indian locations. None of the locations in this question is in India."
+    },
+    {
+      "number": 96,
+      "viewId": "nda-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:geography/physical-geography/07/subtopic:geography:physical-geography:the-atmosphere-insolation-heat-budget-and-temperature:composition",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The two claims concern the role of water vapour as an atmospheric constituent, including its influence on thermal moderation and air stability.",
+      "competingRationale": "A temperature-only or weather-only leaf would account for one function while leaving out the other. Both claims are about one constituent of the atmosphere."
+    },
+    {
+      "number": 96,
+      "viewId": "cds-gk",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:geography/physical-geography/07/subtopic:geography:physical-geography:the-atmosphere-insolation-heat-budget-and-temperature:composition",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The two claims concern the role of water vapour as an atmospheric constituent, including its influence on thermal moderation and air stability.",
+      "competingRationale": "A temperature-only or weather-only leaf would account for one function while leaving out the other. Both claims are about one constituent of the atmosphere."
+    },
+    {
+      "number": 96,
+      "viewId": "cse-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:geography/physical-geography/07/subtopic:geography:physical-geography:the-atmosphere-insolation-heat-budget-and-temperature:composition",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The two claims concern the role of water vapour as an atmospheric constituent, including its influence on thermal moderation and air stability.",
+      "competingRationale": "A temperature-only or weather-only leaf would account for one function while leaving out the other. Both claims are about one constituent of the atmosphere."
+    },
+    {
+      "number": 98,
+      "viewId": "nda-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:geography/world-geography/03/subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:cold-snow-forest-climates",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The diagnostic clue is the combined pattern of pronounced winter anticyclones, seasonal wind reversal and cool poleward summers. It identifies the cold regime with dry winters.",
+      "competingRationale": "Classification of Climates covers general classification across several regimes. Here the other regimes are distractors and the defining seasonal pattern belongs to a specific cold-climate leaf."
+    },
+    {
+      "number": 98,
+      "viewId": "cds-gk",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:geography/world-geography/03/subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:cold-snow-forest-climates",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The diagnostic clue is the combined pattern of pronounced winter anticyclones, seasonal wind reversal and cool poleward summers. It identifies the cold regime with dry winters.",
+      "competingRationale": "Classification of Climates covers general classification across several regimes. Here the other regimes are distractors and the defining seasonal pattern belongs to a specific cold-climate leaf."
+    },
+    {
+      "number": 98,
+      "viewId": "cse-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:geography/world-geography/03/subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:cold-snow-forest-climates",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The diagnostic clue is the combined pattern of pronounced winter anticyclones, seasonal wind reversal and cool poleward summers. It identifies the cold regime with dry winters.",
+      "competingRationale": "Classification of Climates covers general classification across several regimes. Here the other regimes are distractors and the defining seasonal pattern belongs to a specific cold-climate leaf."
+    },
+    {
+      "number": 104,
+      "viewId": "nda-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:environment/topics/14/scope",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The question distinguishes atmospheric natural hazards as a class from a hazard with a different physical origin. The general disaster-management leaf covers the required cross-hazard comparison.",
+      "competingRationale": "Drought and Landslides each cover one kind of hazard. Using either would miss the question’s comparison of categories."
+    },
+    {
+      "number": 104,
+      "viewId": "cds-gk",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:environment/topics/14/scope",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The question distinguishes atmospheric natural hazards as a class from a hazard with a different physical origin. The general disaster-management leaf covers the required cross-hazard comparison.",
+      "competingRationale": "Drought and Landslides each cover one kind of hazard. Using either would miss the question’s comparison of categories."
+    },
+    {
+      "number": 104,
+      "viewId": "cse-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:environment/topics/14/scope",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The question distinguishes atmospheric natural hazards as a class from a hazard with a different physical origin. The general disaster-management leaf covers the required cross-hazard comparison.",
+      "competingRationale": "Drought and Landslides each cover one kind of hazard. Using either would miss the question’s comparison of categories."
+    },
+    {
+      "number": 105,
+      "viewId": "nda-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:geography/indian-geography/17/subtopic:geography:indian-geography:natural-hazards-and-disaster-risk:risk-reduction-and-preparedness",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The item asks about the creation and statutory policy-support role of India’s national disaster-management capacity-building institution. This is the preparedness framework behind risk reduction.",
+      "competingRationale": "The general environmental disaster-management scope includes hazard types and responses. The Indian risk-reduction and preparedness leaf is narrower and matches the institution’s mandate."
+    },
+    {
+      "number": 105,
+      "viewId": "cds-gk",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:geography/indian-geography/17/subtopic:geography:indian-geography:natural-hazards-and-disaster-risk:risk-reduction-and-preparedness",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The item asks about the creation and statutory policy-support role of India’s national disaster-management capacity-building institution. This is the preparedness framework behind risk reduction.",
+      "competingRationale": "The general environmental disaster-management scope includes hazard types and responses. The Indian risk-reduction and preparedness leaf is narrower and matches the institution’s mandate."
+    },
+    {
+      "number": 105,
+      "viewId": "cse-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:geography/indian-geography/17/subtopic:geography:indian-geography:natural-hazards-and-disaster-risk:risk-reduction-and-preparedness",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The item asks about the creation and statutory policy-support role of India’s national disaster-management capacity-building institution. This is the preparedness framework behind risk reduction.",
+      "competingRationale": "The general environmental disaster-management scope includes hazard types and responses. The Indian risk-reduction and preparedness leaf is narrower and matches the institution’s mandate."
+    },
+    {
+      "number": 107,
+      "viewId": "nda-gs",
+      "decision": "gap",
+      "confidence": "high",
+      "placements": [],
+      "rationale": "The four comparisons require knowing which national statistical surveys are conducted by MoSPI. Add an Official statistics and national surveys leaf under Economic and Social Development > Economic planning.",
+      "competingRationale": "Planning institutions concerns bodies that formulate plans, while Policy implementation concerns how policies are carried out. Neither specifically covers the ownership and scope of the national statistical surveys tested here."
+    },
+    {
+      "number": 107,
+      "viewId": "cds-gk",
+      "decision": "gap",
+      "confidence": "high",
+      "placements": [],
+      "rationale": "The four comparisons require knowing which national statistical surveys are conducted by MoSPI. Add an Official statistics and national surveys leaf under Economic and Social Development > Economic planning.",
+      "competingRationale": "Planning institutions concerns bodies that formulate plans, while Policy implementation concerns how policies are carried out. Neither specifically covers the ownership and scope of the national statistical surveys tested here."
+    },
+    {
+      "number": 107,
+      "viewId": "cse-gs",
+      "decision": "gap",
+      "confidence": "high",
+      "placements": [],
+      "rationale": "The four comparisons require knowing which national statistical surveys are conducted by MoSPI. Add an Official statistics and national surveys leaf under Economic and Social Development > Economic planning.",
+      "competingRationale": "Planning institutions concerns bodies that formulate plans, while Policy implementation concerns how policies are carried out. Neither specifically covers the ownership and scope of the national statistical surveys tested here."
+    },
+    {
+      "number": 110,
+      "viewId": "nda-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:exam-specific/books-and-authors/subtopic:current-affairs:sports-culture-recognition:books-and-authors:authors-and-works",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The requested task is matching a named work with its author. The title’s lack of attribution context can be noted alongside the source key, without changing the tested subject.",
+      "competingRationale": "Defence operations and military equipment leaves concern factual knowledge about activities or materiel. This question requires bibliographic attribution."
+    },
+    {
+      "number": 110,
+      "viewId": "cds-gk",
+      "decision": "gap",
+      "confidence": "high",
+      "placements": [],
+      "rationale": "The paper tests authorship of a classical military-strategy text. A CDS-specific Military books and authors leaf under Defence Awareness would capture the concept.",
+      "competingRationale": "Military exercises require knowledge of joint activity, and Cultural institutions concerns organizations. Neither addresses authorship, and the NDA-only Books and Authors leaf is outside this destination."
+    },
+    {
+      "number": 111,
+      "viewId": "cse-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:polity/topics/16/reviewed/operational-developments",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The tested fact is attribution of named defence operations to India. The existing operational developments leaf covers this public current-affairs material.",
+      "competingRationale": "Equipment and platforms concerns materiel, and international relations would require diplomatic or institutional relationships. The question asks who undertook an operation."
+    },
+    {
+      "number": 115,
+      "viewId": "nda-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:geography/world-geography/06/subtopic:geography:world-geography:world-mapping:places-in-news",
+          "role": "primary"
+        }
+      ],
+      "rationale": "A recent-news cue identifies the overseas site. The statements test the historical uses and civic significance of that particular location.",
+      "competingRationale": "International headlines would fit a question on the new development itself. No detail of that event is required, and the place-in-news leaf explicitly covers location-focused questions."
+    },
+    {
+      "number": 115,
+      "viewId": "cds-gk",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:geography/world-geography/06/subtopic:geography:world-geography:world-mapping:places-in-news",
+          "role": "primary"
+        }
+      ],
+      "rationale": "A recent-news cue identifies the overseas site. The statements test the historical uses and civic significance of that particular location.",
+      "competingRationale": "International headlines would fit a question on the new development itself. No detail of that event is required, and the place-in-news leaf explicitly covers location-focused questions."
+    },
+    {
+      "number": 115,
+      "viewId": "cse-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:geography/world-geography/06/subtopic:geography:world-geography:world-mapping:places-in-news",
+          "role": "primary"
+        }
+      ],
+      "rationale": "A recent-news cue identifies the overseas site. The statements test the historical uses and civic significance of that particular location.",
+      "competingRationale": "International headlines would fit a question on the new development itself. No detail of that event is required, and the place-in-news leaf explicitly covers location-focused questions."
+    },
+    {
+      "number": 116,
+      "viewId": "nda-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:science/topics/08/subtopic:current-affairs:defence-security:equipment-and-platforms:defence-technology",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The question tests recognition and attribution of named defence equipment across more than one equipment type.",
+      "competingRationale": "The narrower Missiles leaf would account for only part of the set. The stem requires comparisons across the named equipment types."
+    },
+    {
+      "number": 116,
+      "viewId": "cds-gk",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:science/topics/08/subtopic:current-affairs:defence-security:equipment-and-platforms:defence-technology",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The question tests recognition and attribution of named defence equipment across more than one equipment type.",
+      "competingRationale": "The narrower Missiles leaf would account for only part of the set. The stem requires comparisons across the named equipment types."
+    },
+    {
+      "number": 116,
+      "viewId": "cse-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:science/topics/08/subtopic:current-affairs:defence-security:equipment-and-platforms:defence-technology",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The question tests recognition and attribution of named defence equipment across more than one equipment type.",
+      "competingRationale": "The narrower Missiles leaf would account for only part of the set. The stem requires comparisons across the named equipment types."
+    },
+    {
+      "number": 117,
+      "viewId": "nda-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:current-events/topics/12/subtopic:current-affairs:science-technology-health:biotechnology-and-public-health:biotechnology-advances",
+          "role": "primary"
+        }
+      ],
+      "rationale": "The item tests a recent announcement of named genome-edited rice varieties, including their development attribution and a reported trait.",
+      "competingRationale": "The agricultural-science scope would fit enduring principles of crop breeding or a question about how genome editing works. The decisions here depend on details of the announced achievement."
+    },
+    {
+      "number": 118,
+      "viewId": "nda-gs",
+      "decision": "gap",
+      "confidence": "high",
+      "placements": [],
+      "rationale": "The skill is identifying an indicator of the aggregate financial cycle. Add Financial cycles and aggregate credit indicators under Economic and Social Development > Banking.",
+      "competingRationale": "Business cycles primarily describe real output and employment. Credit access concerns inclusion, and the broad Real and financial sectors leaf does not identify the distinction between a financial cycle and a real-economy cycle."
+    },
+    {
+      "number": 118,
+      "viewId": "cds-gk",
+      "decision": "gap",
+      "confidence": "high",
+      "placements": [],
+      "rationale": "The skill is identifying an indicator of the aggregate financial cycle. Add Financial cycles and aggregate credit indicators under Economic and Social Development > Banking.",
+      "competingRationale": "Business cycles primarily describe real output and employment. Credit access concerns inclusion, and the broad Real and financial sectors leaf does not identify the distinction between a financial cycle and a real-economy cycle."
+    },
+    {
+      "number": 118,
+      "viewId": "cse-gs",
+      "decision": "gap",
+      "confidence": "high",
+      "placements": [],
+      "rationale": "The skill is identifying an indicator of the aggregate financial cycle. Add Financial cycles and aggregate credit indicators under Economic and Social Development > Banking.",
+      "competingRationale": "Business cycles primarily describe real output and employment. Credit access concerns inclusion, and the broad Real and financial sectors leaf does not identify the distinction between a financial cycle and a real-economy cycle."
+    },
+    {
+      "number": 119,
+      "viewId": "cds-gk",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:development/topics/12/reviewed/global-capability-centres",
+          "role": "primary"
+        },
+        {
+          "leafId": "pdf-gs:science/topics/10/subtopic:science:health-biotechnology:medical-technologies:public-health-technology",
+          "role": "additional"
+        }
+      ],
+      "rationale": "The first statement tests the role of Global Capability Centres. The second independently tests the function of a digital public-health service, so the platform warrants one additional placement.",
+      "competingRationale": "Vaccination developments would fit a claim about vaccines or immunization developments. Here the competing claim is about what the digital portal does, which is a public-health technology question."
+    },
+    {
+      "number": 119,
+      "viewId": "cse-gs",
+      "decision": "approved",
+      "confidence": "high",
+      "placements": [
+        {
+          "leafId": "pdf-gs:development/topics/12/reviewed/global-capability-centres",
+          "role": "primary"
+        },
+        {
+          "leafId": "pdf-gs:science/topics/10/subtopic:science:health-biotechnology:medical-technologies:public-health-technology",
+          "role": "additional"
+        }
+      ],
+      "rationale": "The first statement tests the role of Global Capability Centres. The second independently tests the function of a digital public-health service, so the platform warrants one additional placement.",
+      "competingRationale": "Vaccination developments would fit a claim about vaccines or immunization developments. Here the competing claim is about what the digital portal does, which is a public-health technology question."
+    }
+  ]
+}

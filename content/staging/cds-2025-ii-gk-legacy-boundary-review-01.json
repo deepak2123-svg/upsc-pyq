@@ -1,0 +1,545 @@
+{
+  "schema": "cds-2025-ii-gk-legacy-boundary-review-v1",
+  "status": "independent-boundary-review-complete",
+  "reviewerId": "coverage_validator",
+  "paperId": "cds-2025-ii-gk",
+  "sourceScope": {
+    "path": "content/staging/cds-2025-ii-gk-legacy-taxonomy-proposals.json",
+    "sha256": "379ac008017b2cb731eaed12402ef8fab0ab06a7853a30a54f3d04cd3df2cf1d"
+  },
+  "catalogueCommit": "8a2a43ed4066b734b17c8c7c1247ab47e6527cec",
+  "reviewMethod": "Read the complete stem and all answer options for each proposed scope case, including displayed shared passages and tables. Evaluated the concept that solves each question against the proposed boundary. The recorded historical fits require separate independent placement review before migration.",
+  "totals": {
+    "reviewedProposalQuestionPairs": 41,
+    "distinctReviewedQuestionIds": 40,
+    "existingCandidateReviews": 35,
+    "pilotTriggerReviews": 4,
+    "pilotNearMissReviews": 2,
+    "historicalMigrationsApproved": 0
+  },
+  "proposals": [
+    {
+      "proposalId": "post-independence-chronology",
+      "status": "boundary-review-complete",
+      "proposedLeafId": "subtopic:history:modern-india-national-movement:post-independence-india:post-independence-chronology",
+      "reviewedExistingCandidates": 15,
+      "reviewedPilotTriggers": 1,
+      "reviewedPilotNearMisses": 1,
+      "pilotFitQuestionIds": [
+        "cds-2025-ii-gk-001"
+      ],
+      "historicalCandidatesRequiringIndependentReview": [
+        "cse-2018-gs-i-91"
+      ],
+      "historicalMigrationsApproved": [],
+      "reviewedPilotPlacementCandidates": [
+        {
+          "questionId": "cds-2025-ii-gk-001",
+          "viewId": "cds-gk",
+          "role": "primary",
+          "pdfLeafId": "pdf-gs:history/modern-india/16/reviewed/post-independence-chronology",
+          "legacyProposedLeafId": "subtopic:history:modern-india-national-movement:post-independence-india:post-independence-chronology",
+          "status": "semantic-fit-confirmed"
+        },
+        {
+          "questionId": "cds-2025-ii-gk-001",
+          "viewId": "cse-gs",
+          "role": "primary",
+          "pdfLeafId": "pdf-gs:history/modern-india/16/reviewed/post-independence-chronology",
+          "legacyProposedLeafId": "subtopic:history:modern-india-national-movement:post-independence-india:post-independence-chronology",
+          "status": "semantic-fit-confirmed"
+        },
+        {
+          "questionId": "cds-2025-ii-gk-001",
+          "viewId": "nda-gs",
+          "role": "primary",
+          "pdfLeafId": "pdf-gs:history/modern-india/16/reviewed/post-independence-chronology",
+          "legacyProposedLeafId": "subtopic:history:modern-india-national-movement:post-independence-india:post-independence-chronology",
+          "status": "semantic-fit-confirmed"
+        }
+      ],
+      "rows": [
+        {
+          "questionId": "cds-2025-ii-gk-001",
+          "sourceRole": "pilot-trigger",
+          "reviewedTextSha256": "2f091b2c631619f9400147cad5e98799b3cc5c58b54b63973894a4e969b7d883",
+          "sourcePacket": "cds-2025-ii-gk-packet-01.json",
+          "sourcePacketSha256": "18f5c5d560bd38a0f1bb5b72747542b5ff5e405f15beae2cf1aeefaa71155da2",
+          "sourcePdfPage": 3,
+          "outcome": "fits-proposed-leaf",
+          "confidence": "high",
+          "rationale": "The Simla Agreement, the SAARC Charter, the Agra Summit and a strategic milestone all fall after Independence. The learner must order historical landmarks across different decades and domains, independent of any one agreement's provisions."
+        },
+        {
+          "questionId": "cse-2017-gs-i-26",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "a97b1fb5815386d38a2f708e9915daf48085fb0e7e265fb8a87733bbb22aa72b",
+          "catalogueSourceTextHash": "146f8b916851975534c37444ffdb64864fd56b2ae998db7816a0f1981ec10164",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Tests the Butler Committee's objective regarding British India's relationship with princely states. It concerns one committee in 1927 and needs no sequence of independent India's events."
+        },
+        {
+          "questionId": "cse-2017-gs-i-93",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "60c3c17b6d9636139172dab15ef86b224522cd85f0144e3962677abe4617f5fb",
+          "catalogueSourceTextHash": "09cee2b7af5322411bcdd555f9aabb0ed5bb28b40c80b9db95067b60b3d449bf",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Orders the Second Round Table Conference, Quit India and the naval revolt during the freedom struggle. The chronological operation fits modern history, but all three landmarks precede 1947."
+        },
+        {
+          "questionId": "cse-2018-gs-i-91",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "7c236973fa8d560ac034d3e66ff44e1e6c78dae517b164459f172887a98811cb",
+          "catalogueSourceTextHash": "fa5931b1631876b958c7e44d5df516b226a74b09c8e31876cbd190e3668f5f42",
+          "outcome": "fits-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Orders nationalisation of Air India, the State Bank renaming, formation of a Communist state government and Goa's integration. Their shared requirement is sequence across distinct post-Independence political, economic and territorial domains."
+        },
+        {
+          "questionId": "cse-2019-gs-i-2",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "d3c46524dc4ad93664b971c68aaccaeadec0935d5e7314954b1b828a9d293bbb",
+          "catalogueSourceTextHash": "f771bc512ec6b184ee70e27939be4b1d224e4ea92af16013ea7d170dd908d700",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Tests what independent India's land reforms sought and how ceiling rules applied. This is evaluation of provisions and outcomes, without ordering landmarks."
+        },
+        {
+          "questionId": "cse-2025-csat-21",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "4f5b161465b1625493a132e1113b07934ca9edc6d8133eb890fd43c7620abb9c",
+          "reviewedSharedContextSha256": "1c28c338babd1bcb8358eb14fb868f9553b9a43d620b5ac1ceccfa507c3d342c",
+          "catalogueSourceTextHash": "234c6c15325cecf6fbb90c9495b048bd75dc287bc4e359ddebcbb5f6b343c756",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Tests the implication of the passage's contrast between agricultural and non-agricultural growth. All time information needed is supplied by the passage and the question requires no independent historical sequence."
+        },
+        {
+          "questionId": "cse-2025-csat-22",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "aa01c84ee560c4d66b73d57c84a9f10e9484a174029ac4cb2002ab6827e0fc90",
+          "reviewedSharedContextSha256": "1c28c338babd1bcb8358eb14fb868f9553b9a43d620b5ac1ceccfa507c3d342c",
+          "catalogueSourceTextHash": "4f9ebb58b1c90d3d1188de24b6f142522c3dd6181b06eb6473753d28a45cebe8",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Tests whether either policy assumption follows from the supplied growth discussion. The dates contextualise the passage and neither proposed assumption requires ordering events."
+        },
+        {
+          "questionId": "nda-2018-ii-150",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "2b9c4be96e3873508b5a7ac10d518c28d5fc13b981bf52f8d325a5a245f0c99e",
+          "catalogueSourceTextHash": "5d2c677b09038c0269b11823f383cc29d6afe8c36d31064924c97d8744711b73",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Checks Bipin Chandra Pal's political affiliation. References to a first independent Cabinet and a state office are alternative biographical claims, rather than landmarks to sequence."
+        },
+        {
+          "questionId": "nda-2019-i-144",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "4c3ce62acc2af8e9d8670e0b29dec83143c39cf726f10f5c1d8a986cafac1f4f",
+          "catalogueSourceTextHash": "d776a70f015aa887d7709152360e4948aab4895a985e404b6c332a01bbaf5e52",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Matches old and new names of three islands. The item asks about the naming correspondences and provides no relative chronology task."
+        },
+        {
+          "questionId": "nda-2019-ii-123",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "8262447048fd6d0070b6690015d3b6e0c1a9209d48ce3a3e7e62b8d4b752d914",
+          "catalogueSourceTextHash": "a98e682025dfb2ecb2bba8dd1be29897e7cca03daa97aed7bd9ca371c40b7d52",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Identifies the Education Minister in the first Cabinet. A historical first supplies context for one officeholder, without comparative ordering."
+        },
+        {
+          "questionId": "nda-2020-i-ii-115",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "7147755f6b5f8a2e36bb317f47f2cc2b47eb69ce469ccf04eaf808e3a743c6ce",
+          "catalogueSourceTextHash": "269f6288629e8101bcaff92d5f5a2a05110637aaa41b9c96bf7faa1d9eb6eace",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Identifies the colonial offer or proposal in which one principle of constitution-making was first conceded. The phrase 'independent India' describes a prospective constitution, and the required event predates independence."
+        },
+        {
+          "questionId": "nda-2022-i-128",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "c17e728c7f814ea96b3a1a353a127c2056c25c8f29b3a417d4879130af38b6d5",
+          "catalogueSourceTextHash": "6e9b7458fe734d98408d9e4dfad3af0bae6599a447e12f37251307b8d216d760",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Identifies the idea source for planning in independent India. It asks which proposal or movement informed planning rather than comparing dated events."
+        },
+        {
+          "questionId": "nda-2023-ii-144",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "6257c61a5c5760af9b42583291479ae48480dc3aa8b6cafaa29fd1af1e784929",
+          "catalogueSourceTextHash": "19ab0b2868a0be611befaf92eb377b74157197eaf319a53901e4d55f750ede44",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Checks a date and identities in the history of gallantry awards. Both claims concern one award family and do not call for the sequence of unrelated landmarks."
+        },
+        {
+          "questionId": "nda-2024-i-138",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "fcd92900b37c534c4d3fa2405d7aaab27059ba03870d975472f1f25d55d9a7dd",
+          "catalogueSourceTextHash": "49baa511bd483926ab87a3b49fd31751629f63f408329f92b5d256944448606f",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Evaluates positions and decisions on separate electorates in the early twentieth century. The statements concern one representation dispute and its constitutional history before independence."
+        },
+        {
+          "questionId": "nda-2024-ii-145",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "58ba534bf168442a6d0b02c7da7c13f5ea26e5f2a30ec271724cec50d5b23527",
+          "catalogueSourceTextHash": "7de8e3f0969faee2e2a32d6aa7da84333091e92b717680790d6bf754e7b407be",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Checks the place or organiser of individual recent events, including a heritage festival, a vehicle launch, a summit and one programme start. Correctness requires contemporaneous facts rather than chronological ordering."
+        },
+        {
+          "questionId": "nda-2025-i-65",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "04551a6aad644484de81f9e9f6ffb13775a554ac89ad3f07b0c81a472ce7c960",
+          "catalogueSourceTextHash": "daeaf778ec0bb9be9e3ac0829392fdcca1e6fb4bd6e48828fa76e12cf358b1b7",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Orders the Lucknow Pact, Swaraj Party's formation, Communal Award and Simla Conference. The stem explicitly identifies the pre-independence National Movement and its political milestones."
+        },
+        {
+          "questionId": "cds-2025-ii-gk-010",
+          "sourceRole": "pilot-near-miss",
+          "reviewedTextSha256": "fe9c522a8d15cf00d3661effd254519583f7c902b1e27fb619c9990ae2244b96",
+          "sourcePacket": "cds-2025-ii-gk-packet-01.json",
+          "sourcePacketSha256": "18f5c5d560bd38a0f1bb5b72747542b5ff5e405f15beae2cf1aeefaa71155da2",
+          "sourcePdfPage": 5,
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Orders the launch of three kinds of social movement across colonial and independent India. Their sequence is directly covered by comparative movement chronology, and the historical periods do not all fall after 1947."
+        }
+      ]
+    },
+    {
+      "proposalId": "nationalist-and-reform-writings",
+      "status": "boundary-review-complete",
+      "proposedLeafId": "subtopic:history:modern-india-national-movement:nationalist-and-reform-writings:works-and-attribution",
+      "reviewedExistingCandidates": 20,
+      "reviewedPilotTriggers": 3,
+      "reviewedPilotNearMisses": 1,
+      "pilotFitQuestionIds": [
+        "cds-2025-ii-gk-052",
+        "cds-2025-ii-gk-059",
+        "cds-2025-ii-gk-065"
+      ],
+      "historicalCandidatesRequiringIndependentReview": [
+        "capf-2023-i-59",
+        "cse-2020-gs-i-26",
+        "cse-2020-gs-i-28"
+      ],
+      "historicalMigrationsApproved": [],
+      "reviewedPilotPlacementCandidates": [
+        {
+          "questionId": "cds-2025-ii-gk-052",
+          "viewId": "cds-gk",
+          "role": "primary",
+          "pdfLeafId": "pdf-gs:history/modern-india/06/reviewed/nationalist-writings-and-authors",
+          "legacyProposedLeafId": "subtopic:history:modern-india-national-movement:nationalist-and-reform-writings:works-and-attribution",
+          "status": "semantic-fit-confirmed"
+        },
+        {
+          "questionId": "cds-2025-ii-gk-052",
+          "viewId": "cse-gs",
+          "role": "primary",
+          "pdfLeafId": "pdf-gs:history/modern-india/06/reviewed/nationalist-writings-and-authors",
+          "legacyProposedLeafId": "subtopic:history:modern-india-national-movement:nationalist-and-reform-writings:works-and-attribution",
+          "status": "semantic-fit-confirmed"
+        },
+        {
+          "questionId": "cds-2025-ii-gk-052",
+          "viewId": "nda-gs",
+          "role": "primary",
+          "pdfLeafId": "pdf-gs:history/modern-india/06/reviewed/nationalist-writings-and-authors",
+          "legacyProposedLeafId": "subtopic:history:modern-india-national-movement:nationalist-and-reform-writings:works-and-attribution",
+          "status": "semantic-fit-confirmed"
+        },
+        {
+          "questionId": "cds-2025-ii-gk-059",
+          "viewId": "cds-gk",
+          "role": "primary",
+          "pdfLeafId": "pdf-gs:history/modern-india/06/reviewed/nationalist-writings-and-authors",
+          "legacyProposedLeafId": "subtopic:history:modern-india-national-movement:nationalist-and-reform-writings:works-and-attribution",
+          "status": "semantic-fit-confirmed"
+        },
+        {
+          "questionId": "cds-2025-ii-gk-059",
+          "viewId": "cse-gs",
+          "role": "primary",
+          "pdfLeafId": "pdf-gs:history/modern-india/06/reviewed/nationalist-writings-and-authors",
+          "legacyProposedLeafId": "subtopic:history:modern-india-national-movement:nationalist-and-reform-writings:works-and-attribution",
+          "status": "semantic-fit-confirmed"
+        },
+        {
+          "questionId": "cds-2025-ii-gk-065",
+          "viewId": "cds-gk",
+          "role": "primary",
+          "pdfLeafId": "pdf-gs:history/modern-india/06/reviewed/nationalist-writings-and-authors",
+          "legacyProposedLeafId": "subtopic:history:modern-india-national-movement:nationalist-and-reform-writings:works-and-attribution",
+          "status": "semantic-fit-confirmed"
+        },
+        {
+          "questionId": "cds-2025-ii-gk-065",
+          "viewId": "cse-gs",
+          "role": "primary",
+          "pdfLeafId": "pdf-gs:history/modern-india/06/reviewed/nationalist-writings-and-authors",
+          "legacyProposedLeafId": "subtopic:history:modern-india-national-movement:nationalist-and-reform-writings:works-and-attribution",
+          "status": "semantic-fit-confirmed"
+        },
+        {
+          "questionId": "cds-2025-ii-gk-065",
+          "viewId": "nda-gs",
+          "role": "primary",
+          "pdfLeafId": "pdf-gs:history/modern-india/06/reviewed/nationalist-writings-and-authors",
+          "legacyProposedLeafId": "subtopic:history:modern-india-national-movement:nationalist-and-reform-writings:works-and-attribution",
+          "status": "semantic-fit-confirmed"
+        }
+      ],
+      "rows": [
+        {
+          "questionId": "cds-2025-ii-gk-052",
+          "sourceRole": "pilot-trigger",
+          "reviewedTextSha256": "2e2817538d9febedd45bb1e8c1ccb1ffe145278d325d67091f69040a885cad02",
+          "sourcePacket": "cds-2025-ii-gk-packet-03.json",
+          "sourcePacketSha256": "735300f188bda573db69c216d242e3488ae0798782d7208b5869854881c446b2",
+          "sourcePdfPage": 17,
+          "outcome": "fits-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Matches four late-colonial publications to people associated with their writing, editing or founding. The historical connections behind these reform and nationalist publications solve the question, and the item does not test press regulation."
+        },
+        {
+          "questionId": "cds-2025-ii-gk-059",
+          "sourceRole": "pilot-trigger",
+          "reviewedTextSha256": "bb97cfc6660be5c6c935e151563a6ef0ca34e8499587883a3f57df25290607ba",
+          "sourcePacket": "cds-2025-ii-gk-packet-03.json",
+          "sourcePacketSha256": "735300f188bda573db69c216d242e3488ae0798782d7208b5869854881c446b2",
+          "sourcePdfPage": 19,
+          "outcome": "fits-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Attributes a patriotic poem on the Rani of Jhansi. That work is part of nationalist historical expression for CDS and CSE; NDA already has a more direct Books and Authors destination for this attribution."
+        },
+        {
+          "questionId": "cds-2025-ii-gk-065",
+          "sourceRole": "pilot-trigger",
+          "reviewedTextSha256": "09e68ca4bc3fd8ea2b2671ac03bb05bc2272208488517123e7b31c0f709a8301",
+          "sourcePacket": "cds-2025-ii-gk-packet-03.json",
+          "sourcePacketSha256": "735300f188bda573db69c216d242e3488ae0798782d7208b5869854881c446b2",
+          "sourcePdfPage": 21,
+          "outcome": "fits-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Recognises Anandamath through the work's Three Mothers imagery. Interpreting the recurring nationalist symbolism of a particular work is necessary; the question does not merely identify a freedom movement."
+        },
+        {
+          "questionId": "capf-2023-i-59",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "00d606b708b6cd536594234af83107538a582df276ed12987b96687ec5f5b9b0",
+          "catalogueSourceTextHash": "09d2227bad345e3cd79681f29ce412fd0ec71d157ec94413c53740ba992f110d",
+          "outcome": "fits-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Matches Bandi Jiwan, The Philosophy of the Bomb, Indian Unrest and Desher Katha with their writers. The tested knowledge is historical attribution of late-colonial nationalist or revolutionary works across several authors."
+        },
+        {
+          "questionId": "cse-2016-gs-i-58",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "7c6262ca92e5c95f0a2b8ba0dc0ab1d6e3e3471710d478b80819876fb079748d",
+          "catalogueSourceTextHash": "cf68ec3c0181dc3bbc12ba3e70b26bc8ab4693fbcbfdbd56a900f9e316ce73ca",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Tests which social reform cause the Satya Shodhak Samaj took up. The options describe objectives of organisations and do not ask about a written work."
+        },
+        {
+          "questionId": "cse-2018-gs-i-80",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "e340c794a289ac9112bf5487a021f31b5e8d44e0a44b215709181475fc8c295a",
+          "catalogueSourceTextHash": "a7767f859a85bb31126e746e0052d3970a858cda23bc20de769c42709151bc29",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Chooses the earliest event from dates of a society's founding, two books and an examination milestone. The authors and books are supplied, and their relative dates are what solves the question."
+        },
+        {
+          "questionId": "cse-2019-gs-i-6",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "71046d9e5ec9e9d0f143dde1e505100b7105ba64c5daf04db7aadc83f433e0b9",
+          "catalogueSourceTextHash": "a19ce3dced122a0f2b89fcdcb9e304154ab60dbc1d3105a1f39ea2a88415a831",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Matches leaders to anti-untouchability, Kisan Sabha and Self-Respect initiatives. These are movement associations, without an attribution or interpretation of a publication."
+        },
+        {
+          "questionId": "cse-2020-gs-i-26",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "ec40e4bf773ee49cca7c239974b23bab6602517d0f2be76fbd7083953c62f28b",
+          "catalogueSourceTextHash": "358193634677c88871c9e6b0d04b1edfd2a41335f11635ea2fc1a68334189f59",
+          "outcome": "fits-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Evaluates what Desher Katha argued and what role it played amid nationalist and Swadeshi expression. The work itself and the meaning of its colonial critique are being tested; the economic subject matter is one part of that case."
+        },
+        {
+          "questionId": "cse-2020-gs-i-28",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "8655270d386296cb365a7a86b2ea50f4a964f3a6af22a9258dc7ce8e62e5865b",
+          "catalogueSourceTextHash": "9608798fc21024c7b9b7af828ae1d0104462e5cb15e91cb4400abdd56e9bf7c4",
+          "outcome": "fits-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Identifies the publisher of an anti-caste periodical from its name and stated audience. This tests attribution in the historical reform press, as distinct from identifying the aims or leadership of a social organisation."
+        },
+        {
+          "questionId": "cse-2021-gs-i-44",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "cc00cdb4bec8fbca1fb0d7f739e17f87324539eea7e0ac0eb8e79163976f8e8e",
+          "catalogueSourceTextHash": "4322ceea9e9631b52aa4c09fa38770d2f6dca92961854cb4dc676d9f18130b28",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Identifies the translator of older devotional lyrics published as Songs from Prison. The work described is a collection of religious literature, and the translator's association with nationalism does not make its content nationalist writing."
+        },
+        {
+          "questionId": "cse-2024-gs-i-86",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "10c878553f0796797ac7ce14936a55d4606c9cb761fbe82d7a595ce43f8133a8",
+          "catalogueSourceTextHash": "4fc38e1d93ce963b0ad2443e32831a37a434686a483de5ec179efc41eb637bba",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Matches a contemporary political figure to the books The India Way and Why Bharat Matters. These works have no late-colonial nationalist or social-reform context in the question."
+        },
+        {
+          "questionId": "cse-2025-gs-i-74",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "86fc9125e784ad7a9faa36e2e19b5c7e81763a0acf801f7667c284ec80112ccc",
+          "catalogueSourceTextHash": "8107cab3e011c3f0efaeba6effa1e7832e4922f6b7427af7338fe11b5ad18ced",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Identifies the political event after which Gandhi incorporated work against untouchability into his programme. Solving the causal chronology does not require identifying or interpreting a text."
+        },
+        {
+          "questionId": "cse-2025-gs-i-78",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "af496e98295d66044b8a8c2a4e317d1043a985c9f15871371c04a2ec2b838094",
+          "catalogueSourceTextHash": "59116484f94f9e5081c73bde3e3bad7abfff32656ba114b500dd1b7c52ed5d4b",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Identifies the founder of the Self-Respect Movement. The options are leaders, and no published work is involved."
+        },
+        {
+          "questionId": "nda-2014-i-52",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "98ef53c0663facec836e0a20d8324c14bc2df6c0e639331e75440752b8b16a8a",
+          "catalogueSourceTextHash": "cc2a300f1cd480d0bae295f61386eaddc368340d182209e24d65eb8a953eca46",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Identifies the movement with which E. V. Ramaswami Naicker was associated. The options are political or social campaigns and do not call for the relationship of an author to a work."
+        },
+        {
+          "questionId": "nda-2014-i-54",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "fe5ca7aebd8755cc36f50e9f9da7401c756258e8b3455a1c1f5edbce71cdaf9b",
+          "catalogueSourceTextHash": "80af331cd623fdfa4db6ba166ecc498f7fcf5d9a3c87bacd89323ff21d8fbca8",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Identifies the objective of Gandhi's Harijan Campaign. Harijan here names the reform campaign; its usage does not turn the aims question into one about a periodical."
+        },
+        {
+          "questionId": "nda-2014-i-70",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "8db9d8e5b3f25bf210b45bb16f9352b1bdfa5e69d130b925bfc2b194a895440a",
+          "catalogueSourceTextHash": "48bff490cada6fba3b7b8962e1b2d5b766edc661ee767fb693bcfbf5d769d418",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Identifies Ambedkar's 1956 essay Buddha or Karl Marx, which compares philosophies after Independence. Earlier nationalist works appear as distractors and their historical roles are unnecessary to answer.",
+          "references": [
+            {
+              "title": "Buddha or Karl Marx, Dr Babasaheb Ambedkar Writings and Speeches, Vol. 3",
+              "url": "https://drambedkarwritings.gov.in/upload/uploadfiles/files/Volume_03.pdf#page=506"
+            },
+            {
+              "title": "Press Information Bureau chronology of Ambedkar’s Buddhist work",
+              "url": "https://www.pib.gov.in/newsite/erelcontent.aspx?lang=2&reg=48&relid=71588"
+            }
+          ]
+        },
+        {
+          "questionId": "nda-2015-ii-147",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "14e12c6be5e3a781f78439141e9a37a2f2a66ddd60fa9337d007a59c452f51d8",
+          "catalogueSourceTextHash": "fd61f78c2f51fcf8ca69963e689c60a2840e970ffe9dc1440115b9a9e5611f3c",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Identifies the author of a recent book on Pakistan's political and military history. The attribution is general book knowledge, without the required late-colonial nationalist or reform content."
+        },
+        {
+          "questionId": "nda-2021-ii-81",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "2693a987ebe8ba6a3ec1f5ae0b53133507f73588ed9e48b3a1857c2aa7f7ff53",
+          "catalogueSourceTextHash": "04b3351a9e68e72c3807921110d4bf43cce0c18df07f54d3b2cf366757d57ecb",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Evaluates the Paramhansa Mandali's theology and opposition to caste. The required concept is the belief or practice of a reform organisation, and none of the claims asks about its texts."
+        },
+        {
+          "questionId": "nda-2022-i-124",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "95266a86273481ee64970cf4532dba520ae3a2ddfd1231874e015c1b77b83ccb",
+          "catalogueSourceTextHash": "8a2063e93382b20efc9ae0ed21f3c826d0dcbfe195bcf7e06b21aa6051d5e9f8",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Identifies the organiser of the Mahad Satyagraha. This is attribution of a reform movement to a leader, independent of works or publication history."
+        },
+        {
+          "questionId": "nda-2022-i-125",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "951cec90bce5703fc18579e1d14853c0f181b48873b627f053d54966076c919c",
+          "catalogueSourceTextHash": "922294678b74e38b306e7e6fffa409f3b93f4a05b11d4b9fb11b30b9c5c16d4d",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Identifies the founder of the Satyashodhak Samaj. The question concerns a reform association and asks no publication or work fact."
+        },
+        {
+          "questionId": "nda-2024-i-138",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "fcd92900b37c534c4d3fa2405d7aaab27059ba03870d975472f1f25d55d9a7dd",
+          "catalogueSourceTextHash": "49baa511bd483926ab87a3b49fd31751629f63f408329f92b5d256944448606f",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Evaluates the positions of organisations on separate electorates and historical claims around the Communal Award. The evidence required is the history of political representation, rather than authorship, press history or the content of a work."
+        },
+        {
+          "questionId": "nda-2024-i-150",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "93e9411463685d349460701d63381d6be43ac05bd374062c0b136611d7d29520",
+          "catalogueSourceTextHash": "a5eb73ac63f6558011e38b1b6af4137be45810e0c223ad77db9e0e63787e2cbf",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Identifies the author of the recent book Why Bharat Matters. It is a contemporary political book attribution and has no late-colonial reform context in the item."
+        },
+        {
+          "questionId": "nda-2025-ii-77",
+          "sourceRole": "existing-candidate",
+          "reviewedTextSha256": "8416041c0c6d56252d49bc0d48099b50abaf2a0ea0f23d86f262b78f850e49af",
+          "catalogueSourceTextHash": "7028023c23c4353c6c4b75e053f9c53f53daa88aa479178a0af12255d28ad587",
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Identifies the founder of the Self-Respect Movement. The association concerns an organisation's origin and has no requirement to identify its written output."
+        },
+        {
+          "questionId": "cds-2025-ii-gk-063",
+          "sourceRole": "pilot-near-miss",
+          "reviewedTextSha256": "280edeb1e68ce30b2f530e75b1cebbce23f30d4ec0bd9d1e4dbdcf9748c4772c",
+          "sourcePacket": "cds-2025-ii-gk-packet-03.json",
+          "sourcePacketSha256": "735300f188bda573db69c216d242e3488ae0798782d7208b5869854881c446b2",
+          "sourcePdfPage": 21,
+          "outcome": "outside-proposed-leaf",
+          "confidence": "high",
+          "rationale": "Attributes the translation of Neel Darpan. The named play is a literary source for colonial indigo exploitation and has the more exact economic-history leaf for indigo and its sources rather than the wider nationalist and reform writings category."
+        }
+      ]
+    }
+  ]
+}

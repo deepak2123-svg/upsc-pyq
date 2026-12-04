@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "reviewerId": "coverage_projection",
+  "status": "boundary-review-complete",
+  "proposalId": "national-academic-and-public-service-institutions",
+  "proposalArtifact": "content/staging/cds-2025-ii-gk-taxonomy-boundaries-01.json",
+  "proposalArtifactSha256": "90cbd4ab083e9fe8763a797ed6905111ea28e42281f6c858bb1be58ff3ab27bf",
+  "evaluatedBoundary": {
+    "label": "National academic and public-service institutions",
+    "testedConcept": "Identifying the locations of Indian national-level academic and government-service training or professional education institutes.",
+    "inclusions": [
+      "Matching a named national research, advanced-study, civil-service training, administrative or diplomatic-service institute to its city or campus.",
+      "Distinguishing locations of two or more such institutes from verified source context."
+    ],
+    "exclusions": [
+      "Identifying customary, religious, artistic or heritage-preservation institutions by their cultural functions alone.",
+      "Constitutional authorities, statutory regulators and international institutions where their legal basis or mandate is tested.",
+      "Civil service cadres, appointments, authority or administrative reform that does not require an institution location.",
+      "Institutes used solely as distractors, or commercial or private training providers whose national public-service role is not established."
+    ],
+    "siblingBoundary": "Civil services remains about cadres, recruitment and personnel administration. Cultural institutions remain about cultural stewardship and recognition. The new leaf requires academic or professional public-sector institute identity and Indian location."
+  },
+  "method": "Independently read the complete stem and four options for each scoped question. Used primary institutional evidence for the two overlapping existing records. A concept match is a boundary decision. It confers no preparation-target eligibility or permission to migrate an existing placement.",
+  "exactDefinitionMatches": [
+    "cds-2025-ii-gk-016",
+    "nda-2019-ii-126",
+    "nda-2023-ii-104"
+  ],
+  "existingCulturalBoundaryOverlaps": [
+    "nda-2019-ii-126",
+    "nda-2023-ii-104"
+  ],
+  "implication": "Under the wording evaluated, Q16 and both existing cultural institute location questions match. Keeping the proposed leaf exclusive to advanced-study and public-service training requires expressly excluding locations of domain-specific cultural, heritage conservation and religious education bodies. The alternative is to record and adjudicate the overlap before moving any placements.",
+  "rows": [
+    {
+      "questionId": "capf-2024-i-88",
+      "evidenceType": "current-canonical-question",
+      "reviewedTextSha256": "965383bc8590a6548086749063456ad99d139b3a1f4825470bda35a507c66efd",
+      "matchesExactDefinition": false,
+      "rationale": "The two statements concern a committee recommendation about accounting and audit and the intellectual basis on which IIPA was founded. Neither statement requires the location of IIPA."
+    },
+    {
+      "questionId": "cds-2016-2016-25",
+      "evidenceType": "current-canonical-question",
+      "reviewedTextSha256": "9c706709e07f54d3c905d8a6e5c0316fc12070e810d0a4ad75625366818befa5",
+      "matchesExactDefinition": false,
+      "rationale": "The question asks who appoints a state chief secretary and whether the tenure is fixed. The office and service conditions resolve it."
+    },
+    {
+      "questionId": "cds-2025-i-gk-106",
+      "evidenceType": "current-canonical-question",
+      "reviewedTextSha256": "c1fe9e3ff5f3d18fdd89bc056c629a6d0b6124ddad98d170dc3d3987ab5e6186",
+      "matchesExactDefinition": false,
+      "rationale": "The task is to associate recent cultural initiatives with their sponsoring organization. The identities of the initiatives and their sponsor resolve the question without campus knowledge."
+    },
+    {
+      "questionId": "cds-2025-i-gk-107",
+      "evidenceType": "current-canonical-question",
+      "reviewedTextSha256": "f8ce9a474545dfe3cdd17b10bc27f57aca9ad57e0da55891083640f637877db3",
+      "matchesExactDefinition": false,
+      "rationale": "The decisive distinction is which institution under the Ministry of Culture promotes Buddhist teaching. The paired city names merely label the answer choices."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-016",
+      "evidenceType": "verified-source-packet",
+      "reviewedTextSha256": "9314755736b81d289f6b86a74ba582de584cc73d0a23cd9c2bc002cdda87eab3",
+      "matchesExactDefinition": true,
+      "rationale": "The options depend directly on verifying the cities of the Indian Institute of Advanced Study, Indian Institute of Public Administration, and the Sushma Swaraj Institute of Foreign Service. These are the advanced-study, government administration, and diplomatic-training institute types named in the proposal."
+    },
+    {
+      "questionId": "cse-2014-gs-i-4",
+      "evidenceType": "current-canonical-question",
+      "reviewedTextSha256": "909149ddeccbd2fa9ffe06b464e84a2809e33f838fb44a46fd997305f843a573",
+      "matchesExactDefinition": false,
+      "rationale": "It matches drought, desert-development, and watershed programmes with the ministries responsible for them. Programme ownership resolves the item."
+    },
+    {
+      "questionId": "cse-2015-gs-i-44",
+      "evidenceType": "current-canonical-question",
+      "reviewedTextSha256": "ca800e2172a4f9682c0a370f9a85769d013d2ab787142ddc74cd6ef5451a4b7e",
+      "matchesExactDefinition": false,
+      "rationale": "It tests the constitutional vesting of Union executive power and who chairs the Civil Services Board. The board is discussed as an administrative authority, with no campus or institute-location fact tested."
+    },
+    {
+      "questionId": "cse-2015-gs-i-62",
+      "evidenceType": "current-canonical-question",
+      "reviewedTextSha256": "8fc2d2f561ac08f0d7b0f040ad2317aad091db3c9e0599490c7ab7bfd30f1def",
+      "matchesExactDefinition": false,
+      "rationale": "The statements test the launch dates and policy purposes of two irrigation programmes. No organization location is needed."
+    },
+    {
+      "questionId": "cse-2016-gs-i-84",
+      "evidenceType": "current-canonical-question",
+      "reviewedTextSha256": "9b2e049a381f44a31a51f3b589bd712d74d5cc18b0e488cf7ae7507cfbec4f1d",
+      "matchesExactDefinition": false,
+      "rationale": "The question concerns DigiLocker’s Digital India parentage and online access to documents. Physical location describes where service users can access records."
+    },
+    {
+      "questionId": "cse-2020-gs-i-15",
+      "evidenceType": "current-canonical-question",
+      "reviewedTextSha256": "921de3fba930f5064b8e4a272827a79cbc87591cd8e41eeafe99f8de19d2fa27",
+      "matchesExactDefinition": false,
+      "rationale": "The options describe state functions, and the question asks which one characterizes the bureaucracy. It does not concern institutional campuses."
+    },
+    {
+      "questionId": "cse-2020-gs-i-3",
+      "evidenceType": "current-canonical-question",
+      "reviewedTextSha256": "5c734175bf5d1577c8ae37adb260b0dd42b8d71228282a6c1ea51ac59b6b352c",
+      "matchesExactDefinition": false,
+      "rationale": "MPLADS fund uses, reserved allocations, annual carryover and district inspection are scheme administration rules. The education infrastructure reference does not ask where a national institute is situated."
+    },
+    {
+      "questionId": "cse-2022-gs-i-31",
+      "evidenceType": "current-canonical-question",
+      "reviewedTextSha256": "daafb792bd134e89a2cd73bca5626ae46b10463a7108728341eccd6abf5942b1",
+      "matchesExactDefinition": false,
+      "rationale": "Determining the listed digital platforms’ software foundations requires knowledge of open-source implementation. No education or training institute is located."
+    },
+    {
+      "questionId": "cse-2022-gs-i-74",
+      "evidenceType": "current-canonical-question",
+      "reviewedTextSha256": "400675dc2811f57c98db2e5133ae02c770d7cb02affc5c905f2b59c2b44f126c",
+      "matchesExactDefinition": false,
+      "rationale": "It assesses the funding or organizational status and policy mandate of two urban development or sanitation bodies. It does not ask for the site of the National Institute of Urban Affairs."
+    },
+    {
+      "questionId": "cse-2024-gs-i-50",
+      "evidenceType": "current-canonical-question",
+      "reviewedTextSha256": "e38097f584194a009b37198e26f6272c6e3c300abd091c1f9e57d0339cb39d7b",
+      "matchesExactDefinition": false,
+      "rationale": "The stem asks which activities qualify under CSR rules and whether companies have a minimum spending obligation. No national institute is identified or located."
+    },
+    {
+      "questionId": "cse-2024-gs-i-98",
+      "evidenceType": "current-canonical-question",
+      "reviewedTextSha256": "a9c3b7871acd9665551acfb04ec604e071476ee3084944c3bd68a2230f641c0c",
+      "matchesExactDefinition": false,
+      "rationale": "The land-records modernization statements concern funding, map digitization, and transliteration. These are programme provisions without an institute-location component."
+    },
+    {
+      "questionId": "cse-2026-gs-i-51",
+      "evidenceType": "current-canonical-question",
+      "reviewedTextSha256": "7867ce5cf9824489fc9faaa7e61c45f743a2914918275d46e8865374c006d389",
+      "matchesExactDefinition": false,
+      "rationale": "It asks which public-administration principle is shown by stopping a deficient vaccine contract and reporting it for oversight. The officer’s prior training is background."
+    },
+    {
+      "questionId": "cse-2026-gs-i-52",
+      "evidenceType": "current-canonical-question",
+      "reviewedTextSha256": "4ed5c0f004b5dca7345dcc1c61d27e4eeae530f9885638fe2a54329b056a1f49",
+      "matchesExactDefinition": false,
+      "rationale": "The task is to choose effective conflict-resolution measures for a contested waste management site. The place is a fictional case setting, and the evaluated actions concern stakeholder mediation and impact assessment."
+    },
+    {
+      "questionId": "cse-2026-gs-i-53",
+      "evidenceType": "current-canonical-question",
+      "reviewedTextSha256": "9ba05712dde93f21f6ac0891329bc6ae843a0282ab3f0d5683236ee41e9b5a96",
+      "matchesExactDefinition": false,
+      "rationale": "The case tests responsible disclosure and oversight during contractor selection. A civil service official and other cities are scenario details, with no national education or training institute at issue."
+    },
+    {
+      "questionId": "nda-2019-ii-126",
+      "evidenceType": "current-canonical-question",
+      "reviewedTextSha256": "b0a3ebf123b5474769ae4e03d616e9c84e6b8c679cfa15b82fb75a05d145da93",
+      "matchesExactDefinition": true,
+      "rationale": "The stem explicitly asks the headquarters city of a national establishment that conducts research and training. It also belongs to the heritage-preservation subject area, but the question asks where the laboratory is based. The current wording excludes cultural bodies only when their functions alone are tested.",
+      "existingCulturalBoundaryOverlap": true,
+      "evidenceUrl": "https://culture.gov.in/our-organisations/national-research-laboratory-conservation-cultural-property-lucknow"
+    },
+    {
+      "questionId": "nda-2023-ii-104",
+      "evidenceType": "current-canonical-question",
+      "reviewedTextSha256": "d6f5771f020ad6415f7bc63d61ad93b237ece0d44765ed67c641a1a040c9d812",
+      "matchesExactDefinition": true,
+      "rationale": "The stem directly asks the city of a nationally administered higher education and research institute. Buddhist studies is the institute’s discipline. The question tests the campus location rather than its religious or cultural functions.",
+      "existingCulturalBoundaryOverlap": true,
+      "evidenceUrl": "https://www.culture.gov.in/files/annual_reports_document/Final_Min_of_Culture_Eng_AR_for_Net_14_09_23_18092023_0.pdf#page=130"
+    },
+    {
+      "questionId": "nda-2026-i-142",
+      "evidenceType": "current-canonical-question",
+      "reviewedTextSha256": "602238f4f40b0b5bbf297b610f0f01ee98dda8c5c905a2b79244b397497f5c4b",
+      "matchesExactDefinition": false,
+      "rationale": "The item checks which departments fall within the Ministry of Home Affairs, so the organizational reporting structure is the tested fact."
+    },
+    {
+      "questionId": "nda-2026-i-144",
+      "evidenceType": "current-canonical-question",
+      "reviewedTextSha256": "953d9e2c2e83fd15bda3240946000d091d22075ad4e2d69c928a26015d091864",
+      "matchesExactDefinition": false,
+      "rationale": "The task identifies a city that received a UNESCO designation in a specific year. It concerns international cultural recognition, without a national research or training institute."
+    }
+  ]
+}

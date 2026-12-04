@@ -1,0 +1,339 @@
+{
+  "schema": "cds-2025-ii-gk-legacy-boundary-review-v1",
+  "status": "independent-boundary-review-complete",
+  "paperId": "cds-2025-ii-gk",
+  "reviewerId": "cds_pilot_evidence",
+  "proposalReviewerId": "coverage_projection",
+  "reviewedAt": "2026-12-03T16:46:30.140Z",
+  "proposalArtifact": "content/staging/cds-2025-ii-gk-legacy-taxonomy-proposals.json",
+  "proposalArtifactSha256": "379ac008017b2cb731eaed12402ef8fab0ab06a7853a30a54f3d04cd3df2cf1d",
+  "sourceEvidence": {
+    "legacyBaselineSha256": "c8d7e085acbe963daac742e000f0195a16a7c5636aedfa95e1e27c761c5745b7",
+    "pilotSourcePdfPage": 43,
+    "pilotPacketSha256": "97cf10e1743d03eae0908843648f7d342afe6570df4ced60dac3c59e1e664b57"
+  },
+  "method": "Read the complete question stems and ordered options for all five historical candidates, the source-verified pilot trigger and all 27 existing members of the proposed corrected parent. Judged which concept is needed to answer each question. Compared the three explicit calibration examples against the proposal; the proposal does not supply a complete separate first decision for every candidate.",
+  "leafBoundaryDecision": {
+    "fit": "Supports the Global Capability Centres definition for the role, distinctive operating model, establishment or growth of the named in-house corporate services centres. General industrial/entrepreneurship policy and another independently tested service are outside this leaf.",
+    "parentOutcome": "recommend-corrected-parent",
+    "parentRationale": "The Economic Survey treats Global Capability Centres as a services-sector topic. The existing legacy chapter Services and Infrastructure projects to development/topics/12, the same parent as the approved PDF leaf. The candidate Industry and Enterprise parent projects to development/topics/11 and the four adjoining questions reviewed there concern industrial or corporate policy.",
+    "reviewedProposalLeafId": "subtopic:economy:industry-services-infrastructure:industry-and-enterprise:global-capability-centres",
+    "correctedLegacy": {
+      "parentId": "topic:economy:industry-services-infrastructure:services-and-infrastructure",
+      "leafId": "subtopic:economy:industry-services-infrastructure:services-and-infrastructure:global-capability-centres",
+      "registryParentId": "syllabus:economy/industry-services-infrastructure/services-and-infrastructure",
+      "registryLeafId": "syllabus:economy/industry-services-infrastructure/services-and-infrastructure/global-capability-centres",
+      "order": 9
+    },
+    "pdfLeafId": "pdf-gs:development/topics/12/reviewed/global-capability-centres",
+    "applicablePilotViewIds": [
+      "cds-gk",
+      "cse-gs",
+      "nda-gs"
+    ],
+    "sources": [
+      {
+        "title": "Economic Survey 2024–25, Services, paragraphs 8.30–8.32",
+        "url": "https://indiabudget.gov.in/budget2025-26/economicsurvey/doc/eschapter/echap08.pdf#page=15"
+      }
+    ]
+  },
+  "counts": {
+    "scoped": 6,
+    "additionalServicesCandidates": 27,
+    "fits": 2,
+    "outside": 31
+  },
+  "calibrationComparison": {
+    "explicitProposalExampleCount": 3,
+    "agreeingExamples": 3,
+    "completeFirstPassFromProposal": false
+  },
+  "historicalMigration": {
+    "questionId": "cds-2025-i-gk-064",
+    "decision": "candidate-move-to-corrected-legacy-leaf",
+    "currentMemberships": [
+      {
+        "questionId": "cds-2025-i-gk-064",
+        "exam": "CDS",
+        "year": 2025,
+        "viewId": "nda-gs",
+        "leafId": "subtopic:economy:industry-services-infrastructure:industry-and-enterprise:industrial-history-and-development"
+      },
+      {
+        "questionId": "cds-2025-i-gk-064",
+        "exam": "CDS",
+        "year": 2025,
+        "viewId": "cds-gk",
+        "leafId": "subtopic:economy:industry-services-infrastructure:industry-and-enterprise:industrial-history-and-development"
+      },
+      {
+        "questionId": "cds-2025-i-gk-064",
+        "exam": "CDS",
+        "year": 2025,
+        "viewId": "cse-gs",
+        "leafId": "subtopic:economy:industry-services-infrastructure:industry-and-enterprise:industrial-history-and-development"
+      }
+    ],
+    "proposedLegacyLeafId": "subtopic:economy:industry-services-infrastructure:services-and-infrastructure:global-capability-centres",
+    "rationale": "The question identifies India’s earliest GCC by the company that established it. The new leaf is the specific home for the service model’s early history, and the existing PDF decision already uses it."
+  },
+  "pilotMapping": {
+    "questionId": "cds-2025-ii-gk-119",
+    "decision": "support-corrected-legacy-leaf",
+    "roles": [
+      {
+        "viewId": "cds-gk",
+        "role": "primary",
+        "legacyLeafId": "subtopic:economy:industry-services-infrastructure:services-and-infrastructure:global-capability-centres"
+      },
+      {
+        "viewId": "cse-gs",
+        "role": "primary",
+        "legacyLeafId": "subtopic:economy:industry-services-infrastructure:services-and-infrastructure:global-capability-centres"
+      },
+      {
+        "viewId": "nda-gs",
+        "role": "primary",
+        "legacyLeafId": "subtopic:economy:industry-services-infrastructure:services-and-infrastructure:global-capability-centres"
+      }
+    ],
+    "preserveIndependentUwinRole": true
+  },
+  "originalScopeRows": [
+    {
+      "questionId": "cds-2025-i-gk-064",
+      "outcome": "fits-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies the founding company of India's first Global Capability Centre. Knowledge of the early development of this specific service model solves the question.",
+      "reviewedContentSha256": "8cc5c33f83dae005388fac4ecc2d0f43d08a8b2fa2f2596260e78790fe73834a"
+    },
+    {
+      "questionId": "cse-2017-gs-i-34",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests the National IPR Policy's international commitments and the department responsible for intellectual property, independent of business service centres.",
+      "reviewedContentSha256": "f54c10833a73a1736ff8fff4995b211eee6bc19976a94cb3043152ae4522c769"
+    },
+    {
+      "questionId": "cse-2023-gs-i-88",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Compares an export-share claim with the use of production-linked incentives. GCC organisation and development play no role in evaluating the two statements.",
+      "reviewedContentSha256": "871669952b78c0e1add76b7c587c0ba0caf471ab731329f2bef371246055948d"
+    },
+    {
+      "questionId": "cse-2024-gs-i-50",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests statutory boundaries and spending requirements for corporate social responsibility across companies.",
+      "reviewedContentSha256": "e38097f584194a009b37198e26f6272c6e3c300abd091c1f9e57d0339cb39d7b"
+    },
+    {
+      "questionId": "cse-2025-gs-i-57",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Matches Indian economic-sector organisations to supervisory ministries. The word centre in National Centre for Trade Information does not identify the GCC service model.",
+      "reviewedContentSha256": "2961f02fafb8e2ff0e07cd6bfdec4901fa60a8425081de1081f0bc11f1d12a0c"
+    },
+    {
+      "questionId": "cds-2025-ii-gk-119",
+      "outcome": "fits-proposed-leaf",
+      "confidence": "high",
+      "rationale": "The first pairing tests the role of Global Capability Centres in changing corporate operations. The independently assessed U-WIN pairing remains under its adjudicated destination leaf.",
+      "reviewedContentSha256": "0a6fa6df09b66086e5367e3f804ed6006119866fdd2e91c4fac235ad279298bc"
+    }
+  ],
+  "correctedParentScopeRows": [
+    {
+      "questionId": "capf-2018-i-123",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests the measured use of firewood for household cooking in the census.",
+      "reviewedContentSha256": "545d12ed5579fffd01a2e6b5bd2ccde6266a73b26ce211ff9ba2c230186a6521"
+    },
+    {
+      "questionId": "capf-2025-i-1",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests the approval of the national hydrogen mission and authority for the certification scheme.",
+      "reviewedContentSha256": "e032a60ce9f0a1b46d7693bea847a665027e9e872129a5a77ad9dbd2fa7c600b"
+    },
+    {
+      "questionId": "capf-2026-i-6",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests international cooperation for specified units of the Kudankulam nuclear power plant.",
+      "reviewedContentSha256": "469bbe4d969d67e6bbabb566cd931a1494b557d61dccbcbf9ab8b762b8c53d83"
+    },
+    {
+      "questionId": "capf-2026-i-74",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests defining features, connectivity and economic purpose of industrial corridors.",
+      "reviewedContentSha256": "dde3afab6b3fcaaf61195084ea35dbd8464e46acb64cbc648052c2a0a32258ae"
+    },
+    {
+      "questionId": "capf-2026-i-84",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests historical patterns of electricity production and rural and urban availability.",
+      "reviewedContentSha256": "8e4d17e7d0ce4fd114d80f1135b9302795a50331e42a6367ca24059d475e0661"
+    },
+    {
+      "questionId": "cds-2016-2-3",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies the dominant source of electricity in India.",
+      "reviewedContentSha256": "bdd6138754ffa7b809cb761367c9537a878f7a0aa50b62b91df3886b9a8cbf66"
+    },
+    {
+      "questionId": "cse-2013-gs-i-13",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests the industrial and energy uses of sugar-industry by-products.",
+      "reviewedContentSha256": "54e4176ee756d82c20254d6f62bce4a042c8f0d153e31a07543ec3e87a1bc02e"
+    },
+    {
+      "questionId": "cse-2013-gs-i-77",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Compares industries by water consumption.",
+      "reviewedContentSha256": "bbb3f10adbcf5ad03594c183babd8502d525950cf081c20d29b55db18882889f"
+    },
+    {
+      "questionId": "cse-2016-gs-i-36",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies the energy use promoted by net metering.",
+      "reviewedContentSha256": "564c7b5a1b9d5ffda5a43cbad3d708ac1f86481c599d1ce23efa16a4249ff36f"
+    },
+    {
+      "questionId": "cse-2016-gs-i-7",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies the financial-recovery objective of the UDAY power-distribution scheme.",
+      "reviewedContentSha256": "c159d72dbb8a93db4adfeadcd5fea5d297f1c12b3efe746dd73b08341902df94"
+    },
+    {
+      "questionId": "cse-2016-gs-i-78",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests the kinds of appliances covered by energy efficiency labelling.",
+      "reviewedContentSha256": "125001b533ff482e80bf4e12ccae650cb600e584bbb2c0794edea4fc58e0b1c0"
+    },
+    {
+      "questionId": "cse-2017-gs-i-55",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests the institutional home and corpus of an infrastructure investment fund.",
+      "reviewedContentSha256": "94c3d525415899f5bb27174e0d13f5181cd1911bf3f81eccbfcd6c6387b289ca"
+    },
+    {
+      "questionId": "cse-2017-gs-i-56",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies a facility for structuring infrastructure partnerships and attracting finance.",
+      "reviewedContentSha256": "91298d353bf3a607054e8f2dc91c72120e80f78a8fd29c0ff9c43e9b6366c752"
+    },
+    {
+      "questionId": "cse-2020-gs-i-53",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies the type of commodity described by a crude-oil benchmark.",
+      "reviewedContentSha256": "6ffaa45fdd82cc4ddfcc8ede011ac2b398a6fdab1a297f109244707961d78b86"
+    },
+    {
+      "questionId": "cse-2023-gs-i-76",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests water use, location and ownership of India's thermal power plants.",
+      "reviewedContentSha256": "c7993adee9795deb6615d0bcd714d2be365a1fea154c52e53bdbce5e194bbcb2"
+    },
+    {
+      "questionId": "cse-2024-gs-i-11",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies which named airports were developed as greenfield projects.",
+      "reviewedContentSha256": "69b1e5dfc620caf486701b83b3d319470ebf969a58e5de88ff1e1e004c923bb8"
+    },
+    {
+      "questionId": "cse-2024-gs-i-27",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Classifies technologies as distributed energy resources.",
+      "reviewedContentSha256": "412942d7d1c43628b9086decae2d7f0f0d0ca753f73c8c776a7eb51ed9df9492"
+    },
+    {
+      "questionId": "cse-2024-gs-i-38",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies the long-duration storage function of pumped hydropower.",
+      "reviewedContentSha256": "599b040948c0472f252657a15f8e3a96ff8f5d2ddcd0f6c9f872b0f03dc1dff6"
+    },
+    {
+      "questionId": "cse-2025-gs-i-60",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests the range of activities regulated by the petroleum and natural gas board.",
+      "reviewedContentSha256": "d8f080339bb61b4b4539ae39fcafb1aeab775e5a29012a3db4f9c2eb0a95d7f1"
+    },
+    {
+      "questionId": "cse-2025-gs-i-70",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests residential solar deployment and training under a named scheme.",
+      "reviewedContentSha256": "0a619b356fc3752eaa363d6f4a985e85fa8de65fe0e242c59c9564ebe7ac4b1d"
+    },
+    {
+      "questionId": "cse-2026-gs-i-24",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests the deep-draft port's role in regional maritime logistics.",
+      "reviewedContentSha256": "1757d1ba05aaa8642e8612870a0a6caf2c53d594feaa0a059bddc026ce22c1dc"
+    },
+    {
+      "questionId": "cse-2026-gs-i-35",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests links among aims, results and evolution of a port-led development programme.",
+      "reviewedContentSha256": "a414899ce1c07b97b7f8d43b0c20acefeefcb64034de0358be89d7b29c447d21"
+    },
+    {
+      "questionId": "nda-2014-ii-98",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Matches specific power projects with the electricity generation technology used.",
+      "reviewedContentSha256": "16fbfbf40556fe1cf4363e07dd91cee493e1cc4eeb09065b47e4797f86c73e82"
+    },
+    {
+      "questionId": "nda-2022-ii-143",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests the objectives and regional service design of the UDAN aviation scheme.",
+      "reviewedContentSha256": "6e4be62526bdb2104eb9ce82cc4f7c276092213d10ddf8d94ec261eccc979b89"
+    },
+    {
+      "questionId": "nda-2023-i-100",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies a village recognised for continuous solar power supply.",
+      "reviewedContentSha256": "c382f4993029a56f8a1fef5946aaa1116af6c66b4d72ca7ab8e6a5dfb84adfff"
+    },
+    {
+      "questionId": "nda-2023-i-129",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests which types of road projects fall within Bharatmala.",
+      "reviewedContentSha256": "33acfca3f0d103dd92364640555ca3ea82f3695939099cc747fe75209e3a9b57"
+    },
+    {
+      "questionId": "nda-2023-ii-146",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests development responsibility, trials and safety classification of a train-protection system.",
+      "reviewedContentSha256": "7550c55d7cc8a42881be1737bdd0e72b83c8117f8042b702e49c91f7f68a5b70"
+    }
+  ],
+  "approvalState": "Staging review evidence. The proposed legacy leaf, parent correction and historical migration require reconciliation with the distinct review and the runtime publication gate."
+}

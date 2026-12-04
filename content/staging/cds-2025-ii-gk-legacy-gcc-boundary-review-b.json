@@ -1,0 +1,414 @@
+{
+  "schema": "cds-2025-ii-gk-legacy-boundary-review-v1",
+  "status": "independent-boundary-review-complete",
+  "reviewerId": "coverage_validator",
+  "reviewPass": "B",
+  "paperId": "cds-2025-ii-gk",
+  "sourceScope": {
+    "path": "content/staging/cds-2025-ii-gk-legacy-boundary-review-03.json",
+    "sha256": "93004769ff3b9cc966f24bebc46e9f684b2d367387075e6f6e0cc5f454f2a0d8",
+    "scopeFields": [
+      "leafBoundaryDecision.correctedLegacy",
+      "originalScopeRows.questionId",
+      "correctedParentScopeRows.questionId"
+    ]
+  },
+  "proposalArtifact": "content/staging/cds-2025-ii-gk-legacy-taxonomy-proposals.json",
+  "proposalArtifactSha256": "379ac008017b2cb731eaed12402ef8fab0ab06a7853a30a54f3d04cd3df2cf1d",
+  "catalogueCommit": "8a2a43ed4066b734b17c8c7c1247ab47e6527cec",
+  "reviewMethod": "Read the complete stems and ordered options for all 33 scoped questions. Used the first review only for its narrowed parent and candidate IDs before recording decisions against the published definition. Counted historical fit as a migration candidate, without release authorisation.",
+  "proposalId": "global-capability-centres",
+  "correctedLegacy": {
+    "parentId": "topic:economy:industry-services-infrastructure:services-and-infrastructure",
+    "leafId": "subtopic:economy:industry-services-infrastructure:services-and-infrastructure:global-capability-centres",
+    "registryParentId": "syllabus:economy/industry-services-infrastructure/services-and-infrastructure",
+    "registryLeafId": "syllabus:economy/industry-services-infrastructure/services-and-infrastructure/global-capability-centres",
+    "order": 9
+  },
+  "parentRationale": "GCCs provide specialised business and technical functions for multinational operations. This is a services operating model even when the parent firm produces goods. Services and Infrastructure is the more specific legacy chapter than Industry and Enterprise.",
+  "references": [
+    {
+      "title": "Ministry of Finance summary of the Economic Survey 2024–25 Services chapter",
+      "url": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2097889&lang=2&reg=48",
+      "supports": "The Services chapter discusses GCCs as strategic hubs influencing the corporate landscape."
+    },
+    {
+      "title": "Ministry of Health and Family Welfare annual report 2023–24, p. 69",
+      "url": "https://mohfw.gov.in/sites/default/files/Annual%20Report%202023%2024%20DoHFW%20English_0.pdf#page=71",
+      "supports": "U-WIN enables digital registration and vaccination tracking for beneficiaries of the Universal Immunization Program."
+    }
+  ],
+  "totals": {
+    "scoped": 33,
+    "originalScope": 6,
+    "additionalServicesCandidates": 27,
+    "fits": 2,
+    "outside": 31
+  },
+  "reviewedPilotPlacementCandidates": [
+    {
+      "questionId": "cds-2025-ii-gk-119",
+      "viewId": "cds-gk",
+      "role": "primary",
+      "pdfLeafId": "pdf-gs:development/topics/12/reviewed/global-capability-centres",
+      "legacyProposedLeafId": "subtopic:economy:industry-services-infrastructure:services-and-infrastructure:global-capability-centres",
+      "status": "semantic-fit-confirmed"
+    },
+    {
+      "questionId": "cds-2025-ii-gk-119",
+      "viewId": "cse-gs",
+      "role": "primary",
+      "pdfLeafId": "pdf-gs:development/topics/12/reviewed/global-capability-centres",
+      "legacyProposedLeafId": "subtopic:economy:industry-services-infrastructure:services-and-infrastructure:global-capability-centres",
+      "status": "semantic-fit-confirmed"
+    },
+    {
+      "questionId": "cds-2025-ii-gk-119",
+      "viewId": "nda-gs",
+      "role": "primary",
+      "pdfLeafId": "pdf-gs:development/topics/12/reviewed/global-capability-centres",
+      "legacyProposedLeafId": "subtopic:economy:industry-services-infrastructure:services-and-infrastructure:global-capability-centres",
+      "status": "semantic-fit-confirmed"
+    }
+  ],
+  "preservedRoles": [
+    {
+      "questionId": "cds-2025-ii-gk-119",
+      "exam": "CDS",
+      "year": 2025,
+      "viewId": "cds-gk",
+      "leafId": "pdf-gs:science/topics/10/subtopic:science:health-biotechnology:medical-technologies:public-health-technology",
+      "role": "additional"
+    },
+    {
+      "questionId": "cds-2025-ii-gk-119",
+      "exam": "CDS",
+      "year": 2025,
+      "viewId": "cse-gs",
+      "leafId": "pdf-gs:science/topics/10/subtopic:science:health-biotechnology:medical-technologies:public-health-technology",
+      "role": "additional"
+    },
+    {
+      "questionId": "cds-2025-ii-gk-119",
+      "exam": "CDS",
+      "year": 2025,
+      "viewId": "nda-gs",
+      "leafId": "pdf-gs:science/topics/10/subtopic:current-affairs:science-technology-health:biotechnology-and-public-health:vaccination-developments",
+      "role": "additional"
+    },
+    {
+      "questionId": "cds-2025-ii-gk-119",
+      "exam": "CDS",
+      "year": 2025,
+      "viewId": "nda-science",
+      "leafId": "subtopic:science:health-biotechnology:medical-technologies:public-health-technology",
+      "role": "primary"
+    }
+  ],
+  "preservedUwinRationale": "Deciding whether pair 2 is correct requires knowledge of an independent public health digital service. Preserve the additional role in CDS GK, CSE GS and NDA GS and keep the distinct primary role in NDA Science.",
+  "historicalCandidatesRequiringIndependentReview": [
+    "cds-2025-i-gk-064"
+  ],
+  "historicalMigrationsApproved": [],
+  "rows": [
+    {
+      "questionId": "cds-2025-i-gk-064",
+      "sourceRole": "existing-candidate",
+      "reviewedTextSha256": "8cc5c33f83dae005388fac4ecc2d0f43d08a8b2fa2f2596260e78790fe73834a",
+      "catalogueSourceTextHash": "dc34d55a2b47fd016fbeacc641dac0ba6f5bbb0321401fe807e569a183685c02",
+      "outcome": "fits-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies the firm that established India's first Global Capability Centre. The historical establishment of this specific operating model is the fact needed to answer, irrespective of the company's wider industry."
+    },
+    {
+      "questionId": "cse-2017-gs-i-34",
+      "sourceRole": "existing-candidate",
+      "reviewedTextSha256": "f54c10833a73a1736ff8fff4995b211eee6bc19976a94cb3043152ae4522c769",
+      "catalogueSourceTextHash": "4104ad1122dfba8090e466fc9a890e249f6f94d319850b69e0ba353312bb2cd9",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests the international commitments reflected in the National Intellectual Property Rights Policy and its administering department. Corporate intellectual property regulation does not require identifying a global captive services operation."
+    },
+    {
+      "questionId": "cse-2023-gs-i-88",
+      "sourceRole": "existing-candidate",
+      "reviewedTextSha256": "871669952b78c0e1add76b7c587c0ba0caf471ab731329f2bef371246055948d",
+      "catalogueSourceTextHash": "df912c404381190a3e620d4e77f630ea9ce7eb8f6b26af9400d0684b7ab55445",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Evaluates two claims about merchandise export share and companies using the Production-linked Incentive programme. Participation by foreign firms does not turn these claims into a question about the functions of a Global Capability Centre."
+    },
+    {
+      "questionId": "cse-2024-gs-i-50",
+      "sourceRole": "existing-candidate",
+      "reviewedTextSha256": "e38097f584194a009b37198e26f6272c6e3c300abd091c1f9e57d0339cb39d7b",
+      "catalogueSourceTextHash": "6816bc5e6431fe76ba59ba636d3d8029ab7975f6767c3393b2d277a65439828b",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Tests qualifying expenditure and a minimum-spending claim under corporate social responsibility rules. The category is corporate regulation and the question requires no knowledge of the GCC operating model."
+    },
+    {
+      "questionId": "cse-2025-gs-i-57",
+      "sourceRole": "existing-candidate",
+      "reviewedTextSha256": "2961f02fafb8e2ff0e07cd6bfdec4901fa60a8425081de1081f0bc11f1d12a0c",
+      "catalogueSourceTextHash": "1a9884fa2e35f8f19ad66540b779c556820d8711a264503b4d076eb42fb56b7c",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Matches three sector bodies to their Union ministries. Their institutional reporting lines solve the question, regardless of whether they support Indian firms serving global markets."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-119",
+      "sourceRole": "pilot-trigger",
+      "reviewedTextSha256": "0a6fa6df09b66086e5367e3f804ed6006119866fdd2e91c4fac235ad279298bc",
+      "sourcePacket": "cds-2025-ii-gk-packet-05.json",
+      "sourcePacketSha256": "97cf10e1743d03eae0908843648f7d342afe6570df4ced60dac3c59e1e664b57",
+      "sourcePdfPage": 43,
+      "outcome": "fits-proposed-leaf",
+      "confidence": "high",
+      "rationale": "The first pair assesses the economic role of Global Capability Centres in reshaping the corporate landscape. The separate U-WIN assertion supplies an independently necessary digital immunisation concept because choosing between the answer combinations requires evaluating both pairs."
+    },
+    {
+      "questionId": "capf-2018-i-123",
+      "sourceRole": "corrected-parent-candidate",
+      "reviewedTextSha256": "545d12ed5579fffd01a2e6b5bd2ccde6266a73b26ce211ff9ba2c230186a6521",
+      "catalogueSourceTextHash": "cecba96d8e31708895fd9daa24ecb5ed0a1fac1318817947c3464b9e7be84963",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies the household firewood-use share from the 2011 Census. The measure is residential cooking fuel use and says nothing about a multinational service centre."
+    },
+    {
+      "questionId": "capf-2025-i-1",
+      "sourceRole": "corrected-parent-candidate",
+      "reviewedTextSha256": "e032a60ce9f0a1b46d7693bea847a665027e9e872129a5a77ad9dbd2fa7c600b",
+      "catalogueSourceTextHash": "5c1ff72662cf7c56bbf8fa94e1cb899d58d0e65c9a7b2298ae27553dcf6b82a2",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Checks the approval timing of the National Green Hydrogen Mission and institutional responsibility for its certification scheme. This is clean-energy programme administration rather than global corporate service delivery."
+    },
+    {
+      "questionId": "capf-2026-i-6",
+      "sourceRole": "corrected-parent-candidate",
+      "reviewedTextSha256": "469bbe4d969d67e6bbabb566cd931a1494b557d61dccbcbf9ab8b762b8c53d83",
+      "catalogueSourceTextHash": "0d43376bc48eda4e801a2d7dc7071cdaa85b907d0f2a536c60bb06fca8e4d05a",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Checks which foreign country cooperates in successive Kudankulam reactor units. International involvement in energy infrastructure is the relevant knowledge, with no captive service centre in the question."
+    },
+    {
+      "questionId": "capf-2026-i-74",
+      "sourceRole": "corrected-parent-candidate",
+      "reviewedTextSha256": "dde3afab6b3fcaaf61195084ea35dbd8464e46acb64cbc648052c2a0a32258ae",
+      "catalogueSourceTextHash": "7a2e8ab04e9a6d46de2019bdbec55c828387ea3da7fdf69238fa670ab43cf06f",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Evaluates industrial corridors as linear growth zones and whether their transport networks serve all state capitals. The solving concept is the scope of transport-linked industrial infrastructure."
+    },
+    {
+      "questionId": "capf-2026-i-84",
+      "sourceRole": "corrected-parent-candidate",
+      "reviewedTextSha256": "8e4d17e7d0ce4fd114d80f1135b9302795a50331e42a6367ca24059d475e0661",
+      "catalogueSourceTextHash": "d3e659131c5b9269ff1d8beb1051a85edd31c16820c58696bd47c0090862acc5",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Checks trends in electricity generation and how rural and urban supply availability changed. The required comparison concerns electricity output and access, independent of the corporate-service model."
+    },
+    {
+      "questionId": "cds-2016-2-3",
+      "sourceRole": "corrected-parent-candidate",
+      "reviewedTextSha256": "bdd6138754ffa7b809cb761367c9537a878f7a0aa50b62b91df3886b9a8cbf66",
+      "catalogueSourceTextHash": "fa591f2dbd83fb3a9d352c159b4b039c1f56533281878b62a3dfff6f3a9b2ccb",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Compares sources of electricity by their contribution to Indian generation. The technology mix of power generation is the concept."
+    },
+    {
+      "questionId": "cse-2013-gs-i-13",
+      "sourceRole": "corrected-parent-candidate",
+      "reviewedTextSha256": "54e4176ee756d82c20254d6f62bce4a042c8f0d153e31a07543ec3e87a1bc02e",
+      "catalogueSourceTextHash": "64c26117f7002d32da39cf2c12fc454807072080030c5018f9286d18d1f4abfc",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Checks possible uses of bagasse and molasses. It concerns industrial by-products as fuel and feedstock for several processes, unrelated to ownership or operations of GCCs."
+    },
+    {
+      "questionId": "cse-2013-gs-i-77",
+      "sourceRole": "corrected-parent-candidate",
+      "reviewedTextSha256": "bbb3f10adbcf5ad03594c183babd8502d525950cf081c20d29b55db18882889f",
+      "catalogueSourceTextHash": "20b89ce4e1622be4b27a3434c022a312c90ee5ea35b6b9e27b7539a6d976cb45",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Compares water use across engineering, paper, textiles and thermal power. The question turns on sectoral water demand and needs no understanding of global service delivery."
+    },
+    {
+      "questionId": "cse-2016-gs-i-36",
+      "sourceRole": "corrected-parent-candidate",
+      "reviewedTextSha256": "564c7b5a1b9d5ffda5a43cbad3d708ac1f86481c599d1ce23efa16a4249ff36f",
+      "catalogueSourceTextHash": "6bd0dff5536556a4f319adc6dab5783995e58eeebb31052abed1af839898990d",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies the household energy technology promoted by net metering. The exchange of rooftop solar electricity with the power grid is the concept."
+    },
+    {
+      "questionId": "cse-2016-gs-i-7",
+      "sourceRole": "corrected-parent-candidate",
+      "reviewedTextSha256": "c159d72dbb8a93db4adfeadcd5fea5d297f1c12b3efe746dd73b08341902df94",
+      "catalogueSourceTextHash": "cc5dc881e62eaa7fe2d20806354d1354ec2b95283b0a3f8fe1c872ddcb150cc9",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies a government scheme intended to improve the financial position of electricity distributors. Power-sector restructuring, rather than a service enterprise's global operations, determines its purpose."
+    },
+    {
+      "questionId": "cse-2016-gs-i-78",
+      "sourceRole": "corrected-parent-candidate",
+      "reviewedTextSha256": "125001b533ff482e80bf4e12ccae650cb600e584bbb2c0794edea4fc58e0b1c0",
+      "catalogueSourceTextHash": "db4b32eaca00aeeeafa46a66dc4ccf56ef97ba9d0cdce14c37aa647906fc0f34",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies appliances eligible for the Bureau of Energy Efficiency label. Product efficiency standards and label coverage solve the question."
+    },
+    {
+      "questionId": "cse-2017-gs-i-55",
+      "sourceRole": "corrected-parent-candidate",
+      "reviewedTextSha256": "94c3d525415899f5bb27174e0d13f5181cd1911bf3f81eccbfcd6c6387b289ca",
+      "catalogueSourceTextHash": "968fa97d5772312d805abb4dfb5312fb620bd94d21ed65bbabdfb59351876c45",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Assesses who oversees the National Investment and Infrastructure Fund and the amount of its corpus. This is knowledge of an infrastructure investment vehicle, independent of the purpose of a GCC."
+    },
+    {
+      "questionId": "cse-2017-gs-i-56",
+      "sourceRole": "corrected-parent-candidate",
+      "reviewedTextSha256": "91298d353bf3a607054e8f2dc91c72120e80f78a8fd29c0ff9c43e9b6366c752",
+      "catalogueSourceTextHash": "39e7a362aa39fbc9a44ac963089aa4690d5aface642c457fa7a124d1a1534b35",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Recognises the Global Infrastructure Facility as an arrangement for preparing and structuring infrastructure public–private partnerships. Global coordination is relevant, but no ownership or role of a captive corporate service centre is tested."
+    },
+    {
+      "questionId": "cse-2020-gs-i-53",
+      "sourceRole": "corrected-parent-candidate",
+      "reviewedTextSha256": "6ffaa45fdd82cc4ddfcc8ede011ac2b398a6fdab1a297f109244707961d78b86",
+      "catalogueSourceTextHash": "4b51a93df3f6aedbc10ca622986eb63d09344482059747a81e65c65b19600ede",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies West Texas Intermediate as an oil benchmark. The named commodity grade is the concept, with no connection to global operating centres."
+    },
+    {
+      "questionId": "cse-2023-gs-i-76",
+      "sourceRole": "corrected-parent-candidate",
+      "reviewedTextSha256": "c7993adee9795deb6615d0bcd714d2be365a1fea154c52e53bdbce5e194bbcb2",
+      "catalogueSourceTextHash": "f4b93e66286b96228943a7a6f57756229fb753a4bd13e5095f55342292abaf64",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Evaluates ownership, location and water use in Indian thermal power generation. The three assertions concern power-plant operations and infrastructure."
+    },
+    {
+      "questionId": "cse-2024-gs-i-11",
+      "sourceRole": "corrected-parent-candidate",
+      "reviewedTextSha256": "69b1e5dfc620caf486701b83b3d319470ebf969a58e5de88ff1e1e004c923bb8",
+      "catalogueSourceTextHash": "e7ad3b5774466cbb6bc66245fc6a897433b8b40f77fda7c57608c6f814e3e054",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies airports recently built as greenfield projects. The construction history of transport infrastructure solves the question."
+    },
+    {
+      "questionId": "cse-2024-gs-i-27",
+      "sourceRole": "corrected-parent-candidate",
+      "reviewedTextSha256": "412942d7d1c43628b9086decae2d7f0f0d0ca753f73c8c776a7eb51ed9df9492",
+      "catalogueSourceTextHash": "e864fa1296a264f775b3fcf1725208a077e48654cceb9d133ebe1a183ce40e9a",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Classifies devices and generating units as distributed energy resources. The concept is an electricity system's topology and asset types, rather than delivery of corporate services."
+    },
+    {
+      "questionId": "cse-2024-gs-i-38",
+      "sourceRole": "corrected-parent-candidate",
+      "reviewedTextSha256": "599b040948c0472f252657a15f8e3a96ff8f5d2ddcd0f6c9f872b0f03dc1dff6",
+      "catalogueSourceTextHash": "d307bd5222562e144ca8c70f47a9dedd4cc1ea94cec456ab614912a75e9db5c0",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies long-duration energy storage as the purpose of pumped-storage hydropower. The process is grid storage and has no GCC component."
+    },
+    {
+      "questionId": "cse-2025-gs-i-60",
+      "sourceRole": "corrected-parent-candidate",
+      "reviewedTextSha256": "d8f080339bb61b4b4539ae39fcafb1aeab775e5a29012a3db4f9c2eb0a95d7f1",
+      "catalogueSourceTextHash": "e1b94800c7f9bb61e1e6f14e9cf7e1e3b4d1250d31bb85424dc7d274c3ea8ec2",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies which upstream and downstream petroleum and gas activities are covered by the regulator. Its statutory remit solves the question without a global-service enterprise concept."
+    },
+    {
+      "questionId": "cse-2025-gs-i-70",
+      "sourceRole": "corrected-parent-candidate",
+      "reviewedTextSha256": "0a619b356fc3752eaa363d6f4a985e85fa8de65fe0e242c59c9564ebe7ac4b1d",
+      "catalogueSourceTextHash": "fa32eacb814d6c40127aca23d136e6f6d573a57c1cce251f461f0cd1af84edbb",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Checks the rooftop solar scheme's residential goal, training and workforce targets. The concept is capacity-building for distributed solar infrastructure."
+    },
+    {
+      "questionId": "cse-2026-gs-i-24",
+      "sourceRole": "corrected-parent-candidate",
+      "reviewedTextSha256": "1757d1ba05aaa8642e8612870a0a6caf2c53d594feaa0a059bddc026ce22c1dc",
+      "catalogueSourceTextHash": "3d0f9dad3badfa4760d0e76d46b5ce4ca05206269d9e891a0699d34a67b08fec",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Evaluates the Vizhinjam port's deep-draft trans-shipment role and implications for trade and logistics. International cargo services are not the operating model of a Global Capability Centre."
+    },
+    {
+      "questionId": "cse-2026-gs-i-35",
+      "sourceRole": "corrected-parent-candidate",
+      "reviewedTextSha256": "a414899ce1c07b97b7f8d43b0c20acefeefcb64034de0358be89d7b29c447d21",
+      "catalogueSourceTextHash": "253fd54fff4bef38547210ada2bec40e13db681134426718a3983143d4a5ee96",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Evaluates the relationship between the Sagarmala Programme's goals, reported results and innovation priorities. Port-led development and transport connectivity are the required concepts."
+    },
+    {
+      "questionId": "nda-2014-ii-98",
+      "sourceRole": "corrected-parent-candidate",
+      "reviewedTextSha256": "16fbfbf40556fe1cf4363e07dd91cee493e1cc4eeb09065b47e4797f86c73e82",
+      "catalogueSourceTextHash": "c00c79e67217db95e5254b884343c41f4917111727ca296d7328623832acea1f",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Matches individual power projects to hydroelectric or thermal generation. Those project-level generation types determine the answer."
+    },
+    {
+      "questionId": "nda-2022-ii-143",
+      "sourceRole": "corrected-parent-candidate",
+      "reviewedTextSha256": "6e4be62526bdb2104eb9ce82cc4f7c276092213d10ddf8d94ec261eccc979b89",
+      "catalogueSourceTextHash": "45cccadbaa2eee47d5bc998760319ff4b80314daf894ac6c3a0daefd12fa3562",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Checks the UDAN programme's affordability and commercial viability objectives for regional aviation. The service provided is domestic air transport, without GCC structure or history."
+    },
+    {
+      "questionId": "nda-2023-i-100",
+      "sourceRole": "corrected-parent-candidate",
+      "reviewedTextSha256": "c382f4993029a56f8a1fef5946aaa1116af6c66b4d72ca7ab8e6a5dfb84adfff",
+      "catalogueSourceTextHash": "9678a411307c87d9a15aa45840504a5f0d276f66ee47a4b2eaf820301e4f27db",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Identifies the village reported as India's first with round-the-clock solar power. The milestone is rural electrification, independent of business services or GCC history."
+    },
+    {
+      "questionId": "nda-2023-i-129",
+      "sourceRole": "corrected-parent-candidate",
+      "reviewedTextSha256": "33acfca3f0d103dd92364640555ca3ea82f3695939099cc747fe75209e3a9b57",
+      "catalogueSourceTextHash": "bbc98be199bad479a982b7cadee374dda46bd4aab0b14d7c61e2ddf44da78019",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Checks which kinds of road connectivity and corridor improvements fall under Bharatmala. The programme's transport infrastructure components solve the question."
+    },
+    {
+      "questionId": "nda-2023-ii-146",
+      "sourceRole": "corrected-parent-candidate",
+      "reviewedTextSha256": "7550c55d7cc8a42881be1737bdd0e72b83c8117f8042b702e49c91f7f68a5b70",
+      "catalogueSourceTextHash": "d35996ba94b803b7e31c1e312cb8b93a70f99f6196bf6208b9a7e6c25e4e79f4",
+      "outcome": "outside-proposed-leaf",
+      "confidence": "high",
+      "rationale": "Checks the development, field trials and safety standard of Kavach. It is a railway protection system and the involvement of any institution does not constitute a global corporate capability centre."
+    }
+  ]
+}

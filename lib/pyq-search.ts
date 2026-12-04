@@ -43,7 +43,7 @@ export function searchPyqs(rawQuery: string, filters: { exam?: string; page?: st
   const matches: { question: PyqQuestion; score: number }[] = [];
 
   if (terms.length) for (const question of historicalPyqQuestions) {
-    if (!questionEligible(question.id) || geomorphicReviewPlacements.get(question.id)?.scope === 'original-paper-only') continue;
+    if (!questionEligible(question.id) || question.originalPaperOnly || geomorphicReviewPlacements.get(question.id)?.scope === 'original-paper-only') continue;
     const prompt = normalize(question.promptLines.join(' '));
     const options = normalize(Object.values(question.options).join(' '));
     const metadata = normalize(`${question.exam} ${question.year} ${question.paper} question ${question.questionNumber} ${question.subject} ${question.topic} ${question.subtopic}`);

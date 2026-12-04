@@ -1,0 +1,623 @@
+{
+  "schema": 1,
+  "status": "boundary-review-complete",
+  "reviewerId": "coverage_projection",
+  "proposalArtifact": "content/staging/cds-2025-ii-gk-taxonomy-boundaries-03.json",
+  "proposalArtifactSha256": "fd531b9e42b88c092297cff4ca92c6d79a79f65e30a781be1ee127ffde0e840a",
+  "sourcePacket": {
+    "file": "upscpuraan-cds-2025-ii-gk-verified-packets/cds-2025-ii-gk-packet-05.json",
+    "sha256": "97cf10e1743d03eae0908843648f7d342afe6570df4ced60dac3c59e1e664b57",
+    "pdfPage": 39
+  },
+  "method": "Independently read the complete stem and four options of Q110 and all 78 scoped historical candidates. The first reviewer’s opinions were unavailable to this reading. Treat matching the genre-specific bibliographic concept separately from target applicability and source answer adjudication.",
+  "boundary": {
+    "label": "Military books and authors",
+    "includes": [
+      "Attribution and identification of military strategy, doctrine and military-history works when authorship or identification is the tested knowledge.",
+      "Distinguishing military works with similar titles using their authors, subject, period or context."
+    ],
+    "excludes": [
+      "General literature and bibliographic questions whose defence connection comes from a distractor or an incidental biographical fact.",
+      "Military operations, exercises, organisations, equipment and events for which a book is only an incidental reference.",
+      "Time-dependent honours, new releases and current-event facts about books."
+    ],
+    "siblingBoundary": "Use this leaf for military texts and their authors in CDS GK. Use the established NDA Books and Authors path for the separately adjudicated NDA applicability of Q110. Keep the CDS-only leaf out of CSE GS. The legacy section's placement does not change the Static decision.",
+    "classificationType": "Static",
+    "scope": "defence-only",
+    "proposalViewIds": [
+      "cds-gk"
+    ]
+  },
+  "counts": {
+    "totalReviewed": 79,
+    "existingReviewed": 78,
+    "matches": 1,
+    "existingMatches": 0
+  },
+  "proposedPlacementQuestionIds": [
+    "cds-2025-ii-gk-110"
+  ],
+  "existingQuestionsProposedToMove": [],
+  "closestNonmatches": [
+    "cse-2024-gs-i-86",
+    "nda-2015-ii-147",
+    "nda-2023-ii-97",
+    "nda-2024-i-150"
+  ],
+  "determination": "Q110 is the only concept match. The neighbouring questions about actual operations and institutions, institutional histories, diplomatic works, and general literature retain their own topics.",
+  "rows": [
+    {
+      "questionId": "capf-2024-i-84",
+      "reviewedTextSha256": "5c73c0075194edef16fc8b6ebc6c32229e63d15492267fd9c5dc01f828523a66",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests the purpose of India’s SAGAR maritime cooperation initiative."
+    },
+    {
+      "questionId": "cds-2015-2015-1-92",
+      "reviewedTextSha256": "2c93908cc87634546dce07b54f122799196e0e478a06105d25599818b927b506",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the chair of a joint military committee, an institutional appointment."
+    },
+    {
+      "questionId": "cds-2025-i-gk-111",
+      "reviewedTextSha256": "249d53a0f3c5b249bf1269409596af8b91fedb4ebc95e1c8f283e6ce5732b035",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the Defence Ministry’s designated focus for a specified year."
+    },
+    {
+      "questionId": "cds-2025-i-gk-118",
+      "reviewedTextSha256": "ed81cfa9e827942718ca0206c183e159cdf8f5f29cba601013b8fb480a3d6bc6",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the partner country in an operational military exercise."
+    },
+    {
+      "questionId": "cse-2014-gs-i-37",
+      "reviewedTextSha256": "d10ddadbeb9258551dae3f1e9588bd9b1ecdaa02a1808abb0843dff211f1001c",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Checks a defence platform’s profile and specifications."
+    },
+    {
+      "questionId": "cse-2016-gs-i-46",
+      "reviewedTextSha256": "f8311e4a7200c90e8026fe47dce1702d90d8883f8eac4cb250c994175a46da6b",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the type and function of a naval vessel from its name."
+    },
+    {
+      "questionId": "cse-2018-gs-i-43",
+      "reviewedTextSha256": "fa3413c63eec92012aa735c55f9d9e01acc8d6d5d30abc6b418474b747e25c85",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the defence system denoted by the acronym THAAD."
+    },
+    {
+      "questionId": "cse-2021-gs-i-44",
+      "reviewedTextSha256": "cc00cdb4bec8fbca1fb0d7f739e17f87324539eea7e0ac0eb8e79163976f8e8e",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Attributes a translation of ancient devotional lyrics. The subject of the work is religious literature."
+    },
+    {
+      "questionId": "cse-2022-gs-i-34",
+      "reviewedTextSha256": "acd07c683f0dd8104b62e277f5abb4b36096c262937bf6a4c44187bd60a07dab",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies a defence system concept from the described behavior, without a written work."
+    },
+    {
+      "questionId": "cse-2023-gs-i-91",
+      "reviewedTextSha256": "17bf164117cd3cccf8a6ec92f92c6579be9a9915d04cd6220183383c1cb644ac",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Checks the legal basis and internal-security functions of Home Guards."
+    },
+    {
+      "questionId": "cse-2023-gs-i-series-a-58",
+      "reviewedTextSha256": "5d12bd7ec83f352fb77b5981934199f230c7ab2ccbee4b6489b1b2bc667e856f",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests distinctions among missile categories and the identification of named platforms."
+    },
+    {
+      "questionId": "cse-2024-gs-i-35",
+      "reviewedTextSha256": "8e17a2d3e6599a5f0f0544eb52e91800423a7e33aa8e5db706ce51248b041faa",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Classifies the listed fighter aircraft by generation."
+    },
+    {
+      "questionId": "cse-2024-gs-i-69",
+      "reviewedTextSha256": "21efa2d90378af28f0d28d521bfbff6598fa3ba9f1177832c184e6210cd284d5",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Matches ranks across three military services."
+    },
+    {
+      "questionId": "cse-2024-gs-i-77",
+      "reviewedTextSha256": "f7dcec085cdd08b7d8f77d1ff5645448ff67774b96e6f79bca6c86f233405d21",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the statutory or administrative duties of the Chief of Defence Staff."
+    },
+    {
+      "questionId": "cse-2024-gs-i-78",
+      "reviewedTextSha256": "9150b1e1bdb01b5df240d609114d0e27c47a95ee4502872f46d9c45ac459c988",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the name of an Army civil outreach operation."
+    },
+    {
+      "questionId": "cse-2024-gs-i-82",
+      "reviewedTextSha256": "d47fc78e5be811fb5282a180245ffae305d08d3bbbc1b7ddd6e5518a27e3c1d1",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Checks the exercise’s participants, venue and objectives."
+    },
+    {
+      "questionId": "cse-2024-gs-i-86",
+      "reviewedTextSha256": "10c878553f0796797ac7ce14936a55d4606c9cb761fbe82d7a595ce43f8133a8",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Attributes two foreign-policy books. Their diplomatic subject does not make this a military strategy, doctrine or military-history bibliography."
+    },
+    {
+      "questionId": "cse-2025-gs-i-42",
+      "reviewedTextSha256": "449f0ba4177a41f79bc064e4bf36139f9a8b8934d12f07ec515c1d01037e0c1e",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests capabilities and power-source statements about aircraft systems."
+    },
+    {
+      "questionId": "cse-2025-gs-i-46",
+      "reviewedTextSha256": "d2a31a9fd9e25cc3c307cbf859347c2e7785ba05102e2c287caf531a42631a1e",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the common material-use category of a set of named substances."
+    },
+    {
+      "questionId": "cse-2025-gs-i-84",
+      "reviewedTextSha256": "2f09de48e86a6c8f891ba1a3b591e41025874be20b1d1b6aa4f3522d225770fa",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Matches named military aircraft with their operational roles."
+    },
+    {
+      "questionId": "cse-2026-gs-i-43",
+      "reviewedTextSha256": "4dce7aa5bb8d066af7e9f5c66a9a8f79ca5a05f577df3e53f15471294d9d6709",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests factual statements about stealth technology as an equipment concept."
+    },
+    {
+      "questionId": "cse-2026-gs-i-44",
+      "reviewedTextSha256": "21d7e1cada22558781cb15f3a89e3feb274147952f0912a3ce0c953f1fc61194",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests functions, detection and construction claims about flight recorders."
+    },
+    {
+      "questionId": "cse-2026-gs-i-47",
+      "reviewedTextSha256": "af6c3381ed32ba78d40f08f7dec7d8c6ea0c4075d54c116793e51af147b49690",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests technical claims about drone swarms and their communication."
+    },
+    {
+      "questionId": "cse-2026-gs-i-60",
+      "reviewedTextSha256": "81862f21b42fd8113a785ed37b5952c3432f2125146325a3e01d1726e93e9713",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests the scope and objectives of a named air-defence initiative."
+    },
+    {
+      "questionId": "cse-2026-gs-i-68",
+      "reviewedTextSha256": "58496a0a46a26282960711b8e911a068598d9b9f8e2e2e477c76d4563a428a18",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies which named hardware items are produced in India."
+    },
+    {
+      "questionId": "cse-2026-gs-i-73",
+      "reviewedTextSha256": "b60701bc65d96734f3bb9b016ceb04028c325b0456a45acddcf6cf1f1e478584",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Matches military formations with their headquarters locations."
+    },
+    {
+      "questionId": "cse-2026-gs-i-80",
+      "reviewedTextSha256": "6b6abd89beaac24dd73c88a5010454f218a386dc1ff00718a4fc8a178d45373e",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Checks a standard’s name, interoperability aim and development attribution."
+    },
+    {
+      "questionId": "nda-2014-i-56",
+      "reviewedTextSha256": "7e0321f71f9f968aea173b6bb97e38d74bad338c6b4c1529400c3d2c2a33dff6",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the code name of Indian Air Force operations during Kargil."
+    },
+    {
+      "questionId": "nda-2014-i-70",
+      "reviewedTextSha256": "8db9d8e5b3f25bf210b45bb16f9352b1bdfa5e69d130b925bfc2b194a895440a",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies an Ambedkar work. The candidate titles concern political thought, autobiography or religion, with no military text tested."
+    },
+    {
+      "questionId": "nda-2014-i-74",
+      "reviewedTextSha256": "424177e020365e704a907fc03688c42cd7f0564b0b661333655394262f3221a0",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Checks the countries and venue of a coast guard exercise."
+    },
+    {
+      "questionId": "nda-2014-ii-128",
+      "reviewedTextSha256": "9daff659270fe3f0dfef4a39cdd7f0190d4087493ee19f16e4d381bc63c15e48",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Checks participants, edition number and location of a particular naval exercise."
+    },
+    {
+      "questionId": "nda-2014-ii-130",
+      "reviewedTextSha256": "33ff4fa8f89159424ba5579a01e15a768d3b5c93570ca774bc98e2920b5458c1",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Checks missile classification, range claim and production history."
+    },
+    {
+      "questionId": "nda-2014-ii-132",
+      "reviewedTextSha256": "98fb9bb5372adb40cb940e2ae8d6b5f719d2a1de0a358aadc993fb4e25045aca",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the countries represented among foreign cadets of a training institution."
+    },
+    {
+      "questionId": "nda-2014-ii-133",
+      "reviewedTextSha256": "e2f21983cd6aef9f8f549d3410e56bfafda99c812f27ac0654cb38799429781d",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the country from which exercise troops were recalled."
+    },
+    {
+      "questionId": "nda-2015-i-125",
+      "reviewedTextSha256": "14ac8d859c29783b32b5736f7104300c608fd45045ead459f6042096d22620e4",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Recognizes an environmental book from its subject. No military-authorship fact is needed."
+    },
+    {
+      "questionId": "nda-2015-ii-147",
+      "reviewedTextSha256": "14e12c6be5e3a781f78439141e9a37a2f2a66ddd60fa9337d007a59c452f51d8",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Attributes a comparative political study of Pakistan. Military influence is not what the bibliographic question asks about, and the work does not belong to military strategy, doctrine or military history."
+    },
+    {
+      "questionId": "nda-2016-i-129",
+      "reviewedTextSha256": "1e02660fe2a57222bdc3a9c205e2ae36e3e3bbcd2b82c47ae0d1620756641418",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Matches an official motto to its organization rather than identifying an authored military work."
+    },
+    {
+      "questionId": "nda-2016-ii-122",
+      "reviewedTextSha256": "37e80a5394dbb5d4a3dd4dc411e6c73d32a629aaaced124268e0dd6ce33c3168",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Checks two contemporaneous international developments involving NATO assistance and settlement construction."
+    },
+    {
+      "questionId": "nda-2016-ii-125",
+      "reviewedTextSha256": "61be876db5824e052c13b49535f0f830ba6dcfec7f5fc5efaa8a2fc9cbff8838",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the winner of a badminton championship."
+    },
+    {
+      "questionId": "nda-2016-ii-144",
+      "reviewedTextSha256": "b74883c91d181b313ccad9e12ab984d7cd24ecf1cc328610ecb0ac41785f6ac0",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the profession of three named people."
+    },
+    {
+      "questionId": "nda-2016-ii-88",
+      "reviewedTextSha256": "1e1f72131aff25401023194410639f672f18c6c6cb6a90aff7b5e2f4f3cfd22b",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies a journalist from biographical clues and an award. It does not ask for a military title or writer."
+    },
+    {
+      "questionId": "nda-2017-i-76",
+      "reviewedTextSha256": "db1447f64efa1a19ceb507f5bde4a9581fb54f31b11c64e7b18ec9f994d3a73b",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies which state proposed internal-security legislation."
+    },
+    {
+      "questionId": "nda-2018-i-146",
+      "reviewedTextSha256": "8142daad956215fa0483733be0b4944a41285468ee3db81d12c9abcb61c7d10e",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the defence sector’s FDI rules in a specified policy year."
+    },
+    {
+      "questionId": "nda-2018-i-147",
+      "reviewedTextSha256": "8abbda5a851c834f3c960ff56c212fbd70ef5ed3808fc30a6b08452be680551d",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies countries participating in the named edition of Malabar."
+    },
+    {
+      "questionId": "nda-2019-i-137",
+      "reviewedTextSha256": "ebf34cdd42838842bdc04048f5670c6a4633ff1fd433d1c8eb1b5ce0b8475d7e",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the other country in a regular joint exercise."
+    },
+    {
+      "questionId": "nda-2019-i-143",
+      "reviewedTextSha256": "a50e6f46bdab5597df48c88127ce3e569287c3acdc20ff21da1bb31047b50438",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the location of a defence manufacturing unit."
+    },
+    {
+      "questionId": "nda-2019-ii-140",
+      "reviewedTextSha256": "22e3d76e79ea9887bc9768c663222a98b5c34ca40e11e6f513753e218ae6241f",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the security organization to which the named commando unit belongs."
+    },
+    {
+      "questionId": "nda-2020-i-ii-63",
+      "reviewedTextSha256": "c12e15f59d316f0ecf38681d1b2aed9a47c883cc7bf3eac6b97a5109b8f8f71d",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies which country hosted a named military exercise."
+    },
+    {
+      "questionId": "nda-2020-i-ii-66",
+      "reviewedTextSha256": "47fd7a14d06376bb60be16b9ceccd87dcaffd7db7af8751342f61475942a2edb",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the partner country in a bilateral naval exercise."
+    },
+    {
+      "questionId": "nda-2021-i-142",
+      "reviewedTextSha256": "f21b4f5045cd4b690f707fb1dbb9267d1a946e0a700818fc1dc71575935b638b",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the partner air force in a bilateral exercise."
+    },
+    {
+      "questionId": "nda-2021-i-146",
+      "reviewedTextSha256": "129251c658a7e675e3ae0b3af573698bf5880e90f9f9ebc32ec87ef71a7eb1ca",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies service branches participating in Exercise Kavach."
+    },
+    {
+      "questionId": "nda-2021-ii-100",
+      "reviewedTextSha256": "565f7334e1860fd1914d34c6689759439ecc38c9361b78b79353b15c59649e5e",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies where a joint naval exercise was conducted."
+    },
+    {
+      "questionId": "nda-2022-i-142",
+      "reviewedTextSha256": "008a25b73e0c89ebb0fb75ebc4bbefbfa2133e52337fd3ba216b1e7e76da2884",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the destination of a defence export."
+    },
+    {
+      "questionId": "nda-2022-ii-117",
+      "reviewedTextSha256": "1fd1e7db672c7935a8d1469b401c4b12ba6044f7986a36c888e0d5d56100044a",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies two naval ships by the date they were decommissioned."
+    },
+    {
+      "questionId": "nda-2022-ii-118",
+      "reviewedTextSha256": "b6af80aa0a475d883db7aba0f4cf93e552386632e0482ce997467eb3aa435a96",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the supplier country in the specified naval aircraft procurement."
+    },
+    {
+      "questionId": "nda-2022-ii-119",
+      "reviewedTextSha256": "f5333d413f639e29aeac01048e8dbc6644419f7809ba1cf7090c89dd042f97e1",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the class of hardware named Surat and Udaygiri."
+    },
+    {
+      "questionId": "nda-2022-ii-85",
+      "reviewedTextSha256": "7d66e45560eb60e2b4aba304946bef907f9e8dd14a5d978ce92bbcedf6bbdaaf",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the author of a contemporary literary novel, with no military subject."
+    },
+    {
+      "questionId": "nda-2023-i-131",
+      "reviewedTextSha256": "9ee8a1f1399f637ae467000d8937cc864f34f5278914afedf91ffca4aa8a56d7",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the location of an Army training institution."
+    },
+    {
+      "questionId": "nda-2023-i-63",
+      "reviewedTextSha256": "17054ac572c49343040c148b8695424ec05375411f69d03f60aa9ddeb3d6946a",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the participating countries in the Keen Sword exercise."
+    },
+    {
+      "questionId": "nda-2023-i-64",
+      "reviewedTextSha256": "0edb1fa709dd7c99b261b531bec9e5fcf0756ed272f2f6035475991bd7e5270a",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the year of an actual battle rather than a text discussing it."
+    },
+    {
+      "questionId": "nda-2023-i-65",
+      "reviewedTextSha256": "23f1a4d50d3e037657435dd0f03723179ff9ce77b29b50a081a4a5ae0576d08e",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Checks the aim and participants of a maritime-security exercise."
+    },
+    {
+      "questionId": "nda-2023-i-98",
+      "reviewedTextSha256": "9f49495cc0dfda7fb11b2b6f45007882100dd86595383a478e6b69921ca244c8",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the venue of a joint military exercise."
+    },
+    {
+      "questionId": "nda-2023-ii-143",
+      "reviewedTextSha256": "5bd830fe680534f2b6a49134d262379a483163bf379900f208efb11c9c23c93e",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Matches joint military exercises to their participating countries."
+    },
+    {
+      "questionId": "nda-2023-ii-97",
+      "reviewedTextSha256": "7e0d096f2a6455450c7146919b2f1581036d7ff657fd4d9cac37656eb8a9bcc1",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies which security organization is the subject of an institutional anniversary history. The title is central, but the identifying knowledge is the institution documented, outside the military strategy, doctrine and military campaign literature boundary."
+    },
+    {
+      "questionId": "nda-2024-i-142",
+      "reviewedTextSha256": "702b65d8fe3fb75da8695d7a71408de1396a79f26499c109e60146972016645a",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the partner country in Exercise Desert Cyclone."
+    },
+    {
+      "questionId": "nda-2024-i-146",
+      "reviewedTextSha256": "f748a69fe124e06ced712bce5da5240bb4fb6848268854d708372dd2991d966a",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests a research vessel’s institutional affiliation and the aims of a particular voyage."
+    },
+    {
+      "questionId": "nda-2024-i-148",
+      "reviewedTextSha256": "18576e75bcd43823fe8ff5e358a6464380d60886a6a6b0cac11178cc3363f0e3",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the opening location of a military-oriented school."
+    },
+    {
+      "questionId": "nda-2024-i-149",
+      "reviewedTextSha256": "093282530bf8a72ec6a2ee277ab2f35e12145f555236a591256be6af033a5843",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the country involved in a change to the Free Movement Regime."
+    },
+    {
+      "questionId": "nda-2024-i-150",
+      "reviewedTextSha256": "93e9411463685d349460701d63381d6be43ac05bd374062c0b136611d7d29520",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Attributes a book on foreign policy. It does not identify a work of military doctrine, strategy or military history."
+    },
+    {
+      "questionId": "nda-2024-ii-145",
+      "reviewedTextSha256": "58ba534bf168442a6d0b02c7da7c13f5ea26e5f2a30ec271724cec50d5b23527",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Checks several date-linked announcements and locations, including a military heritage festival. No authored work is involved."
+    },
+    {
+      "questionId": "nda-2024-ii-149",
+      "reviewedTextSha256": "d3ffa595604ecb1e24a97aeae04b200b1c3f6ffec719e6b4580dfa0e6dba251e",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Distinguishes joint exercises by which countries took part."
+    },
+    {
+      "questionId": "nda-2025-i-123",
+      "reviewedTextSha256": "cc9563ac083170960a2785f8c06d4e77e4d6ad47cbf710009c57a7af93a1ff9c",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies the name of an aero-engine development."
+    },
+    {
+      "questionId": "nda-2025-i-58",
+      "reviewedTextSha256": "76f95eda2115b469c5256a70c3e3b854d3d121cdff9c21307f0cce9f1e8b2c3b",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies which agency developed a public-safety portal."
+    },
+    {
+      "questionId": "nda-2026-i-141",
+      "reviewedTextSha256": "fdef9a51c576cd365beb72991b5ef7e2265c813dc8669c5df66da1870d6286df",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests which institutions are involved in specified production partnerships and where a production site is located."
+    },
+    {
+      "questionId": "nda-2026-ii-141",
+      "reviewedTextSha256": "b3cbc636540a5e2877074ba8368f47ba618edf9cb26c27f1757dcfb7ddbdada0",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Identifies countries in defence supply agreements."
+    },
+    {
+      "questionId": "nda-2026-ii-146",
+      "reviewedTextSha256": "a659d6689128d922125592755237e7a612adfb273953e17f846490c7fff391a5",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests the partner and aim of a specified bilateral exercise."
+    },
+    {
+      "questionId": "nda-2026-ii-147",
+      "reviewedTextSha256": "58ea8f8878b994ed7c75b401af49916d7f1c1b2b82f8e28493303b3b9900f217",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Checks the location and participating aircraft of a named Air Force exercise."
+    },
+    {
+      "questionId": "nda-2026-ii-150",
+      "reviewedTextSha256": "4140905ac1f973f2507505e66757f3600fe95146326c16632add7f4c0ad3dc56",
+      "evidenceType": "current-canonical-question",
+      "matchesProposedDefinition": false,
+      "rationale": "Tests the current share and focus of indigenous defence production."
+    },
+    {
+      "questionId": "cds-2025-ii-gk-110",
+      "reviewedTextSha256": "0a09b77f3b6c32538b15be7ac5afb2b3b786defb29096e36431faafa6e8e3338",
+      "evidenceType": "verified-source-packet",
+      "matchesProposedDefinition": true,
+      "rationale": "The stem asks for authorship of a named work of military strategy, using an author list. That is the proposed bibliographic concept. The shared book title remains a separate source and answer issue."
+    }
+  ],
+  "comparison": {
+    "performedAfterIndependentRowsWereRecorded": true,
+    "prereconciliationReviewSha256": "e15dd221ce6d85ae36f5f4c23a2bf3b36a823490ff8d2bd61e9d3f8a1a3e8a18",
+    "firstReviewArtifact": "content/staging/cds-2025-ii-gk-taxonomy-boundary-review-a-03.json",
+    "firstReviewSha256": "0d0068c2a3853a0eeb0101e94ad96df5f58cb81c523f7b3a555474f3a1f25a0d",
+    "firstReviewerId": "cds_pilot_evidence",
+    "sharedRows": 78,
+    "agreementOutside": 77,
+    "disagreements": [
+      {
+        "questionId": "nda-2023-ii-97",
+        "firstOutcome": "needs-adjudication",
+        "secondOutcome": "outside-proposed-leaf",
+        "reason": "The item identifies a security organization from the title of its institutional anniversary history. Under this proposal’s boundary the documented institution is the tested concept. The need to distinguish that from military campaign histories is the reason to retain the existing placement."
+      }
+    ],
+    "pilotOnlyInThisReview": [
+      "cds-2025-ii-gk-110"
+    ]
+  }
+}

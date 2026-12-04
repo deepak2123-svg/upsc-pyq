@@ -1,0 +1,952 @@
+{
+  "schema": "cds-2025-ii-gk-taxonomy-boundary-proposals-v1",
+  "status": "proposed",
+  "reviewerId": "coverage_validator",
+  "source": "Local working-tree preparation inventories and the active historical question bank",
+  "baselineGitCommit": "8a2a43ed4066b734b17c8c7c1247ab47e6527cec",
+  "taxonomyVersions": {
+    "pdf": {
+      "NDA": "upsc-prelims-v2-draft:preparation-v1.2-nda-science:NDA:prelims-pdf-v1",
+      "CDS": "upsc-prelims-v2-draft:preparation-v1.2-nda-science:CDS:prelims-pdf-v1",
+      "CSE": "upsc-prelims-v2-draft:preparation-v1.2-nda-science:CSE:placement-review-2026-12:prelims-pdf-v1"
+    },
+    "legacy": {
+      "NDA": "upsc-prelims-v2-draft:preparation-v1.2-nda-science:NDA",
+      "CDS": "upsc-prelims-v2-draft:preparation-v1.2-nda-science:CDS",
+      "CSE": "upsc-prelims-v2-draft:preparation-v1.2-nda-science:CSE:placement-review-2026-12"
+    }
+  },
+  "proposals": [
+    {
+      "proposalId": "comparative-chronology-of-indian-social-movements",
+      "status": "proposed",
+      "label": "Comparative chronology",
+      "testedConcept": "Ordering Indian social movements from different kinds or periods within modern Indian history, using independent landmarks from each movement.",
+      "inclusions": [
+        "Comparative sequencing that requires milestones from more than one movement family, including social and religious reform, agrarian resistance, and community environmental mobilisation.",
+        "Cross-independence sequences when meaningful discrimination requires both the earlier and later movements."
+      ],
+      "exclusions": [
+        "One movement’s founder, date, place, objective, or sequence internal to one movement.",
+        "Ordering events within a single narrower branch when that branch fully describes the tested concept, such as Gandhian chronology or chronology of reform societies.",
+        "Environmental science or conservation practice questions that merely provide a movement as an example."
+      ],
+      "siblingBoundary": "Social reform, agrarian resistance, Gandhian movements and community conservation retain their subject-specific questions. The new leaf requires comparative chronology across such branches.",
+      "affectedViews": [
+        "nda-gs",
+        "cds-gk",
+        "cse-gs"
+      ],
+      "proposedLayouts": {
+        "pdf": {
+          "subjectId": "subject:pdf-gs:history",
+          "existingParentId": "pdf-gs:history/modern-india",
+          "topic": {
+            "id": "pdf-gs:history/modern-india/chronology-of-indian-social-movements",
+            "label": "Chronology of Indian social movements",
+            "parentId": "pdf-gs:history/modern-india",
+            "kind": "topic"
+          },
+          "leaf": {
+            "id": "pdf-gs:history/modern-india/chronology-of-indian-social-movements/subtopic:history:modern-india-national-movement:chronology-of-indian-social-movements:comparative-chronology",
+            "label": "Comparative chronology",
+            "parentId": "pdf-gs:history/modern-india/chronology-of-indian-social-movements",
+            "kind": "subtopic"
+          }
+        },
+        "legacy": {
+          "subjectId": "subject:history",
+          "existingParentId": "head:history:modern-india-national-movement",
+          "topic": {
+            "id": "topic:history:modern-india-national-movement:chronology-of-indian-social-movements",
+            "label": "Chronology of Indian social movements",
+            "parentId": "head:history:modern-india-national-movement",
+            "kind": "topic"
+          },
+          "leaf": {
+            "id": "subtopic:history:modern-india-national-movement:chronology-of-indian-social-movements:comparative-chronology",
+            "label": "Comparative chronology",
+            "parentId": "topic:history:modern-india-national-movement:chronology-of-indian-social-movements",
+            "kind": "subtopic"
+          }
+        }
+      },
+      "examples": [
+        {
+          "questionId": "cds-2025-ii-gk-010",
+          "relation": "positive",
+          "reason": "Compare launch order across Satyashodhak Samaj, Bardoli Satyagraha and Chipko, spanning the reform, agrarian and environmental domains."
+        },
+        {
+          "questionId": "nda-2017-ii-121",
+          "relation": "near-miss",
+          "reason": "Orders agrarian and nationalist campaigns that all belong to the independence struggle, without crossing into a separate social movement tradition or period."
+        },
+        {
+          "questionId": "cse-2026-gs-i-9",
+          "relation": "near-miss",
+          "reason": "Compares the grievances addressed by the Eka and Bardoli movements, so it tests peasant movement facts rather than comparative chronology."
+        },
+        {
+          "questionId": "capf-2019-i-63",
+          "relation": "near-miss",
+          "reason": "Orders foundations of religious-reform organisations wholly within the existing Social and Religious Reform branch."
+        }
+      ],
+      "reviewerNote": "One direct positive is documented for this narrow boundary. The near misses are actual corpus questions and do not establish a second positive.",
+      "affectedScope": {
+        "state": "awaiting-boundary-review",
+        "method": "Union of current eligible visible descendants of the listed neighbouring scopes in both layouts and all affected views. Added a separate full eligible source-text and option scan so uncatalogued named cases can be checked. Membership identifies review candidates only.",
+        "adjacentQuestionCount": 183,
+        "sourceSearchQuestionCount": 8,
+        "uniqueQuestionCount": 184,
+        "branches": {
+          "pdf": [
+            {
+              "scopeId": "pdf-gs:history/modern-india/04",
+              "label": "Social reform movements",
+              "views": [
+                "nda-gs",
+                "cds-gk",
+                "cse-gs"
+              ],
+              "questionIds": [
+                "cds-2018-2018-2-149",
+                "cse-2013-gs-i-80",
+                "cse-2016-gs-i-58",
+                "cse-2016-gs-i-69",
+                "cse-2018-gs-i-80",
+                "cse-2019-gs-i-6",
+                "cse-2020-gs-i-28",
+                "cse-2020-gs-i-32",
+                "cse-2021-gs-i-46",
+                "cse-2025-gs-i-11",
+                "cse-2025-gs-i-74",
+                "cse-2025-gs-i-78",
+                "nda-2014-i-51",
+                "nda-2014-i-52",
+                "nda-2014-i-54",
+                "nda-2015-ii-141",
+                "nda-2016-i-149",
+                "nda-2016-ii-119",
+                "nda-2017-ii-90",
+                "nda-2018-i-127",
+                "nda-2019-ii-134",
+                "nda-2021-i-117",
+                "nda-2021-i-118",
+                "nda-2021-ii-72",
+                "nda-2021-ii-80",
+                "nda-2021-ii-81",
+                "nda-2022-i-124",
+                "nda-2022-i-125",
+                "nda-2024-i-137",
+                "nda-2024-i-138",
+                "nda-2025-ii-77",
+                "nda-2025-ii-80",
+                "nda-2025-ii-81",
+                "nda-2026-ii-126"
+              ],
+              "questionCount": 34
+            },
+            {
+              "scopeId": "pdf-gs:history/modern-india/06",
+              "label": "Formation and growth of Indian National Congress",
+              "views": [
+                "nda-gs",
+                "cds-gk",
+                "cse-gs"
+              ],
+              "questionIds": [
+                "cse-2014-gs-i-82",
+                "cse-2015-gs-i-26",
+                "cse-2015-gs-i-48",
+                "cse-2016-gs-i-92",
+                "cse-2017-gs-i-37",
+                "cse-2018-gs-i-11",
+                "cse-2019-gs-i-15",
+                "cse-2026-gs-i-16",
+                "nda-2014-i-53",
+                "nda-2015-i-140",
+                "nda-2017-ii-56",
+                "nda-2018-i-128",
+                "nda-2018-ii-131",
+                "nda-2018-ii-150",
+                "nda-2019-i-125",
+                "nda-2021-i-126",
+                "nda-2021-ii-89",
+                "nda-2026-ii-121",
+                "nda-2026-ii-129"
+              ],
+              "questionCount": 19
+            },
+            {
+              "scopeId": "pdf-gs:history/modern-india/10",
+              "label": "Gandhian movements",
+              "views": [
+                "nda-gs",
+                "cds-gk",
+                "cse-gs"
+              ],
+              "questionIds": [
+                "cse-2013-gs-i-40",
+                "cse-2015-gs-i-16",
+                "cse-2015-gs-i-46",
+                "cse-2018-gs-i-69",
+                "cse-2019-gs-i-14",
+                "cse-2021-gs-i-43",
+                "cse-2021-gs-i-44",
+                "cse-2025-gs-i-12",
+                "cse-2025-gs-i-20",
+                "cse-2025-gs-i-71",
+                "cse-2025-gs-i-73",
+                "cse-2025-gs-i-74",
+                "nda-2014-i-55",
+                "nda-2014-i-58",
+                "nda-2014-i-69",
+                "nda-2015-i-143",
+                "nda-2015-ii-130",
+                "nda-2016-i-140",
+                "nda-2016-i-145",
+                "nda-2016-ii-150",
+                "nda-2017-i-128",
+                "nda-2017-i-129",
+                "nda-2017-i-130",
+                "nda-2017-i-131",
+                "nda-2017-i-134",
+                "nda-2017-i-135",
+                "nda-2017-i-136",
+                "nda-2017-ii-121",
+                "nda-2017-ii-124",
+                "nda-2017-ii-91",
+                "nda-2018-ii-137",
+                "nda-2019-i-74",
+                "nda-2019-i-75",
+                "nda-2019-i-92",
+                "nda-2019-ii-107",
+                "nda-2020-i-ii-82",
+                "nda-2020-i-ii-83",
+                "nda-2020-i-ii-84",
+                "nda-2021-i-125",
+                "nda-2021-ii-80",
+                "nda-2022-i-123",
+                "nda-2022-ii-89",
+                "nda-2023-i-79",
+                "nda-2023-ii-76",
+                "nda-2024-i-95",
+                "nda-2024-ii-102",
+                "nda-2024-ii-134",
+                "nda-2025-i-55",
+                "nda-2026-i-124"
+              ],
+              "questionCount": 49
+            },
+            {
+              "scopeId": "pdf-gs:history/modern-india/12",
+              "label": "Role of women, peasants, tribals",
+              "views": [
+                "nda-gs",
+                "cds-gk",
+                "cse-gs"
+              ],
+              "questionIds": [
+                "cds-2025-i-gk-096",
+                "cse-2013-gs-i-20",
+                "cse-2015-gs-i-26",
+                "cse-2017-gs-i-15",
+                "cse-2017-gs-i-24",
+                "cse-2018-gs-i-51",
+                "cse-2019-gs-i-6",
+                "cse-2020-gs-i-35",
+                "cse-2026-gs-i-16",
+                "cse-2026-gs-i-9",
+                "nda-2014-i-57",
+                "nda-2014-i-61",
+                "nda-2019-i-94",
+                "nda-2020-i-ii-111",
+                "nda-2020-i-ii-60",
+                "nda-2021-ii-73",
+                "nda-2025-ii-76"
+              ],
+              "questionCount": 17
+            },
+            {
+              "scopeId": "pdf-gs:history/modern-india/16",
+              "label": "Major post-1947 events",
+              "views": [
+                "nda-gs",
+                "cds-gk",
+                "cse-gs"
+              ],
+              "questionIds": [
+                "cse-2018-gs-i-70",
+                "cse-2018-gs-i-91",
+                "cse-2019-gs-i-2",
+                "cse-2021-gs-i-36",
+                "nda-2015-i-145",
+                "nda-2015-i-146",
+                "nda-2022-ii-122",
+                "nda-2023-ii-136",
+                "nda-2024-ii-103"
+              ],
+              "questionCount": 9
+            },
+            {
+              "scopeId": "pdf-gs:environment/topics/19",
+              "label": "Community participation",
+              "views": [
+                "nda-gs",
+                "cds-gk",
+                "cse-gs"
+              ],
+              "questionIds": [
+                "cse-2014-gs-i-26",
+                "cse-2014-gs-i-50",
+                "cse-2016-gs-i-27",
+                "cse-2026-gs-i-27"
+              ],
+              "questionCount": 4
+            }
+          ],
+          "legacy": [
+            {
+              "scopeId": "topic:history:modern-india-national-movement:social-and-religious-reform",
+              "label": "Social and Religious Reform",
+              "views": [
+                "nda-gs",
+                "cds-gk",
+                "cse-gs"
+              ],
+              "questionIds": [
+                "cse-2013-gs-i-80",
+                "cse-2016-gs-i-58",
+                "cse-2016-gs-i-69",
+                "cse-2018-gs-i-80",
+                "cse-2019-gs-i-6",
+                "cse-2020-gs-i-28",
+                "cse-2020-gs-i-32",
+                "cse-2021-gs-i-46",
+                "cse-2025-gs-i-11",
+                "cse-2025-gs-i-74",
+                "cse-2025-gs-i-78",
+                "nda-2014-i-52",
+                "nda-2014-i-54",
+                "nda-2015-ii-141",
+                "nda-2016-i-149",
+                "nda-2016-ii-119",
+                "nda-2018-i-117",
+                "nda-2018-i-121",
+                "nda-2018-i-124",
+                "nda-2018-i-126",
+                "nda-2018-i-127",
+                "nda-2018-ii-147",
+                "nda-2019-ii-134",
+                "nda-2021-i-117",
+                "nda-2021-i-118",
+                "nda-2021-ii-72",
+                "nda-2021-ii-81",
+                "nda-2022-i-124",
+                "nda-2022-i-125",
+                "nda-2024-i-137",
+                "nda-2024-i-138",
+                "nda-2025-ii-77",
+                "nda-2025-ii-80",
+                "nda-2025-ii-81",
+                "nda-2026-ii-126"
+              ],
+              "questionCount": 35
+            },
+            {
+              "scopeId": "topic:history:modern-india-national-movement:early-nationalism",
+              "label": "Early Nationalism",
+              "views": [
+                "nda-gs",
+                "cds-gk",
+                "cse-gs"
+              ],
+              "questionIds": [
+                "cse-2014-gs-i-81",
+                "cse-2015-gs-i-48",
+                "cse-2015-gs-i-68",
+                "cse-2016-gs-i-49",
+                "cse-2016-gs-i-92",
+                "cse-2017-gs-i-37",
+                "cse-2018-gs-i-11",
+                "cse-2019-gs-i-15",
+                "cse-2019-gs-i-5",
+                "cse-2020-gs-i-26",
+                "cse-2023-gs-i-83",
+                "nda-2014-i-53",
+                "nda-2014-i-60",
+                "nda-2015-i-140",
+                "nda-2016-ii-120",
+                "nda-2016-ii-56",
+                "nda-2017-ii-121",
+                "nda-2017-ii-122",
+                "nda-2017-ii-123",
+                "nda-2017-ii-124",
+                "nda-2017-ii-134",
+                "nda-2017-ii-135",
+                "nda-2017-ii-150",
+                "nda-2017-ii-53",
+                "nda-2017-ii-54",
+                "nda-2017-ii-55",
+                "nda-2017-ii-56",
+                "nda-2017-ii-86",
+                "nda-2017-ii-88",
+                "nda-2017-ii-89",
+                "nda-2017-ii-90",
+                "nda-2017-ii-91",
+                "nda-2018-i-101",
+                "nda-2018-i-103",
+                "nda-2018-i-104",
+                "nda-2018-i-107",
+                "nda-2018-i-108",
+                "nda-2018-i-128",
+                "nda-2018-i-129",
+                "nda-2018-i-136",
+                "nda-2018-ii-105",
+                "nda-2018-ii-106",
+                "nda-2018-ii-107",
+                "nda-2018-ii-131",
+                "nda-2018-ii-142",
+                "nda-2018-ii-53",
+                "nda-2018-ii-54",
+                "nda-2019-ii-142"
+              ],
+              "questionCount": 48
+            },
+            {
+              "scopeId": "topic:history:modern-india-national-movement:gandhian-movements",
+              "label": "Gandhian Movements",
+              "views": [
+                "nda-gs",
+                "cds-gk",
+                "cse-gs"
+              ],
+              "questionIds": [
+                "cse-2013-gs-i-40",
+                "cse-2014-gs-i-82",
+                "cse-2015-gs-i-16",
+                "cse-2015-gs-i-46",
+                "cse-2018-gs-i-69",
+                "cse-2019-gs-i-14",
+                "cse-2021-gs-i-43",
+                "cse-2025-gs-i-12",
+                "cse-2025-gs-i-20",
+                "cse-2025-gs-i-71",
+                "cse-2025-gs-i-73",
+                "cse-2025-gs-i-74",
+                "nda-2014-i-55",
+                "nda-2014-i-58",
+                "nda-2014-i-69",
+                "nda-2015-i-143",
+                "nda-2015-ii-130",
+                "nda-2016-i-140",
+                "nda-2016-i-145",
+                "nda-2017-i-128",
+                "nda-2017-i-129",
+                "nda-2017-i-130",
+                "nda-2017-i-131",
+                "nda-2017-i-134",
+                "nda-2017-i-135",
+                "nda-2017-i-136",
+                "nda-2018-ii-137",
+                "nda-2019-i-125",
+                "nda-2019-i-74",
+                "nda-2019-i-75",
+                "nda-2019-i-92",
+                "nda-2019-ii-107",
+                "nda-2020-i-ii-82",
+                "nda-2020-i-ii-83",
+                "nda-2020-i-ii-84",
+                "nda-2021-i-125",
+                "nda-2021-i-126",
+                "nda-2021-ii-80",
+                "nda-2021-ii-89",
+                "nda-2022-i-123",
+                "nda-2022-ii-89",
+                "nda-2023-i-79",
+                "nda-2023-ii-76",
+                "nda-2024-i-95",
+                "nda-2024-ii-102",
+                "nda-2024-ii-134",
+                "nda-2025-i-55",
+                "nda-2026-i-124",
+                "nda-2026-ii-121",
+                "nda-2026-ii-129"
+              ],
+              "questionCount": 50
+            },
+            {
+              "scopeId": "topic:history:modern-india-national-movement:popular-resistance",
+              "label": "Popular Resistance",
+              "views": [
+                "nda-gs",
+                "cds-gk",
+                "cse-gs"
+              ],
+              "questionIds": [
+                "cse-2013-gs-i-20",
+                "cse-2018-gs-i-51",
+                "cse-2019-gs-i-6",
+                "cse-2020-gs-i-35",
+                "cse-2026-gs-i-9",
+                "nda-2014-i-57",
+                "nda-2014-i-61",
+                "nda-2016-i-139",
+                "nda-2017-i-113",
+                "nda-2018-i-130",
+                "nda-2019-i-73",
+                "nda-2019-ii-124",
+                "nda-2020-i-ii-111",
+                "nda-2020-i-ii-112",
+                "nda-2020-i-ii-60",
+                "nda-2021-ii-73",
+                "nda-2021-ii-82"
+              ],
+              "questionCount": 17
+            },
+            {
+              "scopeId": "topic:history:modern-india-national-movement:independence-and-integration",
+              "label": "Independence and Integration",
+              "views": [
+                "nda-gs",
+                "cds-gk",
+                "cse-gs"
+              ],
+              "questionIds": [
+                "cds-2014-2014-15",
+                "cds-2025-i-gk-095",
+                "cse-2013-gs-i-9",
+                "cse-2019-gs-i-2",
+                "nda-2015-i-145",
+                "nda-2015-i-146",
+                "nda-2016-i-122",
+                "nda-2019-ii-123",
+                "nda-2022-ii-122",
+                "nda-2022-ii-88",
+                "nda-2022-ii-90",
+                "nda-2023-i-116",
+                "nda-2023-ii-136",
+                "nda-2024-ii-101",
+                "nda-2024-ii-74"
+              ],
+              "questionCount": 15
+            },
+            {
+              "scopeId": "subtopic:environment:conservation:conservation-methods:community-conservation",
+              "label": "Community conservation",
+              "views": [
+                "nda-gs",
+                "cds-gk",
+                "cse-gs"
+              ],
+              "questionIds": [
+                "cse-2014-gs-i-26",
+                "cse-2014-gs-i-50",
+                "cse-2016-gs-i-27",
+                "cse-2026-gs-i-27"
+              ],
+              "questionCount": 4
+            }
+          ]
+        },
+        "sourceSearchPattern": "chipko|bardoli|satyashodhak|chronolog.{0,140}(?:satyagrah|samaj|social movement)|(?:satyagrah|samaj|social movement).{0,140}chronolog",
+        "sourceSearchQuestionIds": [
+          "cse-2026-gs-i-9",
+          "nda-2014-i-69",
+          "nda-2016-ii-119",
+          "nda-2017-i-134",
+          "nda-2017-ii-121",
+          "nda-2019-ii-107",
+          "nda-2022-i-125",
+          "nda-2022-ii-89"
+        ],
+        "uniqueQuestionIds": [
+          "cds-2014-2014-15",
+          "cds-2018-2018-2-149",
+          "cds-2025-i-gk-095",
+          "cds-2025-i-gk-096",
+          "cds-2025-ii-gk-010",
+          "cse-2013-gs-i-20",
+          "cse-2013-gs-i-40",
+          "cse-2013-gs-i-80",
+          "cse-2013-gs-i-9",
+          "cse-2014-gs-i-26",
+          "cse-2014-gs-i-50",
+          "cse-2014-gs-i-81",
+          "cse-2014-gs-i-82",
+          "cse-2015-gs-i-16",
+          "cse-2015-gs-i-26",
+          "cse-2015-gs-i-46",
+          "cse-2015-gs-i-48",
+          "cse-2015-gs-i-68",
+          "cse-2016-gs-i-27",
+          "cse-2016-gs-i-49",
+          "cse-2016-gs-i-58",
+          "cse-2016-gs-i-69",
+          "cse-2016-gs-i-92",
+          "cse-2017-gs-i-15",
+          "cse-2017-gs-i-24",
+          "cse-2017-gs-i-37",
+          "cse-2018-gs-i-11",
+          "cse-2018-gs-i-51",
+          "cse-2018-gs-i-69",
+          "cse-2018-gs-i-70",
+          "cse-2018-gs-i-80",
+          "cse-2018-gs-i-91",
+          "cse-2019-gs-i-14",
+          "cse-2019-gs-i-15",
+          "cse-2019-gs-i-2",
+          "cse-2019-gs-i-5",
+          "cse-2019-gs-i-6",
+          "cse-2020-gs-i-26",
+          "cse-2020-gs-i-28",
+          "cse-2020-gs-i-32",
+          "cse-2020-gs-i-35",
+          "cse-2021-gs-i-36",
+          "cse-2021-gs-i-43",
+          "cse-2021-gs-i-44",
+          "cse-2021-gs-i-46",
+          "cse-2023-gs-i-83",
+          "cse-2025-gs-i-11",
+          "cse-2025-gs-i-12",
+          "cse-2025-gs-i-20",
+          "cse-2025-gs-i-71",
+          "cse-2025-gs-i-73",
+          "cse-2025-gs-i-74",
+          "cse-2025-gs-i-78",
+          "cse-2026-gs-i-16",
+          "cse-2026-gs-i-27",
+          "cse-2026-gs-i-9",
+          "nda-2014-i-51",
+          "nda-2014-i-52",
+          "nda-2014-i-53",
+          "nda-2014-i-54",
+          "nda-2014-i-55",
+          "nda-2014-i-57",
+          "nda-2014-i-58",
+          "nda-2014-i-60",
+          "nda-2014-i-61",
+          "nda-2014-i-69",
+          "nda-2015-i-140",
+          "nda-2015-i-143",
+          "nda-2015-i-145",
+          "nda-2015-i-146",
+          "nda-2015-ii-130",
+          "nda-2015-ii-141",
+          "nda-2016-i-122",
+          "nda-2016-i-139",
+          "nda-2016-i-140",
+          "nda-2016-i-145",
+          "nda-2016-i-149",
+          "nda-2016-ii-119",
+          "nda-2016-ii-120",
+          "nda-2016-ii-150",
+          "nda-2016-ii-56",
+          "nda-2017-i-113",
+          "nda-2017-i-128",
+          "nda-2017-i-129",
+          "nda-2017-i-130",
+          "nda-2017-i-131",
+          "nda-2017-i-134",
+          "nda-2017-i-135",
+          "nda-2017-i-136",
+          "nda-2017-ii-121",
+          "nda-2017-ii-122",
+          "nda-2017-ii-123",
+          "nda-2017-ii-124",
+          "nda-2017-ii-134",
+          "nda-2017-ii-135",
+          "nda-2017-ii-150",
+          "nda-2017-ii-53",
+          "nda-2017-ii-54",
+          "nda-2017-ii-55",
+          "nda-2017-ii-56",
+          "nda-2017-ii-86",
+          "nda-2017-ii-88",
+          "nda-2017-ii-89",
+          "nda-2017-ii-90",
+          "nda-2017-ii-91",
+          "nda-2018-i-101",
+          "nda-2018-i-103",
+          "nda-2018-i-104",
+          "nda-2018-i-107",
+          "nda-2018-i-108",
+          "nda-2018-i-117",
+          "nda-2018-i-121",
+          "nda-2018-i-124",
+          "nda-2018-i-126",
+          "nda-2018-i-127",
+          "nda-2018-i-128",
+          "nda-2018-i-129",
+          "nda-2018-i-130",
+          "nda-2018-i-136",
+          "nda-2018-ii-105",
+          "nda-2018-ii-106",
+          "nda-2018-ii-107",
+          "nda-2018-ii-131",
+          "nda-2018-ii-137",
+          "nda-2018-ii-142",
+          "nda-2018-ii-147",
+          "nda-2018-ii-150",
+          "nda-2018-ii-53",
+          "nda-2018-ii-54",
+          "nda-2019-i-125",
+          "nda-2019-i-73",
+          "nda-2019-i-74",
+          "nda-2019-i-75",
+          "nda-2019-i-92",
+          "nda-2019-i-94",
+          "nda-2019-ii-107",
+          "nda-2019-ii-123",
+          "nda-2019-ii-124",
+          "nda-2019-ii-134",
+          "nda-2019-ii-142",
+          "nda-2020-i-ii-111",
+          "nda-2020-i-ii-112",
+          "nda-2020-i-ii-60",
+          "nda-2020-i-ii-82",
+          "nda-2020-i-ii-83",
+          "nda-2020-i-ii-84",
+          "nda-2021-i-117",
+          "nda-2021-i-118",
+          "nda-2021-i-125",
+          "nda-2021-i-126",
+          "nda-2021-ii-72",
+          "nda-2021-ii-73",
+          "nda-2021-ii-80",
+          "nda-2021-ii-81",
+          "nda-2021-ii-82",
+          "nda-2021-ii-89",
+          "nda-2022-i-123",
+          "nda-2022-i-124",
+          "nda-2022-i-125",
+          "nda-2022-ii-122",
+          "nda-2022-ii-88",
+          "nda-2022-ii-89",
+          "nda-2022-ii-90",
+          "nda-2023-i-116",
+          "nda-2023-i-79",
+          "nda-2023-ii-136",
+          "nda-2023-ii-76",
+          "nda-2024-i-137",
+          "nda-2024-i-138",
+          "nda-2024-i-95",
+          "nda-2024-ii-101",
+          "nda-2024-ii-102",
+          "nda-2024-ii-103",
+          "nda-2024-ii-134",
+          "nda-2024-ii-74",
+          "nda-2025-i-55",
+          "nda-2025-ii-76",
+          "nda-2025-ii-77",
+          "nda-2025-ii-80",
+          "nda-2025-ii-81",
+          "nda-2026-i-124",
+          "nda-2026-ii-121",
+          "nda-2026-ii-126",
+          "nda-2026-ii-129"
+        ]
+      }
+    },
+    {
+      "proposalId": "national-academic-and-public-service-institutions",
+      "status": "proposed",
+      "label": "National academic and public-service institutions",
+      "testedConcept": "Identifying the locations of Indian national-level academic and government-service training or professional education institutes.",
+      "inclusions": [
+        "Matching a named national research, advanced-study, civil-service training, administrative or diplomatic-service institute to its city or campus.",
+        "Distinguishing locations of two or more such institutes from verified source context."
+      ],
+      "exclusions": [
+        "Identifying customary, religious, artistic or heritage-preservation institutions by their cultural functions alone.",
+        "Constitutional authorities, statutory regulators and international institutions where their legal basis or mandate is tested.",
+        "Civil service cadres, appointments, authority or administrative reform that does not require an institution location.",
+        "Institutes used solely as distractors, or commercial or private training providers whose national public-service role is not established."
+      ],
+      "siblingBoundary": "Civil services remains about cadres, recruitment and personnel administration. Cultural institutions remain about cultural stewardship and recognition. The new leaf requires academic or professional public-sector institute identity and Indian location.",
+      "affectedViews": [
+        "nda-gs",
+        "cds-gk"
+      ],
+      "excludedViews": [
+        "cse-gs"
+      ],
+      "proposedLayouts": {
+        "pdf": {
+          "subjectId": "subject:pdf-gs:polity",
+          "existingParentId": "pdf-gs:polity/topics/16/public-policy-and-administration",
+          "leaf": {
+            "id": "pdf-gs:polity/topics/16/subtopic:polity:governance:public-policy-and-administration:national-academic-and-public-service-institutions",
+            "label": "National academic and public-service institutions",
+            "parentId": "pdf-gs:polity/topics/16/public-policy-and-administration",
+            "kind": "subtopic"
+          }
+        },
+        "legacy": {
+          "subjectId": "subject:polity",
+          "existingParentId": "topic:polity:governance:public-policy-and-administration",
+          "leaf": {
+            "id": "subtopic:polity:governance:public-policy-and-administration:national-academic-and-public-service-institutions",
+            "label": "National academic and public-service institutions",
+            "parentId": "topic:polity:governance:public-policy-and-administration",
+            "kind": "subtopic"
+          }
+        }
+      },
+      "examples": [
+        {
+          "questionId": "cds-2025-ii-gk-016",
+          "relation": "positive",
+          "reason": "Matches an advanced-study institute and public-administration and foreign-service institutes to their cities."
+        },
+        {
+          "questionId": "capf-2024-i-88",
+          "relation": "near-miss",
+          "reason": "One statement tests the founding recommendation for IIPA alongside a public accounts reform. Neither institution location nor campus identity is assessed."
+        },
+        {
+          "questionId": "cds-2025-i-gk-107",
+          "relation": "near-miss",
+          "reason": "Asks which educational institution promotes Buddhist teachings and heritage under the Ministry of Culture. It assesses institutional mandate rather than the actual city or campus."
+        }
+      ],
+      "reviewerNote": "The same institute can appear under an existing governance or culture branch when a different concept is tested. One direct positive is documented here.",
+      "affectedScope": {
+        "state": "awaiting-boundary-review",
+        "method": "Union of current eligible visible descendants of the listed neighbouring scopes in both layouts and all affected views. Added a separate full eligible source-text and option scan so uncatalogued named cases can be checked. Membership identifies review candidates only.",
+        "adjacentQuestionCount": 20,
+        "sourceSearchQuestionCount": 2,
+        "uniqueQuestionCount": 22,
+        "branches": {
+          "pdf": [
+            {
+              "scopeId": "pdf-gs:polity/topics/16/public-policy-and-administration",
+              "label": "Public Policy and Administration",
+              "views": [
+                "nda-gs",
+                "cds-gk"
+              ],
+              "questionIds": [
+                "cds-2016-2016-25",
+                "cse-2014-gs-i-4",
+                "cse-2015-gs-i-44",
+                "cse-2015-gs-i-62",
+                "cse-2016-gs-i-84",
+                "cse-2020-gs-i-15",
+                "cse-2020-gs-i-3",
+                "cse-2022-gs-i-31",
+                "cse-2022-gs-i-74",
+                "cse-2024-gs-i-50",
+                "cse-2024-gs-i-98",
+                "cse-2026-gs-i-51",
+                "cse-2026-gs-i-52",
+                "cse-2026-gs-i-53",
+                "nda-2026-i-142"
+              ],
+              "questionCount": 15
+            },
+            {
+              "scopeId": "pdf-gs:exam-specific/culture-and-heritage-recognition/subtopic:current-affairs:sports-culture-recognition:culture-and-heritage-recognition:cultural-institutions",
+              "label": "Cultural institutions",
+              "views": [
+                "nda-gs",
+                "cds-gk"
+              ],
+              "questionIds": [
+                "cds-2025-i-gk-107",
+                "nda-2023-ii-104",
+                "nda-2026-i-144"
+              ],
+              "questionCount": 3
+            },
+            {
+              "scopeId": "pdf-gs:exam-specific/culture-and-heritage-recognition/reviewed/heritage-preservation-institutions",
+              "label": "Heritage preservation institutions",
+              "views": [
+                "nda-gs"
+              ],
+              "questionIds": [
+                "nda-2019-ii-126"
+              ],
+              "questionCount": 1
+            }
+          ],
+          "legacy": [
+            {
+              "scopeId": "topic:polity:governance:public-policy-and-administration",
+              "label": "Public Policy and Administration",
+              "views": [
+                "nda-gs",
+                "cds-gk"
+              ],
+              "questionIds": [
+                "cds-2016-2016-25",
+                "cse-2014-gs-i-4",
+                "cse-2015-gs-i-44",
+                "cse-2015-gs-i-62",
+                "cse-2016-gs-i-84",
+                "cse-2020-gs-i-15",
+                "cse-2020-gs-i-3",
+                "cse-2022-gs-i-31",
+                "cse-2022-gs-i-74",
+                "cse-2024-gs-i-50",
+                "cse-2024-gs-i-98",
+                "cse-2026-gs-i-51",
+                "cse-2026-gs-i-52",
+                "cse-2026-gs-i-53",
+                "nda-2026-i-142"
+              ],
+              "questionCount": 15
+            },
+            {
+              "scopeId": "subtopic:current-affairs:sports-culture-recognition:culture-and-heritage-recognition:cultural-institutions",
+              "label": "Cultural institutions",
+              "views": [
+                "nda-gs",
+                "cds-gk"
+              ],
+              "questionIds": [
+                "cds-2025-i-gk-106",
+                "cds-2025-i-gk-107",
+                "nda-2023-ii-104",
+                "nda-2026-i-144"
+              ],
+              "questionCount": 4
+            }
+          ]
+        },
+        "sourceSearchPattern": "indian institute of advanced study|indian institute of public administration|sushma swaraj institute of foreign service|lal bahadur shastri national academy of administration|national academy of administration|forest academy|public service institute|diplomatic institute",
+        "sourceSearchQuestionIds": [
+          "capf-2024-i-88",
+          "cds-2025-i-gk-107"
+        ],
+        "uniqueQuestionIds": [
+          "capf-2024-i-88",
+          "cds-2016-2016-25",
+          "cds-2025-i-gk-106",
+          "cds-2025-i-gk-107",
+          "cds-2025-ii-gk-016",
+          "cse-2014-gs-i-4",
+          "cse-2015-gs-i-44",
+          "cse-2015-gs-i-62",
+          "cse-2016-gs-i-84",
+          "cse-2020-gs-i-15",
+          "cse-2020-gs-i-3",
+          "cse-2022-gs-i-31",
+          "cse-2022-gs-i-74",
+          "cse-2024-gs-i-50",
+          "cse-2024-gs-i-98",
+          "cse-2026-gs-i-51",
+          "cse-2026-gs-i-52",
+          "cse-2026-gs-i-53",
+          "nda-2019-ii-126",
+          "nda-2023-ii-104",
+          "nda-2026-i-142",
+          "nda-2026-i-144"
+        ]
+      }
+    }
+  ]
+}

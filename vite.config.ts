@@ -60,8 +60,11 @@ export default defineConfig(async () => {
   }
 
   const { cloudflare } = await import("@cloudflare/vite-plugin");
+  // Workers isolate shell environment variables. Expose only this explicit local preview switch.
+  const cdsGkPreview = process.env.VERCEL_ENV !== "production" && process.env.UPSC_CDS_GK_PILOT_PREVIEW === "1";
 
   return {
+    define: cdsGkPreview ? { "process.env.UPSC_CDS_GK_PILOT_PREVIEW": JSON.stringify("1") } : undefined,
     server: isCodexSeatbeltSandbox
       ? { watch: { useFsEvents: false, usePolling: true } }
       : undefined,

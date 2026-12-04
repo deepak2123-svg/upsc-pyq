@@ -1,0 +1,304 @@
+{
+  "version": 1,
+  "paperId": "cds-2025-ii-gk",
+  "review": {
+    "reviewerId": "coverage_projection",
+    "reviewerKind": "AI",
+    "date": "2026-12-03",
+    "priorReviewerId": "cds_pilot_evidence",
+    "method": "Distinct second visual comparison of the scanned English question pages against the archived draft with the 11 staged reproduction corrections applied for review. Read each source column in printed order and compare the stem, statements, special notation, and all four labelled options. Ignore line wrapping, spacing around ordinary punctuation, and curly versus straight quote styles. Count questions and options from the visually confirmed page ranges.",
+    "scope": "English MCQs for the structured app. Checked the Hindi front cover and the English back cover for booklet identity and scope."
+  },
+  "source": {
+    "exam": "CDS",
+    "year": 2025,
+    "session": "II",
+    "paper": "General Knowledge",
+    "bookletSeries": "A",
+    "bookletCode": "ANFB-S-GKL",
+    "pdfSha256": "829d0be0dfb31d59113e2a51e08a6dc134bb92b877a34d398c9926f297f7c88b",
+    "pdfBytes": 25402470,
+    "pdfPages": 48,
+    "coverAndInstructionPages": [
+      1,
+      48
+    ],
+    "roughWorkPages": [
+      44,
+      45,
+      46,
+      47
+    ],
+    "scoring": {
+      "maximumMarks": 100,
+      "equalMarksPerQuestion": true,
+      "numberOfQuestions": 120,
+      "wrongAnswerPenaltyFraction": "1/3",
+      "durationMinutes": 120
+    }
+  },
+  "reviewedDraft": {
+    "archivedCommit": "e55517e",
+    "archiveFile": "content/cds-2025-ii-gk-official-paper.json",
+    "archivedFileSha256": "968064ba666ea692604089c4b0e10b8cf0d683e25bd07ed12b7c20ccfed35d1a",
+    "correctionEvidence": "content/staging/cds-2025-ii-gk-source-reconciliation.json",
+    "stagedCorrectionsVerified": [
+      3,
+      16,
+      26,
+      52,
+      57,
+      90,
+      97,
+      109,
+      112,
+      116,
+      119
+    ],
+    "effectiveContentSha256": "d888e02ead523d713a769bb5a8c681ac22f590a89be8bcfa2a51db2f32b3b73f",
+    "effectiveContentHashMethod": "SHA-256 of UTF-8 JSON.stringify over ordered arrays of printed question number, source PDF page, effective prompt lines, and A–D option texts. The effective fields use the staged correction where one was supplied."
+  },
+  "coverage": {
+    "status": "visual-comparison-complete-presentation-fixes-pending",
+    "stemsCompared": 120,
+    "optionsCompared": 480,
+    "questionPagesCompared": 21,
+    "openWordingOrOptionOrderDifferences": [],
+    "requiredIllustrationsFound": 0,
+    "matchingTableQuestionNumbers": [
+      3,
+      52,
+      90,
+      109
+    ],
+    "pairedColumnQuestionNumbers": [
+      16,
+      57,
+      97,
+      119
+    ]
+  },
+  "pages": [
+    {
+      "pdfPage": 3,
+      "firstQuestion": 1,
+      "lastQuestion": 4,
+      "optionsCompared": 16,
+      "renderSha256": "bf692c92c3dad9c594478b9b9601232902e15f6a0f33d35f80ad9ab9ad95bbe5"
+    },
+    {
+      "pdfPage": 5,
+      "firstQuestion": 5,
+      "lastQuestion": 10,
+      "optionsCompared": 24,
+      "renderSha256": "40d78dda45d57e0e103f749d341ae0f13acf88c0f4d8bf191b67dc4a8c8e8be7"
+    },
+    {
+      "pdfPage": 7,
+      "firstQuestion": 11,
+      "lastQuestion": 17,
+      "optionsCompared": 28,
+      "renderSha256": "a9eaf34872a69db18cd9c2200e0d47e837fb4e3ba8b962878ebe3ab4731b8abe"
+    },
+    {
+      "pdfPage": 9,
+      "firstQuestion": 18,
+      "lastQuestion": 25,
+      "optionsCompared": 32,
+      "renderSha256": "3ed7dad91e3b0d9c798d4ebca851cbfd09b1cb43ccd08b22020c50ba3fd57cd6"
+    },
+    {
+      "pdfPage": 11,
+      "firstQuestion": 26,
+      "lastQuestion": 34,
+      "optionsCompared": 36,
+      "renderSha256": "a6de1fd378caa8e51e8ff4e7073bc19fc69dcb98cc82cb45865215edb9de69a8"
+    },
+    {
+      "pdfPage": 13,
+      "firstQuestion": 35,
+      "lastQuestion": 42,
+      "optionsCompared": 32,
+      "renderSha256": "f8b369d8f8b769701b7e3b13e538b6390248827eb178affa5f803cd779afbe65"
+    },
+    {
+      "pdfPage": 15,
+      "firstQuestion": 43,
+      "lastQuestion": 50,
+      "optionsCompared": 32,
+      "renderSha256": "c196e5b4eb6ab8aef31612556cc1eafdb01a9502b42367801977f53d2fea70e3"
+    },
+    {
+      "pdfPage": 17,
+      "firstQuestion": 51,
+      "lastQuestion": 55,
+      "optionsCompared": 20,
+      "renderSha256": "5a4ebc4b2be0c5cedea10019f003bd7e595ccd3ae8f1d37bb9f53c998d776b74"
+    },
+    {
+      "pdfPage": 19,
+      "firstQuestion": 56,
+      "lastQuestion": 60,
+      "optionsCompared": 20,
+      "renderSha256": "bee63f5a7a8b07d21f074084631b071cbc4ebebc2418bcabc06a1637c127bb31"
+    },
+    {
+      "pdfPage": 21,
+      "firstQuestion": 61,
+      "lastQuestion": 66,
+      "optionsCompared": 24,
+      "renderSha256": "06725d145ec6949b4c2be3e7e1816db1b8e50f59173ee1c68dd884197e6587ef"
+    },
+    {
+      "pdfPage": 23,
+      "firstQuestion": 67,
+      "lastQuestion": 73,
+      "optionsCompared": 28,
+      "renderSha256": "0e136282442b1cb127609c84555ec76ef25c7344d699f1df0411e01891851865"
+    },
+    {
+      "pdfPage": 25,
+      "firstQuestion": 74,
+      "lastQuestion": 78,
+      "optionsCompared": 20,
+      "renderSha256": "4f2d9c75abffe4273b5227a3cdaf8a92348de5cbc96315c98a0f617e6ac1dd9d"
+    },
+    {
+      "pdfPage": 27,
+      "firstQuestion": 79,
+      "lastQuestion": 84,
+      "optionsCompared": 24,
+      "renderSha256": "87baabbaebda2e87accce880ea8a959a27c53d00ed1b64602a85255bf0ae274b"
+    },
+    {
+      "pdfPage": 29,
+      "firstQuestion": 85,
+      "lastQuestion": 89,
+      "optionsCompared": 20,
+      "renderSha256": "e2d11f2e0c7f72056a6f84bb0be496d2fd6ae9b1ec10e3bb3549e81722dcad91"
+    },
+    {
+      "pdfPage": 31,
+      "firstQuestion": 90,
+      "lastQuestion": 93,
+      "optionsCompared": 16,
+      "renderSha256": "2f0528d330af5ebc7c22ad3b3dc949954ffe12dd263bf3a7c4d8c53637c31ab0"
+    },
+    {
+      "pdfPage": 33,
+      "firstQuestion": 94,
+      "lastQuestion": 97,
+      "optionsCompared": 16,
+      "renderSha256": "3fa68e82378bf246d073d7162125ebd4d45aa284fbf8d0068ea87f0a4c4164c4"
+    },
+    {
+      "pdfPage": 35,
+      "firstQuestion": 98,
+      "lastQuestion": 102,
+      "optionsCompared": 20,
+      "renderSha256": "2ba08c0c76248baf7ae189a92b65c9d5fcd416e90c053ca5f0da44c879966ce8"
+    },
+    {
+      "pdfPage": 37,
+      "firstQuestion": 103,
+      "lastQuestion": 107,
+      "optionsCompared": 20,
+      "renderSha256": "5dc0146ec5ebcfc1751fbcb2ddf32a98ac404813dda0ec75be4ec642537440c9"
+    },
+    {
+      "pdfPage": 39,
+      "firstQuestion": 108,
+      "lastQuestion": 112,
+      "optionsCompared": 20,
+      "renderSha256": "a31fd382371408593e0f3fe92289a57293881eae6a14a45648d360974fb6e19f"
+    },
+    {
+      "pdfPage": 41,
+      "firstQuestion": 113,
+      "lastQuestion": 116,
+      "optionsCompared": 16,
+      "renderSha256": "1c9287ad808b3e2ac99807c36b588283ae8815fd9315613a966a62120e184a83"
+    },
+    {
+      "pdfPage": 43,
+      "firstQuestion": 117,
+      "lastQuestion": 120,
+      "optionsCompared": 16,
+      "renderSha256": "cc979cda6aaf4b498d5014c7bde3054733756702cf3f3b644446631c573999c7"
+    }
+  ],
+  "presentationFindings": [
+    {
+      "pdfPage": 3,
+      "questionNumber": 4,
+      "field": "promptLines[1]",
+      "observed": "The ordinal suffix th is superscript after 106.",
+      "staged": "Plain 106th",
+      "resolution": "Preserve the superscript ordinal."
+    },
+    {
+      "pdfPage": 43,
+      "questionNumber": 120,
+      "field": "promptLines[0]",
+      "observed": "SM&ID",
+      "staged": "SM & ID",
+      "resolution": "Use the printed acronym without internal spaces."
+    },
+    {
+      "questionNumbers": [
+        5,
+        12,
+        32,
+        33,
+        35,
+        36,
+        44,
+        58,
+        71,
+        77,
+        84,
+        87,
+        102,
+        104,
+        111
+      ],
+      "field": "promptLines",
+      "observed": "The word not is bold italic in the stem.",
+      "staged": "Negation is present as plain text in the reviewed draft.",
+      "resolution": "Carry over the printed emphasis when publishing."
+    }
+  ],
+  "originalDetailsPreserved": [
+    {
+      "pdfPage": 27,
+      "questionNumber": 83,
+      "detail": "Option B prints the five digits 10010 even though the question specifies a 4-bit computer."
+    },
+    {
+      "pdfPage": 31,
+      "questionNumber": 92,
+      "detail": "The second statement prints below the floor, as in the draft."
+    },
+    {
+      "pdfPage": 39,
+      "questionNumber": 112,
+      "detail": "The first statement prints indigeneouly."
+    },
+    {
+      "pdfPage": 41,
+      "questionNumber": 113,
+      "detail": "The printed ordinal is 271 with a superscript st. The reviewed draft already preserves it with mathematical notation."
+    },
+    {
+      "pdfPage": 41,
+      "questionNumber": 114,
+      "detail": "The first statement prints Aalal dam."
+    }
+  ],
+  "renderVerification": {
+    "method": "SHA-256 of original-question-page PNGs read in the second visual pass. Fresh Poppler renders at 180 dpi from the original PDF matched all 21 viewed English question-page PNGs byte for byte.",
+    "independentlyReRenderedQuestionPages": 21,
+    "matchingPageHashes": 21
+  },
+  "publicationStatus": "staged"
+}

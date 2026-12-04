@@ -3720,6 +3720,31 @@
       ]
     },
     {
+      "id": "syllabus:history/modern-india-national-movement/chronology-of-indian-social-movements",
+      "parentId": "syllabus:history/modern-india-national-movement",
+      "kind": "chapter",
+      "label": "Chronology of Indian social movements",
+      "order": 13
+    },
+    {
+      "id": "syllabus:history/modern-india-national-movement/chronology-of-indian-social-movements/comparative-chronology",
+      "parentId": "syllabus:history/modern-india-national-movement/chronology-of-indian-social-movements",
+      "kind": "subpart",
+      "label": "Comparative chronology",
+      "order": 1,
+      "includes": [
+        "Sequencing landmarks across different families of Indian social movements",
+        "Chronological comparisons that require developments on both sides of independence"
+      ],
+      "excludes": [
+        "A founder, place or date about one movement",
+        "A sequence inside one narrower historical branch",
+        "An environmental science question that uses a movement only as context"
+      ],
+      "placementRule": "The answer must require comparing milestones from more than one movement family.",
+      "editorialExampleStatus": "reviewed-for-cds-2025-ii-gk-pilot"
+    },
+    {
       "id": "syllabus:history/art-culture",
       "parentId": "syllabus:history",
       "kind": "section",
@@ -10933,6 +10958,24 @@
       "editorialExampleStatus": "pending-real-question-pilot"
     },
     {
+      "id": "syllabus:polity-governance/governance/public-policy-and-administration/national-academic-and-public-service-institutions",
+      "parentId": "syllabus:polity-governance/governance/public-policy-and-administration",
+      "kind": "subpart",
+      "label": "National academic and public-service institutions",
+      "order": 7,
+      "includes": [
+        "Locating national multidisciplinary advanced-study bodies",
+        "Locating national scientific or research-administration bodies without a more specific sector leaf",
+        "Matching civil-service, diplomatic-service and public-administration training bodies to their cities or campuses"
+      ],
+      "excludes": [
+        "Locations of specialist cultural, religious, conservation and scientific institutions covered in their sector",
+        "Institutional mandates, founding history and service organisation when location is incidental"
+      ],
+      "placementRule": "The location of the institution must be part of the tested concept.",
+      "editorialExampleStatus": "reviewed-for-cds-2025-ii-gk-pilot"
+    },
+    {
       "id": "syllabus:economy",
       "parentId": null,
       "kind": "subject",
@@ -11308,6 +11351,24 @@
       "editorialExampleStatus": "pending-real-question-pilot"
     },
     {
+      "id": "syllabus:economy/economic-foundations/inflation/shrinkflation-and-effective-unit-prices",
+      "parentId": "syllabus:economy/economic-foundations/inflation",
+      "kind": "subpart",
+      "label": "Shrinkflation and effective unit prices",
+      "order": 6,
+      "includes": [
+        "Recognising shrinkflation when the quantity sold decreases and the sticker price stays constant",
+        "Comparing the unit prices of the same product before and after a quantity change"
+      ],
+      "excludes": [
+        "Ordinary discounts or price changes on a fixed amount",
+        "Comparing the prices of different products",
+        "Constructing a price index or explaining the causes and consequences of aggregate inflation"
+      ],
+      "placementRule": "Require a change in the quantity of a comparable product and a corresponding explicit or implicit change in unit price.",
+      "editorialExampleStatus": "reviewed-for-cds-2025-ii-gk-pilot"
+    },
+    {
       "id": "syllabus:economy/money-banking",
       "parentId": "syllabus:economy",
       "kind": "section",
@@ -11639,6 +11700,24 @@
       "representativeQuestions": [
         "CSE 2016 GS-I Series A Q43: purposes of MCLR"
       ]
+    },
+    {
+      "id": "syllabus:economy/money-banking/banking-system/financial-cycles-and-aggregate-credit-indicators",
+      "parentId": "syllabus:economy/money-banking/banking-system",
+      "kind": "subpart",
+      "label": "Financial cycles and aggregate credit indicators",
+      "order": 10,
+      "includes": [
+        "Interpreting economy-wide credit growth or aggregate credit relative to output",
+        "Using credit-to-GDP ratios and gaps to identify financial cycles or systemic risk"
+      ],
+      "excludes": [
+        "Real-economy business cycles without financial-cycle measurement",
+        "Financial ratios or creditworthiness of individual firms and borrowers",
+        "Credit access, banking operations or lending instruments when aggregate measures are incidental"
+      ],
+      "placementRule": "Apply when the question requires an aggregate credit measure or directly assesses financial-cycle position.",
+      "editorialExampleStatus": "reviewed-for-cds-2025-ii-gk-pilot"
     },
     {
       "id": "syllabus:economy/money-banking/financial-markets",
@@ -13137,6 +13216,24 @@
       ],
       "placementRule": "Require complete-stem and option review plus a written concept-specific rationale; additional placements require independent material relevance.",
       "editorialExampleStatus": "pending-real-question-pilot"
+    },
+    {
+      "id": "syllabus:economy/development/development-policy/official-statistics-and-national-surveys",
+      "parentId": "syllabus:economy/development/development-policy",
+      "kind": "subpart",
+      "label": "Official statistics and national surveys",
+      "order": 7,
+      "includes": [
+        "Identifying the authorities responsible for recurring national statistical collections",
+        "Identifying what an official survey or census measures and how it classifies its observations"
+      ],
+      "excludes": [
+        "Dated findings and numerical results from a named survey or census",
+        "Computing economic indicators when the collection design is incidental",
+        "Institutions responsible for formulating or implementing development plans"
+      ],
+      "placementRule": "Use when the question requires the ownership, coverage or design of the official statistical collection.",
+      "editorialExampleStatus": "reviewed-for-cds-2025-ii-gk-pilot"
     },
     {
       "id": "syllabus:economy/development/labour-and-distribution",
@@ -21026,6 +21123,31 @@
       "kind": "section",
       "label": "Defence & Security",
       "order": 6
+    },
+    {
+      "id": "syllabus:current-affairs/defence-security/military-literature",
+      "parentId": "syllabus:current-affairs/defence-security",
+      "kind": "chapter",
+      "label": "Military Literature",
+      "order": 6
+    },
+    {
+      "id": "syllabus:current-affairs/defence-security/military-literature/military-books-and-authors",
+      "parentId": "syllabus:current-affairs/defence-security/military-literature",
+      "kind": "subpart",
+      "label": "Military books and authors",
+      "order": 1,
+      "includes": [
+        "Identifying military strategy, doctrine or campaign histories and their authors",
+        "Distinguishing military works through title, author, subject or historical context"
+      ],
+      "excludes": [
+        "Organisational anniversary books when the question identifies the institution",
+        "Military operations, equipment or honours when the text is incidental",
+        "General literature and questions about a dated publication announcement"
+      ],
+      "placementRule": "Use in CDS General Knowledge when identification of a military text or its authorship is the tested concept.",
+      "editorialExampleStatus": "reviewed-for-cds-2025-ii-gk-pilot"
     },
     {
       "id": "syllabus:current-affairs/defence-security/exercises-and-operations",

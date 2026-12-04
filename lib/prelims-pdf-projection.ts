@@ -72,6 +72,19 @@ const examTopics = [
   {label:'International Headlines'},
 ];
 
+const editorialModernIndiaTopic = {
+  id: 'history/modern-india/chronology-of-indian-social-movements',
+  label: 'Chronology of Indian social movements',
+};
+const editorialProjectedLeafIds: Readonly<Record<string, string>> = {
+  'subtopic:economy:development:development-policy:official-statistics-and-national-surveys':
+    'pdf-gs:development/topics/02/reviewed/official-statistics-and-national-surveys',
+  'subtopic:economy:money-banking:banking-system:financial-cycles-and-aggregate-credit-indicators':
+    'pdf-gs:development/topics/06/reviewed/financial-cycles-and-aggregate-credit-indicators',
+  'subtopic:current-affairs:defence-security:military-literature:military-books-and-authors':
+    'pdf-gs:exam-specific/defence-awareness/reviewed/military-books-and-authors',
+};
+
 function markCounts(subjects:PracticeSubject[], nodes:PracticeInventoryNode[]) {
   const byId = new Map([...subjects,...nodes].map(node=>[node.id,node]));
   const counts = new Map<string,Map<string,PyqExam>>();
@@ -135,6 +148,14 @@ export function projectPdfGs(
       }
     }
   }
+  const modernIndia = projected.get('pdf-gs:history/modern-india')!;
+  const chronology = {
+    id: 'pdf-gs:' + editorialModernIndiaTopic.id, label: editorialModernIndiaTopic.label,
+    subjectId: modernIndia.subjectId, parentId: modernIndia.id, order: 17, kind: 'topic' as const,
+    examCounts: zero(), questionCount: 0,
+  };
+  projected.set(chronology.id, chronology);
+  topicNodes.set(editorialModernIndiaTopic.id, chronology);
 
   for (const row of pdfDecisions.values()) {
     if (questions.get(row.questionId)?.sourceTextHash!==row.expectedSourceTextHash) throw new Error('Source changed for reviewed PDF syllabus placement: '+row.questionId);
@@ -171,7 +192,7 @@ export function projectPdfGs(
       const extra = examTopics.find(item=>item.prefix && source.id.startsWith(item.prefix));
       if (!extra) continue;
       members[target] = source.questionIdsByExam[target].filter(id=>!pdfDecisions.has(id) && sourceIds.get(target)?.has(id));
-      if (!members[target].length) continue;
+      if (!members[target].length && !editorialProjectedLeafIds[source.id]) continue;
       topic = seedExamTopic(extra);
     } else {
       continue;
@@ -180,13 +201,13 @@ export function projectPdfGs(
     const oldChapter = baseNodes.get(source.parentId ?? '');
     const chapterLabel = concept?.chapter ?? oldChapter?.label;
     let parentId = topic.id;
-    if (chapterLabel && slug(chapterLabel)!==slug(topic.label)) {
+    if (chapterLabel && slug(chapterLabel)!==slug(topic.label) && !editorialProjectedLeafIds[source.id]) {
       parentId = topic.id+'/'+slug(chapterLabel);
       if (!projected.has(parentId)) {
         projected.set(parentId,{id:parentId,label:chapterLabel,kind:'topic',subjectId:topic.subjectId,parentId:topic.id,order:oldChapter?.order??100,questionCount:0,examCounts:zero()});
       }
     }
-    const id = topic.id+'/'+source.id;
+    const id = editorialProjectedLeafIds[source.id] ?? topic.id+'/'+source.id;
     projected.set(id,{id,label:source.label,kind:'subtopic',subjectId:topic.subjectId,parentId,order:source.order,questionIdsByExam:members,questionCount:0,examCounts:zero()});
   }
 

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "reviewerId": "thematic-release-adjudicator",
+  "rows": [
+    {
+      "number": 107,
+      "questionId": "capf-2020-i-46",
+      "decision": "fits-proposed-leaf",
+      "rationale": "The 2011 Census question asks which worker class the enumeration instrument used. Collection design belongs in official statistics even when the instrument is a census. The question requires no numeric or dated population finding.",
+      "competingRationale": "A labour or population outcome leaf would fit reported employment counts or shares. Neither quantity is tested here."
+    },
+    {
+      "number": 110,
+      "questionId": "nda-2023-ii-97",
+      "decision": "outside-proposed-leaf",
+      "rationale": "The book title identifies the Central Reserve Police Force as the subject of an institutional anniversary history. The knowledge tested is which organisation was documented.",
+      "competingRationale": "A military bibliography question requires the authorship or identification of a strategy, doctrine or campaign text. The anniversary title supplies the clue to an institution and does not test those works."
+    }
+  ],
+  "historicalMigrationsForSeparatePublication": [
+    {
+      "questionId": "capf-2020-i-46",
+      "proposalNumber": 107
+    },
+    {
+      "questionId": "cse-2022-gs-i-71",
+      "proposalNumber": 107
+    }
+  ]
+}
