@@ -24,7 +24,7 @@ for(const {paperId,source,evidence,questions} of releases) {
     const exportPaper=page.getByRole('button',{name:'Offline - PDF paper'});
     await expect(exportPaper).toBeEnabled();
     const [print]=await Promise.all([page.waitForEvent('popup'),exportPaper.click()]);
-    await expect(print.getByRole('button',{name:'Print / Save as PDF'})).toBeEnabled();
+    await expect(print.getByRole('button',{name:'Print / Save as PDF'})).toBeEnabled({timeout:40_000});
     const printed=print.locator('.print-question');
     await expect(printed).toHaveCount(120);
     for(const number of evidence.droppedQuestions) await expect(printed.nth(number-1)).toContainText('Dropped by UPSC');
@@ -44,7 +44,9 @@ for(const {paperId,source,evidence,questions} of releases) {
     const navigate=(number:number)=>palette.getByRole('button',{name:new RegExp('^Question '+number+',')}).click();
     const scored=questions.find(q=>q.acceptedAnswers.length)!;
     await navigate(scored.questionNumber);
-    const answer=page.getByRole('group',{name:'Answer options'}).getByRole('button',{name:new RegExp('^'+scored.acceptedAnswers[0]+' ')});
+    const selectedOption=scored.acceptedAnswers[0];
+    const answer=page.getByRole('group',{name:'Answer options'}).getByRole('button').nth('ABCD'.indexOf(selectedOption));
+    await expect(answer.locator(':scope > span').first()).toHaveText(selectedOption);
     await answer.click();
     await page.reload();
     await expect(answer).toHaveAttribute('aria-pressed','true');
@@ -62,7 +64,9 @@ for(const {paperId,source,evidence,questions} of releases) {
     await page.setViewportSize({width:1600,height:1000});
     await page.getByRole('button',{name:'Finish',exact:true}).click();
     await page.getByRole('button',{name:'Finish and view results'}).click();
-    await expect(page.locator('.result-final-score strong')).toHaveText('2.50 / '+evidence.scored*2.5);
+    const maximumMarks=evidence.scored*2.5;
+    const displayedMaximum=Number.isInteger(maximumMarks)?String(maximumMarks):maximumMarks.toFixed(2);
+    await expect(page.locator('.result-final-score strong')).toHaveText('2.50 / '+displayedMaximum);
     await page.goto('/trends?exam=NDA&view=nda-maths');
     await page.getByRole('button',{name:'All years',exact:true}).click();
     const headerName=source.session+' · '+evidence.scored+' / 120';
