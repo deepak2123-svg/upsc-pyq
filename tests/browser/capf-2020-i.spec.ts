@@ -52,3 +52,47 @@ test('CAPF 2020 preserves all scored questions and the original number-wheel fig
   await expect(page.getByRole('link', { name: '2020', exact: true })).toHaveAttribute('href', '/papers/capf-2020-i');
   await expect(page.locator('.trends-table thead tr').nth(1).getByRole('columnheader').nth(6)).toHaveText('125 / 125');
 });
+
+test.describe('CAPF sets question in phone-sized NDA Mathematics practice', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+  test('opens a CAPF question from search through the NDA Sets chapter', async ({ page }) => {
+    const params = new URLSearchParams({ q: 'children like to play cricket', exam: 'CAPF' });
+    await page.goto('/?' + params);
+    const card = page.locator('.pyq-search-card').filter({ hasText: 'CAPF 2020 · I · Q124' });
+    await expect(card).toBeVisible();
+    const locations = card.getByText('More syllabus locations', { exact: true });
+    if (await locations.count()) await locations.click();
+    for (const view of ['nda-maths', 'cds-maths', 'cse-csat']) {
+      await expect(card.locator(`a[href*="view=${view}"]`)).toBeVisible();
+    }
+    await card.locator('a[href*="view=nda-maths"]').click();
+    await expect(page.locator('.scope-cards-heading h3')).toHaveText('Sets and Venn diagrams');
+
+    const sources = page.getByRole('group', { name: 'Included exam sources', exact: true });
+    for (const exam of ['CAPF', 'CSE', 'CDS', 'NDA']) {
+      const source = sources.getByRole('button', { name: new RegExp(`^${exam},`) });
+      if (exam === 'CAPF') await expect(source).toBeEnabled();
+      if (await source.isEnabled() && (await source.getAttribute('aria-pressed') === 'true') !== (exam === 'CAPF')) {
+        await source.click();
+      }
+    }
+    await page.getByRole('button', { name: 'Add entire folder', exact: true }).click();
+    await page.locator('.scope-mobile-bar').getByRole('button', { name: 'Finalise test →', exact: true }).click();
+    const dialog = page.getByRole('dialog', { name: 'Finalise test' });
+    await dialog.getByRole('button', { name: 'All', exact: true }).click();
+    const opened = page.waitForResponse(response => response.url().endsWith('/api/practice-snapshots') && response.request().method() === 'POST');
+    await dialog.getByRole('button', { name: 'Start test →', exact: true }).click();
+    const response = await opened;
+    expect(response.status()).toBe(201);
+    const { id, questions } = await response.json();
+    expect(questions.every((question: { exam: string }) => question.exam === 'CAPF')).toBe(true);
+    const index = questions.findIndex((question: { id: string }) => question.id === 'capf-2020-i-124');
+    expect(index).toBeGreaterThanOrEqual(0);
+    expect(questions[index]).toMatchObject({ exam: 'CAPF', year: 2020, questionNumber: 124, subtopic: 'Sets and Venn diagrams' });
+    expect(questions[index]).not.toHaveProperty('answer');
+    await expect(page).toHaveURL(/\/practice\//);
+    if (index > 0) await page.goto(`/practice/${id}?q=${index}`);
+    await expect(page.locator('.practice-question')).toContainText('64 children like to play cricket');
+  });
+});
