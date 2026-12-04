@@ -19,7 +19,7 @@ type SearchSyllabus = {
   view: string;
 };
 
-export type PyqSearchResult = Pick<PyqQuestion,'id'|'exam'|'year'|'paper'|'questionNumber'|'subject'|'topic'|'promptLines'|'options'|'sharedContext'|'underlined'>
+export type PyqSearchResult = Pick<PyqQuestion,'id'|'exam'|'year'|'paper'|'questionNumber'|'subject'|'topic'|'promptLines'|'options'|'sharedContext'|'underlined'|'boldItalic'|'codeColumns'>
   & Pick<PracticeQuestion,'figure'|'optionFigures'> & {
     detailsPath?: string;
     contentRevision: number;
@@ -104,6 +104,8 @@ export function searchPyqs(rawQuery: string, filters: { exam?: string; page?: st
       options: question.options,
       sharedContext: question.sharedContext,
       underlined: question.underlined,
+      boldItalic: question.boldItalic,
+      codeColumns: question.codeColumns,
       ...practiceQuestionMedia(question),
       detailsPath: (isReviewedCsePaperQuestion(question.id) || isReviewedCapfPaperQuestion(question.id) || isReviewedNdaMathematicsQuestion(question.id)) ? '/pyqs/' + question.exam + '/' + question.year + '/' + question.id : undefined,
       contentRevision: questionContentRevision(question.id),

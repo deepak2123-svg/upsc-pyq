@@ -166,7 +166,8 @@ function slug(value: string) {
 }
 
 function questionPath(question: PyqQuestion,canonicalLabels:boolean) {
-  if (question.originalPaperOnly) return null;
+  // A source with no default topic derives its syllabus paths from reviewed placements.
+  if (question.originalPaperOnly || (question.sourcePaperName && !question.topic)) return null;
   if (
     question.subject === "General Studies" &&
     question.topic === "General" &&

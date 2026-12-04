@@ -91,6 +91,8 @@ export function SearchQuestionCard({ question }: { question: PyqSearchResult }) 
       className="pyq-search-prompt"
       figure={question.figure}
       underlined={question.underlined}
+      boldItalic={question.boldItalic}
+      codeColumns={question.codeColumns}
       interactive
     />
     <div className="pyq-search-options" data-wide={wideOptions || undefined} role="radiogroup" aria-label={`Answer question ${question.questionNumber}`}>

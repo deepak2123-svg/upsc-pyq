@@ -1,24 +1,25 @@
 import {combinedQuestions} from './combined-question-bank';
 import {getPreparationInventory,preparationPathResolver} from './preparation-catalog';
-import {beforeThematicPlacementReleases} from './thematic-placement-releases';
+import {reviewedThematicLeaves} from './thematic-placement-releases';
 import {PREPARATION_EXAMS,type PreparationExam} from './preparation-exams';
 import {questionEligible} from './question-review';
-import {getQuestionPath,type PyqQuestion} from './pyq-catalog';
+import {getQuestionPath,historicalPyqQuestions,type PyqQuestion} from './pyq-catalog';
 import { csePaperName } from './cse-paper';
 import type {PyqExam} from './pyq-exams';
 
 export type TrendQuestion={exam:PyqExam;paper:string;branch:string;component:string;subcomponent:string;term:string;year:number;subject:string;topic:string;subtopic:string;taxonomyId?:string|null;studyPath?:string;count:number};
 type ThematicPlacement={paper:string;branch:string;component:string;subcomponent:string;studyPath?:string;path?:ReturnType<ReturnType<typeof preparationPathResolver>>};
+const questionsById = new Map(historicalPyqQuestions.map(question=>[question.id,question]));
 
 function thematicPlacements(){
  const placements=new Map<string,ThematicPlacement>();
  for(const exam of PREPARATION_EXAMS){
-  const inventory=beforeThematicPlacementReleases(getPreparationInventory(exam)),nodes=new Map(inventory.nodes.map(node=>[node.id,node]));
+  const inventory=getPreparationInventory(exam),nodes=new Map(inventory.nodes.map(node=>[node.id,node]));
   const resolve=preparationPathResolver(inventory);
   const csePaths=exam==='CSE' ? new Map(combinedQuestions.filter(question=>question.exam==='CSE')
    .map(question=>[question.id,resolve(question as PyqQuestion)])) : undefined;
   const subjects=new Map(inventory.subjects.map(subject=>[subject.id,subject.label]));
-  for(const leaf of inventory.nodes.filter(node=>node.kind==='subtopic')){
+  for(const leaf of inventory.nodes.filter(node=>node.kind==='subtopic'&&!node.legacyOnly)){
    const view=inventory.preparationViews.find(item=>item.subjectIds.includes(leaf.subjectId));
    if(!view)continue;
    const path=[leaf];
@@ -28,13 +29,17 @@ function thematicPlacements(){
    const component=singleSubject?(path[0]?.label||leaf.label):(subjects.get(leaf.subjectId)||leaf.label);
    const subcomponent=singleSubject?(path[1]?.label||path[0]?.label||leaf.label):(path[0]?.label||leaf.label);
    const studyNode=singleSubject ? path[1] ?? path[0] : path[0];
-   const linksToPreparation = exam === 'CSE' || (exam === 'NDA' && view.id === 'nda-maths');
+   const linksToPreparation = exam === 'CSE' || exam === 'CDS' || (exam === 'NDA' && view.id === 'nda-maths');
    const studyPath = linksToPreparation && studyNode ? '/prepare/'+exam+'?view='+view.id+'&scope='+encodeURIComponent(studyNode.id) : undefined;
    const placement={paper:view.paper,branch:exam==='NDA'&&view.paper==='GAT'?view.label:'All',component,subcomponent,studyPath};
    for(const questionId of leaf.questionIdsByExam?.[exam]||[]){
     const key=`${exam}:${questionId}`;
+    const reviewed = reviewedThematicLeaves(inventory, questionId).find(row=>row.viewId===view.id&&row.role==='primary');
+    const question = questionsById.get(questionId);
     const path=csePaths?.get(questionId);
-    if(leaf.id===path?.subtopicId) placements.set(key,{...placement,path});
+    if (reviewed?.leafId===leaf.id && question && (!question.sourcePaperName || question.sourcePaperName===view.paper)) {
+      placements.set(key,{...placement,path:resolve(question,{viewId:view.id,scopeIds:[leaf.id]})});
+    } else if (!reviewed && leaf.id===path?.subtopicId) placements.set(key,{...placement,path});
     else if(!placements.has(key)) placements.set(key,placement);
    }
   }
@@ -72,7 +77,7 @@ export function getTrendQuestions():TrendQuestion[]{
   const placement=PREPARATION_EXAMS.includes(question.exam as PreparationExam)?placements.get(`${question.exam}:${question.id}`):undefined;
   const capfPath = question.exam === 'CAPF' ? getQuestionPath(question as PyqQuestion) : undefined;
   const studyPath = capfPath ? '/exams/CAPF?scope=' + encodeURIComponent(capfPath.topicId) : placement?.studyPath;
-  const row:TrendQuestion={exam:question.exam as PyqExam,paper:placement?.paper||paperOf(question),branch:placement?.branch||branchOf(question),component:placement?.component||question.subject,subcomponent:placement?.subcomponent||question.taxonomyChapter||question.topic||question.subject,term:termOf(question),year:question.year,
+  const row:TrendQuestion={exam:question.exam as PyqExam,paper:question.sourcePaperName||placement?.paper||paperOf(question),branch:placement?.branch||branchOf(question),component:placement?.component||question.subject,subcomponent:placement?.subcomponent||question.taxonomyChapter||question.topic||question.subject,term:termOf(question),year:question.year,
    subject:placement?.path?.subject||question.subject,topic:placement?.path?.topic||question.taxonomyChapter||question.topic||question.subject,
    subtopic:placement?.path?.subtopic||question.taxonomySubtopic||question.subtopic||question.topic||question.subject,
    taxonomyId:placement?.path?.subtopicId||question.taxonomyId,studyPath,count:1};

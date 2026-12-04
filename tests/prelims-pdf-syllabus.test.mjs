@@ -43,15 +43,23 @@ test('Geography and History lead the seven PDF headings and all 183 checklist to
   const topics = headings.flatMap(heading=>heading.groups.flatMap(group=>group.topics));
   assert.equal(topics.length,183);
   const ids = new Set(topics.map(topic=>topic.id));
+  const reviewedAdditions = new Map([
+    ['history/modern-india/chronology-of-indian-social-movements', 'pdf-gs:history/modern-india'],
+  ]);
   const oldIds = new Set(legacy.nodes.map(node=>node.id));
   for (const [source,target] of Object.entries(crosswalk)) {
     assert.ok(oldIds.has(source),source);
-    assert.ok(ids.has(target),target);
+    assert.ok(ids.has(target) || reviewedAdditions.has(target),target);
   }
   for (const [exam,data] of inventory) {
     const actual = data.subjects.filter(subject=>subj(exam).includes(subject.id));
     assert.deepEqual(actual.slice(0,7).map(subject=>subject.label),headings.map(heading=>heading.label));
     assert.deepEqual(data.nodes.filter(node=>ids.has(node.id.replace(/^pdf-gs:/,''))).map(node=>node.id),topics.map(topic=>'pdf-gs:'+topic.id));
+    for (const [id, parentId] of reviewedAdditions) {
+      const topic = data.nodes.find(node=>node.id==='pdf-gs:'+id);
+      assert.equal(topic?.kind, 'topic', id);
+      assert.equal(topic.parentId, parentId);
+    }
     assert.equal(actual.some(subject=>subject.label===exam+'-specific topics'),exam!=='CSE');
     const ancestors = new Set([...data.subjects,...data.nodes].map(node=>node.id));
     assert.equal(ancestors.size,data.subjects.length+data.nodes.length);

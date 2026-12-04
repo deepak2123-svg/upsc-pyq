@@ -2,15 +2,17 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import test from 'node:test';
 import release from '../content/staging/cds-2025-ii-gk-official-paper.json' with { type: 'json' };
+import ledger from '../content/thematic-placement-releases.json' with { type: 'json' };
 import { normalizeMathDelimiters } from '../lib/math-text-normalizer.ts';
 
 const paperKey = 'CDS:II:General Knowledge:2025';
 const previewEnv = 'UPSC_CDS_GK_PILOT_PREVIEW';
+const thematicRelease = ledger.releases.find(row => row.revision === 'cds-2025-ii-gk-thematic-v1');
 
-test('the original-paper pilot cannot be selected by default or on Vercel production', () => {
+test('the full original paper is public once its thematic release is present', () => {
   const probe = [
     "import { isPaperPracticeKey } from './lib/paper-practice-catalog.ts';",
-    "assert.equal(isPaperPracticeKey('CDS:II:General Knowledge:2025'), false);",
+    `assert.equal(isPaperPracticeKey('${paperKey}'), ${Boolean(thematicRelease)});`,
   ].join('\n');
   for (const env of [{ VERCEL_ENV: '', [previewEnv]: '' }, { VERCEL_ENV: 'production', [previewEnv]: '1' }]) {
     const result = spawnSync(process.execPath, ['--import', 'tsx', '--input-type=module', '--eval',
@@ -27,16 +29,14 @@ test('the shared formatter recognizes imported inline TeX and preserves currency
   assert.equal(normalizeMathDelimiters('\\(x_1\\)'), '\\(x_1\\)');
 });
 
-test('the opt-in original-paper route serves 120 source-locked questions and grades all 480 options', async () => {
+test('the original-paper route serves 120 source-locked questions and grades all 480 options', async () => {
   process.env[previewEnv] = '1';
   process.env.VERCEL_ENV = 'preview';
-  const [{ POST: snapshots }, { POST: grade }, { getPaperPracticeRows }, { pyqQuestions },
-    { getPreparationInventory, preparationQuestionIds }] = await Promise.all([
+  const [{ POST: snapshots }, { POST: grade }, { getPaperPracticeRows }, { pyqQuestions }] = await Promise.all([
     import('../app/api/practice-snapshots/route.ts'),
     import('../app/api/practice/grade/route.ts'),
     import('../lib/paper-practice-catalog.ts'),
     import('../lib/pyq-catalog.ts'),
-    import('../lib/preparation-catalog.ts'),
   ]);
   function post(handler, body) {
     return handler(new Request('http://localhost/', { method: 'POST', body: JSON.stringify(body) }));
@@ -76,9 +76,6 @@ test('the opt-in original-paper route serves 120 source-locked questions and gra
   const questionIds = snapshot.questions.map(question => question.id);
   const pilotIds = new Set(questionIds);
   assert.ok(pyqQuestions.every(question => !pilotIds.has(question.id)));
-  for (const exam of ['CSE', 'CDS', 'NDA']) {
-    for (const id of preparationQuestionIds(getPreparationInventory(exam))) assert.ok(!pilotIds.has(id), id);
-  }
   for (const letter of ['A', 'B', 'C', 'D']) {
     const grading = await post(grade, {
       questionIds, answers: Object.fromEntries(questionIds.map(id => [id, letter])),
@@ -93,5 +90,59 @@ test('the opt-in original-paper route serves 120 source-locked questions and gra
       assert.equal(feedback.correctAnswer, question.answer, question.id);
       assert.equal(feedback.reviewRevision, 1);
     }
+  }
+});
+
+test('the two preparation layouts contain precisely the published CDS II 2025 memberships', async () => {
+  const [{ getPreparationInventory }, { searchPyqs }, { getTrendQuestions }, { POST: snapshots }] = await Promise.all([
+    import('../lib/preparation-catalog.ts'), import('../lib/pyq-search.ts'), import('../lib/trends-catalog.ts'),
+    import('../app/api/practice-snapshots/route.ts'),
+  ]);
+  const pilotIds = new Set(release.questions.map(question => question.id));
+  const key = (view, leaf, id) => JSON.stringify([view, leaf, id]);
+  const prior = process.env.UPSC_PDF_GS_PREVIEW;
+  try {
+    for (const preview of ['0', '1']) {
+      process.env.UPSC_PDF_GS_PREVIEW = preview;
+      for (const exam of ['CSE', 'CDS', 'NDA']) {
+        const inventory = getPreparationInventory(exam);
+        const expected = (thematicRelease?.placements ?? []).filter(row => row.target === exam).flatMap(row => {
+          const placement = preview === '1' ? row : row.legacy;
+          return [placement.primaryLeafId, ...placement.additionalLeafIds].filter(Boolean).map(leaf => key(row.viewId, leaf, row.questionId));
+        });
+        const actual = inventory.preparationViews.flatMap(view => inventory.nodes
+          .filter(node => !node.legacyOnly && node.questionIdsByExam && view.subjectIds.includes(node.subjectId))
+          .flatMap(node => {
+            for (const exam of ['CSE', 'CAPF', 'NDA']) assert.ok(node.questionIdsByExam[exam].every(id => !pilotIds.has(id)));
+            return node.questionIdsByExam.CDS.filter(id => pilotIds.has(id)).map(id => key(view.id, node.id, id));
+          }));
+        assert.deepEqual(actual.sort(), expected.sort(), `${exam}, PDF mode ${preview}`);
+      }
+      if (!thematicRelease) continue;
+
+      const question = release.questions.find(question => question.questionNumber === 63);
+      const search = searchPyqs('Neel Darpan', { exam: 'CDS' }).results.find(result => result.id === question.id);
+      const native = thematicRelease.placements.find(row => row.target === 'CDS' && row.viewId === 'cds-gk' && row.questionId === question.id);
+      const scopeId = preview === '1' ? native.primaryLeafId : native.legacy.primaryLeafId;
+      assert.equal(search.syllabus.scopeId, scopeId);
+      assert.equal(search.syllabus.view, 'cds-gk');
+      const data = getPreparationInventory('CDS');
+      const response = await snapshots(new Request('http://localhost/', { method: 'POST', body: JSON.stringify({
+        version: 6, preparationExam: 'CDS', viewId: 'cds-gk', taxonomyVersion: data.taxonomyVersion,
+        sources: ['CDS'], years: [2025], topicQuotas: [{ scopeId, count: 1 }], order: 'newest',
+      }) }));
+      assert.equal(response.status, 201);
+      const selected = (await response.json()).questions;
+      assert.deepEqual(selected.map(row => row.id), [question.id]);
+      assert.equal(selected[0].subtopic, search.syllabus.subtopic);
+      assert.equal(selected[0].sourceTextHash, question.sourceTextHash);
+      assert.deepEqual(selected[0].options, question.options);
+      const trends = getTrendQuestions().filter(row => row.exam === 'CDS' && row.year === 2025 && row.term === 'II' && row.paper === 'General Knowledge');
+      assert.equal(trends.reduce((sum, row) => sum + row.count, 0), 120);
+      assert.ok(trends.some(row => row.taxonomyId === scopeId && row.subtopic === search.syllabus.subtopic));
+    }
+  } finally {
+    if (prior === undefined) delete process.env.UPSC_PDF_GS_PREVIEW;
+    else process.env.UPSC_PDF_GS_PREVIEW = prior;
   }
 });
