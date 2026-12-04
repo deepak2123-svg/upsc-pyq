@@ -1,32 +1,49 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
-import corrections from '../content/audits/reviewed-library-corrections-v1.json' with { type: 'json' };
-import capf2022 from '../content/capf-2022-i-official-paper.json' with { type: 'json' };
-import capf2022Policy from '../content/capf-2022-i-official-review-policy.json' with { type: 'json' };
-import csat2025 from '../content/cse-2025-csat-official-paper.json' with { type: 'json' };
-import csat2025Policy from '../content/cse-2025-csat-official-review-policy.json' with { type: 'json' };
+import libraryCorrections from '../content/audits/reviewed-library-corrections-v1.json' with { type: 'json' };
+import scienceCorrections from '../content/audits/reviewed-science-library-corrections-v1.json' with { type: 'json' };
+import thematicReleases from '../content/thematic-placement-releases.json' with { type: 'json' };
+import { acceptedAnswerOptions } from '../lib/answer-options.ts';
 import { getPreparationInventory } from '../lib/preparation-catalog.ts';
 import { PREPARATION_EXAMS } from '../lib/preparation-exams.ts';
+import { PDF_GS_VERSION } from '../lib/prelims-pdf-projection.ts';
 import { historicalPyqQuestions } from '../lib/pyq-catalog.ts';
 import { questionEligible, questionReview } from '../lib/question-review.ts';
-import { beforeThematicPlacementReleases } from '../lib/thematic-placement-releases.ts';
+import { applyThematicPlacementReleases, beforeThematicPlacementReleases } from '../lib/thematic-placement-releases.ts';
 import { buildThematicPlacementRelease, writeThematicPlacementRelease } from './build-thematic-placement-release.mjs';
 
-const published = new Map([[capf2022.paperId, [capf2022, capf2022Policy]], [csat2025.paperId, [csat2025, csat2025Policy]]]);
+const batches = new Map([['library', libraryCorrections], ['science', scienceCorrections]]);
 const canonical = new Map(historicalPyqQuestions.map(question => [question.id, question]));
 const hash = content => createHash('sha256').update(content).digest('hex');
 const hashJson = content => hash(JSON.stringify(content));
+const readContent = path => JSON.parse(readFileSync(new URL('../content/' + path, import.meta.url), 'utf8'));
 
-function sourceRegister({ id, expectedQuestionCount, questionPaperSha256, keySha256 }) {
-  const [release, policy] = published.get(id) ?? [];
-  assert.equal(release?.source.originalPdfSha256, questionPaperSha256, `Question paper changed for ${id}.`);
+function publishedPaper(id) {
+  assert.match(id, /^[a-z0-9-]+$/);
+  const release = readContent(id + '-official-paper.json');
+  const policy = readContent(id + '-official-review-policy.json');
+  if (release.source) {
+    assert.equal(release.paperId, id, `Unexpected released paper for ${id}.`);
+    return { release, policy, source: release.source };
+  }
+  const register = readContent('audits/' + id + '-paper-register.json');
+  assert.equal(register.paperId, release.paperId, `Unexpected source register for ${id}.`);
+  assert.equal(register.key.sha256, release.evidence.sha256, `Released key differs from the source register for ${id}.`);
+  assert.equal(register.identity.expected, release.questions.length, `Unexpected numbered roster for ${id}.`);
+  const { exam, year, series: bookletSeries } = register.identity;
+  return { release, policy, source: { exam, year, bookletSeries, originalPdfSha256: register.original.sha256 } };
+}
+
+function sourceRegister({ id, expectedQuestionCount, questionPaperSha256, keySha256 }, { release, policy, source: identity }) {
+  assert.equal(identity.originalPdfSha256, questionPaperSha256, `Question paper changed for ${id}.`);
   assert.equal(release.evidence.sha256, keySha256, `Answer key changed for ${id}.`);
   const expectedQuestionNumbers = Array.from({ length: expectedQuestionCount }, (_, index) => index + 1);
   assert.deepEqual(release.questions.map(question => question.questionNumber), expectedQuestionNumbers, `Incomplete roster for ${id}.`);
   assert.deepEqual(Object.keys(policy).sort(), release.questions.map(question => question.id).sort(), `Incomplete review policy for ${id}.`);
-  const { exam, year, bookletSeries } = release.source;
+  const { exam, year, bookletSeries } = identity;
   const questionSlots = release.questions.map(question => {
     const { id: questionId, questionNumber: number, source } = question;
     const disposition = policy[questionId].status;
@@ -37,10 +54,16 @@ function sourceRegister({ id, expectedQuestionCount, questionPaperSha256, keySha
   return { paperId: id, exam, year, expectedQuestionNumbers, questionSlots };
 }
 
-function correctionEvidence(row) {
+function forLayout(value, layout) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return value;
+  assert.deepEqual(Object.keys(value).sort(), ['legacy', 'pdf'], 'A layout-specific decision must specify both layouts.');
+  return value[layout];
+}
+
+function correctionEvidence(row, published, layout) {
   const { questionId, paperId, number, pages, expectedSourceTextHash, expectedOptionsHash } = row;
   const question = canonical.get(questionId);
-  const original = published.get(paperId)?.[0].questions[number - 1];
+  const original = published.get(paperId)?.release.questions[number - 1];
   assert.ok(question && original?.id === questionId && questionEligible(questionId), `Unknown or ineligible correction ${questionId}.`);
   assert.equal(questionReview(questionId)?.status, original.source.answerStatus, `Runtime answer policy changed for ${questionId}.`);
   for (const version of [original, question]) {
@@ -49,7 +72,7 @@ function correctionEvidence(row) {
     assert.equal(version.sourceTextHash, expectedSourceTextHash, `Source text hash changed for ${questionId}.`);
     assert.equal(hash(version.sourceText), expectedSourceTextHash, `Source text changed for ${questionId}.`);
     assert.equal(hashJson(version.options), expectedOptionsHash, `Options changed for ${questionId}.`);
-    assert.equal(hashJson(version.acceptedAnswers), row.expectedAcceptedAnswersHash, `Accepted answers changed for ${questionId}.`);
+    assert.equal(hashJson(acceptedAnswerOptions(version).sort()), row.expectedAcceptedAnswersHash, `Accepted answers changed for ${questionId}.`);
     assert.equal(version.sharedContext ? hashJson(version.sharedContext) : null, row.expectedSharedContextHash, `Passage changed for ${questionId}.`);
   }
   const viewIds = Object.keys(row.previous).sort();
@@ -58,21 +81,27 @@ function correctionEvidence(row) {
   }
   const decisions = viewIds.map(viewId => ({
     viewId,
-    reviews: row.reviews.map(({ reviewerId, confidence, rationale, placements }) => ({
-      reviewerId, confidence, rationale, decision: 'approved', placements: [{ leafId: placements[viewId], role: 'primary' }],
-    })),
+    reviews: row.reviews.map(({ reviewerId, confidence, rationale, placements, noFitRationale }) => {
+      const leafId = forLayout(placements[viewId], layout);
+      if (leafId === null) return { reviewerId, confidence, rationale: noFitRationale?.[viewId], decision: 'no-fit', placements: [] };
+      return { reviewerId, confidence, rationale, decision: 'approved', placements: [{ leafId, role: 'primary' }] };
+    }),
   }));
   return { questionId, paperId, number, expectedSourceTextHash, expectedOptionsHash, expectedAnswerHash: row.expectedAcceptedAnswersHash, decisions };
 }
 
-function captureBaseline(preview) {
+function captureBaseline(corrections, layout) {
+  const preview = layout === 'pdf' ? '1' : '0';
+  const releaseIndex = thematicReleases.releases.findIndex(release => release.revision === corrections.revision);
+  const priorReleases = releaseIndex === -1 ? thematicReleases.releases : thematicReleases.releases.slice(0, releaseIndex);
   const previous = process.env.UPSC_PDF_GS_PREVIEW;
   process.env.UPSC_PDF_GS_PREVIEW = preview;
   try {
     const leaves = [];
     const runtime = [];
     for (const target of PREPARATION_EXAMS) {
-      const inventory = beforeThematicPlacementReleases(getPreparationInventory(target));
+      const initial = beforeThematicPlacementReleases(getPreparationInventory(target));
+      const inventory = applyThematicPlacementReleases(initial, canonical, layout === 'pdf' ? PDF_GS_VERSION : undefined, priorReleases);
       for (const { id: viewId, subjectIds } of inventory.preparationViews) {
         const nodes = inventory.nodes.filter(node => node.kind === 'subtopic' && !node.legacyOnly && subjectIds.includes(node.subjectId));
         leaves.push(...nodes.map(node => ({ viewId, leafId: node.id })));
@@ -80,7 +109,7 @@ function captureBaseline(preview) {
           if (!Object.hasOwn(row.previous, viewId)) continue;
           const { exam, year } = canonical.get(row.questionId);
           const actual = nodes.filter(node => node.questionIdsByExam[exam].includes(row.questionId)).map(node => node.id).sort();
-          assert.deepEqual(actual, row.previous[viewId], `Before membership changed for ${row.questionId} in ${viewId} (preview ${preview}).`);
+          assert.deepEqual(actual, forLayout(row.previous[viewId], layout), `Before membership changed for ${row.questionId} in ${viewId} (${layout}).`);
           runtime.push(...actual.map(leafId => ({ questionId: row.questionId, exam, year, viewId, leafId })));
         }
       }
@@ -92,23 +121,27 @@ function captureBaseline(preview) {
   }
 }
 
-export function buildReviewedLibraryCorrections() {
-  const papers = corrections.papers.map(sourceRegister);
-  const questions = corrections.questions.map(correctionEvidence);
-  const correctionScope = new Map(questions.map(({ questionId, decisions }) => [questionId, new Set(decisions.map(row => row.viewId))]));
-  const evidence = { expectedPaperIds: [...published.keys()], papers, questions };
+export function buildReviewedLibraryCorrections(batch = 'library') {
+  const corrections = batches.get(batch);
+  assert.ok(corrections, `Unknown thematic correction batch: ${batch}.`);
+  const published = new Map(corrections.papers.map(({ id }) => [id, publishedPaper(id)]));
+  const papers = corrections.papers.map(row => sourceRegister(row, published.get(row.id)));
+  const evidence = layout => ({ expectedPaperIds: [...published.keys()], papers,
+    questions: corrections.questions.map(row => correctionEvidence(row, published, layout)),
+  });
+  const correctionScope = new Map(corrections.questions.map(({ questionId, previous }) => [questionId, new Set(Object.keys(previous))]));
   return buildThematicPlacementRelease({
     revision: corrections.revision,
-    officialEvidence: evidence,
-    officialBaseline: captureBaseline('1'),
-    legacyEvidence: evidence,
-    legacyBaseline: captureBaseline('0'),
+    officialEvidence: evidence('pdf'),
+    officialBaseline: captureBaseline(corrections, 'pdf'),
+    legacyEvidence: evidence('legacy'),
+    legacyBaseline: captureBaseline(corrections, 'legacy'),
   }, { correctionScope });
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const { values } = parseArgs({ options: { check: { type: 'boolean' } } });
-  const release = buildReviewedLibraryCorrections();
+  const { values } = parseArgs({ options: { check: { type: 'boolean' }, batch: { type: 'string' } } });
+  const release = buildReviewedLibraryCorrections(values.batch);
   writeThematicPlacementRelease(release, { checkOnly: values.check });
   process.stdout.write(JSON.stringify({ revision: release.revision, placements: release.placements.length, checkOnly: values.check === true }) + '\n');
 }

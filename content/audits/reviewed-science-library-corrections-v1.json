@@ -1,0 +1,301 @@
+{
+  "revision": "reviewed-science-library-corrections-v1",
+  "evidenceNote": "These decisions correct published question placement only. The separately sourced CDS II 2025 GK taxonomy release supplies the Fertiliser chemistry destination used by this batch. The prior and reviewed IDs must exist in both layouts before publishing.",
+  "papers": [
+    {
+      "id": "capf-2024-i",
+      "expectedQuestionCount": 125,
+      "questionPaperSha256": "9c24c799a5398685b6e7e9d5c9107200be6cb58ffdb6c1f47ec2f124ce97f919",
+      "keySha256": "ab58cec76037423aef10f0644c74bee667874ad068c8b83918a94937118191e2"
+    },
+    {
+      "id": "nda-2019-ii",
+      "expectedQuestionCount": 150,
+      "questionPaperSha256": "e5af4aaeed1122ccde9c643419be63c0ee8ea65491b32713110cf64582659f30",
+      "keySha256": "09882d43bd328ee6f6af7f745b0f09534172c6f5343f89953cc83b47fa51c58f"
+    },
+    {
+      "id": "nda-2015-ii",
+      "expectedQuestionCount": 150,
+      "questionPaperSha256": "80a9dea947218c693dbb82d7381af4f9f3d971cccf2ca340a5f2b81c89309583",
+      "keySha256": "f2983a8fe3109d00a8602fa69ade4dc82a6dfccbc5e978328ef53931097761c6"
+    },
+    {
+      "id": "nda-2018-ii",
+      "expectedQuestionCount": 150,
+      "questionPaperSha256": "388d61af120f621257831f15c708378e0e1665e54a5c149db85c6b9ebf5c4cf7",
+      "keySha256": "fa39449a6cb1ebe58ff8834f4d1c0206f47075eda3c9edc6884d9c795948d42d"
+    }
+  ],
+  "questions": [
+    {
+      "paperId": "capf-2024-i",
+      "questionId": "capf-2024-i-10",
+      "number": 10,
+      "pages": [
+        5
+      ],
+      "expectedSourceTextHash": "65d684f0e417199b4d1d3149361b1f21eb7a75fd4b7b622e30b3a52655ff5189",
+      "expectedOptionsHash": "be63e9eb8af2471d11da80fa33e6fc686a3bf60d5fcafdd6b17a34f4a289cda0",
+      "expectedAcceptedAnswersHash": "c0d0faedd6703d39dff44e6ffbac65557276f70323f093bad30d813b38657407",
+      "previous": {
+        "nda-gs": [],
+        "nda-science": [],
+        "cds-gk": [],
+        "cse-gs": []
+      },
+      "expectedSharedContextHash": null,
+      "reviews": [
+        {
+          "reviewerId": "/root/pilot_candidates",
+          "confidence": "high",
+          "rationale": "The choices use induction to transform or heat, identify an instrument that detects induced current, or name an electron microscope as the keyed exception. The assessed distinction is electromagnetic induction and, in the shared syllabus, its parent concept of magnetism.",
+          "noFitRationale": {
+            "nda-gs": "Each option is compared against an electromagnetic phenomenon. NDA places this physics topic in Science rather than its GS view."
+          },
+          "placements": {
+            "nda-gs": null,
+            "nda-science": "subtopic:science:physics:magnetism-and-induction:electromagnetic-induction",
+            "cds-gk": {
+              "pdf": "pdf-gs:science/topics/01/subtopic:science:physics:light-and-electricity:magnetism",
+              "legacy": "subtopic:science:physics:light-and-electricity:magnetism"
+            },
+            "cse-gs": {
+              "pdf": "pdf-gs:science/topics/01/subtopic:science:physics:light-and-electricity:magnetism",
+              "legacy": "subtopic:science:physics:light-and-electricity:magnetism"
+            }
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "The question tests whether equipment is linked to electromagnetic induction. Electromagnetic induction gives the specific NDA Science destination; Magnetism is the relevant shared physics leaf and supports the same mechanism.",
+          "noFitRationale": {
+            "nda-gs": "The distinction among the listed instruments requires induction physics, which belongs in the dedicated NDA Science branch."
+          },
+          "placements": {
+            "nda-gs": null,
+            "nda-science": "subtopic:science:physics:magnetism-and-induction:electromagnetic-induction",
+            "cds-gk": {
+              "pdf": "pdf-gs:science/topics/01/subtopic:science:physics:light-and-electricity:magnetism",
+              "legacy": "subtopic:science:physics:light-and-electricity:magnetism"
+            },
+            "cse-gs": {
+              "pdf": "pdf-gs:science/topics/01/subtopic:science:physics:light-and-electricity:magnetism",
+              "legacy": "subtopic:science:physics:light-and-electricity:magnetism"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2019-ii",
+      "questionId": "nda-2019-ii-54",
+      "number": 54,
+      "pages": [
+        10
+      ],
+      "expectedSourceTextHash": "cf681f212ab89bc879e7de81c526f6ae85afef430a5d55bd10b41d13154fa261",
+      "expectedOptionsHash": "f24de1e41128cdaddf30931fd5489f1584071f0bcb3f271d3e52faa49dbfe28c",
+      "expectedAcceptedAnswersHash": "c0d0faedd6703d39dff44e6ffbac65557276f70323f093bad30d813b38657407",
+      "previous": {
+        "nda-gs": [],
+        "nda-science": [
+          "subtopic:science:physics:light-and-electricity:current-electricity"
+        ],
+        "cds-gk": {
+          "pdf": [],
+          "legacy": [
+            "subtopic:science:physics:light-and-electricity:current-electricity"
+          ]
+        },
+        "cse-gs": []
+      },
+      "expectedSharedContextHash": null,
+      "reviews": [
+        {
+          "reviewerId": "/root/pilot_candidates",
+          "confidence": "high",
+          "rationale": "The options distinguish Ohmic proportionality and resistance invariance from an overgeneralisation about strong fields. The exact NDA focus is Ohm’s law and resistivity; the equivalent shared leaf is Current electricity.",
+          "noFitRationale": {
+            "nda-gs": "Conductor behaviour under Ohm’s law is technical physics in the NDA Science syllabus."
+          },
+          "placements": {
+            "nda-gs": null,
+            "nda-science": "subtopic:science:physics:current-electricity:ohm-s-law-and-resistivity",
+            "cds-gk": {
+              "pdf": "pdf-gs:science/topics/01/subtopic:science:physics:light-and-electricity:current-electricity",
+              "legacy": "subtopic:science:physics:light-and-electricity:current-electricity"
+            },
+            "cse-gs": {
+              "pdf": "pdf-gs:science/topics/01/subtopic:science:physics:light-and-electricity:current-electricity",
+              "legacy": "subtopic:science:physics:light-and-electricity:current-electricity"
+            }
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "The stem asks for an incorrect assertion about Ohm’s law, and the field and resistance alternatives directly assess its limits. The dedicated NDA leaf should replace its broad Current electricity placement while the shared syllabuses use their Current electricity leaf.",
+          "noFitRationale": {
+            "nda-gs": "The item requires the current–potential relationship and its physical conditions, which fit NDA Science."
+          },
+          "placements": {
+            "nda-gs": null,
+            "nda-science": "subtopic:science:physics:current-electricity:ohm-s-law-and-resistivity",
+            "cds-gk": {
+              "pdf": "pdf-gs:science/topics/01/subtopic:science:physics:light-and-electricity:current-electricity",
+              "legacy": "subtopic:science:physics:light-and-electricity:current-electricity"
+            },
+            "cse-gs": {
+              "pdf": "pdf-gs:science/topics/01/subtopic:science:physics:light-and-electricity:current-electricity",
+              "legacy": "subtopic:science:physics:light-and-electricity:current-electricity"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2015-ii",
+      "questionId": "nda-2015-ii-103",
+      "number": 103,
+      "pages": [
+        18
+      ],
+      "expectedSourceTextHash": "612f8998fbb1ddfe3508929b4c14f5928f66b825320a184c9000c36cfc56882b",
+      "expectedOptionsHash": "cba503bf85e83d210d58fe8f39fd9c7b7dc9714a8dc1718bfb05ad449b65c297",
+      "expectedAcceptedAnswersHash": "2ad97e2df80496508ed3df0a1571e0b904b1d6377195bfb24f221a2e7359835e",
+      "previous": {
+        "nda-gs": [],
+        "nda-science": [
+          "subtopic:science:chemistry:materials-and-applications:fuels"
+        ],
+        "cds-gk": {
+          "pdf": [],
+          "legacy": [
+            "subtopic:science:chemistry:materials-and-applications:fuels"
+          ]
+        },
+        "cse-gs": []
+      },
+      "expectedSharedContextHash": null,
+      "reviews": [
+        {
+          "reviewerId": "/root/pilot_candidates",
+          "confidence": "high",
+          "rationale": "The question asks about platelets’ role in clot initiation. Oxygen or carbon-dioxide transport and urea are alternatives, so placement should be under blood physiology in NDA Science and circulation in the shared views.",
+          "noFitRationale": {
+            "nda-gs": "The required blood component and its function are part of the dedicated NDA biology syllabus."
+          },
+          "placements": {
+            "nda-gs": null,
+            "nda-science": "subtopic:science:biology:circulation-and-excretion:blood-heart-and-vessels",
+            "cds-gk": {
+              "pdf": "pdf-gs:science/topics/03/subtopic:science:biology:human-physiology:circulation",
+              "legacy": "subtopic:science:biology:human-physiology:circulation"
+            },
+            "cse-gs": {
+              "pdf": "pdf-gs:science/topics/03/subtopic:science:biology:human-physiology:circulation",
+              "legacy": "subtopic:science:biology:human-physiology:circulation"
+            }
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "Identifying which activity needs platelets tests blood components and circulation. The keyed function is clotting, with no meaningful fuel or chemistry concept.",
+          "noFitRationale": {
+            "nda-gs": "The distinction between clotting and gas transport is basic physiology covered by NDA Science."
+          },
+          "placements": {
+            "nda-gs": null,
+            "nda-science": "subtopic:science:biology:circulation-and-excretion:blood-heart-and-vessels",
+            "cds-gk": {
+              "pdf": "pdf-gs:science/topics/03/subtopic:science:biology:human-physiology:circulation",
+              "legacy": "subtopic:science:biology:human-physiology:circulation"
+            },
+            "cse-gs": {
+              "pdf": "pdf-gs:science/topics/03/subtopic:science:biology:human-physiology:circulation",
+              "legacy": "subtopic:science:biology:human-physiology:circulation"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2018-ii",
+      "questionId": "nda-2018-ii-105",
+      "number": 105,
+      "pages": [
+        29
+      ],
+      "expectedSourceTextHash": "5d0b8645481fbc9c2c61bc79dee75c966af3771c934db7ed7f605af225a8572b",
+      "expectedOptionsHash": "c4aba16d39d9c9b80da445c92970069a8dd7dafd0c242968bb45542ebacb576d",
+      "expectedAcceptedAnswersHash": "a1c69ab8192836489304dbe2e21027d59850019ee150fdefba58d5b9bb3a14a3",
+      "previous": {
+        "nda-gs": {
+          "pdf": [],
+          "legacy": [
+            "subtopic:history:modern-india-national-movement:early-nationalism:congress-foundation"
+          ]
+        },
+        "nda-science": [],
+        "cds-gk": {
+          "pdf": [],
+          "legacy": [
+            "subtopic:history:modern-india-national-movement:early-nationalism:congress-foundation"
+          ]
+        },
+        "cse-gs": {
+          "pdf": [],
+          "legacy": [
+            "subtopic:history:modern-india-national-movement:early-nationalism:congress-foundation"
+          ]
+        }
+      },
+      "expectedSharedContextHash": null,
+      "reviews": [
+        {
+          "reviewerId": "/root/pilot_candidates",
+          "confidence": "high",
+          "rationale": "The learner compares ammonium compounds by whether they are used as fertilisers. This directly fits the NDA Fertilisers leaf and shared Fertiliser chemistry, without using any historical facts.",
+          "noFitRationale": {
+            "nda-gs": "The stem tests chemical use of the four compounds. There is no Congress history concept or agricultural policy decision to retain in NDA GS."
+          },
+          "placements": {
+            "nda-gs": null,
+            "nda-science": "subtopic:science:chemistry:everyday-and-industrial-chemistry:fertilisers",
+            "cds-gk": {
+              "pdf": "pdf-gs:science/topics/02/subtopic:science:chemistry:materials-and-applications:fertiliser-chemistry",
+              "legacy": "subtopic:science:chemistry:materials-and-applications:fertiliser-chemistry"
+            },
+            "cse-gs": {
+              "pdf": "pdf-gs:science/topics/02/subtopic:science:chemistry:materials-and-applications:fertiliser-chemistry",
+              "legacy": "subtopic:science:chemistry:materials-and-applications:fertiliser-chemistry"
+            }
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "The common property under examination is use as a fertiliser, so the named compounds belong under fertiliser chemistry. The whole older Congress foundation placement is unrelated.",
+          "noFitRationale": {
+            "nda-gs": "This is a materials-chemistry identification question and belongs in NDA Science."
+          },
+          "placements": {
+            "nda-gs": null,
+            "nda-science": "subtopic:science:chemistry:everyday-and-industrial-chemistry:fertilisers",
+            "cds-gk": {
+              "pdf": "pdf-gs:science/topics/02/subtopic:science:chemistry:materials-and-applications:fertiliser-chemistry",
+              "legacy": "subtopic:science:chemistry:materials-and-applications:fertiliser-chemistry"
+            },
+            "cse-gs": {
+              "pdf": "pdf-gs:science/topics/02/subtopic:science:chemistry:materials-and-applications:fertiliser-chemistry",
+              "legacy": "subtopic:science:chemistry:materials-and-applications:fertiliser-chemistry"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
