@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { customPracticeViews } from '../lib/custom-practice.ts';
 import { unpackExplorerInventory } from '../lib/preparation-explorer-inventory.ts';
+import thematicLedger from '../content/thematic-placement-releases.json' with { type: 'json' };
 
 const workerModule = import(new URL('../dist/server/index.js', import.meta.url).href);
 async function fetchApp(path, body) {
@@ -122,7 +123,9 @@ test('three target syllabuses expose the agreed paper structure and bounded empt
       for (const exam of sources) assert.equal(subject.examCounts[exam], new Set(leaves.flatMap(n => n.questionIdsByExam[exam])).size);
     }
     const physicalLeaves = data.nodes.filter(n => n.subjectId === 'subject:geography' && n.kind === 'subtopic' && n.id.includes(':physical-geography:'));
-    assert.equal(physicalLeaves.length, 93);
+    const hazards = 'subtopic:geography:physical-geography:natural-hazard-classification:hazards-by-physical-process';
+    assert.equal(physicalLeaves.length, 94);
+    assert.ok(physicalLeaves.some(n => n.id === hazards));
     assert.ok(physicalLeaves.some(n =>
       n.label === 'Arid Basin Landforms' && n.parentId === 'topic:geography:physical-geography:geomorphic-processes-and-landforms'));
   }
@@ -137,13 +140,17 @@ test('three target syllabuses expose the agreed paper structure and bounded empt
   }
 });
 
-test('CSE science admits only the reviewed cross-source question and NDA retains its own science', async () => {
+test('CSE science admits only reviewed cross-source questions and NDA retains its own science', async () => {
   const cse = await inventory('CSE'), nda = await inventory('NDA');
   const cseIds = new Set(cse.nodes.filter(n => n.kind === 'subtopic').flatMap(n => sources.flatMap(e => n.questionIdsByExam[e])));
   assert.ok(!cseIds.has('nda-2026-i-51'));
   const crossSourceScience = cse.nodes.filter(n => n.subjectId === 'subject:science' && n.kind === 'subtopic')
     .flatMap(n => ['NDA', 'CDS', 'CAPF'].flatMap(exam => n.questionIdsByExam[exam]));
-  assert.deepEqual(crossSourceScience, ['nda-2018-ii-122']);
+  const reviewed = thematicLedger.releases.flatMap(release => release.placements)
+    .filter(row => row.viewId === 'cse-gs' && !row.questionId.startsWith('cse-'))
+    .flatMap(row => [row.legacy.primaryLeafId, ...row.legacy.additionalLeafIds]
+      .filter(leaf => leaf?.startsWith('subtopic:science:')).map(() => row.questionId));
+  assert.deepEqual(crossSourceScience.sort(), ['nda-2018-ii-122', ...reviewed].sort());
   const magnetism = cse.nodes.find(n => n.id === 'subtopic:science:physics:light-and-electricity:magnetism');
   assert.deepEqual(magnetism.questionIdsByExam.NDA, ['nda-2018-ii-122']);
   const cseResponse = await fetchApp('/api/practice-snapshots', recipe(cse, [magnetism], 'NDA'));
