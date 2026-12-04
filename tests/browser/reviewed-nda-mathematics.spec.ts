@@ -12,7 +12,7 @@ type Release={
   }[];
 };
 const selected=process.env.NDA_MATH_PAPER;
-const files=readdirSync('content/staging').filter(file=>/^nda-(?:201[6-9]|202[0-2])-(?:i{1,2}|i-ii)-mathematics-reviewed\.json$/.test(file));
+const files=readdirSync('content/staging').filter(file=>/^nda-(?:201[4-9]|202[0-2])-(?:i{1,2}|i-ii)-mathematics-reviewed\.json$/.test(file));
 const releases: Release[]=files.filter(file=>!selected||file===selected+'-reviewed.json').map(file=>
   JSON.parse(readFileSync('content/'+file.replace(/-reviewed\.json$/,'-official-paper.json'),'utf8')),
 );

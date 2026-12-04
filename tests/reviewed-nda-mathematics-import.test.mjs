@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {formatPracticePrompt} from '../lib/practice-prompt.ts';
 
 const worker=import('../dist/server/index.js');
-const matcher=/^nda-(?:201[6-9]|202[0-2])-(?:i{1,2}|i-ii)-mathematics-reviewed\.json$/;
+const matcher=/^nda-(?:201[4-9]|202[0-2])-(?:i{1,2}|i-ii)-mathematics-reviewed\.json$/;
 const releases=readdirSync('content/staging').filter(file=>matcher.test(file)).sort().map(file=>{
   const paperId=file.replace(/-reviewed\.json$/,'');
   return JSON.parse(readFileSync('content/'+paperId+'-official-paper.json','utf8'));
