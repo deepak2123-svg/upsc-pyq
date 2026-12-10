@@ -57,8 +57,9 @@ const concepts = new Map(prelimsPaths.map(path => {
   return [catalogueLeafId(path), {chapter:path.chapter, chapterId, topic:rules[path.id] ?? rules[chapterId] ?? rules[chapterId.slice(0,chapterId.lastIndexOf('/'))]}];
 }));
 
+const worldHistory = {label:'World History', prefix:'subtopic:history:world-history:'};
 const examTopics = [
-  {label:'World History', prefix:'subtopic:history:world-history:'},
+  worldHistory,
   {label:'Defence Awareness', prefix:'subtopic:current-affairs:defence-security:'},
   {label:'Books and Authors', prefix:'subtopic:current-affairs:sports-culture-recognition:books-and-authors:'},
   {label:'Culture and Heritage Recognition', prefix:'subtopic:current-affairs:sports-culture-recognition:culture-and-heritage-recognition:'},
@@ -251,6 +252,8 @@ export function projectPdfGs(
     projected.set(id,leaf);
   }
 
+  // A reviewed World History placement may come from a different source exam.
+  if (target !== 'CSE') seedExamTopic(worldHistory);
   const parents = new Set([...projected.values()].map(node=>node.parentId));
   for (const topic of topicNodes.values()) {
     if (!parents.has(topic.id)) {
@@ -258,7 +261,7 @@ export function projectPdfGs(
       projected.set(id,{...topic,id,kind:'subtopic',parentId:topic.id,questionIdsByExam:empty()});
     }
   }
-  if (parents.has(examSubjectId)) {
+  if (target !== 'CSE' || parents.has(examSubjectId)) {
     publishedSubjects.push({id:examSubjectId,label:target+'-specific topics',questionCount:0,examCounts:zero()});
   }
   const addedNodes = [...projected.values()];
