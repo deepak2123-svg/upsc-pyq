@@ -15,15 +15,15 @@ export function preparationExplorerHref(exam: PreparationExam, viewId: string, r
 
 const kinds = ['head','topic','subtopic'] as const;
 type Counts = [cse:number,capf:number,cds:number,nda:number];
-type Members = [cse:string[],capf:string[],cds:string[],nda:string[]];
-type ExplorerNode = [
+type Members<Id> = [cse:Id[],capf:Id[],cds:Id[],nda:Id[]];
+type ExplorerNode<Id = string> = [
   label:string,
   kind:number,
   subject:number,
   parent:number|null,
   order:number,
   counts:Counts,
-  members:Members|null,
+  members:Members<Id>|null,
   legacy:boolean,
   questionCount?:number,
 ];
@@ -34,9 +34,20 @@ export type CompactExplorerInventory = Omit<ExplorerInventory,'nodes'> & {
   packedNodes:ExplorerNode[];
 };
 
-export type PageExplorerInventory = Omit<CompactExplorerInventory, 'questionYearsById'> & {
+export type PageExplorerInventory = Omit<CompactExplorerInventory, 'questionYearsById' | 'packedNodes'> & {
   questionIdsByYear: [year: number, ids: string[]][];
+  packedNodes: ExplorerNode<number | string>[];
 };
+
+function mapNodeMembers<SourceId, TargetId>(
+  [label, kind, subject, parent, order, counts, members, legacy, ...questionCount]: ExplorerNode<SourceId>,
+  mapId: (id: SourceId) => TargetId,
+): ExplorerNode<TargetId> {
+  const mapped: Members<TargetId> | null = members && [
+    members[0].map(mapId), members[1].map(mapId), members[2].map(mapId), members[3].map(mapId),
+  ];
+  return [label, kind, subject, parent, order, counts, mapped, legacy, ...questionCount];
+}
 
 export function packExplorerInventory(inventory:ExplorerInventory):CompactExplorerInventory {
   const scopeIds = [...inventory.subjects.map(subject=>subject.id),...inventory.nodes.map(node=>node.id)];
@@ -58,22 +69,35 @@ export function packExplorerInventory(inventory:ExplorerInventory):CompactExplor
   };
 }
 
-export function compactExplorerPage({ questionYearsById, ...inventory }: CompactExplorerInventory): PageExplorerInventory {
+export function compactExplorerPage({ questionYearsById, packedNodes, ...inventory }: CompactExplorerInventory): PageExplorerInventory {
   const idsByYear = new Map<number, string[]>();
   for (const [id, year] of Object.entries(questionYearsById)) {
     const group = idsByYear.get(year);
     if (group) group.push(id);
     else idsByYear.set(year, [id]);
   }
-  return { ...inventory, questionIdsByYear: [...idsByYear] };
+  const questionIdsByYear = [...idsByYear];
+  // The initial page already carries every dated ID in its year groups.
+  const ids = questionIdsByYear.flatMap(([, group]) => group);
+  const idIndex = new Map(ids.map((id, index) => [id, index]));
+  return {
+    ...inventory,
+    questionIdsByYear,
+    packedNodes: packedNodes.map(row => mapNodeMembers(row, id => idIndex.get(id) ?? id)),
+  };
 }
 
 export function unpackExplorerInventory(inventory:ExplorerInventory|CompactExplorerInventory|PageExplorerInventory):ExplorerInventory {
   if (!('packedNodes' in inventory)) return inventory;
   if ('questionIdsByYear' in inventory) {
-    const { questionIdsByYear, ...packed } = inventory;
-    const questionYearsById = Object.fromEntries(questionIdsByYear.flatMap(([year, ids]) => ids.map(id => [id, year])));
-    inventory = { ...packed, questionYearsById };
+    const { questionIdsByYear, packedNodes, ...packed } = inventory;
+    const years = questionIdsByYear.flatMap(([year, ids]) => ids.map(id => [id, year] as const));
+    const ids = years.map(([id]) => id);
+    inventory = {
+      ...packed,
+      questionYearsById: Object.fromEntries(years),
+      packedNodes: packedNodes.map(row => mapNodeMembers(row, id => typeof id === 'number' ? ids[id] : id)),
+    };
   }
   const {scopeIds,packedNodes,...metadata} = inventory;
   const nodes = packedNodes.map((row,position):PracticeInventoryNode=>{

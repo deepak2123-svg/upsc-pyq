@@ -28,11 +28,22 @@ for(const {paperId,source,evidence,questions} of releases) {
     await expect(print.getByRole('button',{name:'Print / Save as PDF'})).toBeEnabled({timeout:40_000});
     const printed=print.locator('.print-question');
     await expect(printed).toHaveCount(120);
-    const tableQuestions=questions.filter(q=>q.promptLines.some(line=>line.startsWith('|')));
+    const tableQuestions=questions.filter(q=>
+      q.promptLines.slice(q.sharedContext?.promptLines.length??0).some(line=>line.startsWith('|')));
     for (const tableQuestion of tableQuestions) {
       const tableItem=printed.nth(tableQuestion.questionNumber-1);
       await expect(tableItem.locator('.question-data-table')).toBeVisible();
       await expect(tableItem).toHaveAttribute('data-keep-together','true');
+    }
+    const hasSharedFrequencyTable = paperId === 'nda-2014-i-mathematics';
+    if (hasSharedFrequencyTable) {
+      const first = printed.nth(114);
+      const frequencyTable = first.locator('.question-data-table');
+      await expect(first).toHaveAttribute('data-keep-together','true');
+      await expect(frequencyTable.locator('th')).toHaveText(['Number of calls','0','1','2','3','4','5','6','7']);
+      await expect(frequencyTable.locator('td')).toHaveText(['Frequency','14','21','25','43','51','40','39','12']);
+      await expect(printed.nth(115).locator('.question-data-table')).toHaveCount(0);
+      await expect(printed.nth(116).locator('.question-data-table')).toHaveCount(0);
     }
     for(const number of evidence.droppedQuestions) await expect(printed.nth(number-1)).toContainText('Dropped by UPSC');
     const figureQuestions=questions.filter(q=>q.figureKey);
@@ -111,6 +122,12 @@ for(const {paperId,source,evidence,questions} of releases) {
       await page.setViewportSize({width:390,height:844});
       await expect(page.locator('.practice-question .question-data-table')).toBeVisible();
     }
+    if (hasSharedFrequencyTable) {
+      await page.setViewportSize({width:1600,height:1000});
+      await navigate(117);
+      await page.setViewportSize({width:390,height:844});
+      await expect(page.locator('.practice-question .question-data-table th')).toHaveCount(9);
+    }
     await page.setViewportSize({width:1600,height:1000});
     await page.getByRole('button',{name:'Finish',exact:true}).click();
     await page.getByRole('button',{name:'Finish and view results'}).click();
@@ -121,6 +138,12 @@ for(const {paperId,source,evidence,questions} of releases) {
     if(caveatExample){
       await page.getByRole('button',{name:'Review question '+caveatExample.questionNumber,exact:true}).click();
       await expect(page.locator('.result-answer-detail-row')).toContainText('Editorial note.');
+    }
+    if (hasSharedFrequencyTable) {
+      await page.getByRole('button',{name:'Review question 117',exact:true}).click();
+      await expect(page.locator('.result-answer-detail-row .question-data-table td')).toHaveText(
+        ['Frequency','14','21','25','43','51','40','39','12'],
+      );
     }
     await page.goto('/trends?exam=NDA&view=nda-maths');
     await page.getByRole('button',{name:'All years',exact:true}).click();
