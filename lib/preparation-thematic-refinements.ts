@@ -232,8 +232,14 @@ const pdfAdditions: readonly Addition[] = [
   pdfLeaf('exam-specific/defence-awareness', 'coast-guard-vessel-builders', 'Coast Guard vessel builders', defence),
   pdfLeaf('current-events/topics/09', 'financial-expert-committees', 'Financial expert committees'),
   pdfLeaf('current-events/topics/06', 'governance-rankings', 'Governance rankings'),
-  pdfLeaf('geography/indian-geography/02/drainage', 'arid-and-semi-arid-river-basins', 'Arid and semi-arid river basins'),
-  pdfLeaf('geography/physical-geography/03/geomorphic-processes-and-landforms', 'fluvial-sediment-transport', 'Fluvial sediment transport'),
+  {
+    ...pdfLeaf('geography/indian-geography/02/drainage', 'arid-and-semi-arid-river-basins', 'Arid and semi-arid river basins'),
+    parentId: 'pdf-gs:geography/indian-geography/02',
+  },
+  {
+    ...pdfLeaf('geography/physical-geography/03/geomorphic-processes-and-landforms', 'fluvial-sediment-transport', 'Fluvial sediment transport'),
+    parentId: 'pdf-gs:geography/physical-geography/03',
+  },
   { id: 'pdf-gs:history/modern-india/colonial-urban-development', parentId: 'pdf-gs:history/modern-india', label: 'Colonial urban development', kind: 'topic' },
   pdfLeaf('history/modern-india/colonial-urban-development', 'colonial-hill-stations', 'Colonial hill stations'),
   pdfLeaf('history/modern-india/04/social-and-religious-reform', 'orthodox-responses-to-social-reform', 'Orthodox responses to social reform'),

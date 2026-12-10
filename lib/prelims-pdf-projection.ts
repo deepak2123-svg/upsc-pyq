@@ -2,6 +2,7 @@ import syllabus from '../content/taxonomy/prelims-pdf-v1.json' with {type:'json'
 import crosswalk from '../content/taxonomy/prelims-pdf-crosswalk.json' with {type:'json'};
 import reviewedDecisions from '../content/taxonomy/prelims-pdf-decisions.json' with {type:'json'};
 import cseGsCorrections from '../content/taxonomy/cse-gs-placement-corrections.json' with {type:'json'};
+import geographyCorrections from '../content/taxonomy/prelims-geography-placement-corrections.json' with {type:'json'};
 import {prelimsPaths, subjectScopeKey} from './prelims-taxonomy.ts';
 import type {ExamCounts, PracticeInventoryNode, PracticeSubject, PyqExam, PyqQuestion} from './pyq-catalog';
 import type {PreparationExam} from './preparation-exams';
@@ -45,6 +46,54 @@ export function reviewedPdfPrimaryLeaf(questionId:string) {
 export function wasCseGsPlacementSubject(questionId:string, subjectId:string) {
   const previousLeafId = cseCorrections.get(questionId)?.previousLeafId;
   return previousLeafId?.split('/')[0].replace('pdf-gs:', 'subject:pdf-gs:') === subjectId;
+}
+
+const geographyMoves = new Map(Object.entries(geographyCorrections.moves));
+const geographyLabels: Readonly<Record<string, string>> = geographyCorrections.reviewedLeafLabels;
+const physicalGeographyId = 'pdf-gs:geography/physical-geography';
+const earthMotionsId = physicalGeographyId+'/20';
+
+export function wasPdfGeographyPlacementSubject(questionId: string, subjectId: string) {
+  const previousLeafId = geographyMoves.get(questionId)?.from;
+  return previousLeafId?.split('/')[0].replace('pdf-gs:', 'subject:pdf-gs:') === subjectId;
+}
+
+export function isReviewedPdfGeographyPlacement(questionId: string, leafId: string) {
+  return geographyMoves.get(questionId)?.to === leafId
+    || Object.hasOwn(geographyCorrections.earthMotionLeaves, leafId)
+    || Object.hasOwn(geographyLabels, leafId);
+}
+
+function applyGeographyCorrections(
+  projected: Map<string, PracticeInventoryNode>,
+  questions: ReadonlyMap<string, PyqQuestion>,
+  scopeRedirects: Record<string, string>,
+) {
+  const parent = projected.get(physicalGeographyId)!;
+  if (projected.has(earthMotionsId)) throw new Error('Duplicate Geography topic: '+earthMotionsId);
+  projected.set(earthMotionsId, {
+    id:earthMotionsId, label:'Earth’s motions and seasons', kind:'topic', subjectId:parent.subjectId,
+    parentId:parent.id, order:20, questionCount:0, examCounts:zero(),
+  });
+  for (const [id, label] of Object.entries(geographyCorrections.earthMotionLeaves)) {
+    const leaf = projected.get(id);
+    if (leaf?.kind !== 'subtopic' || leaf.parentId !== physicalGeographyId+'/08') {
+      throw new Error('Previous Earth motions placement changed: '+id);
+    }
+    projected.set(id, {...leaf, label, parentId:earthMotionsId});
+  }
+  for (const chapter of ['universe-solar-system-shape-and-size-of-earth','latitudes-longitudes-time-and-motions-of-the-earth']) {
+    scopeRedirects[physicalGeographyId+'/08/'+chapter] = earthMotionsId;
+  }
+  for (const [id, move] of geographyMoves) {
+    const question = questions.get(id);
+    if (!question || question.sourceTextHash !== move.sourceTextHash) throw new Error('Source changed for reviewed Geography correction: '+id);
+    const before = projected.get(move.from)?.questionIdsByExam?.[question.exam];
+    const after = projected.get(move.to)?.questionIdsByExam?.[question.exam];
+    if (!before?.includes(id) || !after) throw new Error('Invalid reviewed Geography correction: '+id);
+    before.splice(before.indexOf(id),1);
+    if (!after.includes(id)) after.push(id);
+  }
 }
 
 function catalogueLeafId(path:typeof prelimsPaths[number]) {
@@ -135,6 +184,7 @@ export function projectPdfGs(
   const publishedSubjects:PracticeSubject[] = [];
   const projected = new Map<string,PracticeInventoryNode>();
   const topicNodes = new Map<string,PracticeInventoryNode>();
+  const scopeRedirects:Record<string,string> = {...base.scopeRedirects};
   for (const heading of displayHeadings) {
     const subjectId = 'subject:pdf-gs:'+heading.id;
     publishedSubjects.push({id:subjectId,label:heading.label,examCounts:zero(),questionCount:0});
@@ -205,9 +255,15 @@ export function projectPdfGs(
     const chapterLabel = concept?.chapter ?? oldChapter?.label;
     let parentId = topic.id;
     if (chapterLabel && slug(chapterLabel)!==slug(topic.label) && !editorialProjectedLeafIds[source.id]) {
-      parentId = topic.id+'/'+slug(chapterLabel);
-      if (!projected.has(parentId)) {
-        projected.set(parentId,{id:parentId,label:chapterLabel,kind:'topic',subjectId:topic.subjectId,parentId:topic.id,order:oldChapter?.order??100,questionCount:0,examCounts:zero()});
+      const chapterId = topic.id+'/'+slug(chapterLabel);
+      // A source chapter can contribute separate subtopics to several Geography folders.
+      if (topic.subjectId === 'subject:pdf-gs:geography') {
+        scopeRedirects[chapterId] = topic.id;
+      } else {
+        parentId = chapterId;
+        if (!projected.has(parentId)) {
+          projected.set(parentId,{id:parentId,label:chapterLabel,kind:'topic',subjectId:topic.subjectId,parentId:topic.id,order:oldChapter?.order??100,questionCount:0,examCounts:zero()});
+        }
       }
     }
     const id = editorialProjectedLeafIds[source.id] ?? topic.id+'/'+source.id;
@@ -225,7 +281,7 @@ export function projectPdfGs(
       const topic = pdfTopic ?? (extra && target===exam && target!=='CSE' ? seedExamTopic(extra) : undefined);
       if (!topic) continue;
       const id = topic.id+'/reviewed/'+slug(placement.fineLabel);
-      const node:PracticeInventoryNode = projected.get(id) ?? {id,label:placement.fineLabel,kind:'subtopic',subjectId:topic.subjectId,parentId:topic.id,order:100,examCounts:zero(),questionCount:0,questionIdsByExam:empty()};
+      const node:PracticeInventoryNode = projected.get(id) ?? {id,label:geographyLabels[id] ?? placement.fineLabel,kind:'subtopic',subjectId:topic.subjectId,parentId:topic.id,order:100,examCounts:zero(),questionCount:0,questionIdsByExam:empty()};
       node.questionIdsByExam![exam].push(question.id);
       projected.set(id,node);
     }
@@ -253,6 +309,8 @@ export function projectPdfGs(
     projected.set(id,leaf);
   }
 
+  applyGeographyCorrections(projected, questions, scopeRedirects);
+
   // A reviewed World History placement may come from a different source exam.
   if (target !== 'CSE') seedExamTopic(worldHistory);
   if (target === 'CDS') seedExamTopic(booksAndAuthors);
@@ -271,7 +329,8 @@ export function projectPdfGs(
   markCounts(publishedSubjects,addedNodes);
   return {
     ...base,
-    taxonomyVersion: base.taxonomyVersion+':capf-gs:'+PDF_GS_VERSION,
+    scopeRedirects,
+    taxonomyVersion: base.taxonomyVersion+':capf-gs:geography-review-2026-12:'+PDF_GS_VERSION,
     preparationViews:base.preparationViews.map(view=> view.id===PDF_GS_VIEW[target] ? {...view,subjectIds:publishedSubjects.map(subject=>subject.id)} : view),
     subjects:[...publishedSubjects,...subjects],
     nodes:[...addedNodes,...nodes],

@@ -91,6 +91,7 @@ export type PracticeInventoryLink = {
 export type SubjectPracticeInventory = {
   version: 3 | 4;
   taxonomyVersion?:string;
+  scopeRedirects?:Record<string,string>;
   legacyRestoreAliases?:Record<string,string>;
   totalCount: number;
   mappedCount: number;

@@ -149,7 +149,7 @@ export function ScopeFlow({ inventory, paths, focusId, preferredExam, enabledExa
         const availableCount = activeExams.reduce((sum,exam)=>sum+node.examCounts[exam],0);
         const displayNumber = scopeDisplayNumber(node.id, index, visibleSubjectIds);
         const numberPrefix = displayNumber ? <span className="scope-syllabus-number" aria-hidden="true">{displayNumber} </span> : null;
-        const countText = `${number(availableCount)} questions`;
+        const countText = `${number(availableCount)} question${availableCount === 1 ? "" : "s"}`;
         const eligibleLeaves = selecting ? (index.leavesById.get(node.id) || []).filter((leaf) => activeExams.some((exam) => leaf.examCounts[exam] > 0)) : [];
         const selectedLeaves = eligibleLeaves.filter((leaf) => paths[leaf.id]?.length).length;
         const checked = selectedLeaves > 0 && selectedLeaves === eligibleLeaves.length;

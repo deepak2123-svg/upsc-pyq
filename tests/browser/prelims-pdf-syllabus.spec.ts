@@ -172,3 +172,32 @@ test('GS numbering is visible on phones when browsing and selecting', async({pag
   await expect(chapter.locator('.scope-syllabus-number')).toBeVisible();
   await expect(chapter).toContainText('1. Earth’s structure');
 });
+
+test('Geography folders show the correct subparts and continuous numbering', async ({page}) => {
+  const physical = 'pdf-gs:geography/physical-geography';
+  const library = page.locator('.scope-library-browser');
+  const numberedRows = library.locator('.explorer-folder .scope-syllabus-number');
+  const openFolder = (id: string) => page.goto('/prepare/CSE?view=cse-gs&scope='+encodeURIComponent(id));
+  const folders = [
+    {id:physical+'/08', title:'Weather and climate', number:8},
+    {id:physical+'/10', title:'Pressure belts and wind systems', number:10},
+    {id:'pdf-gs:geography/indian-geography/09', title:'Agriculture', number:9},
+  ];
+  for (const [index, folder] of folders.entries()) {
+    await page.setViewportSize(index === 2 ? {width:390,height:844} : {width:1600,height:1000});
+    await openFolder(folder.id);
+    await expect(library.getByRole('heading', {name:folder.title, exact:true})).toBeVisible();
+    await expect(library.getByText('Subparts', {exact:true})).toBeVisible();
+    await expect(numberedRows.first()).toBeVisible();
+    const count = await numberedRows.count();
+    expect(count).toBeGreaterThan(1);
+    await expect(numberedRows).toHaveText(Array.from({length:count}, (_, i) => `${folder.number}.${i+1}`));
+    await expect(library.getByText(/Universe, Solar System|Latitudes, Longitudes|^Agriculture and Irrigation$|^Atmospheric Pressure, Winds and Circulation$/)).toHaveCount(0);
+  }
+  await openFolder(physical+'/08/universe-solar-system-shape-and-size-of-earth');
+  await expect(library.getByRole('heading', {name:'Earth’s motions and seasons', exact:true})).toBeVisible();
+  const orbit = library.locator('.scope-card').filter({hasText:'Earth’s orbit and day–night cycle'});
+  await expect(orbit).toContainText('2 questions');
+  await expect(numberedRows).toHaveText(['20.1','20.2','20.3','20.4','20.5']);
+  expect(new URL(page.url()).searchParams.get('scope')).toBe(physical+'/20');
+});

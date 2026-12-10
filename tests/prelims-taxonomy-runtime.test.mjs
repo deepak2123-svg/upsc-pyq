@@ -18,6 +18,38 @@ test('every syllabus chapter and subpart has stable section-local display number
   if(node.kind==='subtopic')assert.equal(scopeDisplayNumber(node.id,index),`${index.nodesById.get(node.parentId).order}.${node.order}`);
  }
 });
+test('projected GS numbering follows the visible hierarchy rather than source sort values', () => {
+ const subjectId = 'subject:pdf-gs:example';
+ const examCounts = { CSE: 0, CAPF: 0, CDS: 0, NDA: 0 };
+ const node = (id, kind, parentId, order, legacyOnly = false) =>
+  ({ id, label: id, kind, subjectId, parentId, order, legacyOnly, examCounts, questionCount: 0 });
+ const nodes = [
+  node('section', 'head', subjectId, 3),
+  node('direct-section', 'head', subjectId, 7),
+  node('first chapter', 'topic', 'section', 2),
+  node('weather', 'topic', 'section', 8),
+  node('retired', 'subtopic', 'weather', 1, true),
+  node('inherited chapter', 'topic', 'weather', 7),
+  node('nested chapter', 'topic', 'inherited chapter', 10),
+  node('nested leaf', 'subtopic', 'nested chapter', 100),
+  node('weather second', 'subtopic', 'weather', 100),
+  node('weather first', 'subtopic', 'weather', 100),
+  node('direct leaf', 'subtopic', 'direct-section', 100),
+ ];
+ const index = buildSelectionIndex({ subjects: [{ id: subjectId, label: 'GS', examCounts, questionCount: 0 }], nodes });
+ const display = id => scopeDisplayNumber(id, index);
+ assert.equal(display('section'), '1.');
+ assert.equal(display('direct-section'), '2.');
+ assert.equal(display('first chapter'), '1.');
+ assert.equal(display('weather'), '2.');
+ assert.equal(display('retired'), undefined);
+ assert.equal(display('inherited chapter'), '2.1');
+ assert.equal(display('nested chapter'), '2.1.1');
+ assert.equal(display('nested leaf'), '2.1.1.1');
+ assert.equal(display('weather first'), '2.2');
+ assert.equal(display('weather second'), '2.3');
+ assert.equal(display('direct leaf'), '2.1');
+});
 async function snapshot(recipe){const response=await fetchWorker('/api/practice-snapshots',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(recipe)});return{response,body:await response.json()};}
 test('working syllabus exposes all nine GS subjects, every empty subpart and precisely seven Current Affairs sections',async()=>{
   const data=await inventory();

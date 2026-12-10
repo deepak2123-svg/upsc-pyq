@@ -5,7 +5,7 @@ import { questionContentRevision,questionReview } from '../../../lib/question-re
 import { geomorphicReviewPlacements } from '../../../lib/geomorphic-review-placements';
 import { getPreparationInventory, preparationQuestionIds, getPreparationQuestions, preparationPathResolver } from '../../../lib/preparation-catalog';
 import { isPreparationExam } from '../../../lib/preparation-exams';
-import { wasCseGsPlacementSubject } from '../../../lib/prelims-pdf-projection';
+import { wasCseGsPlacementSubject, wasPdfGeographyPlacementSubject } from '../../../lib/prelims-pdf-projection';
 import { isCseCsat } from '../../../lib/cse-paper';
 import { allocateCustomPractice, CUSTOM_PRACTICE_MAX_QUESTIONS, customPracticeMix, customPracticePool, customPracticeViews } from "../../../lib/custom-practice";
 import { buildSelectionIndex } from "../../../lib/practice-selection";
@@ -233,7 +233,8 @@ export async function POST(request: Request) {
             const movedFromGeography = scope.subjectId === 'subject:geography'
               && geomorphicReviewPlacements.get(id)?.scope === 'prelims';
             const movedFromCseGs = preparationExam === 'CSE' && wasCseGsPlacementSubject(id, scope.subjectId);
-            if (preparationExam && !preparationSubjectIds.get(scope.subjectId)?.has(id) && !movedFromGeography && !movedFromCseGs) {
+            const movedFromPdfGeography = wasPdfGeographyPlacementSubject(id, scope.subjectId);
+            if (preparationExam && !preparationSubjectIds.get(scope.subjectId)?.has(id) && !movedFromGeography && !movedFromCseGs && !movedFromPdfGeography) {
               return NextResponse.json({ error: 'A saved question does not belong to this preparation subject.' }, { status: 400 });
             }
             if (liveIds && !liveIds.has(id)) restoredMembership = true;

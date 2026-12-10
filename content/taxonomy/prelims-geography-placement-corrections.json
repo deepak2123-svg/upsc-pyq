@@ -1,0 +1,72 @@
+{
+  "moves": {
+    "nda-2016-ii-60": {
+      "sourceTextHash": "f6aeaf1bf8271c8fe32f62ac44e22bd1610ff49c9f5b816fd2345d1edfadc3ef",
+      "from": "pdf-gs:geography/indian-geography/09/subtopic:geography:indian-geography:agriculture-and-irrigation:food-crops",
+      "to": "pdf-gs:geography/indian-geography/14/subtopic:geography:indian-geography:population-and-settlements:population-distribution",
+      "rationale": "Tests the relative populations of states in Census 2011."
+    },
+    "nda-2016-ii-129": {
+      "sourceTextHash": "50b9dd377b46dbe0e45c4843be71fb73828c1813c7d41cb04006417f5608c248",
+      "from": "pdf-gs:geography/indian-geography/09/subtopic:geography:indian-geography:agriculture-and-irrigation:food-crops",
+      "to": "pdf-gs:geography/indian-geography/14/subtopic:geography:indian-geography:population-and-settlements:population-distribution",
+      "rationale": "Tests the distribution of inhabited villages across states in Census 2011."
+    },
+    "nda-2018-ii-124": {
+      "sourceTextHash": "820669b491ee02e4639905f01d88c2c43d0528d5a00f1c95fef1755e2faf1d03",
+      "from": "pdf-gs:geography/indian-geography/09/subtopic:geography:indian-geography:agriculture-and-irrigation:crop-seasons",
+      "to": "pdf-gs:geography/indian-geography/09/subtopic:geography:indian-geography:agriculture-and-irrigation:commercial-crops",
+      "rationale": "Tests the historical introduction of a spice crop, chili, to India."
+    },
+    "nda-2016-ii-91": {
+      "sourceTextHash": "d785a604964193d9afa51c080c07f738b2fe1b24e83caae4dbd762210ae9897b",
+      "from": "pdf-gs:geography/physical-geography/10/subtopic:geography:physical-geography:atmospheric-pressure-winds-and-circulation:itcz",
+      "to": "pdf-gs:geography/world-geography/03/subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:warm-temperate-climates",
+      "rationale": "Tests the latitude, temperature and rainfall of the Mediterranean climate."
+    },
+    "nda-2016-i-91": {
+      "sourceTextHash": "28e2329906d4b322864a4bb2e9c07270398c51f0aae48f4165e36681a9361878",
+      "from": "pdf-gs:science/topics/05/subtopic:geography:physical-geography:universe-solar-system-shape-and-size-of-earth:the-moon-and-eclipses",
+      "to": "pdf-gs:geography/physical-geography/08/subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:revolution-and-seasons",
+      "rationale": "Equinox and solstice dates only. Keep the reviewed Revolution and Seasons membership and remove the extra Moon and Eclipses membership."
+    },
+    "nda-2017-ii-57": {
+      "sourceTextHash": "72b0bf45f693e0799fc69ceeb62ac495d02c06932451fd6bf7dc0d089f9f5a4d",
+      "from": "pdf-gs:geography/physical-geography/12/subtopic:geography:physical-geography:oceanography:ocean-currents",
+      "to": "pdf-gs:geography/physical-geography/12/subtopic:geography:physical-geography:oceanography:ocean-floor-relief",
+      "rationale": "Tests the ocean basin location of the Mariana Trench, an ocean-floor feature."
+    },
+    "nda-2018-i-99": {
+      "sourceTextHash": "704f2c531eae0613f79867f11939e8956325f8326dfb055d5a796a588fa515b4",
+      "from": "pdf-gs:geography/physical-geography/12/subtopic:geography:physical-geography:oceanography:ocean-currents",
+      "to": "pdf-gs:geography/physical-geography/04/subtopic:geography:physical-geography:geomorphic-processes-and-landforms:coastal-landforms",
+      "rationale": "Distinguishes coastal erosion features from depositional landforms."
+    },
+    "nda-2018-i-109": {
+      "sourceTextHash": "2535f2049bc4b1f1e352bc5324d76529e1587b419ce7de6f354132e322c6093e",
+      "from": "pdf-gs:geography/physical-geography/12/subtopic:geography:physical-geography:oceanography:ocean-currents",
+      "to": "pdf-gs:geography/physical-geography/02/subtopic:geography:physical-geography:plate-tectonics-earthquakes-volcanoes-and-mountain-building:plate-tectonics",
+      "rationale": "Connects the Ring of Fire’s convergent boundaries, seismic and volcanic activity, and trenches through subduction."
+    },
+    "nda-2018-ii-77": {
+      "sourceTextHash": "d0e830e9eb9c1ccf64d2790a4d994012e8550146461a8bd9b6b47495f9f4f3a9",
+      "from": "pdf-gs:geography/physical-geography/12/subtopic:geography:physical-geography:oceanography:ocean-currents",
+      "to": "pdf-gs:geography/physical-geography/12/subtopic:geography:physical-geography:oceanography:salinity",
+      "rationale": "Identifies the halocline by its sharp vertical salinity gradient."
+    }
+  },
+  "reviewedLeafLabels": {
+    "pdf-gs:geography/world-geography/01/reviewed/islands-and-peninsulas": "Great Nicobar and nearby islands",
+    "pdf-gs:geography/physical-geography/12/reviewed/ocean-currents": "Warm and cold current convergence",
+    "pdf-gs:geography/indian-geography/07/reviewed/atomic-minerals": "Monazite deposits and regulation",
+    "pdf-gs:geography/physical-geography/13/reviewed/fishing-grounds": "Fishing grounds at current boundaries",
+    "pdf-gs:geography/indian-geography/18/reviewed/regional-place-mapping": "Regional sites in the news"
+  },
+  "earthMotionLeaves": {
+    "pdf-gs:geography/physical-geography/08/subtopic:geography:physical-geography:universe-solar-system-shape-and-size-of-earth:the-sun": "Earth’s orbit and day–night cycle",
+    "pdf-gs:geography/physical-geography/08/subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:all-motions-of-the-earth": "Day and night at different latitudes",
+    "pdf-gs:geography/physical-geography/08/subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:revolution-and-seasons": "Revolution and Seasons",
+    "pdf-gs:geography/physical-geography/08/reviewed/earth-s-revolution-and-seasons": "Effects of Earth’s revolution",
+    "pdf-gs:geography/physical-geography/08/reviewed/solstices-and-seasons": "Solstices and seasons"
+  }
+}

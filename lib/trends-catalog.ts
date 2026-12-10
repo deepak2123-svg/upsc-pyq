@@ -1,5 +1,6 @@
 import {combinedQuestions} from './combined-question-bank';
 import {getPreparationInventory,preparationPathResolver} from './preparation-catalog';
+import {isReviewedPdfGeographyPlacement} from './prelims-pdf-projection';
 import {reviewedThematicLeaves} from './thematic-placement-releases';
 import {PREPARATION_EXAMS,type PreparationExam} from './preparation-exams';
 import {questionEligible} from './question-review';
@@ -37,7 +38,7 @@ function thematicPlacements(){
     const key=`${exam}:${questionId}`;
     const reviewed = reviewedThematicLeaves(inventory, questionId).find(row=>row.viewId===view.id&&row.role==='primary');
     const question = questionsById.get(questionId);
-    const path=primaryPaths?.get(questionId);
+    const path=primaryPaths?.get(questionId) ?? (question && isReviewedPdfGeographyPlacement(questionId,leaf.id) ? resolve(question) : undefined);
     if (reviewed?.leafId===leaf.id && question && (!question.sourcePaperName || question.sourcePaperName===view.paper)) {
       placements.set(key,{...placement,path:resolve(question,{viewId:view.id,scopeIds:[leaf.id]})});
     } else if (!reviewed && leaf.id===path?.subtopicId) placements.set(key,{...placement,path});

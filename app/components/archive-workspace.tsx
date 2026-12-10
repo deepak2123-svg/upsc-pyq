@@ -187,6 +187,11 @@ export function ArchiveWorkspace({ initialInventory: encodedInventory, initialEx
   const [viewId, setViewId] = useState(defaultView);
   const [workingInventory,setWorkingInventory]=useState(initialInventory);
   const baseIndex=useMemo(()=>buildSelectionIndex(initialInventory),[initialInventory]);
+  const resolveScope = useCallback((scope: unknown) => {
+    if (typeof scope !== 'string') return undefined;
+    const id = initialInventory.scopeRedirects?.[scope] ?? scope;
+    return baseIndex.nodesById.has(id) ? id : undefined;
+  }, [baseIndex, initialInventory]);
   const index = useMemo(() => buildSelectionIndex(workingInventory), [workingInventory]);
   const [paths, setPaths] = useState<SelectionPaths>({});
   const [focusId, setFocusId] = useState<string>();
@@ -281,10 +286,11 @@ export function ArchiveWorkspace({ initialInventory: encodedInventory, initialEx
           else if (Object.keys(savedPaths).length) setEnabledExams(PYQ_EXAMS.filter((exam) => Object.values(savedPaths).some((exams) => exams.includes(exam))));
           const savedExpanded = Array.isArray(draft.expandedIds) ? draft.expandedIds.filter((id: unknown): id is string => typeof id === "string" && baseIndex.nodesById.has(id)) : [];
           setExpandedIds(savedExpanded);
-          if (typeof draft.focusId === "string" && baseIndex.nodesById.has(draft.focusId)) {
-            restoredFocusId=draft.focusId;
-            setFocusId(draft.focusId);
-            const currentPath = ancestors(draft.focusId, baseIndex).map((node) => node.id);
+          const savedFocus = resolveScope(draft.focusId);
+          if (savedFocus) {
+            restoredFocusId=savedFocus;
+            setFocusId(savedFocus);
+            const currentPath = ancestors(savedFocus, baseIndex).map((node) => node.id);
             setExpandedIds(currentPath);
           }
           if (draft.version >= 4 && (draft.count === "all" || Number.isInteger(draft.count) && draft.count > 0 && draft.count <= 5000)) setCount(draft.count);
@@ -310,7 +316,7 @@ export function ArchiveWorkspace({ initialInventory: encodedInventory, initialEx
     if (requestedView) setViewId(requestedView.id);
     const historyEntry = window.history.state?.pyqLibrary;
     let locationId=urlScope!==null||historyEntry?.draftKey===draftKey
-      ? (urlScope&&baseIndex.nodesById.has(urlScope)?urlScope:undefined)
+      ? resolveScope(urlScope)
       : restoredFocusId;
     if(requestedView&&urlScope===null&&locationId&&!requestedView.subjectIds.includes(baseIndex.nodesById.get(locationId)?.subjectId||''))locationId=undefined;
     const landing=preparationLandingScope(preparationExam,requestedView||views?.find(view=>view.id===restoredViewId));
@@ -318,7 +324,7 @@ export function ArchiveWorkspace({ initialInventory: encodedInventory, initialEx
     setFocusId(locationId);
     setExpandedIds(locationId?ancestors(locationId,baseIndex).map(node=>node.id):[]);
     setRestored(true);
-  }, [draftKey, initialInventory, baseIndex, initialExam, views, defaultView, preparationExam, availableYearsByExam]);
+  }, [draftKey, initialInventory, baseIndex, initialExam, views, defaultView, preparationExam, availableYearsByExam, resolveScope]);
   useEffect(() => {
     if (!restored) return;
     const url = new URL(window.location.href);
@@ -331,7 +337,7 @@ export function ArchiveWorkspace({ initialInventory: encodedInventory, initialEx
       const scope = new URL(window.location.href).searchParams.get("scope");
       const view = new URL(window.location.href).searchParams.get('view');
       if (views?.some(item => item.id === view)) setViewId(view!);
-      const locationId = scope && baseIndex.nodesById.has(scope) ? scope : undefined;
+      const locationId = resolveScope(scope);
       const entry = window.history.state?.pyqLibrary;
       restoreFolderPosition.current = entry?.draftKey === draftKey ? entry : {};
       setFocusId(locationId);
@@ -340,7 +346,7 @@ export function ArchiveWorkspace({ initialInventory: encodedInventory, initialEx
     }
     window.addEventListener("popstate", restoreLocation);
     return () => window.removeEventListener("popstate", restoreLocation);
-  }, [restored, draftKey, baseIndex, focusId, views]);
+  }, [restored, draftKey, baseIndex, focusId, views, resolveScope]);
   useLayoutEffect(() => {
     const destination = restoreFolderPosition.current;
     if (!restored || !destination) return;

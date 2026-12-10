@@ -292,11 +292,28 @@ function prelimsFolderNumber(node: ScopeNode, index: SelectionIndex, subjectIds?
   if (node.legacyOnly) return undefined;
   if (node.kind === "head" && node.subjectId === "subject:csat") return node.order;
   if (!node.subjectId.startsWith("subject:pdf-gs:")) return undefined;
-  const position = node.kind === "head"
-    ? index.childrenById.get(node.subjectId)?.filter(sibling=>!sibling.legacyOnly).findIndex(sibling=>sibling.id===node.id)
-    : node.kind === "subject" ? subjectIds?.indexOf(node.id) : undefined;
-  if (position === undefined) return undefined;
-  return position < 0 ? undefined : position + 1;
+  if (node.kind === "head") return visibleSiblingNumber(node, index);
+  const position = node.kind === "subject" ? subjectIds?.indexOf(node.id) : undefined;
+  return position !== undefined && position >= 0 ? position + 1 : undefined;
+}
+
+function visibleSiblingNumber(node: ScopeNode, index: SelectionIndex): number | undefined {
+  if (!node.parentId || node.legacyOnly) return undefined;
+  const position = index.childrenById.get(node.parentId)?.filter(sibling => !sibling.legacyOnly)
+    .findIndex(sibling => sibling.id === node.id);
+  return position !== undefined && position >= 0 ? position + 1 : undefined;
+}
+
+/** Display the syllabus sequence, even when projected scopes share a sort order. */
+function pdfGsChapterNumber(node: PracticeInventoryNode, index: SelectionIndex): string | undefined {
+  const number = visibleSiblingNumber(node, index);
+  if (number === undefined) return undefined;
+  const parent = node.parentId ? index.nodesById.get(node.parentId) : undefined;
+  if (!parent || parent.kind === "subject" || (node.kind === "topic" && parent.kind === "head")) return `${number}.`;
+  const prefix = parent.kind === "head"
+    ? visibleSiblingNumber(parent, index)?.toString()
+    : pdfGsChapterNumber(parent, index)?.replace(/\.$/, "");
+  return prefix ? `${prefix}.${number}` : undefined;
 }
 
 /** Inline syllabus numbering, retaining decimal numbers for subparts. */
@@ -305,6 +322,9 @@ export function scopeDisplayNumber(scopeId: string, index: SelectionIndex, subje
   if (!node) return undefined;
   const folderNumber = prelimsFolderNumber(node, index, subjectIds);
   if (folderNumber !== undefined) return `${folderNumber}.`;
+  if (node.subjectId.startsWith("subject:pdf-gs:") && (node.kind === "topic" || node.kind === "subtopic")) {
+    return pdfGsChapterNumber(node, index);
+  }
   if (node.kind === "topic") return `${node.order}.`;
   if (node.kind === "head") {
     const subject = index.nodesById.get(node.subjectId)?.label;

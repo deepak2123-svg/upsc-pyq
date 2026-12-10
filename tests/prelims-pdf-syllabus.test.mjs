@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import syllabus from '../content/taxonomy/prelims-pdf-v1.json' with {type:'json'};
 import crosswalk from '../content/taxonomy/prelims-pdf-crosswalk.json' with {type:'json'};
+import geographyCorrections from '../content/taxonomy/prelims-geography-placement-corrections.json' with {type:'json'};
 import legacy from '../content/taxonomy/upsc-prelims-v2-draft.json' with {type:'json'};
 import capf2022 from '../content/capf-2022-i-official-paper.json' with {type:'json'};
 import capf2024 from '../content/capf-2024-i-official-paper.json' with {type:'json'};
@@ -74,6 +75,54 @@ test('Geography and History lead the seven PDF headings and all 183 checklist to
       .map(node=>node.id.slice(node.id.indexOf('/subtopic:')+1)));
     assert.equal(physicalKeys.size,93,'retain the original 92 Physical Geography filters and the reviewed arid-basin addition');
   }
+});
+
+test('Geography uses the reviewed homes and retains existing leaf and folder links across GS views', async () => {
+  const physical = 'pdf-gs:geography/physical-geography';
+  const motionsId = physical + '/20';
+  const motionLeaves = Object.keys(geographyCorrections.earthMotionLeaves);
+  const oldMotionFolder = physical + '/08/latitudes-longitudes-time-and-motions-of-the-earth';
+  for (const [exam, data] of inventory) {
+    const byId = new Map(data.nodes.map(node => [node.id, node]));
+    assert.equal(byId.get(physical + '/20').label, 'Earth’s motions and seasons');
+    assert.equal(data.scopeRedirects[oldMotionFolder], motionsId);
+    assert.equal(data.scopeRedirects[physical + '/10/atmospheric-pressure-winds-and-circulation'], physical + '/10');
+    assert.equal(byId.has(oldMotionFolder), false);
+    assert.deepEqual(data.nodes.filter(node => node.parentId === motionsId && !node.legacyOnly).map(node => node.id).sort(), [...motionLeaves].sort());
+    const distinct = new Set(motionLeaves.flatMap(id => Object.values(byId.get(id).questionIdsByExam).flat()));
+    assert.equal(byId.get(motionsId).questionCount, distinct.size);
+    assert.equal(distinct.size, 18);
+    for (const [id, {from, to}] of Object.entries(geographyCorrections.moves)) {
+      assert.ok(byId.get(to)?.questionIdsByExam.NDA.includes(id), `${exam} ${id}`);
+      assert.ok(!byId.get(from)?.questionIdsByExam.NDA.includes(id), `${exam} ${id}`);
+    }
+    const sun = byId.get(motionLeaves.find(id => id.endsWith(':the-sun')));
+    const response = await request(url, recipe(exam, [sun], 'CDS'));
+    assert.equal(response.status, 201);
+    const snapshot = await response.json();
+    assert.deepEqual(snapshot.questions.map(question => question.id).sort(), ['cds-2015-1-6', 'cds-2016-1-29']);
+    assert.ok(snapshot.questions.every(question =>
+      question.topic === 'Earth’s motions and seasons' && !Object.hasOwn(question, 'answer')
+    ));
+  }
+});
+
+test('a frozen Science selection still opens the equinox question at its original saved location', async () => {
+  const exam = 'CSE';
+  const data = inventory.get(exam);
+  const id = 'nda-2016-i-91';
+  const source = data.nodes.find(node => node.id === geographyCorrections.moves[id].from);
+  const saved = {
+    id: source.id, label: source.label, subjectId: source.subjectId, parentId: source.parentId, order: source.order,
+    questionIdsByExam: {CSE: [], CAPF: [], CDS: [], NDA: [id]},
+  };
+  const response = await request(url, {
+    ...recipe(exam, [source], 'NDA'),
+    taxonomyVersion: data.taxonomyVersion.replace(':geography-review-2026-12', ''),
+    frozenScopes: [saved],
+  });
+  assert.equal(response.status, 201);
+  assert.deepEqual((await response.json()).questions.map(question => question.id), [id]);
 });
 
 test('shared GS includes reviewed CAPF sources in the exact PDF leaf in every supported view', async () => {
