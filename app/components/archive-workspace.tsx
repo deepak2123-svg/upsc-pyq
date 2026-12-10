@@ -8,6 +8,7 @@ import { PYQ_EXAMS, PYQ_EXAM_COLORS, type PyqExam } from "../../lib/pyq-exams";
 import type { PracticeInventoryNode, SubjectPracticeInventory } from "../../lib/pyq-catalog";
 import type { PracticeOrder, PracticeRecipeV3, PracticeRecipeV4, PracticeSnapshot } from "../../lib/practice-types";
 import { createLocalAttempt } from "../../lib/practice-store";
+import { hasOwn } from "../../lib/has-own";
 import { addScope, ancestors, buildSelectionIndex, defaultSources, removeScope, restoreVersionedPaths, selectedScopeIds, selectionCounts, selectionCountsByYears, type SelectionPaths } from "../../lib/practice-selection";
 import {coalesceCoveredDraftScopes,freezeSelectionMembership,restoreFrozenSelection} from '../../lib/practice-draft-membership';
 import {unpackExplorerInventory, type PageExplorerInventory} from '../../lib/preparation-explorer-inventory';
@@ -236,7 +237,7 @@ export function ArchiveWorkspace({ initialInventory: encodedInventory, initialEx
       if (event.key === "Escape") { setSyllabusOpen(false); setTestPanelOpen(false); }
       if (event.key !== "Tab") return;
       const elements = focusable();
-      const first = elements[0]; const last = elements.at(-1);
+      const first = elements[0]; const last = elements[elements.length - 1];
       if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
     }
@@ -394,7 +395,7 @@ export function ArchiveWorkspace({ initialInventory: encodedInventory, initialEx
   const focusPath = current ? ancestors(current.id, index) : [];
   const hasExplicitSelection = selectedIds.length > 0;
   const summaryActionLabel = "Finalise test →";
-  const sourceLeaves = [...index.nodesById.values()].filter((node):node is PracticeInventoryNode => node.kind === "subtopic" && Object.hasOwn(paths, node.id));
+  const sourceLeaves = [...index.nodesById.values()].filter((node):node is PracticeInventoryNode => node.kind === "subtopic" && hasOwn(paths, node.id));
   const matrixYears=[...new Set(PYQ_EXAMS.flatMap(exam=>availableYearsByExam[exam]))].sort((a,b)=>a-b);
   const matrixLeaves=sourceLeaves.length?sourceLeaves:[...index.nodesById.values()].filter((node):node is PracticeInventoryNode=>node.kind==="subtopic"&&!node.legacyOnly);
   const sourceYearCounts=Object.fromEntries(PYQ_EXAMS.map(exam=>{
@@ -402,7 +403,7 @@ export function ArchiveWorkspace({ initialInventory: encodedInventory, initialEx
     const counts=Object.fromEntries(matrixYears.map(year=>[year,[...ids].filter(id=>workingInventory.questionYearsById[id]===year).length]));
     return [exam,counts];
   })) as Record<PyqExam,Record<number,number>>;
-  const allSourceLeaves = [...index.nodesById.values()].filter((node) => node.kind === "subtopic" && Object.hasOwn(paths, node.id));
+  const allSourceLeaves = [...index.nodesById.values()].filter((node) => node.kind === "subtopic" && hasOwn(paths, node.id));
   const setupSourceMetrics = Object.fromEntries(PYQ_EXAMS.map((exam) => {
     const eligible = allSourceLeaves.filter((leaf) => paths[leaf.id]?.includes(exam) && leaf.examCounts[exam] > 0);
     const enabled = enabledExams.includes(exam) ? eligible : [];
@@ -622,7 +623,7 @@ export function ArchiveWorkspace({ initialInventory: encodedInventory, initialEx
             const node = index.nodesById.get(id)!;
             const context = ancestors(id, index).slice(0, -1).map((parent) => parent.label).join(" › ");
             const leaves = index.leavesById.get(id) || [];
-            const selectedPaths = Object.fromEntries(leaves.filter(leaf => Object.hasOwn(filteredPaths, leaf.id)).map(leaf => [leaf.id, filteredPaths[leaf.id]]));
+            const selectedPaths = Object.fromEntries(leaves.filter(leaf => hasOwn(filteredPaths, leaf.id)).map(leaf => [leaf.id, filteredPaths[leaf.id]]));
             const metric = selectionCountsByYears(selectedPaths, index, workingInventory.questionYearsById, selectedYearsByExam);
             return <li key={id}>
               <span className="test-item-number" aria-hidden="true">{format(position + 1)}</span>

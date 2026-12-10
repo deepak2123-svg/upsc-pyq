@@ -5,6 +5,7 @@ import type {
   PyqExam,
   SubjectPracticeInventory,
 } from "./pyq-catalog";
+import { hasOwn } from "./has-own.ts";
 
 /** Presence selects a leaf; an empty list intentionally selects no sources. */
 export type SelectionPaths = Record<string, PyqExam[]>;
@@ -22,7 +23,7 @@ export type SelectionState = "none" | "partial" | "all";
 
 const EXAMS: readonly PyqExam[] = ["CSE", "CAPF", "CDS", "NDA"];
 const emptyCounts = (): ExamCounts => ({ CSE: 0, CAPF: 0, CDS: 0, NDA: 0 });
-const hasPath = (paths: SelectionPaths, id: string) => Object.hasOwn(paths, id);
+const hasPath = (paths: SelectionPaths, id: string) => hasOwn(paths, id);
 function questionIdsForPaths(paths: SelectionPaths, index: SelectionIndex): Set<string> | null {
   const ids = new Set<string>();
   for (const [id, exams] of Object.entries(paths)) {

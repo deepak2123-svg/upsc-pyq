@@ -17,7 +17,7 @@ function PromptText({ value, underlined = [], boldItalic = [], interactive }: {
       ? <strong key={index}><em>{part}</em></strong>
       : <PromptText key={index} value={part} underlined={underlined} interactive={interactive}/>)}</>;
   }
-  const words=underlined.filter(Boolean).toSorted((a,b)=>b.length-a.length);
+  const words=underlined.filter(Boolean).sort((a,b)=>b.length-a.length);
   if(!words.length)return <MathText value={value} interactive={interactive}/>;
   const expression=new RegExp(`(${words.map(word=>word.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')})`,'g');
   return <>{value.split(expression).map((part,index)=>words.includes(part)?<u key={index}><MathText value={part} interactive={interactive}/></u>:<MathText key={index} value={part} interactive={interactive}/>)}</>;

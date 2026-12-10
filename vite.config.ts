@@ -11,6 +11,11 @@ const { d1, r2 } = hostingConfig;
 // macOS Seatbelt blocks FSEvents, so Codex previews need polling for HMR.
 const isCodexSeatbeltSandbox = process.env.CODEX_SANDBOX === "seatbelt";
 
+// Classroom displays still ship browsers older than Vite’s default Chrome 111 target.
+const clientEnvironment = {
+  client: { build: { target: ["chrome89", "edge89", "firefox114", "safari16.4", "ios16.4"] } },
+};
+
 const localBindingConfig = {
   main: "./worker/index.ts",
   compatibility_flags: ["nodejs_compat"],
@@ -52,6 +57,7 @@ export default defineConfig(async () => {
     const { nitro } = await import("nitro/vite");
 
     return {
+      environments: clientEnvironment,
       server: isCodexSeatbeltSandbox
         ? { watch: { useFsEvents: false, usePolling: true } }
         : undefined,
@@ -64,6 +70,7 @@ export default defineConfig(async () => {
   const cdsGkPreview = process.env.VERCEL_ENV !== "production" && process.env.UPSC_CDS_GK_PILOT_PREVIEW === "1";
 
   return {
+    environments: clientEnvironment,
     define: cdsGkPreview ? { "process.env.UPSC_CDS_GK_PILOT_PREVIEW": JSON.stringify("1") } : undefined,
     server: isCodexSeatbeltSandbox
       ? { watch: { useFsEvents: false, usePolling: true } }

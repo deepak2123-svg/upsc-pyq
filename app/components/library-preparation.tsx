@@ -15,8 +15,8 @@ type Props = {
 };
 
 export function LibraryPreparation({ exam, views, activeView, pendingExam, onPrefetchExam, disabled, onExam, onView }: Props) {
-  const papers = exam === "NDA"
-    ? views?.toSorted((a, b) => Number(b.paper === "GAT") - Number(a.paper === "GAT"))
+  const papers = exam === "NDA" && views
+    ? [...views].sort((a, b) => Number(b.paper === "GAT") - Number(a.paper === "GAT"))
     : views;
 
   return <section className="library-quick-preparation" aria-label="Preparation">

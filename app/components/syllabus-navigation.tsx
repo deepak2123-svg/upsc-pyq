@@ -37,7 +37,7 @@ export function SyllabusNavigation({
   onBrowseRoot,
   onToggle,
 }: SyllabusNavigationProps) {
-  const activeId = focusPath.at(-1)?.id;
+  const activeId = focusPath[focusPath.length - 1]?.id;
   const activePathIds = new Set(focusPath.map((node) => node.id));
   const expanded = new Set(expandedIds);
   const subject = focusPath.find((node) => node.kind === "subject");

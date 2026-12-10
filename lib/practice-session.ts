@@ -11,6 +11,7 @@ import officialNda2022IKeyRevisions from '../content/nda-2022-i-key-revisions.js
 import officialNda2021IIKeyRevisions from '../content/nda-2021-ii-key-revisions.json' with {type:'json'};
 import { questionExclusion, questionReviewRevision } from './question-review.ts';
 import {feedbackAnswerOptions,feedbackAcceptsOption} from './answer-options.ts';
+import { hasOwn } from './has-own.ts';
 
 export { practiceDurationMinutes, safePracticeReturnPath } from "./practice-types.ts";
 
@@ -66,11 +67,11 @@ export function hasCompleteFeedback(attempt: LocalAttempt) {
     const feedback = attempt.feedback[question.id];
     const exclusion = questionExclusion(question.id, question.contentRevision ?? 0);
     if (exclusion) return Boolean(feedback && feedback.disposition === 'excluded' && feedback.correct === null && feedback.correctAnswer === null && feedback.exclusionReason === exclusion && (feedback.reviewRevision ?? 0) === questionReviewRevision(question.id));
-    return Boolean(feedback && feedback.disposition !== 'excluded' && typeof feedback.correctAnswer === 'string' && Object.hasOwn(question.options, feedback.correctAnswer)
+    return Boolean(feedback && feedback.disposition !== 'excluded' && typeof feedback.correctAnswer === 'string' && hasOwn(question.options, feedback.correctAnswer)
       && (feedback.reviewRevision ?? 0) === questionReviewRevision(question.id)
       && (feedback.answerKeyRevision ?? 0) === answerKeyRevision(question.id)
       && (!feedback.correctAnswers || (Array.isArray(feedback.correctAnswers) && feedback.correctAnswers.length > 1 && new Set(feedback.correctAnswers).size === feedback.correctAnswers.length && feedback.correctAnswers.includes(feedback.correctAnswer)))
-      && feedbackAnswerOptions(feedback).every(option=>Object.hasOwn(question.options,option))
+      && feedbackAnswerOptions(feedback).every(option=>hasOwn(question.options,option))
       && feedback.correct === feedbackAcceptsOption(feedback,attempt.answers[question.id]));
   });
 }
@@ -93,8 +94,8 @@ export async function requestAnswerFeedback(attempt: LocalAttempt): Promise<Reco
     return item && item.disposition !== 'excluded' && typeof item.correct === "boolean" && typeof item.correctAnswer === "string"
       && (item.reviewRevision ?? 0) === questionReviewRevision(question.id)
       && (item.answerKeyRevision ?? 0) === answerKeyRevision(question.id)
-      && Object.hasOwn(question.options, item.correctAnswer)
-      && (!item.correctAnswers||(Array.isArray(item.correctAnswers)&&item.correctAnswers.length>1&&new Set(item.correctAnswers).size===item.correctAnswers.length&&item.correctAnswers.includes(item.correctAnswer)&&item.correctAnswers.every(option=>Object.hasOwn(question.options,option))))
+      && hasOwn(question.options, item.correctAnswer)
+      && (!item.correctAnswers||(Array.isArray(item.correctAnswers)&&item.correctAnswers.length>1&&new Set(item.correctAnswers).size===item.correctAnswers.length&&item.correctAnswers.includes(item.correctAnswer)&&item.correctAnswers.every(option=>hasOwn(question.options,option))))
       && (item.explanation === null || typeof item.explanation === "string");
   })) throw new Error("The answer sheet was incomplete. Your submitted answers are saved; please retry.");
   return feedback;

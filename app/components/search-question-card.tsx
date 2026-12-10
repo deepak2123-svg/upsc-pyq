@@ -30,7 +30,7 @@ export function SearchQuestionCard({ question }: { question: PyqSearchResult }) 
   const levels = syllabus
     ? [...new Set([syllabus.subject, syllabus.head, syllabus.chapter, syllabus.subtopic].map(level => level.trim()).filter(Boolean))]
     : [];
-  const leaf = levels.at(-1);
+  const leaf = levels[levels.length - 1];
   const ancestors = levels.slice(0, -1);
   const location = syllabus && leaf ? '/prepare/' + syllabus.target + '?' + new URLSearchParams({
     scope: syllabus.scopeId,

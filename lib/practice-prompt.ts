@@ -40,7 +40,7 @@ function reflowPromptLines(lines: string[]): string[] {
       paragraphOpen = false;
       continue;
     }
-    const previous = result.at(-1);
+    const previous = result[result.length - 1];
     if (paragraphOpen && previous && !sentenceBoundary.test(previous)
       && !structuralLine.test(line) && !/[|\n\r]/.test(previous + line)
       && !previous.includes("\\[") && !line.includes("\\[") && !standaloneMath.test(previous)
@@ -101,7 +101,8 @@ function inlineErrorLineBlock(lines: string[]): PracticePromptBlock | null {
     return { marker: `(${match[1].toLowerCase()})`, text };
   });
   if (line.slice(start).trim() || segments.some(segment => !segment.text)) return null;
-  if (segments.at(-1)?.marker === "(d)" && /^no\s+error\.?$/i.test(segments.at(-1)!.text)) segments.pop();
+  const last = segments[segments.length - 1];
+  if (last?.marker === "(d)" && /^no\s+error\.?$/i.test(last.text)) segments.pop();
   return segments.length >= 3 ? { kind: "error-line", segments } : null;
 }
 

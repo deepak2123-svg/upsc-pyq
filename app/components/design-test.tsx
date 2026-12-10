@@ -38,14 +38,14 @@ function getLocation(exam: unknown, viewId: unknown, step: unknown): BuilderLoca
 function selectYears({ yearMode, chosenYears, fromYear, toYear }: Pick<Draft, "yearMode" | "chosenYears" | "fromYear" | "toYear">, available: number[]) {
   if (yearMode === "all") return undefined;
   if (yearMode === "individual") return available.filter(year => chosenYears.includes(year));
-  const from = fromYear ?? available.at(-1);
+  const from = fromYear ?? available[available.length - 1];
   const to = toYear ?? available[0];
   return available.filter(year => year >= (from ?? Infinity) && year <= (to ?? -Infinity));
 }
 
 function yearsLabel(draft: Draft, years: number[] | undefined) {
   if (!years) return "All years";
-  if (draft.yearMode === "range" && years.length > 1) return `${years.at(-1)}–${years[0]}`;
+  if (draft.yearMode === "range" && years.length > 1) return `${years[years.length - 1]}–${years[0]}`;
   return years.join(", ");
 }
 
@@ -66,8 +66,9 @@ function YearFilters({ draft, availableYears, onChange }: {
   onChange: (changes: Partial<Draft>) => void;
 }) {
   const { yearMode, chosenYears } = draft;
+  const oldestYear = availableYears[availableYears.length - 1];
   function changeBoundary(boundary: "fromYear" | "toYear", year: number) {
-    const from = draft.fromYear ?? availableYears.at(-1) ?? year;
+    const from = draft.fromYear ?? oldestYear ?? year;
     const to = draft.toYear ?? availableYears[0] ?? year;
     onChange(boundary === "fromYear"
       ? { fromYear: year, toYear: Math.max(year, to) }
@@ -81,7 +82,7 @@ function YearFilters({ draft, availableYears, onChange }: {
         <button type="button" key={mode} aria-pressed={yearMode === mode} onClick={() => onChange({ yearMode: mode })}>{label}</button>)}
     </div>
     {yearMode === "range" ? <div className="design-filter-range">
-      <label>From year<select value={draft.fromYear ?? availableYears.at(-1) ?? ""}
+      <label>From year<select value={draft.fromYear ?? oldestYear ?? ""}
         onChange={event => changeBoundary("fromYear", Number(event.target.value))}>
         {availableYears.map(year => <option key={year}>{year}</option>)}
       </select></label>

@@ -1,6 +1,6 @@
 "use client";
 
-import { openDB, type DBSchema } from "idb";
+import { openDB, type DBSchema, type IDBPDatabase } from "idb";
 import { practiceDurationMinutes, safePracticeReturnPath, type Bookmark, type LocalAttempt, type PracticeSnapshot } from "./practice-types";
 
 interface PracticeDb extends DBSchema {
@@ -8,19 +8,37 @@ interface PracticeDb extends DBSchema {
   bookmarks: { key: string; value: Bookmark; indexes: { "by-saved": string } };
 }
 
-const dbPromise = typeof window === "undefined" ? null : openDB<PracticeDb>("upscpuraan-pyq", 2, {
-  upgrade(db, oldVersion) {
-    if (oldVersion < 1) {
-      const attempts = db.createObjectStore("attempts", { keyPath: "id" });
-      attempts.createIndex("by-updated", "updatedAt");
-      const bookmarks = db.createObjectStore("bookmarks", { keyPath: "questionId" });
-      bookmarks.createIndex("by-saved", "savedAt");
-    }
-  },
-});
+let dbPromise: Promise<IDBPDatabase<PracticeDb>> | undefined;
+
+function openPracticeDatabase() {
+  return new Promise<IDBPDatabase<PracticeDb>>((resolve, reject) => {
+    let blocked = false;
+    void openDB<PracticeDb>("upscpuraan-pyq", 2, {
+      blocked() {
+        blocked = true;
+        reject(new Error("Close other UPSC Puraan tabs and try again to open practice storage."));
+      },
+      upgrade(db, oldVersion) {
+        if (oldVersion < 1) {
+          const attempts = db.createObjectStore("attempts", { keyPath: "id" });
+          attempts.createIndex("by-updated", "updatedAt");
+          const bookmarks = db.createObjectStore("bookmarks", { keyPath: "questionId" });
+          bookmarks.createIndex("by-saved", "savedAt");
+        }
+      },
+    }).then((db) => {
+      if (blocked) db.close();
+      else resolve(db);
+    }, reject);
+  });
+}
 
 async function database() {
-  if (!dbPromise) throw new Error("Local practice storage is available in the browser only.");
+  if (typeof window === "undefined") throw new Error("Local practice storage is available in the browser only.");
+  dbPromise ??= openPracticeDatabase().catch((cause: unknown) => {
+    dbPromise = undefined;
+    throw new Error("This browser could not open practice storage. Allow browser storage, close other UPSC Puraan tabs, and try again.", { cause });
+  });
   return dbPromise;
 }
 

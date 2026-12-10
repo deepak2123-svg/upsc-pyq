@@ -53,7 +53,7 @@ export function PaperPracticeWorkspace({ rows, years }: { rows: PaperPracticeRow
   }
 
   const selectedPapers = selected.flatMap(key => {
-    const year = Number(key.split(':').at(-1));
+    const year = Number(key.slice(key.lastIndexOf(':') + 1));
     const row = rows.map(displayRow).find(item => key === `${item.id}:${year}`);
     return row ? [{ key, year, row, count: row.counts[year] || 0, withdrawn: row.withdrawnByYear[year] ?? [], coverage: row.coverage?.[year] }] : [];
   }).sort((a, b) => b.year - a.year || a.row.exam.localeCompare(b.row.exam) || a.row.paper.localeCompare(b.row.paper));
