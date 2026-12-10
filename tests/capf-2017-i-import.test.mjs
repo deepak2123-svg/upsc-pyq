@@ -7,16 +7,20 @@ import policy from '../content/capf-2017-i-official-review-policy.json' with {ty
 import key from '../content/audits/capf-2017-i/series-a-key.json' with {type:'json'};
 
 const worker = import('../dist/server/index.js');
-async function post(path, body) {
+async function request(path, init) {
   const { default: app } = await worker;
   const response = await app.fetch(
-    new Request('http://localhost' + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }),
+    new Request('http://localhost' + path, init),
     { ASSETS: { fetch: async () => new Response(null, { status: 404 }) } },
     { waitUntil() {}, passThroughOnException() {} },
   );
   const result = await response.json();
   assert.ok(response.ok, JSON.stringify(result));
   return result;
+}
+
+function post(path, body) {
+  return request(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
 }
 
 test('CAPF 2017 matches the archived Series A key and preserves all printed numbers', async () => {
@@ -82,4 +86,34 @@ test('CAPF 2017 preserves historical revisions and the duplicate alias', async (
   });
   assert.match(result.feedback[revised].exclusionReason, /predates a material correction/);
   assert.match(result.feedback[alias].exclusionReason, /Duplicate source question/);
+});
+test('CAPF 2017 uses its source identity and reviewed membership in NDA custom Mathematics', async () => {
+  const occurrence = 'capf-2017-i-109';
+  const corrected = 'cds-2017-2017-41';
+  const duplicate = 'cds-2017-2017-26';
+  const withdrawn = 'capf-2017-i-25';
+  const scopeId = 'subtopic:nda-mathematics:nda-mathematics:sequence-and-series:arithmetic-progressions';
+  const inventory = await request('/api/pyqs/inventory?preparationExam=NDA');
+  const leaves = inventory.nodes.filter(node => node.kind === 'subtopic' && !node.legacyOnly);
+  const leaf = leaves.find(node => node.id === scopeId);
+  assert.ok(leaf?.questionIdsByExam.CAPF.includes(occurrence));
+  assert.ok(leaves.some(node => node.questionIdsByExam?.CAPF.includes(corrected)));
+  for (const { id, questionIdsByExam } of leaves) {
+    assert.ok(!questionIdsByExam?.CDS.includes(corrected), id);
+    for (const ids of Object.values(questionIdsByExam ?? {})) {
+      assert.ok(!ids.includes(duplicate) && !ids.includes(withdrawn), id);
+    }
+  }
+
+  const eligible = leaf.questionIdsByExam.CAPF.filter(id => inventory.questionYearsById[id] === 2017);
+  const snapshot = await post('/api/practice-snapshots', {
+    version: 6, preparationExam: 'NDA', viewId: 'nda-maths', taxonomyVersion: inventory.taxonomyVersion,
+    sources: ['CAPF'], years: [2017], topicQuotas: [{ scopeId, count: eligible.length }], order: 'newest',
+  });
+  assert.deepEqual(new Set(snapshot.questions.map(question => question.id)), new Set(eligible));
+  assert.equal(snapshot.taxonomyVersion, inventory.taxonomyVersion);
+  assert.match(snapshot.classificationRevision, /^thematic-[a-f0-9]{20}$/);
+  assert.ok(snapshot.questions.every(question => question.exam === 'CAPF' && question.year === 2017 && !Object.hasOwn(question, 'answer')));
+  assert.deepEqual(snapshot.questions.find(question => question.id === occurrence).classification,
+    { revision: 'capf-2017-i-thematic-v1', scope: 'prelims', tag: 'Static' });
 });

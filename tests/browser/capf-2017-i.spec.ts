@@ -26,6 +26,7 @@ test('CAPF 2017 shows the archived final key, all original numbers and unscored 
   const key = new Map(entries.map(([n, value]) => [Number(n), value.trim()]));
   expect(key.size).toBe(125);
   for (const q of release.questions) expect(key.get(q.questionNumber)).toBe(q.acceptedAnswers.join(' / ') || 'Dropped');
+  await print.evaluate(() => document.fonts.ready);
   await print.pdf({ path: testInfo.outputPath('capf-2017-paper-i.pdf'), format: 'A4', printBackground: true });
   await print.close();
 
@@ -49,4 +50,52 @@ test('CAPF 2017 shows the archived final key, all original numbers and unscored 
   await page.goto('/trends?exam=CAPF');
   await expect(page.getByRole('link', { name: '2017', exact: true })).toHaveAttribute('href', '/papers/capf-2017-i');
   await expect(page.locator('.trends-table thead tr').nth(1).getByRole('columnheader').nth(9)).toHaveText('124 / 125');
+});
+
+test.describe('CAPF questions in phone-sized NDA Mathematics practice', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+  test('includes the CAPF arithmetic progression problem through its NDA syllabus link', async ({ page }) => {
+    const params = new URLSearchParams({ q: 'average of 7 consecutive odd numbers', exam: 'CAPF' });
+    await page.goto('/?' + params);
+    const card = page.locator('.pyq-search-card').filter({ hasText: 'CAPF 2017 · I · Q109' });
+    await expect(card).toBeVisible();
+    const more = card.getByText('More syllabus locations', { exact: true });
+    if (await more.count()) await more.click();
+    const nda = card.locator('a[href*="view=nda-maths"]');
+    await expect(nda).toBeVisible();
+    await nda.click();
+    await expect(page.locator('.scope-cards-heading h3')).toHaveText('Arithmetic progressions');
+
+    const sources = page.getByRole('group', { name: 'Included exam sources', exact: true });
+    for (const exam of ['CAPF', 'CSE', 'CDS', 'NDA']) {
+      const source = sources.getByRole('button', { name: new RegExp(`^${exam},`) });
+      if (exam === 'CAPF') await expect(source).toBeEnabled();
+      if (await source.isEnabled() && (await source.getAttribute('aria-pressed') === 'true') !== (exam === 'CAPF')) {
+        await source.click();
+      }
+    }
+
+    await page.getByRole('button', { name: 'Add entire folder', exact: true }).click();
+    await page.locator('.scope-mobile-bar').getByRole('button', { name: 'Finalise test →', exact: true }).click();
+    const dialog = page.getByRole('dialog', { name: 'Finalise test' });
+    await dialog.getByRole('button', { name: 'All', exact: true }).click();
+    const request = page.waitForResponse(response => response.url().endsWith('/api/practice-snapshots') && response.request().method() === 'POST');
+    await dialog.getByRole('button', { name: 'Start test →', exact: true }).click();
+    const response = await request;
+    expect(response.status()).toBe(201);
+    const { id, questions, taxonomyVersion, classificationRevision, recipe } = await response.json();
+    expect(taxonomyVersion).toEqual(expect.any(String));
+    expect(taxonomyVersion).toBe(recipe.taxonomyVersion);
+    expect(classificationRevision).toMatch(/^thematic-[a-f0-9]{20}$/);
+    expect(questions.every((question: { exam: string }) => question.exam === 'CAPF')).toBe(true);
+    const index = questions.findIndex((question: { id: string }) => question.id === 'capf-2017-i-109');
+    expect(index).toBeGreaterThanOrEqual(0);
+    expect(questions[index]).toMatchObject({ exam: 'CAPF', year: 2017, questionNumber: 109, subtopic: 'Arithmetic progressions',
+      classification: { revision: 'capf-2017-i-thematic-v1', scope: 'prelims', tag: 'Static' } });
+    expect(questions[index]).not.toHaveProperty('answer');
+    await expect(page).toHaveURL(/\/practice\//);
+    if (index > 0) await page.goto(`/practice/${id}?q=${index}`);
+    await expect(page.locator('.practice-question')).toContainText('The average of 7 consecutive odd numbers');
+  });
 });

@@ -58,10 +58,11 @@ const concepts = new Map(prelimsPaths.map(path => {
 }));
 
 const worldHistory = {label:'World History', prefix:'subtopic:history:world-history:'};
+const booksAndAuthors = {label:'Books and Authors', prefix:'subtopic:current-affairs:sports-culture-recognition:books-and-authors:'};
 const examTopics = [
   worldHistory,
   {label:'Defence Awareness', prefix:'subtopic:current-affairs:defence-security:'},
-  {label:'Books and Authors', prefix:'subtopic:current-affairs:sports-culture-recognition:books-and-authors:'},
+  booksAndAuthors,
   {label:'Culture and Heritage Recognition', prefix:'subtopic:current-affairs:sports-culture-recognition:culture-and-heritage-recognition:'},
   {label:'Significant Days and Themes', prefix:'subtopic:current-affairs:sports-culture-recognition:personalities-and-commemorations:significant-days-and-themes'},
   {label:'International Institutions', prefix:'subtopic:international-relations-organisations:international-institutions:'},
@@ -254,6 +255,7 @@ export function projectPdfGs(
 
   // A reviewed World History placement may come from a different source exam.
   if (target !== 'CSE') seedExamTopic(worldHistory);
+  if (target === 'CDS') seedExamTopic(booksAndAuthors);
   const parents = new Set([...projected.values()].map(node=>node.parentId));
   for (const topic of topicNodes.values()) {
     if (!parents.has(topic.id)) {
