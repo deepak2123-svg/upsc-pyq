@@ -2,6 +2,61 @@
   "version": 1,
   "records": [
     {
+      "questionId": "capf-2016-i-38",
+      "previousLeafId": "subtopic:science:chemistry:materials-and-applications:carbon-compounds",
+      "destinationLeafId": "subtopic:science:chemistry:materials-and-applications:carbon-allotropes",
+      "expectedSourceTextHash": "cfcbcfb19e1b1a327a905bcdae6f4ccec1271c7d68018b99995225d26dce0c18",
+      "expectedOptionsHash": "3d518209b351b2266213cba3cb0e56ff792186af0a34d13acffd7af98fa5b1b1",
+      "expectedAnswerHash": "c0d0faedd6703d39dff44e6ffbac65557276f70323f093bad30d813b38657407",
+      "rationale": "The graphite statements distinguish its structure and properties as a carbon allotrope."
+    },
+    {
+      "questionId": "capf-2016-i-53",
+      "previousLeafId": "subtopic:general-mental-ability:arithmetic:arithmetic:mensuration",
+      "destinationLeafId": "subtopic:general-mental-ability:arithmetic:arithmetic:counting-and-arrangements",
+      "reviewedLeafId": "subtopic:csat:basic-numeracy:number-system:counting-and-arrangements",
+      "expectedSourceTextHash": "b9d0d1794a79b9ede967b02890e02dc2e610852c59b098ba39cec7c99232235a",
+      "expectedOptionsHash": "fea6fd15649d4600d849fbadc6ff9df3ea6e8bfe56ddf56869a61b059fb0a43c",
+      "expectedAnswerHash": "2ad97e2df80496508ed3df0a1571e0b904b1d6377195bfb24f221a2e7359835e",
+      "rationale": "The task counts lattice points strictly inside a triangle. The coordinates give the boundary of the counted set."
+    },
+    {
+      "questionId": "capf-2019-i-34",
+      "previousLeafId": "subtopic:science:physics:light-and-electricity:electromagnetic-spectrum",
+      "destinationLeafId": "subtopic:science:physics:light-and-electricity:electromagnetic-wave-properties",
+      "expectedSourceTextHash": "2474a6e1fe82c5512ed4e7c407d4e3ca0411ce0bd5c28b8a327f0cbcfea9cd56",
+      "expectedOptionsHash": "76863ae22b0b5b9301846341290d80b1c7bed54430e2c7e1e814f772a9b2a3b8",
+      "expectedAnswerHash": "2ad97e2df80496508ed3df0a1571e0b904b1d6377195bfb24f221a2e7359835e",
+      "rationale": "Transverse propagation, polarisation and interacting fields are properties of electromagnetic waves."
+    },
+    {
+      "questionId": "capf-2019-i-56",
+      "previousLeafId": "subtopic:science:chemistry:matter-and-reactions:atomic-and-molecular-structure",
+      "destinationLeafId": "subtopic:science:chemistry:matter-and-reactions:chemical-bonding",
+      "expectedSourceTextHash": "3c9925ab95b7829fda03c09e3fed5c450544ee734451bf6a4664a588e6f4dab7",
+      "expectedOptionsHash": "ba8db262e441857ceaa22b9b4254f6f64b90635aad006c5aa0bf180fb557a501",
+      "expectedAnswerHash": "2ad97e2df80496508ed3df0a1571e0b904b1d6377195bfb24f221a2e7359835e",
+      "rationale": "The aluminium salt formula follows from charge neutrality and the charge of the anion inferred from the sodium salt."
+    },
+    {
+      "questionId": "capf-2020-i-23",
+      "previousLeafId": "subtopic:science:physics:modern-physics:atomic-structure",
+      "destinationLeafId": "subtopic:science:physics:modern-physics:photoelectric-effect",
+      "expectedSourceTextHash": "408779ac14b870658b2c9998e055cfd1e0699544400bb403a1c4429085835971",
+      "expectedOptionsHash": "0dd934e8c079248bc6437107400bd07e0ba1734fd102ff785e0a3a7ab31ddd39",
+      "expectedAnswerHash": "2ad97e2df80496508ed3df0a1571e0b904b1d6377195bfb24f221a2e7359835e",
+      "rationale": "The stem and options explicitly examine the photoelectric effect, including frequency and intensity dependencies."
+    },
+    {
+      "questionId": "capf-2020-i-29",
+      "previousLeafId": "subtopic:science:biology:cell-and-genetics:biomolecules",
+      "destinationLeafId": "subtopic:science:biology:human-physiology:aerobic-and-anaerobic-respiration",
+      "expectedSourceTextHash": "bfb5a1200940884ec17a17419c66d7716885039d3bd62bc9c9f587b20f825453",
+      "expectedOptionsHash": "44be9e32b3d76cb74569168afc9308f36fffbd255c6bda371a83ae7aa4e65ad9",
+      "expectedAnswerHash": "2ad97e2df80496508ed3df0a1571e0b904b1d6377195bfb24f221a2e7359835e",
+      "rationale": "The contrasts concern the outcomes of glucose breakdown with and without oxygen in different cells."
+    },
+    {
       "questionId": "capf-2021-i-11",
       "previousLeafId": "subtopic:science:biology:cell-and-genetics:biomolecules",
       "destinationLeafId": "subtopic:science:biology:human-physiology:aerobic-and-anaerobic-respiration",
@@ -9,6 +64,25 @@
       "expectedOptionsHash": "d6c477cc0e6e5c03897d4e301f237e0d53c8ade3645822cdab30f5e00188b277",
       "expectedAnswerHash": "c0d0faedd6703d39dff44e6ffbac65557276f70323f093bad30d813b38657407",
       "rationale": "The options compare glucose breakdown products across aerobic and anaerobic respiratory pathways."
+    },
+    {
+      "questionId": "capf-2021-i-19",
+      "previousLeafId": "subtopic:general-mental-ability:logical-reasoning:logical-reasoning:clocks",
+      "destinationLeafId": "subtopic:general-mental-ability:logical-reasoning:logical-reasoning:mirror-and-water-images",
+      "reviewedLeafId": "subtopic:csat:general-mental-ability:mental-ability:mirror-and-water-images",
+      "expectedSourceTextHash": "e26a0b9ce25ffed395adf2638dda75c894e408e144af61f01ba0d49440fd4d1a",
+      "expectedOptionsHash": "f8422141160345895f63232f97ac2e96738940d399661d3568a34d433119e5d5",
+      "expectedAnswerHash": "c0d0faedd6703d39dff44e6ffbac65557276f70323f093bad30d813b38657407",
+      "rationale": "Read the actual time by reversing the orientation of the clock hands in the supplied mirror image."
+    },
+    {
+      "questionId": "capf-2021-i-8",
+      "previousLeafId": "subtopic:science:biology:human-physiology:muscles-and-movement",
+      "destinationLeafId": "subtopic:science:biology:animal-biology:animal-tissues",
+      "expectedSourceTextHash": "d4ad291379312dafd3cd1b4044c06d840e5b8ea25ab6a6f356df6aac22f3b48f",
+      "expectedOptionsHash": "4ac8ee4e02ef42022105baad373c04e4a93883c061409073a88c11adc520e1ba",
+      "expectedAnswerHash": "2ad97e2df80496508ed3df0a1571e0b904b1d6377195bfb24f221a2e7359835e",
+      "rationale": "The distinguishing property is membership in the connective tissue class. Smooth muscle is a separate tissue type."
     },
     {
       "questionId": "capf-2022-i-16",
@@ -20,6 +94,15 @@
       "rationale": "The stem asks which category of crossing belongs to crop hybridisation in plant breeding."
     },
     {
+      "questionId": "capf-2023-i-53",
+      "previousLeafId": "subtopic:science:chemistry:materials-and-applications:carbon-compounds",
+      "destinationLeafId": "subtopic:science:chemistry:materials-and-applications:carbon-allotropes",
+      "expectedSourceTextHash": "7e656823262d7d20720443de719643e7cf468a13f5ffd81f5ea3d626cd85a35e",
+      "expectedOptionsHash": "bc448345cd3327d18a3a462015b1e4088520e4a3f8e0bfabe9222e9d55e15742",
+      "expectedAnswerHash": "c0d0faedd6703d39dff44e6ffbac65557276f70323f093bad30d813b38657407",
+      "rationale": "The listed materials are distinct structural forms of elemental carbon."
+    },
+    {
       "questionId": "capf-2023-i-64",
       "previousLeafId": "subtopic:science:biology:human-physiology:muscles-and-movement",
       "destinationLeafId": "subtopic:science:biology:human-physiology:respiration",
@@ -27,6 +110,16 @@
       "expectedOptionsHash": "2296d198eaf3344d22dd4a9596f3f4c8341d55fce86a339c18a03a8a13296b9b",
       "expectedAnswerHash": "2ad97e2df80496508ed3df0a1571e0b904b1d6377195bfb24f221a2e7359835e",
       "rationale": "The accepted option connects glucose energy release to lactate formation during muscle respiration."
+    },
+    {
+      "questionId": "capf-2023-i-78",
+      "previousLeafId": "subtopic:general-mental-ability:data-interpretation:data-interpretation:tables",
+      "destinationLeafId": "subtopic:general-mental-ability:arithmetic:arithmetic:probability",
+      "reviewedLeafId": "subtopic:csat:basic-numeracy:applied-arithmetic:probability",
+      "expectedSourceTextHash": "826590c2f7ddbde4310966bef09576fd68eeac39e242e5802ca75892ee9532db",
+      "expectedOptionsHash": "e56044ccd0e48227617a2c0cc1d8b4716cf3290c288dd9bdaf45c10a0c6761fb",
+      "expectedAnswerHash": "a1c69ab8192836489304dbe2e21027d59850019ee150fdefba58d5b9bb3a14a3",
+      "rationale": "Compute the chance of either of two mutually exclusive letter outcomes and count the pairs exceeding the threshold."
     },
     {
       "questionId": "capf-2024-i-11",
@@ -54,6 +147,16 @@
       "expectedOptionsHash": "254ee589a43caedfc6eced74d215c1e4fd209b0c045eea442fc710725aa6e31b",
       "expectedAnswerHash": "c0d0faedd6703d39dff44e6ffbac65557276f70323f093bad30d813b38657407",
       "rationale": "The answer depends on the nebular hypothesis for the formation of the solar system."
+    },
+    {
+      "questionId": "capf-2024-i-51",
+      "previousLeafId": "subtopic:general-mental-ability:arithmetic:arithmetic:exponents",
+      "destinationLeafId": "subtopic:general-mental-ability:arithmetic:arithmetic:algebra-and-equations",
+      "reviewedLeafId": "subtopic:cds-mathematics:algebra:expressions-and-equations:quadratic-equations",
+      "expectedSourceTextHash": "3e1dbdb3c7c309eaceb572115aac08606812be681a774d657825cd1f5e26e551",
+      "expectedOptionsHash": "44da6316467d05c8127d2acd8caef2328563d366b5634e1843ef1cb1425db18c",
+      "expectedAnswerHash": "c0d0faedd6703d39dff44e6ffbac65557276f70323f093bad30d813b38657407",
+      "rationale": "Convert the starting relation to a quadratic with repeated root x=1, then substitute into the requested expression."
     }
   ]
 }

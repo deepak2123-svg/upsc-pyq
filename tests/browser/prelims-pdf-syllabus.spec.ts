@@ -209,7 +209,7 @@ test('CDS English, CDS Mathematics and NDA Science all show numbered sections', 
     ['CDS','cds-maths','subject:cds-mathematics',5],
     ['NDA','nda-science','subject:science',7],
   ] as const) {
-    await page.goto('/prepare/'+exam+'?view='+view+'&scope='+encodeURIComponent(scope));
+    await page.goto('/prepare/'+exam+'?view='+view+'&scope='+encodeURIComponent(scope), { waitUntil: 'domcontentloaded' });
     const expected = Array.from({length:count}, (_, i) => `${i+1}.`);
     await expect(library.locator('.explorer-folder .scope-syllabus-number')).toHaveText(expected);
     await expect(page.locator('.syllabus-sections .scope-syllabus-number')).toHaveText(expected);

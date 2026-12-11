@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import release2021 from '../content/capf-2021-i-official-paper.json' with {type:'json'};
+import release2023 from '../content/capf-2023-i-official-paper.json' with {type:'json'};
 import release from '../content/capf-2024-i-official-paper.json' with {type:'json'};
 import key from '../content/audits/capf-2024-i/series-a-key.json' with {type:'json'};
 import sourceCorrections from '../content/taxonomy/capf-source-placement-corrections.json' with {type:'json'};
@@ -68,14 +70,17 @@ test('CAPF source browsing and topics use shared verified homes and preserve exa
   assert.ok(html.includes('/exams/CAPF?scope=' + encodeURIComponent(corrected)));
 });
 
-test('CAPF source applies six independently reviewed primary placements', async () => {
+test('CAPF source applies independently reviewed primary placements and native topic equivalents', async () => {
   const response = await request('/api/pyqs/inventory?sourceExam=CAPF');
   assert.equal(response.status, 200);
   const inventory = await response.json();
   const leaves = new Map(inventory.nodes.filter(node => node.kind === 'subtopic' && !node.legacyOnly).map(node => [node.id, node]));
   const cases = Object.fromEntries(sourceCorrections.records.map(row => [row.questionId, row]));
   assert.deepEqual(Object.keys(cases).sort(), [
-    'capf-2021-i-11', 'capf-2022-i-16', 'capf-2023-i-64', 'capf-2024-i-11', 'capf-2024-i-20', 'capf-2024-i-35',
+    'capf-2016-i-38', 'capf-2016-i-53', 'capf-2019-i-34', 'capf-2019-i-56',
+    'capf-2020-i-23', 'capf-2020-i-29', 'capf-2021-i-11', 'capf-2021-i-19', 'capf-2021-i-8',
+    'capf-2022-i-16', 'capf-2023-i-53', 'capf-2023-i-64', 'capf-2023-i-78',
+    'capf-2024-i-11', 'capf-2024-i-20', 'capf-2024-i-35', 'capf-2024-i-51',
   ]);
   const subjectIds = new Set();
   const paths = sourceCorrections.records.map(({ questionId, previousLeafId, destinationLeafId }) => {
@@ -87,7 +92,7 @@ test('CAPF source applies six independently reviewed primary placements', async 
   });
   const snapshot = await post('/api/practice-snapshots', {
     version: 4, sourceExam: 'CAPF', taxonomyVersion: inventory.taxonomyVersion, subjectIds: [...subjectIds],
-    paths, yearsByExam: { CAPF: [2021, 2022, 2023, 2024] }, count: 'all', order: 'newest',
+    paths, yearsByExam: { CAPF: [2016, 2019, 2020, 2021, 2022, 2023, 2024] }, count: 'all', order: 'newest',
   });
   const questions = new Map(snapshot.questions.map(question => [question.id, question]));
   for (const { questionId, destinationLeafId, expectedSourceTextHash, expectedOptionsHash } of sourceCorrections.records) {
@@ -98,6 +103,10 @@ test('CAPF source applies six independently reviewed primary placements', async 
     assert.equal(createHash('sha256').update(JSON.stringify(question.options)).digest('hex'), expectedOptionsHash);
     assert.ok(!Object.hasOwn(question, 'answer') && !Object.hasOwn(question, 'acceptedAnswers'));
   }
+  const mirror = questions.get('capf-2021-i-19');
+  assert.equal(mirror.figure.alt, release2021.questions[18].figureAlt);
+  assert.equal(mirror.figure.after, mirror.promptLines[0]);
+  assert.deepEqual(questions.get('capf-2023-i-78').sharedContext, release2023.questions[77].sharedContext);
 });
 
 test('CAPF 2024 matches the archived Series A key and preserves all printed numbers', async () => {

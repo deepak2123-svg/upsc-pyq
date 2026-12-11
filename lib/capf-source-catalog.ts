@@ -128,8 +128,13 @@ function buildCapfSourceCatalogue() {
       throw new Error('Invalid CAPF source correction baseline: ' + row.questionId);
     }
     const current = getQuestionPaths(question);
-    const supportingReviews = getCapfSourceReviews(question)?.filter(review => review.primaryLeafId === row.destinationLeafId);
-    const primary = supportingReviews?.length && commonLocation(row.destinationLeafId, new Set(supportingReviews.map(review => review.target)));
+    const reviewedLeafId = row.reviewedLeafId ?? row.destinationLeafId;
+    const supportingReviews = getCapfSourceReviews(question)?.filter(review => review.primaryLeafId === reviewedLeafId);
+    // CAPF and CSAT or Maths can use different IDs for the same concept. In
+    // those cases the reviewed destination must already exist in native CAPF.
+    const primary = supportingReviews?.length && (row.reviewedLeafId
+      ? locationFor(syllabus, row.destinationLeafId)
+      : commonLocation(row.destinationLeafId, new Set(supportingReviews.map(review => review.target))));
     if (!primary || current[0]?.subtopicId !== row.previousLeafId) {
       throw new Error('Invalid CAPF source correction destination: ' + row.questionId);
     }
