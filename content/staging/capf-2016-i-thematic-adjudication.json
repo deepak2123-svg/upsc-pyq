@@ -1,0 +1,1744 @@
+{
+  "paperId": "capf-2016-i",
+  "reviewerId": "capf2016_senior_adjudicator",
+  "questions": [
+    {
+      "number": 15,
+      "questionId": "capf-2016-i-15",
+      "sourceTextHash": "5e724626125efd303986905a9ae7e85eefb4c7f815adfdfaf052167b40979ed6",
+      "views": {
+        "cse-csat": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:arrangements-and-puzzles",
+          "rationale": "Find a permitted chain of connected segments from P to U and minimize its summed edge lengths across competing routes.",
+          "competingRationale": "Directions and relations normally requires compass bearings or position inferred from directional clues. The location marks here only identify network nodes, and all usable relationships are weighted edges.",
+          "reviewerId": "capf2016_source"
+        }
+      }
+    },
+    {
+      "number": 16,
+      "questionId": "capf-2016-i-16",
+      "sourceTextHash": "77a037d1851c89e319f21ea08c8393b4459b9eb71b7a19c65acb17ac2d1a5362",
+      "views": {
+        "cds-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:cds-mathematics:algebra:sets:sets-and-venn-diagrams",
+          "rationale": "First find the survey fraction by summing the disjoint two-paper and three-paper regions of the Venn diagram. Then project that sample fraction onto a different population size.",
+          "competingRationale": "Sets alone yields a sample count, while ratios alone cannot tell which disjoint regions to include. The exact sample-to-population proportion is separately required for the requested quantity.",
+          "additionalLeafId": "subtopic:cds-mathematics:arithmetic:commercial-arithmetic:ratio-and-proportion",
+          "reviewerId": "capf2016_source"
+        },
+        "cse-csat": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:csat:logical-reasoning-and-analytical-ability:analytical-reasoning:sets-and-venn-diagrams",
+          "rationale": "First find the survey fraction by summing the disjoint two-paper and three-paper regions of the Venn diagram. Then project that sample fraction onto a different population size.",
+          "competingRationale": "Sets alone yields a sample count, while ratios alone cannot tell which disjoint regions to include. The exact sample-to-population proportion is separately required for the requested quantity.",
+          "additionalLeafId": "subtopic:csat:basic-numeracy:commercial-arithmetic:ratio-and-proportion",
+          "reviewerId": "capf2016_source"
+        }
+      }
+    },
+    {
+      "number": 17,
+      "questionId": "capf-2016-i-17",
+      "sourceTextHash": "d7b61f275b32dda8563603ea1e28bc665273e6c50ef275b4d5f0f3bb7c9ae667",
+      "views": {
+        "nda-maths": {
+          "decision": "no-fit",
+          "confidence": "high",
+          "rationale": "Compute fuel needed for the mileage-based trip, then use the remaining fuel and hourly leakage to bound travel time and infer the minimum constant speed.",
+          "competingRationale": "The limiting time follows from a fuel and motion model. An optional one-variable inequality only expresses the result of that arithmetic, with no independent NDA inequality task.",
+          "reviewerId": "capf2016_source"
+        }
+      }
+    },
+    {
+      "number": 19,
+      "questionId": "capf-2016-i-19",
+      "sourceTextHash": "d9f07d3413209440cd1eb6a680ad6323e9c76da2e8600a9b3e55c65787e1c663",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:geography/indian-geography/07/subtopic:geography:indian-geography:mineral-and-energy-resources:non-metallic-minerals",
+            "legacy": "subtopic:geography:indian-geography:mineral-and-energy-resources:non-metallic-minerals"
+          },
+          "rationale": "Distinguish the geographical pattern of salt production and extraction in India, including Himachal Pradesh mining, Gujarat output and Rajasthan groundwater.",
+          "competingRationale": "Industrial location has no material role because the claims concern where the natural resource is extracted and what source is used, without plants, markets or siting factors.",
+          "reviewerId": "capf2016_source"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:geography/indian-geography/07/subtopic:geography:indian-geography:mineral-and-energy-resources:non-metallic-minerals",
+            "legacy": "subtopic:geography:indian-geography:mineral-and-energy-resources:non-metallic-minerals"
+          },
+          "rationale": "Distinguish the geographical pattern of salt production and extraction in India, including Himachal Pradesh mining, Gujarat output and Rajasthan groundwater.",
+          "competingRationale": "Industrial location has no material role because the claims concern where the natural resource is extracted and what source is used, without plants, markets or siting factors.",
+          "reviewerId": "capf2016_source"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:geography/indian-geography/07/subtopic:geography:indian-geography:mineral-and-energy-resources:non-metallic-minerals",
+            "legacy": "subtopic:geography:indian-geography:mineral-and-energy-resources:non-metallic-minerals"
+          },
+          "rationale": "Distinguish the geographical pattern of salt production and extraction in India, including Himachal Pradesh mining, Gujarat output and Rajasthan groundwater.",
+          "competingRationale": "Industrial location has no material role because the claims concern where the natural resource is extracted and what source is used, without plants, markets or siting factors.",
+          "reviewerId": "capf2016_source"
+        }
+      }
+    },
+    {
+      "number": 20,
+      "questionId": "capf-2016-i-20",
+      "sourceTextHash": "a69b65bd7154663d8c99e284a3aee3d6240719f1262b35d30dbe8361ef5794d9",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:geography/indian-geography/01/reviewed/indian-geological-rock-systems",
+            "legacy": "subtopic:geography:indian-geography:physiographic-divisions:indian-geological-rock-systems"
+          },
+          "rationale": "Identify a named Indian stratigraphic system from its Archaean age, metamorphosed lithology, associated minerals and distribution in the states listed.",
+          "competingRationale": "The Peninsular plateau leaf concerns a physiographic region. Being within peninsular India cannot establish the Dharwar system’s age, rock character or distribution.",
+          "reviewerId": "capf2016_source"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:geography/indian-geography/01/reviewed/indian-geological-rock-systems",
+            "legacy": "subtopic:geography:indian-geography:physiographic-divisions:indian-geological-rock-systems"
+          },
+          "rationale": "Identify a named Indian stratigraphic system from its Archaean age, metamorphosed lithology, associated minerals and distribution in the states listed.",
+          "competingRationale": "The Peninsular plateau leaf concerns a physiographic region. Being within peninsular India cannot establish the Dharwar system’s age, rock character or distribution.",
+          "reviewerId": "capf2016_source"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:geography/indian-geography/01/reviewed/indian-geological-rock-systems",
+            "legacy": "subtopic:geography:indian-geography:physiographic-divisions:indian-geological-rock-systems"
+          },
+          "rationale": "Identify a named Indian stratigraphic system from its Archaean age, metamorphosed lithology, associated minerals and distribution in the states listed.",
+          "competingRationale": "The Peninsular plateau leaf concerns a physiographic region. Being within peninsular India cannot establish the Dharwar system’s age, rock character or distribution.",
+          "reviewerId": "capf2016_source"
+        }
+      }
+    },
+    {
+      "number": 21,
+      "questionId": "capf-2016-i-21",
+      "sourceTextHash": "d88f4509d01b7cd94d75a12570622c23e03f48a819312a70862bc00b98d0d116",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:geography/indian-geography/01/reviewed/indian-geological-rock-systems",
+            "legacy": "subtopic:geography:indian-geography:physiographic-divisions:indian-geological-rock-systems"
+          },
+          "rationale": "Order the named Indian rock systems by relative formation chronology under the paper’s terminology. The official key is the scoring reference for the original options.",
+          "competingRationale": "Geological eras concern divisions of the global timescale. Neither a global era name nor plateau relief gives the relative order of these four regional stratigraphic units.",
+          "reviewerId": "capf2016_source"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:geography/indian-geography/01/reviewed/indian-geological-rock-systems",
+            "legacy": "subtopic:geography:indian-geography:physiographic-divisions:indian-geological-rock-systems"
+          },
+          "rationale": "Order the named Indian rock systems by relative formation chronology under the paper’s terminology. The official key is the scoring reference for the original options.",
+          "competingRationale": "Geological eras concern divisions of the global timescale. Neither a global era name nor plateau relief gives the relative order of these four regional stratigraphic units.",
+          "reviewerId": "capf2016_source"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:geography/indian-geography/01/reviewed/indian-geological-rock-systems",
+            "legacy": "subtopic:geography:indian-geography:physiographic-divisions:indian-geological-rock-systems"
+          },
+          "rationale": "Order the named Indian rock systems by relative formation chronology under the paper’s terminology. The official key is the scoring reference for the original options.",
+          "competingRationale": "Geological eras concern divisions of the global timescale. Neither a global era name nor plateau relief gives the relative order of these four regional stratigraphic units.",
+          "reviewerId": "capf2016_source"
+        }
+      }
+    },
+    {
+      "number": 27,
+      "questionId": "capf-2016-i-27",
+      "sourceTextHash": "c67247b1f8a22494af4c82461fead28f7916e9754b66cadf3faac8d933d19325",
+      "views": {
+        "nda-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:nda-mathematics:nda-mathematics:set-relation-function-and-number-system:logarithms-and-number-systems",
+          "rationale": "Use decimal place-value boundaries to break the natural numbers into blocks of fixed digit length and calculate where the 3,000th written digit falls.",
+          "competingRationale": "The fundamental counting principle counts combinations of independent choices. The uninterrupted run here is exhausted by counting consecutive numbers within each decimal block.",
+          "reviewerId": "capf2016_source"
+        }
+      }
+    },
+    {
+      "number": 28,
+      "questionId": "capf-2016-i-28",
+      "sourceTextHash": "08b5e46769f5b2d9f5ea0c8b85c3b483f3b1a05ab214551196c844e998414f0c",
+      "views": {
+        "nda-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:nda-mathematics:nda-mathematics:circles:systems-of-circles",
+          "rationale": "Determine the circular locus of the rolling coin’s centre by adding the radii of two externally tangent circles, then compare that path to the rolling circle’s circumference.",
+          "competingRationale": "A single-circle circumference calculation misses the moving centre’s offset. The two circles’ tangency gives the radius that controls the revolution count.",
+          "reviewerId": "capf2016_source"
+        }
+      }
+    },
+    {
+      "number": 29,
+      "questionId": "capf-2016-i-29",
+      "sourceTextHash": "12dd9b3fde2a47e46b13a390d73b7cdb0b94b6501eb90dba69977ce44512d02e",
+      "views": {
+        "cse-csat": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:csat:general-mental-ability:mental-ability:coding-and-classification",
+          "rationale": "Classify the four named planar figures by a basic shape property to identify the outlier, using the triangle’s three-sided form.",
+          "competingRationale": "Circle or conic geometry would require properties such as an equation or length. The task compares elementary figure classes without calculating a geometric quantity.",
+          "reviewerId": "capf2016_source"
+        }
+      }
+    },
+    {
+      "number": 33,
+      "questionId": "capf-2016-i-33",
+      "sourceTextHash": "434d5db4e706595c56a69e3a37049d1c188e7dd9979ea2c62bbd1ef1651879bb",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:environment/topics/05/subtopic:environment:pollution:waste-and-control:e-waste",
+            "legacy": "subtopic:environment:pollution:waste-and-control:e-waste"
+          },
+          "rationale": "Identify which state leads on the registered dismantler and recycler count, distinguishing the number of authorised facilities from processing capacity.",
+          "competingRationale": "The count comes from a time-sensitive register, while the knowledge tested is e-waste management infrastructure. The dated parliamentary reply corroborates the comparison without changing its subject.",
+          "eventBasis": "A Ministry of Environment, Forest and Climate Change Lok Sabha reply dated 15 March 2016 tabulates registered e-waste recyclers and dismantlers by state and places Karnataka first with 52 facilities.",
+          "reviewerId": "capf2016_source"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:environment/topics/05/subtopic:environment:pollution:waste-and-control:e-waste",
+            "legacy": "subtopic:environment:pollution:waste-and-control:e-waste"
+          },
+          "rationale": "Identify which state leads on the registered dismantler and recycler count, distinguishing the number of authorised facilities from processing capacity.",
+          "competingRationale": "The count comes from a time-sensitive register, while the knowledge tested is e-waste management infrastructure. The dated parliamentary reply corroborates the comparison without changing its subject.",
+          "eventBasis": "A Ministry of Environment, Forest and Climate Change Lok Sabha reply dated 15 March 2016 tabulates registered e-waste recyclers and dismantlers by state and places Karnataka first with 52 facilities.",
+          "reviewerId": "capf2016_source"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:environment/topics/05/subtopic:environment:pollution:waste-and-control:e-waste",
+            "legacy": "subtopic:environment:pollution:waste-and-control:e-waste"
+          },
+          "rationale": "Identify which state leads on the registered dismantler and recycler count, distinguishing the number of authorised facilities from processing capacity.",
+          "competingRationale": "The count comes from a time-sensitive register, while the knowledge tested is e-waste management infrastructure. The dated parliamentary reply corroborates the comparison without changing its subject.",
+          "eventBasis": "A Ministry of Environment, Forest and Climate Change Lok Sabha reply dated 15 March 2016 tabulates registered e-waste recyclers and dismantlers by state and places Karnataka first with 52 facilities.",
+          "reviewerId": "capf2016_source"
+        }
+      },
+      "tag": "Event-based",
+      "tagRationale": "A registered facility count is an administrative snapshot. The identified comparison is documented in the Environment Ministry’s 15 March 2016 parliamentary reply.",
+      "tagReopenReason": "Record the now-verified date of the contemporary government evidence for the jointly accepted Event-based tag.",
+      "eventDate": "2016-03-15",
+      "eventBasis": "A Ministry of Environment, Forest and Climate Change Lok Sabha reply dated 15 March 2016 tabulates registered e-waste recyclers and dismantlers by state and places Karnataka first with 52 facilities.",
+      "tagReviewerId": "capf2016_source"
+    },
+    {
+      "number": 35,
+      "questionId": "capf-2016-i-35",
+      "sourceTextHash": "b0753ed7240c1fd272469c7ea9fd6234cb2ffa440e8ad79df67b5042e9a91f68",
+      "views": {},
+      "eventPeriod": "2014–15 financial year",
+      "eventBasis": "The ranking depends on the 2014–15 sector-level FDI equity inflows named in the stem."
+    },
+    {
+      "number": 36,
+      "questionId": "capf-2016-i-36",
+      "sourceTextHash": "bd18643397bc67509793af120a1a32d96fa77f05c109729d3a15159ae80c28e4",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:geography/indian-geography/12/subtopic:geography:indian-geography:industry-and-transport:trade-corridors",
+            "legacy": "subtopic:geography:indian-geography:industry-and-transport:trade-corridors"
+          },
+          "rationale": "Recognise the long-running Delhi–Mumbai, Amritsar–Kolkata and Chennai–Bengaluru industrial corridor routes and distinguish them from the option pairing Kolkata with Guwahati.",
+          "competingRationale": "An announcement-specific placement would fit a question about when an approval, funding decision or extension occurred. This question tests the route geography of the policy portfolio documented as early as 2013.",
+          "reviewerId": "capf2016_source"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:geography/indian-geography/12/subtopic:geography:indian-geography:industry-and-transport:trade-corridors",
+            "legacy": "subtopic:geography:indian-geography:industry-and-transport:trade-corridors"
+          },
+          "rationale": "Recognise the long-running Delhi–Mumbai, Amritsar–Kolkata and Chennai–Bengaluru industrial corridor routes and distinguish them from the option pairing Kolkata with Guwahati.",
+          "competingRationale": "An announcement-specific placement would fit a question about when an approval, funding decision or extension occurred. This question tests the route geography of the policy portfolio documented as early as 2013.",
+          "reviewerId": "capf2016_source"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:geography/indian-geography/12/subtopic:geography:indian-geography:industry-and-transport:trade-corridors",
+            "legacy": "subtopic:geography:indian-geography:industry-and-transport:trade-corridors"
+          },
+          "rationale": "Recognise the long-running Delhi–Mumbai, Amritsar–Kolkata and Chennai–Bengaluru industrial corridor routes and distinguish them from the option pairing Kolkata with Guwahati.",
+          "competingRationale": "An announcement-specific placement would fit a question about when an approval, funding decision or extension occurred. This question tests the route geography of the policy portfolio documented as early as 2013.",
+          "reviewerId": "capf2016_source"
+        }
+      },
+      "tag": "Static",
+      "tagRationale": "The question asks route identification across an established planning portfolio that predates the paper by several years. It does not ask about an approval milestone or time-specific status.",
+      "tagReviewerId": "capf2016_source"
+    },
+    {
+      "number": 42,
+      "questionId": "capf-2016-i-42",
+      "sourceTextHash": "bfb5a1200940884ec17a17419c66d7716885039d3bd62bc9c9f587b20f825453",
+      "views": {
+        "nda-science": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:science:physics:gravitation:gravitational-field-and-potential",
+          "rationale": "Evaluate how local gravitational field strength, expressed as acceleration due to gravity, varies with altitude, depth, latitude and planetary mass.",
+          "competingRationale": "General gravitation and mass-and-weight leaves are wider. The claims concern changes in the field itself, without an orbital calculation or a comparison of mass and weight.",
+          "reviewerId": "capf2016_source"
+        }
+      }
+    },
+    {
+      "number": 46,
+      "questionId": "capf-2016-i-46",
+      "sourceTextHash": "69060b01c6279508d7d25c9a0f6936e2c73c3b27bf1a73cb0d6a24f638143457",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:development/topics/10/reviewed/sericulture-and-raw-silk-production",
+            "legacy": "subtopic:economy:agriculture:allied-activities:sericulture-and-raw-silk-production"
+          },
+          "rationale": "Rank the economically produced varieties of Indian raw silk by output across mulberry and the non-mulberry eri, tasar and muga sectors.",
+          "competingRationale": "Commercial crops concerns cultivated plants and textile industry certification concerns finished or marketed goods. The quantities compared here are output from sericulture.",
+          "reviewerId": "capf2016_source"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:development/topics/10/reviewed/sericulture-and-raw-silk-production",
+            "legacy": "subtopic:economy:agriculture:allied-activities:sericulture-and-raw-silk-production"
+          },
+          "rationale": "Rank the economically produced varieties of Indian raw silk by output across mulberry and the non-mulberry eri, tasar and muga sectors.",
+          "competingRationale": "Commercial crops concerns cultivated plants and textile industry certification concerns finished or marketed goods. The quantities compared here are output from sericulture.",
+          "reviewerId": "capf2016_source"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:development/topics/10/reviewed/sericulture-and-raw-silk-production",
+            "legacy": "subtopic:economy:agriculture:allied-activities:sericulture-and-raw-silk-production"
+          },
+          "rationale": "Rank the economically produced varieties of Indian raw silk by output across mulberry and the non-mulberry eri, tasar and muga sectors.",
+          "competingRationale": "Commercial crops concerns cultivated plants and textile industry certification concerns finished or marketed goods. The quantities compared here are output from sericulture.",
+          "reviewerId": "capf2016_source"
+        }
+      }
+    },
+    {
+      "number": 47,
+      "questionId": "capf-2016-i-47",
+      "sourceTextHash": "3d7e1584daa22de29c1efb0929a113783e4504574894ee9c520d327595ea1649",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:development/topics/11/subtopic:economy:industry-services-infrastructure:industry-and-enterprise:msmes",
+            "legacy": "subtopic:economy:industry-services-infrastructure:industry-and-enterprise:msmes"
+          },
+          "rationale": "Recall the statutory Khadi and Village Industries Commission’s objectives of rural work, production of marketable goods and village self-reliance through village enterprise.",
+          "competingRationale": "General rural welfare would not explain that all three claims describe the purpose of a commission supporting khadi and village industries.",
+          "reviewerId": "capf2016_source"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:development/topics/11/subtopic:economy:industry-services-infrastructure:industry-and-enterprise:msmes",
+            "legacy": "subtopic:economy:industry-services-infrastructure:industry-and-enterprise:msmes"
+          },
+          "rationale": "Recall the statutory Khadi and Village Industries Commission’s objectives of rural work, production of marketable goods and village self-reliance through village enterprise.",
+          "competingRationale": "General rural welfare would not explain that all three claims describe the purpose of a commission supporting khadi and village industries.",
+          "reviewerId": "capf2016_source"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:development/topics/11/subtopic:economy:industry-services-infrastructure:industry-and-enterprise:msmes",
+            "legacy": "subtopic:economy:industry-services-infrastructure:industry-and-enterprise:msmes"
+          },
+          "rationale": "Recall the statutory Khadi and Village Industries Commission’s objectives of rural work, production of marketable goods and village self-reliance through village enterprise.",
+          "competingRationale": "General rural welfare would not explain that all three claims describe the purpose of a commission supporting khadi and village industries.",
+          "reviewerId": "capf2016_source"
+        }
+      }
+    },
+    {
+      "number": 49,
+      "questionId": "capf-2016-i-49",
+      "sourceTextHash": "61f91dda206a28ade4b00a19e8d6c3a76d34f5ffff4f5cd303f7b8d0dcb5e91e",
+      "views": {
+        "nda-science": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:science:space:space-science:planetary-groups-and-orbits",
+          "rationale": "Evaluate the rotation of Venus and Uranus and Venus’s proximity to Earth as properties of Solar System planets.",
+          "competingRationale": "A no-fit would overlook that the NDA science inventory explicitly includes Solar System planetary properties. Space missions or Earth’s own motion would address only incidental associations.",
+          "reviewerId": "capf2016_source"
+        }
+      }
+    },
+    {
+      "number": 52,
+      "questionId": "capf-2016-i-52",
+      "sourceTextHash": "4e22da01fe42b4e699e838c0be5cc892301b4a3a36f83d96e7751253761297f1",
+      "views": {
+        "nda-maths": {
+          "decision": "no-fit",
+          "confidence": "high",
+          "rationale": "Relate the two track circumferences to their radii and the two wheel circumferences to theirs. Equal revolution counts reduce the problem to a direct radius proportion.",
+          "competingRationale": "The tracks could have different centres without changing the answer. Circles as a system supplies no necessary intersection, common centre property, tangent relation or equation here. CDS mensuration and CSAT numeracy cover the elementary circle measurement directly.",
+          "reviewerId": "capf2016_source"
+        },
+        "cse-csat": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:csat:basic-numeracy:commercial-arithmetic:ratio-and-proportion",
+          "rationale": "Use equal turns to equate the ratio of the wheel radii to the ratio of their respective track radii and scale the first wheel radius accordingly.",
+          "competingRationale": "Circumference supplies the proportional relation and its common factor cancels on both sides. There is no independently requested length or area calculation.",
+          "reviewerId": "capf2016_source"
+        }
+      }
+    },
+    {
+      "number": 53,
+      "questionId": "capf-2016-i-53",
+      "sourceTextHash": "b9d0d1794a79b9ede967b02890e02dc2e610852c59b098ba39cec7c99232235a",
+      "views": {
+        "nda-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:nda-mathematics:nda-mathematics:cartesian-coordinates-and-straight-lines:cartesian-coordinates-and-distance",
+          "rationale": "Use the given Cartesian vertices to identify the triangular interior by strict coordinate bounds, excluding the boundary before counting feasible ordered pairs.",
+          "competingRationale": "An arithmetic-progression sum is one way to count admissible pairs. Choosing ordered values below the upper bound also counts them, so progression knowledge is not separately necessary.",
+          "reviewerId": "capf2016_source"
+        },
+        "cds-maths": {
+          "decision": "no-fit",
+          "confidence": "high",
+          "rationale": "The essential step is decoding the region inside a triangle defined by Cartesian coordinates and imposing strict inequalities on pairs of integers.",
+          "competingRationale": "Arithmetic progressions can supply one summation after the coordinate reasoning, but another exact count uses pairs of distinct admissible integers. The CDS inventory has no matching Cartesian region-counting leaf.",
+          "reviewerId": "capf2016_source"
+        }
+      }
+    },
+    {
+      "number": 54,
+      "questionId": "capf-2016-i-54",
+      "sourceTextHash": "40259446fcd0f68c3a5dd1ae3f851be341324cbc36a7ae8ac1f89bce6297d04b",
+      "views": {
+        "cse-csat": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:csat:general-mental-ability:mental-ability:logical-and-numerical-patterns",
+          "rationale": "Detect the anomalous term in a plain number series by testing the shared doubling-and-offset rule against each transition.",
+          "competingRationale": "Analytical arrangements can involve sequencing from multiple constraints. The data here are already ordered and the only deduction is recognizing a numerical pattern.",
+          "reviewerId": "capf2016_source"
+        }
+      }
+    },
+    {
+      "number": 55,
+      "questionId": "capf-2016-i-55",
+      "sourceTextHash": "bd86356e4ac29360cd76323f666cd36a5f5786f2086181c7fd7725ec4d5debe4",
+      "views": {
+        "cse-csat": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:csat:general-mental-ability:mental-ability:spatial-reasoning",
+          "rationale": "Fold a transparent sheet along the marked axis and superimpose the displaced marks on the marks that stay fixed, predicting the visible composite pattern.",
+          "competingRationale": "A mirror-image task shows the reflected view of the original alone. The transparent fold combines it with the unchanged half, so a pure reflection leaf would miss the superposition step.",
+          "reviewerId": "capf2016_source"
+        }
+      }
+    },
+    {
+      "number": 56,
+      "questionId": "capf-2016-i-56",
+      "sourceTextHash": "296c0b7707d3750e1cb7acca28fb970fddf43e1390202204340aa33bc9d1bdcb",
+      "views": {
+        "nda-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:nda-mathematics:nda-mathematics:statistics:data-representation",
+          "rationale": "Read the row marginal and interior frequency cells of a two-way table, then subtract the complete Batch III total from the total across all sports. The other two batches share an odd total, so their sizes cannot be equal.",
+          "competingRationale": "This is not simply addition with a decorative chart. The orientation of the categories, interpretation of blank cells and relationship between frequencies and totals drive the deduction.",
+          "reviewerId": "capf2016_source"
+        }
+      }
+    },
+    {
+      "number": 58,
+      "questionId": "capf-2016-i-58",
+      "sourceTextHash": "f1dcc2c2ed605d7e7dd657f0f418f0c2a1fa6863bf83b2014a3e86daa43e16b4",
+      "views": {
+        "nda-maths": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:nda-mathematics:nda-mathematics:conics-parabola-ellipse-and-hyperbola:parabola",
+          "rationale": "Use the relative position and curvature of two parabolas and count how intersections of two straight cuts can separate their enclosed region.",
+          "competingRationale": "A straight-line or integrals placement would isolate one tool or a distractor. The boundaries’ parabolic geometry is the core of the region-counting problem.",
+          "reviewerId": "capf2016_source"
+        },
+        "cse-csat": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:csat:general-mental-ability:mental-ability:spatial-reasoning",
+          "rationale": "Use the supplied drawing with two curved boundaries to reason about cuts that enter or exit separate parts of the region and the resulting number of distinct pieces.",
+          "competingRationale": "Solving an analytic conics equation can support the answer, but the question asks about spatial partitioning and can be approached from the diagram without computing area or coordinates.",
+          "reviewerId": "capf2016_source"
+        }
+      }
+    },
+    {
+      "number": 59,
+      "questionId": "capf-2016-i-59",
+      "sourceTextHash": "d157fd524a132191007696ed8391bba85806b5d7c15e08ada615f1993c60c01a",
+      "views": {
+        "cse-csat": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": "subtopic:csat:general-mental-ability:mental-ability:logical-and-numerical-patterns",
+          "rationale": "Recognise the number series as products of three consecutive integers at successive positions, or through its increasing successive differences, and use that rule to extend it.",
+          "competingRationale": "The order of the terms is given. The solver infers a numerical generating rule, not an arrangement from relational constraints.",
+          "reviewerId": "capf2016_source"
+        }
+      }
+    },
+    {
+      "number": 61,
+      "questionId": "capf-2016-i-61",
+      "sourceTextHash": "fbba4d2ba45b867deacc7de5b8b9b72517c3f974a7b32e2685d83d5dfb75567c",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:current-events/topics/17/subtopic:current-affairs:international-affairs:events-and-diplomacy:conflicts-and-peace-processes",
+            "legacy": "subtopic:current-affairs:international-affairs:events-and-diplomacy:conflicts-and-peace-processes"
+          },
+          "rationale": "Identifies the foreign conflict and country from the then-recent announcement that the French intervention there would end.",
+          "competingRationale": "Military operational developments concern the conduct of a mission. The tested association is the country in which the intervention took place.",
+          "eventBasis": "The French Defence Ministry records the 29 March 2016 announcement of the future conclusion of Operation Sangaris in the Central African Republic. https://www.archives.defense.gouv.fr/content/download/388227/5766370/20160713%20DP%20Sangaris%20VF.pdf#page=14",
+          "reviewerId": "capf2016_boundaries"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:current-events/topics/17/subtopic:current-affairs:international-affairs:events-and-diplomacy:conflicts-and-peace-processes",
+            "legacy": "subtopic:current-affairs:international-affairs:events-and-diplomacy:conflicts-and-peace-processes"
+          },
+          "rationale": "Identifies the foreign conflict and country from the then-recent announcement that the French intervention there would end.",
+          "competingRationale": "Military operational developments concern the conduct of a mission. The tested association is the country in which the intervention took place.",
+          "eventBasis": "The French Defence Ministry records the 29 March 2016 announcement of the future conclusion of Operation Sangaris in the Central African Republic. https://www.archives.defense.gouv.fr/content/download/388227/5766370/20160713%20DP%20Sangaris%20VF.pdf#page=14",
+          "reviewerId": "capf2016_boundaries"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:current-events/topics/17/subtopic:current-affairs:international-affairs:events-and-diplomacy:conflicts-and-peace-processes",
+            "legacy": "subtopic:current-affairs:international-affairs:events-and-diplomacy:conflicts-and-peace-processes"
+          },
+          "rationale": "Identifies the foreign conflict and country from the then-recent announcement that the French intervention there would end.",
+          "competingRationale": "Military operational developments concern the conduct of a mission. The tested association is the country in which the intervention took place.",
+          "eventBasis": "The French Defence Ministry records the 29 March 2016 announcement of the future conclusion of Operation Sangaris in the Central African Republic. https://www.archives.defense.gouv.fr/content/download/388227/5766370/20160713%20DP%20Sangaris%20VF.pdf#page=14",
+          "reviewerId": "capf2016_boundaries"
+        }
+      },
+      "tag": "Event-based",
+      "eventDate": "2016-03-29",
+      "eventBasis": "The French Defence Ministry records the 29 March 2016 announcement of the future conclusion of Operation Sangaris in the Central African Republic. https://www.archives.defense.gouv.fr/content/download/388227/5766370/20160713%20DP%20Sangaris%20VF.pdf#page=14",
+      "tagRationale": "The French Defence Ministry records the 29 March 2016 announcement of the future conclusion of Operation Sangaris in the Central African Republic. https://www.archives.defense.gouv.fr/content/download/388227/5766370/20160713%20DP%20Sangaris%20VF.pdf#page=14",
+      "tagReopenReason": "Both reviews agreed on the tag. The dated source gives the precise date of the tested development.",
+      "tagReviewerId": "capf2016_boundaries"
+    },
+    {
+      "number": 62,
+      "questionId": "capf-2016-i-62",
+      "sourceTextHash": "579aad3e5aa82ee18cf8d676cb7e7259c665c70c965eb366a76925b7c4e8b5c8",
+      "views": {},
+      "eventPeriod": "15–19 December 2015",
+      "eventBasis": "The WTO records Nairobi as the host of its tenth ministerial conference from 15 to 19 December 2015. https://www.wto.org/English/thewto_e/minist_e/mc10_e/mc10_e.htm"
+    },
+    {
+      "number": 63,
+      "questionId": "capf-2016-i-63",
+      "sourceTextHash": "56f58b0a31bf76e1be741e38471d322c5dae5e89422c5ff5f02dff6bce2f2371",
+      "views": {},
+      "eventDate": "2016-02-20",
+      "eventPeriod": "February 2016",
+      "eventBasis": "The Berlinale Generation Kplus children’s jury gave its Crystal Bear for Best Film to Ottaal on 20 February 2016. The booked source spells the title Ottal. https://www.berlinale.de/media/download/presse/pressemitteilungen/66_berlinale/69_pressrelease_generation_-kplus_awards_20_02_16.pdf#page=1"
+    },
+    {
+      "number": 65,
+      "questionId": "capf-2016-i-65",
+      "sourceTextHash": "77c3a4cbca352e7fffb4e074b75339af4c9b909d94b3107d1aee15d87d212f66",
+      "views": {},
+      "eventPeriod": "2015 Man Booker Prize",
+      "eventBasis": "The Booker Prize record credits A Brief History of Seven Killings for the 2015 award cycle. https://thebookerprizes.com/the-booker-library/prize-years/2015"
+    },
+    {
+      "number": 66,
+      "questionId": "capf-2016-i-66",
+      "sourceTextHash": "832d6cd35a3ec3849c13a950cd6f94d0de0284d2d3cf6de84048fb923dfc3105",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:polity/political-theory/reviewed/political-legitimacy-and-obligation",
+            "legacy": "subtopic:polity:constitutional-foundations:political-concepts:political-legitimacy-and-obligation"
+          },
+          "rationale": "Distinguishes consent, rational prudence and public reason as accounts of legitimate authority from a ruler’s unilateral will.",
+          "competingRationale": "General political theory is the domain. The assessed question concerns justification of authority rather than ideologies or democratic institutions.",
+          "reviewerId": "capf2016_boundaries"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:polity/political-theory/reviewed/political-legitimacy-and-obligation",
+            "legacy": "subtopic:polity:constitutional-foundations:political-concepts:political-legitimacy-and-obligation"
+          },
+          "rationale": "Distinguishes consent, rational prudence and public reason as accounts of legitimate authority from a ruler’s unilateral will.",
+          "competingRationale": "General political theory is the domain. The assessed question concerns justification of authority rather than ideologies or democratic institutions.",
+          "reviewerId": "capf2016_boundaries"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:polity/political-theory/reviewed/political-legitimacy-and-obligation",
+            "legacy": "subtopic:polity:constitutional-foundations:political-concepts:political-legitimacy-and-obligation"
+          },
+          "rationale": "Distinguishes consent, rational prudence and public reason as accounts of legitimate authority from a ruler’s unilateral will.",
+          "competingRationale": "General political theory is the domain. The assessed question concerns justification of authority rather than ideologies or democratic institutions.",
+          "reviewerId": "capf2016_boundaries"
+        }
+      }
+    },
+    {
+      "number": 70,
+      "questionId": "capf-2016-i-70",
+      "sourceTextHash": "72377328d05f7ef3ebc8ab59ed9fdd274787259f303fa1fa0625ca1ec860b109",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:polity/political-theory/reviewed/political-culture-and-participation",
+            "legacy": "subtopic:polity:constitutional-foundations:political-concepts:political-culture-and-participation"
+          },
+          "rationale": "Recognises the parochial type as an orientation with limited awareness of specialised national political institutions in comparative political-culture theory.",
+          "competingRationale": "A multiparty system or monarchy describes institutional arrangements. Political-culture types describe attitudes within and across such arrangements.",
+          "reviewerId": "capf2016_boundaries"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:polity/political-theory/reviewed/political-culture-and-participation",
+            "legacy": "subtopic:polity:constitutional-foundations:political-concepts:political-culture-and-participation"
+          },
+          "rationale": "Recognises the parochial type as an orientation with limited awareness of specialised national political institutions in comparative political-culture theory.",
+          "competingRationale": "A multiparty system or monarchy describes institutional arrangements. Political-culture types describe attitudes within and across such arrangements.",
+          "reviewerId": "capf2016_boundaries"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:polity/political-theory/reviewed/political-culture-and-participation",
+            "legacy": "subtopic:polity:constitutional-foundations:political-concepts:political-culture-and-participation"
+          },
+          "rationale": "Recognises the parochial type as an orientation with limited awareness of specialised national political institutions in comparative political-culture theory.",
+          "competingRationale": "A multiparty system or monarchy describes institutional arrangements. Political-culture types describe attitudes within and across such arrangements.",
+          "reviewerId": "capf2016_boundaries"
+        }
+      }
+    },
+    {
+      "number": 74,
+      "questionId": "capf-2016-i-74",
+      "sourceTextHash": "08438cefb9d11b9a786392c542a0549e440c796d2e1668711d6308ab01427ca5",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:history/modern-india/literature/reviewed/nineteenth-century-vernacular-literature",
+            "legacy": "subtopic:history:art-culture:literature-and-languages:nineteenth-century-vernacular-literature"
+          },
+          "rationale": "Tests Vidyasagar’s Bengali primer through its nineteenth-century authorship and wide educational use.",
+          "competingRationale": "Contemporary regional literature covers more recent writers and works. The distinctive context here is the nineteenth-century development of regional-language print and schooling.",
+          "reviewerId": "capf2016_boundaries"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:history/modern-india/literature/reviewed/nineteenth-century-vernacular-literature",
+            "legacy": "subtopic:history:art-culture:literature-and-languages:nineteenth-century-vernacular-literature"
+          },
+          "rationale": "Tests Vidyasagar’s Bengali primer through its nineteenth-century authorship and wide educational use.",
+          "competingRationale": "Contemporary regional literature covers more recent writers and works. The distinctive context here is the nineteenth-century development of regional-language print and schooling.",
+          "reviewerId": "capf2016_boundaries"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:history/modern-india/literature/reviewed/nineteenth-century-vernacular-literature",
+            "legacy": "subtopic:history:art-culture:literature-and-languages:nineteenth-century-vernacular-literature"
+          },
+          "rationale": "Tests Vidyasagar’s Bengali primer through its nineteenth-century authorship and wide educational use.",
+          "competingRationale": "Contemporary regional literature covers more recent writers and works. The distinctive context here is the nineteenth-century development of regional-language print and schooling.",
+          "reviewerId": "capf2016_boundaries"
+        }
+      }
+    },
+    {
+      "number": 75,
+      "questionId": "capf-2016-i-75",
+      "sourceTextHash": "895bfdc16bb0c56d62d1736c1201b5421ab7e39b14e9929091c5341162f6a471",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:history/modern-india/10/subtopic:history:modern-india-national-movement:gandhian-movements:early-satyagrahas",
+            "legacy": "subtopic:history:modern-india-national-movement:gandhian-movements:early-satyagrahas"
+          },
+          "rationale": "Connects the Champaran indigo cultivators’ grievances, the prior anti-planter resistance and Gandhi’s intervention to an early satyagraha.",
+          "competingRationale": "The identically named reviewed PDF leaf repeats the syllabus-linked theme. The agrarian context forms part of understanding the campaign rather than a second tested topic.",
+          "reviewerId": "capf2016_boundaries"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:history/modern-india/10/subtopic:history:modern-india-national-movement:gandhian-movements:early-satyagrahas",
+            "legacy": "subtopic:history:modern-india-national-movement:gandhian-movements:early-satyagrahas"
+          },
+          "rationale": "Connects the Champaran indigo cultivators’ grievances, the prior anti-planter resistance and Gandhi’s intervention to an early satyagraha.",
+          "competingRationale": "The identically named reviewed PDF leaf repeats the syllabus-linked theme. The agrarian context forms part of understanding the campaign rather than a second tested topic.",
+          "reviewerId": "capf2016_boundaries"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:history/modern-india/10/subtopic:history:modern-india-national-movement:gandhian-movements:early-satyagrahas",
+            "legacy": "subtopic:history:modern-india-national-movement:gandhian-movements:early-satyagrahas"
+          },
+          "rationale": "Connects the Champaran indigo cultivators’ grievances, the prior anti-planter resistance and Gandhi’s intervention to an early satyagraha.",
+          "competingRationale": "The identically named reviewed PDF leaf repeats the syllabus-linked theme. The agrarian context forms part of understanding the campaign rather than a second tested topic.",
+          "reviewerId": "capf2016_boundaries"
+        }
+      }
+    },
+    {
+      "number": 77,
+      "questionId": "capf-2016-i-77",
+      "sourceTextHash": "cba338565d1e7259a0a7c40086afa9e565cd444861dcdad66a7b4df8004fbbcf",
+      "views": {},
+      "eventPeriod": "19–26 February 2016",
+      "eventBasis": "India’s Ministry of Defence records IBSAMAR V off Goa, with the Indian, Brazilian and South African navies. https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1548237&lang=2&reg=48"
+    },
+    {
+      "number": 78,
+      "questionId": "capf-2016-i-78",
+      "sourceTextHash": "c08876ff37bc20745546127e34bf68bf545360cdc3f13ab362bb8767dc124ea3",
+      "views": {},
+      "eventDate": "2015-12-19",
+      "eventPeriod": "December 2015",
+      "eventBasis": "WTO members adopted the named ministerial decisions in Nairobi on 19 December 2015. https://www.wto.org/english/thewto_e/minist_e/mc10_e/mindecision_e.htm"
+    },
+    {
+      "number": 80,
+      "questionId": "capf-2016-i-80",
+      "sourceTextHash": "2f542ff0004e4100fe62cced3b67b0f731cb32e41b9dde7412ed3ee67096d153",
+      "views": {},
+      "eventPeriod": "5–16 February 2016",
+      "eventBasis": "Guwahati and Shillong hosted the twelfth edition jointly. Guwahati is the venue among the options. https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=48&relid=135975"
+    },
+    {
+      "number": 81,
+      "questionId": "capf-2016-i-81",
+      "sourceTextHash": "7d007745b9253ab4fad1e9ea0e9c630960769e2d36d44722f361a58df6d066ba",
+      "views": {
+        "nda-gs": {
+          "decision": "no-fit",
+          "confidence": "high",
+          "rationale": "The answer is found by comparing the beginnings of established cricket tournaments, with no recent event or prominent athlete tested.",
+          "competingRationale": "Current sporting events requires a contemporary result or launch announcement. The fixed founding dates form static general knowledge within CDS preparation.",
+          "reviewerId": "capf2016_boundaries"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:exam-specific/sports-history/reviewed/domestic-cricket-competition-origins",
+            "legacy": "subtopic:history:art-culture:sports-history:domestic-cricket-competition-origins"
+          },
+          "rationale": "Compares the fixed founding dates of four domestic competitions. The BCCI dates the Syed Mushtaq Ali competition’s start to 2006–07.",
+          "competingRationale": "Current results or venues require a particular season, host or result. This item tests tournament origins.",
+          "reviewerId": "capf2016_boundaries"
+        },
+        "cse-gs": {
+          "decision": "no-fit",
+          "confidence": "high",
+          "rationale": "The answer is found by comparing the beginnings of established cricket tournaments, with no recent event or prominent athlete tested.",
+          "competingRationale": "Current sporting events requires a contemporary result or launch announcement. The fixed founding dates form static general knowledge within CDS preparation.",
+          "reviewerId": "capf2016_boundaries"
+        }
+      },
+      "tag": "Static",
+      "tagRationale": "Latest compares four fixed founding dates. The newest listed competition dates to 2006–07. The prompt tests no contemporary season or result. BCCI annual report 2016–17, page 40.",
+      "tagReviewerId": "capf2016_boundaries"
+    },
+    {
+      "number": 86,
+      "questionId": "capf-2016-i-86",
+      "sourceTextHash": "1ae886d986a0e7900ee0d1844b3520bc8c3c5db2e4eed684720499f7b121ab43",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:exam-specific/defence-awareness/subtopic:current-affairs:defence-security:exercises-and-operations:participating-forces",
+            "legacy": "subtopic:international-relations-organisations:india-s-relations:bilateral-relations:recurring-military-exercises"
+          },
+          "rationale": "Identifies the two standing army partners in the recurring Garuda Shakti exercise.",
+          "competingRationale": "Military exercises broadly includes purpose and structure. The item asks which forces regularly take part.",
+          "reviewerId": "capf2016_boundaries"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:exam-specific/defence-awareness/subtopic:current-affairs:defence-security:exercises-and-operations:participating-forces",
+            "legacy": "subtopic:international-relations-organisations:india-s-relations:bilateral-relations:recurring-military-exercises"
+          },
+          "rationale": "Identifies the two standing army partners in the recurring Garuda Shakti exercise.",
+          "competingRationale": "Military exercises broadly includes purpose and structure. The item asks which forces regularly take part.",
+          "reviewerId": "capf2016_boundaries"
+        },
+        "cse-gs": {
+          "decision": "no-fit",
+          "confidence": "high",
+          "rationale": "The counterpart in a recurring military exercise is an enduring defence-awareness association.",
+          "competingRationale": "Current diplomatic or military developments requires a recent edition, date or outcome. The underlying participating armies are stable.",
+          "reviewerId": "capf2016_boundaries"
+        }
+      }
+    },
+    {
+      "number": 87,
+      "questionId": "capf-2016-i-87",
+      "sourceTextHash": "8b270e081f59bf03e63384d9c7c1b8f97ae003c351170fccfe3880fa6b809c4d",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:polity/topics/19/reviewed/international-human-rights-instruments",
+            "legacy": "subtopic:international-relations-organisations:agreements-global-governance:international-cooperation:international-human-rights-instruments"
+          },
+          "rationale": "Distinguishes the 1948 Universal Declaration from the ICCPR adopted in 1966 within the enduring international human rights framework.",
+          "competingRationale": "Indian Fundamental Rights and human rights commissions cover domestic protections and enforcement. Cultural relativism and the international covenant place the tested comparison in an international framework.",
+          "reviewerId": "capf2016_boundaries"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:polity/topics/19/reviewed/international-human-rights-instruments",
+            "legacy": "subtopic:international-relations-organisations:agreements-global-governance:international-cooperation:international-human-rights-instruments"
+          },
+          "rationale": "Distinguishes the 1948 Universal Declaration from the ICCPR adopted in 1966 within the enduring international human rights framework.",
+          "competingRationale": "Indian Fundamental Rights and human rights commissions cover domestic protections and enforcement. Cultural relativism and the international covenant place the tested comparison in an international framework.",
+          "reviewerId": "capf2016_boundaries"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:polity/topics/19/reviewed/international-human-rights-instruments",
+            "legacy": "subtopic:international-relations-organisations:agreements-global-governance:international-cooperation:international-human-rights-instruments"
+          },
+          "rationale": "Distinguishes the 1948 Universal Declaration from the ICCPR adopted in 1966 within the enduring international human rights framework.",
+          "competingRationale": "Indian Fundamental Rights and human rights commissions cover domestic protections and enforcement. Cultural relativism and the international covenant place the tested comparison in an international framework.",
+          "reviewerId": "capf2016_boundaries"
+        }
+      }
+    },
+    {
+      "number": 93,
+      "questionId": "capf-2016-i-93",
+      "sourceTextHash": "12077f0fd53dd1466187058520bcd2edc99e7ff08b56058907480229a60b0194",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:exam-specific/defence-awareness/reviewed/army-regimental-lineages",
+            "legacy": "subtopic:polity:defence-and-security:security-institutions:army-regimental-lineages"
+          },
+          "rationale": "Compares the historical origins of named Indian Army infantry regiments. The published final key grades the item, with a documented caveat about competing lineage conventions.",
+          "competingRationale": "Ranks and organisation covers the hierarchy and structure of military units. No rank or command role determines the age of a regiment.",
+          "reviewerId": "capf2016_boundaries"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:exam-specific/defence-awareness/reviewed/army-regimental-lineages",
+            "legacy": "subtopic:polity:defence-and-security:security-institutions:army-regimental-lineages"
+          },
+          "rationale": "Compares the historical origins of named Indian Army infantry regiments. The published final key grades the item, with a documented caveat about competing lineage conventions.",
+          "competingRationale": "Ranks and organisation covers the hierarchy and structure of military units. No rank or command role determines the age of a regiment.",
+          "reviewerId": "capf2016_boundaries"
+        }
+      }
+    },
+    {
+      "number": 94,
+      "questionId": "capf-2016-i-94",
+      "sourceTextHash": "461e0e38686e420b8d241ed5cca4a7b9dd6038363cf64cdd558bb02268196796",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:current-events/urban-studies-and-rankings/reviewed/city-liveability-indices",
+            "legacy": "subtopic:current-affairs:economy-development:economic-reports-and-indices:city-liveability-indices"
+          },
+          "rationale": "Identifies the leading city in Mercer’s 2016 survey of daily living conditions.",
+          "competingRationale": "Development reports covers broader social and economic progress. The unit of comparison in this report is quality of living within individual cities.",
+          "eventBasis": "Vienna published the results of the 18th Mercer Quality of Living survey on 23 February 2016. The result is particular to that edition. https://presse.wien.gv.at/presse/2016/02/23/neues-mercer-ranking-wien-ist-auch-2016-wieder-die-hauptstadt-der-lebensqualitaet",
+          "reviewerId": "capf2016_boundaries"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:current-events/urban-studies-and-rankings/reviewed/city-liveability-indices",
+            "legacy": "subtopic:current-affairs:economy-development:economic-reports-and-indices:city-liveability-indices"
+          },
+          "rationale": "Identifies the leading city in Mercer’s 2016 survey of daily living conditions.",
+          "competingRationale": "Development reports covers broader social and economic progress. The unit of comparison in this report is quality of living within individual cities.",
+          "eventBasis": "Vienna published the results of the 18th Mercer Quality of Living survey on 23 February 2016. The result is particular to that edition. https://presse.wien.gv.at/presse/2016/02/23/neues-mercer-ranking-wien-ist-auch-2016-wieder-die-hauptstadt-der-lebensqualitaet",
+          "reviewerId": "capf2016_boundaries"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:current-events/urban-studies-and-rankings/reviewed/city-liveability-indices",
+            "legacy": "subtopic:current-affairs:economy-development:economic-reports-and-indices:city-liveability-indices"
+          },
+          "rationale": "Identifies the leading city in Mercer’s 2016 survey of daily living conditions.",
+          "competingRationale": "Development reports covers broader social and economic progress. The unit of comparison in this report is quality of living within individual cities.",
+          "eventBasis": "Vienna published the results of the 18th Mercer Quality of Living survey on 23 February 2016. The result is particular to that edition. https://presse.wien.gv.at/presse/2016/02/23/neues-mercer-ranking-wien-ist-auch-2016-wieder-die-hauptstadt-der-lebensqualitaet",
+          "reviewerId": "capf2016_boundaries"
+        }
+      },
+      "tag": "Event-based",
+      "eventDate": "2016-02-23",
+      "eventBasis": "Vienna published the results of the 18th Mercer Quality of Living survey on 23 February 2016. The result is particular to that edition. https://presse.wien.gv.at/presse/2016/02/23/neues-mercer-ranking-wien-ist-auch-2016-wieder-die-hauptstadt-der-lebensqualitaet",
+      "tagRationale": "Vienna published the results of the 18th Mercer Quality of Living survey on 23 February 2016. The result is particular to that edition. https://presse.wien.gv.at/presse/2016/02/23/neues-mercer-ranking-wien-ist-auch-2016-wieder-die-hauptstadt-der-lebensqualitaet",
+      "tagReopenReason": "Both reviews agreed on the tag. The dated source gives the precise date of the tested development.",
+      "tagReviewerId": "capf2016_boundaries"
+    },
+    {
+      "number": 95,
+      "questionId": "capf-2016-i-95",
+      "sourceTextHash": "81b932830453b48e253369db8b19bcacbf576d336ca8550bd445b15ef911924a",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:current-events/topics/11/reviewed/indian-athletics-competitions",
+            "legacy": "subtopic:current-affairs:sports-culture-recognition:sports:winners-and-records"
+          },
+          "rationale": "Tests which state won a particular Indian school athletics championship.",
+          "competingRationale": "The PDF’s Indian athletics competitions leaf covers the domestic athletics result. In legacy the winners leaf is more appropriate than venues or tournament formats.",
+          "eventBasis": "The 61st National School Games athletics meet ran from 29 January to 2 February 2016 at Kozhikode, where the winner was announced at its conclusion. https://sgfi.org.in/home/Calender?Cal_Id=n3astIa43sflHKL1%2BLG6zw%3D%3D https://www.indiatoday.in/amp/education-today/news/story/kerala-news-306856-2016-02-03",
+          "reviewerId": "capf2016_boundaries"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:current-events/topics/11/reviewed/indian-athletics-competitions",
+            "legacy": "subtopic:current-affairs:sports-culture-recognition:sports:winners-and-records"
+          },
+          "rationale": "Tests which state won a particular Indian school athletics championship.",
+          "competingRationale": "The PDF’s Indian athletics competitions leaf covers the domestic athletics result. In legacy the winners leaf is more appropriate than venues or tournament formats.",
+          "eventBasis": "The 61st National School Games athletics meet ran from 29 January to 2 February 2016 at Kozhikode, where the winner was announced at its conclusion. https://sgfi.org.in/home/Calender?Cal_Id=n3astIa43sflHKL1%2BLG6zw%3D%3D https://www.indiatoday.in/amp/education-today/news/story/kerala-news-306856-2016-02-03",
+          "reviewerId": "capf2016_boundaries"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:current-events/topics/11/reviewed/indian-athletics-competitions",
+            "legacy": "subtopic:current-affairs:sports-culture-recognition:sports:winners-and-records"
+          },
+          "rationale": "Tests which state won a particular Indian school athletics championship.",
+          "competingRationale": "The PDF’s Indian athletics competitions leaf covers the domestic athletics result. In legacy the winners leaf is more appropriate than venues or tournament formats.",
+          "eventBasis": "The 61st National School Games athletics meet ran from 29 January to 2 February 2016 at Kozhikode, where the winner was announced at its conclusion. https://sgfi.org.in/home/Calender?Cal_Id=n3astIa43sflHKL1%2BLG6zw%3D%3D https://www.indiatoday.in/amp/education-today/news/story/kerala-news-306856-2016-02-03",
+          "reviewerId": "capf2016_boundaries"
+        }
+      },
+      "tag": "Event-based",
+      "eventDate": "2016-02-02",
+      "eventBasis": "The 61st National School Games athletics meet ran from 29 January to 2 February 2016 at Kozhikode, where the winner was announced at its conclusion. https://sgfi.org.in/home/Calender?Cal_Id=n3astIa43sflHKL1%2BLG6zw%3D%3D https://www.indiatoday.in/amp/education-today/news/story/kerala-news-306856-2016-02-03",
+      "tagRationale": "The 61st National School Games athletics meet ran from 29 January to 2 February 2016 at Kozhikode, where the winner was announced at its conclusion. https://sgfi.org.in/home/Calender?Cal_Id=n3astIa43sflHKL1%2BLG6zw%3D%3D https://www.indiatoday.in/amp/education-today/news/story/kerala-news-306856-2016-02-03",
+      "tagReopenReason": "Both reviews agreed on the tag. The dated source gives the precise date of the tested development.",
+      "tagReviewerId": "capf2016_boundaries"
+    },
+    {
+      "number": 96,
+      "questionId": "capf-2016-i-96",
+      "sourceTextHash": "291b12b3b2735dcd18cdc800202cd1dd1909392d187cfe61db6c05b01cbdcf1f",
+      "views": {},
+      "eventDate": "2016-02-21",
+      "eventPeriod": "February 2016",
+      "eventBasis": "The Bolivian electoral authority identifies the 21 February 2016 vote on the article governing presidential re-election. https://web.oep.org.bo/procesos-electorales-y-consultas/referendos/referendo-constitucional-2016/"
+    },
+    {
+      "number": 98,
+      "questionId": "capf-2016-i-98",
+      "sourceTextHash": "5dd87f3c6f1f1c3a6214ac8e044c3f34422f6a25b26cfc040fb03c2844923301",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:polity/topics/15/reviewed/tenth-schedule",
+            "legacy": "subtopic:polity:elections:electoral-system:disqualification"
+          },
+          "rationale": "Identifies the Tenth Schedule as the constitutional basis of disqualification on grounds of defection.",
+          "competingRationale": "Schedules groups unrelated areas of the Constitution. The Tenth Schedule leaf names the specific provision whose purpose the item asks about.",
+          "reviewerId": "capf2016_boundaries"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:polity/topics/15/reviewed/tenth-schedule",
+            "legacy": "subtopic:polity:elections:electoral-system:disqualification"
+          },
+          "rationale": "Identifies the Tenth Schedule as the constitutional basis of disqualification on grounds of defection.",
+          "competingRationale": "Schedules groups unrelated areas of the Constitution. The Tenth Schedule leaf names the specific provision whose purpose the item asks about.",
+          "reviewerId": "capf2016_boundaries"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:polity/topics/15/reviewed/tenth-schedule",
+            "legacy": "subtopic:polity:elections:electoral-system:disqualification"
+          },
+          "rationale": "Identifies the Tenth Schedule as the constitutional basis of disqualification on grounds of defection.",
+          "competingRationale": "Schedules groups unrelated areas of the Constitution. The Tenth Schedule leaf names the specific provision whose purpose the item asks about.",
+          "reviewerId": "capf2016_boundaries"
+        }
+      }
+    },
+    {
+      "number": 102,
+      "questionId": "capf-2016-i-102",
+      "sourceTextHash": "734206aeb3a6160a2334d22088ff2b99e6d640fe5c4fbff62678056357517f7e",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:polity/political-theory/reviewed/forms-of-government",
+            "legacy": "subtopic:polity:constitutional-foundations:political-concepts:forms-of-government"
+          },
+          "rationale": "Recognises republican, monarchical and despotic governments as the categories in Montesquieu’s classification.",
+          "competingRationale": "Models of democracy concerns types of democratic arrangement. This typology includes monarchies and despotisms and classifies across forms.",
+          "reviewerId": "capf2016_boundaries"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:polity/political-theory/reviewed/forms-of-government",
+            "legacy": "subtopic:polity:constitutional-foundations:political-concepts:forms-of-government"
+          },
+          "rationale": "Recognises republican, monarchical and despotic governments as the categories in Montesquieu’s classification.",
+          "competingRationale": "Models of democracy concerns types of democratic arrangement. This typology includes monarchies and despotisms and classifies across forms.",
+          "reviewerId": "capf2016_boundaries"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:polity/political-theory/reviewed/forms-of-government",
+            "legacy": "subtopic:polity:constitutional-foundations:political-concepts:forms-of-government"
+          },
+          "rationale": "Recognises republican, monarchical and despotic governments as the categories in Montesquieu’s classification.",
+          "competingRationale": "Models of democracy concerns types of democratic arrangement. This typology includes monarchies and despotisms and classifies across forms.",
+          "reviewerId": "capf2016_boundaries"
+        }
+      }
+    },
+    {
+      "number": 103,
+      "questionId": "capf-2016-i-103",
+      "sourceTextHash": "bd406b5e6291639ea695da20043903c29c2d1c6597d0a8eb9538c5f35ca08a92",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:polity/political-theory/reviewed/indian-political-economy-models",
+            "legacy": "subtopic:polity:constitutional-foundations:political-concepts:indian-political-economy-models"
+          },
+          "rationale": "Identifies the authors who distinguish demand polity and command polity when analysing influence on policy between the Indian state and society.",
+          "competingRationale": "Political legitimacy concerns why authority is justified. These concepts describe how state or societal power is exercised in Indian political economy.",
+          "reviewerId": "capf2016_boundaries"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:polity/political-theory/reviewed/indian-political-economy-models",
+            "legacy": "subtopic:polity:constitutional-foundations:political-concepts:indian-political-economy-models"
+          },
+          "rationale": "Identifies the authors who distinguish demand polity and command polity when analysing influence on policy between the Indian state and society.",
+          "competingRationale": "Political legitimacy concerns why authority is justified. These concepts describe how state or societal power is exercised in Indian political economy.",
+          "reviewerId": "capf2016_boundaries"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:polity/political-theory/reviewed/indian-political-economy-models",
+            "legacy": "subtopic:polity:constitutional-foundations:political-concepts:indian-political-economy-models"
+          },
+          "rationale": "Identifies the authors who distinguish demand polity and command polity when analysing influence on policy between the Indian state and society.",
+          "competingRationale": "Political legitimacy concerns why authority is justified. These concepts describe how state or societal power is exercised in Indian political economy.",
+          "reviewerId": "capf2016_boundaries"
+        }
+      }
+    },
+    {
+      "number": 104,
+      "questionId": "capf-2016-i-104",
+      "sourceTextHash": "fd81f01b19b1fcc643a23efb6fd3b96ef2cea7b769f6ca2e7a4092f8a52afe99",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:history/modern-india/literature/reviewed/nineteenth-century-vernacular-literature",
+            "legacy": "subtopic:history:art-culture:literature-and-languages:nineteenth-century-vernacular-literature"
+          },
+          "rationale": "Tests authorship, source traditions and translation of Dutt’s 1861 Bengali epic.",
+          "competingRationale": "The Ramayana traditions supply material for this modern adaptation. The question does not ask which features characterized a traditional epic in its own period.",
+          "reviewerId": "capf2016_boundaries"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:history/modern-india/literature/reviewed/nineteenth-century-vernacular-literature",
+            "legacy": "subtopic:history:art-culture:literature-and-languages:nineteenth-century-vernacular-literature"
+          },
+          "rationale": "Tests authorship, source traditions and translation of Dutt’s 1861 Bengali epic.",
+          "competingRationale": "The Ramayana traditions supply material for this modern adaptation. The question does not ask which features characterized a traditional epic in its own period.",
+          "reviewerId": "capf2016_boundaries"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:history/modern-india/literature/reviewed/nineteenth-century-vernacular-literature",
+            "legacy": "subtopic:history:art-culture:literature-and-languages:nineteenth-century-vernacular-literature"
+          },
+          "rationale": "Tests authorship, source traditions and translation of Dutt’s 1861 Bengali epic.",
+          "competingRationale": "The Ramayana traditions supply material for this modern adaptation. The question does not ask which features characterized a traditional epic in its own period.",
+          "reviewerId": "capf2016_boundaries"
+        }
+      }
+    },
+    {
+      "number": 105,
+      "questionId": "capf-2016-i-105",
+      "sourceTextHash": "f23a7898ad72708994c09ec286a85b98cda5ebe032eba8960b169a130845fc59",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:history/modern-india/literature/reviewed/nineteenth-century-vernacular-literature",
+            "legacy": "subtopic:history:art-culture:literature-and-languages:nineteenth-century-vernacular-literature"
+          },
+          "rationale": "Links Nazir Ahmad to the Urdu novel he published in 1869, within modern Indian regional-language literature.",
+          "competingRationale": "The Persian and Urdu leaf is a Medieval India leaf in the PDF layout. The novel’s nineteenth-century period is essential to placement.",
+          "reviewerId": "capf2016_boundaries"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:history/modern-india/literature/reviewed/nineteenth-century-vernacular-literature",
+            "legacy": "subtopic:history:art-culture:literature-and-languages:nineteenth-century-vernacular-literature"
+          },
+          "rationale": "Links Nazir Ahmad to the Urdu novel he published in 1869, within modern Indian regional-language literature.",
+          "competingRationale": "The Persian and Urdu leaf is a Medieval India leaf in the PDF layout. The novel’s nineteenth-century period is essential to placement.",
+          "reviewerId": "capf2016_boundaries"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:history/modern-india/literature/reviewed/nineteenth-century-vernacular-literature",
+            "legacy": "subtopic:history:art-culture:literature-and-languages:nineteenth-century-vernacular-literature"
+          },
+          "rationale": "Links Nazir Ahmad to the Urdu novel he published in 1869, within modern Indian regional-language literature.",
+          "competingRationale": "The Persian and Urdu leaf is a Medieval India leaf in the PDF layout. The novel’s nineteenth-century period is essential to placement.",
+          "reviewerId": "capf2016_boundaries"
+        }
+      }
+    },
+    {
+      "number": 107,
+      "questionId": "capf-2016-i-107",
+      "sourceTextHash": "b46320c923a4b8c28d5f98f4f460957d2222a6f4653eb1b0e5d0cd1b9b1163a0",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:history/ancient-india/13/reviewed/ancient-literary-sources",
+            "legacy": "subtopic:history:ancient-india:sources-and-chronology:literary-sources"
+          },
+          "rationale": "Identifies the ancient written source that first attests iron in the Indian subcontinent.",
+          "competingRationale": "Vedic texts and rituals is a plausible period label, but the answer requires identifying a written attestation across possible sources and does not examine ritual practice.",
+          "reviewerId": "capf2016_adjudicate_final"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:history/ancient-india/13/reviewed/ancient-literary-sources",
+            "legacy": "subtopic:history:ancient-india:sources-and-chronology:literary-sources"
+          },
+          "rationale": "Identifies the ancient written source that first attests iron in the Indian subcontinent.",
+          "competingRationale": "Vedic texts and rituals is a plausible period label, but the answer requires identifying a written attestation across possible sources and does not examine ritual practice.",
+          "reviewerId": "capf2016_adjudicate_final"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:history/ancient-india/13/reviewed/ancient-literary-sources",
+            "legacy": "subtopic:history:ancient-india:sources-and-chronology:literary-sources"
+          },
+          "rationale": "Identifies the ancient written source that first attests iron in the Indian subcontinent.",
+          "competingRationale": "Vedic texts and rituals is a plausible period label, but the answer requires identifying a written attestation across possible sources and does not examine ritual practice.",
+          "reviewerId": "capf2016_adjudicate_final"
+        }
+      }
+    },
+    {
+      "number": 110,
+      "questionId": "capf-2016-i-110",
+      "sourceTextHash": "4c492f945189ffc5fecd9da0b20f59f99d5c7ca82f46fc0e4d4edbb8962b0168",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:exam-specific/books-and-authors/reviewed/fiction-authors-and-works",
+            "legacy": "subtopic:history:art-culture:literature-and-languages:fiction-authors-and-works"
+          },
+          "rationale": "Recognizes Hard Times as the Dickens novel whose industrial setting is the clue for identifying the work.",
+          "competingRationale": "Conditions in industrial Britain are the novel’s setting. No proposition about industrial production, working conditions or social legislation has to be evaluated.",
+          "reviewerId": "capf2016_adjudicate_final"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:exam-specific/books-and-authors/reviewed/fiction-authors-and-works",
+            "legacy": "subtopic:history:art-culture:literature-and-languages:fiction-authors-and-works"
+          },
+          "rationale": "Recognizes Hard Times as the Dickens novel whose industrial setting is the clue for identifying the work.",
+          "competingRationale": "Conditions in industrial Britain are the novel’s setting. No proposition about industrial production, working conditions or social legislation has to be evaluated.",
+          "reviewerId": "capf2016_adjudicate_final"
+        }
+      }
+    },
+    {
+      "number": 111,
+      "questionId": "capf-2016-i-111",
+      "sourceTextHash": "bb62c0ec377d502c7d2ac97a09f719cfa4fde6ea7bdbeace975cd95600fbad0e",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:exam-specific/world-history/reviewed/renaissance-humanism",
+            "legacy": "subtopic:history:world-history:renaissance:renaissance-humanism"
+          },
+          "rationale": "Recognizes the disciplines and teaching practices of fifteenth-century European humanists through the classical humanities curriculum.",
+          "competingRationale": "A broad European Renaissance label loses the curricular distinction, while Art and artists covers works and patronage instead of humanist teaching.",
+          "reviewerId": "capf2016_adjudicate_final"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:exam-specific/world-history/reviewed/renaissance-humanism",
+            "legacy": "subtopic:history:world-history:renaissance:renaissance-humanism"
+          },
+          "rationale": "Recognizes the disciplines and teaching practices of fifteenth-century European humanists through the classical humanities curriculum.",
+          "competingRationale": "A broad European Renaissance label loses the curricular distinction, while Art and artists covers works and patronage instead of humanist teaching.",
+          "reviewerId": "capf2016_adjudicate_final"
+        }
+      }
+    },
+    {
+      "number": 113,
+      "questionId": "capf-2016-i-113",
+      "sourceTextHash": "09813b29b4605bb02394a14e523797a379a81877705564c88541fe503c8fa4fa",
+      "views": {
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:exam-specific/world-history/subtopic:history:world-history:renaissance:art-and-artists",
+            "legacy": "subtopic:history:world-history:renaissance:art-and-artists"
+          },
+          "rationale": "Identifies the revival of classical Roman forms in fifteenth-century architecture and the role of aristocratic and merchant patronage.",
+          "competingRationale": "Renaissance humanism covers a distinct current of scholarship and education. The test concerns visual design, architectural revival and patronage.",
+          "reviewerId": "capf2016_adjudicate_final"
+        }
+      }
+    },
+    {
+      "number": 114,
+      "questionId": "capf-2016-i-114",
+      "sourceTextHash": "989e8c432804afaa48d95ba9d7a2003424d21826ba41aad577595ee8390efd04",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:history/modern-india/09/reviewed/colonial-governance-ideologies",
+            "legacy": "subtopic:history:modern-india-national-movement:colonial-administration:colonial-governance-ideologies"
+          },
+          "rationale": "Distinguishes the rule-of-law, reformist and authoritarian premises of British Indian colonial utilitarianism and their association with James Mill.",
+          "competingRationale": "General Political ideologies drops the application to British rule in India. The James Mill title is an authorship distractor within a test of governance doctrine.",
+          "reviewerId": "capf2016_adjudicate_final"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:history/modern-india/09/reviewed/colonial-governance-ideologies",
+            "legacy": "subtopic:history:modern-india-national-movement:colonial-administration:colonial-governance-ideologies"
+          },
+          "rationale": "Distinguishes the rule-of-law, reformist and authoritarian premises of British Indian colonial utilitarianism and their association with James Mill.",
+          "competingRationale": "General Political ideologies drops the application to British rule in India. The James Mill title is an authorship distractor within a test of governance doctrine.",
+          "reviewerId": "capf2016_adjudicate_final"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:history/modern-india/09/reviewed/colonial-governance-ideologies",
+            "legacy": "subtopic:history:modern-india-national-movement:colonial-administration:colonial-governance-ideologies"
+          },
+          "rationale": "Distinguishes the rule-of-law, reformist and authoritarian premises of British Indian colonial utilitarianism and their association with James Mill.",
+          "competingRationale": "General Political ideologies drops the application to British rule in India. The James Mill title is an authorship distractor within a test of governance doctrine.",
+          "reviewerId": "capf2016_adjudicate_final"
+        }
+      }
+    },
+    {
+      "number": 116,
+      "questionId": "capf-2016-i-116",
+      "sourceTextHash": "7411d6c047a5a3d64f0f03b29ca33e82201818f769d8f997f30ad3fd4650415b",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:current-events/topics/10/subtopic:current-affairs:sports-culture-recognition:awards-and-honours:international-awards",
+            "legacy": "subtopic:current-affairs:sports-culture-recognition:awards-and-honours:international-awards"
+          },
+          "rationale": "Identifies the recipient of a numbered human-rights award issued by Amnesty International Germany.",
+          "competingRationale": "Human-rights advocacy is the award’s field. No advocacy action, human-rights rule or protection mechanism supplies the answer.",
+          "eventBasis": "Amnesty International Germany’s eighth Human Rights Award named Henri Tiphagne, with the ceremony on 25 April 2016.",
+          "reviewerId": "capf2016_adjudicate_final"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:current-events/topics/10/subtopic:current-affairs:sports-culture-recognition:awards-and-honours:international-awards",
+            "legacy": "subtopic:current-affairs:sports-culture-recognition:awards-and-honours:international-awards"
+          },
+          "rationale": "Identifies the recipient of a numbered human-rights award issued by Amnesty International Germany.",
+          "competingRationale": "Human-rights advocacy is the award’s field. No advocacy action, human-rights rule or protection mechanism supplies the answer.",
+          "eventBasis": "Amnesty International Germany’s eighth Human Rights Award named Henri Tiphagne, with the ceremony on 25 April 2016.",
+          "reviewerId": "capf2016_adjudicate_final"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:current-events/topics/10/subtopic:current-affairs:sports-culture-recognition:awards-and-honours:international-awards",
+            "legacy": "subtopic:current-affairs:sports-culture-recognition:awards-and-honours:international-awards"
+          },
+          "rationale": "Identifies the recipient of a numbered human-rights award issued by Amnesty International Germany.",
+          "competingRationale": "Human-rights advocacy is the award’s field. No advocacy action, human-rights rule or protection mechanism supplies the answer.",
+          "eventBasis": "Amnesty International Germany’s eighth Human Rights Award named Henri Tiphagne, with the ceremony on 25 April 2016.",
+          "reviewerId": "capf2016_adjudicate_final"
+        }
+      },
+      "eventDate": "2016-04-25",
+      "eventPeriod": "Eighth Amnesty International Germany Human Rights Award",
+      "eventBasis": "Amnesty International Germany’s eighth Human Rights Award named Henri Tiphagne, with the ceremony on 25 April 2016."
+    },
+    {
+      "number": 117,
+      "questionId": "capf-2016-i-117",
+      "sourceTextHash": "9c59323911723e8b78ea6f8e4753cb18764cd8b446abe9e1e9802ed39f7501e9",
+      "views": {},
+      "eventDate": "2016-02-25",
+      "eventPeriod": "2016–17 Railway Budget",
+      "eventBasis": "The Railway Budget presented on 25 February 2016 announced the specific reserved and unreserved train services and coach categories tested here."
+    },
+    {
+      "number": 118,
+      "questionId": "capf-2016-i-118",
+      "sourceTextHash": "8ab4a7504a6f367e04995c453e93b3c3b9658765d2395b94507c1cc75217a550",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:current-events/topics/09/subtopic:current-affairs:national-affairs:public-institutions-and-appointments:administrative-appointments",
+            "legacy": "subtopic:current-affairs:defence-security:armed-forces-and-institutions:military-appointments"
+          },
+          "rationale": "Identifies the person appointed to a prominent public leadership role at the specified Coast Guard cadre milestone.",
+          "competingRationale": "Standing Coast Guard structure and functions are separate topics. The question requires the identity attached to this particular appointment.",
+          "eventBasis": "Rajendra Singh’s tenure as the first Coast Guard cadre officer in this post began on 29 February 2016, as recorded by the Indian Coast Guard.",
+          "reviewerId": "capf2016_adjudicate_final"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:current-events/topics/09/subtopic:current-affairs:national-affairs:public-institutions-and-appointments:administrative-appointments",
+            "legacy": "subtopic:current-affairs:defence-security:armed-forces-and-institutions:military-appointments"
+          },
+          "rationale": "Identifies the person appointed to a prominent public leadership role at the specified Coast Guard cadre milestone.",
+          "competingRationale": "Standing Coast Guard structure and functions are separate topics. The question requires the identity attached to this particular appointment.",
+          "eventBasis": "Rajendra Singh’s tenure as the first Coast Guard cadre officer in this post began on 29 February 2016, as recorded by the Indian Coast Guard.",
+          "reviewerId": "capf2016_adjudicate_final"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:current-events/topics/09/subtopic:current-affairs:national-affairs:public-institutions-and-appointments:administrative-appointments",
+            "legacy": "subtopic:current-affairs:defence-security:armed-forces-and-institutions:military-appointments"
+          },
+          "rationale": "Identifies the person appointed to a prominent public leadership role at the specified Coast Guard cadre milestone.",
+          "competingRationale": "Standing Coast Guard structure and functions are separate topics. The question requires the identity attached to this particular appointment.",
+          "eventBasis": "Rajendra Singh’s tenure as the first Coast Guard cadre officer in this post began on 29 February 2016, as recorded by the Indian Coast Guard.",
+          "reviewerId": "capf2016_adjudicate_final"
+        }
+      },
+      "eventDate": "2016-02-29",
+      "eventPeriod": "February 2016",
+      "eventBasis": "Rajendra Singh’s tenure as the first Coast Guard cadre officer in this post began on 29 February 2016, as recorded by the Indian Coast Guard."
+    },
+    {
+      "number": 119,
+      "questionId": "capf-2016-i-119",
+      "sourceTextHash": "edb95fc319ee49086a3cbe12dbebe46dedfee58cd61e76bd7a780bcc07e97dc8",
+      "views": {},
+      "eventPeriod": "2015 Jnanpith Award",
+      "eventBasis": "Bharatiya Jnanpith records Raghuveer Chaudhari as the laureate for the 2015 award cycle. The question requires that edition’s result."
+    },
+    {
+      "number": 120,
+      "questionId": "capf-2016-i-120",
+      "sourceTextHash": "7dda57b07dd5d2d138482375a5a34717ff7a4e1ee48ec060e2b91838abc6930e",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:current-events/topics/13/subtopic:current-affairs:environment-geography:disasters-and-places-in-news:disaster-events",
+            "legacy": "subtopic:current-affairs:environment-geography:disasters-and-places-in-news:disaster-events"
+          },
+          "rationale": "Connects the named casualty and his regiment to the documented 2016 Siachen avalanche and rescue.",
+          "competingRationale": "Army organization is not tested independently because the regiment is identified by a report about this particular casualty. The stem does not require avalanche mechanics.",
+          "eventBasis": "The Siachen avalanche on 3 February 2016 and the subsequent rescue identify Lance Naik Hanmanthappa Koppad and his regiment.",
+          "reviewerId": "capf2016_adjudicate_final"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:current-events/topics/13/subtopic:current-affairs:environment-geography:disasters-and-places-in-news:disaster-events",
+            "legacy": "subtopic:current-affairs:environment-geography:disasters-and-places-in-news:disaster-events"
+          },
+          "rationale": "Connects the named casualty and his regiment to the documented 2016 Siachen avalanche and rescue.",
+          "competingRationale": "Army organization is not tested independently because the regiment is identified by a report about this particular casualty. The stem does not require avalanche mechanics.",
+          "eventBasis": "The Siachen avalanche on 3 February 2016 and the subsequent rescue identify Lance Naik Hanmanthappa Koppad and his regiment.",
+          "reviewerId": "capf2016_adjudicate_final"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:current-events/topics/13/subtopic:current-affairs:environment-geography:disasters-and-places-in-news:disaster-events",
+            "legacy": "subtopic:current-affairs:environment-geography:disasters-and-places-in-news:disaster-events"
+          },
+          "rationale": "Connects the named casualty and his regiment to the documented 2016 Siachen avalanche and rescue.",
+          "competingRationale": "Army organization is not tested independently because the regiment is identified by a report about this particular casualty. The stem does not require avalanche mechanics.",
+          "eventBasis": "The Siachen avalanche on 3 February 2016 and the subsequent rescue identify Lance Naik Hanmanthappa Koppad and his regiment.",
+          "reviewerId": "capf2016_adjudicate_final"
+        }
+      },
+      "eventDate": "2016-02-03",
+      "eventPeriod": "February 2016",
+      "eventBasis": "The Siachen avalanche on 3 February 2016 and the subsequent rescue identify Lance Naik Hanmanthappa Koppad and his regiment."
+    },
+    {
+      "number": 121,
+      "questionId": "capf-2016-i-121",
+      "sourceTextHash": "e0cc8606992aa7538f693b300291da16a8640fe91d66347ca31e8d674f36ecc4",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:exam-specific/culture-and-heritage-recognition/reviewed/tribal-and-cultural-festivals",
+            "legacy": "subtopic:current-affairs:sports-culture-recognition:culture-and-heritage-recognition:cultural-events"
+          },
+          "rationale": "Identifies the featured state chosen for the thirtieth edition of a cultural festival promoting traditional crafts.",
+          "competingRationale": "The generic Cultural events leaf includes a wider range of events. This is specifically the government-backed craft festival and its edition-specific representative state.",
+          "eventBasis": "The thirtieth Surajkund International Crafts Mela opened on 1 February 2016 with Telangana as its theme state.",
+          "reviewerId": "capf2016_adjudicate_final"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:current-events/topics/16/reviewed/cultural-initiatives",
+            "legacy": "subtopic:current-affairs:sports-culture-recognition:culture-and-heritage-recognition:cultural-events"
+          },
+          "rationale": "Identifies the state selected to showcase its craft traditions in a named edition of a government-organised cultural promotion initiative.",
+          "competingRationale": "Traditional craft geography alone cannot identify the featured state in a rotating programme. The dedicated NDA cultural-festivals node is unavailable in these preparation views.",
+          "eventBasis": "The thirtieth Surajkund International Crafts Mela opened on 1 February 2016 with Telangana as its theme state.",
+          "reviewerId": "capf2016_adjudicate_final"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:current-events/topics/16/reviewed/cultural-initiatives",
+            "legacy": "subtopic:current-affairs:sports-culture-recognition:culture-and-heritage-recognition:cultural-events"
+          },
+          "rationale": "Identifies the state selected to showcase its craft traditions in a named edition of a government-organised cultural promotion initiative.",
+          "competingRationale": "Traditional craft geography alone cannot identify the featured state in a rotating programme. The dedicated NDA cultural-festivals node is unavailable in these preparation views.",
+          "eventBasis": "The thirtieth Surajkund International Crafts Mela opened on 1 February 2016 with Telangana as its theme state.",
+          "reviewerId": "capf2016_adjudicate_final"
+        }
+      },
+      "eventDate": "2016-02-01",
+      "eventPeriod": "Thirtieth Surajkund International Crafts Mela",
+      "eventBasis": "The thirtieth Surajkund International Crafts Mela opened on 1 February 2016 with Telangana as its theme state."
+    },
+    {
+      "number": 122,
+      "questionId": "capf-2016-i-122",
+      "sourceTextHash": "f05aa839e36656b28c190fe15851ce5d3766cc6f7563f5dfd6c1f3fcffeb5369",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:development/topics/11/subtopic:current-affairs:economy-development:sectoral-developments:industrial-developments",
+            "legacy": "subtopic:current-affairs:economy-development:sectoral-developments:industrial-developments"
+          },
+          "rationale": "Identifies the notified location of a specific new industrial-estate development approved by DIPP.",
+          "competingRationale": "Major projects is broader than the available industrial-development leaf. The project’s defence designation does not require separate military or weapons knowledge.",
+          "eventBasis": "The 11 December 2015 parliamentary reply confirmed DIPP’s in-principle approval for the Kinfra Defence Park at Ottappalam.",
+          "reviewerId": "capf2016_adjudicate_final"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:development/topics/11/subtopic:current-affairs:economy-development:sectoral-developments:industrial-developments",
+            "legacy": "subtopic:current-affairs:economy-development:sectoral-developments:industrial-developments"
+          },
+          "rationale": "Identifies the notified location of a specific new industrial-estate development approved by DIPP.",
+          "competingRationale": "Major projects is broader than the available industrial-development leaf. The project’s defence designation does not require separate military or weapons knowledge.",
+          "eventBasis": "The 11 December 2015 parliamentary reply confirmed DIPP’s in-principle approval for the Kinfra Defence Park at Ottappalam.",
+          "reviewerId": "capf2016_adjudicate_final"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:development/topics/11/subtopic:current-affairs:economy-development:sectoral-developments:industrial-developments",
+            "legacy": "subtopic:current-affairs:economy-development:sectoral-developments:industrial-developments"
+          },
+          "rationale": "Identifies the notified location of a specific new industrial-estate development approved by DIPP.",
+          "competingRationale": "Major projects is broader than the available industrial-development leaf. The project’s defence designation does not require separate military or weapons knowledge.",
+          "eventBasis": "The 11 December 2015 parliamentary reply confirmed DIPP’s in-principle approval for the Kinfra Defence Park at Ottappalam.",
+          "reviewerId": "capf2016_adjudicate_final"
+        }
+      },
+      "eventDate": "2015-12-11",
+      "eventPeriod": "December 2015 parliamentary confirmation",
+      "eventBasis": "The 11 December 2015 parliamentary reply confirmed DIPP’s in-principle approval for the Kinfra Defence Park at Ottappalam."
+    },
+    {
+      "number": 123,
+      "questionId": "capf-2016-i-123",
+      "sourceTextHash": "86c8905866e4ac9ecc3634f3bc67940c1ecd984d5e5a7fd4b522c0744a4b64bf",
+      "views": {
+        "nda-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:current-events/topics/09/subtopic:current-affairs:international-affairs:summits-and-organisations:international-appointments",
+            "legacy": "subtopic:current-affairs:international-affairs:summits-and-organisations:international-appointments"
+          },
+          "rationale": "Identifies the Indian-origin scientist who assumed a prominent institutional presidency abroad.",
+          "competingRationale": "Scientific achievements groups discoveries and innovations. None of the scientists’ research or awards is necessary to match the leadership office.",
+          "eventBasis": "The Royal Society confirmed that Venkatraman Ramakrishnan would assume its presidency on 1 December 2015.",
+          "reviewerId": "capf2016_adjudicate_final"
+        },
+        "cds-gk": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:current-events/topics/09/subtopic:current-affairs:international-affairs:summits-and-organisations:international-appointments",
+            "legacy": "subtopic:current-affairs:international-affairs:summits-and-organisations:international-appointments"
+          },
+          "rationale": "Identifies the Indian-origin scientist who assumed a prominent institutional presidency abroad.",
+          "competingRationale": "Scientific achievements groups discoveries and innovations. None of the scientists’ research or awards is necessary to match the leadership office.",
+          "eventBasis": "The Royal Society confirmed that Venkatraman Ramakrishnan would assume its presidency on 1 December 2015.",
+          "reviewerId": "capf2016_adjudicate_final"
+        },
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:current-events/topics/09/subtopic:current-affairs:international-affairs:summits-and-organisations:international-appointments",
+            "legacy": "subtopic:current-affairs:international-affairs:summits-and-organisations:international-appointments"
+          },
+          "rationale": "Identifies the Indian-origin scientist who assumed a prominent institutional presidency abroad.",
+          "competingRationale": "Scientific achievements groups discoveries and innovations. None of the scientists’ research or awards is necessary to match the leadership office.",
+          "eventBasis": "The Royal Society confirmed that Venkatraman Ramakrishnan would assume its presidency on 1 December 2015.",
+          "reviewerId": "capf2016_adjudicate_final"
+        }
+      },
+      "eventDate": "2015-12-01",
+      "eventPeriod": "Royal Society presidency beginning December 2015",
+      "eventBasis": "The Royal Society confirmed that Venkatraman Ramakrishnan would assume its presidency on 1 December 2015."
+    },
+    {
+      "number": 124,
+      "questionId": "capf-2016-i-124",
+      "sourceTextHash": "cead8b2a4928626a1aa4082b927d80b3eee86ff47bbc2b3274331d0f90f9a5da",
+      "views": {},
+      "eventDate": "2016-02-18",
+      "eventPeriod": "February 2016",
+      "eventBasis": "Regulators announced permanent sealing of the Aliso Canyon natural-gas well on 18 February 2016. The methane leak began in October 2015 and continued into February 2016."
+    },
+    {
+      "number": 125,
+      "questionId": "capf-2016-i-125",
+      "sourceTextHash": "bfe861342586cd83cca2af394b7442fe8df934cf2a25991adba311cf5befbee9",
+      "views": {
+        "cse-gs": {
+          "decision": "approved",
+          "confidence": "high",
+          "primaryLeafId": {
+            "pdf": "pdf-gs:science/topics/01/subtopic:science:physics:modern-physics:relativity-and-gravitational-waves",
+            "legacy": "subtopic:science:physics:modern-physics:relativity-and-gravitational-waves"
+          },
+          "rationale": "Distinguishes general-relativistic wave prediction from Newtonian gravity and recognizes interferometric detection.",
+          "competingRationale": "The duplicate label under Physics denotes the same concept. The explicit Modern Physics path matches the shared CDS placement and is more specific. The 1916 prediction is historical context for a static physics question.",
+          "reviewerId": "capf2016_adjudicate_final"
+        }
+      }
+    }
+  ]
+}
