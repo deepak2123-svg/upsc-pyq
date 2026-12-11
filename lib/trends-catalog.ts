@@ -9,8 +9,8 @@ import {getCapfSourceQuestionPath} from './capf-source-catalog';
 import { csePaperName } from './cse-paper';
 import {NDA_COMBINED_SESSION,type PyqExam} from './pyq-exams';
 
-export type TrendQuestion={exam:PyqExam;paper:string;branch:string;component:string;subcomponent:string;term:string;year:number;subject:string;topic:string;subtopic:string;taxonomyId?:string|null;studyPath?:string;count:number};
-type ThematicPlacement={paper:string;branch:string;component:string;subcomponent:string;studyPath?:string;path?:ReturnType<ReturnType<typeof preparationPathResolver>>};
+export type TrendQuestion={exam:PyqExam;paper:string;branch:string;component:string;subcomponent:string;term:string;year:number;subject:string;topic:string;subtopic:string;taxonomyId?:string|null;studyPath?:string;componentStudyPath?:string;count:number};
+type ThematicPlacement={paper:string;branch:string;component:string;subcomponent:string;studyPath?:string;componentStudyPath?:string;path?:ReturnType<ReturnType<typeof preparationPathResolver>>};
 const questionsById = new Map(historicalPyqQuestions.map(question=>[question.id,question]));
 
 function thematicPlacements(){
@@ -29,12 +29,17 @@ function thematicPlacements(){
    let node=leaf;
    while(node.parentId&&node.parentId!==leaf.subjectId){const parent=nodes.get(node.parentId);if(!parent)break;path.unshift(parent);node=parent;}
    const singleSubject=view.subjectIds.length===1;
-   const component=singleSubject?(path[0]?.label||leaf.label):(subjects.get(leaf.subjectId)||leaf.label);
-   const subcomponent=singleSubject?(path[1]?.label||path[0]?.label||leaf.label):(path[0]?.label||leaf.label);
-   const studyNode=singleSubject ? path[1] ?? path[0] : path[0];
+   // The NDA Mathematics head groups the whole paper. Its chapters are the
+   // dimensions compared in Trends, with the selected leaf as the drilldown.
+   const mathsChapter=view.id==='nda-maths'?path.find(item=>item.kind==='topic'):undefined;
+   const component=mathsChapter?.label??(singleSubject?(path[0]?.label||leaf.label):(subjects.get(leaf.subjectId)||leaf.label));
+   const subcomponent=mathsChapter?leaf.label:singleSubject?(path[1]?.label||path[0]?.label||leaf.label):(path[0]?.label||leaf.label);
+   const studyNode=mathsChapter?leaf:singleSubject?path[1]??path[0]:path[0];
    const linksToPreparation = exam === 'CSE' || exam === 'CDS' || (exam === 'NDA' && view.id === 'nda-maths');
-   const studyPath = linksToPreparation && studyNode ? '/prepare/'+exam+'?view='+view.id+'&scope='+encodeURIComponent(studyNode.id) : undefined;
-   const placement={paper:view.paper,branch:exam==='NDA'&&view.paper==='GAT'?view.label:'All',component,subcomponent,studyPath};
+   const studyPrefix='/prepare/'+exam+'?view='+view.id+'&scope=';
+   const studyPath=linksToPreparation&&studyNode?studyPrefix+encodeURIComponent(studyNode.id):undefined;
+   const componentStudyPath=mathsChapter?studyPrefix+encodeURIComponent(mathsChapter.id):undefined;
+   const placement={paper:view.paper,branch:exam==='NDA'&&view.paper==='GAT'?view.label:'All',component,subcomponent,studyPath,componentStudyPath};
    for(const questionId of leaf.questionIdsByExam?.[exam]||[]){
     const key=`${exam}:${questionId}`;
     const reviewed = reviewedThematicLeaves(inventory, questionId).find(row=>row.viewId===view.id&&row.role==='primary');
@@ -86,6 +91,7 @@ export function getTrendQuestions():TrendQuestion[]{
    subject:path?.subject||question.subject,topic:path?.topic||question.taxonomyChapter||question.topic||question.subject,
    subtopic:path?.subtopic||question.taxonomySubtopic||question.subtopic||question.topic||question.subject,
    taxonomyId:path?.subtopicId||question.taxonomyId,studyPath,count:1};
+  if(placement?.componentStudyPath) row.componentStudyPath=placement.componentStudyPath;
   const key=[row.exam,row.paper,row.branch,row.component,row.subcomponent,row.term,row.year,row.subject,row.topic,row.subtopic].join('\u0000');
   const existing=rows.get(key);if(existing)existing.count++;else rows.set(key,row);
  }

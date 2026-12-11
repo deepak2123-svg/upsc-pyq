@@ -38,7 +38,8 @@ test('PYQ trends filters exam, paper, year and term from real catalogue data',as
  await page.getByRole('button',{name:'Change preparation selection'}).click();
  await page.getByRole('button',{name:'Mathematics',exact:true}).click();
  await expect(page.getByRole('heading',{name:'NDA · Mathematics'})).toBeVisible();
- await expect(table.locator('.trend-component-row')).toHaveCount(1);
+ await expect(page.getByRole('region',{name:'NDA Mathematics chapter analysis'})).toBeVisible();
+ await expect(table.locator('.trend-component-row')).toHaveCount(24);
  await expectLevelTwo();
  await page.getByRole('button',{name:'Change preparation selection'}).click();
  await page.getByRole('button',{name:'UPSC CDS',exact:true}).click();
@@ -71,6 +72,66 @@ test('PYQ trends filters exam, paper, year and term from real catalogue data',as
  await expect(table.getByRole('link',{name:'2024',exact:true})).toHaveAttribute('href','/papers/cse-2024-csat');
  expect(await table.getByRole('columnheader',{name:'80 / 80',exact:true}).count()).toBeGreaterThanOrEqual(3);
  await expectLevelTwo();
+});
+
+test('NDA Mathematics compares chapters and reconciles the year and paper drill-downs',async({page})=>{
+ await page.goto('/trends?exam=NDA&view=nda-maths',{waitUntil:'domcontentloaded'});
+ const analysis=page.getByRole('region',{name:'NDA Mathematics chapter analysis'});
+ const chart=analysis.getByRole('region',{name:'Year-by-year chapter share'});
+ const picker=analysis.getByRole('combobox',{name:'Chapter to analyse'});
+ const table=page.getByRole('table');
+ const topRows=table.locator('.trend-component-row');
+ const matrices='Matrices and Determinants';
+ const matricesScope='nda-mathematics:nda-mathematics:matrices-and-determinants';
+ await expect(analysis.getByRole('heading',{name:'Chapter weightage'})).toBeVisible();
+ await expect(analysis.getByRole('button')).toHaveCount(6);
+ await expect(page.getByText('2,267 scored questions · 19 papers · 2017–2026')).toBeVisible();
+ await expect(picker.locator('option')).toHaveCount(24);
+ await expect(table.getByRole('columnheader',{name:'Rank & chapter'})).toBeVisible();
+ await expect(topRows).toHaveCount(24);
+ await expect(topRows.first()).toContainText('Trigonometry — Ratios, Identities and Equations');
+ await expect(topRows.first().locator('.trend-total')).toHaveText('191');
+ await expect.poll(()=>topRows.locator('.trend-total').evaluateAll(cells=>
+  cells.reduce((sum,cell)=>sum+Number(cell.textContent?.replace(/,/g,'')),0)
+ )).toBe(2267);
+
+ await analysis.getByRole('button',{name:/Matrices and Determinants/}).click();
+ await expect(picker.locator('option:checked')).toHaveText(matrices);
+ await expect(chart.getByLabel(/2020.*8 of 119 scored questions.*6\.7%.*combined paper/)).toBeVisible();
+ await expect(chart.getByLabel(/2026.*20 of 240 scored questions.*8\.3%/)).toBeVisible();
+ await expect(analysis.getByRole('link',{name:'Practice chapter'})).toHaveAttribute(
+  'href',new RegExp('scope='+encodeURIComponent('topic:'+matricesScope))
+ );
+
+ const matrixRow=topRows.filter({hasText:matrices});
+ await expect(matrixRow.locator('td').first()).toHaveText('20');
+ await expect(matrixRow.locator('.trend-total')).toHaveText('180');
+ await matrixRow.getByRole('button',{name:/Matrices and Determinants/}).click();
+ const determinants=table.getByRole('link',{name:'Determinants and properties',exact:true});
+ await expect(table.locator('.trend-subcomponent-row')).toHaveCount(4);
+ await expect(determinants).toHaveAttribute(
+  'href',new RegExp('scope='+encodeURIComponent('subtopic:'+matricesScope+':determinants-and-properties'))
+ );
+
+ await page.getByRole('button',{name:'By paper',exact:true}).click();
+ await expect(table.getByRole('link',{name:'I & II · 119 / 120',exact:true})).toHaveAttribute(
+  'href','/papers/nda-2020-i-ii-mathematics'
+ );
+ await expect(table.getByRole('columnheader',{name:'2020',exact:true})).toHaveAttribute('colspan','1');
+ await expect(matrixRow.locator('td').nth(0)).toHaveText('9');
+ await expect(matrixRow.locator('td').nth(1)).toHaveText('11');
+ const determinantsRow=table.locator('.trend-subcomponent-row').filter({hasText:'Determinants and properties'});
+ await expect(determinantsRow.locator('td').nth(0)).toHaveText('7');
+ await expect(determinantsRow.locator('td').nth(1)).toHaveText('2');
+
+ await page.getByRole('button',{name:'Last 5',exact:true}).click();
+ await expect(page.getByText('1,192 scored questions · 10 papers · 2022–2026')).toBeVisible();
+ await expect(chart.getByLabel(/2020.*scored questions/)).toHaveCount(0);
+ await page.getByRole('button',{name:'All years',exact:true}).click();
+ await expect(page.getByText('2,986 scored questions · 25 papers · 2014–2026')).toBeVisible();
+ await expect(chart.getByLabel(/2014.*of 239 scored questions/)).toBeVisible();
+ await determinants.click();
+ await expect(page.locator('.scope-library-browser .scope-cards-heading h3')).toHaveText('Determinants and properties');
 });
 
 test('annual rankings show real CSE GS counts and respond to range and highlight controls',async({page})=>{
@@ -142,6 +203,23 @@ test('clicking anywhere on a rank node toggles its subject highlight',async({pag
 
 test.describe('trends on a touch phone',()=>{
  test.use({viewport:{width:412,height:847},deviceScaleFactor:2.625,isMobile:true,hasTouch:true,serviceWorkers:'block'});
+
+ test('NDA Mathematics chapter analysis and its detailed table fit a phone',async({page})=>{
+  await page.goto('/trends?exam=NDA&view=nda-maths',{waitUntil:'domcontentloaded'});
+  const analysis=page.getByRole('region',{name:'NDA Mathematics chapter analysis'});
+  await analysis.getByRole('combobox',{name:'Chapter to analyse'}).selectOption({label:'Pair of Straight Lines'});
+  await expect(analysis.getByRole('link',{name:'Practice chapter'})).toHaveAttribute(
+   'href',new RegExp('scope='+encodeURIComponent('topic:nda-mathematics:nda-mathematics:pair-of-straight-lines'))
+  );
+  const tableRegion=page.getByRole('region',{name:'Detailed question counts'});
+  await expect(tableRegion).toBeVisible();
+  const canScroll=await tableRegion.evaluate(region=>{
+   region.scrollLeft=region.scrollWidth;
+   return region.scrollLeft>0;
+  });
+  expect(canScroll).toBe(true);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ });
 
  test('the ranking chart scrolls horizontally without widening the page',async({page})=>{
   await page.goto('/trends');
