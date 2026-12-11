@@ -45,7 +45,7 @@ test('reviewed CSE corrections use the same placement in topic practice and new 
         const leafId = suffix==='csat'
           ? reviewed2025Csat.get(question.id)?.primaryLeafId ?? 'subtopic:csat:'+correction.destination.map(slug).join(':')
           : correction.leafId ?? 'pdf-gs:'+correction.topicId+'/reviewed/'+slug(correction.fineLabel);
-        const leaf = nodes.get(leafId);
+        const leaf = nodes.get(inventory.scopeRedirects?.[leafId] ?? leafId);
         assert.ok(leaf?.questionIdsByExam.CSE.includes(question.id),question.id+' misses '+leafId);
         if (correction.previousLeafId && !correction.retainPrevious) {
           assert.ok(!nodes.get(correction.previousLeafId)?.questionIdsByExam.CSE.includes(question.id),question.id+' still in prior placement');
@@ -109,7 +109,8 @@ test('production CSE syllabus exposes every scored slot in the correct paper gro
         if (primary.length && !gsCorrections[id]) {
           assert.equal(primary.length,1,id+' has multiple primary placements');
           const {topicId,fineLabel} = primary[0];
-          assert.ok(placements.includes('pdf-gs:'+topicId+'/reviewed/'+slug(fineLabel)),id);
+          const leafId = 'pdf-gs:'+topicId+'/reviewed/'+slug(fineLabel);
+          assert.ok(placements.includes(inventory.scopeRedirects?.[leafId] ?? leafId),id);
         }
       }
     }

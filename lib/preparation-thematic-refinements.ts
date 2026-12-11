@@ -382,6 +382,7 @@ export function thematicSyllabusAdditions(
   layout: 'legacy' | 'pdf',
   subjects: readonly PracticeSubject[],
   nodes: readonly PracticeInventoryNode[],
+  scopeRedirects: Readonly<Record<string, string>> = {},
 ): PracticeInventoryNode[] {
   const byId = new Map([...subjects, ...nodes].map(node => [node.id, node]));
   const lastOrder = new Map<string, number>();
@@ -389,8 +390,10 @@ export function thematicSyllabusAdditions(
     if (parentId) lastOrder.set(parentId, Math.max(lastOrder.get(parentId) ?? 0, order));
   }
   const additions: PracticeInventoryNode[] = [];
-  for (const { id, parentId, label, kind, targets } of layout === 'pdf' ? pdfAdditions : legacyAdditions) {
+  for (const addition of layout === 'pdf' ? pdfAdditions : legacyAdditions) {
+    const { id, label, kind, targets } = addition;
     if (targets && !targets.includes(target)) continue;
+    const parentId = scopeRedirects[addition.parentId] ?? addition.parentId;
     const parent = byId.get(parentId);
     if (!parent || byId.has(id)) throw new Error('Invalid reviewed syllabus addition: ' + id);
     const order = (lastOrder.get(parentId) ?? 0) + 1;

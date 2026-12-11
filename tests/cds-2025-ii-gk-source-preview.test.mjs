@@ -108,7 +108,9 @@ test('the two preparation layouts contain precisely the published CDS II 2025 me
         const inventory = getPreparationInventory(exam);
         const expected = (thematicRelease?.placements ?? []).filter(row => row.target === exam).flatMap(row => {
           const placement = preview === '1' ? row : row.legacy;
-          return [placement.primaryLeafId, ...placement.additionalLeafIds].filter(Boolean).map(leaf => key(row.viewId, leaf, row.questionId));
+          const published = [placement.primaryLeafId, ...placement.additionalLeafIds].filter(Boolean);
+          const visible = new Set(published.map(leaf => inventory.scopeRedirects?.[leaf] ?? leaf));
+          return [...visible].map(leaf => key(row.viewId, leaf, row.questionId));
         });
         const actual = inventory.preparationViews.flatMap(view => inventory.nodes
           .filter(node => !node.legacyOnly && node.questionIdsByExam && view.subjectIds.includes(node.subjectId))
@@ -123,10 +125,11 @@ test('the two preparation layouts contain precisely the published CDS II 2025 me
       const question = release.questions.find(question => question.questionNumber === 63);
       const search = searchPyqs('Neel Darpan', { exam: 'CDS' }).results.find(result => result.id === question.id);
       const native = thematicRelease.placements.find(row => row.target === 'CDS' && row.viewId === 'cds-gk' && row.questionId === question.id);
-      const scopeId = preview === '1' ? native.primaryLeafId : native.legacy.primaryLeafId;
+      const publishedScopeId = preview === '1' ? native.primaryLeafId : native.legacy.primaryLeafId;
+      const data = getPreparationInventory('CDS');
+      const scopeId = data.scopeRedirects?.[publishedScopeId] ?? publishedScopeId;
       assert.equal(search.syllabus.scopeId, scopeId);
       assert.equal(search.syllabus.view, 'cds-gk');
-      const data = getPreparationInventory('CDS');
       const response = await snapshots(new Request('http://localhost/', { method: 'POST', body: JSON.stringify({
         version: 6, preparationExam: 'CDS', viewId: 'cds-gk', taxonomyVersion: data.taxonomyVersion,
         sources: ['CDS'], years: [2025], topicQuotas: [{ scopeId, count: 1 }], order: 'newest',

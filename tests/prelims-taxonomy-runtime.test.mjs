@@ -13,13 +13,20 @@ async function fetchWorker(url,init={}) {
 async function inventory(){return(await fetchWorker('/api/pyqs/inventory')).json();}
 test('every syllabus chapter and subpart has stable section-local display numbering',async()=>{
  const data=await inventory(), index=buildSelectionIndex(data);
- for(const node of data.nodes.filter(n=>!n.legacyOnly)){
-  if(node.kind==='topic')assert.equal(scopeDisplayNumber(node.id,index),`${node.order}.`);
-  if(node.kind==='subtopic')assert.equal(scopeDisplayNumber(node.id,index),`${index.nodesById.get(node.parentId).order}.${node.order}`);
+ for(const [parentId, children] of index.childrenById){
+  const parent=index.nodesById.get(parentId);
+  if(parent?.legacyOnly)continue;
+  const parentNumber=scopeDisplayNumber(parentId,index);
+  children.filter(node=>!node.legacyOnly).forEach((node,position)=>{
+   const number=position+1;
+   const expected=node.kind==='subtopic' && parent?.kind!=='subject'
+    ? `${parentNumber.replace(/\.$/,'')}.${number}` : `${number}.`;
+   assert.equal(scopeDisplayNumber(node.id,index),expected,node.id);
+  });
  }
 });
-test('projected GS numbering follows the visible hierarchy rather than source sort values', () => {
- const subjectId = 'subject:pdf-gs:example';
+test('numbering follows the same visible hierarchy in projected and source catalogues', () => {
+ for (const subjectId of ['subject:pdf-gs:example','subject:english']) {
  const examCounts = { CSE: 0, CAPF: 0, CDS: 0, NDA: 0 };
  const node = (id, kind, parentId, order, legacyOnly = false) =>
   ({ id, label: id, kind, subjectId, parentId, order, legacyOnly, examCounts, questionCount: 0 });
@@ -38,6 +45,7 @@ test('projected GS numbering follows the visible hierarchy rather than source so
  ];
  const index = buildSelectionIndex({ subjects: [{ id: subjectId, label: 'GS', examCounts, questionCount: 0 }], nodes });
  const display = id => scopeDisplayNumber(id, index);
+ assert.equal(display(subjectId), '1.');
  assert.equal(display('section'), '1.');
  assert.equal(display('direct-section'), '2.');
  assert.equal(display('first chapter'), '1.');
@@ -49,6 +57,7 @@ test('projected GS numbering follows the visible hierarchy rather than source so
  assert.equal(display('weather first'), '2.2');
  assert.equal(display('weather second'), '2.3');
  assert.equal(display('direct leaf'), '2.1');
+ }
 });
 async function snapshot(recipe){const response=await fetchWorker('/api/practice-snapshots',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(recipe)});return{response,body:await response.json()};}
 test('working syllabus exposes all nine GS subjects, every empty subpart and precisely seven Current Affairs sections',async()=>{

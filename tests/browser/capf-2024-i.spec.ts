@@ -3,6 +3,16 @@ import { readFileSync } from 'node:fs';
 
 const release = JSON.parse(readFileSync(new URL('../../content/capf-2024-i-official-paper.json', import.meta.url), 'utf8')) as { questions: { questionNumber: number; acceptedAnswers: string[] }[] };
 
+test('a CAPF search result opens the corrected topic in its source library', async ({ page }) => {
+  await page.setViewportSize({ width:390, height:844 });
+  await page.goto('/?' + new URLSearchParams({q:'instruments of Monetary Policy', exam:'CAPF'}));
+  const card = page.locator('.pyq-search-card').filter({hasText:'CAPF 2024 · I · Q101'});
+  await card.getByText('More syllabus locations', { exact: true }).click();
+  await card.locator('a[href^="/exams/CAPF?scope="]').click();
+  await expect(page).toHaveURL(/\/exams\/CAPF\?scope=/);
+  await expect(page.locator('.scope-cards-heading h3')).toHaveText('Liquidity instruments');
+});
+
 test('CAPF 2024 shows the archived final key, all original numbers and unscored Q82', async ({ page }, testInfo) => {
   await page.context().addInitScript(() => { window.print = () => {}; });
   await page.goto('/papers/capf-2024-i');

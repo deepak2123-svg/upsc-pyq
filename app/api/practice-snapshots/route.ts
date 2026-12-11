@@ -4,6 +4,7 @@ import {legacySnapshotQuestionIds} from '../../../lib/legacy-placement-bridge';
 import { questionContentRevision,questionReview } from '../../../lib/question-review';
 import { geomorphicReviewPlacements } from '../../../lib/geomorphic-review-placements';
 import { getPreparationInventory, preparationQuestionIds, getPreparationQuestions, preparationPathResolver } from '../../../lib/preparation-catalog';
+import { getCapfSourceInventory, getCapfSourceQuestionPath } from '../../../lib/capf-source-catalog';
 import { isPreparationExam } from '../../../lib/preparation-exams';
 import { wasCseGsPlacementSubject, wasPdfGeographyPlacementSubject } from '../../../lib/prelims-pdf-projection';
 import { isCseCsat } from '../../../lib/cse-paper';
@@ -184,7 +185,8 @@ export async function POST(request: Request) {
     if(!eligible.length)return NextResponse.json({error:'No eligible questions are available in the selected papers.'},{status:409});
     recipe={version:5,paperKeys:[...new Set(input.paperKeys as string[])],count:'all',order,durationMinutes:typeof input.durationMinutes==='number'?input.durationMinutes:null} satisfies PracticeRecipeV5;
   } else if (input.version === 2 || input.version === 3 || input.version === 4) {
-    const inventory = preparationExam ? getPreparationInventory(preparationExam) : getSubjectPracticeInventory(input.version === 4, sourceExam);
+    const inventory = preparationExam ? getPreparationInventory(preparationExam)
+      : sourceExam === 'CAPF' ? getCapfSourceInventory() : getSubjectPracticeInventory(input.version === 4);
     const preparationIds = preparationExam ? preparationQuestionIds(inventory) : undefined;
     const questionPool = preparationExam ? getPreparationQuestions(inventory) : sourceExam ? getExamQuestions(sourceExam) : pyqQuestions;
     if (input.yearsByExam !== undefined) {
@@ -225,7 +227,7 @@ export async function POST(request: Request) {
         }
         if (!current || current.legacyOnly) restoredMembership = true;
         for (const exam of PYQ_EXAMS) {
-          const liveIds = preparationExam && !restoredMembership ? new Set(current?.questionIdsByExam?.[exam]) : undefined;
+          const liveIds = (preparationExam || sourceExam) && !restoredMembership ? new Set(current?.questionIdsByExam?.[exam]) : undefined;
           for (const id of scope.questionIdsByExam[exam]) {
             const question = eligibleById.get(id);
             if (!question) return NextResponse.json({ error: 'Some saved questions are no longer eligible. Refresh the library to review the selection.' }, { status: 409 });
@@ -397,9 +399,10 @@ export async function POST(request: Request) {
       : 'version' in recipe && recipe.version === 4 && !recipe.frozenScopes?.some(scope => scope.id.startsWith('draft:') && scope.questionIdsByExam[question.exam].includes(question.id))
         ? { scopeIds: recipe.paths.filter(item => item.exams.includes(question.exam)).map(item => item.subtopicId) }
         : undefined;
-    const path = question.exam === 'CSE' && resolveCsePaperPath
-      ? resolveCsePaperPath(question, isCseCsat(question) ? { viewId: 'cse-csat' } : undefined)
-      : resolvePath(question, selection);
+    const path = sourceExam === 'CAPF' ? getCapfSourceQuestionPath(question, selection?.scopeIds)
+      : question.exam === 'CSE' && resolveCsePaperPath
+        ? resolveCsePaperPath(question, isCseCsat(question) ? { viewId: 'cse-csat' } : undefined)
+        : resolvePath(question, selection);
     const reviewStatus = questionReview(question.id)?.status;
     const answerKeyStatus = paperExclusionStatus(question.id)
       ?? (reviewStatus === 'official-provisional' || reviewStatus === 'reasoned-verified' ? reviewStatus : undefined);

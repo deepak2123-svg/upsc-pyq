@@ -253,21 +253,13 @@ export function projectPdfGs(
     // Retain all reviewed filter definitions, including currently empty topics.
     const oldChapter = baseNodes.get(source.parentId ?? '');
     const chapterLabel = concept?.chapter ?? oldChapter?.label;
-    let parentId = topic.id;
     if (chapterLabel && slug(chapterLabel)!==slug(topic.label) && !editorialProjectedLeafIds[source.id]) {
       const chapterId = topic.id+'/'+slug(chapterLabel);
-      // A source chapter can contribute separate subtopics to several Geography folders.
-      if (topic.subjectId === 'subject:pdf-gs:geography') {
-        scopeRedirects[chapterId] = topic.id;
-      } else {
-        parentId = chapterId;
-        if (!projected.has(parentId)) {
-          projected.set(parentId,{id:parentId,label:chapterLabel,kind:'topic',subjectId:topic.subjectId,parentId:topic.id,order:oldChapter?.order??100,questionCount:0,examCounts:zero()});
-        }
-      }
+      // The public PDF topic owns each mapped subpart. Keep the former source-chapter URL.
+      scopeRedirects[chapterId] = topic.id;
     }
     const id = editorialProjectedLeafIds[source.id] ?? topic.id+'/'+source.id;
-    projected.set(id,{id,label:source.label,kind:'subtopic',subjectId:topic.subjectId,parentId,order:source.order,questionIdsByExam:members,questionCount:0,examCounts:zero()});
+    projected.set(id,{id,label:source.label,kind:'subtopic',subjectId:topic.subjectId,parentId:topic.id,order:source.order,questionIdsByExam:members,questionCount:0,examCounts:zero()});
   }
 
   for (const row of pdfDecisions.values()) {
@@ -325,12 +317,12 @@ export function projectPdfGs(
     publishedSubjects.push({id:examSubjectId,label:target+'-specific topics',questionCount:0,examCounts:zero()});
   }
   const addedNodes = [...projected.values()];
-  addedNodes.push(...thematicSyllabusAdditions(target, 'pdf', publishedSubjects, addedNodes));
+  addedNodes.push(...thematicSyllabusAdditions(target, 'pdf', publishedSubjects, addedNodes, scopeRedirects));
   markCounts(publishedSubjects,addedNodes);
   return {
     ...base,
     scopeRedirects,
-    taxonomyVersion: base.taxonomyVersion+':capf-gs:geography-review-2026-12:'+PDF_GS_VERSION,
+    taxonomyVersion: base.taxonomyVersion+':capf-gs:topic-review-2026-12:'+PDF_GS_VERSION,
     preparationViews:base.preparationViews.map(view=> view.id===PDF_GS_VIEW[target] ? {...view,subjectIds:publishedSubjects.map(subject=>subject.id)} : view),
     subjects:[...publishedSubjects,...subjects],
     nodes:[...addedNodes,...nodes],

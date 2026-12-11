@@ -5,6 +5,8 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import libraryCorrections from '../content/audits/reviewed-library-corrections-v1.json' with { type: 'json' };
 import scienceCorrections from '../content/audits/reviewed-science-library-corrections-v1.json' with { type: 'json' };
+import allExamTopicCorrections from '../content/audits/reviewed-all-exam-topic-corrections-v1.json' with { type: 'json' };
+import allExamScienceCorrections from '../content/audits/reviewed-all-exam-science-corrections-v1.json' with { type: 'json' };
 import thematicReleases from '../content/thematic-placement-releases.json' with { type: 'json' };
 import { acceptedAnswerOptions } from '../lib/answer-options.ts';
 import { getPreparationInventory } from '../lib/preparation-catalog.ts';
@@ -15,7 +17,12 @@ import { questionEligible, questionReview } from '../lib/question-review.ts';
 import { applyThematicPlacementReleases, beforeThematicPlacementReleases } from '../lib/thematic-placement-releases.ts';
 import { buildThematicPlacementRelease, writeThematicPlacementRelease } from './build-thematic-placement-release.mjs';
 
-const batches = new Map([['library', libraryCorrections], ['science', scienceCorrections]]);
+const batches = new Map([
+  ['library', libraryCorrections],
+  ['science', scienceCorrections],
+  ['all-exam-topics', allExamTopicCorrections],
+  ['all-exam-science', allExamScienceCorrections],
+]);
 const canonical = new Map(historicalPyqQuestions.map(question => [question.id, question]));
 const hash = content => createHash('sha256').update(content).digest('hex');
 const hashJson = content => hash(JSON.stringify(content));
@@ -23,11 +30,25 @@ const readContent = path => JSON.parse(readFileSync(new URL('../content/' + path
 
 function publishedPaper(id) {
   assert.match(id, /^[a-z0-9-]+$/);
+  if (id === 'nda-2024-ii') {
+    const release = readContent(id + '-reviewed-paper.json');
+    const policy = readContent(id + '-review-policy.json');
+    const register = readContent('audits/' + id + '-paper-register.json');
+    const review = readContent('audits/' + id + '-review.json');
+    const adjudication = readContent('audits/' + id + '-archived-key-adjudication.json');
+    assert.equal(register.paperId, release.paperId);
+    assert.equal(review.paperId, release.paperId);
+    return { release, policy, source: register.sourceIdentity, archived: { register, review, adjudication } };
+  }
   const release = readContent(id + '-official-paper.json');
   const policy = readContent(id + '-official-review-policy.json');
   if (release.source) {
     assert.equal(release.paperId, id, `Unexpected released paper for ${id}.`);
     return { release, policy, source: release.source };
+  }
+  if (!release.paperId) {
+    const { exam, year, bookletSeries, originalPdfSha256 } = release.questions[0].source;
+    return { release, policy, source: { exam, year, bookletSeries, originalPdfSha256 } };
   }
   const register = readContent('audits/' + id + '-paper-register.json');
   assert.equal(register.paperId, release.paperId, `Unexpected source register for ${id}.`);
@@ -37,13 +58,48 @@ function publishedPaper(id) {
   return { release, policy, source: { exam, year, bookletSeries, originalPdfSha256: register.original.sha256 } };
 }
 
-function sourceRegister({ id, expectedQuestionCount, questionPaperSha256, keySha256 }, { release, policy, source: identity }) {
+function sourceRegister({ id, expectedQuestionCount, questionPaperSha256, keySha256 }, { release, policy, source: identity, archived }) {
   assert.equal(identity.originalPdfSha256, questionPaperSha256, `Question paper changed for ${id}.`);
   assert.equal(release.evidence.sha256, keySha256, `Answer key changed for ${id}.`);
   const expectedQuestionNumbers = Array.from({ length: expectedQuestionCount }, (_, index) => index + 1);
-  assert.deepEqual(release.questions.map(question => question.questionNumber), expectedQuestionNumbers, `Incomplete roster for ${id}.`);
-  assert.deepEqual(Object.keys(policy).sort(), release.questions.map(question => question.id).sort(), `Incomplete review policy for ${id}.`);
   const { exam, year, bookletSeries } = identity;
+  if (archived) {
+    const { register, review, adjudication } = archived;
+    assert.equal(adjudication.paperId, release.paperId);
+    assert.equal(adjudication.archivedScanSha256, keySha256);
+    assert.deepEqual(review.questionSlots.map(slot => slot.number), expectedQuestionNumbers);
+    assert.deepEqual(register.expectedQuestionNumbers, expectedQuestionNumbers);
+    assert.deepEqual(Object.keys(policy).sort(), review.questionSlots.map(slot => slot.canonicalQuestionId).sort());
+    const questions = new Map(release.questions.map(question => [question.questionNumber, question]));
+    const keyDecisions = new Map(adjudication.decisions.map(decision => [decision.number, decision]));
+    const kept = review.questionSlots.filter(slot => slot.disposition !== 'withdrawn');
+    assert.deepEqual([...questions.keys()], kept.map(slot => slot.number));
+    for (const { number, canonicalQuestionId, disposition } of review.questionSlots) {
+      assert.equal(policy[canonicalQuestionId]?.status, disposition);
+      const question = questions.get(number);
+      if (!question) continue;
+      const { source } = question;
+      assert.equal(question.id, canonicalQuestionId);
+      assert.deepEqual([source.exam, source.year, source.bookletSeries, source.originalPdfSha256],
+        [exam, year, bookletSeries, questionPaperSha256]);
+      if (source.answerStatus === 'archived-final-key') {
+        assert.equal(source.archivedKeySha256, keySha256);
+        assert.equal(source.archivedKeyIdentityVerified, true);
+        assert.deepEqual(acceptedAnswerOptions(question), [keyDecisions.get(number)?.answer]);
+      } else {
+        assert.equal(source.answerStatus, disposition);
+      }
+    }
+    const questionSlots = review.questionSlots.map(({ number, canonicalQuestionId, disposition, answerReviewReference }) =>
+      ({ number, questionId: canonicalQuestionId, disposition, evidence: answerReviewReference }));
+    return { paperId: id, exam, year, expectedQuestionNumbers, questionSlots };
+  }
+  assert.deepEqual(release.questions.map(question => question.questionNumber), expectedQuestionNumbers, `Incomplete roster for ${id}.`);
+  const roster = new Set(release.questions.map(question => question.id));
+  assert.ok([...roster].every(questionId => Object.hasOwn(policy, questionId)), `Incomplete review policy for ${id}.`);
+  for (const [questionId, entry] of Object.entries(policy)) {
+    if (!roster.has(questionId)) assert.equal(entry.status, 'duplicate', `Unexpected policy entry for ${questionId} in ${id}.`);
+  }
   const questionSlots = release.questions.map(question => {
     const { id: questionId, questionNumber: number, source } = question;
     const disposition = policy[questionId].status;
@@ -63,9 +119,10 @@ function forLayout(value, layout) {
 function correctionEvidence(row, published, layout) {
   const { questionId, paperId, number, pages, expectedSourceTextHash, expectedOptionsHash } = row;
   const question = canonical.get(questionId);
-  const original = published.get(paperId)?.release.questions[number - 1];
+  const paper = published.get(paperId);
+  const original = paper?.release.questions.find(candidate => candidate.questionNumber === number);
   assert.ok(question && original?.id === questionId && questionEligible(questionId), `Unknown or ineligible correction ${questionId}.`);
-  assert.equal(questionReview(questionId)?.status, original.source.answerStatus, `Runtime answer policy changed for ${questionId}.`);
+  assert.equal(questionReview(questionId)?.status, paper.policy[questionId]?.status, `Runtime answer policy changed for ${questionId}.`);
   for (const version of [original, question]) {
     const source = version.source;
     assert.deepEqual(source.originalPages ?? [source.originalPage], pages, `Source pages changed for ${questionId}.`);
@@ -136,7 +193,7 @@ export function buildReviewedLibraryCorrections(batch = 'library') {
     officialBaseline: captureBaseline(corrections, 'pdf'),
     legacyEvidence: evidence('legacy'),
     legacyBaseline: captureBaseline(corrections, 'legacy'),
-  }, { correctionScope });
+  }, { correctionScope, preserveTargetApplicability: batch === 'all-exam-topics' || batch === 'all-exam-science' });
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -14,13 +14,16 @@ type Placement = {
   previousLeafIds?: string[];
 };
 
-type ReleasedPlacement = Placement & {
-  questionId: string;
-  target: PreparationExam;
-  viewId: string;
+type QuestionEvidence = {
   expectedSourceTextHash: string;
   expectedOptionsHash: string;
   expectedAnswerHash: string;
+};
+
+type ReleasedPlacement = Placement & QuestionEvidence & {
+  questionId: string;
+  target: PreparationExam;
+  viewId: string;
   legacy?: Placement;
 };
 
@@ -31,6 +34,7 @@ export type ThematicPlacementRelease = { revision: string; placements: ReleasedP
 type LeafMembership = Record<PyqExam, string[]>;
 
 export type ReviewedThematicLeaf = { viewId: string; leafId: string; role: 'primary' | 'additional' };
+export type CapfSourceReview = { target: PreparationExam; primaryLeafId: string; additionalLeafIds: readonly string[] };
 
 const releases = released.releases as ThematicPlacementRelease[];
 if (released.version !== 1 || !Array.isArray(releases)) throw new Error('Invalid thematic placement release format.');
@@ -87,16 +91,39 @@ function validateReleases(releases: readonly ThematicPlacementRelease[], classif
   }
 }
 
-function matchesEvidence(question: PyqQuestion, evidence: ReleasedPlacement) {
+export function matchesThematicQuestionEvidence(question: PyqQuestion, evidence: QuestionEvidence) {
   return question.sourceTextHash === evidence.expectedSourceTextHash &&
     createHash('sha256').update(JSON.stringify(question.options)).digest('hex') === evidence.expectedOptionsHash &&
     createHash('sha256').update(JSON.stringify(acceptedAnswerOptions(question).sort())).digest('hex') === evidence.expectedAnswerHash;
 }
 
+const capfReviewsByQuestion = new Map<string, Map<string, ReleasedPlacement>>();
+for (const { placements } of releases) for (const row of placements) {
+  if (!row.questionId.startsWith('capf-')) continue;
+  const rows = capfReviewsByQuestion.get(row.questionId) ?? new Map<string, ReleasedPlacement>();
+  rows.set(row.target + ':' + row.viewId, row);
+  capfReviewsByQuestion.set(row.questionId, rows);
+}
+
+/** Standalone CAPF uses only compatible homes from verified legacy layouts. */
+export function getCapfSourceReviews(question: PyqQuestion): CapfSourceReview[] | undefined {
+  if (question.exam !== 'CAPF') return undefined;
+  const rows = capfReviewsByQuestion.get(question.id);
+  if (!rows) return undefined;
+  return [...rows.values()].flatMap(row => {
+    const placement = row.legacy;
+    if (!placement?.primaryLeafId) return [];
+    if (!questionEligible(question.id) || !matchesThematicQuestionEvidence(question, row)) {
+      throw new Error('Question evidence changed for CAPF source placement: ' + question.id);
+    }
+    return [{ target: row.target, primaryLeafId: placement.primaryLeafId, additionalLeafIds: placement.additionalLeafIds }];
+  });
+}
+
 export function reviewedThematicClassification(question: PyqQuestion): ReviewedQuestionClassification | undefined {
   const reviewed = classificationsByQuestion.get(question.id);
   if (!reviewed) return undefined;
-  if (!questionEligible(question.id) || !matchesEvidence(question, reviewed.evidence)) {
+  if (!questionEligible(question.id) || !matchesThematicQuestionEvidence(question, reviewed.evidence)) {
     throw new Error('Question evidence changed or is ineligible for thematic classification: ' + question.id);
   }
   return reviewed.classification;
@@ -138,6 +165,33 @@ function withCounts<T extends PracticeInventoryNode | PracticeSubject>(node: T, 
   return { ...node, examCounts, questionCount: ids?.size ?? 0 };
 }
 
+function mergeEquivalentPdfLeaves(nodes: Map<string, PracticeInventoryNode>, redirects: Record<string, string>) {
+  const groups = new Map<string, PracticeInventoryNode[]>();
+  for (const node of nodes.values()) {
+    if (node.kind !== 'subtopic' || node.legacyOnly || !node.questionIdsByExam) continue;
+    const key = JSON.stringify([node.parentId, node.label.normalize('NFKC').trim().toLowerCase()]);
+    const group = groups.get(key) ?? [];
+    group.push(node);
+    groups.set(key, group);
+  }
+  for (const group of groups.values()) {
+    if (group.length < 2) continue;
+    const [current, ...aliases] = group.sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
+    const membership = memberArrays();
+    for (const exam of PYQ_EXAMS) {
+      membership[exam] = [...new Set(group.flatMap(node => node.questionIdsByExam![exam]))];
+    }
+    nodes.set(current.id, { ...current, questionIdsByExam: membership });
+    for (const alias of aliases) {
+      const savedMembers = new Map(PYQ_EXAMS.flatMap(exam =>
+        alias.questionIdsByExam![exam].map(id => [id, exam] as const)
+      ));
+      nodes.set(alias.id, { ...withCounts(alias, savedMembers), legacyOnly: true });
+      redirects[alias.id] = current.id;
+    }
+  }
+}
+
 /** Apply only publisher-approved decisions to the final visible leaf IDs of this layout. */
 export function applyThematicPlacementReleases(
   inventory: PreparationInventory,
@@ -177,7 +231,7 @@ export function applyThematicPlacementReleases(
   for (const { placements } of batches) for (const row of placements) {
     const question = questions.get(row.questionId);
     if (!question || !questionReview(question.id) || !questionEligible(question.id) ||
-        !matchesEvidence(question, row) ||
+        !matchesThematicQuestionEvidence(question, row) ||
         inventory.questionYearsById[question.id] !== question.year) {
       throw new Error('Question evidence changed or is ineligible for thematic release: ' + row.questionId);
     }
@@ -241,6 +295,21 @@ export function applyThematicPlacementReleases(
       examCounts, questionCount: Object.values(examCounts).reduce((sum, count) => sum + count, 0), legacyOnly: true });
   }
 
+  // The publisher compares exact source leaf IDs. Only the visible PDF catalogue
+  // combines equivalent sibling labels, retaining each alias's saved question set.
+  const scopeRedirects = { ...inventory.scopeRedirects };
+  if (pdfVersion && releaseInput === releases) {
+    mergeEquivalentPdfLeaves(nodesById, scopeRedirects);
+    for (const byView of published.values()) for (const [viewId, placements] of byView) {
+      const currentLeaves = new Map<string, ReviewedThematicLeaf>();
+      for (const placement of placements) {
+        const leafId = scopeRedirects[placement.leafId] ?? placement.leafId;
+        if (!currentLeaves.has(leafId)) currentLeaves.set(leafId, { ...placement, leafId });
+      }
+      byView.set(viewId, [...currentLeaves.values()]);
+    }
+  }
+
   const counts = new Map<string, Map<string, PyqExam>>();
   const activeIds = new Set<string>();
   for (const leaf of nodesById.values()) {
@@ -261,7 +330,7 @@ export function applyThematicPlacementReleases(
   const taxonomyVersion = pdfVersion
     ? version.slice(0, -(pdfVersion.length + 1)) + ':' + revision + ':' + pdfVersion
     : version + ':' + revision;
-  const projected = { ...inventory, taxonomyVersion, subjects, nodes, totalCount: activeIds.size, mappedCount: activeIds.size,
+  const projected = { ...inventory, taxonomyVersion, subjects, nodes, scopeRedirects, totalCount: activeIds.size, mappedCount: activeIds.size,
     links: nodes.map(node => ({ source: node.parentId!, target: node.id, subjectId: node.subjectId,
       questionCount: node.questionCount, examCounts: node.examCounts })) };
   baselineByRelease.set(projected, inventory);

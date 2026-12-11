@@ -312,6 +312,7 @@ export function preparationPathResolver(inventory?: PreparationInventory): Prepa
   if (cached) return cached;
   const nodes = new Map(inventory.nodes.map(node=>[node.id,node]));
   const subjects = new Map(inventory.subjects.map(subject=>[subject.id,subject]));
+  const paperByView = new Map(inventory.preparationViews.map(view => [view.id, view.paper]));
   const pdfLeaves = new Map<string,PracticeInventoryNode[]>();
   for (const node of beforeThematicPlacementReleases(inventory).nodes) {
     if (!node.id.startsWith('pdf-gs:') || !node.questionIdsByExam) continue;
@@ -329,9 +330,10 @@ export function preparationPathResolver(inventory?: PreparationInventory): Prepa
 
   function leafPath(leaf: PracticeInventoryNode, taxonomyId?: string) {
     const ancestry = ancestryFor(leaf);
-    const topic = (leaf.id.startsWith('pdf-gs:')
+    const officialTopic = leaf.id.startsWith('pdf-gs:')
       ? ancestry.find(node => /^pdf-gs:[^/]+\/[^/]+\/\d{2}$/.test(node.id))
-      : ancestry.find(node => node.kind === 'topic')) ?? ancestry[0];
+      : undefined;
+    const topic = officialTopic ?? ancestry.find(node => node.kind === 'topic') ?? ancestry[0];
     const group = ancestry[0];
     return {
       taxonomyId,
@@ -359,12 +361,22 @@ export function preparationPathResolver(inventory?: PreparationInventory): Prepa
           || ancestryFor(leaf).some(node => scope.scopeIds!.includes(node.id));
       });
       if (approved) return leafPath(nodes.get(approved.leafId)!);
+    } else if (question.exam === inventory.preparationExam) {
+      // A native question has one default home when its published primary identifies a single view.
+      const [primary, otherPrimary] = reviewedThematicLeaves(inventory, question.id).filter(row =>
+        row.role === 'primary' && (!question.sourcePaperName || paperByView.get(row.viewId) === question.sourcePaperName),
+      );
+      if (primary && !otherPrimary) return leafPath(nodes.get(primary.leafId)!);
     }
     const placements = pdfLeaves.get(question.id);
     const reviewedPrimary = inventory.preparationExam === 'CSE' ? reviewedPdfPrimaryLeaf(question.id) : undefined;
     const pdfLeaf = placements?.find(node => node.id === reviewedPrimary)
       ?? placements?.find(node => node.id.endsWith('/' + path?.subtopicId)) ?? placements?.[0];
-    if (pdfLeaf) return leafPath(pdfLeaf, path?.taxonomyId);
+    if (pdfLeaf) {
+      const redirect = inventory.scopeRedirects?.[pdfLeaf.id];
+      const canonical = redirect ? nodes.get(redirect) : undefined;
+      return leafPath(canonical?.kind === 'subtopic' && !canonical.legacyOnly ? canonical : pdfLeaf, path?.taxonomyId);
+    }
     if (inventory.preparationExam!=='NDA' || path?.subjectId!=='subject:science') return path;
     const leaf = nodes.get(path.subtopicId), chapter = leaf ? nodes.get(leaf.parentId ?? '') : undefined;
     const head = chapter ? nodes.get(chapter.parentId ?? '') : undefined;

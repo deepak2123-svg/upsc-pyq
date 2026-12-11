@@ -7,6 +7,7 @@ import legacy from '../content/taxonomy/upsc-prelims-v2-draft.json' with {type:'
 import capf2022 from '../content/capf-2022-i-official-paper.json' with {type:'json'};
 import capf2024 from '../content/capf-2024-i-official-paper.json' with {type:'json'};
 import csat2025 from '../content/cse-2025-csat-official-paper.json' with {type:'json'};
+import { buildSelectionIndex, scopeDisplayNumber } from '../lib/practice-selection.ts';
 
 delete process.env.UPSC_PDF_GS_PREVIEW;
 process.env.VERCEL_ENV = 'production';
@@ -77,6 +78,52 @@ test('Geography and History lead the seven PDF headings and all 183 checklist to
   }
 });
 
+test('every preparation view has unique sibling labels and consecutive visible syllabus numbers', () => {
+  for (const [exam, data] of inventory) {
+    const index = buildSelectionIndex(data);
+    for (const { id: viewId, subjectIds } of data.preparationViews) {
+      const subjects = data.subjects.filter(subject => subjectIds.includes(subject.id) && !subject.legacyOnly);
+      assert.deepEqual(subjects.map(subject => scopeDisplayNumber(subject.id, index, subjectIds)),
+        subjects.map((_, position) => `${position + 1}.`));
+      for (const [parentId, children] of index.childrenById) {
+        const parent = index.nodesById.get(parentId);
+        if (parent.legacyOnly || !subjectIds.includes(parent.subjectId)) continue;
+        const visible = children.filter(node => !node.legacyOnly);
+        const labels = visible.map(node => node.label.normalize('NFKC').trim().toLowerCase());
+        assert.equal(new Set(labels).size, labels.length, `${exam} ${viewId} ${parentId}`);
+        visible.forEach((node, position) => {
+          const number = scopeDisplayNumber(node.id, index, subjectIds);
+          assert.equal(Number(number?.replace(/\.$/, '').split('.').at(-1)), position + 1, node.id);
+        });
+      }
+    }
+    for (const id of Object.values(data.scopeRedirects)) assert.ok(index.nodesById.has(id), id);
+  }
+});
+
+test('equivalent GS subparts have one browseable scope and preserve retired question selections', async () => {
+  const exam = 'CSE';
+  const data = inventory.get(exam);
+  const topic = 'pdf-gs:development/topics/10';
+  const oldId = topic+'/subtopic:economy:current-affairs:sectoral-developments:agricultural-initiatives';
+  const currentId = data.scopeRedirects[oldId];
+  const retired = data.nodes.find(node => node.id === oldId);
+  const current = data.nodes.find(node => node.id === currentId);
+  assert.ok(retired.legacyOnly && current && !current.legacyOnly);
+  assert.equal(current.parentId, topic);
+  for (const source of sources) {
+    assert.ok(retired.questionIdsByExam[source].every(id => current.questionIdsByExam[source].includes(id)));
+  }
+  const source = sources.find(exam => retired.questionIdsByExam[exam].length);
+  const frozen = {
+    id: retired.id, label: retired.label, subjectId: retired.subjectId, parentId: retired.parentId,
+    order: retired.order, questionIdsByExam: retired.questionIdsByExam,
+  };
+  const response = await request(url, { ...recipe(exam, [retired], source), frozenScopes: [frozen] });
+  assert.equal(response.status, 201);
+  assert.deepEqual((await response.json()).questions.map(({ id }) => id).sort(), [...retired.questionIdsByExam[source]].sort());
+});
+
 test('Geography uses the reviewed homes and retains existing leaf and folder links across GS views', async () => {
   const physical = 'pdf-gs:geography/physical-geography';
   const motionsId = physical + '/20';
@@ -118,7 +165,7 @@ test('a frozen Science selection still opens the equinox question at its origina
   };
   const response = await request(url, {
     ...recipe(exam, [source], 'NDA'),
-    taxonomyVersion: data.taxonomyVersion.replace(':geography-review-2026-12', ''),
+    taxonomyVersion: data.taxonomyVersion.replace(':topic-review-2026-12', ':geography-review-2026-12'),
     frozenScopes: [saved],
   });
   assert.equal(response.status, 201);

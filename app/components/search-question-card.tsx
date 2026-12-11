@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { feedbackAnswerOptions } from '../../lib/answer-options';
 import { formatPracticePrompt } from '../../lib/practice-prompt';
-import type { PyqSearchResult } from '../../lib/pyq-search';
+import type { PyqSearchResult, SearchSyllabus } from '../../lib/pyq-search';
 import { useHydrated } from '../../lib/use-hydrated';
 import { MathText } from './math-text';
 import { PracticeOptionContent } from './practice-option-content';
@@ -20,6 +20,12 @@ type CheckResult = {
   exclusionReason?: string;
 };
 
+function syllabusHref({ target, scopeId, view }: SearchSyllabus) {
+  const query = new URLSearchParams({ scope: scopeId });
+  if (view) query.set('view', view);
+  return (target === 'CAPF' ? '/exams/' : '/prepare/') + target + '?' + query.toString();
+}
+
 export function SearchQuestionCard({ question }: { question: PyqSearchResult }) {
   const [selected, setSelected] = useState('');
   const [result, setResult] = useState<CheckResult | null>(null);
@@ -32,10 +38,7 @@ export function SearchQuestionCard({ question }: { question: PyqSearchResult }) 
     : [];
   const leaf = levels[levels.length - 1];
   const ancestors = levels.slice(0, -1);
-  const location = syllabus && leaf ? '/prepare/' + syllabus.target + '?' + new URLSearchParams({
-    scope: syllabus.scopeId,
-    view: syllabus.view,
-  }).toString() : '';
+  const location = syllabus && leaf ? syllabusHref(syllabus) : '';
   const source = `${question.exam} ${question.year} · ${question.paper} · Q${question.questionNumber}`;
   const options = Object.entries(question.options);
   const wideOptions = options.some(([letter, value]) => question.optionFigures?.[letter] || value.length > 95);
@@ -134,14 +137,13 @@ export function SearchQuestionCard({ question }: { question: PyqSearchResult }) 
     </Link> : <p className="pyq-search-topic">{[question.subject, question.topic].filter(Boolean).join(' · ')}</p>}
     {question.additionalSyllabuses?.length ? <details className="pyq-search-other-syllabuses">
       <summary>More syllabus locations</summary>
-      <ul>{question.additionalSyllabuses.map(link => {
-        const query = new URLSearchParams({ scope: link.scopeId, view: link.view });
-        return <li key={link.view + '/' + link.scopeId}>
-          <Link href={'/prepare/' + link.target + '?' + query.toString()} prefetch={false}>
+      <ul>{question.additionalSyllabuses.map(link =>
+        <li key={link.target + '/' + (link.view ?? '') + '/' + link.scopeId}>
+          <Link href={syllabusHref(link)} prefetch={false}>
             {link.target} · {link.subtopic}
           </Link>
-        </li>;
-      })}</ul>
+        </li>
+      )}</ul>
     </details> : null}
   </article>;
 }

@@ -102,6 +102,23 @@ test('empty approved releases preserve the original inventory', () => {
   assert.equal(applyThematicPlacementReleases(before, questions, undefined, []), before);
 });
 
+test('fallback links follow retired PDF leaves to their visible topic', () => {
+  const version = 'prelims-pdf-v1';
+  const result = applyThematicPlacementReleases(fixture(version), questions, version, release(placement(capf, scienceLeaf)));
+  const retiredId = pdfId(oldLeaf);
+  const canonicalId = pdfId(scienceLeaf);
+  result.scopeRedirects = { [retiredId]: canonicalId };
+  result.nodes = result.nodes.map(node => {
+    if (node.id === retiredId) return { ...node, legacyOnly: true };
+    if (node.id === canonicalId) return {
+      ...node, questionIdsByExam: { ...node.questionIdsByExam, NDA: [nda.id] },
+    };
+    return node;
+  });
+
+  assert.equal(preparationPathResolver(result)(nda).subtopicId, canonicalId);
+});
+
 test('invalid thematic releases fail before changing the baseline', () => {
   const before = fixture();
   const row = placement(capf, scienceLeaf);
@@ -160,6 +177,52 @@ test('an explicit reviewed no-fit decision removes only the current membership',
   assert.deepEqual(getReviewedThematicLinks(result, nda), []);
 });
 
+test('native CSAT questions default to their published primary in both layouts', () => {
+  const correction = released.releases.find(row => row.revision === 'cse-2025-csat-thematic-v1');
+  const cases = new Set([6, 9, 16, 19, 35, 38, 48].map(number => 'cse-2025-csat-' + number));
+  const rows = correction.placements.filter(row => row.target === 'CSE' && cases.has(row.questionId));
+  assert.equal(rows.length, cases.size);
+  const catalogue = new Map(historicalPyqQuestions.map(question => [question.id, question]));
+  const previous = process.env.UPSC_PDF_GS_PREVIEW;
+  try {
+    for (const preview of ['0', '1']) {
+      process.env.UPSC_PDF_GS_PREVIEW = preview;
+      const inventory = getPreparationInventory('CSE');
+      const resolve = preparationPathResolver(inventory);
+      for (const row of rows) {
+        const q = catalogue.get(row.questionId);
+        const { primaryLeafId, additionalLeafIds } = preview === '1' ? row : row.legacy ?? row;
+        assert.equal(resolve(q).subtopicId, primaryLeafId, row.questionId);
+        assert.ok(inventory.nodes.some(node =>
+          node.id === primaryLeafId && !node.legacyOnly && node.questionIdsByExam.CSE.includes(q.id)));
+        for (const leaf of additionalLeafIds) {
+          assert.equal(resolve(q, { viewId: row.viewId, scopeIds: [leaf] }).subtopicId, leaf);
+        }
+      }
+    }
+  } finally {
+    if (previous === undefined) delete process.env.UPSC_PDF_GS_PREVIEW;
+    else process.env.UPSC_PDF_GS_PREVIEW = previous;
+  }
+});
+
+test('projected custom chapters retain their own labels in native placements', () => {
+  const previous = process.env.UPSC_PDF_GS_PREVIEW;
+  process.env.UPSC_PDF_GS_PREVIEW = '1';
+  try {
+    const inventory = getPreparationInventory('CDS');
+    const question = historicalPyqQuestions.find(row => row.id === 'cds-2025-ii-gk-010');
+    const path = preparationPathResolver(inventory)(question);
+    assert.equal(path.head, 'Modern India');
+    assert.equal(path.topicId, 'pdf-gs:history/modern-india/chronology-of-indian-social-movements');
+    assert.equal(path.topic, 'Chronology of Indian social movements');
+    assert.equal(path.subtopic, 'Comparative chronology');
+  } finally {
+    if (previous === undefined) delete process.env.UPSC_PDF_GS_PREVIEW;
+    else process.env.UPSC_PDF_GS_PREVIEW = previous;
+  }
+});
+
 test('the reviewed library corrections add exactly six memberships and keep source syllabus links in both layouts', () => {
   const generated = buildReviewedLibraryCorrections();
   assert.deepEqual(released.releases.find(row => row.revision === generated.revision), generated);
@@ -198,7 +261,12 @@ test('the reviewed library corrections add exactly six memberships and keep sour
       for (const [query, exam, id, expectedViews] of searchCases) {
         const result = searchPyqs(query, { exam }).results.find(question => question.id === id);
         assert.equal(result?.exam, exam);
-        assert.deepEqual([result.syllabus, ...result.additionalSyllabuses].map(link => link.view).sort(), expectedViews);
+        const links = [result.syllabus, ...result.additionalSyllabuses];
+        assert.deepEqual(links.filter(link => link.target !== 'CAPF').map(link => link.view).sort(), expectedViews);
+        if (exam === 'CAPF') {
+          const source = links.find(link => link.target === 'CAPF');
+          assert.equal(source?.scopeId, 'subtopic:general-mental-ability:arithmetic:arithmetic:probability');
+        }
         if (exam === 'CSE') assert.equal(result.syllabus.view, 'cse-csat');
       }
     }
@@ -259,5 +327,50 @@ test('the Science corrections affect only four verified questions in the intende
   } finally {
     if (beforePreview === undefined) delete process.env.UPSC_PDF_GS_PREVIEW;
     else process.env.UPSC_PDF_GS_PREVIEW = beforePreview;
+  }
+});
+
+test('cross-exam topic corrections preserve each layout’s eligible memberships', () => {
+  const corrections = ['all-exam-topics', 'all-exam-science'].map(batch => {
+    const release = buildReviewedLibraryCorrections(batch);
+    const index = released.releases.findIndex(row => row.revision === release.revision);
+    assert.deepEqual(released.releases[index], release);
+    return { release, index };
+  });
+  const canonical = new Map(historicalPyqQuestions.map(question => [question.id, question]));
+  const ids = inventory => new Set(inventory.nodes.filter(node => !node.legacyOnly && node.questionIdsByExam)
+    .flatMap(node => Object.values(node.questionIdsByExam).flat()));
+  const previous = process.env.UPSC_PDF_GS_PREVIEW;
+  try {
+    for (const preview of ['0', '1']) {
+      process.env.UPSC_PDF_GS_PREVIEW = preview;
+      const pdf = preview === '1' ? 'prelims-pdf-v1' : undefined;
+      for (const target of ['CSE', 'CDS', 'NDA']) {
+        const live = getPreparationInventory(target);
+        const initial = beforeThematicPlacementReleases(live);
+        const resolve = preparationPathResolver(live);
+        for (const { release, index } of corrections) {
+          const before = applyThematicPlacementReleases(initial, canonical, pdf, released.releases.slice(0, index));
+          const after = applyThematicPlacementReleases(initial, canonical, pdf, released.releases.slice(0, index + 1));
+          assert.deepEqual(ids(after), ids(before), target);
+          const nodes = new Map(after.nodes.map(node => [node.id, node]));
+          for (const row of release.placements.filter(row => row.target === target)) {
+            const place = pdf ? row : row.legacy;
+            const question = canonical.get(row.questionId);
+            for (const retiredId of place.previousLeafIds.filter(id => id !== place.primaryLeafId)) {
+              assert.ok(!nodes.get(retiredId).questionIdsByExam[question.exam].includes(question.id), question.id);
+            }
+            if (place.primaryLeafId) {
+              assert.ok(nodes.get(place.primaryLeafId).questionIdsByExam[question.exam].includes(question.id), question.id);
+              assert.equal(resolve(question, { viewId: row.viewId }).subtopicId,
+                live.scopeRedirects?.[place.primaryLeafId] ?? place.primaryLeafId);
+            }
+          }
+        }
+      }
+    }
+  } finally {
+    if (previous === undefined) delete process.env.UPSC_PDF_GS_PREVIEW;
+    else process.env.UPSC_PDF_GS_PREVIEW = previous;
   }
 });

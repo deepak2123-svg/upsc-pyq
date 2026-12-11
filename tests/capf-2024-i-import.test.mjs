@@ -4,19 +4,101 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import release from '../content/capf-2024-i-official-paper.json' with {type:'json'};
 import key from '../content/audits/capf-2024-i/series-a-key.json' with {type:'json'};
+import sourceCorrections from '../content/taxonomy/capf-source-placement-corrections.json' with {type:'json'};
 
 const worker = import('../dist/server/index.js');
-async function post(path, body) {
+async function request(path, init) {
   const { default: app } = await worker;
-  const response = await app.fetch(
-    new Request('http://localhost' + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }),
+  return app.fetch(
+    new Request('http://localhost' + path, init),
     { ASSETS: { fetch: async () => new Response(null, { status: 404 }) } },
     { waitUntil() {}, passThroughOnException() {} },
   );
+}
+
+async function post(path, body) {
+  const response = await request(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
   const result = await response.json();
   assert.ok(response.ok, JSON.stringify(result));
   return result;
 }
+
+test('CAPF source browsing and topics use shared verified homes and preserve exact saved selections', async () => {
+  const response = await request('/api/pyqs/inventory?sourceExam=CAPF');
+  assert.equal(response.status, 200);
+  const inventory = await response.json();
+  const leaves = inventory.nodes.filter(node => node.kind === 'subtopic' && !node.legacyOnly);
+  assert.equal(new Set(leaves.flatMap(node => node.questionIdsByExam.CAPF)).size, inventory.mappedCount);
+  const id = 'capf-2024-i-101';
+  const old = 'subtopic:economy:money-banking:money-and-central-banking:monetary-policy';
+  const corrected = 'subtopic:economy:money-banking:money-and-central-banking:liquidity-instruments';
+  assert.deepEqual(leaves.filter(node => node.questionIdsByExam.CAPF.includes(id)).map(node => node.id), [corrected]);
+  assert.ok(leaves.some(node => node.id === 'subtopic:general-mental-ability:arithmetic:arithmetic:probability'
+    && node.questionIdsByExam.CAPF.includes('capf-2022-i-43')));
+  assert.ok(leaves.some(node => node.id === 'subtopic:geography:world-geography:world-physical-features:soil-forming-regimes'
+    && node.questionIdsByExam.CAPF.includes('capf-2024-i-34')));
+
+  const recipe = {
+    version: 4, sourceExam: 'CAPF', subjectIds: ['subject:economy'],
+    yearsByExam: { CAPF: [2024] }, count: 'all', order: 'newest',
+  };
+  const current = await post('/api/practice-snapshots', {
+    ...recipe, taxonomyVersion: inventory.taxonomyVersion,
+    paths: [{ subtopicId: corrected, exams: ['CAPF'] }],
+  });
+  const question = current.questions.find(item => item.id === id);
+  assert.equal(question.subtopic, 'Liquidity instruments');
+  assert.equal(question.questionNumber, 101);
+  assert.deepEqual(question.options, release.questions[100].options);
+  assert.ok(!Object.hasOwn(question, 'answer'));
+
+  const oldNode = leaves.find(node => node.id === old);
+  assert.ok(oldNode);
+  const saved = await post('/api/practice-snapshots', {
+    ...recipe, taxonomyVersion: 'upsc-prelims-v2-draft',
+    paths: [{ subtopicId: old, exams: ['CAPF'] }],
+    frozenScopes: [{ id: old, subjectId: oldNode.subjectId, parentId: oldNode.parentId,
+      label: oldNode.label, order: oldNode.order, questionIdsByExam: { CSE: [], CAPF: [id], CDS: [], NDA: [] } }],
+  });
+  assert.deepEqual(saved.questions.map(item => [item.id, item.subtopic]), [[id, 'Monetary policy']]);
+
+  const search = await request('/?q=instruments+of+Monetary+Policy&exam=CAPF');
+  assert.equal(search.status, 200);
+  const html = await search.text();
+  assert.ok(html.includes('/exams/CAPF?scope=' + encodeURIComponent(corrected)));
+});
+
+test('CAPF source applies six independently reviewed primary placements', async () => {
+  const response = await request('/api/pyqs/inventory?sourceExam=CAPF');
+  assert.equal(response.status, 200);
+  const inventory = await response.json();
+  const leaves = new Map(inventory.nodes.filter(node => node.kind === 'subtopic' && !node.legacyOnly).map(node => [node.id, node]));
+  const cases = Object.fromEntries(sourceCorrections.records.map(row => [row.questionId, row]));
+  assert.deepEqual(Object.keys(cases).sort(), [
+    'capf-2021-i-11', 'capf-2022-i-16', 'capf-2023-i-64', 'capf-2024-i-11', 'capf-2024-i-20', 'capf-2024-i-35',
+  ]);
+  const subjectIds = new Set();
+  const paths = sourceCorrections.records.map(({ questionId, previousLeafId, destinationLeafId }) => {
+    const leaf = leaves.get(destinationLeafId);
+    assert.ok(leaf?.questionIdsByExam.CAPF.includes(questionId), questionId);
+    assert.ok(!leaves.get(previousLeafId)?.questionIdsByExam.CAPF.includes(questionId), questionId);
+    subjectIds.add(leaf.subjectId);
+    return { subtopicId: destinationLeafId, exams: ['CAPF'] };
+  });
+  const snapshot = await post('/api/practice-snapshots', {
+    version: 4, sourceExam: 'CAPF', taxonomyVersion: inventory.taxonomyVersion, subjectIds: [...subjectIds],
+    paths, yearsByExam: { CAPF: [2021, 2022, 2023, 2024] }, count: 'all', order: 'newest',
+  });
+  const questions = new Map(snapshot.questions.map(question => [question.id, question]));
+  for (const { questionId, destinationLeafId, expectedSourceTextHash, expectedOptionsHash } of sourceCorrections.records) {
+    const question = questions.get(questionId);
+    assert.ok(question, questionId);
+    assert.equal(question.subtopic, leaves.get(destinationLeafId).label);
+    assert.equal(question.sourceTextHash, expectedSourceTextHash);
+    assert.equal(createHash('sha256').update(JSON.stringify(question.options)).digest('hex'), expectedOptionsHash);
+    assert.ok(!Object.hasOwn(question, 'answer') && !Object.hasOwn(question, 'acceptedAnswers'));
+  }
+});
 
 test('CAPF 2024 matches the archived Series A key and preserves all printed numbers', async () => {
   assert.equal(createHash('sha256').update(readFileSync('public' + release.evidence.asset)).digest('hex'), key.keyPdfSha256);

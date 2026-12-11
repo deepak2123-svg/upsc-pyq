@@ -287,16 +287,6 @@ export function ancestors(scopeId: string, index: SelectionIndex): ScopeNode[] {
   return result;
 }
 
-/** Number GS folders and CSAT sections in syllabus order. */
-function prelimsFolderNumber(node: ScopeNode, index: SelectionIndex, subjectIds?: readonly string[]): number | undefined {
-  if (node.legacyOnly) return undefined;
-  if (node.kind === "head" && node.subjectId === "subject:csat") return node.order;
-  if (!node.subjectId.startsWith("subject:pdf-gs:")) return undefined;
-  if (node.kind === "head") return visibleSiblingNumber(node, index);
-  const position = node.kind === "subject" ? subjectIds?.indexOf(node.id) : undefined;
-  return position !== undefined && position >= 0 ? position + 1 : undefined;
-}
-
 function visibleSiblingNumber(node: ScopeNode, index: SelectionIndex): number | undefined {
   if (!node.parentId || node.legacyOnly) return undefined;
   const position = index.childrenById.get(node.parentId)?.filter(sibling => !sibling.legacyOnly)
@@ -305,34 +295,29 @@ function visibleSiblingNumber(node: ScopeNode, index: SelectionIndex): number | 
 }
 
 /** Display the syllabus sequence, even when projected scopes share a sort order. */
-function pdfGsChapterNumber(node: PracticeInventoryNode, index: SelectionIndex): string | undefined {
+function syllabusChapterNumber(node: PracticeInventoryNode, index: SelectionIndex): string | undefined {
   const number = visibleSiblingNumber(node, index);
   if (number === undefined) return undefined;
   const parent = node.parentId ? index.nodesById.get(node.parentId) : undefined;
   if (!parent || parent.kind === "subject" || (node.kind === "topic" && parent.kind === "head")) return `${number}.`;
   const prefix = parent.kind === "head"
     ? visibleSiblingNumber(parent, index)?.toString()
-    : pdfGsChapterNumber(parent, index)?.replace(/\.$/, "");
+    : syllabusChapterNumber(parent, index)?.replace(/\.$/, "");
   return prefix ? `${prefix}.${number}` : undefined;
 }
 
 /** Inline syllabus numbering, retaining decimal numbers for subparts. */
 export function scopeDisplayNumber(scopeId: string, index: SelectionIndex, subjectIds?: readonly string[]): string | undefined {
   const node = index.nodesById.get(scopeId);
-  if (!node) return undefined;
-  const folderNumber = prelimsFolderNumber(node, index, subjectIds);
-  if (folderNumber !== undefined) return `${folderNumber}.`;
-  if (node.subjectId.startsWith("subject:pdf-gs:") && (node.kind === "topic" || node.kind === "subtopic")) {
-    return pdfGsChapterNumber(node, index);
+  if (!node || node.legacyOnly) return undefined;
+  if (node.kind === "subject") {
+    const subjects = Array.from(index.nodesById.values()).filter(scope =>
+      scope.kind === "subject" && !scope.legacyOnly && (!subjectIds || subjectIds.includes(scope.id))
+    );
+    const position = subjects.findIndex(subject => subject.id === node.id);
+    return position >= 0 ? `${position + 1}.` : undefined;
   }
-  if (node.kind === "topic") return `${node.order}.`;
-  if (node.kind === "head") {
-    const subject = index.nodesById.get(node.subjectId)?.label;
-    return subject === "Mathematics" || subject === "Geography" ? `${node.order}.` : undefined;
-  }
-  if (node.kind !== "subtopic") return undefined;
-  const topic = ancestors(scopeId, index).find((parent): parent is PracticeInventoryNode => parent.kind === "topic");
-  return topic ? `${topic.order}.${node.order}` : undefined;
+  return syllabusChapterNumber(node, index);
 }
 
 export function addedQuestionCount(

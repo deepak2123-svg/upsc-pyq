@@ -201,3 +201,17 @@ test('Geography folders show the correct subparts and continuous numbering', asy
   await expect(numberedRows).toHaveText(['20.1','20.2','20.3','20.4','20.5']);
   expect(new URL(page.url()).searchParams.get('scope')).toBe(physical+'/20');
 });
+
+test('CDS English, CDS Mathematics and NDA Science all show numbered sections', async ({page}) => {
+  const library = page.locator('.scope-library-browser');
+  for (const [exam, view, scope, count] of [
+    ['CDS','cds-english','subject:english',4],
+    ['CDS','cds-maths','subject:cds-mathematics',5],
+    ['NDA','nda-science','subject:science',7],
+  ] as const) {
+    await page.goto('/prepare/'+exam+'?view='+view+'&scope='+encodeURIComponent(scope));
+    const expected = Array.from({length:count}, (_, i) => `${i+1}.`);
+    await expect(library.locator('.explorer-folder .scope-syllabus-number')).toHaveText(expected);
+    await expect(page.locator('.syllabus-sections .scope-syllabus-number')).toHaveText(expected);
+  }
+});

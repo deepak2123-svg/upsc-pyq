@@ -53,8 +53,7 @@ export function SyllabusNavigation({
 
   function renderNode(node: ScopeNode, depth: number) {
     const children = (index.childrenById.get(node.id) || [])
-      .filter((child) => node.legacyOnly||!child.legacyOnly)
-      .sort((a, b) => ("order" in a ? a.order : 0) - ("order" in b ? b.order : 0) || a.label.localeCompare(b.label));
+      .filter((child) => node.legacyOnly || !child.legacyOnly);
     const isCurrent = node.id === activeId;
     const isOnPath = activePathIds.has(node.id);
     const isExpanded = expanded.has(node.id);

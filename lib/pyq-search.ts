@@ -6,17 +6,18 @@ import {getPreparationInventory, getReviewedThematicLinks, preparationPathResolv
 import { isPreparationExam, type PreparationExam } from './preparation-exams';
 import {isReviewedCapfPaperQuestion,isReviewedCsePaperQuestion,isReviewedNdaMathematicsQuestion} from './paper-practice-catalog';
 import {reviewedThematicClassification, thematicReleaseTargets} from './thematic-placement-releases';
+import {getCapfSourceQuestionPath} from './capf-source-catalog';
 import {practiceQuestionMedia} from './practice-question-media';
 import type {PracticeQuestion} from './practice-types';
 
-type SearchSyllabus = {
+export type SearchSyllabus = {
   subject: string;
   head: string;
   chapter: string;
   subtopic: string;
   scopeId: string;
-  target: PreparationExam;
-  view: string;
+  target: PreparationExam | 'CAPF';
+  view?: string;
 };
 
 export type PyqSearchResult = Pick<PyqQuestion,'id'|'exam'|'year'|'paper'|'questionNumber'|'subject'|'topic'|'promptLines'|'options'|'sharedContext'|'underlined'|'boldItalic'|'codeColumns'>
@@ -90,8 +91,14 @@ export function searchPyqs(rawQuery: string, filters: { exam?: string; page?: st
     const native = path && view && syllabus?.leaves.get(path.subtopicId)?.questionIdsByExam?.[question.exam].includes(question.id)
       ? { subject: path.subject, head: path.head, chapter: path.topic, subtopic: path.subtopic, scopeId: path.subtopicId, target, view: view.id }
       : null;
-    const main = reviewed.find(link => link.target === question.exam) ?? native ?? reviewed[0] ?? null;
-    const additional = reviewed.filter(link => !main || link.view !== main.view || link.scopeId !== main.scopeId);
+    const capfPath = question.exam === 'CAPF' ? getCapfSourceQuestionPath(question) : null;
+    const capfSource: SearchSyllabus | null = capfPath ? {
+      subject: capfPath.subject, head: capfPath.head, chapter: capfPath.topic, subtopic: capfPath.subtopic,
+      scopeId: capfPath.subtopicId, target: 'CAPF',
+    } : null;
+    const main = reviewed.find(link => link.target === question.exam) ?? native ?? reviewed[0] ?? capfSource;
+    const additional: SearchSyllabus[] = reviewed.filter(link => !main || link.view !== main.view || link.scopeId !== main.scopeId);
+    if (capfSource && main !== capfSource) additional.push(capfSource);
     const classification = reviewed.length ? reviewedThematicClassification(question) : undefined;
     return {
       id: question.id,

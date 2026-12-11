@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArchiveWorkspace } from "../../components/archive-workspace";
-import { PYQ_EXAMS, getExamSummary, getSubjectPracticeInventory, isPyqExam, type PyqExam } from "../../../lib/pyq-catalog";
+import { PYQ_EXAMS, getExamSummary, isPyqExam, type PyqExam } from "../../../lib/pyq-catalog";
+import { getCapfSourceInventory } from '../../../lib/capf-source-catalog';
 import { isPreparationExam } from '../../../lib/preparation-exams';
 import { getPreparationExplorerInventory } from '../../../lib/preparation-catalog';
 
@@ -22,6 +23,6 @@ export default async function ExamPage({ params }: { params: Promise<{ exam: str
   if (!isPyqExam(rawExam)) notFound();
   const exam = rawExam.toUpperCase() as PyqExam;
   if (isPreparationExam(exam)) return <ArchiveWorkspace key={exam} initialInventory={getPreparationExplorerInventory(exam)} />;
-  const inventory = getSubjectPracticeInventory(true, exam);
+  const inventory = getCapfSourceInventory();
   return <ArchiveWorkspace initialInventory={inventory} initialExam={exam} />;
 }

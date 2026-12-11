@@ -81,9 +81,7 @@ export function ScopeFlow({ inventory, paths, focusId, preferredExam, enabledExa
   const cards = useMemo(() => {
     if (!focus) return inventory.subjects.map((subject) => index.nodesById.get(subject.id)!).filter((node) => node&&!node.legacyOnly&&(!visibleSubjectIds||visibleSubjectIds.includes(node.id)));
     const children = index.childrenById.get(focus.id) || [];
-    return children
-      .filter((node) => focus.legacyOnly||!node.legacyOnly)
-      .sort((a, b) => ("order" in a ? a.order : 0) - ("order" in b ? b.order : 0) || a.label.localeCompare(b.label));
+    return children.filter((node) => focus.legacyOnly || !node.legacyOnly);
   }, [focus, index, inventory.subjects, visibleSubjectIds]);
 
   const subjectLabel = focus ? index.nodesById.get(focus.subjectId)?.label || "this subject" : "UPSC";

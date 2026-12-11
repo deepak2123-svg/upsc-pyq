@@ -8,6 +8,7 @@ import evidence from '../content/staging/cds-2025-ii-gk-source-reconciliation.js
 import second from '../content/staging/cds-2025-ii-gk-second-visual-review.json' with { type: 'json' };
 import { getPreparationInventory, getLegacyPreparationInventory } from '../lib/preparation-catalog.ts';
 import { formatPracticePrompt } from '../lib/practice-prompt.ts';
+import { beforeThematicPlacementReleases } from '../lib/thematic-placement-releases.ts';
 import { buildCds2025IiGkReviewPackets, buildCds2025IiGkSourceRoster, readArchivedCds2025IiGkTranscript } from '../scripts/build-cds-2025-ii-gk-review-packet.mjs';
 
 test('CDS II 2025 GK reconciles 120 printed slots and both final-key transcriptions', () => {
@@ -111,8 +112,10 @@ test('the two reopened decisions use the correct leaves in both layouts and pres
     assert.equal(projected.nodes.some(node => node.id === pdfFertiliser), exam !== 'NDA');
     assert.equal(projected.nodes.filter(node => node.id === ndaFertiliser).length, exam === 'NDA' ? 1 : 0);
     assert.ok(legacy.nodes.some(node => node.id === biotechnology));
-    for (const view of projected.preparationViews) {
-      for (const node of projected.nodes) {
+    // Review evidence uses the exact historical leaf IDs, as the release builder does.
+    const baseline = beforeThematicPlacementReleases(projected);
+    for (const view of baseline.preparationViews) {
+      for (const node of baseline.nodes) {
         if (node.kind === 'subtopic' && !node.legacyOnly && view.subjectIds.includes(node.subjectId)) {
           leaves.push({ viewId: view.id, leafId: node.id });
         }

@@ -12,7 +12,10 @@ test('NDA Science displays numbered chapters and subtopics without extra horizon
   if(subject==='Physics'){
    await middle.getByRole('button',{name:'Open Light and Optics',exact:true}).click();
    await expect(middle.getByRole('heading',{name:'Topics',exact:true})).toBeVisible();
-   await expect(middle.locator('.explorer-folder .scope-syllabus-number')).toHaveText(['12.1','12.2','12.3','12.4','12.5','12.6']);
+   await expect(middle.locator('.explorer-folder .scope-syllabus-number')).toHaveText(
+    Array.from({length:8},(_,i)=>`12.${i+1}`));
+   await expect(middle.getByRole('button',{name:'Open Luminous and non-luminous objects',exact:true})).toBeVisible();
+   await expect(middle.getByRole('button',{name:'Open Lasers and stimulated emission',exact:true})).toBeVisible();
    await middle.getByRole('button',{name:'Physics',exact:true}).click();
   }
   await middle.getByRole('button',{name:'Science & Technology',exact:true}).click();

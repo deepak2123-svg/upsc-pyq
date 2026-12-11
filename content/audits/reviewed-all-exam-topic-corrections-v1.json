@@ -1,0 +1,3326 @@
+{
+  "revision": "reviewed-all-exam-topic-corrections-v1",
+  "evidenceNote": "Two classification passes using complete verified canonical question wording, options and public source-paper records. The original source and answer evidence are retained.",
+  "papers": [
+    {
+      "id": "nda-2016-ii",
+      "expectedQuestionCount": 150,
+      "questionPaperSha256": "ac364d8f03499633855b663b6c7bba00880417787aecb2c86f64744dddef4d36",
+      "keySha256": "2833ca55a87ff30f7d1e5b44152e5e645e30a134570bc7e83365b8ecf2848d19"
+    },
+    {
+      "id": "nda-2017-ii",
+      "expectedQuestionCount": 150,
+      "questionPaperSha256": "de2d60d746bed16fc43ea7983c14117a35f245f12bfe947de70f33176e5d579d",
+      "keySha256": "d1ef82de91498211c36bf33fe338229edcd570cda7fa866c5b682870c40be299"
+    },
+    {
+      "id": "nda-2018-ii",
+      "expectedQuestionCount": 150,
+      "questionPaperSha256": "388d61af120f621257831f15c708378e0e1665e54a5c149db85c6b9ebf5c4cf7",
+      "keySha256": "fa39449a6cb1ebe58ff8834f4d1c0206f47075eda3c9edc6884d9c795948d42d"
+    },
+    {
+      "id": "nda-2018-i",
+      "expectedQuestionCount": 150,
+      "questionPaperSha256": "658d6dbc2f4c7d11e09c2f68cced9fba06a4d65a8bbc6a691313561113053198",
+      "keySha256": "be3c9a7c2cc57ce3b42904dfa576fe185dd4258782c244bd890c3e1b4e7db25b"
+    },
+    {
+      "id": "nda-2022-ii",
+      "expectedQuestionCount": 150,
+      "questionPaperSha256": "796a39da9787b8795b6d44b92c5d3bcddc9693b0f1034266ada38b73298c8404",
+      "keySha256": "dd934215fbd23059a584da214404126e219006250fd178846d3b54d8c8632965"
+    },
+    {
+      "id": "nda-2014-i",
+      "expectedQuestionCount": 150,
+      "questionPaperSha256": "516c644afa1228d7122b0f8e245b6fb6bc92606402b7c9302d04a9e945b0d967",
+      "keySha256": "f9a8194cdb01df4496e27946990ed06e8eb0d3cd702c1636397e41c98854eefd"
+    },
+    {
+      "id": "nda-2014-ii",
+      "expectedQuestionCount": 150,
+      "questionPaperSha256": "091cdbd6607f1870c707b11243d0937c3b97cc7ca38c6ec961ba55d2411e7921",
+      "keySha256": "9c044e2835b5f0fd1b874207ba162eda4505205441b41de15b5dbe22f4527bff"
+    },
+    {
+      "id": "nda-2019-i",
+      "expectedQuestionCount": 150,
+      "questionPaperSha256": "45f375d1b94b6d4db2344ded1201bdd9db5408d003e1ff8c478f332d7fd18b79",
+      "keySha256": "cde328f17e7b4e2961520c6d67527c1535a5495d31e015fea536cf6c9bfae294"
+    },
+    {
+      "id": "nda-2021-i",
+      "expectedQuestionCount": 150,
+      "questionPaperSha256": "0730204c0c25bd47171c7d45a44fbd25ab4bea70289f4d96f372e149098065b9",
+      "keySha256": "5ae0d386c94265caf3237d408a9e068fcfc7431a8d1a1d3ae1a4d1126b4e11ee"
+    },
+    {
+      "id": "nda-2017-i",
+      "expectedQuestionCount": 150,
+      "questionPaperSha256": "8c9211dd08012c628d8c8d9da4754907b4a4e298bbd06df477f55adcdfe8783e",
+      "keySha256": "592d1396da0d52a9f60a114edb35692d95ea1b28be7d0efe4257670e7590007d"
+    },
+    {
+      "id": "nda-2015-i",
+      "expectedQuestionCount": 150,
+      "questionPaperSha256": "f68821fec2a570815749daefa5f86547323dcc9cd30a7909037d2c235a9e2182",
+      "keySha256": "3fb5cd20439edbe51659988ea4f70682f6b2f2ad1c187d2801e5cca262b0c76c"
+    },
+    {
+      "id": "capf-2023-i",
+      "expectedQuestionCount": 125,
+      "questionPaperSha256": "d65de9d7119e17be38458dc729ba4f09e7125ee042400c0159dfca6abfffb666",
+      "keySha256": "b6889d24d5254dca811f0f5af4defb1e349e32858e33e889c8a8901f9e024d18"
+    },
+    {
+      "id": "cse-2016-gs-i",
+      "expectedQuestionCount": 100,
+      "questionPaperSha256": "9ecc3d665b9a3df9bd6b46b7f5730bbd989574439474a86f75cd072bc07781f3",
+      "keySha256": "3ae91df9bf14e22ee31a0a664efa63a9cc73025da89c42a51a05a521388aef9c"
+    }
+  ],
+  "questions": [
+    {
+      "paperId": "nda-2016-ii",
+      "questionId": "nda-2016-ii-136",
+      "number": 136,
+      "pages": [
+        40
+      ],
+      "expectedSourceTextHash": "4e5b408b72db06f1e16e88208b08f78297c1cb32b77a46eb5eb71eb2d520d220",
+      "expectedOptionsHash": "e147406c1bc3a6730b085e510307b5150a17c6264e2c43669dacf60ffd533938",
+      "expectedAcceptedAnswersHash": "2ad97e2df80496508ed3df0a1571e0b904b1d6377195bfb24f221a2e7359835e",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:economy:agriculture:agricultural-economy:seeds-and-seed-policy"
+          ],
+          "pdf": [
+            "pdf-gs:development/topics/10/subtopic:economy:agriculture:agricultural-economy:seeds-and-seed-policy"
+          ]
+        },
+        "cse-gs": {
+          "legacy": [
+            "subtopic:economy:agriculture:agricultural-economy:seeds-and-seed-policy"
+          ],
+          "pdf": [
+            "pdf-gs:development/topics/10/subtopic:economy:agriculture:agricultural-economy:seeds-and-seed-policy"
+          ]
+        },
+        "nda-gs": {
+          "legacy": [
+            "subtopic:economy:agriculture:agricultural-economy:seeds-and-seed-policy"
+          ],
+          "pdf": [
+            "pdf-gs:development/topics/10/subtopic:economy:agriculture:agricultural-economy:seeds-and-seed-policy"
+          ]
+        }
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "Aadhaar coverage across states tests the reach of a digital public identity programme.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:polity:governance:public-policy-and-administration:e-governance",
+              "pdf": "pdf-gs:polity/topics/16/subtopic:polity:governance:public-policy-and-administration:e-governance"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:polity:governance:public-policy-and-administration:e-governance",
+              "pdf": "pdf-gs:polity/topics/16/subtopic:polity:governance:public-policy-and-administration:e-governance"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:polity:governance:public-policy-and-administration:e-governance",
+              "pdf": "pdf-gs:polity/topics/16/subtopic:polity:governance:public-policy-and-administration:e-governance"
+            }
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "The statements compare uptake of a government digital identity system across Indian regions. The comparison is about implementation of an e-governance programme.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:polity:governance:public-policy-and-administration:e-governance",
+              "pdf": "pdf-gs:polity/topics/16/subtopic:polity:governance:public-policy-and-administration:e-governance"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:polity:governance:public-policy-and-administration:e-governance",
+              "pdf": "pdf-gs:polity/topics/16/subtopic:polity:governance:public-policy-and-administration:e-governance"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:polity:governance:public-policy-and-administration:e-governance",
+              "pdf": "pdf-gs:polity/topics/16/subtopic:polity:governance:public-policy-and-administration:e-governance"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2017-ii",
+      "questionId": "nda-2017-ii-101",
+      "number": 101,
+      "pages": [
+        31
+      ],
+      "expectedSourceTextHash": "5013a3a8bd499bbc0d6adfb959e24bc410d435ce947717065e22857420fa388c",
+      "expectedOptionsHash": "9af466528329d25f56fae40ea88b3ffc3cc9e4bf30120d4100d61483f3272241",
+      "expectedAcceptedAnswersHash": "d2a4b37cac0a57e42b1fe002a68c2449a7e41646eec1a92a0f0acd39fae589ce",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:environment:pollution:pollutants-and-impacts:air-pollution"
+          ],
+          "pdf": [
+            "pdf-gs:environment/topics/05/subtopic:environment:pollution:pollutants-and-impacts:air-pollution"
+          ]
+        },
+        "cse-gs": {
+          "legacy": [
+            "subtopic:environment:pollution:pollutants-and-impacts:air-pollution"
+          ],
+          "pdf": [
+            "pdf-gs:environment/topics/05/subtopic:environment:pollution:pollutants-and-impacts:air-pollution"
+          ]
+        },
+        "nda-gs": {
+          "legacy": [
+            "subtopic:environment:pollution:pollutants-and-impacts:air-pollution"
+          ],
+          "pdf": [
+            "pdf-gs:environment/topics/05/subtopic:environment:pollution:pollutants-and-impacts:air-pollution"
+          ]
+        }
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "Identifies Indian biosphere reserves included in the international biosphere reserve network.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:environment:conservation:protected-areas:biosphere-reserves",
+              "pdf": "pdf-gs:environment/topics/04/subtopic:environment:conservation:protected-areas:biosphere-reserves"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:environment:conservation:protected-areas:biosphere-reserves",
+              "pdf": "pdf-gs:environment/topics/04/subtopic:environment:conservation:protected-areas:biosphere-reserves"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:environment:conservation:protected-areas:biosphere-reserves",
+              "pdf": "pdf-gs:environment/topics/04/subtopic:environment:conservation:protected-areas:biosphere-reserves"
+            }
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "The sets must be checked for membership in an international network of protected biosphere sites. This belongs in the specific Biosphere reserves subpart.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:environment:conservation:protected-areas:biosphere-reserves",
+              "pdf": "pdf-gs:environment/topics/04/subtopic:environment:conservation:protected-areas:biosphere-reserves"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:environment:conservation:protected-areas:biosphere-reserves",
+              "pdf": "pdf-gs:environment/topics/04/subtopic:environment:conservation:protected-areas:biosphere-reserves"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:environment:conservation:protected-areas:biosphere-reserves",
+              "pdf": "pdf-gs:environment/topics/04/subtopic:environment:conservation:protected-areas:biosphere-reserves"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2018-ii",
+      "questionId": "nda-2018-ii-114",
+      "number": 114,
+      "pages": [
+        33
+      ],
+      "expectedSourceTextHash": "d70e84d68c3b06e89115ae60388e7cc5db2e52da105958a4c8b5846ef19dec82",
+      "expectedOptionsHash": "f601d93a28316a7cc771450f95dbd48c282b3bb447c182fd07e32fd03030d2c1",
+      "expectedAcceptedAnswersHash": "2ad97e2df80496508ed3df0a1571e0b904b1d6377195bfb24f221a2e7359835e",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:environment:pollution:pollutants-and-impacts:air-pollution"
+          ],
+          "pdf": [
+            "pdf-gs:environment/topics/05/subtopic:environment:pollution:pollutants-and-impacts:air-pollution"
+          ]
+        },
+        "cse-gs": {
+          "legacy": [
+            "subtopic:environment:pollution:pollutants-and-impacts:air-pollution"
+          ],
+          "pdf": [
+            "pdf-gs:environment/topics/05/subtopic:environment:pollution:pollutants-and-impacts:air-pollution"
+          ]
+        },
+        "nda-gs": {
+          "legacy": [
+            "subtopic:environment:pollution:pollutants-and-impacts:air-pollution"
+          ],
+          "pdf": [
+            "pdf-gs:environment/topics/05/subtopic:environment:pollution:pollutants-and-impacts:air-pollution"
+          ]
+        }
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "Compares the concentrations of the listed greenhouse gases.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:environment:climate-change:climate-science:greenhouse-gases",
+              "pdf": "pdf-gs:environment/topics/06/subtopic:environment:climate-change:climate-science:greenhouse-gases"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:environment:climate-change:climate-science:greenhouse-gases",
+              "pdf": "pdf-gs:environment/topics/06/subtopic:environment:climate-change:climate-science:greenhouse-gases"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:environment:climate-change:climate-science:greenhouse-gases",
+              "pdf": "pdf-gs:environment/topics/06/subtopic:environment:climate-change:climate-science:greenhouse-gases"
+            }
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "The alternatives are four identified greenhouse gases. Their relative atmospheric abundance is the distinction the question tests.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:environment:climate-change:climate-science:greenhouse-gases",
+              "pdf": "pdf-gs:environment/topics/06/subtopic:environment:climate-change:climate-science:greenhouse-gases"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:environment:climate-change:climate-science:greenhouse-gases",
+              "pdf": "pdf-gs:environment/topics/06/subtopic:environment:climate-change:climate-science:greenhouse-gases"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:environment:climate-change:climate-science:greenhouse-gases",
+              "pdf": "pdf-gs:environment/topics/06/subtopic:environment:climate-change:climate-science:greenhouse-gases"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2016-ii",
+      "questionId": "nda-2016-ii-70",
+      "number": 70,
+      "pages": [
+        20
+      ],
+      "expectedSourceTextHash": "d59ccbb056e45980ce287db1420a18487e183c242775246e153802f7af3b1d70",
+      "expectedOptionsHash": "aafee20e94afb5397a7d49eece62bd23cce7ed8d5965249b266466cc1320f422",
+      "expectedAcceptedAnswersHash": "2ad97e2df80496508ed3df0a1571e0b904b1d6377195bfb24f221a2e7359835e",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:environment:ecology-ecosystems:ecological-principles:organisation-levels"
+          ],
+          "pdf": [
+            "pdf-gs:environment/topics/01/subtopic:environment:ecology-ecosystems:ecological-principles:organisation-levels"
+          ]
+        },
+        "cse-gs": {
+          "legacy": [
+            "subtopic:environment:ecology-ecosystems:ecological-principles:organisation-levels"
+          ],
+          "pdf": [
+            "pdf-gs:environment/topics/01/subtopic:environment:ecology-ecosystems:ecological-principles:organisation-levels"
+          ]
+        },
+        "nda-gs": {
+          "legacy": [
+            "subtopic:environment:ecology-ecosystems:ecological-principles:organisation-levels"
+          ],
+          "pdf": [
+            "pdf-gs:environment/topics/01/subtopic:environment:ecology-ecosystems:ecological-principles:organisation-levels"
+          ]
+        }
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "The stem jointly tests species richness, the latitudinal biodiversity gradient, and in situ/ex situ conservation. Biodiversity foundations is the common study home.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:environment:biodiversity:biodiversity-foundations:genetic-species-and-ecosystem-diversity",
+              "pdf": "pdf-gs:environment/topics/03/subtopic:environment:biodiversity:biodiversity-foundations:genetic-species-and-ecosystem-diversity"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:environment:biodiversity:biodiversity-foundations:genetic-species-and-ecosystem-diversity",
+              "pdf": "pdf-gs:environment/topics/03/subtopic:environment:biodiversity:biodiversity-foundations:genetic-species-and-ecosystem-diversity"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:environment:biodiversity:biodiversity-foundations:genetic-species-and-ecosystem-diversity",
+              "pdf": "pdf-gs:environment/topics/03/subtopic:environment:biodiversity:biodiversity-foundations:genetic-species-and-ecosystem-diversity"
+            }
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "The topic common to hotspot criteria, a global species gradient and conservation approaches is species and ecosystem diversity.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:environment:biodiversity:biodiversity-foundations:genetic-species-and-ecosystem-diversity",
+              "pdf": "pdf-gs:environment/topics/03/subtopic:environment:biodiversity:biodiversity-foundations:genetic-species-and-ecosystem-diversity"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:environment:biodiversity:biodiversity-foundations:genetic-species-and-ecosystem-diversity",
+              "pdf": "pdf-gs:environment/topics/03/subtopic:environment:biodiversity:biodiversity-foundations:genetic-species-and-ecosystem-diversity"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:environment:biodiversity:biodiversity-foundations:genetic-species-and-ecosystem-diversity",
+              "pdf": "pdf-gs:environment/topics/03/subtopic:environment:biodiversity:biodiversity-foundations:genetic-species-and-ecosystem-diversity"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2016-ii",
+      "questionId": "nda-2016-ii-128",
+      "number": 128,
+      "pages": [
+        38
+      ],
+      "expectedSourceTextHash": "80674335af7d8f3c317767d4cef90a4f384a4f6d88b03b8fef4953de837be968",
+      "expectedOptionsHash": "fd36831ef52882664bab60a167f5dd6d37f34235b2bd74f29545585c22208979",
+      "expectedAcceptedAnswersHash": "d2a4b37cac0a57e42b1fe002a68c2449a7e41646eec1a92a0f0acd39fae589ce",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:environment:ecology-ecosystems:ecological-principles:organisation-levels"
+          ],
+          "pdf": [
+            "pdf-gs:environment/topics/01/subtopic:environment:ecology-ecosystems:ecological-principles:organisation-levels"
+          ]
+        },
+        "cse-gs": {
+          "legacy": [
+            "subtopic:environment:ecology-ecosystems:ecological-principles:organisation-levels"
+          ],
+          "pdf": [
+            "pdf-gs:environment/topics/01/subtopic:environment:ecology-ecosystems:ecological-principles:organisation-levels"
+          ]
+        },
+        "nda-gs": {
+          "legacy": [
+            "subtopic:environment:ecology-ecosystems:ecological-principles:organisation-levels"
+          ],
+          "pdf": [
+            "pdf-gs:environment/topics/01/subtopic:environment:ecology-ecosystems:ecological-principles:organisation-levels"
+          ]
+        }
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "Compares Indian economic sectors by their contribution to emissions from fuel use.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:environment:climate-change:climate-science:emissions-accounting",
+              "pdf": "pdf-gs:environment/topics/06/subtopic:environment:climate-change:climate-science:emissions-accounting"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:environment:climate-change:climate-science:emissions-accounting",
+              "pdf": "pdf-gs:environment/topics/06/subtopic:environment:climate-change:climate-science:emissions-accounting"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:environment:climate-change:climate-science:emissions-accounting",
+              "pdf": "pdf-gs:environment/topics/06/subtopic:environment:climate-change:climate-science:emissions-accounting"
+            }
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "The alternatives divide national fuel-use CO₂ emissions by economic activity. This is a sectoral emissions comparison.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:environment:climate-change:climate-science:emissions-accounting",
+              "pdf": "pdf-gs:environment/topics/06/subtopic:environment:climate-change:climate-science:emissions-accounting"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:environment:climate-change:climate-science:emissions-accounting",
+              "pdf": "pdf-gs:environment/topics/06/subtopic:environment:climate-change:climate-science:emissions-accounting"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:environment:climate-change:climate-science:emissions-accounting",
+              "pdf": "pdf-gs:environment/topics/06/subtopic:environment:climate-change:climate-science:emissions-accounting"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2016-ii",
+      "questionId": "nda-2016-ii-58",
+      "number": 58,
+      "pages": [
+        18
+      ],
+      "expectedSourceTextHash": "343b61a7f5e137c8932d1c06d84a059b8be58a703d9ccffeded595da4457313c",
+      "expectedOptionsHash": "a3751e3be04040f3386f4fd11535288612114ad0c70cb6429af6cb39b61816ad",
+      "expectedAcceptedAnswersHash": "2ad97e2df80496508ed3df0a1571e0b904b1d6377195bfb24f221a2e7359835e",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:geography:indian-geography:population-and-settlements:population-distribution"
+          ],
+          "pdf": [
+            "pdf-gs:geography/indian-geography/14/subtopic:geography:indian-geography:population-and-settlements:population-distribution"
+          ]
+        },
+        "cse-gs": {
+          "legacy": [
+            "subtopic:geography:indian-geography:population-and-settlements:population-distribution"
+          ],
+          "pdf": [
+            "pdf-gs:geography/indian-geography/14/subtopic:geography:indian-geography:population-and-settlements:population-distribution"
+          ]
+        },
+        "nda-gs": {
+          "legacy": [
+            "subtopic:geography:indian-geography:population-and-settlements:population-distribution"
+          ],
+          "pdf": [
+            "pdf-gs:geography/indian-geography/14/subtopic:geography:indian-geography:population-and-settlements:population-distribution"
+          ]
+        }
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "Matches Indian rivers to their tributaries.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:indian-geography:drainage:river-tributaries",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:river-tributaries"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:indian-geography:drainage:river-tributaries",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:river-tributaries"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:indian-geography:drainage:river-tributaries",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:river-tributaries"
+            }
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "All four choices are drainage associations. The task is to identify which tributary is assigned to the wrong river.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:indian-geography:drainage:river-tributaries",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:river-tributaries"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:indian-geography:drainage:river-tributaries",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:river-tributaries"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:indian-geography:drainage:river-tributaries",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:river-tributaries"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2018-i",
+      "questionId": "nda-2018-i-114",
+      "number": 114,
+      "pages": [
+        20
+      ],
+      "expectedSourceTextHash": "f5a66d4c6862be3b32ca0a150ee910d350a645f377b97fcb581a6de9a9745414",
+      "expectedOptionsHash": "2f998f30b6ae0e7ee5d5c17679d8cf471a6e3c70d7ece647c8a52a24abd62e2a",
+      "expectedAcceptedAnswersHash": "a1c69ab8192836489304dbe2e21027d59850019ee150fdefba58d5b9bb3a14a3",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:ko-ppen-s-scheme-letters-and-codes"
+          ],
+          "pdf": [
+            "pdf-gs:geography/world-geography/03/subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:ko-ppen-s-scheme-letters-and-codes"
+          ]
+        },
+        "cse-gs": {
+          "legacy": [
+            "subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:ko-ppen-s-scheme-letters-and-codes"
+          ],
+          "pdf": [
+            "pdf-gs:geography/world-geography/03/subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:ko-ppen-s-scheme-letters-and-codes"
+          ]
+        },
+        "nda-gs": {
+          "legacy": [
+            "subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:ko-ppen-s-scheme-letters-and-codes"
+          ],
+          "pdf": [
+            "pdf-gs:geography/world-geography/03/subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:ko-ppen-s-scheme-letters-and-codes"
+          ]
+        }
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "Identifies the named local wind associated with Siberia.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:physical-geography:atmospheric-pressure-winds-and-circulation:local-winds",
+              "pdf": "pdf-gs:geography/physical-geography/09/subtopic:geography:physical-geography:atmospheric-pressure-winds-and-circulation:local-winds"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:physical-geography:atmospheric-pressure-winds-and-circulation:local-winds",
+              "pdf": "pdf-gs:geography/physical-geography/09/subtopic:geography:physical-geography:atmospheric-pressure-winds-and-circulation:local-winds"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:physical-geography:atmospheric-pressure-winds-and-circulation:local-winds",
+              "pdf": "pdf-gs:geography/physical-geography/09/subtopic:geography:physical-geography:atmospheric-pressure-winds-and-circulation:local-winds"
+            }
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "The geographic clue Siberia is used to distinguish a named regional wind from the other winds in the options.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:physical-geography:atmospheric-pressure-winds-and-circulation:local-winds",
+              "pdf": "pdf-gs:geography/physical-geography/09/subtopic:geography:physical-geography:atmospheric-pressure-winds-and-circulation:local-winds"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:physical-geography:atmospheric-pressure-winds-and-circulation:local-winds",
+              "pdf": "pdf-gs:geography/physical-geography/09/subtopic:geography:physical-geography:atmospheric-pressure-winds-and-circulation:local-winds"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:physical-geography:atmospheric-pressure-winds-and-circulation:local-winds",
+              "pdf": "pdf-gs:geography/physical-geography/09/subtopic:geography:physical-geography:atmospheric-pressure-winds-and-circulation:local-winds"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2018-ii",
+      "questionId": "nda-2018-ii-97",
+      "number": 97,
+      "pages": [
+        25
+      ],
+      "expectedSourceTextHash": "6aaad6930db808046466c86a8701c06cec635d63be280705b03293539aa22d24",
+      "expectedOptionsHash": "ce602099350f807cc291c6baace156497c3c0c14c1420e7985310ed3ef2ad6d1",
+      "expectedAcceptedAnswersHash": "2ad97e2df80496508ed3df0a1571e0b904b1d6377195bfb24f221a2e7359835e",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:ko-ppen-s-scheme-letters-and-codes"
+          ],
+          "pdf": [
+            "pdf-gs:geography/world-geography/03/subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:ko-ppen-s-scheme-letters-and-codes"
+          ]
+        },
+        "cse-gs": {
+          "legacy": [
+            "subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:ko-ppen-s-scheme-letters-and-codes"
+          ],
+          "pdf": [
+            "pdf-gs:geography/world-geography/03/subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:ko-ppen-s-scheme-letters-and-codes"
+          ]
+        },
+        "nda-gs": {
+          "legacy": [
+            "subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:ko-ppen-s-scheme-letters-and-codes"
+          ],
+          "pdf": [
+            "pdf-gs:geography/world-geography/03/subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:ko-ppen-s-scheme-letters-and-codes"
+          ]
+        }
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "Matches named local winds with their regions.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:physical-geography:atmospheric-pressure-winds-and-circulation:local-winds",
+              "pdf": "pdf-gs:geography/physical-geography/09/subtopic:geography:physical-geography:atmospheric-pressure-winds-and-circulation:local-winds"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:physical-geography:atmospheric-pressure-winds-and-circulation:local-winds",
+              "pdf": "pdf-gs:geography/physical-geography/09/subtopic:geography:physical-geography:atmospheric-pressure-winds-and-circulation:local-winds"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:physical-geography:atmospheric-pressure-winds-and-circulation:local-winds",
+              "pdf": "pdf-gs:geography/physical-geography/09/subtopic:geography:physical-geography:atmospheric-pressure-winds-and-circulation:local-winds"
+            }
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "Each item in the first list is a named local wind, and the codes pair those winds with their areas of occurrence.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:physical-geography:atmospheric-pressure-winds-and-circulation:local-winds",
+              "pdf": "pdf-gs:geography/physical-geography/09/subtopic:geography:physical-geography:atmospheric-pressure-winds-and-circulation:local-winds"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:physical-geography:atmospheric-pressure-winds-and-circulation:local-winds",
+              "pdf": "pdf-gs:geography/physical-geography/09/subtopic:geography:physical-geography:atmospheric-pressure-winds-and-circulation:local-winds"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:physical-geography:atmospheric-pressure-winds-and-circulation:local-winds",
+              "pdf": "pdf-gs:geography/physical-geography/09/subtopic:geography:physical-geography:atmospheric-pressure-winds-and-circulation:local-winds"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2017-ii",
+      "questionId": "nda-2017-ii-62",
+      "number": 62,
+      "pages": [
+        15
+      ],
+      "expectedSourceTextHash": "3d00ef7c99a5fc2dca0f2ff47cd6af414cf38130094a2a29ea9ffa25a1abbd9d",
+      "expectedOptionsHash": "fc781031891572d829182c727782ec38ce8112ac919a93690eae8d3228c42834",
+      "expectedAcceptedAnswersHash": "2ad97e2df80496508ed3df0a1571e0b904b1d6377195bfb24f221a2e7359835e",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:geography:indian-geography:drainage:peninsular-rivers"
+          ],
+          "pdf": [
+            "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:peninsular-rivers"
+          ]
+        },
+        "cse-gs": {
+          "legacy": [
+            "subtopic:geography:indian-geography:drainage:peninsular-rivers"
+          ],
+          "pdf": [
+            "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:peninsular-rivers"
+          ]
+        },
+        "nda-gs": {
+          "legacy": [
+            "subtopic:geography:indian-geography:drainage:peninsular-rivers"
+          ],
+          "pdf": [
+            "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:peninsular-rivers"
+          ]
+        }
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "Locates the Kalakot tertiary coalfield.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:indian-geography:mineral-and-energy-resources:coal",
+              "pdf": "pdf-gs:geography/indian-geography/08/subtopic:geography:indian-geography:mineral-and-energy-resources:coal"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:indian-geography:mineral-and-energy-resources:coal",
+              "pdf": "pdf-gs:geography/indian-geography/08/subtopic:geography:indian-geography:mineral-and-energy-resources:coal"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:indian-geography:mineral-and-energy-resources:coal",
+              "pdf": "pdf-gs:geography/indian-geography/08/subtopic:geography:indian-geography:mineral-and-energy-resources:coal"
+            }
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "The recognition task is the Indian location of a named coal deposit, classified under coal resources.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:indian-geography:mineral-and-energy-resources:coal",
+              "pdf": "pdf-gs:geography/indian-geography/08/subtopic:geography:indian-geography:mineral-and-energy-resources:coal"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:indian-geography:mineral-and-energy-resources:coal",
+              "pdf": "pdf-gs:geography/indian-geography/08/subtopic:geography:indian-geography:mineral-and-energy-resources:coal"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:indian-geography:mineral-and-energy-resources:coal",
+              "pdf": "pdf-gs:geography/indian-geography/08/subtopic:geography:indian-geography:mineral-and-energy-resources:coal"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2016-ii",
+      "questionId": "nda-2016-ii-92",
+      "number": 92,
+      "pages": [
+        28
+      ],
+      "expectedSourceTextHash": "bf3b27637d53d33dddfe26159fe098aa0b66458d5e6b7ec36e66b942d3aaa67b",
+      "expectedOptionsHash": "136bef1419dcbcc6b2719c2e9abcd72fe5321fd44dfb1ae3d466c5f39739cb09",
+      "expectedAcceptedAnswersHash": "d2a4b37cac0a57e42b1fe002a68c2449a7e41646eec1a92a0f0acd39fae589ce",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:geography:indian-geography:drainage:river-projects"
+          ],
+          "pdf": [
+            "pdf-gs:geography/indian-geography/10/subtopic:geography:indian-geography:drainage:river-projects"
+          ]
+        },
+        "cse-gs": {
+          "legacy": [
+            "subtopic:geography:indian-geography:drainage:river-projects"
+          ],
+          "pdf": [
+            "pdf-gs:geography/indian-geography/10/subtopic:geography:indian-geography:drainage:river-projects"
+          ]
+        },
+        "nda-gs": {
+          "legacy": [
+            "subtopic:geography:indian-geography:drainage:river-projects"
+          ],
+          "pdf": [
+            "pdf-gs:geography/indian-geography/10/subtopic:geography:indian-geography:drainage:river-projects"
+          ]
+        }
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "Ranks states by forest-cover area.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:indian-geography:natural-vegetation:vegetation-distribution",
+              "pdf": "pdf-gs:geography/indian-geography/05/subtopic:geography:indian-geography:natural-vegetation:vegetation-distribution"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:indian-geography:natural-vegetation:vegetation-distribution",
+              "pdf": "pdf-gs:geography/indian-geography/05/subtopic:geography:indian-geography:natural-vegetation:vegetation-distribution"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:indian-geography:natural-vegetation:vegetation-distribution",
+              "pdf": "pdf-gs:geography/indian-geography/05/subtopic:geography:indian-geography:natural-vegetation:vegetation-distribution"
+            }
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "The ordering depends on forest-cover areas across states, a spatial distribution of Indian vegetation.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:indian-geography:natural-vegetation:vegetation-distribution",
+              "pdf": "pdf-gs:geography/indian-geography/05/subtopic:geography:indian-geography:natural-vegetation:vegetation-distribution"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:indian-geography:natural-vegetation:vegetation-distribution",
+              "pdf": "pdf-gs:geography/indian-geography/05/subtopic:geography:indian-geography:natural-vegetation:vegetation-distribution"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:indian-geography:natural-vegetation:vegetation-distribution",
+              "pdf": "pdf-gs:geography/indian-geography/05/subtopic:geography:indian-geography:natural-vegetation:vegetation-distribution"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2016-ii",
+      "questionId": "nda-2016-ii-139",
+      "number": 139,
+      "pages": [
+        40
+      ],
+      "expectedSourceTextHash": "fcb8cdfa2294120bcbf98655c692959e430dc72cbb6aba675d2dce26ae97cf27",
+      "expectedOptionsHash": "fe1d49ac08d57dbbd184cc8b82d2479185c83952c7b2506b8aaf2682495dba7c",
+      "expectedAcceptedAnswersHash": "d2a4b37cac0a57e42b1fe002a68c2449a7e41646eec1a92a0f0acd39fae589ce",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:temperate-cyclones"
+          ],
+          "pdf": [
+            "pdf-gs:geography/physical-geography/17/subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:temperate-cyclones"
+          ]
+        },
+        "cse-gs": {
+          "legacy": [
+            "subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:temperate-cyclones"
+          ],
+          "pdf": [
+            "pdf-gs:geography/physical-geography/17/subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:temperate-cyclones"
+          ]
+        },
+        "nda-gs": {
+          "legacy": [
+            "subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:temperate-cyclones"
+          ],
+          "pdf": [
+            "pdf-gs:geography/physical-geography/17/subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:temperate-cyclones"
+          ]
+        }
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "Reads seasonal isotherm patterns and temperature distribution across hemispheres.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:physical-geography:the-atmosphere-insolation-heat-budget-and-temperature:temperature-distribution",
+              "pdf": "pdf-gs:geography/physical-geography/08/subtopic:geography:physical-geography:the-atmosphere-insolation-heat-budget-and-temperature:temperature-distribution"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:physical-geography:the-atmosphere-insolation-heat-budget-and-temperature:temperature-distribution",
+              "pdf": "pdf-gs:geography/physical-geography/08/subtopic:geography:physical-geography:the-atmosphere-insolation-heat-budget-and-temperature:temperature-distribution"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:physical-geography:the-atmosphere-insolation-heat-budget-and-temperature:temperature-distribution",
+              "pdf": "pdf-gs:geography/physical-geography/08/subtopic:geography:physical-geography:the-atmosphere-insolation-heat-budget-and-temperature:temperature-distribution"
+            }
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "The statements describe seasonal isotherms over land and sea and the location of a temperature minimum. Together they assess temperature distribution.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:physical-geography:the-atmosphere-insolation-heat-budget-and-temperature:temperature-distribution",
+              "pdf": "pdf-gs:geography/physical-geography/08/subtopic:geography:physical-geography:the-atmosphere-insolation-heat-budget-and-temperature:temperature-distribution"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:physical-geography:the-atmosphere-insolation-heat-budget-and-temperature:temperature-distribution",
+              "pdf": "pdf-gs:geography/physical-geography/08/subtopic:geography:physical-geography:the-atmosphere-insolation-heat-budget-and-temperature:temperature-distribution"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:physical-geography:the-atmosphere-insolation-heat-budget-and-temperature:temperature-distribution",
+              "pdf": "pdf-gs:geography/physical-geography/08/subtopic:geography:physical-geography:the-atmosphere-insolation-heat-budget-and-temperature:temperature-distribution"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2016-ii",
+      "questionId": "nda-2016-ii-57",
+      "number": 57,
+      "pages": [
+        18
+      ],
+      "expectedSourceTextHash": "55414158b45fdf3ce6982a5330d6b021b3c7a3351860271a57b68eedbc475121",
+      "expectedOptionsHash": "ce4a326f1f5e923d81d22cc7327c2bb8425173af2d77316361075fcb7f8d75b7",
+      "expectedAcceptedAnswersHash": "a1c69ab8192836489304dbe2e21027d59850019ee150fdefba58d5b9bb3a14a3",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:temperate-cyclones"
+          ],
+          "pdf": [
+            "pdf-gs:geography/physical-geography/17/subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:temperate-cyclones"
+          ]
+        },
+        "cse-gs": {
+          "legacy": [
+            "subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:temperate-cyclones"
+          ],
+          "pdf": [
+            "pdf-gs:geography/physical-geography/17/subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:temperate-cyclones"
+          ]
+        },
+        "nda-gs": {
+          "legacy": [
+            "subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:temperate-cyclones"
+          ],
+          "pdf": [
+            "pdf-gs:geography/physical-geography/17/subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:temperate-cyclones"
+          ]
+        }
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "Identifies the Sahel as the region along the Sahara desert margin.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:world-geography:world-physical-features:plains-and-deserts",
+              "pdf": "pdf-gs:geography/world-geography/02/subtopic:geography:world-geography:world-physical-features:plains-and-deserts"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:world-geography:world-physical-features:plains-and-deserts",
+              "pdf": "pdf-gs:geography/world-geography/02/subtopic:geography:world-geography:world-physical-features:plains-and-deserts"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:world-geography:world-physical-features:plains-and-deserts",
+              "pdf": "pdf-gs:geography/world-geography/02/subtopic:geography:world-geography:world-physical-features:plains-and-deserts"
+            }
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "The options ask the location of the Sahel relative to the Sahara, a world physical geography land region.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:world-geography:world-physical-features:plains-and-deserts",
+              "pdf": "pdf-gs:geography/world-geography/02/subtopic:geography:world-geography:world-physical-features:plains-and-deserts"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:world-geography:world-physical-features:plains-and-deserts",
+              "pdf": "pdf-gs:geography/world-geography/02/subtopic:geography:world-geography:world-physical-features:plains-and-deserts"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:world-geography:world-physical-features:plains-and-deserts",
+              "pdf": "pdf-gs:geography/world-geography/02/subtopic:geography:world-geography:world-physical-features:plains-and-deserts"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2017-ii",
+      "questionId": "nda-2017-ii-117",
+      "number": 117,
+      "pages": [
+        37
+      ],
+      "expectedSourceTextHash": "f1f0612247a42fbc23b163f92ad464908c40b1958d7463bb2e568218609a3834",
+      "expectedOptionsHash": "7218a0d2d55481cdac05b7091a1159478957258989ca20a8002c5b2795db4f6b",
+      "expectedAcceptedAnswersHash": "d2a4b37cac0a57e42b1fe002a68c2449a7e41646eec1a92a0f0acd39fae589ce",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:science:physics:heat-and-waves:sound"
+          ],
+          "pdf": []
+        },
+        "nda-gs": [],
+        "nda-science": [
+          "subtopic:science:physics:heat-and-waves:sound"
+        ]
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "Ranks gases by their abundance in the composition of the Earth’s atmosphere.",
+          "noFitRationale": {
+            "cds-gk": "The existing approved preparation scope assigns this question to its matching branch or excludes it from this layout.",
+            "nda-science": "The existing approved preparation scope assigns this question to its matching branch or excludes it from this layout."
+          },
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:physical-geography:the-atmosphere-insolation-heat-budget-and-temperature:composition",
+              "pdf": null
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:physical-geography:the-atmosphere-insolation-heat-budget-and-temperature:composition",
+              "pdf": "pdf-gs:geography/physical-geography/07/subtopic:geography:physical-geography:the-atmosphere-insolation-heat-budget-and-temperature:composition"
+            },
+            "nda-science": null
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "Ranking oxygen among common gases assesses the makeup of the atmosphere.",
+          "noFitRationale": {
+            "cds-gk": "The existing approved preparation scope assigns this question to its matching branch or excludes it from this layout.",
+            "nda-science": "The existing approved preparation scope assigns this question to its matching branch or excludes it from this layout."
+          },
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:physical-geography:the-atmosphere-insolation-heat-budget-and-temperature:composition",
+              "pdf": null
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:physical-geography:the-atmosphere-insolation-heat-budget-and-temperature:composition",
+              "pdf": "pdf-gs:geography/physical-geography/07/subtopic:geography:physical-geography:the-atmosphere-insolation-heat-budget-and-temperature:composition"
+            },
+            "nda-science": null
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2017-ii",
+      "questionId": "nda-2017-ii-125",
+      "number": 125,
+      "pages": [
+        39
+      ],
+      "expectedSourceTextHash": "68a8da267662115498158c0a8cf46457c9ede21198fef43014a463386538fada",
+      "expectedOptionsHash": "11a986fb11ede129d3829ccece86209221363d2accadec744abad967ca8c561c",
+      "expectedAcceptedAnswersHash": "d2a4b37cac0a57e42b1fe002a68c2449a7e41646eec1a92a0f0acd39fae589ce",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:science:physics:heat-and-waves:sound"
+          ],
+          "pdf": []
+        },
+        "nda-science": [
+          "subtopic:science:physics:heat-and-waves:sound"
+        ]
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "The printed options distinguish optical phenomena. The keyed concept is dispersion of light in a rainbow.",
+          "noFitRationale": {
+            "cds-gk": "The existing approved preparation scope assigns this question to its matching branch or excludes it from this layout."
+          },
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:science:physics:light-and-electricity:optics",
+              "pdf": null
+            },
+            "nda-science": "subtopic:science:physics:light-and-optics:prisms-and-dispersion"
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "Separating visible light into the colors of a rainbow is optical dispersion. The broader Optics leaf is suitable in the existing CDS legacy layout.",
+          "noFitRationale": {
+            "cds-gk": "The existing approved preparation scope assigns this question to its matching branch or excludes it from this layout."
+          },
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:science:physics:light-and-electricity:optics",
+              "pdf": null
+            },
+            "nda-science": "subtopic:science:physics:light-and-optics:prisms-and-dispersion"
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2017-ii",
+      "questionId": "nda-2017-ii-145",
+      "number": 145,
+      "pages": [
+        43
+      ],
+      "expectedSourceTextHash": "b8d7ab9450fe4835ecaf202137a454cd861eac9f93f5d0693db1eada9480ce18",
+      "expectedOptionsHash": "f2c9d5ed47e81c77a285a4f7456a4605f7848a6820c992b94c76b77f6bef8d03",
+      "expectedAcceptedAnswersHash": "2ad97e2df80496508ed3df0a1571e0b904b1d6377195bfb24f221a2e7359835e",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:science:physics:heat-and-waves:sound"
+          ],
+          "pdf": []
+        },
+        "nda-gs": [],
+        "nda-science": [
+          "subtopic:science:physics:heat-and-waves:sound"
+        ]
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "Distinguishes igneous rocks from dolomite.",
+          "noFitRationale": {
+            "cds-gk": "The existing approved preparation scope assigns this question to its matching branch or excludes it from this layout.",
+            "nda-science": "The existing approved preparation scope assigns this question to its matching branch or excludes it from this layout."
+          },
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:physical-geography:rocks-and-minerals:igneous-rocks",
+              "pdf": null
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:physical-geography:rocks-and-minerals:igneous-rocks",
+              "pdf": "pdf-gs:geography/physical-geography/06/subtopic:geography:physical-geography:rocks-and-minerals:igneous-rocks"
+            },
+            "nda-science": null
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "The listed rock types must be sorted by igneous origin. The rock classification is the tested property.",
+          "noFitRationale": {
+            "cds-gk": "The existing approved preparation scope assigns this question to its matching branch or excludes it from this layout.",
+            "nda-science": "The existing approved preparation scope assigns this question to its matching branch or excludes it from this layout."
+          },
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:physical-geography:rocks-and-minerals:igneous-rocks",
+              "pdf": null
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:physical-geography:rocks-and-minerals:igneous-rocks",
+              "pdf": "pdf-gs:geography/physical-geography/06/subtopic:geography:physical-geography:rocks-and-minerals:igneous-rocks"
+            },
+            "nda-science": null
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2016-ii",
+      "questionId": "nda-2016-ii-52",
+      "number": 52,
+      "pages": [
+        16
+      ],
+      "expectedSourceTextHash": "5692b186b7c7d4a10cf00b09eb97c398cf5d0dbd7bf353dc3e7d2e046a87283b",
+      "expectedOptionsHash": "35556809718c634b238e4b0da97fb0db6c1504256171e058461017aa41293e89",
+      "expectedAcceptedAnswersHash": "a1c69ab8192836489304dbe2e21027d59850019ee150fdefba58d5b9bb3a14a3",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:science:physics:light-and-electricity:electrostatics"
+          ],
+          "pdf": []
+        },
+        "nda-gs": [],
+        "nda-science": [
+          "subtopic:science:physics:light-and-electricity:electrostatics"
+        ]
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "The statement pair tests ozone’s molecular form and its concentration in the stratosphere.",
+          "noFitRationale": {
+            "cds-gk": "The existing approved preparation scope assigns this question to its matching branch or excludes it from this layout.",
+            "nda-science": "The existing approved preparation scope assigns this question to its matching branch or excludes it from this layout."
+          },
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:physical-geography:the-atmosphere-insolation-heat-budget-and-temperature:ozone-layer",
+              "pdf": null
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:physical-geography:the-atmosphere-insolation-heat-budget-and-temperature:ozone-layer",
+              "pdf": "pdf-gs:geography/physical-geography/07/subtopic:geography:physical-geography:the-atmosphere-insolation-heat-budget-and-temperature:ozone-layer"
+            },
+            "nda-science": null
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "The two statements jointly concern ozone chemistry and where ozone is concentrated within the atmosphere.",
+          "noFitRationale": {
+            "cds-gk": "The existing approved preparation scope assigns this question to its matching branch or excludes it from this layout.",
+            "nda-science": "The existing approved preparation scope assigns this question to its matching branch or excludes it from this layout."
+          },
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:physical-geography:the-atmosphere-insolation-heat-budget-and-temperature:ozone-layer",
+              "pdf": null
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:physical-geography:the-atmosphere-insolation-heat-budget-and-temperature:ozone-layer",
+              "pdf": "pdf-gs:geography/physical-geography/07/subtopic:geography:physical-geography:the-atmosphere-insolation-heat-budget-and-temperature:ozone-layer"
+            },
+            "nda-science": null
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2022-ii",
+      "questionId": "nda-2022-ii-108",
+      "number": 108,
+      "pages": [
+        19
+      ],
+      "expectedSourceTextHash": "d7d847a8994b9e533db3e2f3c733f7a25cf858da36e0d4dacc6b131143160c49",
+      "expectedOptionsHash": "986909363c8a5e1512b39e96e70387190cde31677fac7ab359c035d302325564",
+      "expectedAcceptedAnswersHash": "2ad97e2df80496508ed3df0a1571e0b904b1d6377195bfb24f221a2e7359835e",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:science:chemistry:matter-and-reactions:atomic-and-molecular-structure"
+          ],
+          "pdf": []
+        },
+        "nda-science": [
+          "subtopic:science:chemistry:matter-and-reactions:atomic-and-molecular-structure"
+        ]
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "Identifies deposition from the gas-to-solid phase change described in the stem.",
+          "noFitRationale": {
+            "cds-gk": "The existing approved preparation scope assigns this question to its matching branch or excludes it from this layout."
+          },
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:science:chemistry:matter-and-reactions:states-of-matter",
+              "pdf": null
+            },
+            "nda-science": "subtopic:science:chemistry:matter-atoms-and-molecules:states-of-matter"
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "Sulphur vapor becoming a solid crust is a change of physical state. The answer choices distinguish competing phase changes.",
+          "noFitRationale": {
+            "cds-gk": "The existing approved preparation scope assigns this question to its matching branch or excludes it from this layout."
+          },
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:science:chemistry:matter-and-reactions:states-of-matter",
+              "pdf": null
+            },
+            "nda-science": "subtopic:science:chemistry:matter-atoms-and-molecules:states-of-matter"
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2016-ii",
+      "questionId": "nda-2016-ii-67",
+      "number": 67,
+      "pages": [
+        20
+      ],
+      "expectedSourceTextHash": "f95bcd22ae246c4f491a95d3c111798119368a35526741caf8371595650f849c",
+      "expectedOptionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+      "expectedAcceptedAnswersHash": "2ad97e2df80496508ed3df0a1571e0b904b1d6377195bfb24f221a2e7359835e",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:science:biology:human-physiology:respiration"
+          ],
+          "pdf": []
+        },
+        "nda-science": [
+          "subtopic:science:biology:human-physiology:respiration"
+        ]
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "Tests cactus leaf modification to spines and the photosynthetic function of the stem.",
+          "noFitRationale": {
+            "cds-gk": "The existing approved preparation scope assigns this question to its matching branch or excludes it from this layout."
+          },
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:science:biology:plants-and-microorganisms:plant-morphology",
+              "pdf": null
+            },
+            "nda-science": "subtopic:science:biology:plant-structure-and-tissues:roots-stems-and-leaves"
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "The two plant structures are tested by function: leaves modified into spines and a stem carrying out photosynthesis.",
+          "noFitRationale": {
+            "cds-gk": "The existing approved preparation scope assigns this question to its matching branch or excludes it from this layout."
+          },
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:science:biology:plants-and-microorganisms:plant-morphology",
+              "pdf": null
+            },
+            "nda-science": "subtopic:science:biology:plant-structure-and-tissues:roots-stems-and-leaves"
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2014-i",
+      "questionId": "nda-2014-i-121",
+      "number": 121,
+      "pages": [
+        34
+      ],
+      "expectedSourceTextHash": "f5d600c4bbf466534f1d7a0078235bf2760344c0ce37cc2526bb6493fa331100",
+      "expectedOptionsHash": "3d86e568e6f36a4f95146925c9593374ac48ad312ac2806162cdc596512ed8a1",
+      "expectedAcceptedAnswersHash": "a1c69ab8192836489304dbe2e21027d59850019ee150fdefba58d5b9bb3a14a3",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:science:biology:human-physiology:respiration"
+          ],
+          "pdf": []
+        },
+        "nda-gs": [],
+        "nda-science": [
+          "subtopic:science:biology:human-physiology:respiration"
+        ]
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "Locates an Indian lake on the west coast.",
+          "noFitRationale": {
+            "cds-gk": "The existing approved preparation scope assigns this question to its matching branch or excludes it from this layout.",
+            "nda-science": "The existing approved preparation scope assigns this question to its matching branch or excludes it from this layout."
+          },
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:indian-geography:drainage:lakes-and-wetlands",
+              "pdf": null
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:indian-geography:drainage:lakes-and-wetlands",
+              "pdf": "pdf-gs:environment/topics/13/subtopic:geography:indian-geography:drainage:lakes-and-wetlands"
+            },
+            "nda-science": null
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "The question identifies an Indian coastal lake using its side of the peninsula, within Indian lakes and wetlands.",
+          "noFitRationale": {
+            "cds-gk": "The existing approved preparation scope assigns this question to its matching branch or excludes it from this layout.",
+            "nda-science": "The existing approved preparation scope assigns this question to its matching branch or excludes it from this layout."
+          },
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:indian-geography:drainage:lakes-and-wetlands",
+              "pdf": null
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:indian-geography:drainage:lakes-and-wetlands",
+              "pdf": "pdf-gs:environment/topics/13/subtopic:geography:indian-geography:drainage:lakes-and-wetlands"
+            },
+            "nda-science": null
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2014-ii",
+      "questionId": "nda-2014-ii-86",
+      "number": 86,
+      "pages": [
+        22
+      ],
+      "expectedSourceTextHash": "a1cb37949c924379c4af37e77902206d558b1470f727f775ffdffaa5024a4ec1",
+      "expectedOptionsHash": "c407a83b8f19c9d9bf40d6dda34f6c3c66cab09750f659b1b21f02df5f33c1ee",
+      "expectedAcceptedAnswersHash": "2ad97e2df80496508ed3df0a1571e0b904b1d6377195bfb24f221a2e7359835e",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:environment:pollution:pollutants-and-impacts:air-pollution"
+          ],
+          "pdf": [
+            "pdf-gs:environment/topics/05/subtopic:environment:pollution:pollutants-and-impacts:air-pollution"
+          ]
+        },
+        "cse-gs": {
+          "legacy": [
+            "subtopic:environment:pollution:pollutants-and-impacts:air-pollution"
+          ],
+          "pdf": [
+            "pdf-gs:environment/topics/05/subtopic:environment:pollution:pollutants-and-impacts:air-pollution"
+          ]
+        },
+        "nda-gs": {
+          "legacy": [
+            "subtopic:environment:pollution:pollutants-and-impacts:air-pollution"
+          ],
+          "pdf": [
+            "pdf-gs:environment/topics/05/subtopic:environment:pollution:pollutants-and-impacts:air-pollution"
+          ]
+        }
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "The task is to select the organisms used as biological indicators of atmospheric sulfur dioxide.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:environment:pollution:waste-and-control:bioindicators-and-biomonitoring",
+              "pdf": "pdf-gs:science/topics/09/subtopic:environment:pollution:waste-and-control:bioindicators-and-biomonitoring"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:environment:pollution:waste-and-control:bioindicators-and-biomonitoring",
+              "pdf": "pdf-gs:science/topics/09/subtopic:environment:pollution:waste-and-control:bioindicators-and-biomonitoring"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:environment:pollution:waste-and-control:bioindicators-and-biomonitoring",
+              "pdf": "pdf-gs:science/topics/09/subtopic:environment:pollution:waste-and-control:bioindicators-and-biomonitoring"
+            }
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "The distinction is which organism indicates sulphur dioxide exposure, an application of biological monitoring.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:environment:pollution:waste-and-control:bioindicators-and-biomonitoring",
+              "pdf": "pdf-gs:science/topics/09/subtopic:environment:pollution:waste-and-control:bioindicators-and-biomonitoring"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:environment:pollution:waste-and-control:bioindicators-and-biomonitoring",
+              "pdf": "pdf-gs:science/topics/09/subtopic:environment:pollution:waste-and-control:bioindicators-and-biomonitoring"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:environment:pollution:waste-and-control:bioindicators-and-biomonitoring",
+              "pdf": "pdf-gs:science/topics/09/subtopic:environment:pollution:waste-and-control:bioindicators-and-biomonitoring"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2016-ii",
+      "questionId": "nda-2016-ii-126",
+      "number": 126,
+      "pages": [
+        36
+      ],
+      "expectedSourceTextHash": "931a2a6774bb5876e7c8cd46aed69d46cec79b35a1fa9e7a4adb2c124433c214",
+      "expectedOptionsHash": "b39ff9b6e7b812e1578910f9b6aae57f46b99df16da4394b14567cf5a306155a",
+      "expectedAcceptedAnswersHash": "2ad97e2df80496508ed3df0a1571e0b904b1d6377195bfb24f221a2e7359835e",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:economy:development:development-policy:five-year-plans"
+          ],
+          "pdf": [
+            "pdf-gs:development/topics/02/subtopic:economy:development:development-policy:five-year-plans"
+          ]
+        },
+        "cse-gs": {
+          "legacy": [
+            "subtopic:economy:development:development-policy:five-year-plans"
+          ],
+          "pdf": [
+            "pdf-gs:development/topics/02/subtopic:economy:development:development-policy:five-year-plans"
+          ]
+        },
+        "nda-gs": {
+          "legacy": [
+            "subtopic:economy:development:development-policy:five-year-plans"
+          ],
+          "pdf": [
+            "pdf-gs:development/topics/02/subtopic:economy:development:development-policy:five-year-plans"
+          ]
+        }
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "Matches ultra mega power projects to their states, testing the siting of infrastructure.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:indian-geography:industry-and-transport:industrial-location",
+              "pdf": "pdf-gs:geography/indian-geography/11/subtopic:geography:indian-geography:industry-and-transport:industrial-location"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:indian-geography:industry-and-transport:industrial-location",
+              "pdf": "pdf-gs:geography/indian-geography/11/subtopic:geography:indian-geography:industry-and-transport:industrial-location"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:indian-geography:industry-and-transport:industrial-location",
+              "pdf": "pdf-gs:geography/indian-geography/11/subtopic:geography:indian-geography:industry-and-transport:industrial-location"
+            }
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "The lists pair major power generation sites with the states hosting them. The existing Industrial location subpart groups infrastructure siting of this kind.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:indian-geography:industry-and-transport:industrial-location",
+              "pdf": "pdf-gs:geography/indian-geography/11/subtopic:geography:indian-geography:industry-and-transport:industrial-location"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:indian-geography:industry-and-transport:industrial-location",
+              "pdf": "pdf-gs:geography/indian-geography/11/subtopic:geography:indian-geography:industry-and-transport:industrial-location"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:indian-geography:industry-and-transport:industrial-location",
+              "pdf": "pdf-gs:geography/indian-geography/11/subtopic:geography:indian-geography:industry-and-transport:industrial-location"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2019-i",
+      "questionId": "nda-2019-i-67",
+      "number": 67,
+      "pages": [
+        12
+      ],
+      "expectedSourceTextHash": "394133c392643f0a5e67f412f75392996307aa2b3ebc50e6399a899b03453075",
+      "expectedOptionsHash": "f7b2fb51413aaec709f7609f54cb6979b2af9cd01b0c7f2f9d9692a8e197d912",
+      "expectedAcceptedAnswersHash": "2ad97e2df80496508ed3df0a1571e0b904b1d6377195bfb24f221a2e7359835e",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:geography:indian-geography:industry-and-transport:ports-and-waterways"
+          ],
+          "pdf": [
+            "pdf-gs:geography/indian-geography/12/subtopic:geography:indian-geography:industry-and-transport:ports-and-waterways"
+          ]
+        },
+        "cse-gs": {
+          "legacy": [
+            "subtopic:geography:indian-geography:industry-and-transport:ports-and-waterways"
+          ],
+          "pdf": [
+            "pdf-gs:geography/indian-geography/12/subtopic:geography:indian-geography:industry-and-transport:ports-and-waterways"
+          ]
+        },
+        "nda-gs": {
+          "legacy": [
+            "subtopic:geography:indian-geography:industry-and-transport:ports-and-waterways"
+          ],
+          "pdf": [
+            "pdf-gs:geography/indian-geography/12/subtopic:geography:indian-geography:industry-and-transport:ports-and-waterways"
+          ]
+        }
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "Locates the National Water Academy among four Indian cities.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:indian-geography:location-and-extent:regional-place-mapping",
+              "pdf": "pdf-gs:geography/indian-geography/18/subtopic:geography:indian-geography:location-and-extent:regional-place-mapping"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:indian-geography:location-and-extent:regional-place-mapping",
+              "pdf": "pdf-gs:geography/indian-geography/18/subtopic:geography:indian-geography:location-and-extent:regional-place-mapping"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:indian-geography:location-and-extent:regional-place-mapping",
+              "pdf": "pdf-gs:geography/indian-geography/18/subtopic:geography:indian-geography:location-and-extent:regional-place-mapping"
+            }
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "The matching options are Indian cities. The assessed knowledge is the location of the academy.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:indian-geography:location-and-extent:regional-place-mapping",
+              "pdf": "pdf-gs:geography/indian-geography/18/subtopic:geography:indian-geography:location-and-extent:regional-place-mapping"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:indian-geography:location-and-extent:regional-place-mapping",
+              "pdf": "pdf-gs:geography/indian-geography/18/subtopic:geography:indian-geography:location-and-extent:regional-place-mapping"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:indian-geography:location-and-extent:regional-place-mapping",
+              "pdf": "pdf-gs:geography/indian-geography/18/subtopic:geography:indian-geography:location-and-extent:regional-place-mapping"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2019-i",
+      "questionId": "nda-2019-i-68",
+      "number": 68,
+      "pages": [
+        12
+      ],
+      "expectedSourceTextHash": "8df4f0871de2a87f5b28ef330706a7b73c6883c04225b3e1cf4bb19e0fb143f1",
+      "expectedOptionsHash": "aa6802324043c3ae3e460528f1b1379c8c3ebde8fd314240ce458a7cb68595ed",
+      "expectedAcceptedAnswersHash": "2ad97e2df80496508ed3df0a1571e0b904b1d6377195bfb24f221a2e7359835e",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:geography:world-geography:world-mapping:regions-and-countries"
+          ],
+          "pdf": [
+            "pdf-gs:geography/world-geography/05/subtopic:geography:world-geography:world-mapping:regions-and-countries"
+          ]
+        },
+        "cse-gs": {
+          "legacy": [
+            "subtopic:geography:world-geography:world-mapping:regions-and-countries"
+          ],
+          "pdf": [
+            "pdf-gs:geography/world-geography/05/subtopic:geography:world-geography:world-mapping:regions-and-countries"
+          ]
+        },
+        "nda-gs": {
+          "legacy": [
+            "subtopic:geography:world-geography:world-mapping:regions-and-countries"
+          ],
+          "pdf": [
+            "pdf-gs:geography/world-geography/05/subtopic:geography:world-geography:world-mapping:regions-and-countries"
+          ]
+        }
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "Locates the named South American tropical savanna grasslands.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:environment:ecology-ecosystems:ecosystems:grasslands",
+              "pdf": "pdf-gs:environment/topics/01/subtopic:environment:ecology-ecosystems:ecosystems:grasslands"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:environment:ecology-ecosystems:ecosystems:grasslands",
+              "pdf": "pdf-gs:environment/topics/01/subtopic:environment:ecology-ecosystems:ecosystems:grasslands"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:environment:ecology-ecosystems:ecosystems:grasslands",
+              "pdf": "pdf-gs:environment/topics/01/subtopic:environment:ecology-ecosystems:ecosystems:grasslands"
+            }
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "Campos and Llanos are named grassland examples, and the alternatives ask their continental setting.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:environment:ecology-ecosystems:ecosystems:grasslands",
+              "pdf": "pdf-gs:environment/topics/01/subtopic:environment:ecology-ecosystems:ecosystems:grasslands"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:environment:ecology-ecosystems:ecosystems:grasslands",
+              "pdf": "pdf-gs:environment/topics/01/subtopic:environment:ecology-ecosystems:ecosystems:grasslands"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:environment:ecology-ecosystems:ecosystems:grasslands",
+              "pdf": "pdf-gs:environment/topics/01/subtopic:environment:ecology-ecosystems:ecosystems:grasslands"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2016-ii",
+      "questionId": "nda-2016-ii-59",
+      "number": 59,
+      "pages": [
+        18
+      ],
+      "expectedSourceTextHash": "3f39b7ac8e978f1c1ca34565aeee82f6dd4aea3ebd07d124f22f7b5fe3da44cb",
+      "expectedOptionsHash": "947fa0040d87475ade2792e854ba1dc2f4b0022e2028c1f02ab4c97a9b6d6f7f",
+      "expectedAcceptedAnswersHash": "d2a4b37cac0a57e42b1fe002a68c2449a7e41646eec1a92a0f0acd39fae589ce",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:the-grid-latitudes-and-longitudes"
+          ],
+          "pdf": [
+            "pdf-gs:geography/physical-geography/18/subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:the-grid-latitudes-and-longitudes"
+          ]
+        },
+        "cse-gs": {
+          "legacy": [
+            "subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:the-grid-latitudes-and-longitudes"
+          ],
+          "pdf": [
+            "pdf-gs:geography/physical-geography/18/subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:the-grid-latitudes-and-longitudes"
+          ]
+        },
+        "nda-gs": {
+          "legacy": [
+            "subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:the-grid-latitudes-and-longitudes"
+          ],
+          "pdf": [
+            "pdf-gs:geography/physical-geography/18/subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:the-grid-latitudes-and-longitudes"
+          ]
+        }
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "Identifies the geographic occurrence of the Mediterranean biome.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:environment:ecology-ecosystems:ecosystems:mediterranean-shrublands",
+              "pdf": "pdf-gs:environment/topics/01/subtopic:environment:ecology-ecosystems:ecosystems:mediterranean-shrublands"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:environment:ecology-ecosystems:ecosystems:mediterranean-shrublands",
+              "pdf": "pdf-gs:environment/topics/01/subtopic:environment:ecology-ecosystems:ecosystems:mediterranean-shrublands"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:environment:ecology-ecosystems:ecosystems:mediterranean-shrublands",
+              "pdf": "pdf-gs:environment/topics/01/subtopic:environment:ecology-ecosystems:ecosystems:mediterranean-shrublands"
+            }
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "The question explicitly identifies the Mediterranean biome and asks for a country where it occurs.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:environment:ecology-ecosystems:ecosystems:mediterranean-shrublands",
+              "pdf": "pdf-gs:environment/topics/01/subtopic:environment:ecology-ecosystems:ecosystems:mediterranean-shrublands"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:environment:ecology-ecosystems:ecosystems:mediterranean-shrublands",
+              "pdf": "pdf-gs:environment/topics/01/subtopic:environment:ecology-ecosystems:ecosystems:mediterranean-shrublands"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:environment:ecology-ecosystems:ecosystems:mediterranean-shrublands",
+              "pdf": "pdf-gs:environment/topics/01/subtopic:environment:ecology-ecosystems:ecosystems:mediterranean-shrublands"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2016-ii",
+      "questionId": "nda-2016-ii-140",
+      "number": 140,
+      "pages": [
+        40
+      ],
+      "expectedSourceTextHash": "686833f4ebeb9e0363a060f97303a4f04cbe38a26838815dc73d2e320af3f24c",
+      "expectedOptionsHash": "5dc99ba44643f1f4b12c949fcf96f59f5b53c22fb2e7dcc87836a4442679f3f3",
+      "expectedAcceptedAnswersHash": "d2a4b37cac0a57e42b1fe002a68c2449a7e41646eec1a92a0f0acd39fae589ce",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:the-grid-latitudes-and-longitudes"
+          ],
+          "pdf": [
+            "pdf-gs:geography/physical-geography/18/subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:the-grid-latitudes-and-longitudes"
+          ]
+        },
+        "cse-gs": {
+          "legacy": [
+            "subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:the-grid-latitudes-and-longitudes"
+          ],
+          "pdf": [
+            "pdf-gs:geography/physical-geography/18/subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:the-grid-latitudes-and-longitudes"
+          ]
+        },
+        "nda-gs": {
+          "legacy": [
+            "subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:the-grid-latitudes-and-longitudes"
+          ],
+          "pdf": [
+            "pdf-gs:geography/physical-geography/18/subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:the-grid-latitudes-and-longitudes"
+          ]
+        }
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "Compares population, settlement and farming in equatorial and Mediterranean climatic regions.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:classification-of-climates",
+              "pdf": "pdf-gs:geography/world-geography/03/subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:classification-of-climates"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:classification-of-climates",
+              "pdf": "pdf-gs:geography/world-geography/03/subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:classification-of-climates"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:classification-of-climates",
+              "pdf": "pdf-gs:geography/world-geography/03/subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:classification-of-climates"
+            }
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "Equatorial and Mediterranean regions are compared by settlements and agriculture. The climate regions organize the comparison.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:classification-of-climates",
+              "pdf": "pdf-gs:geography/world-geography/03/subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:classification-of-climates"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:classification-of-climates",
+              "pdf": "pdf-gs:geography/world-geography/03/subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:classification-of-climates"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:classification-of-climates",
+              "pdf": "pdf-gs:geography/world-geography/03/subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:classification-of-climates"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2018-ii",
+      "questionId": "nda-2018-ii-100",
+      "number": 100,
+      "pages": [
+        27
+      ],
+      "expectedSourceTextHash": "9eb0f61ad9353e53464fed16d13770251da6781e5d7c27f8c2d1b3324c14e1da",
+      "expectedOptionsHash": "a5f699e8d5d0e9737514a9b8a95df21ce39001353063b56eacc322c2c23edeb3",
+      "expectedAcceptedAnswersHash": "2ad97e2df80496508ed3df0a1571e0b904b1d6377195bfb24f221a2e7359835e",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:precipitation"
+          ],
+          "pdf": [
+            "pdf-gs:geography/physical-geography/11/subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:precipitation"
+          ]
+        },
+        "cse-gs": {
+          "legacy": [
+            "subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:precipitation"
+          ],
+          "pdf": [
+            "pdf-gs:geography/physical-geography/11/subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:precipitation"
+          ]
+        },
+        "nda-gs": {
+          "legacy": [
+            "subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:precipitation"
+          ],
+          "pdf": [
+            "pdf-gs:geography/physical-geography/11/subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:precipitation"
+          ]
+        }
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "Identifies the cloud type associated with continuous precipitation.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:clouds",
+              "pdf": "pdf-gs:geography/physical-geography/11/subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:clouds"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:clouds",
+              "pdf": "pdf-gs:geography/physical-geography/11/subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:clouds"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:clouds",
+              "pdf": "pdf-gs:geography/physical-geography/11/subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:clouds"
+            }
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "The question distinguishes cloud classes using their characteristic continuous precipitation.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:clouds",
+              "pdf": "pdf-gs:geography/physical-geography/11/subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:clouds"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:clouds",
+              "pdf": "pdf-gs:geography/physical-geography/11/subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:clouds"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:clouds",
+              "pdf": "pdf-gs:geography/physical-geography/11/subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:clouds"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2018-ii",
+      "questionId": "nda-2018-ii-115",
+      "number": 115,
+      "pages": [
+        33
+      ],
+      "expectedSourceTextHash": "e775402c4d41f0535faca1bb8cda6f9bae141d8828fd83b5bc02036d3b61134c",
+      "expectedOptionsHash": "b29c9a32fca00f4a92d6b154b8d45067f4d80210d2a766e63d9af4df7b3cdb3a",
+      "expectedAcceptedAnswersHash": "d2a4b37cac0a57e42b1fe002a68c2449a7e41646eec1a92a0f0acd39fae589ce",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:the-grid-latitudes-and-longitudes"
+          ],
+          "pdf": [
+            "pdf-gs:geography/physical-geography/18/subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:the-grid-latitudes-and-longitudes"
+          ]
+        },
+        "cse-gs": {
+          "legacy": [
+            "subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:the-grid-latitudes-and-longitudes"
+          ],
+          "pdf": [
+            "pdf-gs:geography/physical-geography/18/subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:the-grid-latitudes-and-longitudes"
+          ]
+        },
+        "nda-gs": {
+          "legacy": [
+            "subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:the-grid-latitudes-and-longitudes"
+          ],
+          "pdf": [
+            "pdf-gs:geography/physical-geography/18/subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:the-grid-latitudes-and-longitudes"
+          ]
+        }
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "Matches Köppen climate designations to the stated climate types.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:ko-ppen-s-scheme-letters-and-codes",
+              "pdf": "pdf-gs:geography/world-geography/03/subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:ko-ppen-s-scheme-letters-and-codes"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:ko-ppen-s-scheme-letters-and-codes",
+              "pdf": "pdf-gs:geography/world-geography/03/subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:ko-ppen-s-scheme-letters-and-codes"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:ko-ppen-s-scheme-letters-and-codes",
+              "pdf": "pdf-gs:geography/world-geography/03/subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:ko-ppen-s-scheme-letters-and-codes"
+            }
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "All options are alternative matches of Köppen region names to letter codes.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:ko-ppen-s-scheme-letters-and-codes",
+              "pdf": "pdf-gs:geography/world-geography/03/subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:ko-ppen-s-scheme-letters-and-codes"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:ko-ppen-s-scheme-letters-and-codes",
+              "pdf": "pdf-gs:geography/world-geography/03/subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:ko-ppen-s-scheme-letters-and-codes"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:ko-ppen-s-scheme-letters-and-codes",
+              "pdf": "pdf-gs:geography/world-geography/03/subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:ko-ppen-s-scheme-letters-and-codes"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2021-i",
+      "questionId": "nda-2021-i-113",
+      "number": 113,
+      "pages": [
+        16
+      ],
+      "expectedSourceTextHash": "97121d61478c6793c31fa0c595d2d63d8d1a64c8d436e976db9a9da0a5f3555b",
+      "expectedOptionsHash": "e8295e7e01b5dbc43524735b3b6cd05a6fb927340adc4d1cbee97c5998b7150e",
+      "expectedAcceptedAnswersHash": "d2a4b37cac0a57e42b1fe002a68c2449a7e41646eec1a92a0f0acd39fae589ce",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:the-grid-latitudes-and-longitudes"
+          ],
+          "pdf": [
+            "pdf-gs:geography/physical-geography/18/subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:the-grid-latitudes-and-longitudes"
+          ]
+        },
+        "cse-gs": {
+          "legacy": [
+            "subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:the-grid-latitudes-and-longitudes"
+          ],
+          "pdf": [
+            "pdf-gs:geography/physical-geography/18/subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:the-grid-latitudes-and-longitudes"
+          ]
+        },
+        "nda-gs": {
+          "legacy": [
+            "subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:the-grid-latitudes-and-longitudes"
+          ],
+          "pdf": [
+            "pdf-gs:geography/physical-geography/18/subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:the-grid-latitudes-and-longitudes"
+          ]
+        }
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "Converts a time difference to a meridian using the relationship between longitude and local time.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:rotation-and-time",
+              "pdf": "pdf-gs:geography/physical-geography/19/subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:rotation-and-time"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:rotation-and-time",
+              "pdf": "pdf-gs:geography/physical-geography/19/subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:rotation-and-time"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:rotation-and-time",
+              "pdf": "pdf-gs:geography/physical-geography/19/subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:rotation-and-time"
+            }
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "Converting the stated local-time difference to degrees of longitude places this in time and rotation.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:rotation-and-time",
+              "pdf": "pdf-gs:geography/physical-geography/19/subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:rotation-and-time"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:rotation-and-time",
+              "pdf": "pdf-gs:geography/physical-geography/19/subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:rotation-and-time"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:rotation-and-time",
+              "pdf": "pdf-gs:geography/physical-geography/19/subtopic:geography:physical-geography:latitudes-longitudes-time-and-motions-of-the-earth:rotation-and-time"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2021-i",
+      "questionId": "nda-2021-i-132",
+      "number": 132,
+      "pages": [
+        19
+      ],
+      "expectedSourceTextHash": "c7d71d2bb26c3563f322c8863cf078f7d15112032a8680741bbc0eb9c7ca5502",
+      "expectedOptionsHash": "093f4091b0995dff9ead4f662b18d81ce78fed5051d058e76b1228ff37fc413e",
+      "expectedAcceptedAnswersHash": "2ad97e2df80496508ed3df0a1571e0b904b1d6377195bfb24f221a2e7359835e",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:forms-of-condensation-near-the-ground"
+          ],
+          "pdf": [
+            "pdf-gs:geography/physical-geography/11/subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:forms-of-condensation-near-the-ground"
+          ]
+        },
+        "cse-gs": {
+          "legacy": [
+            "subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:forms-of-condensation-near-the-ground"
+          ],
+          "pdf": [
+            "pdf-gs:geography/physical-geography/11/subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:forms-of-condensation-near-the-ground"
+          ]
+        },
+        "nda-gs": {
+          "legacy": [
+            "subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:forms-of-condensation-near-the-ground"
+          ],
+          "pdf": [
+            "pdf-gs:geography/physical-geography/11/subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:forms-of-condensation-near-the-ground"
+          ]
+        }
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "Identifies a rain-bearing cloud class.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:clouds",
+              "pdf": "pdf-gs:geography/physical-geography/11/subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:clouds"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:clouds",
+              "pdf": "pdf-gs:geography/physical-geography/11/subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:clouds"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:clouds",
+              "pdf": "pdf-gs:geography/physical-geography/11/subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:clouds"
+            }
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "The four choices are cloud varieties. The question identifies the class associated with rain.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:clouds",
+              "pdf": "pdf-gs:geography/physical-geography/11/subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:clouds"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:clouds",
+              "pdf": "pdf-gs:geography/physical-geography/11/subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:clouds"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:clouds",
+              "pdf": "pdf-gs:geography/physical-geography/11/subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:clouds"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2017-ii",
+      "questionId": "nda-2017-ii-59",
+      "number": 59,
+      "pages": [
+        13
+      ],
+      "expectedSourceTextHash": "6d16636d89b73adb535ae44adb3865154261fefdff19752dfa536a0b8813d525",
+      "expectedOptionsHash": "ab06cc01ea095adc538d0113b7bbbc32ed97c3a3ec7f95eb78fb13547c412526",
+      "expectedAcceptedAnswersHash": "a1c69ab8192836489304dbe2e21027d59850019ee150fdefba58d5b9bb3a14a3",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:geography:indian-geography:drainage:peninsular-rivers"
+          ],
+          "pdf": [
+            "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:peninsular-rivers"
+          ]
+        },
+        "cse-gs": {
+          "legacy": [
+            "subtopic:geography:indian-geography:drainage:peninsular-rivers"
+          ],
+          "pdf": [
+            "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:peninsular-rivers"
+          ]
+        },
+        "nda-gs": {
+          "legacy": [
+            "subtopic:geography:indian-geography:drainage:peninsular-rivers"
+          ],
+          "pdf": [
+            "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:peninsular-rivers"
+          ]
+        }
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "Identifies the tributary meeting the Alaknanda at Rudraprayag.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:indian-geography:drainage:river-tributaries",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:river-tributaries"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:indian-geography:drainage:river-tributaries",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:river-tributaries"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:indian-geography:drainage:river-tributaries",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:river-tributaries"
+            }
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "A river confluence and the named alternatives test identification of Alaknanda’s tributary.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:indian-geography:drainage:river-tributaries",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:river-tributaries"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:indian-geography:drainage:river-tributaries",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:river-tributaries"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:indian-geography:drainage:river-tributaries",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:river-tributaries"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2018-i",
+      "questionId": "nda-2018-i-96",
+      "number": 96,
+      "pages": [
+        17
+      ],
+      "expectedSourceTextHash": "096bc5461105ed429054f02d2bdc209c37c2ca508f8f30ddfad35d2237b63c46",
+      "expectedOptionsHash": "9bf3d69adff24a8f1635afc9f39aef7f813946d84fad88d46165c3822abec6a0",
+      "expectedAcceptedAnswersHash": "c0d0faedd6703d39dff44e6ffbac65557276f70323f093bad30d813b38657407",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:geography:indian-geography:drainage:peninsular-rivers"
+          ],
+          "pdf": [
+            "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:peninsular-rivers"
+          ]
+        },
+        "cse-gs": {
+          "legacy": [
+            "subtopic:geography:indian-geography:drainage:peninsular-rivers"
+          ],
+          "pdf": [
+            "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:peninsular-rivers"
+          ]
+        },
+        "nda-gs": {
+          "legacy": [
+            "subtopic:geography:indian-geography:drainage:peninsular-rivers"
+          ],
+          "pdf": [
+            "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:peninsular-rivers"
+          ]
+        }
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "Distinguishes Indus tributaries within the Himalayan drainage systems.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:indian-geography:drainage:himalayan-rivers",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:himalayan-rivers"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:indian-geography:drainage:himalayan-rivers",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:himalayan-rivers"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:indian-geography:drainage:himalayan-rivers",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:himalayan-rivers"
+            }
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "The four choices are rivers and the question compares their relation to the Indus Himalayan drainage system.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:indian-geography:drainage:himalayan-rivers",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:himalayan-rivers"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:indian-geography:drainage:himalayan-rivers",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:himalayan-rivers"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:indian-geography:drainage:himalayan-rivers",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:himalayan-rivers"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2018-ii",
+      "questionId": "nda-2018-ii-98",
+      "number": 98,
+      "pages": [
+        27
+      ],
+      "expectedSourceTextHash": "1785ef483c1f7b57d62db4c5d8e54f67c4496e5d12f39c1eea3b11275b2fbd4f",
+      "expectedOptionsHash": "d1176f5c77042ddc27cf6c53046d73b6a2744c7b93d0b1cf6e6c6a84f579f040",
+      "expectedAcceptedAnswersHash": "c0d0faedd6703d39dff44e6ffbac65557276f70323f093bad30d813b38657407",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:geography:indian-geography:drainage:peninsular-rivers"
+          ],
+          "pdf": [
+            "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:peninsular-rivers"
+          ]
+        },
+        "cse-gs": {
+          "legacy": [
+            "subtopic:geography:indian-geography:drainage:peninsular-rivers"
+          ],
+          "pdf": [
+            "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:peninsular-rivers"
+          ]
+        },
+        "nda-gs": {
+          "legacy": [
+            "subtopic:geography:indian-geography:drainage:peninsular-rivers"
+          ],
+          "pdf": [
+            "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:peninsular-rivers"
+          ]
+        }
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "Identifies the Brahmaputra river system by the river-island location of Majuli.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:indian-geography:drainage:himalayan-rivers",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:himalayan-rivers"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:indian-geography:drainage:himalayan-rivers",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:himalayan-rivers"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:indian-geography:drainage:himalayan-rivers",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:himalayan-rivers"
+            }
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "The options are rivers and the printed Majuli question tests locating an island within the Brahmaputra drainage system.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:indian-geography:drainage:himalayan-rivers",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:himalayan-rivers"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:indian-geography:drainage:himalayan-rivers",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:himalayan-rivers"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:indian-geography:drainage:himalayan-rivers",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:himalayan-rivers"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2017-ii",
+      "questionId": "nda-2017-ii-149",
+      "number": 149,
+      "pages": [
+        43
+      ],
+      "expectedSourceTextHash": "d37afb5111cdfd2fb92a745bca7c74f8c18b91bfdcf9f0698fdf5819093520f4",
+      "expectedOptionsHash": "aa705a5f83e8736b8b8dd01ce3cc9e697971d605cf41d1baffde35354117f1db",
+      "expectedAcceptedAnswersHash": "d2a4b37cac0a57e42b1fe002a68c2449a7e41646eec1a92a0f0acd39fae589ce",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:precipitation"
+          ],
+          "pdf": [
+            "pdf-gs:geography/physical-geography/11/subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:precipitation"
+          ]
+        },
+        "cse-gs": {
+          "legacy": [
+            "subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:precipitation"
+          ],
+          "pdf": [
+            "pdf-gs:geography/physical-geography/11/subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:precipitation"
+          ]
+        },
+        "nda-gs": {
+          "legacy": [
+            "subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:precipitation"
+          ],
+          "pdf": [
+            "pdf-gs:geography/physical-geography/11/subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:precipitation"
+          ]
+        }
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "Identifies a tropical cyclone development stage from its formation conditions.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:tropical-cyclones",
+              "pdf": "pdf-gs:geography/physical-geography/17/subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:tropical-cyclones"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:tropical-cyclones",
+              "pdf": "pdf-gs:geography/physical-geography/17/subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:tropical-cyclones"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:tropical-cyclones",
+              "pdf": "pdf-gs:geography/physical-geography/17/subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:tropical-cyclones"
+            }
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "Water temperature, moisture and instability are used to identify the formation stage of a tropical cyclone.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:tropical-cyclones",
+              "pdf": "pdf-gs:geography/physical-geography/17/subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:tropical-cyclones"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:tropical-cyclones",
+              "pdf": "pdf-gs:geography/physical-geography/17/subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:tropical-cyclones"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:tropical-cyclones",
+              "pdf": "pdf-gs:geography/physical-geography/17/subtopic:geography:physical-geography:condensation-clouds-precipitation-air-masses-fronts-and-cyclones:tropical-cyclones"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2017-i",
+      "questionId": "nda-2017-i-102",
+      "number": 102,
+      "pages": [
+        29
+      ],
+      "expectedSourceTextHash": "95a5182b2c8c092be77291107d6247e6d19cd521eb67b9a463f205270a3d175c",
+      "expectedOptionsHash": "1fded548ee6eacfbb122283904e276aaf588c4e14da96b5b0dcdb3fa0b36c257",
+      "expectedAcceptedAnswersHash": "d2a4b37cac0a57e42b1fe002a68c2449a7e41646eec1a92a0f0acd39fae589ce",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:geography:indian-geography:climate-and-monsoon:monsoon-mechanisms"
+          ],
+          "pdf": [
+            "pdf-gs:geography/indian-geography/03/subtopic:geography:indian-geography:climate-and-monsoon:monsoon-mechanisms"
+          ]
+        },
+        "cse-gs": {
+          "legacy": [
+            "subtopic:geography:indian-geography:climate-and-monsoon:monsoon-mechanisms"
+          ],
+          "pdf": [
+            "pdf-gs:geography/indian-geography/03/subtopic:geography:indian-geography:climate-and-monsoon:monsoon-mechanisms"
+          ]
+        },
+        "nda-gs": {
+          "legacy": [
+            "subtopic:geography:indian-geography:climate-and-monsoon:monsoon-mechanisms"
+          ],
+          "pdf": [
+            "pdf-gs:geography/indian-geography/03/subtopic:geography:indian-geography:climate-and-monsoon:monsoon-mechanisms"
+          ]
+        }
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "Maps Indian climatic types to regions in the country.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:indian-geography:climate-and-monsoon:climatic-regions",
+              "pdf": "pdf-gs:geography/indian-geography/03/subtopic:geography:indian-geography:climate-and-monsoon:climatic-regions"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:indian-geography:climate-and-monsoon:climatic-regions",
+              "pdf": "pdf-gs:geography/indian-geography/03/subtopic:geography:indian-geography:climate-and-monsoon:climatic-regions"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:indian-geography:climate-and-monsoon:climatic-regions",
+              "pdf": "pdf-gs:geography/indian-geography/03/subtopic:geography:indian-geography:climate-and-monsoon:climatic-regions"
+            }
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "The matching task pairs Indian regions with their climate zones. The Köppen letters support the regional classification.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:indian-geography:climate-and-monsoon:climatic-regions",
+              "pdf": "pdf-gs:geography/indian-geography/03/subtopic:geography:indian-geography:climate-and-monsoon:climatic-regions"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:indian-geography:climate-and-monsoon:climatic-regions",
+              "pdf": "pdf-gs:geography/indian-geography/03/subtopic:geography:indian-geography:climate-and-monsoon:climatic-regions"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:indian-geography:climate-and-monsoon:climatic-regions",
+              "pdf": "pdf-gs:geography/indian-geography/03/subtopic:geography:indian-geography:climate-and-monsoon:climatic-regions"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2017-i",
+      "questionId": "nda-2017-i-71",
+      "number": 71,
+      "pages": [
+        19
+      ],
+      "expectedSourceTextHash": "a715957ef327ebea586ff53dac16a174c76d8fae8c57dbcd1dbbeadcedb00c5f",
+      "expectedOptionsHash": "c0a421581953bd723b732ae1fce8219df722f3a02b693c280212eee726657813",
+      "expectedAcceptedAnswersHash": "c0d0faedd6703d39dff44e6ffbac65557276f70323f093bad30d813b38657407",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:geography:indian-geography:climate-and-monsoon:monsoon-mechanisms"
+          ],
+          "pdf": [
+            "pdf-gs:geography/indian-geography/03/subtopic:geography:indian-geography:climate-and-monsoon:monsoon-mechanisms"
+          ]
+        },
+        "cse-gs": {
+          "legacy": [
+            "subtopic:geography:indian-geography:climate-and-monsoon:monsoon-mechanisms"
+          ],
+          "pdf": [
+            "pdf-gs:geography/indian-geography/03/subtopic:geography:indian-geography:climate-and-monsoon:monsoon-mechanisms"
+          ]
+        },
+        "nda-gs": {
+          "legacy": [
+            "subtopic:geography:indian-geography:climate-and-monsoon:monsoon-mechanisms"
+          ],
+          "pdf": [
+            "pdf-gs:geography/indian-geography/03/subtopic:geography:indian-geography:climate-and-monsoon:monsoon-mechanisms"
+          ]
+        }
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "Assesses the growing conditions and terrain for coffee cultivation.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:indian-geography:agriculture-and-irrigation:commercial-crops",
+              "pdf": "pdf-gs:geography/indian-geography/09/subtopic:geography:indian-geography:agriculture-and-irrigation:commercial-crops"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:indian-geography:agriculture-and-irrigation:commercial-crops",
+              "pdf": "pdf-gs:geography/indian-geography/09/subtopic:geography:indian-geography:agriculture-and-irrigation:commercial-crops"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:indian-geography:agriculture-and-irrigation:commercial-crops",
+              "pdf": "pdf-gs:geography/indian-geography/09/subtopic:geography:indian-geography:agriculture-and-irrigation:commercial-crops"
+            }
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "The statements test the conditions under which coffee is commercially cultivated and where it is produced.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:indian-geography:agriculture-and-irrigation:commercial-crops",
+              "pdf": "pdf-gs:geography/indian-geography/09/subtopic:geography:indian-geography:agriculture-and-irrigation:commercial-crops"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:indian-geography:agriculture-and-irrigation:commercial-crops",
+              "pdf": "pdf-gs:geography/indian-geography/09/subtopic:geography:indian-geography:agriculture-and-irrigation:commercial-crops"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:indian-geography:agriculture-and-irrigation:commercial-crops",
+              "pdf": "pdf-gs:geography/indian-geography/09/subtopic:geography:indian-geography:agriculture-and-irrigation:commercial-crops"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2015-i",
+      "questionId": "nda-2015-i-108",
+      "number": 108,
+      "pages": [
+        28
+      ],
+      "expectedSourceTextHash": "f71ba008c17fce7c60f90953fb92659eb63fcb1f67e5843df9e63b2a4b76b0e2",
+      "expectedOptionsHash": "75c0a346a012312e50957a669c2825815cffcbf6a1d263a48865a175a6ccc968",
+      "expectedAcceptedAnswersHash": "2ad97e2df80496508ed3df0a1571e0b904b1d6377195bfb24f221a2e7359835e",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:classification-of-climates"
+          ],
+          "pdf": [
+            "pdf-gs:geography/world-geography/03/subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:classification-of-climates"
+          ]
+        },
+        "cse-gs": {
+          "legacy": [
+            "subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:classification-of-climates"
+          ],
+          "pdf": [
+            "pdf-gs:geography/world-geography/03/subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:classification-of-climates"
+          ]
+        },
+        "nda-gs": {
+          "legacy": [
+            "subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:classification-of-climates"
+          ],
+          "pdf": [
+            "pdf-gs:geography/world-geography/03/subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:classification-of-climates"
+          ]
+        }
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "Matches named biomes with characteristic vegetation, including savanna grass, taiga conifers and tundra mosses.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:environment:ecology-ecosystems:ecosystems:biome-classification-and-distribution",
+              "pdf": "pdf-gs:geography/physical-geography/15/subtopic:environment:ecology-ecosystems:ecosystems:biome-classification-and-distribution"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:environment:ecology-ecosystems:ecosystems:biome-classification-and-distribution",
+              "pdf": "pdf-gs:geography/physical-geography/15/subtopic:environment:ecology-ecosystems:ecosystems:biome-classification-and-distribution"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:environment:ecology-ecosystems:ecosystems:biome-classification-and-distribution",
+              "pdf": "pdf-gs:geography/physical-geography/15/subtopic:environment:ecology-ecosystems:ecosystems:biome-classification-and-distribution"
+            }
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "Associating Selvas, savannas, taiga and tundra with their vegetation tests biome identification.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:environment:ecology-ecosystems:ecosystems:biome-classification-and-distribution",
+              "pdf": "pdf-gs:geography/physical-geography/15/subtopic:environment:ecology-ecosystems:ecosystems:biome-classification-and-distribution"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:environment:ecology-ecosystems:ecosystems:biome-classification-and-distribution",
+              "pdf": "pdf-gs:geography/physical-geography/15/subtopic:environment:ecology-ecosystems:ecosystems:biome-classification-and-distribution"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:environment:ecology-ecosystems:ecosystems:biome-classification-and-distribution",
+              "pdf": "pdf-gs:geography/physical-geography/15/subtopic:environment:ecology-ecosystems:ecosystems:biome-classification-and-distribution"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2014-ii",
+      "questionId": "nda-2014-ii-95",
+      "number": 95,
+      "pages": [
+        26
+      ],
+      "expectedSourceTextHash": "d402dacccb5f10fc7a299782cf35620b46871ab65646c98d78ec5590981b720b",
+      "expectedOptionsHash": "222a5fccd08d3e385ae27967ff9cd637a3e4436ad4db5d3be900e0e64a1580cf",
+      "expectedAcceptedAnswersHash": "c0d0faedd6703d39dff44e6ffbac65557276f70323f093bad30d813b38657407",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:geography:indian-geography:drainage:himalayan-rivers"
+          ],
+          "pdf": [
+            "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:himalayan-rivers"
+          ]
+        },
+        "cse-gs": {
+          "legacy": [
+            "subtopic:geography:indian-geography:drainage:himalayan-rivers"
+          ],
+          "pdf": [
+            "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:himalayan-rivers"
+          ]
+        },
+        "nda-gs": {
+          "legacy": [
+            "subtopic:geography:indian-geography:drainage:himalayan-rivers"
+          ],
+          "pdf": [
+            "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:himalayan-rivers"
+          ]
+        }
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "Tests the location of the Alaknanda–Bhagirathi confluence at Devprayag.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:indian-geography:drainage:river-tributaries",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:river-tributaries"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:indian-geography:drainage:river-tributaries",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:river-tributaries"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:indian-geography:drainage:river-tributaries",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:river-tributaries"
+            }
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "The required location is the junction of two named tributaries, so the drainage and confluences path is appropriate.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:indian-geography:drainage:river-tributaries",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:river-tributaries"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:indian-geography:drainage:river-tributaries",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:river-tributaries"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:indian-geography:drainage:river-tributaries",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:river-tributaries"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2019-i",
+      "questionId": "nda-2019-i-87",
+      "number": 87,
+      "pages": [
+        14
+      ],
+      "expectedSourceTextHash": "d7f098af0ed886097fb7178d3244ce0d4f1f824103914a15882b41a28a36508b",
+      "expectedOptionsHash": "a675308c1b0ac7355ce12214269bc3f5a1208795347393416eb8b2472cc6af37",
+      "expectedAcceptedAnswersHash": "c0d0faedd6703d39dff44e6ffbac65557276f70323f093bad30d813b38657407",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:geography:indian-geography:drainage:himalayan-rivers"
+          ],
+          "pdf": [
+            "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:himalayan-rivers"
+          ]
+        },
+        "cse-gs": {
+          "legacy": [
+            "subtopic:geography:indian-geography:drainage:himalayan-rivers"
+          ],
+          "pdf": [
+            "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:himalayan-rivers"
+          ]
+        },
+        "nda-gs": {
+          "legacy": [
+            "subtopic:geography:indian-geography:drainage:himalayan-rivers"
+          ],
+          "pdf": [
+            "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:himalayan-rivers"
+          ]
+        }
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "Distinguishes the flow directions of four Peninsular rivers.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:indian-geography:drainage:peninsular-rivers",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:peninsular-rivers"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:indian-geography:drainage:peninsular-rivers",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:peninsular-rivers"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:indian-geography:drainage:peninsular-rivers",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:peninsular-rivers"
+            }
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "The four Peninsular rivers are distinguished by their direction of drainage.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:indian-geography:drainage:peninsular-rivers",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:peninsular-rivers"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:indian-geography:drainage:peninsular-rivers",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:peninsular-rivers"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:indian-geography:drainage:peninsular-rivers",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:peninsular-rivers"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2019-i",
+      "questionId": "nda-2019-i-124",
+      "number": 124,
+      "pages": [
+        21
+      ],
+      "expectedSourceTextHash": "ed84c49f86c8bbfa27b225e843d24b9bbd6cc025d3c1d9a818270c2f27390e7e",
+      "expectedOptionsHash": "ab0c32c38528ddeb3d096f8d6f166ea086ae61b7b5e039d1d8124bbc0808f740",
+      "expectedAcceptedAnswersHash": "a1c69ab8192836489304dbe2e21027d59850019ee150fdefba58d5b9bb3a14a3",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:geography:indian-geography:drainage:himalayan-rivers"
+          ],
+          "pdf": [
+            "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:himalayan-rivers"
+          ]
+        },
+        "cse-gs": {
+          "legacy": [
+            "subtopic:geography:indian-geography:drainage:himalayan-rivers"
+          ],
+          "pdf": [
+            "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:himalayan-rivers"
+          ]
+        },
+        "nda-gs": {
+          "legacy": [
+            "subtopic:geography:indian-geography:drainage:himalayan-rivers"
+          ],
+          "pdf": [
+            "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:himalayan-rivers"
+          ]
+        }
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "Uses Brahmaputra and Indus as examples to test the definition of an antecedent drainage system.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:indian-geography:drainage:drainage-evolution",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:drainage-evolution"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:indian-geography:drainage:drainage-evolution",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:drainage-evolution"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:indian-geography:drainage:drainage-evolution",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:drainage-evolution"
+            }
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "The choices compare the origin of a river channel with later changes to relief and beds. The question defines an antecedent drainage pattern.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:indian-geography:drainage:drainage-evolution",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:drainage-evolution"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:indian-geography:drainage:drainage-evolution",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:drainage-evolution"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:indian-geography:drainage:drainage-evolution",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:drainage-evolution"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2018-ii",
+      "questionId": "nda-2018-ii-118",
+      "number": 118,
+      "pages": [
+        35
+      ],
+      "expectedSourceTextHash": "14da7db0dad1e8101120fc8a1d956168108e1450ad9fb8123d7161a33d37822a",
+      "expectedOptionsHash": "53c2e1a50de6054d77aa4e7ca6e2649a9d4ce87ccd1bdf2c6810a7a6cea03ea3",
+      "expectedAcceptedAnswersHash": "2ad97e2df80496508ed3df0a1571e0b904b1d6377195bfb24f221a2e7359835e",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:ko-ppen-s-scheme-letters-and-codes"
+          ],
+          "pdf": [
+            "pdf-gs:geography/world-geography/03/subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:ko-ppen-s-scheme-letters-and-codes"
+          ]
+        },
+        "cse-gs": {
+          "legacy": [
+            "subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:ko-ppen-s-scheme-letters-and-codes"
+          ],
+          "pdf": [
+            "pdf-gs:geography/world-geography/03/subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:ko-ppen-s-scheme-letters-and-codes"
+          ]
+        },
+        "nda-gs": {
+          "legacy": [
+            "subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:ko-ppen-s-scheme-letters-and-codes"
+          ],
+          "pdf": [
+            "pdf-gs:geography/world-geography/03/subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:ko-ppen-s-scheme-letters-and-codes"
+          ]
+        }
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "Asks about the geographical distribution of the semi-arid steppe climate.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:dry-climates",
+              "pdf": "pdf-gs:geography/world-geography/03/subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:dry-climates"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:dry-climates",
+              "pdf": "pdf-gs:geography/world-geography/03/subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:dry-climates"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:dry-climates",
+              "pdf": "pdf-gs:geography/world-geography/03/subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:dry-climates"
+            }
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "The four place choices are compared for the occurrence of steppe, a dry climate subtype.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:dry-climates",
+              "pdf": "pdf-gs:geography/world-geography/03/subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:dry-climates"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:dry-climates",
+              "pdf": "pdf-gs:geography/world-geography/03/subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:dry-climates"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:dry-climates",
+              "pdf": "pdf-gs:geography/world-geography/03/subtopic:geography:physical-geography:world-climate-regions-and-the-ko-ppen-classification:dry-climates"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "nda-2017-ii",
+      "questionId": "nda-2017-ii-148",
+      "number": 148,
+      "pages": [
+        43
+      ],
+      "expectedSourceTextHash": "6b5db4299cd5212ea2f7d2995ea8c55f0401d0b4fb8320cfaa1fec992ddc40b8",
+      "expectedOptionsHash": "92ea8d2fb3951f5a1e7e356c12129ef239111349cb9ac0416193433af5bae62c",
+      "expectedAcceptedAnswersHash": "a1c69ab8192836489304dbe2e21027d59850019ee150fdefba58d5b9bb3a14a3",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:geography:indian-geography:drainage:peninsular-rivers"
+          ],
+          "pdf": [
+            "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:peninsular-rivers"
+          ]
+        },
+        "cse-gs": {
+          "legacy": [
+            "subtopic:geography:indian-geography:drainage:peninsular-rivers"
+          ],
+          "pdf": [
+            "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:peninsular-rivers"
+          ]
+        },
+        "nda-gs": {
+          "legacy": [
+            "subtopic:geography:indian-geography:drainage:peninsular-rivers"
+          ],
+          "pdf": [
+            "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:peninsular-rivers"
+          ]
+        }
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/nda_moves",
+          "confidence": "high",
+          "rationale": "Matches river systems to their tributaries, including Himalayan, Peninsular and inland systems.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:indian-geography:drainage:river-tributaries",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:river-tributaries"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:indian-geography:drainage:river-tributaries",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:river-tributaries"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:indian-geography:drainage:river-tributaries",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:river-tributaries"
+            }
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "The question tests which named tributary belongs to a specified river system in each pair.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:geography:indian-geography:drainage:river-tributaries",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:river-tributaries"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:geography:indian-geography:drainage:river-tributaries",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:river-tributaries"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:geography:indian-geography:drainage:river-tributaries",
+              "pdf": "pdf-gs:geography/indian-geography/02/subtopic:geography:indian-geography:drainage:river-tributaries"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "capf-2023-i",
+      "questionId": "capf-2023-i-50",
+      "number": 50,
+      "pages": [
+        17
+      ],
+      "expectedSourceTextHash": "4aa6cb387402eb0363bfdae45e4f5f35e5e93ceda004369061454b5aa5fbe680",
+      "expectedOptionsHash": "afcc5627fc7770927fbca4b4196edbfc6ea7c2a1989c21093da1ff4e870487aa",
+      "expectedAcceptedAnswersHash": "c0d0faedd6703d39dff44e6ffbac65557276f70323f093bad30d813b38657407",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:international-relations-organisations:international-institutions:global-institutions:united-nations-operating-rules"
+          ],
+          "pdf": [
+            "pdf-gs:geography/world-geography/05/reviewed/united-nations-operating-rules"
+          ]
+        },
+        "cse-gs": {
+          "legacy": [
+            "subtopic:international-relations-organisations:international-institutions:global-institutions:united-nations-operating-rules"
+          ],
+          "pdf": [
+            "pdf-gs:geography/world-geography/05/reviewed/united-nations-operating-rules"
+          ]
+        },
+        "nda-gs": {
+          "legacy": [
+            "subtopic:international-relations-organisations:international-institutions:global-institutions:united-nations-operating-rules"
+          ],
+          "pdf": [
+            "pdf-gs:geography/world-geography/05/reviewed/united-nations-operating-rules"
+          ]
+        }
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/cse_paths",
+          "confidence": "high",
+          "rationale": "The question distinguishes official UN languages under UN General Assembly Rule 51. The existing United Nations bodies and procedures leaf already covers standing UN General Assembly operating rules, including observer status and credentials. No geographic location or regional grouping is tested.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:international-relations-organisations:international-institutions:global-institutions:united-nations-operating-rules",
+              "pdf": "pdf-gs:current-events/topics/07/reviewed/united-nations-bodies-and-procedures"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:international-relations-organisations:international-institutions:global-institutions:united-nations-operating-rules",
+              "pdf": "pdf-gs:current-events/topics/07/reviewed/united-nations-bodies-and-procedures"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:international-relations-organisations:international-institutions:global-institutions:united-nations-operating-rules",
+              "pdf": "pdf-gs:current-events/topics/07/reviewed/united-nations-bodies-and-procedures"
+            }
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "The options test the standing list of UN official languages, a procedural rule of the General Assembly. Use the same shared leaf as the reviewed UN General Assembly procedure questions, while preserving the legacy UN operating-rules placement and Static classification.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:international-relations-organisations:international-institutions:global-institutions:united-nations-operating-rules",
+              "pdf": "pdf-gs:current-events/topics/07/reviewed/united-nations-bodies-and-procedures"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:international-relations-organisations:international-institutions:global-institutions:united-nations-operating-rules",
+              "pdf": "pdf-gs:current-events/topics/07/reviewed/united-nations-bodies-and-procedures"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:international-relations-organisations:international-institutions:global-institutions:united-nations-operating-rules",
+              "pdf": "pdf-gs:current-events/topics/07/reviewed/united-nations-bodies-and-procedures"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "paperId": "cse-2016-gs-i",
+      "questionId": "cse-2016-gs-i-82",
+      "number": 82,
+      "pages": [
+        31
+      ],
+      "expectedSourceTextHash": "f02db1a2b0220a4505c64748e6d65d2b91df069f456e407debe58484d69cc632",
+      "expectedOptionsHash": "08487216b9dead86bf7bfcfb2ccf5a872abe4fa86a2c8393019bf29a22f2364d",
+      "expectedAcceptedAnswersHash": "a1c69ab8192836489304dbe2e21027d59850019ee150fdefba58d5b9bb3a14a3",
+      "expectedSharedContextHash": null,
+      "previous": {
+        "cds-gk": {
+          "legacy": [
+            "subtopic:economy:external-sector:trade-and-exchange-rates:international-financial-institutions"
+          ],
+          "pdf": [
+            "pdf-gs:development/topics/06/reviewed/international-financial-institutions",
+            "pdf-gs:geography/world-geography/05/reviewed/european-union-institutions"
+          ]
+        },
+        "cse-gs": {
+          "legacy": [
+            "subtopic:economy:external-sector:trade-and-exchange-rates:international-financial-institutions"
+          ],
+          "pdf": [
+            "pdf-gs:development/topics/06/reviewed/international-financial-institutions",
+            "pdf-gs:geography/world-geography/05/reviewed/european-union-institutions"
+          ]
+        },
+        "nda-gs": {
+          "legacy": [
+            "subtopic:economy:external-sector:trade-and-exchange-rates:international-financial-institutions"
+          ],
+          "pdf": [
+            "pdf-gs:development/topics/06/reviewed/international-financial-institutions",
+            "pdf-gs:geography/world-geography/05/reviewed/european-union-institutions"
+          ]
+        }
+      },
+      "reviews": [
+        {
+          "reviewerId": "/root/cse_paths",
+          "confidence": "high",
+          "rationale": "The answer identifies the European Stability Mechanism by its mandate to provide financial assistance to distressed euro-area members. Regional geography is incidental and the trade, refugee and conflict choices are distractors.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:economy:external-sector:trade-and-exchange-rates:international-financial-institutions",
+              "pdf": "pdf-gs:development/topics/06/reviewed/international-financial-institutions"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:economy:external-sector:trade-and-exchange-rates:international-financial-institutions",
+              "pdf": "pdf-gs:development/topics/06/reviewed/international-financial-institutions"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:economy:external-sector:trade-and-exchange-rates:international-financial-institutions",
+              "pdf": "pdf-gs:development/topics/06/reviewed/international-financial-institutions"
+            }
+          }
+        },
+        {
+          "reviewerId": "/root",
+          "confidence": "high",
+          "rationale": "The options distinguish an international financial institution by its support function. The existing Banking leaf matches the tested concept; the question does not ask for membership, territorial scope, headquarters or a geopolitical location.",
+          "placements": {
+            "cds-gk": {
+              "legacy": "subtopic:economy:external-sector:trade-and-exchange-rates:international-financial-institutions",
+              "pdf": "pdf-gs:development/topics/06/reviewed/international-financial-institutions"
+            },
+            "cse-gs": {
+              "legacy": "subtopic:economy:external-sector:trade-and-exchange-rates:international-financial-institutions",
+              "pdf": "pdf-gs:development/topics/06/reviewed/international-financial-institutions"
+            },
+            "nda-gs": {
+              "legacy": "subtopic:economy:external-sector:trade-and-exchange-rates:international-financial-institutions",
+              "pdf": "pdf-gs:development/topics/06/reviewed/international-financial-institutions"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

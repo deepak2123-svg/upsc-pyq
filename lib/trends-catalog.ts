@@ -4,7 +4,8 @@ import {isReviewedPdfGeographyPlacement} from './prelims-pdf-projection';
 import {reviewedThematicLeaves} from './thematic-placement-releases';
 import {PREPARATION_EXAMS,type PreparationExam} from './preparation-exams';
 import {questionEligible} from './question-review';
-import {getQuestionPath,historicalPyqQuestions,type PyqQuestion} from './pyq-catalog';
+import {historicalPyqQuestions,type PyqQuestion} from './pyq-catalog';
+import {getCapfSourceQuestionPath} from './capf-source-catalog';
 import { csePaperName } from './cse-paper';
 import {NDA_COMBINED_SESSION,type PyqExam} from './pyq-exams';
 
@@ -78,12 +79,13 @@ export function getTrendQuestions():TrendQuestion[]{
  for(const question of combinedQuestions){
   if(!questionEligible(question.id) || question.originalPaperOnly)continue;
   const placement=PREPARATION_EXAMS.includes(question.exam as PreparationExam)?placements.get(`${question.exam}:${question.id}`):undefined;
-  const capfPath = question.exam === 'CAPF' ? getQuestionPath(question as PyqQuestion) : undefined;
+  const capfPath = question.exam === 'CAPF' ? getCapfSourceQuestionPath(question as PyqQuestion) : undefined;
   const studyPath = capfPath ? '/exams/CAPF?scope=' + encodeURIComponent(capfPath.topicId) : placement?.studyPath;
-  const row:TrendQuestion={exam:question.exam as PyqExam,paper:question.sourcePaperName||placement?.paper||paperOf(question),branch:placement?.branch||branchOf(question),component:placement?.component||question.subject,subcomponent:placement?.subcomponent||question.taxonomyChapter||question.topic||question.subject,term:termOf(question),year:question.year,
-   subject:placement?.path?.subject||question.subject,topic:placement?.path?.topic||question.taxonomyChapter||question.topic||question.subject,
-   subtopic:placement?.path?.subtopic||question.taxonomySubtopic||question.subtopic||question.topic||question.subject,
-   taxonomyId:placement?.path?.subtopicId||question.taxonomyId,studyPath,count:1};
+  const path = capfPath ?? placement?.path;
+  const row:TrendQuestion={exam:question.exam as PyqExam,paper:question.sourcePaperName||placement?.paper||paperOf(question),branch:placement?.branch||branchOf(question),component:capfPath?.subject||placement?.component||question.subject,subcomponent:capfPath?.topic||placement?.subcomponent||question.taxonomyChapter||question.topic||question.subject,term:termOf(question),year:question.year,
+   subject:path?.subject||question.subject,topic:path?.topic||question.taxonomyChapter||question.topic||question.subject,
+   subtopic:path?.subtopic||question.taxonomySubtopic||question.subtopic||question.topic||question.subject,
+   taxonomyId:path?.subtopicId||question.taxonomyId,studyPath,count:1};
   const key=[row.exam,row.paper,row.branch,row.component,row.subcomponent,row.term,row.year,row.subject,row.topic,row.subtopic].join('\u0000');
   const existing=rows.get(key);if(existing)existing.count++;else rows.set(key,row);
  }

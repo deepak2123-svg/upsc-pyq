@@ -71,10 +71,22 @@ export function buildThematicPlacementRelease({ revision, officialEvidence, offi
   const legacy = loadLayout('Legacy syllabus', legacyEvidence, legacyBaseline, verifierOptions);
   check(isDeepStrictEqual(official.occurrences, legacy.occurrences), 'The two layouts disagree on source slots or dispositions.');
   check(isDeepStrictEqual(official.hashes, legacy.hashes), 'The two layouts disagree on source question IDs or hashes.');
-  for (const id of new Set([...official.placements.keys(), ...legacy.placements.keys()])) {
-    check(official.placements.has(id) && legacy.placements.has(id), `The layouts disagree on syllabus applicability for ${id}.`);
+  if (verifierOptions.preserveTargetApplicability) {
+    check(verifierOptions.correctionScope instanceof Map, 'Layout-specific applicability requires a bounded correction scope.');
+    const targetMembership = rows => new Set([...rows.keys()].map(id => {
+      const [questionId, viewId] = JSON.parse(id);
+      return key(questionId, viewId.split('-', 1)[0]);
+    }));
+    for (const [name, layout] of [['PDF syllabus', official], ['Legacy syllabus', legacy]]) {
+      check(isDeepStrictEqual(targetMembership(layout.previous), targetMembership(layout.placements)),
+        `Corrections change existing exam applicability in the ${name}.`);
+    }
+  } else {
+    for (const id of new Set([...official.placements.keys(), ...legacy.placements.keys()])) {
+      check(official.placements.has(id) && legacy.placements.has(id), `The layouts disagree on syllabus applicability for ${id}.`);
+    }
   }
-  const decisions = new Set([...official.placements.keys(), ...official.previous.keys(), ...legacy.previous.keys()]);
+  const decisions = new Set([...official.placements.keys(), ...legacy.placements.keys(), ...official.previous.keys(), ...legacy.previous.keys()]);
   const placements = [];
   for (const id of [...decisions].sort()) {
     const [questionId, viewId] = JSON.parse(id);
