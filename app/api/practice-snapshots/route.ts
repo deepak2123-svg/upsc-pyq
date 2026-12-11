@@ -13,8 +13,10 @@ import { buildSelectionIndex } from "../../../lib/practice-selection";
 import { PYQ_EXAMS, getExamQuestions, getLegacyQuestionPath, getSubjectPracticeInventory, isPyqExam, pyqQuestions, type PracticeInventoryNode, type PyqExam, type PyqQuestion } from "../../../lib/pyq-catalog";
 import {paperExclusionStatus,isPaperPracticeKey,resolvePaperKeys} from '../../../lib/paper-practice-catalog';
 import { practiceQuestionMedia } from '../../../lib/practice-question-media';
-import { reviewedThematicClassification, thematicClassificationRevision } from '../../../lib/thematic-placement-releases';
+import { reviewedThematicClassification, reviewedThematicLeaves, thematicClassificationRevision } from '../../../lib/thematic-placement-releases';
 import type { CustomPracticeAllocation, CustomPracticeQuota, PracticeFrozenScope, PracticePathSelection, PracticeQuestion, PracticeRecipe, PracticeRecipeV2, PracticeRecipeV5, PracticeRecipeV6, PracticeSnapshot } from "../../../lib/practice-types";
+
+const reviewedNdaGatPaperKey = 'NDA:II:GAT:2015';
 
 function seededShuffle<T>(items: T[], seed: string) {
   let state = [...seed].reduce((value, character) => Math.imul(value ^ character.charCodeAt(0), 2654435761), 2166136261) >>> 0;
@@ -384,13 +386,19 @@ export async function POST(request: Request) {
   const version = 'version' in recipe ? recipe.version : undefined;
   const selectedPreparation = 'version' in recipe && (recipe.version === 6 || recipe.version === 4) ? recipe.preparationExam : undefined;
   const selectedInventory = selectedPreparation ? getPreparationInventory(selectedPreparation) : undefined;
+  const paperKeys = 'version' in recipe && recipe.version === 5 ? recipe.paperKeys : undefined;
+  const ndaGatQuestionIds = paperKeys?.includes(reviewedNdaGatPaperKey)
+    ? new Set(resolvePaperKeys([reviewedNdaGatPaperKey]).map(question => question.id)) : undefined;
+  const ndaGatInventory = ndaGatQuestionIds ? getPreparationInventory('NDA') : undefined;
+  const classificationInventory = selectedInventory ?? (paperKeys?.length === 1 ? ndaGatInventory : undefined);
   const taxonomyVersion = selectedInventory && 'version' in recipe && (recipe.version === 6 || recipe.version === 4)
-    ? recipe.taxonomyVersion : undefined;
-  const classificationRevision = selectedInventory && taxonomyVersion === selectedInventory.taxonomyVersion && !restoredMembership
-    ? thematicClassificationRevision(selectedInventory) : undefined;
+    ? recipe.taxonomyVersion : classificationInventory?.taxonomyVersion;
+  const classificationRevision = classificationInventory && taxonomyVersion === classificationInventory.taxonomyVersion && !restoredMembership
+    ? thematicClassificationRevision(classificationInventory) : undefined;
   const resolvePath = preparationPathResolver(selectedInventory);
   const resolveCsePaperPath = version === 5 && eligible.some(question => question.exam === 'CSE')
     ? preparationPathResolver(getPreparationInventory('CSE')) : undefined;
+  const resolveNdaGatPath = ndaGatInventory && preparationPathResolver(ndaGatInventory);
   const scopeByQuestion = new Map(topicAllocations?.flatMap(allocation => allocation.questionIds.map(questionId => [questionId, allocation.scopeId] as const)));
   const questions: PracticeQuestion[] = eligible.map((question) => {
     const scopeId = scopeByQuestion.get(question.id);
@@ -399,14 +407,20 @@ export async function POST(request: Request) {
       : 'version' in recipe && recipe.version === 4 && !recipe.frozenScopes?.some(scope => scope.id.startsWith('draft:') && scope.questionIdsByExam[question.exam].includes(question.id))
         ? { scopeIds: recipe.paths.filter(item => item.exams.includes(question.exam)).map(item => item.subtopicId) }
         : undefined;
+    const isReviewedNdaGatQuestion = ndaGatQuestionIds?.has(question.id);
+    const ndaGatPrimary = ndaGatInventory && isReviewedNdaGatQuestion
+      ? reviewedThematicLeaves(ndaGatInventory, question.id).filter(row => row.role === 'primary' && row.viewId !== 'nda-maths') : [];
+    // A native GAT badge follows the closest GAT view when the reviewed concept fits two of them.
+    const preferredGatView = question.questionNumber <= 50 ? 'nda-english' : question.questionNumber <= 100 ? 'nda-science' : 'nda-gs';
+    const ndaGatView = ndaGatPrimary.find(row => row.viewId === preferredGatView)?.viewId ?? ndaGatPrimary[0]?.viewId;
     const path = sourceExam === 'CAPF' ? getCapfSourceQuestionPath(question, selection?.scopeIds)
       : question.exam === 'CSE' && resolveCsePaperPath
         ? resolveCsePaperPath(question, isCseCsat(question) ? { viewId: 'cse-csat' } : undefined)
-        : resolvePath(question, selection);
+        : resolveNdaGatPath && ndaGatView ? resolveNdaGatPath(question, { viewId: ndaGatView }) : resolvePath(question, selection);
     const reviewStatus = questionReview(question.id)?.status;
     const answerKeyStatus = paperExclusionStatus(question.id)
       ?? (reviewStatus === 'official-provisional' || reviewStatus === 'reasoned-verified' ? reviewStatus : undefined);
-    const classification = classificationRevision ? reviewedThematicClassification(question) : undefined;
+    const classification = classificationRevision || isReviewedNdaGatQuestion ? reviewedThematicClassification(question) : undefined;
     return {
       id: question.id,
       exam: question.exam,

@@ -176,6 +176,10 @@ test('review ledger checks hashes and separates preserved decisions, fresh passe
   official.push(...JSON.parse(fs.readFileSync('content/nda-2014-ii-official-paper.json')).questions);
   const oldIds=new Set([...bank,...imports].map(q=>q.id));
   const byId=new Map([...bank,...imports,...official.filter(q=>!oldIds.has(q.id))].map(q=>[q.id,q]));
+  const restoredNdaPaper = JSON.parse(fs.readFileSync('content/audits/nda-2015-ii-source-restoration.json'));
+  const restoredRelease = JSON.parse(fs.readFileSync('content/thematic-placement-releases.json')).releases
+    .find(release => release.revision === 'nda-2015-ii-gat-thematic-v1');
+  const restoredIds = new Set(restoredRelease.sourceClassifications.map(row => row.questionId));
   assert.equal(new Set(ledger.records.map(r=>r.questionId)).size,ledger.records.length);
   assert.equal(ledger.pilotSubjects.length,9);
   assert.equal(ledger.records.filter(r=>r.basis==='preserved-physical-v1.2-review').length,341,'Both NDA 2025 papers now have fresh complete-paper reviews');
@@ -187,16 +191,19 @@ test('review ledger checks hashes and separates preserved decisions, fresh passe
   assert.equal(ledger.records.filter(r=>r.status==='out-of-scope').length,1202);
   for(const r of ledger.records) {
     assert.ok(byId.has(r.questionId));
-    assert.equal(crypto.createHash('sha256').update(JSON.stringify(byId.get(r.questionId))).digest('hex'),r.expectedRecordHash,r.questionId);
+    const currentHash = crypto.createHash('sha256').update(JSON.stringify(byId.get(r.questionId))).digest('hex');
+    const historicalHash = restoredIds.has(r.questionId) && !oldIds.has(r.questionId)
+      ? restoredNdaPaper.previousRecordHashes[r.questionId] : currentHash;
+    assert.equal(historicalHash,r.expectedRecordHash,r.questionId);
     if(r.status==='approved')assert.equal(r.secondPass.status,'approved');
   }
 });
 
 test('GS scope exclusion never invalidates a previously saved verified English question',async()=>{
-  const id='cds-2015-2015-2-41';
-  const q=JSON.parse(fs.readFileSync('content/question-bank.json')).questions.find(q=>q.id===id);
-  const policy=JSON.parse(fs.readFileSync('content/question-review-policy.json'));
-  const response=await fetchWorker('/api/practice/grade',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({questionIds:[id],answers:{[id]:q.answer},contentRevisions:{[id]:policy[id]?.contentRevision??0}})});
+  const id='nda-2015-ii-1';
+  const q=JSON.parse(fs.readFileSync('content/nda-2015-ii-official-paper.json')).questions.find(q=>q.id===id);
+  assert.equal(q.preparationScope,'english');
+  const response=await fetchWorker('/api/practice/grade',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({questionIds:[id],answers:{[id]:q.answer},contentRevisions:{[id]:0}})});
   assert.equal(response.status,200);
   const result=await response.json();
   assert.equal(result.scored,1);

@@ -182,10 +182,19 @@ const legacyAdditions: readonly Addition[] = [
     parentId: 'head:history:art-culture',
     label: 'Sports history',
     kind: 'topic',
-    targets: ['CDS'],
+    targets: defence,
   },
   legacyLeaf('history:art-culture:sports-history', 'domestic-cricket-competition-origins', 'Domestic cricket competition origins', ['CDS']),
   legacyLeaf('current-affairs:economy-development:economic-reports-and-indices', 'city-liveability-indices', 'City liveability indices'),
+  legacyLeaf('science:chemistry:matter-and-reactions', 'laws-of-chemical-combination', 'Laws of chemical combination', sharedScience),
+  legacyLeaf('environment:conservation:protected-areas', 'protected-area-types-and-sites', 'Protected area types and sites'),
+  legacyLeaf('science:chemistry:periodic-classification', 'alkali-metals-and-their-uses', 'Alkali metals and their uses', ['NDA']),
+  legacyLeaf('science:chemistry:matter-and-reactions', 'alkali-metals-and-their-uses', 'Alkali metals and their uses', sharedScience),
+  legacyLeaf('science:chemistry:matter-and-reactions', 'element-names-and-symbols', 'Element names and symbols', sharedScience),
+  legacyLeaf('history:modern-india-national-movement:colonial-administration', 'company-residents', 'Company residents'),
+  legacyLeaf('history:modern-india-national-movement:constitutional-developments', 'british-paramountcy-and-princely-states', 'British paramountcy and princely states'),
+  legacyLeaf('history:art-culture:sports-history', 'athletes-and-sporting-disciplines', 'Athletes and sporting disciplines', defence),
+  legacyLeaf('history:modern-india-national-movement:social-and-religious-reform', 'faraizi-movement', 'Faraizi movement'),
 ];
 
 const pdfAdditions: readonly Addition[] = [
@@ -365,7 +374,7 @@ const pdfAdditions: readonly Addition[] = [
     parentId: 'subject:pdf-gs:exam-specific',
     label: 'Sports history',
     kind: 'topic',
-    targets: ['CDS'],
+    targets: defence,
   },
   pdfLeaf('exam-specific/sports-history', 'domestic-cricket-competition-origins', 'Domestic cricket competition origins', ['CDS']),
   {
@@ -375,6 +384,12 @@ const pdfAdditions: readonly Addition[] = [
     kind: 'topic',
   },
   pdfLeaf('current-events/urban-studies-and-rankings', 'city-liveability-indices', 'City liveability indices'),
+  pdfLeaf('science/topics/02', 'laws-of-chemical-combination', 'Laws of chemical combination', sharedScience),
+  pdfLeaf('science/topics/02', 'alkali-metals-and-their-uses', 'Alkali metals and their uses', sharedScience),
+  pdfLeaf('science/topics/02', 'element-names-and-symbols', 'Element names and symbols', sharedScience),
+  pdfLeaf('history/modern-india/09', 'british-paramountcy-and-princely-states', 'British paramountcy and princely states'),
+  pdfLeaf('exam-specific/sports-history', 'athletes-and-sporting-disciplines', 'Athletes and sporting disciplines', defence),
+  pdfLeaf('history/modern-india/04', 'faraizi-movement', 'Faraizi movement'),
 ];
 
 export function thematicSyllabusAdditions(

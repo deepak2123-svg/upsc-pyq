@@ -182,12 +182,14 @@ test('CSE science admits only reviewed cross-source questions and NDA retains it
       .filter(leaf => leaf?.startsWith('subtopic:science:')).map(() => row.questionId));
   assert.deepEqual(crossSourceScience.sort(), ['nda-2018-ii-122', ...reviewed].sort());
   const magnetism = cse.nodes.find(n => n.id === 'subtopic:science:physics:light-and-electricity:magnetism');
-  assert.deepEqual(magnetism.questionIdsByExam.NDA, ['nda-2018-ii-122']);
+  const expectedMagnetism = ['nda-2018-ii-122', 'nda-2015-ii-52', 'nda-2015-ii-100'].sort();
+  assert.deepEqual([...magnetism.questionIdsByExam.NDA].sort(), expectedMagnetism);
   const cseResponse = await fetchApp('/api/practice-snapshots', recipe(cse, [magnetism], 'NDA'));
   assert.equal(cseResponse.status, 201);
   const cseSnapshot = await cseResponse.json();
-  assert.equal(cseSnapshot.matchingCount, 1);
-  assert.deepEqual(cseSnapshot.questions.map(q => [q.id, q.exam, q.subtopic]), [['nda-2018-ii-122', 'NDA', 'Magnetism']]);
+  assert.equal(cseSnapshot.matchingCount, expectedMagnetism.length);
+  assert.deepEqual(cseSnapshot.questions.map(q => [q.id, q.exam, q.subtopic]).sort(),
+    expectedMagnetism.map(id => [id, 'NDA', 'Magnetism']));
   assert.ok(cseSnapshot.questions.every(q => !('answer' in q)));
   const leaves = nda.nodes.filter(n => n.kind === 'subtopic' && n.questionIdsByExam.NDA.includes('nda-2026-i-51'));
   const response = await fetchApp('/api/practice-snapshots', recipe(nda, leaves, 'NDA'));

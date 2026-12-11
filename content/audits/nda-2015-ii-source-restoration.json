@@ -1,0 +1,2110 @@
+{
+  "paperId": "nda-2015-ii-gat",
+  "sourcePdfSha256": "80a9dea947218c693dbb82d7381af4f9f3d971cccf2ca340a5f2b81c89309583",
+  "keyPdfSha256": "f2983a8fe3109d00a8602fa69ade4dc82a6dfccbc5e978328ef53931097761c6",
+  "sourceReview": {
+    "first": "nda2015_library_trace",
+    "second": "root",
+    "method": "Separate visual checks of the Series A source pages and exact restored prompts, alternatives, directions and figures. The archived key was read row first and column first.",
+    "reviewedAt": "2026-12-11"
+  },
+  "pageRanges": [
+    [
+      2,
+      1,
+      12
+    ],
+    [
+      3,
+      13,
+      21
+    ],
+    [
+      4,
+      22,
+      32
+    ],
+    [
+      5,
+      33,
+      50
+    ],
+    [
+      6,
+      51,
+      58
+    ],
+    [
+      8,
+      59,
+      67
+    ],
+    [
+      10,
+      68,
+      76
+    ],
+    [
+      12,
+      77,
+      85
+    ],
+    [
+      14,
+      86,
+      93
+    ],
+    [
+      16,
+      94,
+      101
+    ],
+    [
+      18,
+      102,
+      107
+    ],
+    [
+      20,
+      108,
+      119
+    ],
+    [
+      22,
+      120,
+      129
+    ],
+    [
+      24,
+      130,
+      137
+    ],
+    [
+      26,
+      138,
+      144
+    ],
+    [
+      28,
+      145,
+      150
+    ]
+  ],
+  "contexts": {
+    "nda-2015-ii-gat-directions-1-10": {
+      "label": "Instructions",
+      "promptLines": [
+        "SENTENCE IMPROVEMENT",
+        "Directions: In this section, look at the underlined part of each sentence. Below each sentence are given three possible substitutions for the underlined part. If one of them (a), (b) or (c) is better than the underlined part, indicate your response on the Answer Sheet against the corresponding letter (a), (b) or (c). If none of the substitutions improves the sentence, indicate (d) as your response on the Answer Sheet. Thus, a “No improvement” response will be signified by the letter (d)."
+      ]
+    },
+    "nda-2015-ii-gat-directions-11-16": {
+      "label": "Instructions",
+      "promptLines": [
+        "ORDERING OF WORDS IN A SENTENCE",
+        "Directions: Each of the following items in this section consists of a sentence the parts of which have been jumbled. These parts have been labelled P, Q, R and S. Given below each sentence are four sequences namely (a), (b), (c) and (d). You are required to re-arrange the jumbled parts of the sentence and select the correct sequence."
+      ]
+    },
+    "nda-2015-ii-gat-directions-17-21": {
+      "label": "Instructions",
+      "promptLines": [
+        "SYNONYMS",
+        "Directions: Each item in this section consists of a sentence with an underlined word followed by four words. Select the word that is nearest in meaning to the underlined word and mark your response in your Answer Sheet accordingly."
+      ]
+    },
+    "nda-2015-ii-gat-directions-22-26": {
+      "label": "Instructions",
+      "promptLines": [
+        "ANTONYMS",
+        "Directions: Each item in this section consists of a sentence with an underlined word followed by four words. Select the word that is opposite in meaning to the underlined word and mark your response in your Answer Sheet accordingly."
+      ]
+    },
+    "nda-2015-ii-gat-directions-27-41": {
+      "label": "Instructions",
+      "promptLines": [
+        "SELECTING WORDS",
+        "Directions: Each of the following sentences in this section has a blank space and four words or group of words given after the sentence. Select whichever word or group of words you consider most appropriate for the blank space and indicate your response on the Answer Sheet accordingly."
+      ]
+    },
+    "nda-2015-ii-gat-directions-42-50": {
+      "label": "Instructions",
+      "promptLines": [
+        "SPOTTING ERRORS",
+        "Directions: Each item in this section has a sentence with three underlined parts labelled (a), (b) and (c). Read each sentence to find out whether there is any error in any underlined part and indicate your response in the Answer Sheet against the corresponding letter i.e., (a) or (b) or (c). If you find no error, your response should be indicated as (d)."
+      ]
+    }
+  },
+  "records": [
+    {
+      "number": 1,
+      "questionId": "nda-2015-ii-1",
+      "printedPage": 2,
+      "before": {
+        "sourceTextHash": "25866babbec4a60557315713dba0a15f9f16f0c278c7939735e5cb50e6a79a72",
+        "optionsHash": "a679970feb85d8c2e2169e0e8b4febb42680962541fabaf7cc364ba65f220ec3",
+        "underlineHash": "508b1a553d6cd4be2a0fd2178f6780db34a8af80357ea935a76caeced05d0b77",
+        "contentRevision": 0
+      },
+      "material": false,
+      "classificationFrom": 1,
+      "promptLines": [
+        "Had she been hungry, she would have devoured the whole lot of it."
+      ],
+      "options": {
+        "A": "Unless she had been hungry",
+        "B": "However she had been hungry",
+        "C": "As if she had been hungry",
+        "D": "No improvement"
+      },
+      "underlined": [
+        "Had she been hungry"
+      ],
+      "sharedContextId": "nda-2015-ii-gat-directions-1-10"
+    },
+    {
+      "number": 2,
+      "questionId": "nda-2015-ii-2",
+      "printedPage": 2,
+      "before": {
+        "sourceTextHash": "3a41133d25e742e979ec3eca074dc7c6bbbd32b9af1ce4f1cb38ac2e07382a8f",
+        "optionsHash": "00bb07906b60ecdec42a11d34cb66936980a386da0e012fb5c8b518a5976d296",
+        "underlineHash": "c3947cc14a651ba94001cbf76c75ab0ecd81bed9f4c6bd9b7dc559eba4012a20",
+        "contentRevision": 0
+      },
+      "material": true,
+      "classificationFrom": 2,
+      "promptLines": [
+        "Until you don’t finish the work, you won’t be given leave."
+      ],
+      "options": {
+        "A": "Until you must finish",
+        "B": "Until finishing",
+        "C": "Until you finish",
+        "D": "No improvement"
+      },
+      "underlined": [
+        "Until you don’t finish"
+      ],
+      "sharedContextId": "nda-2015-ii-gat-directions-1-10"
+    },
+    {
+      "number": 3,
+      "questionId": "nda-2015-ii-3",
+      "printedPage": 2,
+      "before": {
+        "sourceTextHash": "132f8027115a758356f486319832dee3c4d39458d7a0c4b874414a81b8e0ba2d",
+        "optionsHash": "daef3c61b01fa25cd117f63c15670614c43d61f5ef30be0d246490cc3d3f8bd9",
+        "underlineHash": "7e9cf4ffb174047e78f14bd6939aa481ea63b85a68d2b7ec3bfdda47518464bb",
+        "contentRevision": 0
+      },
+      "material": false,
+      "classificationFrom": 3,
+      "promptLines": [
+        "The names of the defaulters have been cut off the register."
+      ],
+      "options": {
+        "A": "cut out",
+        "B": "struck out",
+        "C": "struck off",
+        "D": "No improvement"
+      },
+      "underlined": [
+        "cut off"
+      ],
+      "sharedContextId": "nda-2015-ii-gat-directions-1-10"
+    },
+    {
+      "number": 4,
+      "questionId": "nda-2015-ii-4",
+      "printedPage": 2,
+      "before": {
+        "sourceTextHash": "e9e6e056af1f27f1dbbf85ab35e6d1fcfb558a4de2d754a8c072efb6de2bbd51",
+        "optionsHash": "49fede5134f170d7c2ad5ffbc3b522f01b87eafbaf3c45a14ba0054f767e5d8f",
+        "underlineHash": "8123c6755fee9f79b19650f8cb243c9596d2b0e3e2c09f84a1428d73423cefb6",
+        "contentRevision": 0
+      },
+      "material": false,
+      "classificationFrom": 4,
+      "promptLines": [
+        "This is a matter I’d rather not talk about."
+      ],
+      "options": {
+        "A": "of which I’d rather not talk about",
+        "B": "I rather not talk about",
+        "C": "than I’d rather not talk about",
+        "D": "No improvement"
+      },
+      "underlined": [
+        "I’d rather not talk about"
+      ],
+      "sharedContextId": "nda-2015-ii-gat-directions-1-10"
+    },
+    {
+      "number": 5,
+      "questionId": "nda-2015-ii-5",
+      "printedPage": 2,
+      "before": {
+        "sourceTextHash": "ba93b936cb46366c6391129ab864f768f29d7652de0dae1e048512e4ddfe10b0",
+        "optionsHash": "935c1cd8c1187faa4627e24a5041d64315cdd58a274d40b3da37713728134aaa",
+        "underlineHash": "d89b88d14776ea301c1ca32907d3396ec2290c46276f06b1be47d2c4e2147076",
+        "contentRevision": 0
+      },
+      "material": false,
+      "classificationFrom": 5,
+      "promptLines": [
+        "Only when you left I did sleep."
+      ],
+      "options": {
+        "A": "I slept",
+        "B": "did I sleep",
+        "C": "had I slept",
+        "D": "No improvement"
+      },
+      "underlined": [
+        "I did sleep"
+      ],
+      "sharedContextId": "nda-2015-ii-gat-directions-1-10"
+    },
+    {
+      "number": 6,
+      "questionId": "nda-2015-ii-6",
+      "printedPage": 2,
+      "before": {
+        "sourceTextHash": "e22fb0c8619e4180c4c4e9c3a962d7befbee2f1975c4250396cebc7b23fecc32",
+        "optionsHash": "2590bfa551802834a919aeeb40f2944e09397fa9929dc40b7c2bc4b57335516a",
+        "underlineHash": "7597ce1661130df802ae82fd6f99fdfc631e439623a16f62dab5ed684b2fa01e",
+        "contentRevision": 0
+      },
+      "material": false,
+      "classificationFrom": 6,
+      "promptLines": [
+        "I will be happy if you will buy me apples."
+      ],
+      "options": {
+        "A": "buy",
+        "B": "bought",
+        "C": "will be buying",
+        "D": "No improvement"
+      },
+      "underlined": [
+        "will buy"
+      ],
+      "sharedContextId": "nda-2015-ii-gat-directions-1-10"
+    },
+    {
+      "number": 7,
+      "questionId": "nda-2015-ii-7",
+      "printedPage": 2,
+      "before": {
+        "sourceTextHash": "357d640342cd129790e878d612984657290f6a7446f99765db58ecd081019025",
+        "optionsHash": "424c88f5c45b27d3bd81055821255a99ee856f5ef79dffcd46ea580956a5b5c2",
+        "underlineHash": "fb48d392b2f7151c51f6132fe5942b905c847c8f4d9e05b3ae2999495d00fcf0",
+        "contentRevision": 0
+      },
+      "material": false,
+      "classificationFrom": 7,
+      "promptLines": [
+        "After I saved some money, I shall go abroad."
+      ],
+      "options": {
+        "A": "shall save",
+        "B": "should have saved",
+        "C": "have saved",
+        "D": "No improvement"
+      },
+      "underlined": [
+        "saved"
+      ],
+      "sharedContextId": "nda-2015-ii-gat-directions-1-10"
+    },
+    {
+      "number": 8,
+      "questionId": "nda-2015-ii-8",
+      "printedPage": 2,
+      "before": {
+        "sourceTextHash": "8506cd9387da1518cb3f17ee939d435cdf280eef46e88c5789603a60fcd72758",
+        "optionsHash": "0fd6413968531da7059478d69435a2e713c26d1c5a9b5ffe3ed6b337f98d96f8",
+        "underlineHash": "e270db13eddb2a8164986a93b1052a816a4ef79bee00cb5c909245bb43453b1a",
+        "contentRevision": 0
+      },
+      "material": false,
+      "classificationFrom": 8,
+      "promptLines": [
+        "Can you arrange the car to be ready this evening?"
+      ],
+      "options": {
+        "A": "arrange with the car",
+        "B": "arrange for the car",
+        "C": "arrange that the car",
+        "D": "No improvement"
+      },
+      "underlined": [
+        "arrange the car"
+      ],
+      "sharedContextId": "nda-2015-ii-gat-directions-1-10"
+    },
+    {
+      "number": 9,
+      "questionId": "nda-2015-ii-9",
+      "printedPage": 2,
+      "before": {
+        "sourceTextHash": "407bd0183d48759b6d930f015eb94efef6b8b36bd21b86ff2f064ec811023273",
+        "optionsHash": "e6b7146f4a8d9acdbc0d76bbce2b2078f725f881ff57e043f69898a264dd8255",
+        "underlineHash": "75830ea912d6615a9d3211e50cc098329175e8f60ce7ed5b42b7010568ea9575",
+        "contentRevision": 0
+      },
+      "material": false,
+      "classificationFrom": 9,
+      "promptLines": [
+        "Hardly had he reached home when the telephone rang."
+      ],
+      "options": {
+        "A": "he had reached",
+        "B": "did he reach",
+        "C": "he reached",
+        "D": "No improvement"
+      },
+      "underlined": [
+        "had he reached"
+      ],
+      "sharedContextId": "nda-2015-ii-gat-directions-1-10"
+    },
+    {
+      "number": 10,
+      "questionId": "nda-2015-ii-10",
+      "printedPage": 2,
+      "before": {
+        "sourceTextHash": "7e6020525e96106629aa439abd35adf71f6a9cc6b8e64f2923f26b9fdac13191",
+        "optionsHash": "cf960d774557500b16599eda240f9bb4a9e2d435ca23acc98cc1556d0fa1a8fd",
+        "underlineHash": "6a944b9d5e6b504e7e541cd9f82b01ff07bbca7bd4c09df409be93333190c087",
+        "contentRevision": 0
+      },
+      "material": false,
+      "classificationFrom": 10,
+      "promptLines": [
+        "He is likely to win the elections by the sweeping majority."
+      ],
+      "options": {
+        "A": "with the sweeping majority",
+        "B": "in sweeping majority",
+        "C": "by a sweeping majority",
+        "D": "No improvement"
+      },
+      "underlined": [
+        "by the sweeping majority"
+      ],
+      "sharedContextId": "nda-2015-ii-gat-directions-1-10"
+    },
+    {
+      "number": 11,
+      "questionId": "nda-2015-ii-11",
+      "printedPage": 2,
+      "before": {
+        "sourceTextHash": "18583fe014683e116137fb8b0ae2d93455d046ffa851cad4d78e9b34e4da431b",
+        "optionsHash": "bd3d750da472441670951649afc465c3df84dfddf36f33d29fac7e44836a5b41",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": true,
+      "classificationFrom": 36,
+      "promptLines": [
+        "His uncle for success in life, (P) always advised his son, (Q) who was a self-made man (R) to depend on his own efforts (S)\nThe proper sequence should be:"
+      ],
+      "options": {
+        "A": "SQPR",
+        "B": "RQSP",
+        "C": "PRSQ",
+        "D": "QPSR"
+      },
+      "underlined": [
+        "for success in life,",
+        "always advised his son,",
+        "who was a self-made man",
+        "to depend on his own efforts"
+      ],
+      "sharedContextId": "nda-2015-ii-gat-directions-11-16"
+    },
+    {
+      "number": 12,
+      "questionId": "nda-2015-ii-12",
+      "printedPage": 2,
+      "before": {
+        "sourceTextHash": "4f972050cbcbc633734e93bc09b64a7eca718324a30182126434cdf3c3dd4395",
+        "optionsHash": "7f608fa8c518268f2b3b68dc942adaf811ccee8322e564b5e9cb423d07bbfeab",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": true,
+      "classificationFrom": 37,
+      "promptLines": [
+        "The doctor did not like the behavior of the patients (P) who was very competent in his profession (Q) when they talked at length (R) about their problems (S)\nThe proper sequence should be:"
+      ],
+      "options": {
+        "A": "RPSQ",
+        "B": "SRPQ",
+        "C": "QPRS",
+        "D": "PRQS"
+      },
+      "underlined": [
+        "did not like the behavior of the patients",
+        "who was very competent in his profession",
+        "when they talked at length",
+        "about their problems"
+      ],
+      "sharedContextId": "nda-2015-ii-gat-directions-11-16"
+    },
+    {
+      "number": 13,
+      "questionId": "nda-2015-ii-13",
+      "printedPage": 3,
+      "before": {
+        "sourceTextHash": "b7d6eecab0b009837d60d82114747e51794776c27d08c031c71bfbecb436d3d6",
+        "optionsHash": "fea887e9ece0e13d509820cc9c0599d5cb27e88c6db1ff9b43ee317e8e3cfb4a",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": true,
+      "classificationFrom": 38,
+      "promptLines": [
+        "from leadership in culture (P) in military situations and in face-to-face small groups (Q) leadership has wide range of expressions (R) to leadership in politics (S)\nThe proper sequence should be:"
+      ],
+      "options": {
+        "A": "RSQP",
+        "B": "PQRS",
+        "C": "RPSQ",
+        "D": "SQRP"
+      },
+      "underlined": [
+        "from leadership in culture",
+        "in military situations and in face-to-face small groups",
+        "leadership has wide range of expressions",
+        "to leadership in politics"
+      ],
+      "sharedContextId": "nda-2015-ii-gat-directions-11-16"
+    },
+    {
+      "number": 14,
+      "questionId": "nda-2015-ii-14",
+      "printedPage": 3,
+      "before": {
+        "sourceTextHash": "27b3daecb9ea24820c838627d92686e62134654ce371b264e62fe9474ed78f71",
+        "optionsHash": "692aa45484c11a6a6055ba18b083f367ad3371e8b0cdab990b05765862349391",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": true,
+      "classificationFrom": 39,
+      "promptLines": [
+        "He sat glancing occasionally (P) peering through the window (Q) at the figure of the old woman (R) until he was chilled with the cold (S)\nThe proper sequence should be:"
+      ],
+      "options": {
+        "A": "PSRQ",
+        "B": "QRPS",
+        "C": "SPRQ",
+        "D": "PRSQ"
+      },
+      "underlined": [
+        "glancing occasionally",
+        "peering through the window",
+        "at the figure of the old woman",
+        "until he was chilled with the cold"
+      ],
+      "sharedContextId": "nda-2015-ii-gat-directions-11-16"
+    },
+    {
+      "number": 15,
+      "questionId": "nda-2015-ii-15",
+      "printedPage": 3,
+      "before": {
+        "sourceTextHash": "4a9b197c8eb8af154a450cfe05c8dffea4d76402b2170d4c3e8ff8881ded6208",
+        "optionsHash": "b7c9b5513d7b3a479519d4bce53c91900a322cf44dc3404522d481710c56c19b",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": true,
+      "classificationFrom": 40,
+      "promptLines": [
+        "After the earthquake tremors, the TV showed a haggard man shaking his fist at the sky (P) clambering over the ruins (Q) and collapsing with a howl of revolt (R) of his house and factory (S)\nThe proper sequence should be:"
+      ],
+      "options": {
+        "A": "SRQP",
+        "B": "QSPR",
+        "C": "PQRS",
+        "D": "RPSQ"
+      },
+      "underlined": [
+        "shaking his fist at the sky",
+        "clambering over the ruins",
+        "and collapsing with a howl of revolt",
+        "of his house and factory"
+      ],
+      "sharedContextId": "nda-2015-ii-gat-directions-11-16"
+    },
+    {
+      "number": 16,
+      "questionId": "nda-2015-ii-16",
+      "printedPage": 3,
+      "before": {
+        "sourceTextHash": "d8516882daac504d3c6f3756d37ac43a52ffdd521d7b43c34bd6eed7309a80bb",
+        "optionsHash": "47ea21d0051de9854e41d0c62a81080ed922225872cdbeb5bb4e44b6abb4cd39",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": true,
+      "classificationFrom": 41,
+      "promptLines": [
+        "Everyone acknowledges (P) when he considers the case calmly (Q) who knows you (R) that you have been wronged (S)\nThe proper sequence should be:"
+      ],
+      "options": {
+        "A": "RSQP",
+        "B": "RPQS",
+        "C": "PQRS",
+        "D": "QRPS"
+      },
+      "underlined": [
+        "acknowledges",
+        "when he considers the case calmly",
+        "who knows you",
+        "that you have been wronged"
+      ],
+      "sharedContextId": "nda-2015-ii-gat-directions-11-16"
+    },
+    {
+      "number": 17,
+      "questionId": "nda-2015-ii-17",
+      "printedPage": 3,
+      "before": {
+        "sourceTextHash": "87c036a88b5474fbe7c72347632131d8234606f10869408dee7e80b51f1cff87",
+        "optionsHash": "5bd479493c05037c109c330eaad1eabca34ac0f86009a288670b60cc014963ea",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": true,
+      "classificationFrom": 26,
+      "promptLines": [
+        "Many of his acquaintances avoid him because he is so garrulous."
+      ],
+      "options": {
+        "A": "unreasonable",
+        "B": "talkative",
+        "C": "quarrelsome",
+        "D": "proud"
+      },
+      "underlined": [
+        "garrulous"
+      ],
+      "sharedContextId": "nda-2015-ii-gat-directions-17-21"
+    },
+    {
+      "number": 18,
+      "questionId": "nda-2015-ii-18",
+      "printedPage": 3,
+      "before": {
+        "sourceTextHash": "31e0b530cc3d4bbf6eff1a42caf093ea6f6d382404d0fc5546e55b3eb3616a0b",
+        "optionsHash": "ebe221ec8e8f27ab11a92632a7803670cd33106eaf68cc29281d5255c295fa3e",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": true,
+      "classificationFrom": 27,
+      "promptLines": [
+        "He bore the pain with great fortitude."
+      ],
+      "options": {
+        "A": "resignation",
+        "B": "defiance",
+        "C": "indifference",
+        "D": "forbearance"
+      },
+      "underlined": [
+        "fortitude"
+      ],
+      "sharedContextId": "nda-2015-ii-gat-directions-17-21"
+    },
+    {
+      "number": 19,
+      "questionId": "nda-2015-ii-19",
+      "printedPage": 3,
+      "before": {
+        "sourceTextHash": "593be013d8075618c2e71e71aab32f5ea985dd4ab56c78e158981826500b98c9",
+        "optionsHash": "a8a8b80a3e278a9737868c4c7907bb9079ac17a0dbe1e39792e16b7acfaa5259",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": true,
+      "classificationFrom": 28,
+      "promptLines": [
+        "He gave his tacit approval to the proposition."
+      ],
+      "options": {
+        "A": "full",
+        "B": "loud",
+        "C": "clean",
+        "D": "implied"
+      },
+      "underlined": [
+        "tacit"
+      ],
+      "sharedContextId": "nda-2015-ii-gat-directions-17-21"
+    },
+    {
+      "number": 20,
+      "questionId": "nda-2015-ii-20",
+      "printedPage": 3,
+      "before": {
+        "sourceTextHash": "86942c76255c8f4a463179775f70f00c391b4209d2d2bcc48b9c123a276a9407",
+        "optionsHash": "a383b703f85137e5267c6f56a5d76b90828bc3d11f95f592970970de6c267a57",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": true,
+      "classificationFrom": 29,
+      "promptLines": [
+        "In spite of hard work, the farmers could only get a meagre yield."
+      ],
+      "options": {
+        "A": "satisfactory",
+        "B": "scanty",
+        "C": "plenty",
+        "D": "normal"
+      },
+      "underlined": [
+        "meagre"
+      ],
+      "sharedContextId": "nda-2015-ii-gat-directions-17-21"
+    },
+    {
+      "number": 21,
+      "questionId": "nda-2015-ii-21",
+      "printedPage": 3,
+      "before": {
+        "sourceTextHash": "e4410f886f441fc9282d0a8c1bbaaa35f3d65a7f6e03d01ac65e279c6e4c0b45",
+        "optionsHash": "85145f48cab1899b95b87f4811be6aaf4f6705e2db7c5f8ee94e0ce1557d7906",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": true,
+      "classificationFrom": 30,
+      "promptLines": [
+        "He was exhilarated at the outcome of the election results."
+      ],
+      "options": {
+        "A": "satisfied",
+        "B": "surprised",
+        "C": "disappointed",
+        "D": "overjoyed"
+      },
+      "underlined": [
+        "exhilarated"
+      ],
+      "sharedContextId": "nda-2015-ii-gat-directions-17-21"
+    },
+    {
+      "number": 22,
+      "questionId": "nda-2015-ii-22",
+      "printedPage": 4,
+      "before": {
+        "sourceTextHash": "81f375e0d95271785b6b0da0d81ab86cbada11a12872fc0a9708fa5235d26d20",
+        "optionsHash": "f50818c877f1a0ccd93f95dab15240a2f6d8bc553baef7bd81617aba5351bdbb",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": true,
+      "classificationFrom": 31,
+      "promptLines": [
+        "He concealed his thoughts very cleverly."
+      ],
+      "options": {
+        "A": "emphasized",
+        "B": "expressed",
+        "C": "affirmed",
+        "D": "revealed"
+      },
+      "underlined": [
+        "concealed"
+      ],
+      "sharedContextId": "nda-2015-ii-gat-directions-22-26"
+    },
+    {
+      "number": 23,
+      "questionId": "nda-2015-ii-23",
+      "printedPage": 4,
+      "before": {
+        "sourceTextHash": "e9daf233d603c6b512bc4c8ba4476ddf0bc7f968b11642f913c06a669edb91bf",
+        "optionsHash": "90aa4ad9a895a8c6b989c0697083820f078955928365f53796be1f5f6b25f987",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": true,
+      "classificationFrom": 32,
+      "promptLines": [
+        "The proposal was denounced by one and all."
+      ],
+      "options": {
+        "A": "renounced",
+        "B": "recommended",
+        "C": "announced",
+        "D": "commended"
+      },
+      "underlined": [
+        "denounced"
+      ],
+      "sharedContextId": "nda-2015-ii-gat-directions-22-26"
+    },
+    {
+      "number": 24,
+      "questionId": "nda-2015-ii-24",
+      "printedPage": 4,
+      "before": {
+        "sourceTextHash": "2075b97cfb04151580491f1c307d57b6e8d167c8b043d81f265d8952e6556a3e",
+        "optionsHash": "9fb5cf9c6de2a5024e193c6fbc1915bf3e1df151c01dd020ba43c7bdf914a4c4",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": true,
+      "classificationFrom": 33,
+      "promptLines": [
+        "She was skeptical about the safety of the new drug."
+      ],
+      "options": {
+        "A": "doubtful",
+        "B": "certain",
+        "C": "hopeful",
+        "D": "sanguine"
+      },
+      "underlined": [
+        "skeptical"
+      ],
+      "sharedContextId": "nda-2015-ii-gat-directions-22-26"
+    },
+    {
+      "number": 25,
+      "questionId": "nda-2015-ii-25",
+      "printedPage": 4,
+      "before": {
+        "sourceTextHash": "cb9213f1cfcf781d610e98b517213e01f41339efe38cef304af23c38c5ff42bf",
+        "optionsHash": "1af72b7960fb8dbe28276ad10713a59f1507d05496e9f831d0bc5c1237e8ef13",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": true,
+      "classificationFrom": 34,
+      "promptLines": [
+        "The answers to the question were coherent."
+      ],
+      "options": {
+        "A": "relaxed",
+        "B": "loose",
+        "C": "consistent",
+        "D": "disconnected"
+      },
+      "underlined": [
+        "coherent"
+      ],
+      "sharedContextId": "nda-2015-ii-gat-directions-22-26"
+    },
+    {
+      "number": 26,
+      "questionId": "nda-2015-ii-26",
+      "printedPage": 4,
+      "before": {
+        "sourceTextHash": "9c5cf6b7866c4acc3b75aa9382d6347655a0e16e283a8057de2ddb435fbe4993",
+        "optionsHash": "a12f08e2f55f5b0a015e391b50c1422cce7d8b8ac0f6aa2a9b8ea66d438b3749",
+        "underlineHash": "48777d980cef0c49f5470e2aedc7233774bf361b56290473908d9a72e20afa04",
+        "contentRevision": 0
+      },
+      "material": true,
+      "classificationFrom": 35,
+      "promptLines": [
+        "It was no altruistic motive that prompted him to help her."
+      ],
+      "options": {
+        "A": "selfish",
+        "B": "inhuman",
+        "C": "brutal",
+        "D": "wicked"
+      },
+      "underlined": [
+        "altruistic"
+      ],
+      "sharedContextId": "nda-2015-ii-gat-directions-22-26"
+    },
+    {
+      "number": 27,
+      "questionId": "nda-2015-ii-27",
+      "printedPage": 4,
+      "before": {
+        "sourceTextHash": "d1235923a5a9c0c459eb21d4f7ac229aab8c94f11444964938e7ce114073404c",
+        "optionsHash": "2c439257e73d6dd39b7bd9099613d7bd668778ec8cf37db2ebd9ab4ec2d16ca9",
+        "underlineHash": "00c1523e43b5697266b8953350bafb0d6057ff65c5d1068001e14d022599785c",
+        "contentRevision": 0
+      },
+      "material": true,
+      "classificationFrom": 11,
+      "promptLines": [
+        "Man has won his dominant position on this planet by his ______ of technology."
+      ],
+      "options": {
+        "A": "command",
+        "B": "emphasis",
+        "C": "belief",
+        "D": "stress"
+      },
+      "underlined": [],
+      "sharedContextId": "nda-2015-ii-gat-directions-27-41"
+    },
+    {
+      "number": 28,
+      "questionId": "nda-2015-ii-28",
+      "printedPage": 4,
+      "before": {
+        "sourceTextHash": "23b16abab54df0e397a3aa8b609096d08549ff4f72c4aa3d60ffc0d086b8f30f",
+        "optionsHash": "445932d1296e83e229ad88f7ee7b561527797a33b69ca38840977cb7cf78c17a",
+        "underlineHash": "e4853684703bf747a99239b994c56e171766591ae00d23e990758869036de9bf",
+        "contentRevision": 0
+      },
+      "material": true,
+      "classificationFrom": 12,
+      "promptLines": [
+        "The day was extremely hot and, in no time, my back was drenched with ______."
+      ],
+      "options": {
+        "A": "prickly heat",
+        "B": "perspiration",
+        "C": "sores",
+        "D": "fatigue"
+      },
+      "underlined": [],
+      "sharedContextId": "nda-2015-ii-gat-directions-27-41"
+    },
+    {
+      "number": 29,
+      "questionId": "nda-2015-ii-29",
+      "printedPage": 4,
+      "before": {
+        "sourceTextHash": "24d390834c6a25a2faf37c5602ec44a8cbfdd3e3ae4cbea3aeb96d47e4cfa1b1",
+        "optionsHash": "c9acc5bc32114ae9925fe3d6eec8d80c7dd0a0543e4389fbc7eb6cb4b221995c",
+        "underlineHash": "edca06e27499da718e24872629256f93d0b822c7be65c96f6f9a0b61844ebfc1",
+        "contentRevision": 0
+      },
+      "material": true,
+      "classificationFrom": 13,
+      "promptLines": [
+        "The Government is encouraging village upliftment ______ in the country."
+      ],
+      "options": {
+        "A": "programmes",
+        "B": "designs",
+        "C": "talks",
+        "D": "propaganda"
+      },
+      "underlined": [],
+      "sharedContextId": "nda-2015-ii-gat-directions-27-41"
+    },
+    {
+      "number": 30,
+      "questionId": "nda-2015-ii-30",
+      "printedPage": 4,
+      "before": {
+        "sourceTextHash": "a633e65e182a036c0ab7e7fda231a7db4312c3b837823efbcbd2d39a8a01dffe",
+        "optionsHash": "0b1b29fd62622a8e45bd40b6c106461c27d1cc9563eeece6e2678ccae1763113",
+        "underlineHash": "e1682c67884fb80b01a32634403530090edae026a6f48e23659721b870ece86d",
+        "contentRevision": 0
+      },
+      "material": true,
+      "classificationFrom": 14,
+      "promptLines": [
+        "Satish was endowed ______ a natural talent for music."
+      ],
+      "options": {
+        "A": "in",
+        "B": "by",
+        "C": "for",
+        "D": "with"
+      },
+      "underlined": [],
+      "sharedContextId": "nda-2015-ii-gat-directions-27-41"
+    },
+    {
+      "number": 31,
+      "questionId": "nda-2015-ii-31",
+      "printedPage": 4,
+      "before": {
+        "sourceTextHash": "46cac68c77c2977d0fa90f834af66a412d5e5d513990856a16a9422cfa9df84b",
+        "optionsHash": "a277eb3e979e521facf73ce0a83764596170f88ca3dbb0ae116202a652368156",
+        "underlineHash": "96e47ea4e1a44049548dca01e0a5dda98028525ba493fba3c7adfe3d3199f2c4",
+        "contentRevision": 0
+      },
+      "material": true,
+      "classificationFrom": 15,
+      "promptLines": [
+        "Mr. Ghosh is very happy ______ his son's excellent result."
+      ],
+      "options": {
+        "A": "for seeing",
+        "B": "to see",
+        "C": "by seeing",
+        "D": "see"
+      },
+      "underlined": [],
+      "sharedContextId": "nda-2015-ii-gat-directions-27-41"
+    },
+    {
+      "number": 32,
+      "questionId": "nda-2015-ii-32",
+      "printedPage": 4,
+      "before": {
+        "sourceTextHash": "dd7e099b148de4fb2c68465de95cf02b9e3cec01cdaec3cab34514867d2488b5",
+        "optionsHash": "270aa36eedb95705b49078093cce964385b384299c7ed3683306c114b1351869",
+        "underlineHash": "e7ff8120f6a74b9bd8dc5a8179be3cf8df94b21b687c33ee484fd406dcc8d3b3",
+        "contentRevision": 0
+      },
+      "material": true,
+      "classificationFrom": 16,
+      "promptLines": [
+        "Sunlight filtering ______ the stained glass window created a mosaic of colours on the floor."
+      ],
+      "options": {
+        "A": "in",
+        "B": "through",
+        "C": "at",
+        "D": "into"
+      },
+      "underlined": [],
+      "sharedContextId": "nda-2015-ii-gat-directions-27-41"
+    },
+    {
+      "number": 33,
+      "questionId": "nda-2015-ii-33",
+      "printedPage": 5,
+      "before": {
+        "sourceTextHash": "8d7e687a3ab88df10883bada4641fde781d3dadd5b36ec7a5a4c23d66932c30f",
+        "optionsHash": "f8bc5d540a770b8b565c299546597cf74645d3ca96a1a0de73de3bded2a3b6ba",
+        "underlineHash": "041868fe6168bfba3d7f377ac81a278e97cf2b627b5e2625ef42b8ee8cd185ac",
+        "contentRevision": 0
+      },
+      "material": true,
+      "classificationFrom": 17,
+      "promptLines": [
+        "Are you feeling doubtful ______ your decision?"
+      ],
+      "options": {
+        "A": "about",
+        "B": "upon",
+        "C": "at",
+        "D": "for"
+      },
+      "underlined": [],
+      "sharedContextId": "nda-2015-ii-gat-directions-27-41"
+    },
+    {
+      "number": 34,
+      "questionId": "nda-2015-ii-34",
+      "printedPage": 5,
+      "before": {
+        "sourceTextHash": "010a5bd5ee465532f3c940a9fabda5967fb28d4cea45fbb1d0855d55bd4fbb8e",
+        "optionsHash": "85bccb976a8e865cc23e74fd4c89d91ac203d861500ef1ca43ab807fcce75cb7",
+        "underlineHash": "33833a4323878e3c0aefbaac9d29bddbcfed0edffde03e61e12d39e3faaa24be",
+        "contentRevision": 0
+      },
+      "material": true,
+      "classificationFrom": 18,
+      "promptLines": [
+        "I want to study Geology now for I ______ Zoology for the last three years."
+      ],
+      "options": {
+        "A": "am studying",
+        "B": "have been studying",
+        "C": "had studied",
+        "D": "had been studying"
+      },
+      "underlined": [],
+      "sharedContextId": "nda-2015-ii-gat-directions-27-41"
+    },
+    {
+      "number": 35,
+      "questionId": "nda-2015-ii-35",
+      "printedPage": 5,
+      "before": {
+        "sourceTextHash": "c1353d5a6a10e5b40fcf5a8d37451c93e9cf053094ce529883aef9622b7730b9",
+        "optionsHash": "2214e326e5d12d317de2676321e48af8a2ca0990c87e930f545262ffc806305a",
+        "underlineHash": "f9f5cac8dbc91f75ebec1eb1a51a3d31c326ac23b38a67b5b1f96cd62cd5b152",
+        "contentRevision": 0
+      },
+      "material": true,
+      "classificationFrom": 19,
+      "promptLines": [
+        "Increase in storage facilities has made it possible to store goods at places ______ to people all over the country."
+      ],
+      "options": {
+        "A": "safe",
+        "B": "easy",
+        "C": "proper",
+        "D": "convenient"
+      },
+      "underlined": [],
+      "sharedContextId": "nda-2015-ii-gat-directions-27-41"
+    },
+    {
+      "number": 36,
+      "questionId": "nda-2015-ii-36",
+      "printedPage": 5,
+      "before": {
+        "sourceTextHash": "19fef977bec9f90c618c76320cf63fa430acd0c6bcb98526a77925a552cfa573",
+        "optionsHash": "07da1862b93bdfed32d16f0ce1b66667c18bf5e81dd6a66fb69ee99205bcce53",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": true,
+      "classificationFrom": 20,
+      "promptLines": [
+        "To say that we were surprised at the cleverness of the child is an understatement; we were really ______."
+      ],
+      "options": {
+        "A": "annoyed",
+        "B": "astounded",
+        "C": "flattered",
+        "D": "confused"
+      },
+      "underlined": [],
+      "sharedContextId": "nda-2015-ii-gat-directions-27-41"
+    },
+    {
+      "number": 37,
+      "questionId": "nda-2015-ii-37",
+      "printedPage": 5,
+      "before": {
+        "sourceTextHash": "0958c71a75cfa51f329ea6e95b6e678432e4cd66b7c5a7a916af3a80c16134bc",
+        "optionsHash": "c091e208e182699a8ed4b3f27ff7c57eacde649395048db9b8738765b21433b8",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": true,
+      "classificationFrom": 21,
+      "promptLines": [
+        "In spite of the old woman's repeated entreaties, he remained ______."
+      ],
+      "options": {
+        "A": "ashamed",
+        "B": "docile",
+        "C": "indifferent",
+        "D": "lethargic"
+      },
+      "underlined": [],
+      "sharedContextId": "nda-2015-ii-gat-directions-27-41"
+    },
+    {
+      "number": 38,
+      "questionId": "cds-2015-2015-2-38",
+      "printedPage": 5,
+      "before": {
+        "sourceTextHash": "49e879d7dce6c91024519e036386ff5ff27d919453156ed67450f3bf525de8b1",
+        "optionsHash": "772d65f1ab0b8ca06e223d524aba6af99251e2fde1282d0c4a1d044a06325eb6",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 1
+      },
+      "material": true,
+      "classificationFrom": 22,
+      "promptLines": [
+        "There was ______ competition for electoral seats."
+      ],
+      "options": {
+        "A": "diligent",
+        "B": "rapid",
+        "C": "cut-throat",
+        "D": "sparse"
+      },
+      "underlined": [],
+      "sharedContextId": "nda-2015-ii-gat-directions-27-41"
+    },
+    {
+      "number": 39,
+      "questionId": "nda-2015-ii-39",
+      "printedPage": 5,
+      "before": {
+        "sourceTextHash": "8f95bb85460b12593bdc88bf55e6d5c61205a235f3c9bcf983ce69f5eac127a5",
+        "optionsHash": "08863abde0a5ffee1e8f9b2f4e39d053e0692496a471c19c597732f2c3a4312d",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": true,
+      "classificationFrom": 23,
+      "promptLines": [
+        "The cricket team ______ mainly of State players."
+      ],
+      "options": {
+        "A": "composed",
+        "B": "consist",
+        "C": "made with",
+        "D": "comprises"
+      },
+      "underlined": [],
+      "sharedContextId": "nda-2015-ii-gat-directions-27-41"
+    },
+    {
+      "number": 40,
+      "questionId": "nda-2015-ii-40",
+      "printedPage": 5,
+      "before": {
+        "sourceTextHash": "08591303d19374d0e39837a04d043abebdbd3d0483ea88c3d51cc470db148af8",
+        "optionsHash": "8d7c982f05d0ea2a20b1359687f235a8d0e900590bc1bfc3de9a83b33d59340b",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": true,
+      "classificationFrom": 24,
+      "promptLines": [
+        "His love for money is the only ______ that drives him to work so hard."
+      ],
+      "options": {
+        "A": "programme",
+        "B": "plan",
+        "C": "reason",
+        "D": "greed"
+      },
+      "underlined": [],
+      "sharedContextId": "nda-2015-ii-gat-directions-27-41"
+    },
+    {
+      "number": 41,
+      "questionId": "cds-2015-2015-2-41",
+      "printedPage": 5,
+      "before": {
+        "sourceTextHash": "f5809ed5d92084965fcdfbaecc53721d088acec6d40057035db7e09a2cf311ab",
+        "optionsHash": "a728042137af49f6b800a241349cd52cbed8ee9e807bd429251b6aeaad36549c",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 1
+      },
+      "material": true,
+      "classificationFrom": 25,
+      "promptLines": [
+        "According to ______ sources, the Chief Minister did not consult his Cabinet Members on this issue."
+      ],
+      "options": {
+        "A": "intelligent",
+        "B": "simple",
+        "C": "reliable",
+        "D": "fundamental"
+      },
+      "underlined": [],
+      "sharedContextId": "nda-2015-ii-gat-directions-27-41"
+    },
+    {
+      "number": 42,
+      "questionId": "nda-2015-ii-42",
+      "printedPage": 5,
+      "before": {
+        "sourceTextHash": "be8801121daf7b8d14a2a504558ef6596915584086e7c1b3fc241a3099642dae",
+        "optionsHash": "86f4cfcd962cff09cef4d9e03fbc2e10e3fd845200da192c96c0cf3570a6671d",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": false,
+      "classificationFrom": 42,
+      "promptLines": [
+        "I am told (a) John is ill (b) since Monday. (c)"
+      ],
+      "options": {
+        "A": "I am told",
+        "B": "John is ill",
+        "C": "since Monday.",
+        "D": "No error"
+      },
+      "underlined": [],
+      "sharedContextId": "nda-2015-ii-gat-directions-42-50"
+    },
+    {
+      "number": 43,
+      "questionId": "nda-2015-ii-43",
+      "printedPage": 5,
+      "before": {
+        "sourceTextHash": "8f25fe3122ead1754e7e7a9e947e9ec05ecc75be7ff707dba7b9518919a5e965",
+        "optionsHash": "34cc8f7defade09ef1cce373993a57edcfa34e972f0b4743eaceefb181394854",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": false,
+      "classificationFrom": 43,
+      "promptLines": [
+        "I shall leave school (a) as soon as (b) I shall find a job. (c)"
+      ],
+      "options": {
+        "A": "I shall leave school",
+        "B": "as soon as",
+        "C": "I shall find a job.",
+        "D": "No error"
+      },
+      "underlined": [],
+      "sharedContextId": "nda-2015-ii-gat-directions-42-50"
+    },
+    {
+      "number": 44,
+      "questionId": "nda-2015-ii-44",
+      "printedPage": 5,
+      "before": {
+        "sourceTextHash": "dee431cd5404e6ad56b1f84f8055d9228495ba4b382f91447988452d4fd983c5",
+        "optionsHash": "16d312155079e88362bea3861c82d6424dab2fb91b163c061eae4499746ce504",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": false,
+      "classificationFrom": 44,
+      "promptLines": [
+        "He is a rich man: (a) he is owning (b) a number of buildings in Bombay. (c)"
+      ],
+      "options": {
+        "A": "He is a rich man:",
+        "B": "he is owning",
+        "C": "a number of buildings in Bombay.",
+        "D": "No error"
+      },
+      "underlined": [],
+      "sharedContextId": "nda-2015-ii-gat-directions-42-50"
+    },
+    {
+      "number": 45,
+      "questionId": "nda-2015-ii-45",
+      "printedPage": 5,
+      "before": {
+        "sourceTextHash": "b9ed06d52ed4030224c3102483b433488d3141815b5ca4d5047185a0aa24c0bf",
+        "optionsHash": "1b58df86b10470b9b2cb5bad02c80f891119b7c22daeffd1bebf8c6393bb29b9",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": false,
+      "classificationFrom": 45,
+      "promptLines": [
+        "We were able to make it (a) in spite of (b) a bad weather. (c)"
+      ],
+      "options": {
+        "A": "We were able to make it",
+        "B": "in spite of",
+        "C": "a bad weather.",
+        "D": "No error"
+      },
+      "underlined": [],
+      "sharedContextId": "nda-2015-ii-gat-directions-42-50"
+    },
+    {
+      "number": 46,
+      "questionId": "nda-2015-ii-46",
+      "printedPage": 5,
+      "before": {
+        "sourceTextHash": "7e3f054db87427d87bbb4ba026ee01c4115f88928e2eeff4b80e772e2692bb87",
+        "optionsHash": "ed839daba5e87e8689cba44a72369d4cd6747735e2879d7af2d3d1960467ec8e",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": false,
+      "classificationFrom": 46,
+      "promptLines": [
+        "Neither of the two letters of credit (a) were useful (b) when he needed it. (c)"
+      ],
+      "options": {
+        "A": "Neither of the two letters of credit",
+        "B": "were useful",
+        "C": "when he needed it.",
+        "D": "No error"
+      },
+      "underlined": [],
+      "sharedContextId": "nda-2015-ii-gat-directions-42-50"
+    },
+    {
+      "number": 47,
+      "questionId": "nda-2015-ii-47",
+      "printedPage": 5,
+      "before": {
+        "sourceTextHash": "20b2a5374e3097550493ec28070291f7f991c84d5a01c074a2dad25755b1d0db",
+        "optionsHash": "92745dc28793cb5100b8db5925162a1108363065628af220fc6fa3bb3870bb69",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": false,
+      "classificationFrom": 47,
+      "promptLines": [
+        "Little he realized (a) that he wouldn't live (b) to see his grandson married. (c)"
+      ],
+      "options": {
+        "A": "Little he realized",
+        "B": "that he wouldn't live",
+        "C": "to see his grandson married.",
+        "D": "No error"
+      },
+      "underlined": [],
+      "sharedContextId": "nda-2015-ii-gat-directions-42-50"
+    },
+    {
+      "number": 48,
+      "questionId": "nda-2015-ii-48",
+      "printedPage": 5,
+      "before": {
+        "sourceTextHash": "2e4ac1c8e88a4bfe32dea056e7eabc9433b83c835ceb800e2094f7e80d959218",
+        "optionsHash": "dae0118bdd829997b96f175e9e64f39670449ebaf8d0cf5b97e6dc4d1a1e148d",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": false,
+      "classificationFrom": 48,
+      "promptLines": [
+        "A difficult syllabus (a) is supposed to hurt (b) juvenile mind. (c)"
+      ],
+      "options": {
+        "A": "A difficult syllabus",
+        "B": "is supposed to hurt",
+        "C": "juvenile mind.",
+        "D": "No error"
+      },
+      "underlined": [],
+      "sharedContextId": "nda-2015-ii-gat-directions-42-50"
+    },
+    {
+      "number": 49,
+      "questionId": "nda-2015-ii-49",
+      "printedPage": 5,
+      "before": {
+        "sourceTextHash": "57cc142331dcee843d052e414ad958ce75646a695418547f6020313a93615d31",
+        "optionsHash": "cd2555e257223b21568291fdad208cf50ba0fa9f852aace56d087e6e932e3642",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": false,
+      "classificationFrom": 49,
+      "promptLines": [
+        "The voice of sanity and patriotism (a) are important to dispel (b) the prevailing confusion. (c)"
+      ],
+      "options": {
+        "A": "The voice of sanity and patriotism",
+        "B": "are important to dispel",
+        "C": "the prevailing confusion.",
+        "D": "No error"
+      },
+      "underlined": [],
+      "sharedContextId": "nda-2015-ii-gat-directions-42-50"
+    },
+    {
+      "number": 50,
+      "questionId": "nda-2015-ii-50",
+      "printedPage": 5,
+      "before": {
+        "sourceTextHash": "5ea16b2b1fe851103efc21a7a6b3db39a6dad8b03a9a50f8006722410fe2a380",
+        "optionsHash": "b6fa7a28303d771f08ed6f369da76d9310bd497f5f48f4781280da00607de991",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": false,
+      "classificationFrom": 50,
+      "promptLines": [
+        "You were going to explain (a) your late arrival, (b) isn't it? (c)"
+      ],
+      "options": {
+        "A": "You were going to explain",
+        "B": "your late arrival,",
+        "C": "isn't it?",
+        "D": "No error"
+      },
+      "underlined": [],
+      "sharedContextId": "nda-2015-ii-gat-directions-42-50"
+    },
+    {
+      "number": 55,
+      "questionId": "nda-2015-ii-55",
+      "printedPage": 6,
+      "before": {
+        "sourceTextHash": "6b6cc0f1f4c40f5e99a887eaf1c4290c43c0a27f029163dc4e702e8fc6d4e3b4",
+        "optionsHash": "d1da54c8336e8ce66efc929c5e88cfab49bb159527c1c0edfcb24ca7222c68c1",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": false,
+      "boldItalic": [
+        "not"
+      ]
+    },
+    {
+      "number": 57,
+      "questionId": "nda-2015-ii-57",
+      "printedPage": 6,
+      "before": {
+        "sourceTextHash": "7e4a62e0e27e77318ae5d45b48bf27b3c64452d92f034b68aa3924928be360d6",
+        "optionsHash": "4b0d6fb143a5161dd926f3ec5c882ccf9341a7f2776fd7afd3a560629493e928",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": true,
+      "promptLines": [
+        "The absolute zero, i.e., temperature below which is not achievable, is about:"
+      ],
+      "options": {
+        "A": "0 °C",
+        "B": "−273 K",
+        "C": "−273 °C",
+        "D": "−300 °C"
+      },
+      "boldItalic": [
+        "not"
+      ]
+    },
+    {
+      "number": 60,
+      "questionId": "nda-2015-ii-60",
+      "printedPage": 8,
+      "before": {
+        "sourceTextHash": "33e0b446ac166a7846f370c1f674e29d3943f36a3341c2e6df1706f408c54364",
+        "optionsHash": "d1ae80645267a2e6234758dfeb5248d2c7211edb7dcfea9a479d6c04beec8ab7",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": false,
+      "boldItalic": [
+        "not"
+      ]
+    },
+    {
+      "number": 61,
+      "questionId": "nda-2015-ii-61",
+      "printedPage": 8,
+      "before": {
+        "sourceTextHash": "d6989c3fc728a5acaafa290c221f7e15b48ecd2af7e8468a70fc6982e6620e9c",
+        "optionsHash": "97d558cb57033ef564a78e0dca052954fd973e0c4c1ef8396b8cfa4467eb248c",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": true,
+      "promptLines": [
+        "Consider the following reaction:",
+        "$\\mathrm{CH}_4(\\mathrm{g})+\\mathrm{H}_2\\mathrm{O}(\\mathrm{g})\\xrightarrow{1270\\,\\mathrm{K}}\\mathrm{CO}(\\mathrm{g})+3\\mathrm{H}_2(\\mathrm{g})$",
+        "In the reaction given above, the mixture of CO and H₂ is:"
+      ],
+      "options": {
+        "A": "natural gas",
+        "B": "water gas",
+        "C": "producer gas",
+        "D": "industrial gas"
+      }
+    },
+    {
+      "number": 62,
+      "questionId": "nda-2015-ii-62",
+      "printedPage": 8,
+      "before": {
+        "sourceTextHash": "3d1c392240f06e46aa961ca8bfb7c2f9f931388fe82168e51228d7d2b520b496",
+        "optionsHash": "3291f6b4735c47815bd279af6bc9e74e2ec60c0080e986aacc5511dea49266eb",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": false,
+      "boldItalic": [
+        "not"
+      ]
+    },
+    {
+      "number": 67,
+      "questionId": "nda-2015-ii-67",
+      "printedPage": 8,
+      "before": {
+        "sourceTextHash": "35547759692a9ff98ed4b90c7afaa0be6855f1827ad652289c24ccb156de3811",
+        "optionsHash": "f80c794ea7d4796889823478966fa3ecc312cd993f340cc229c8d5bec901c598",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": false,
+      "boldItalic": [
+        "not"
+      ]
+    },
+    {
+      "number": 68,
+      "questionId": "nda-2015-ii-68",
+      "printedPage": 10,
+      "before": {
+        "sourceTextHash": "207fb740674d616a4b2d2b0f5121f01abf4dd74e98975944ccc4f143b942d3f5",
+        "optionsHash": "6850f430516ce34226a1be2c5fffbf8dea5cadfec52968b0e6f445932d03d7f8",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": false,
+      "boldItalic": [
+        "not"
+      ]
+    },
+    {
+      "number": 69,
+      "questionId": "nda-2015-ii-69",
+      "printedPage": 10,
+      "before": {
+        "sourceTextHash": "3645e862638640cc14d1f868627b5bfb9734ade117c39a05bf8ae7a552b4bf87",
+        "optionsHash": "d22c31dbe7bbd0fcee3e4116e955b39377684044af7dca31d6e1ac6a43b1f254",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": false,
+      "promptLines": [
+        "Ammonia (NH₃) obtained from different sources always has same proportion of Nitrogen and Hydrogen. It proves the validity of law of:"
+      ],
+      "options": {
+        "A": "Reciprocal proportion",
+        "B": "Constant proportion",
+        "C": "Multiple proportions",
+        "D": "None of the above"
+      }
+    },
+    {
+      "number": 70,
+      "questionId": "nda-2015-ii-70",
+      "printedPage": 10,
+      "before": {
+        "sourceTextHash": "35547759692a9ff98ed4b90c7afaa0be6855f1827ad652289c24ccb156de3811",
+        "optionsHash": "22e32f15a62e5b1eb8c4d6ddbdd4512657d2db918d5587d56cb9a42b040c3824",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": false,
+      "boldItalic": [
+        "not"
+      ]
+    },
+    {
+      "number": 72,
+      "questionId": "nda-2015-ii-72",
+      "printedPage": 10,
+      "before": {
+        "sourceTextHash": "6cedf0f90b2d4f582469fe72a285c491f0bff557c30aac754ed8be76949c72b5",
+        "optionsHash": "7678d92788b96cc8ef47ed401841cca4779ef5be09723d4d9e48aca0b9f1eaca",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": true,
+      "promptLines": [
+        "Boric acid is an acid because its molecule:"
+      ],
+      "options": {
+        "A": "accepts OH⁻ from water releasing proton",
+        "B": "combines with proton from water molecule",
+        "C": "contains replaceable H⁺ ion",
+        "D": "gives up a proton"
+      }
+    },
+    {
+      "number": 75,
+      "questionId": "nda-2015-ii-75",
+      "printedPage": 10,
+      "before": {
+        "sourceTextHash": "286522e1b3120e48ec7af68a1ba3fd95430c9b3b0b20fe3e08b5118b29e044ee",
+        "optionsHash": "1d38b60e49665bf0751b478f983e9006353047b97b0e8a081872064f3bab92bc",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": true,
+      "promptLines": [
+        "The following figure represents the velocity-time graph of a moving car on a road:",
+        "Which segment of the graph represents the retardation?"
+      ],
+      "options": {
+        "A": "AB",
+        "B": "BC",
+        "C": "CD",
+        "D": "None"
+      },
+      "figure": {
+        "asset": "/question-figures/nda-2015-ii-gat-q75.png",
+        "sha256": "cc7a661ecc6d7040c3bc2c7a11a0e5f4621a2454113eb167197171734416e1db",
+        "alt": "Velocity (m/s) versus Time (s) graph with plotted segments OA, AB, BC and CD.",
+        "after": "The following figure represents the velocity-time graph of a moving car on a road:",
+        "box": [
+          792,
+          851,
+          1140,
+          1131
+        ],
+        "rasterHeight": 1950
+      }
+    },
+    {
+      "number": 76,
+      "questionId": "nda-2015-ii-76",
+      "printedPage": 10,
+      "before": {
+        "sourceTextHash": "a7cab7ba4b99907ea878cc5a36ffe1b3ff2a1ff70ad46625d202e5f8cc4681e3",
+        "optionsHash": "29830b39fcd35456294b4ed7cccdf249c2aeafe46f5d3e90d1db1558903e5da9",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": false,
+      "boldItalic": [
+        "not"
+      ]
+    },
+    {
+      "number": 80,
+      "questionId": "nda-2015-ii-80",
+      "printedPage": 12,
+      "before": {
+        "sourceTextHash": "84cd6d7d8a3d87292768d61adcaf1afcd484f2cd8b5fd610c73e07e958800b2e",
+        "optionsHash": "0cd138274e8cddef05e19fb0b86e0dd51add288699c7101f03e8d33a65174dca",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": false,
+      "boldItalic": [
+        "not"
+      ]
+    },
+    {
+      "number": 81,
+      "questionId": "nda-2015-ii-81",
+      "printedPage": 12,
+      "before": {
+        "sourceTextHash": "35547759692a9ff98ed4b90c7afaa0be6855f1827ad652289c24ccb156de3811",
+        "optionsHash": "270ea1317a09f43e7fcf5a44fe68fbc54f05685946980587c6a39889edca3376",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": false,
+      "boldItalic": [
+        "not"
+      ]
+    },
+    {
+      "number": 85,
+      "questionId": "nda-2015-ii-85",
+      "printedPage": 12,
+      "before": {
+        "sourceTextHash": "7f4b150f437929e0e678b60a47097a52d76ef0f544f3d8126419c93db280531e",
+        "optionsHash": "5f8c6ec5d38771da0869b0a85e2b7cec7642c174f72b1c97aa8d89579000bb7c",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": false,
+      "promptLines": [
+        "Graphite is a much better conductor of heat and electricity than diamond. This is due to the fact that each carbon atom in graphite:"
+      ],
+      "options": {
+        "A": "undergoes sp² hybridization and forms three sigma bonds with three neighbouring carbon atoms",
+        "B": "undergoes sp³ hybridization",
+        "C": "is tetrahedrally bonded",
+        "D": "is free from van der Waals force"
+      }
+    },
+    {
+      "number": 87,
+      "questionId": "nda-2015-ii-87",
+      "printedPage": 14,
+      "before": {
+        "sourceTextHash": "e15a1dcee4e64b594d273bbec0ed5fdefed072685e1249aca3595d70fb203282",
+        "optionsHash": "08fea6319a4db64ab7fd8a02c0d7ac0b2748a328ef5e129c4bec077c67b32b9e",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": true,
+      "promptLines": [
+        "Which one of the following is the SI unit of the thermal conductivity of a material?"
+      ],
+      "options": {
+        "A": "Wm⁻¹K⁻¹",
+        "B": "Wm/K",
+        "C": "Wm⁻¹/K⁻¹",
+        "D": "Js⁻¹m⁻¹K"
+      }
+    },
+    {
+      "number": 88,
+      "questionId": "nda-2015-ii-88",
+      "printedPage": 14,
+      "before": {
+        "sourceTextHash": "35547759692a9ff98ed4b90c7afaa0be6855f1827ad652289c24ccb156de3811",
+        "optionsHash": "360ae8396d15410a3012c5b7eee8a8457612fd95f5897a9512123ca9355fa04b",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": false,
+      "boldItalic": [
+        "not"
+      ]
+    },
+    {
+      "number": 97,
+      "questionId": "nda-2015-ii-97",
+      "printedPage": 16,
+      "before": {
+        "sourceTextHash": "35547759692a9ff98ed4b90c7afaa0be6855f1827ad652289c24ccb156de3811",
+        "optionsHash": "8f19435b014d16b7db99679af84413b490cd413b6464970b7e1b5d285df4049c",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": false,
+      "boldItalic": [
+        "not"
+      ]
+    },
+    {
+      "number": 99,
+      "questionId": "nda-2015-ii-99",
+      "printedPage": 16,
+      "before": {
+        "sourceTextHash": "5a543ea652a639879f87c6bb034c5cfa487bb8bfc697964199047ed5b0862e20",
+        "optionsHash": "d0315a12472fd145b7bc4f2496fd684b2092e949bc66c5ee5b64a69c7a480bf7",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": false,
+      "promptLines": [
+        "Two forces, one of 3 newton and another of 4 newton are applied on a standard 1 kg body, placed on a horizontal and frictionless surface, simultaneously along the x-axis and the y-axis, respectively, as shown below:",
+        "The magnitude of the resultant acceleration is:"
+      ],
+      "options": {
+        "A": "7 m/s²",
+        "B": "1 m/s²",
+        "C": "5 m/s²",
+        "D": "√7 m/s²"
+      },
+      "figure": {
+        "asset": "/question-figures/nda-2015-ii-gat-q99.png",
+        "sha256": "2121c3a8c6bfa376da25bff66c2a925cb28824740d7c467e1d62b1fcf22f6936",
+        "alt": "Two force vectors on perpendicular axes, F₁ = 3 N in the horizontal direction and F₂ = 4 N in the vertical direction.",
+        "after": "Two forces, one of 3 newton and another of 4 newton are applied on a standard 1 kg body, placed on a horizontal and frictionless surface, simultaneously along the x-axis and the y-axis, respectively, as shown below:",
+        "box": [
+          725,
+          701,
+          1244,
+          1008
+        ],
+        "rasterHeight": 1950
+      }
+    },
+    {
+      "number": 104,
+      "questionId": "nda-2015-ii-104",
+      "printedPage": 18,
+      "before": {
+        "sourceTextHash": "b42d03d89f67c77a238355fafd613d62a1b021c3090004a5c088d1efb90075b3",
+        "optionsHash": "0b69d7c088815c0c9fd9fc8796a3939cc1cb206126396f907e8f4504cdc084fb",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": true,
+      "promptLines": [
+        "In SI unit of force ‘Newton’ (N) is given by (where m stands for metre and s stands for second):"
+      ],
+      "options": {
+        "A": "1 N = 1 kg/ms²",
+        "B": "1 N = 1 kgm/s²",
+        "C": "1 N = 1 kg s²/m",
+        "D": "1 N = 1 kg m s²"
+      }
+    },
+    {
+      "number": 105,
+      "questionId": "nda-2015-ii-105",
+      "printedPage": 18,
+      "before": {
+        "sourceTextHash": "dc362f0089b1513bd846f92a45cfdce33323a5befe2d16400dfaccc4ae5e2d8f",
+        "optionsHash": "45f90b413c83e76830e7ac4f86510eb44f08e1bf4634473b1eb017a18cac455a",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": true,
+      "promptLines": [
+        "The acceleration due to gravity ‘g’ for objects on or near the surface of earth is related to the universal gravitational constant ‘G’ as (‘M’ is the mass of the earth and ‘R’ is its radius):"
+      ],
+      "options": {
+        "A": "$G=g\\frac{M}{R^2}$",
+        "B": "$g=G\\frac{M}{R^2}$",
+        "C": "$M=\\frac{gG}{R^2}$",
+        "D": "$R=\\frac{gG}{M^2}$"
+      }
+    },
+    {
+      "number": 108,
+      "questionId": "nda-2015-ii-108",
+      "printedPage": 20,
+      "before": {
+        "sourceTextHash": "5be6314e9389f777129187ff34bcfc18d264c0c604e62a84c3b22777a166933b",
+        "optionsHash": "da1c3468cbfe1e7ed8e50cb47d2bf607e931c5423db45cf329a648a36f0b4c6f",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": false,
+      "boldItalic": [
+        "not"
+      ]
+    },
+    {
+      "number": 110,
+      "questionId": "nda-2015-ii-110",
+      "printedPage": 20,
+      "before": {
+        "sourceTextHash": "4b1f55f59c8d089f5296b9fcfbacc3707bb996d0046792f78db4e50c11976281",
+        "optionsHash": "404fc3b3224f71d116d071ff7733a2e6fc9767bf1f76d4eb13f3c55ba3c74fb1",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": true,
+      "promptLines": [
+        "X-rays are electromagnetic radiation whose wavelengths are of the order of:"
+      ],
+      "options": {
+        "A": "1 metre",
+        "B": "10⁻¹ metre",
+        "C": "10⁻⁵ metre",
+        "D": "10⁻¹⁰ metre"
+      }
+    },
+    {
+      "number": 116,
+      "questionId": "nda-2015-ii-116",
+      "printedPage": 20,
+      "before": {
+        "sourceTextHash": "35547759692a9ff98ed4b90c7afaa0be6855f1827ad652289c24ccb156de3811",
+        "optionsHash": "6a4c8e36b82bb527fa0449a7b0c30f6580b888e4a9b13f49c925455d92e4402e",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": false,
+      "boldItalic": [
+        "not"
+      ]
+    },
+    {
+      "number": 119,
+      "questionId": "nda-2015-ii-119",
+      "printedPage": 20,
+      "before": {
+        "sourceTextHash": "35547759692a9ff98ed4b90c7afaa0be6855f1827ad652289c24ccb156de3811",
+        "optionsHash": "c69fd1999ae7d4a94105390dda01399b3c1b86ed7753dbbc2a961ecd8313ca2a",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": false,
+      "boldItalic": [
+        "not"
+      ]
+    },
+    {
+      "number": 122,
+      "questionId": "nda-2015-ii-122",
+      "printedPage": 22,
+      "before": {
+        "sourceTextHash": "e1fd2e8e910be0d9ca1806c1260b9de3fc0927782f6c610fd55c1de9619e8e7b",
+        "optionsHash": "b722f1f3a188656b59c09e47f420d90374897bc809773632e3a13849e9702631",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": false,
+      "boldItalic": [
+        "not"
+      ]
+    },
+    {
+      "number": 125,
+      "questionId": "nda-2015-ii-125",
+      "printedPage": 22,
+      "before": {
+        "sourceTextHash": "b05e25a7c4a332af1020457a2be8f32c5b7cb13397208c089517d3c2fcc5ffd7",
+        "optionsHash": "21726a840766c19feacaa0ded9befbe5c7dcfa11efae5949c4eadd0688dd4ca5",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": false,
+      "boldItalic": [
+        "not"
+      ]
+    },
+    {
+      "number": 130,
+      "questionId": "nda-2015-ii-130",
+      "printedPage": 24,
+      "before": {
+        "sourceTextHash": "b16d916dbedf83610c79ad77897ae78c0984aeff0096adff0b3946716745c4db",
+        "optionsHash": "ddd39de8a55e021ea5b8fc7f1c7ea22f526e75e123867b3e5fdcb138b8e6cbe9",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": false,
+      "boldItalic": [
+        "not"
+      ]
+    },
+    {
+      "number": 131,
+      "questionId": "nda-2015-ii-131",
+      "printedPage": 24,
+      "before": {
+        "sourceTextHash": "81ac1c3ed782fde5595ac0fb16463dbc061c38e973e83e9e8d0720b48452f757",
+        "optionsHash": "16d0cae6548fe35fdc66dfc86ac7230146c3fe712f3773faf6dc786f2b666b48",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": false,
+      "boldItalic": [
+        "not"
+      ]
+    },
+    {
+      "number": 145,
+      "questionId": "nda-2015-ii-145",
+      "printedPage": 28,
+      "before": {
+        "sourceTextHash": "3b054efc26756e0d3092704c4259d9268658476b0fee3fe39fc5c500899c4792",
+        "optionsHash": "cd555297df03539f90809597929089d8afdb16fde3b3a5d06741d50dcb8e6156",
+        "underlineHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentRevision": 0
+      },
+      "material": false,
+      "boldItalic": [
+        "not"
+      ]
+    }
+  ],
+  "previousRecordHashes": {
+    "nda-2015-ii-1": "b100dff2d4b4fdaccb7d4d569c4023624ea14181aea9e0880baf7f4f5e05e9cb",
+    "nda-2015-ii-2": "6f9c0d6404793a0fa70667b2ad447b138be7a6f1b4677051444d6e4aefcf8289",
+    "nda-2015-ii-3": "108e01ef0876a18170e2b83ac621171753fe0b6b31f9b44013caec571c0102aa",
+    "nda-2015-ii-4": "1d5f8e3dff8fbfb42d9f3ff44a21fd826c0dabd4d2a7b8371e090ab841c6a92e",
+    "nda-2015-ii-5": "c3a1a3548da7c7a6a4cf6d5f36d7c2bf66a2ef0ffdcf47402466cdfe693eb3b8",
+    "nda-2015-ii-6": "ea1db737cb4d1246783223cb1a2d02035d51265d10c56c87aa2b6881b1aa862f",
+    "nda-2015-ii-7": "b57bc6efd649c5e5d62079149b29a1a7715c9b285d568515f733eb36acc8384e",
+    "nda-2015-ii-8": "64d5c21e4718fe8bc77ba0af34e2b67acffc87c3d89f916d7abf52b8f82fe852",
+    "nda-2015-ii-9": "044ce96d701d4c095dc881904ddd509f9c034c990ea7224e9cfe736e6d203680",
+    "nda-2015-ii-10": "a625159503b24125b8192ce244737c135f9f3d79726b10eb3d2fdfad6f668432",
+    "nda-2015-ii-11": "ede58a2328827a57a9ce52824e225d127b6d8abe0708daa3073f110a0e06d43b",
+    "nda-2015-ii-12": "248a48de9084883f5c4da3ea30265291b8e4f18c4fe363ebed804306390b06a1",
+    "nda-2015-ii-13": "3fd76d65dd017f2e55fc175aea9fec1a2c678dc5501d8ed642a9ac0ebf37a873",
+    "nda-2015-ii-14": "85ebaf3b79ee273b4e1ea96fb55a183cd9e6b0a73b8a431b41fa5419c8129e1c",
+    "nda-2015-ii-15": "a8d6165c540b5d5ee227c59ea60fe27e195d946ea050078d44018565c29af844",
+    "nda-2015-ii-16": "edfee990e5a3df3b587af3d86db4dfe4073c2d10613bc2011bd8c163f21501b8",
+    "nda-2015-ii-17": "b3878ba52173a11484450fcad4d4abf56740080af70556870f3b3a30005aceca",
+    "nda-2015-ii-18": "7ebd4e6fe1b2644b86a30a4e875e08e7486576c0d97c6330af66c70b65447892",
+    "nda-2015-ii-19": "59bec521e7aa9ab00d2baf81d3ec572f6fcf0cd43b9b4231ae3c49e0646cb068",
+    "nda-2015-ii-20": "4a36d87018ed5cddd2ca7343751a5134bc3df7f1de48655adf86ba66ea041c80",
+    "nda-2015-ii-21": "a107c1b5f154f1a9e4de832fd6f662523c10eb50658fd4eb69563d0fc7d49ac6",
+    "nda-2015-ii-22": "0e6e6a6cd9b0c887ee11671fb127e5550cd5713edcc6932bccebeec1604afc6d",
+    "nda-2015-ii-23": "86bad64a9540fdb9f0e858544e02533a5420bdc5b64d3e50ec1ece5f0851268a",
+    "nda-2015-ii-24": "7c9bd4ac081c266d57f16f52bd98dcdf2737d3047a63034541151ccd8cd42255",
+    "nda-2015-ii-25": "747836418fe68a6e9c6692545568d7941ee19757213cd23cafabefeb8076373d",
+    "nda-2015-ii-26": "c6326acf503a3f58280db050543fc00169f10b410c85efabe1de554f86598954",
+    "nda-2015-ii-27": "35c8bd5489d31f003c76ca5f9a1164e8d046b3c93b1dc46242d7a8135d8a1761",
+    "nda-2015-ii-28": "240b9e706f0fa8820308e640c7a0de2429a6569cae6c1c3136e87ec4bbcb7b62",
+    "nda-2015-ii-29": "d84b300c1389a47bb4ad4702fd2cd026020f3a52adc044d7816633a3c2d8b2fb",
+    "nda-2015-ii-30": "4955d6984f949711dbc75b5eeaf080ad1803aa75fe6c6e9dc97b7928829f1c5a",
+    "nda-2015-ii-31": "af264c777f0570fe5ffb0532a4420f16997c4ddce465f40067d699ef3ac961fe",
+    "nda-2015-ii-32": "07b1cc053a88ee8c474c96b99f74555d240b07bbc59ab48724f28307c1347806",
+    "nda-2015-ii-33": "67a102e73a3fa97597732e84a6f7724a22e59be3108fa44089dd44fd2569241a",
+    "nda-2015-ii-34": "41479d367e9c49d30bf819a29aa3150b7be129d54095747c6d92d8950573a44a",
+    "nda-2015-ii-35": "328fe23332ae680dd1308e912a86d2e024e9a581fd2d71751196ccd1b9c6363b",
+    "nda-2015-ii-36": "f869e46a26f3b37984ce72e2ebecd52d0fc1b7f9daf57fb8d604c3a518adba99",
+    "nda-2015-ii-37": "0737c98bb119de5ab7b22cbbe6c2ee2568673410cf1132a7e713414c734e4919",
+    "cds-2015-2015-2-38": "011bdfee62c49df56287b2dfb752a575eb68aa8d2de5729ba38e63da03a25c17",
+    "nda-2015-ii-39": "f140dd9c8351c6ef651aae32cfa6cbf4ff0ba9ece95f1f9d6f4f83b11eb081b7",
+    "nda-2015-ii-40": "d238b84b56aa3fca1a67441f26cda274090a82af488239507e0fe8ab7dd1a2c3",
+    "cds-2015-2015-2-41": "96271231fdf620dae58c6c506bc5ee210e233dd0082fb1e6163b1c1d65202a7e",
+    "nda-2015-ii-42": "6f8c41c5ddb5ef2466f95dfcda2d234b3de51e4d0ca203719c3d9f94f2ed2b51",
+    "nda-2015-ii-43": "dffd594d2d10a19a7dda06d724db6af4f090f29ee780c469b8729f87778768be",
+    "nda-2015-ii-44": "d2a5719fe9904399dabdf00a1d1a2bb806afd19e22e2ae3e336a388901f46662",
+    "nda-2015-ii-45": "9c7c65f5eaef4436071b4a35670971e811009e8dda9a560d3b61a702105e7240",
+    "nda-2015-ii-46": "8137c5a1b28ab006882fa7c2eb6db7aba296e1a18b0181a7bc26116adaf2f047",
+    "nda-2015-ii-47": "d8dd9d68bdced945988670b8a82e09626cab43032e4be95a648f96501f058a72",
+    "nda-2015-ii-48": "ef1ca0eb5d0d0d320a3938906959913e1db8d3befe40308f2de825f45af2fff6",
+    "nda-2015-ii-49": "849f97f0253452fc6f66822a81e0caaf7080224c44eb69c2a51cc6ba32a8d1e4",
+    "nda-2015-ii-50": "6e859a6386158814e29bbcf51e98aa69b06b10898507345ab35576bcefe19c95",
+    "nda-2015-ii-51": "f84ce204594c7889dc4f1b51823baa52ccd5d2895baa900cbdca6169f75e93d1",
+    "nda-2015-ii-52": "01271ce2dc76473c835458a94c701bc1de9d905ed429f0ad133c949d55cc905c",
+    "nda-2015-ii-53": "6580faa5f52cbddd9959435ca55b7f6efe95c6fc8c613058b8e3e091b19f1d19",
+    "nda-2015-ii-54": "080ea7a5298648775d7bc25cd21b8a54271f474248ff2508a116dd9f72828094",
+    "nda-2015-ii-55": "3ef965d147717c1efe4ca485dace7f97f83dd6cf3b04c158b8b59108de35ac4d",
+    "nda-2015-ii-56": "2fffbf4eeb0428934040e9f12614b9a31ea4f5b6f772ae1073b6ab800336b629",
+    "nda-2015-ii-57": "bc8d89be99d4bc8170141f20e8c4d4efed1a8200fcb01d75e636e121c433b1dd",
+    "nda-2015-ii-58": "1012761b5222be2c5bda50d39277c41e38117848ca5298686c72ec9d408e88b7",
+    "nda-2015-ii-59": "27d69769cea292746154bc07f446a407bf52430780a506640e78162f70516aaa",
+    "nda-2015-ii-60": "4b615ba9c09c43f2d8955bd752246844013b54dea58d320d3427078233cb9b86",
+    "nda-2015-ii-61": "58bc922a2324ce4fca3958f380c48c73785a5add7f26287674c827eb71d1a5f0",
+    "nda-2015-ii-62": "d4bab45683248238bf3ee9597cb9ede62598237d20c04add6ea2b397a3868941",
+    "nda-2015-ii-63": "f7d808bb8b6f9ecda155b631fe044fd9391c15d94e49ea0b5847f01364a6e435",
+    "nda-2015-ii-64": "2e2d62ddeaf205ae3432677a3650a1f97b2ef65864e2e74a50db1cddfd4b27a7",
+    "nda-2015-ii-65": "a484e430deeeb3b3326a065fac56f72fdd12b85c3b0f9055b57fb55ca3a0f52a",
+    "nda-2015-ii-66": "2c568a5154629a8d73362d01ee0639cc9b967bd5efb43077075af7258ff7903b",
+    "nda-2015-ii-67": "16ed4a12859d87dfd23ecce0cb0a11d1fbce1a67e6d22822722420bf7ff29cf0",
+    "nda-2015-ii-68": "77221635d981b190b6ac75fd62d193bac9d36415a497fc10834692835e998bdb",
+    "nda-2015-ii-69": "d65f69927267f68dff499f900083c96d095e65f10ecbda2d807704d2631d1728",
+    "nda-2015-ii-70": "69a9cb1d1a822c670a96d81d391aec0bf9862e38c4641a2a2760c4298fb7c705",
+    "nda-2015-ii-71": "eaca1e0997d610499f13ede9e94a9b602b2118ea17edbca4fd29b14afde53a59",
+    "nda-2015-ii-72": "353e947653905751ef2b8243d45db9363e67196b10ee26cda1d97a0e810c9b68",
+    "nda-2015-ii-73": "f32774df92808c8755e82173a27bffb084d8658333650f55abe43ec3773e8138",
+    "nda-2015-ii-74": "315ad316f694efda90f7355e5ae6c79cd9c2817bee4a6df270913b12ad660251",
+    "nda-2015-ii-75": "f5afd8c5a8b2e8e9adb44eb6b430b3013d77997556672896b94feca3e4472e6f",
+    "nda-2015-ii-76": "4baa810d44db2f93b1dbdd6de772d0f3c7650df3a5443c0be72434ea1f5a9ae7",
+    "nda-2015-ii-77": "8b27f79a788fed3a1045efd255ed4e468508409ec62989906126ded371dd6e38",
+    "nda-2015-ii-78": "c3b1e3a6262edd99bf64359669a6171f5f2e8636431e7b39f81627f802feed95",
+    "nda-2015-ii-79": "7c0974656b0fa9e096b8e8a2b66494652ae31e43a67f46eec6be6990c681aae0",
+    "nda-2015-ii-80": "327aa21821530607d822fcb91ba4d5077e7eaf1465b9e1d59bb3a3fdc71eddc7",
+    "nda-2015-ii-81": "d00de1526f60a7f8ea7292cab5afed7fbd3b96269d84e03eaef346f8e7e9218c",
+    "nda-2015-ii-82": "b83f739c13167c3b821db378e242dcd6662950d0ff23c4d84ab53e8b1d6fcb29",
+    "nda-2015-ii-83": "c4ebcf4940e638dca4cfb8ba4b3809d584f47861d25822f1bd848f5b2404f219",
+    "nda-2015-ii-84": "33d1e14b72074b12984418f1533e8df7760d3ec7d7c007811f266a42273a342e",
+    "nda-2015-ii-85": "14ba9cb42aee756ae80d7f078e6cbd054201fcc71a710456cd5b4db074589d0c",
+    "nda-2015-ii-86": "478b49efa0ce7824c000bfc731097d57447a4847f78e8c89c1b6ee246eac67b1",
+    "nda-2015-ii-87": "d76423e32d94125fe52077cf72d7fbada6d2e7f32e842e583dca2b44f7165a32",
+    "nda-2015-ii-88": "46d7fbe625f9f9beb58d75d021dd11409d251dce3b0c42742ff9aadada0d68c6",
+    "nda-2015-ii-89": "808a8806ae6f04302e247dcdfa852357a7a5b3ae3957bfb0fe02d1e71273707b",
+    "nda-2015-ii-90": "60ae877e8b80068d6c009aa4731b03e971d275adfeb5c340b592325f97e7d603",
+    "nda-2015-ii-91": "16610f45596a20e028e492e52f43fbbe6e0e66fa49192876ac8851224d013f3b",
+    "nda-2015-ii-92": "fa32a7c65aaab798551c7ae639a15ca4df48cb185df7b8cc9bda708f03e9de32",
+    "nda-2015-ii-93": "f026adc0185eaf70825316635b387a8fd1d636e4706ca846c75731efbfcadb3b",
+    "nda-2015-ii-94": "d7200b1d1f22f2755c8ea72be45e10fd3c99b15ec2de25f3632f8e7bcbbe4be1",
+    "nda-2015-ii-95": "1a09433cab7f3ba937c1fb141fd3115fb89de1416590a5e954f041749c5ea65d",
+    "nda-2015-ii-96": "057dfdb130ec89fd4ab1094402c19e2f468158b0d35bba6f642344a6debc7c59",
+    "nda-2015-ii-97": "4c945f58608bd483a17bc4c2b908c170d727dd1c19783d07afa8439f7e4c7d94",
+    "nda-2015-ii-98": "4c240b24860ea130342b2a6fe8329a711e1d26430b54f3563ea8185f54836008",
+    "nda-2015-ii-99": "4fa5d652ed23217c07ae6913e6462bb60ff13e2755de9f4634a38434e30221b1",
+    "nda-2015-ii-100": "83908a21f88a0d3d9dc5c358a317565328307d7f27e54a90723dd24aa25b0265",
+    "nda-2015-ii-101": "2bf2744d17976d9a4d8a0a256a447299620e2e0103e49917197784ce7a53193f",
+    "nda-2015-ii-102": "9b8c2cb4af223a3eee811d91db33404edfa017a3a860e454267a5567e89d927d",
+    "nda-2015-ii-103": "20039294a3ad5dbcd599fc7fade829e3b6fa477c9e764ccabe3262f02a396f97",
+    "nda-2015-ii-104": "c64d407a5a267902f265a9cce363b3f31048fce3e8df5d420b3f2d35e3930f3d",
+    "nda-2015-ii-105": "4c862736bc1fa9e7a0b27d6e69d0d068658731fe01e25a851f567d7a0ef163e5",
+    "nda-2015-ii-106": "e72c7a8feef90e796e16629d501d4a5e74c15124afd2fb2d95c7ee425bb6a1a9",
+    "nda-2015-ii-107": "f3ecf15f2c724b3f86437ce4040e9bb1b8926cc98f665fef3433069299ce6090",
+    "nda-2015-ii-108": "34667cf9f8e8e1fbbc6cf1a05d21d601a9e7db0d82e9b882c1cce2514f850187",
+    "nda-2015-ii-109": "dfc9294d3185033964862be75ada530ad5b3a5d5d89102a49114e34744c35d05",
+    "nda-2015-ii-110": "03e8aefbc6a730e40f1631b12f5c1def43b644e2f92ef88737cbe270f24c9d36",
+    "nda-2015-ii-111": "21c76b3890454c6c00bd81c3de9de9b1b796dc5784e1c6be0443015776469c72",
+    "nda-2015-ii-112": "2f944ced00ce41ee7690bd3ba921110fec6259dbac0594c07579d2bc014aba40",
+    "nda-2015-ii-113": "8c74975398be79a8c9454b6526d59daacf7e2bb7273e250a50afa2a13788a487",
+    "nda-2015-ii-114": "5fafc64fbc7c2b5dc88b685d9d4dcc3cbbb073923139924a038c429db1938fca",
+    "nda-2015-ii-115": "b7229b8232ca65045b945aa769be25e8ee10eb37b0318e3a37a9324cfbe92746",
+    "nda-2015-ii-116": "8bba9c65d3d7aa42861e2ab93a499231a0285952bcdf372dafbaccd05f00db00",
+    "nda-2015-ii-117": "4e97a1db98d5ec21d06c7c44d70431943f1df47581a7a5c08d7dd7726fcf46fb",
+    "nda-2015-ii-118": "8b0f851c21fac33b235d8925ddbc8f0210d4cf0935174cc9891f71290d4b3887",
+    "nda-2015-ii-119": "0400d7d730a1163d3869d206e5f1ebb948eed996ac143e507a2e041390b1c729",
+    "nda-2015-ii-120": "da4901ff7efd07cfa640f7463234f05a6a48d2a31dc0fd646237de19f256cd66",
+    "nda-2015-ii-121": "a5317b20d0636e4842bb3338945e2ad2454b8ac8a22f9f3794ae40f222f2baac",
+    "nda-2015-ii-122": "2eb0a30d0bb864065108badc9bdb55a9302ceadf1ebe601bf4a5c1ec7bf0bbea",
+    "nda-2015-ii-123": "db9455099f1293d47b55ce549a648e195269a5ec681ac358f28156bb31891d93",
+    "nda-2015-ii-124": "1513cc2ea5188270913893de81f0bd1e99d36f41b1caffcc2d8e9e664b5bc2cd",
+    "nda-2015-ii-125": "3c1261cbf72e9a6b07f00c168bd329bcbf2d8ce121c6b211138d6da8fb546134",
+    "nda-2015-ii-126": "2db342406fc5b25a859161db117d43ef7844fd5ccdeb56312aab9a3eb8002f50",
+    "nda-2015-ii-127": "63303b61eea1881df46d01e61cd933c2343db049141187b377c79181259bc3e8",
+    "cds-2015-2015-2-128": "3aa20d9e657375019ef883342518f5b11c9ccf707ce18bed3160cf754b67ceb7",
+    "nda-2015-ii-129": "2f55131266dee288c93887d55369eb4cd7aea6f25477bdd4af14ce48bddbc615",
+    "nda-2015-ii-130": "3dadb6fd07ea4777085a7b8d23d74fb80a0926f23b8aab6032a1ba27ca7e95df",
+    "nda-2015-ii-131": "f9a3f2cd5542041c5e078640df37628a739bbcc863211374596dbff95b291c70",
+    "nda-2015-ii-132": "363c9d90d5b33388d05212b5bb193efbf2928004c8b976c8aec15f421b3ef45f",
+    "nda-2015-ii-133": "dd301ef09509eb71c939d281c7398fb613fe36b2eb5fadab5e3e5071ac75b862",
+    "nda-2015-ii-134": "8d08ed60b725288f7bda426398d616da5489bed868ae2f996d2f5d23269eb5b1",
+    "nda-2015-ii-135": "28bf807020fbd467019f34a644a8e87b34643bd612356e49737064c62300f66b",
+    "cds-2015-2015-2-136": "cb6d0cbeb3f075bda59f2ef158b1a32ae7dfae8e93f3ccd6f4ec8c7fd9b6de63",
+    "nda-2015-ii-137": "97916e94ee7b76e7fe16c6f59cbf277b42d9f177473aa2195b5c3a6fba0d48bb",
+    "nda-2015-ii-138": "70550a7ecf26d0e9ed0516f706bde7ed461fdb8fbcda66b3ba8a805ce88d1923",
+    "nda-2015-ii-139": "fca405a8c03c53b92f89143b5a3409d2beb9f7efce8e43c4ce63a7e3f57373ca",
+    "nda-2015-ii-140": "7638152927169f0ab3754cebd9703ec2ab0d918138baff2467a03af9d28ce6dc",
+    "nda-2015-ii-141": "b4b739f1c6349bebe60b13c4ae1fdecc5df2582d79e73e5e9641c3c6fb7e5b0c",
+    "nda-2015-ii-142": "c5f7c3dab8098d5c11548b4912ebcc6037836c8fcfa1abfeee869d31761ba0f3",
+    "nda-2015-ii-143": "714778af674b98ed84e10210e7092d94ebbd321b37374bc4024c573728a9648c",
+    "nda-2015-ii-144": "9e419c634b9b664a8ac24bdf18736b70f782e957ad7fc000b00ec883d85c37d4",
+    "nda-2015-ii-145": "ac1906525af7ec0d7a46b9fbc2e8fd73b8a718d743c4bbdea66ce2c9548fc3c8",
+    "nda-2015-ii-146": "738e6f690893e83d8020bba0b766eba91caf2b3d336e8db2c64eabe087f19f08",
+    "nda-2015-ii-147": "9d75257a3dc0633db993b65173550db764aa8549ccb0133ebfb8734a18fd1d3d",
+    "nda-2015-ii-148": "c9136843aefb574874e228719adddf0e72b2780f4b8c20bc2ba04b4003452fcc",
+    "nda-2015-ii-149": "119d26902e60f94e21f9407732d2a4f6c8240ac6d0a4c1fc69619f7e8388a4a8",
+    "nda-2015-ii-150": "43dbc9d4a6aa302876e0bfbb59e2955b8cd608c0edce06576ab7ff0678eb5944"
+  }
+}

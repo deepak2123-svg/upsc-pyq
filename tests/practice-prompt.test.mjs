@@ -217,9 +217,11 @@ test('NDA II 2015 Q42-Q50 retain the exact printed error fragments',()=>{
     const question=paper.questions.find(question=>question.questionNumber===Number(number));
     assert.ok(question,`Q${number}`);
     assert.deepEqual(['A','B','C'].map(key=>question.options[key]),fragments,question.id);
-    const blocks=formatPracticePrompt(question.promptLines,{options:question.options});
-    assert.equal(blocks[0].kind,'error-line',question.id);
-    assert.deepEqual(blocks[0].segments.map(segment=>segment.text),fragments,question.id);
+    const blocks=formatPracticePrompt(question.promptLines,{options:question.options,sharedContext:question.sharedContext});
+    assert.equal(blocks[0].text,'SPOTTING ERRORS',question.id);
+    const errorLine=blocks.at(-1);
+    assert.equal(errorLine.kind,'error-line',question.id);
+    assert.deepEqual(errorLine.segments.map(segment=>segment.text),fragments,question.id);
   }
 });
 

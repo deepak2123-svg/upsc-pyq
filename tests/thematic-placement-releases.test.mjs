@@ -348,10 +348,10 @@ test('cross-exam topic corrections preserve each layout’s eligible memberships
       for (const target of ['CSE', 'CDS', 'NDA']) {
         const live = getPreparationInventory(target);
         const initial = beforeThematicPlacementReleases(live);
-        const resolve = preparationPathResolver(live);
         for (const { release, index } of corrections) {
           const before = applyThematicPlacementReleases(initial, canonical, pdf, released.releases.slice(0, index));
           const after = applyThematicPlacementReleases(initial, canonical, pdf, released.releases.slice(0, index + 1));
+          const resolve = preparationPathResolver(after);
           assert.deepEqual(ids(after), ids(before), target);
           const nodes = new Map(after.nodes.map(node => [node.id, node]));
           for (const row of release.placements.filter(row => row.target === target)) {
@@ -362,8 +362,7 @@ test('cross-exam topic corrections preserve each layout’s eligible memberships
             }
             if (place.primaryLeafId) {
               assert.ok(nodes.get(place.primaryLeafId).questionIdsByExam[question.exam].includes(question.id), question.id);
-              assert.equal(resolve(question, { viewId: row.viewId }).subtopicId,
-                live.scopeRedirects?.[place.primaryLeafId] ?? place.primaryLeafId);
+              assert.equal(resolve(question, { viewId: row.viewId }).subtopicId, place.primaryLeafId);
             }
           }
         }

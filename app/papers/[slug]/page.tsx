@@ -100,11 +100,16 @@ export default async function PastPaperPage({params}:{params:Promise<{slug:strin
  const cds=paper.data.paperId.startsWith('cds-');
  const preparationExam=cds?'CDS':'NDA';
  const inventory=getPreparationInventory(preparationExam);
+ const currentGatSubjects=slug==='nda-2015-ii-gat'
+  ?new Set(inventory.preparationViews.filter(view=>view.paper==='GAT').flatMap(view=>view.subjectIds))
+  :undefined;
  const mathematics=paper.data.paperId.endsWith('-mathematics');
  const choices=(cds?[['Full General Knowledge',null]]:mathematics?[['Full Mathematics',null]]:[['Full GAT',null],['English','english'],['Science','science'],['GS','gs']]).flatMap(([label,scope])=>{
   const wanted=new Set(paper.data.questions.filter(q=>(!scope||(scope==='gs'?['gs','defence-world-history'].includes(q.preparationScope):q.preparationScope===scope))&&questionEligible(q.id)).map(q=>q.id));
   if(!wanted.size)return [];
-  const leaves=inventory.nodes.filter(node=>node.kind==='subtopic'&&node.questionIdsByExam?.[preparationExam].some(id=>wanted.has(id)));
+  const leaves=inventory.nodes.filter(node=>node.kind==='subtopic'
+   &&(!currentGatSubjects||(!node.legacyOnly&&currentGatSubjects.has(node.subjectId)))
+   &&node.questionIdsByExam?.[preparationExam].some(id=>wanted.has(id)));
   const covered=new Set(leaves.flatMap(node=>node.questionIdsByExam![preparationExam].filter(id=>wanted.has(id))));
   if(covered.size!==wanted.size)throw new Error(`Incomplete ${paper.title}: ${label}, ${covered.size}/${wanted.size}`);
   const recipe:PracticeRecipeV4={version:4,preparationExam,taxonomyVersion:inventory.taxonomyVersion,subjectIds:[...new Set(leaves.map(node=>node.subjectId))],paths:leaves.map(node=>({subtopicId:node.id,exams:[preparationExam]})),frozenScopes:leaves.map(node=>({id:node.id,subjectId:node.subjectId,label:node.label,parentId:node.parentId,order:node.order,questionIdsByExam:{CSE:[],CAPF:[],CDS:cds?node.questionIdsByExam!.CDS.filter(id=>wanted.has(id)):[],NDA:cds?[]:node.questionIdsByExam!.NDA.filter(id=>wanted.has(id))}})),count:'all',order:'newest',durationMinutes:cds?120:150};

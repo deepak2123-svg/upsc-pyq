@@ -106,7 +106,10 @@ export function PrintPaperClient({ id }: { id: string }) {
       const anchor = question.figure?.after;
       const sharedFigure = anchor && question.sharedContext?.promptLines.includes(anchor);
       const figure = sharedFigure && !prompt.includes(anchor) ? undefined : question.figure;
-      const blocks = formatPracticePrompt(prompt, {options:question.options, sharedContext:question.sharedContext});
+      const contextReference = prompt !== question.promptLines ? prompt[0] : undefined;
+      const blocks = formatPracticePrompt(contextReference ? prompt.slice(1) : prompt,
+        { options: question.options, sharedContext: question.sharedContext });
+      if (contextReference) blocks.unshift({ kind: 'text', text: contextReference });
       const textLength = prompt.join(" ").length + options.reduce((length, [, option]) => length + option.length, 0);
       const keepTogether = Boolean(figure || question.optionFigures) || blocks.some(block => block.kind === 'data-table') || (prompt.length <= 4 && textLength <= 320);
       return <li key={question.id} className="print-question"
