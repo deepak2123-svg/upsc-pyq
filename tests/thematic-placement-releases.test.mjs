@@ -8,7 +8,7 @@ import { restoreFrozenSelection } from '../lib/practice-draft-membership.ts';
 import { historicalPyqQuestions } from '../lib/pyq-catalog.ts';
 import { searchPyqs } from '../lib/pyq-search.ts';
 import { applyThematicPlacementReleases, beforeThematicPlacementReleases, reviewedThematicClassification, thematicClassificationRevision } from '../lib/thematic-placement-releases.ts';
-import { buildReviewedLibraryCorrections } from '../scripts/build-reviewed-library-corrections.mjs';
+import { assertReviewedCorrectionSourcePages, buildReviewedLibraryCorrections } from '../scripts/build-reviewed-library-corrections.mjs';
 
 const nda = historicalPyqQuestions.find(question => question.id === 'nda-2019-ii-54');
 const capf = historicalPyqQuestions.find(question => question.id === 'capf-2024-i-10');
@@ -327,6 +327,25 @@ test('the Science corrections affect only four verified questions in the intende
   } finally {
     if (beforePreview === undefined) delete process.env.UPSC_PDF_GS_PREVIEW;
     else process.env.UPSC_PDF_GS_PREVIEW = beforePreview;
+  }
+});
+
+test('NDA I 2018 source-page restoration accepts only paired archive and verified scan coordinates', () => {
+  for (const [number, archivedPage, restoredPage] of [[69, 12, 15], [89, 16, 23], [96, 17, 25], [114, 20, 31]]) {
+    const questionId = 'nda-2018-i-' + number;
+    const { source } = historicalPyqQuestions.find(question => question.id === questionId);
+    const row = { paperId: 'nda-2018-i', questionId, number, pages: [archivedPage] };
+
+    assert.equal(source.originalPage, restoredPage);
+    assertReviewedCorrectionSourcePages(row, source);
+    assert.throws(() => assertReviewedCorrectionSourcePages({ ...row, pages: [archivedPage + 1] }, source),
+      /Archived source page changed/);
+    assert.throws(() => assertReviewedCorrectionSourcePages(row, { ...source, originalPages: [archivedPage] }),
+      /Restored source page changed/);
+    assert.throws(() => assertReviewedCorrectionSourcePages(row, { ...source, bookletSeries: 'B' }),
+      /Source identity changed/);
+    assert.throws(() => assertReviewedCorrectionSourcePages({ ...row, paperId: 'nda-2018-ii' }, source),
+      /Source pages changed/);
   }
 });
 

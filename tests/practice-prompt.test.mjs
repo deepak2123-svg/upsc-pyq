@@ -305,7 +305,7 @@ test('whole-sentence ordering keeps S1 S6 and P Q R S as labelled statements, no
       if(!/S1\s*:/i.test(prompt)||!/S6\s*:/i.test(prompt))continue;
       const blocks=formatPracticePrompt(question.promptLines,{options:question.options});
       const markers=blocks.filter(block=>block.kind==='statement').map(block=>block.marker);
-      for(const marker of ['S1','S6','P','Q','R','S'])assert.ok(markers.includes(marker),`${question.id}: ${marker}`);
+      for(const marker of ['S1:','S6:','P:','Q:','R:','S:'])assert.ok(markers.includes(marker),`${question.id}: ${marker}`);
       assert.ok(!blocks.some(block=>block.kind==='word-order'),question.id);
       checked+=1;
     }

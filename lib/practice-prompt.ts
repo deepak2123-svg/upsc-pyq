@@ -1,7 +1,7 @@
 export type PracticePromptBlock =
   | { kind: "text"; text: string }
   | { kind: "statement"; marker: string; text: string }
-  | { kind: "error-line"; segments: { marker: string; text: string }[] }
+  | { kind: "error-line"; prefix?: string; segments: { marker: string; text: string }[] }
   | { kind: "word-order"; segments: { marker: string; text: string }[] }
   | { kind: "data-table"; headings: string[]; rows: string[][] }
   | { kind: "pair-table"; leftTitle: string; rightTitle: string; rows: { marker: string; left: string; right: string }[] }
@@ -170,7 +170,12 @@ function optionErrorLineBlocks(lines:string[],options?:Record<string,string>):Pr
   const segments=fragmentEntries.map(([key,text])=>({marker:`(${key.toLowerCase()})`,text:text.trim()}));
   if(segments.some(segment=>!segment.text))return null;
   const directions=lines.filter(line=>errorDirections.test(line));
-  return [...directions.map(text=>({kind:'text' as const,text})),{kind:'error-line',segments}];
+  const firstMarkerIndex = lines.findIndex(line => /^\(a\)$/i.test(line));
+  const firstFragment = formatPracticeText(segments[0].text);
+  const printedFirst = lines[firstMarkerIndex - 1] ?? '';
+  const prefix = printedFirst.endsWith(` ${firstFragment}`)
+    ? printedFirst.slice(0, -firstFragment.length).trimEnd() : undefined;
+  return [...directions.map(text=>({kind:'text' as const,text})),{kind:'error-line',segments,...(prefix ? { prefix } : {})}];
 }
 
 function sentenceOrderBlocks(lines:string[]):PracticePromptBlock[]|null{
@@ -184,10 +189,10 @@ function sentenceOrderBlocks(lines:string[]):PracticePromptBlock[]|null{
     if(intro)blocks.push({kind:'text',text:intro});
     matches.forEach((match,index)=>{
       const text=line.slice(match.index!+match[0].length,matches[index+1]?.index??line.length).trim();
-      if(text)blocks.push({kind:'statement',marker:match[1].toUpperCase(),text});
+      if(text)blocks.push({kind:'statement',marker:match[1].toUpperCase()+':',text});
     });
   }
-  return blocks.some(block=>block.kind==='statement'&&block.marker==='P')?blocks:null;
+  return blocks.some(block=>block.kind==='statement'&&block.marker==='P:')?blocks:null;
 }
 
 /** Keep consecutive Statement I, II and later assertions on separate lines. */

@@ -9,6 +9,7 @@ import type {PreparationExam} from './preparation-exams';
 import type {PreparationInventory} from './preparation-catalog';
 import { thematicSyllabusAdditions } from './preparation-thematic-refinements';
 import { PYQ_EXAMS } from './pyq-exams';
+import { matchesReviewedSourceText } from './combined-question-bank.ts';
 
 export const PDF_GS_VIEW: Record<PreparationExam, string> = {NDA:'nda-gs', CDS:'cds-gk', CSE:'cse-gs'};
 export const PDF_GS_VERSION = syllabus.version;
@@ -211,7 +212,7 @@ export function projectPdfGs(
   topicNodes.set(editorialModernIndiaTopic.id, chronology);
 
   for (const row of pdfDecisions.values()) {
-    if (questions.get(row.questionId)?.sourceTextHash!==row.expectedSourceTextHash) throw new Error('Source changed for reviewed PDF syllabus placement: '+row.questionId);
+    if (!matchesReviewedSourceText(questions.get(row.questionId),row.expectedSourceTextHash)) throw new Error('Source changed for reviewed PDF syllabus placement: '+row.questionId);
   }
   const baseNodes = new Map(base.nodes.map(node=>[node.id,node]));
   const examSubjectId = 'subject:pdf-gs:exam-specific';

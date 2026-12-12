@@ -195,6 +195,28 @@ const legacyAdditions: readonly Addition[] = [
   legacyLeaf('history:modern-india-national-movement:constitutional-developments', 'british-paramountcy-and-princely-states', 'British paramountcy and princely states'),
   legacyLeaf('history:art-culture:sports-history', 'athletes-and-sporting-disciplines', 'Athletes and sporting disciplines', defence),
   legacyLeaf('history:modern-india-national-movement:social-and-religious-reform', 'faraizi-movement', 'Faraizi movement'),
+  legacyLeaf('csat:basic-numeracy:expressions-and-equations', 'straight-line-graphs-and-intercepts', 'Straight-line graphs and intercepts', ['CSE']),
+  legacyLeaf('science:physics:circular-and-rotational-motion', 'equilibrium-and-stability', 'Equilibrium and stability', ['NDA']),
+  legacyLeaf('science:physics:mechanics', 'equilibrium-and-stability', 'Equilibrium and stability', sharedScience),
+  {
+    id: 'topic:science:biology:ecology',
+    parentId: 'head:science:biology',
+    label: 'Ecology',
+    kind: 'topic',
+    targets: ['NDA'],
+  },
+  legacyLeaf('science:biology:ecology', 'food-chains-and-webs', 'Food chains and webs', ['NDA']),
+  legacyLeaf('history:medieval-india:sources-and-chronology', 'mughal-manuscripts', 'Mughal manuscripts'),
+  legacyLeaf('history:medieval-india:mughal-empire', 'mughal-court-customs', 'Mughal court customs'),
+  {
+    id: 'topic:history:art-culture:cultural-recognition',
+    parentId: 'head:history:art-culture',
+    label: 'Cultural recognition',
+    kind: 'topic',
+    targets: defence,
+  },
+  legacyLeaf('history:art-culture:cultural-recognition', 'indian-pageant-winners', 'Indian pageant winners', defence),
+  legacyLeaf('international-relations-organisations:india-s-relations:bilateral-relations', 'india-us-defence-cooperation', 'India–US defence cooperation'),
 ];
 
 const pdfAdditions: readonly Addition[] = [
@@ -390,6 +412,25 @@ const pdfAdditions: readonly Addition[] = [
   pdfLeaf('history/modern-india/09', 'british-paramountcy-and-princely-states', 'British paramountcy and princely states'),
   pdfLeaf('exam-specific/sports-history', 'athletes-and-sporting-disciplines', 'Athletes and sporting disciplines', defence),
   pdfLeaf('history/modern-india/04', 'faraizi-movement', 'Faraizi movement'),
+  pdfLeaf('history/medieval-india/sources-and-historiography', 'literary-sources', 'Literary sources'),
+  pdfLeaf('science/topics/01', 'equilibrium-and-stability', 'Equilibrium and stability', sharedScience),
+  pdfLeaf('exam-specific/world-history', 'origins-of-the-term-industrial-revolution', 'Origins of the term Industrial Revolution', ['CDS']),
+  {
+    id: 'pdf-gs:exam-specific/world-history/subtopic:history:world-history:french-revolution:enlightenment-political-thought',
+    parentId: 'pdf-gs:exam-specific/world-history',
+    label: 'Enlightenment political thought',
+    kind: 'subtopic',
+    targets: ['CDS'],
+  },
+  pdfLeaf('exam-specific/world-history', 'industrial-revolution-inventions', 'Industrial Revolution inventions', ['CDS']),
+  pdfLeaf('exam-specific/culture-and-heritage-recognition', 'indian-pageant-winners', 'Indian pageant winners', ['CDS']),
+  {
+    id: 'pdf-gs:polity/defence-and-security-cooperation',
+    parentId: 'subject:pdf-gs:polity',
+    label: 'Defence and security cooperation',
+    kind: 'head',
+  },
+  pdfLeaf('polity/defence-and-security-cooperation', 'india-us-defence-cooperation', 'India–US defence cooperation'),
 ];
 
 export function thematicSyllabusAdditions(

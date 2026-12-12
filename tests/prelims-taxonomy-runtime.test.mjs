@@ -176,10 +176,8 @@ test('review ledger checks hashes and separates preserved decisions, fresh passe
   official.push(...JSON.parse(fs.readFileSync('content/nda-2014-ii-official-paper.json')).questions);
   const oldIds=new Set([...bank,...imports].map(q=>q.id));
   const byId=new Map([...bank,...imports,...official.filter(q=>!oldIds.has(q.id))].map(q=>[q.id,q]));
-  const restoredNdaPaper = JSON.parse(fs.readFileSync('content/audits/nda-2015-ii-source-restoration.json'));
-  const restoredRelease = JSON.parse(fs.readFileSync('content/thematic-placement-releases.json')).releases
-    .find(release => release.revision === 'nda-2015-ii-gat-thematic-v1');
-  const restoredIds = new Set(restoredRelease.sourceClassifications.map(row => row.questionId));
+  const restoredRecordHashes = Object.assign({}, ...['nda-2015-ii','nda-2018-i'].map(paperId =>
+    JSON.parse(fs.readFileSync(`content/audits/${paperId}-source-restoration.json`)).previousRecordHashes));
   assert.equal(new Set(ledger.records.map(r=>r.questionId)).size,ledger.records.length);
   assert.equal(ledger.pilotSubjects.length,9);
   assert.equal(ledger.records.filter(r=>r.basis==='preserved-physical-v1.2-review').length,341,'Both NDA 2025 papers now have fresh complete-paper reviews');
@@ -192,8 +190,7 @@ test('review ledger checks hashes and separates preserved decisions, fresh passe
   for(const r of ledger.records) {
     assert.ok(byId.has(r.questionId));
     const currentHash = crypto.createHash('sha256').update(JSON.stringify(byId.get(r.questionId))).digest('hex');
-    const historicalHash = restoredIds.has(r.questionId) && !oldIds.has(r.questionId)
-      ? restoredNdaPaper.previousRecordHashes[r.questionId] : currentHash;
+    const historicalHash = oldIds.has(r.questionId) ? currentHash : restoredRecordHashes[r.questionId] ?? currentHash;
     assert.equal(historicalHash,r.expectedRecordHash,r.questionId);
     if(r.status==='approved')assert.equal(r.secondPass.status,'approved');
   }

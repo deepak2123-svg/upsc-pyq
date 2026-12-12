@@ -68,7 +68,8 @@ function reviewPacket(packet, expectedId, paperId, sourceByNumber, withdrawn) {
 function baselineFor(layout, ids, revision, exam) {
   const priorEnv = process.env.UPSC_PDF_GS_PREVIEW;
   const index = released.releases.findIndex(row => row.revision === revision);
-  const priorReleases = index < 0 ? released.releases : released.releases.slice(0, index);
+  // A separate array keeps the exact pre-merge leaf IDs on creation and recheck.
+  const priorReleases = released.releases.slice(0, index < 0 ? released.releases.length : index);
   process.env.UPSC_PDF_GS_PREVIEW = layout === 'pdf' ? '1' : '0';
   try {
     const leaves = [], runtime = [], subjectByLeaf = new Map();

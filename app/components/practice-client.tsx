@@ -75,6 +75,7 @@ function storedReadingSize(): ReadingSize {
 }
 
 function paperSection(question: PracticeQuestion) {
+  if (question.sourceSection) return question.sourceSection;
   if (question.sourcePaperName) return question.sourcePaperName;
   if (question.exam === "NDA") {
     if (question.subject === "Mathematics") return "Mathematics";

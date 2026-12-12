@@ -41,7 +41,17 @@ export type PracticeFrozenScope = {
   questionIdsByExam:Record<PyqExam,string[]>;
 };
 export type PracticeRecipeV4 = Omit<PracticeRecipeV3, 'version'> & { version: 4; taxonomyVersion?:string; frozenScopes?:PracticeFrozenScope[]; preparationExam?: PreparationExam; sourceExam?: 'CAPF'; yearsByExam?: Partial<Record<PyqExam, number[]>> };
-export type PracticeRecipeV5 = { version:5; paperKeys:string[]; count:'all'; order:PracticeOrder; durationMinutes?:number|null };
+export const NDA_GAT_PAPER_SECTIONS = { english: "English", science: "Science", gs: "General Studies" } as const;
+export type NdaGatPaperSection = keyof typeof NDA_GAT_PAPER_SECTIONS;
+export type PracticeRecipeV5 = {
+  version: 5;
+  paperKeys: string[];
+  count: 'all';
+  order: PracticeOrder;
+  durationMinutes?: number | null;
+  /** An exact section of a registered original paper. */
+  paperSection?: NdaGatPaperSection;
+};
 export type CustomPracticeQuota = { scopeId: string; count: number };
 export type CustomPracticeAllocation = { scopeId: string; questionIds: string[] };
 export type PracticeRecipeV6 = {
@@ -91,6 +101,8 @@ export type PracticeQuestion = {
   questionNumber: number;
   subject: string;
   sourceSubject?: string;
+  /** The source-paper section used by the question palette. */
+  sourceSection?: (typeof NDA_GAT_PAPER_SECTIONS)[NdaGatPaperSection];
   sourcePaperName?: string;
   sourceMarking?: { positive: number; negative: number };
   section?: string;

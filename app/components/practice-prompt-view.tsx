@@ -41,7 +41,10 @@ export function PracticePromptView({ blocks, className, figure, underlined, bold
   const content = blocks.map((block, index) => {
       if (block.kind === "statement") return <p className={block.marker.length>5?"paper-statement paper-statement-labelled":"paper-statement"} key={index}><b>{block.marker}</b><span><PromptText value={block.text} underlined={underlined} boldItalic={boldItalic} interactive={interactive}/></span></p>;
       if (block.kind === "text") return <p key={index}><PromptText value={block.text} underlined={underlined} boldItalic={boldItalic} interactive={interactive}/></p>;
-      if (block.kind === "error-line") return <div className="paper-error-line" key={index}>{block.segments.map(segment=><span className="paper-error-segment" key={segment.marker}><span><PromptText value={segment.text} underlined={underlined} interactive={interactive}/></span><b>{segment.marker}</b></span>)}</div>;
+      if (block.kind === "error-line") return <div className="paper-error-line" key={index}>
+        {block.prefix && <span><PromptText value={block.prefix} interactive={interactive}/></span>}
+        {block.segments.map(segment=><span className="paper-error-segment" key={segment.marker}><span><PromptText value={segment.text} underlined={underlined} interactive={interactive}/></span><b>{segment.marker}</b></span>)}
+      </div>;
       if (block.kind === "word-order") return <div className="paper-word-order" key={index}>{block.segments.map(segment=><span className="paper-word-order-segment" key={segment.marker}><span><PromptText value={segment.text} interactive={interactive}/></span><b>({segment.marker})</b></span>)}</div>;
       if (block.kind === "data-table") return <PromptTable interactive={interactive} label="Question table" key={index}>
         <table className={block.headings[0]?"matching-list-table question-data-table":"matching-list-table question-data-table has-row-labels"}>

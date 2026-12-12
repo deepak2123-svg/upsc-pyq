@@ -79,13 +79,16 @@ test('paper-scoped inventories preserve memberships, years and empty topics for 
 
 test('NDA Science has detailed section-local chapters with immutable concept membership',async()=>{
  const nda=await inventory('NDA');
- for(const [label,count] of [['Physics',18],['Chemistry',12],['Biology',18]]){
+ for(const [label,count] of [['Physics',18],['Chemistry',12],['Biology',19]]){
   const head=nda.nodes.find(n=>n.kind==='head'&&n.subjectId==='subject:science'&&n.label===label);
   const chapters=nda.nodes.filter(n=>n.parentId===head.id).sort((a,b)=>a.order-b.order);
   assert.equal(chapters.length,count);
   assert.deepEqual(chapters.map(n=>n.order),Array.from({length:count},(_,i)=>i+1));
   for(const chapter of chapters){const parts=nda.nodes.filter(n=>n.parentId===chapter.id&&!n.legacyOnly).sort((a,b)=>a.order-b.order);assert.ok(parts.length);assert.deepEqual(parts.map(n=>n.order),Array.from({length:parts.length},(_,i)=>i+1));}
  }
+ const ecology=nda.nodes.find(n=>n.id==='subtopic:science:biology:ecology:food-chains-and-webs');
+ assert.equal(ecology.parentId,'topic:science:biology:ecology');
+ assert.deepEqual(ecology.questionIdsByExam.NDA,['nda-2018-i-91']);
  const optics=nda.nodes.find(n=>n.id==='subtopic:science:physics:light-and-electricity:optics');
  const chapter=nda.nodes.find(n=>n.id===optics.parentId);
  assert.equal(chapter.label,'Light and Optics');assert.equal(chapter.order,12);
@@ -182,7 +185,7 @@ test('CSE science admits only reviewed cross-source questions and NDA retains it
       .filter(leaf => leaf?.startsWith('subtopic:science:')).map(() => row.questionId));
   assert.deepEqual(crossSourceScience.sort(), ['nda-2018-ii-122', ...reviewed].sort());
   const magnetism = cse.nodes.find(n => n.id === 'subtopic:science:physics:light-and-electricity:magnetism');
-  const expectedMagnetism = ['nda-2018-ii-122', 'nda-2015-ii-52', 'nda-2015-ii-100'].sort();
+  const expectedMagnetism = ['nda-2018-ii-122', 'nda-2015-ii-52', 'nda-2015-ii-100', 'nda-2018-i-55', 'nda-2018-i-104'].sort();
   assert.deepEqual([...magnetism.questionIdsByExam.NDA].sort(), expectedMagnetism);
   const cseResponse = await fetchApp('/api/practice-snapshots', recipe(cse, [magnetism], 'NDA'));
   assert.equal(cseResponse.status, 201);

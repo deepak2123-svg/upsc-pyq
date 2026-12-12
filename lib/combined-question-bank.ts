@@ -147,6 +147,14 @@ for (const [id, baseline] of capfBaselines) {
   }
 }
 const officialById=new Map(officialQuestions.map(q=>[q.id,q]));
+const nda2018RestoredSourceById = new Map(officialNda2018IPaper.questions.filter(question=>question.source.restoredFromSourceTextHash)
+  .map(question=>[question.id,question]));
+export function matchesReviewedSourceText(question: {id:string;sourceTextHash?:string}|undefined, expectedHash: string) {
+  if (!question) return false;
+  if (question.sourceTextHash === expectedHash) return true;
+  const restored = nda2018RestoredSourceById.get(question.id);
+  return restored?.sourceTextHash === question.sourceTextHash && restored?.source.restoredFromSourceTextHash === expectedHash;
+}
 const priorIds=new Set(reviewedBaseQuestions.map(q=>q.id));
 export const combinedQuestions=[...reviewedBaseQuestions.map(question=>{
   const official=officialById.get(question.id);
@@ -164,7 +172,7 @@ export const combinedQuestions=[...reviewedBaseQuestions.map(question=>{
 function applyGeomorphicReview(question: BankQuestion): BankQuestion {
   const placement = geomorphicReviewPlacements.get(question.id);
   if (!placement) return question;
-  if (question.sourceTextHash !== placement.expectedSourceTextHash) {
+  if (!matchesReviewedSourceText(question,placement.expectedSourceTextHash)) {
     throw new Error("Source changed after geomorphology review: " + question.id);
   }
   const reviewed = {

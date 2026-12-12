@@ -2,6 +2,8 @@ import {historicalPyqQuestions,type PyqQuestion} from './pyq-catalog';
 import {cdsGkPilot} from './cds-gk-pilot-release';
 import {questionEligible,questionReview} from './question-review';
 import {NDA_COMBINED_SESSION} from './pyq-exams';
+import type { NdaGatPaperSection } from './practice-types';
+import nda2018IGat from '../content/nda-2018-i-official-paper.json' with {type:'json'};
 import cse2021Gs from '../content/cse-2021-gs-i-official-paper.json' with {type:'json'};
 import cse2021Csat from '../content/cse-2021-csat-official-paper.json' with {type:'json'};
 import cse2020Gs from '../content/cse-2020-gs-i-official-paper.json' with {type:'json'};
@@ -62,11 +64,22 @@ export type PaperCoverage={printed:number;available:number;detailsPath?:string;s
 export type PaperPracticeRow={id:string;exam:PaperPracticeExam;label:string;color:string;counts:Record<number,number>;withdrawnByYear:Record<number,number[]>;coverage?:Record<number,PaperCoverage>};
 const colors={CSE:'#2f67ed',CAPF:'#bd5500',CDS:'#087f78',NDA:'#7437ef'} as const;
 const definitions=[['CSE:paper','CSE','CSE · '+CSE_GS_PAPER],['CSE:csat','CSE','CSE · '+CSE_CSAT_PAPER],['CAPF:paper','CAPF','CAPF · Paper I'],['CDS:I:English','CDS','CDS I · English'],['CDS:I:General Knowledge','CDS','CDS I · General Knowledge'],['CDS:I:Elementary Mathematics','CDS','CDS I · Elementary Mathematics'],['CDS:II:English','CDS','CDS II · English'],['CDS:II:General Knowledge','CDS','CDS II · General Knowledge'],['CDS:II:Elementary Mathematics','CDS','CDS II · Elementary Mathematics'],['NDA:I:Mathematics','NDA','NDA I · Mathematics'],['NDA:I:GAT','NDA','NDA I · GAT'],['NDA:II:Mathematics','NDA','NDA II · Mathematics'],['NDA:II:GAT','NDA','NDA II · GAT'],[`NDA:${NDA_COMBINED_SESSION}:Mathematics`,'NDA',`NDA ${NDA_COMBINED_SESSION} · Mathematics`]] as const;
+const nda2018IGatCell = 'NDA:I:GAT';
+export const NDA_2018_I_GAT_PAPER_KEY = nda2018IGatCell + ':2018';
+const nda2018IGatRoster = new Map(nda2018IGat.questions.map(question => [question.id, question.preparationScope]));
+
+export function nda2018IGatSection(questionId: string): NdaGatPaperSection | undefined {
+  const scope = nda2018IGatRoster.get(questionId);
+  if (scope === 'english' || scope === 'science' || scope === 'gs') return scope;
+  if (scope === 'defence-world-history') return 'gs';
+}
+
 function cdsSubject(question:PyqQuestion){if(question.sourcePaperName)return question.sourcePaperName;const value=`${question.subject} ${question.topic}`.toLowerCase();if(value.includes('english'))return 'English';if(value.includes('mathemat'))return 'Elementary Mathematics';return 'General Knowledge';}
 function keyFor(question:PyqQuestion){
  if(question.exam==='CSE')return isCseCsat(question)?'CSE:csat':'CSE:paper';
  if(question.exam==='CAPF')return 'CAPF:paper';
  if(question.exam==='CDS')return `CDS:${/^(2|II)$/i.test(question.paper)?'II':'I'}:${cdsSubject(question)}`;
+  if(nda2018IGatRoster.has(question.id))return nda2018IGatCell;
  if(question.paper===NDA_COMBINED_SESSION+' Mathematics')return `NDA:${NDA_COMBINED_SESSION}:Mathematics`;
  const term=question.paper.startsWith('II')?'II':'I';
  const paper=/mathemat/i.test(`${question.paper} ${question.subject}`)?'Mathematics':'GAT';
@@ -74,11 +87,18 @@ function keyFor(question:PyqQuestion){
 }
 const eligible=historicalPyqQuestions.filter(question=>questionEligible(question.id));
 const byCell=new Map<string,PyqQuestion[]>();
-for(const question of eligible){const key=`${keyFor(question)}:${question.year}`;const list=byCell.get(key)||[];list.push(question);byCell.set(key,list);}
+for (const question of eligible) {
+  const key = `${keyFor(question)}:${question.year}`;
+  if (key === NDA_2018_I_GAT_PAPER_KEY && !nda2018IGatRoster.has(question.id)) continue;
+  const list = byCell.get(key) ?? [];
+  list.push(question);
+  byCell.set(key, list);
+}
 const withdrawnByCell = new Map<string,Set<number>>();
 for (const question of historicalPyqQuestions) {
   if (questionReview(question.id)?.status !== 'withdrawn') continue;
   const key = `${keyFor(question)}:${question.year}`;
+  if (key === NDA_2018_I_GAT_PAPER_KEY && !nda2018IGatRoster.has(question.id)) continue;
   const numbers = withdrawnByCell.get(key) ?? new Set<number>();
   numbers.add(question.questionNumber);
   withdrawnByCell.set(key,numbers);
@@ -245,7 +265,12 @@ export function getPaperPracticeRows(): PaperPracticeRow[] {
 }
 export function getPaperPracticeYears(){return [...new Set(eligible.map(question=>question.year))].sort((a,b)=>a-b);}
 export function isPaperPracticeKey(key:string){return byCell.has(key)||unscoredByCell.has(key);}
-export function resolvePaperKeys(keys:string[]){
-  const questions = [...new Set(keys)].flatMap(key => [...(byCell.get(key) ?? []), ...(unscoredByCell.get(key) ?? [])]);
+export function resolvePaperKeys(keys:string[], paperSection?: NdaGatPaperSection){
+  const questions = [...new Set(keys)].flatMap(key => {
+    const rows = [...(byCell.get(key) ?? []), ...(unscoredByCell.get(key) ?? [])];
+    return key === NDA_2018_I_GAT_PAPER_KEY && paperSection
+      ? rows.filter(question => nda2018IGatSection(question.id) === paperSection)
+      : rows;
+  });
   return [...new Map(questions.map(question => [question.id, question])).values()];
 }

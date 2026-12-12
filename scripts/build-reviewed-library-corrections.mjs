@@ -7,6 +7,7 @@ import libraryCorrections from '../content/audits/reviewed-library-corrections-v
 import scienceCorrections from '../content/audits/reviewed-science-library-corrections-v1.json' with { type: 'json' };
 import allExamTopicCorrections from '../content/audits/reviewed-all-exam-topic-corrections-v1.json' with { type: 'json' };
 import allExamScienceCorrections from '../content/audits/reviewed-all-exam-science-corrections-v1.json' with { type: 'json' };
+import nda2018Restoration from '../content/audits/nda-2018-i-source-restoration.json' with { type: 'json' };
 import thematicReleases from '../content/thematic-placement-releases.json' with { type: 'json' };
 import { acceptedAnswerOptions } from '../lib/answer-options.ts';
 import { getPreparationInventory } from '../lib/preparation-catalog.ts';
@@ -116,16 +117,44 @@ function forLayout(value, layout) {
   return value[layout];
 }
 
+// Preserve the coordinates recorded by the older thematic audits. The source
+// review located these same questions in the original bilingual Series A scan.
+const nda2018ArchivedPages = new Map([[69, 12], [89, 16], [96, 17], [114, 20]]);
+
+export function assertReviewedCorrectionSourcePages({ paperId, questionId, number, pages }, source) {
+  const originalPages = source.originalPages ?? [source.originalPage];
+  const archivedPage = paperId === 'nda-2018-i' && questionId === 'nda-2018-i-' + number
+    ? nda2018ArchivedPages.get(number) : undefined;
+  if (archivedPage === undefined) {
+    assert.deepEqual(originalPages, pages, `Source pages changed for ${questionId}.`);
+    return;
+  }
+  const [printedPage] = nda2018Restoration.pageRanges.find(([, first, last]) =>
+    number >= first && number <= last) ?? [];
+  assert.ok(printedPage, `Missing reviewed Series A page for ${questionId}.`);
+  assert.deepEqual(pages, [archivedPage], `Archived source page changed for ${questionId}.`);
+  assert.deepEqual(
+    [source.exam, source.year, source.paper, source.bookletSeries, source.questionNumber,
+      source.originalPdfSha256, source.keySha256],
+    ['NDA', 2018, 'I', 'A', number, nda2018Restoration.sourcePdfSha256, nda2018Restoration.keyPdfSha256],
+    `Source identity changed for ${questionId}.`,
+  );
+  assert.deepEqual(
+    [originalPages, source.originalPage, source.printedPage],
+    [[printedPage], printedPage, printedPage],
+    `Restored source page changed for ${questionId}.`,
+  );
+}
+
 function correctionEvidence(row, published, layout) {
-  const { questionId, paperId, number, pages, expectedSourceTextHash, expectedOptionsHash } = row;
+  const { questionId, paperId, number, expectedSourceTextHash, expectedOptionsHash } = row;
   const question = canonical.get(questionId);
   const paper = published.get(paperId);
   const original = paper?.release.questions.find(candidate => candidate.questionNumber === number);
   assert.ok(question && original?.id === questionId && questionEligible(questionId), `Unknown or ineligible correction ${questionId}.`);
   assert.equal(questionReview(questionId)?.status, paper.policy[questionId]?.status, `Runtime answer policy changed for ${questionId}.`);
   for (const version of [original, question]) {
-    const source = version.source;
-    assert.deepEqual(source.originalPages ?? [source.originalPage], pages, `Source pages changed for ${questionId}.`);
+    assertReviewedCorrectionSourcePages(row, version.source);
     assert.equal(version.sourceTextHash, expectedSourceTextHash, `Source text hash changed for ${questionId}.`);
     assert.equal(hash(version.sourceText), expectedSourceTextHash, `Source text changed for ${questionId}.`);
     assert.equal(hashJson(version.options), expectedOptionsHash, `Options changed for ${questionId}.`);

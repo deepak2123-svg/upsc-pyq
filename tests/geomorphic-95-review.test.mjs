@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { combinedQuestions } from '../lib/combined-question-bank.ts';
+import { combinedQuestions, matchesReviewedSourceText } from '../lib/combined-question-bank.ts';
 import { canonicalSubjectLabel, prelimsPath } from '../lib/prelims-taxonomy.ts';
 import { questionEligible, questionInGsScope } from '../lib/question-review.ts';
 
@@ -67,7 +67,11 @@ test('the audited 95 preserve original paper content, answers, figures and eligi
     const question = bankById.get(row.questionId);
     const source = sourceById.get(row.questionId);
     assert.ok(question && source, row.questionId);
-    assert.equal(question.sourceTextHash, row.expectedSourceTextHash, row.questionId);
+    assert.ok(matchesReviewedSourceText(question,row.expectedSourceTextHash),row.questionId);
+    if (question.sourceTextHash !== row.expectedSourceTextHash) {
+      assert.equal(source.source.restoredFromSourceTextHash,row.expectedSourceTextHash,row.questionId);
+      assert.ok(!matchesReviewedSourceText({...question,sourceTextHash:'0'.repeat(64)},row.expectedSourceTextHash),row.questionId);
+    }
     for (const field of [
       'exam', 'year', 'paper', 'questionNumber', 'source', 'sourceText', 'sourceTextHash', 'sourceTextLocked',
       'promptLines', 'options', 'answer', 'acceptedAnswers', 'sharedContext',
@@ -135,6 +139,15 @@ test('current Prelims and defence inventories expose the audited scope routes', 
   assert.ok(cseMagnetism?.questionIdsByExam.NDA.includes('nda-2018-ii-122'));
   for (const row of records) {
     assert.equal(prelimsNdaIds.has(row.questionId), row.scope === 'prelims', row.questionId);
+    if (row.questionId === 'nda-2018-i-95') {
+      for (const target of [cse, nda, cds]) {
+        const homes = liveLeaves(target).filter(leaf => leaf.questionIdsByExam.NDA.includes(row.questionId));
+        assert.deepEqual(homes.map(leaf => leaf.id), [
+          'subtopic:geography:indian-geography:industry-and-transport:road-infrastructure-agencies',
+        ], target.preparationExam);
+      }
+      continue;
+    }
     if (row.scope === 'prelims') {
       for (const id of [row.primaryId, ...row.additionalIds]) {
         const path = prelimsPath(id);
@@ -266,6 +279,6 @@ test('routing questions out of Prelims keeps them available in their original pa
   for (const row of records.filter(row => row.scope !== 'prelims')) {
     const question = questions.get(row.questionId);
     assert.ok(question, row.questionId);
-    assert.equal(question.sourceTextHash, row.expectedSourceTextHash, row.questionId);
+    assert.ok(matchesReviewedSourceText(question, row.expectedSourceTextHash), row.questionId);
   }
 });

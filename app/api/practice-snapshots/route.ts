@@ -11,12 +11,12 @@ import { isCseCsat } from '../../../lib/cse-paper';
 import { allocateCustomPractice, CUSTOM_PRACTICE_MAX_QUESTIONS, customPracticeMix, customPracticePool, customPracticeViews } from "../../../lib/custom-practice";
 import { buildSelectionIndex } from "../../../lib/practice-selection";
 import { PYQ_EXAMS, getExamQuestions, getLegacyQuestionPath, getSubjectPracticeInventory, isPyqExam, pyqQuestions, type PracticeInventoryNode, type PyqExam, type PyqQuestion } from "../../../lib/pyq-catalog";
-import {paperExclusionStatus,isPaperPracticeKey,resolvePaperKeys} from '../../../lib/paper-practice-catalog';
+import { NDA_2018_I_GAT_PAPER_KEY, isPaperPracticeKey, nda2018IGatSection, paperExclusionStatus, resolvePaperKeys } from '../../../lib/paper-practice-catalog';
 import { practiceQuestionMedia } from '../../../lib/practice-question-media';
 import { reviewedThematicClassification, reviewedThematicLeaves, thematicClassificationRevision } from '../../../lib/thematic-placement-releases';
-import type { CustomPracticeAllocation, CustomPracticeQuota, PracticeFrozenScope, PracticePathSelection, PracticeQuestion, PracticeRecipe, PracticeRecipeV2, PracticeRecipeV5, PracticeRecipeV6, PracticeSnapshot } from "../../../lib/practice-types";
+import { NDA_GAT_PAPER_SECTIONS, type CustomPracticeAllocation, type CustomPracticeQuota, type NdaGatPaperSection, type PracticeFrozenScope, type PracticePathSelection, type PracticeQuestion, type PracticeRecipe, type PracticeRecipeV2, type PracticeRecipeV5, type PracticeRecipeV6, type PracticeSnapshot } from "../../../lib/practice-types";
 
-const reviewedNdaGatPaperKey = 'NDA:II:GAT:2015';
+const reviewedNdaGatPaperKeys = new Set(['NDA:II:GAT:2015', NDA_2018_I_GAT_PAPER_KEY]);
 
 function seededShuffle<T>(items: T[], seed: string) {
   let state = [...seed].reduce((value, character) => Math.imul(value ^ character.charCodeAt(0), 2654435761), 2166136261) >>> 0;
@@ -150,6 +150,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Choose a supported practice recipe version." }, { status: 400 });
   }
   if(input.frozenScopes!==undefined&&input.version!==4)return NextResponse.json({error:'Exact question membership requires a V4 recipe.'},{status:400});
+  if (input.paperSection !== undefined && input.version !== 5) {
+    return NextResponse.json({ error: 'A paper section requires an official paper recipe.' }, { status: 400 });
+  }
 
   const strict = input.version === 3 || input.version === 4 || input.version === 5 || input.version === 6;
   if (strict && input.version !== 6 && input.count !== "all" && (typeof input.count !== "number" || !Number.isInteger(input.count) || input.count < 1 || input.count > 5000)) {
@@ -183,9 +186,22 @@ export async function POST(request: Request) {
     customMatchingCount = selection.matchingCount;
   } else if(input.version===5){
     if(!Array.isArray(input.paperKeys)||!input.paperKeys.length||input.paperKeys.some(key=>typeof key!=='string'||!isPaperPracticeKey(key)))return NextResponse.json({error:'Choose at least one valid previous paper.'},{status:400});
-    eligible=resolvePaperKeys(input.paperKeys as string[]);
+    const paperKeys = [...new Set(input.paperKeys as string[])];
+    let paperSection: NdaGatPaperSection | undefined;
+    if (input.paperSection !== undefined) {
+      if (paperKeys.length !== 1 || paperKeys[0] !== NDA_2018_I_GAT_PAPER_KEY ||
+          typeof input.paperSection !== 'string' || !Object.hasOwn(NDA_GAT_PAPER_SECTIONS, input.paperSection)) {
+        return NextResponse.json({ error: 'Choose a section of the NDA I 2018 GAT paper.' }, { status: 400 });
+      }
+      paperSection = input.paperSection as NdaGatPaperSection;
+    }
+    eligible = resolvePaperKeys(paperKeys, paperSection);
     if(!eligible.length)return NextResponse.json({error:'No eligible questions are available in the selected papers.'},{status:409});
-    recipe={version:5,paperKeys:[...new Set(input.paperKeys as string[])],count:'all',order,durationMinutes:typeof input.durationMinutes==='number'?input.durationMinutes:null} satisfies PracticeRecipeV5;
+    recipe = {
+      version: 5, paperKeys, count: 'all', order,
+      durationMinutes: typeof input.durationMinutes === 'number' ? input.durationMinutes : null,
+      ...(paperSection ? { paperSection } : {}),
+    } satisfies PracticeRecipeV5;
   } else if (input.version === 2 || input.version === 3 || input.version === 4) {
     const inventory = preparationExam ? getPreparationInventory(preparationExam)
       : sourceExam === 'CAPF' ? getCapfSourceInventory() : getSubjectPracticeInventory(input.version === 4);
@@ -387,9 +403,10 @@ export async function POST(request: Request) {
   const selectedPreparation = 'version' in recipe && (recipe.version === 6 || recipe.version === 4) ? recipe.preparationExam : undefined;
   const selectedInventory = selectedPreparation ? getPreparationInventory(selectedPreparation) : undefined;
   const paperKeys = 'version' in recipe && recipe.version === 5 ? recipe.paperKeys : undefined;
-  const ndaGatQuestionIds = paperKeys?.includes(reviewedNdaGatPaperKey)
-    ? new Set(resolvePaperKeys([reviewedNdaGatPaperKey]).map(question => question.id)) : undefined;
-  const ndaGatInventory = ndaGatQuestionIds ? getPreparationInventory('NDA') : undefined;
+  const ndaGatKeys = paperKeys?.filter(key => reviewedNdaGatPaperKeys.has(key));
+  const ndaGatQuestionIds = ndaGatKeys?.length
+    ? new Set(resolvePaperKeys(ndaGatKeys).map(question => question.id)) : undefined;
+  const ndaGatInventory = ndaGatQuestionIds?.size ? getPreparationInventory('NDA') : undefined;
   const classificationInventory = selectedInventory ?? (paperKeys?.length === 1 ? ndaGatInventory : undefined);
   const taxonomyVersion = selectedInventory && 'version' in recipe && (recipe.version === 6 || recipe.version === 4)
     ? recipe.taxonomyVersion : classificationInventory?.taxonomyVersion;
@@ -408,10 +425,12 @@ export async function POST(request: Request) {
         ? { scopeIds: recipe.paths.filter(item => item.exams.includes(question.exam)).map(item => item.subtopicId) }
         : undefined;
     const isReviewedNdaGatQuestion = ndaGatQuestionIds?.has(question.id);
+    const sourceSection = isReviewedNdaGatQuestion ? nda2018IGatSection(question.id) : undefined;
     const ndaGatPrimary = ndaGatInventory && isReviewedNdaGatQuestion
       ? reviewedThematicLeaves(ndaGatInventory, question.id).filter(row => row.role === 'primary' && row.viewId !== 'nda-maths') : [];
     // A native GAT badge follows the closest GAT view when the reviewed concept fits two of them.
-    const preferredGatView = question.questionNumber <= 50 ? 'nda-english' : question.questionNumber <= 100 ? 'nda-science' : 'nda-gs';
+    const preferredGatView = sourceSection ? `nda-${sourceSection}`
+      : question.questionNumber <= 50 ? 'nda-english' : question.questionNumber <= 100 ? 'nda-science' : 'nda-gs';
     const ndaGatView = ndaGatPrimary.find(row => row.viewId === preferredGatView)?.viewId ?? ndaGatPrimary[0]?.viewId;
     const path = sourceExam === 'CAPF' ? getCapfSourceQuestionPath(question, selection?.scopeIds)
       : question.exam === 'CSE' && resolveCsePaperPath
@@ -427,7 +446,9 @@ export async function POST(request: Request) {
       year: question.year,
       paper: question.paper,
       ...(question.sourcePaperName ? { sourcePaperName: question.sourcePaperName } : {}),
-      ...(question.sourceMarking ? { sourceMarking: question.sourceMarking } : {}),
+      ...(sourceSection
+        ? { sourceSection: NDA_GAT_PAPER_SECTIONS[sourceSection], sourceMarking: { positive: 4, negative: 4 / 3 } }
+        : question.sourceMarking ? { sourceMarking: question.sourceMarking } : {}),
       questionNumber: question.questionNumber,
       subject: path?.subject || question.subject,
       ...(path?.subject && path.subject !== question.subject ? { sourceSubject: question.subject } : {}),
