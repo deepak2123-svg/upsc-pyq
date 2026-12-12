@@ -88,7 +88,7 @@ function applyGeographyCorrections(
   }
   for (const [id, move] of geographyMoves) {
     const question = questions.get(id);
-    if (!question || question.sourceTextHash !== move.sourceTextHash) throw new Error('Source changed for reviewed Geography correction: '+id);
+    if (!question || !matchesReviewedSourceText(question, move.sourceTextHash)) throw new Error('Source changed for reviewed Geography correction: '+id);
     const before = projected.get(move.from)?.questionIdsByExam?.[question.exam];
     const after = projected.get(move.to)?.questionIdsByExam?.[question.exam];
     if (!before?.includes(id) || !after) throw new Error('Invalid reviewed Geography correction: '+id);

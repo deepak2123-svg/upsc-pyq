@@ -7,6 +7,7 @@ import legacy from '../content/taxonomy/upsc-prelims-v2-draft.json' with {type:'
 import capf2022 from '../content/capf-2022-i-official-paper.json' with {type:'json'};
 import capf2024 from '../content/capf-2024-i-official-paper.json' with {type:'json'};
 import csat2025 from '../content/cse-2025-csat-official-paper.json' with {type:'json'};
+import thematicLedger from '../content/thematic-placement-releases.json' with {type:'json'};
 import { buildSelectionIndex, scopeDisplayNumber } from '../lib/practice-selection.ts';
 
 delete process.env.UPSC_PDF_GS_PREVIEW;
@@ -139,9 +140,19 @@ test('Geography uses the reviewed homes and retains existing leaf and folder lin
     const distinct = new Set(motionLeaves.flatMap(id => Object.values(byId.get(id).questionIdsByExam).flat()));
     assert.equal(byId.get(motionsId).questionCount, distinct.size);
     assert.equal(distinct.size, 18);
+    const latest = new Map(thematicLedger.releases.flatMap(release => release.placements)
+      .filter(row => row.viewId === views[exam]).map(row => [row.questionId, row]));
     for (const [id, {from, to}] of Object.entries(geographyCorrections.moves)) {
-      assert.ok(byId.get(to)?.questionIdsByExam.NDA.includes(id), `${exam} ${id}`);
-      assert.ok(!byId.get(from)?.questionIdsByExam.NDA.includes(id), `${exam} ${id}`);
+      const replacement = latest.get(id);
+      if (replacement?.previousLeafIds?.includes(to)) {
+        const actual = data.nodes.filter(node => node.kind === 'subtopic' && !node.legacyOnly && node.questionIdsByExam.NDA.includes(id))
+          .map(node => node.id).sort();
+        const expected = [replacement.primaryLeafId, ...replacement.additionalLeafIds].filter(Boolean).sort();
+        assert.deepEqual(actual, expected, `${exam} ${id}`);
+      } else {
+        assert.ok(byId.get(to)?.questionIdsByExam.NDA.includes(id), `${exam} ${id}`);
+        assert.ok(!byId.get(from)?.questionIdsByExam.NDA.includes(id), `${exam} ${id}`);
+      }
     }
     const sun = byId.get(motionLeaves.find(id => id.endsWith(':the-sun')));
     const response = await request(url, recipe(exam, [sun], 'CDS'));

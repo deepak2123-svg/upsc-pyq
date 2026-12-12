@@ -221,6 +221,8 @@ const legacyAdditions: readonly Addition[] = [
   },
   legacyLeaf('history:art-culture:cultural-recognition', 'indian-pageant-winners', 'Indian pageant winners', defence),
   legacyLeaf('international-relations-organisations:india-s-relations:bilateral-relations', 'india-us-defence-cooperation', 'India–US defence cooperation'),
+  legacyLeaf('science:biology:plants-and-microorganisms', 'angiosperm-fertilisation', 'Angiosperm fertilisation', sharedScience),
+  legacyLeaf('polity:rights-principles:fundamental-rights', 'categories-of-fundamental-rights', 'Categories of Fundamental Rights'),
 ];
 
 const pdfAdditions: readonly Addition[] = [
@@ -439,6 +441,15 @@ const pdfAdditions: readonly Addition[] = [
     kind: 'head',
   },
   pdfLeaf('polity/defence-and-security-cooperation', 'india-us-defence-cooperation', 'India–US defence cooperation'),
+  pdfLeaf('science/topics/03', 'angiosperm-fertilisation', 'Angiosperm fertilisation', sharedScience),
+  pdfLeaf('polity/topics/03', 'categories-of-fundamental-rights', 'Categories of Fundamental Rights'),
+  {
+    id: 'pdf-gs:exam-specific/world-history/subtopic:history:world-history:american-revolution:colonial-resistance-and-early-congresses',
+    parentId: 'pdf-gs:exam-specific/world-history',
+    label: 'Colonial resistance and early congresses',
+    kind: 'subtopic',
+    targets: ['CDS'],
+  },
 ];
 
 export function thematicSyllabusAdditions(

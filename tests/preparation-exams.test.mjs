@@ -183,9 +183,9 @@ test('CSE science admits only reviewed cross-source questions and NDA retains it
   const reviewed = [...latest.values()]
     .flatMap(row => [row.legacy.primaryLeafId, ...row.legacy.additionalLeafIds]
       .filter(leaf => leaf?.startsWith('subtopic:science:')).map(() => row.questionId));
-  assert.deepEqual(crossSourceScience.sort(), ['nda-2018-ii-122', ...reviewed].sort());
+  assert.deepEqual(crossSourceScience.sort(), reviewed.sort());
   const magnetism = cse.nodes.find(n => n.id === 'subtopic:science:physics:light-and-electricity:magnetism');
-  const expectedMagnetism = ['nda-2018-ii-122', 'nda-2015-ii-52', 'nda-2015-ii-100', 'nda-2018-i-55', 'nda-2018-i-104'].sort();
+  const expectedMagnetism = ['nda-2018-ii-68', 'nda-2018-ii-122', 'nda-2015-ii-52', 'nda-2015-ii-100', 'nda-2018-i-55', 'nda-2018-i-104'].sort();
   assert.deepEqual([...magnetism.questionIdsByExam.NDA].sort(), expectedMagnetism);
   const cseResponse = await fetchApp('/api/practice-snapshots', recipe(cse, [magnetism], 'NDA'));
   assert.equal(cseResponse.status, 201);

@@ -1,6 +1,7 @@
 {
   "paperId": "nda-2018-ii-gat",
   "register": "content/audits/nda-2018-ii-paper-register.json",
+  "sourceRestoration": "content/audits/nda-2018-ii-source-restoration.json",
   "evidence": {
     "status": "official-final",
     "issuer": "Union Public Service Commission",
@@ -16,7 +17,8 @@
     "totalQuestions": 150,
     "dropped": 0,
     "scored": 150,
-    "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped."
+    "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+    "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf"
   },
   "signoff": {
     "paperId": "nda-2018-ii-gat",
@@ -205,7 +207,43 @@
       "gs": 56
     },
     "correctedExistingKeys": [],
-    "materialHistoricalRepairs": []
+    "materialHistoricalRepairs": [
+      "nda-2018-ii-16",
+      "nda-2018-ii-17",
+      "nda-2018-ii-18",
+      "nda-2018-ii-19",
+      "nda-2018-ii-20",
+      "nda-2018-ii-21",
+      "nda-2018-ii-22",
+      "nda-2018-ii-23",
+      "nda-2018-ii-24",
+      "nda-2018-ii-25",
+      "nda-2018-ii-40",
+      "nda-2018-ii-42",
+      "nda-2018-ii-46",
+      "nda-2018-ii-47",
+      "nda-2018-ii-48",
+      "nda-2018-ii-49",
+      "nda-2018-ii-50",
+      "nda-2018-ii-62",
+      "nda-2018-ii-64",
+      "nda-2018-ii-65",
+      "nda-2018-ii-66",
+      "nda-2018-ii-70",
+      "nda-2018-ii-72",
+      "nda-2018-ii-73",
+      "nda-2018-ii-88",
+      "nda-2018-ii-93",
+      "nda-2018-ii-94",
+      "nda-2018-ii-108",
+      "nda-2018-ii-109",
+      "nda-2018-ii-111",
+      "nda-2018-ii-112",
+      "nda-2018-ii-113",
+      "nda-2018-ii-117",
+      "nda-2018-ii-125",
+      "nda-2018-ii-147"
+    ]
   },
   "questionSlots": [
     {
@@ -215,12 +253,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "76c83b9b40f9434004355e091f2a64356902f9835ae4e0ce2d39155735a4cbd1",
-        "optionsHash": "e56251b5e57bc8d748a5eb57a3e4947e111e2cf656f05d2ad7670b88709f1710",
+        "sourceTextHash": "90a3af3304d0f9891ddca1434ab58e9607a83ee2b8fcef7ffd4bdc821e36b5df",
+        "optionsHash": "a3a1324c5e075ac20c55b968db7622a3a4a85583e161f7a43615094387d86be2",
         "sourcePages": [
           2
         ],
-        "printedPage": 2
+        "printedPage": 2,
+        "sharedContextHash": "d89aa46fc3477de2b4fe2a005d3efa433386baad0d5376e314b6943590fa8e7b"
       },
       "classification": {
         "primary": "English/Usage and Sentence Skills/Error correction/Spotting errors",
@@ -244,11 +283,12 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
         "optionTexts": [
-          "a honest man"
+          "a honest man."
         ]
       },
       "revision": {
@@ -265,12 +305,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "80b94a7cb0c53936abd6fd3c2fe85aab8b7c5cb7767c74cd1b11d2ce604b6c3c",
-        "optionsHash": "232f46b00e787d4212fd4c77b6c8d07f12e644a1d51086360fdfa17716a50ac5",
+        "sourceTextHash": "732a6297aaf7b591faee2c6a45e31adffd9d674623c08ebaaa46b3f5074f351d",
+        "optionsHash": "79579dc47e9a68abe92698c046e447a22cf4efcea453514b5c5bf1955428de3e",
         "sourcePages": [
           2
         ],
-        "printedPage": 2
+        "printedPage": 2,
+        "sharedContextHash": "d89aa46fc3477de2b4fe2a005d3efa433386baad0d5376e314b6943590fa8e7b"
       },
       "classification": {
         "primary": "English/Usage and Sentence Skills/Error correction/Spotting errors",
@@ -294,6 +335,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],
@@ -315,12 +357,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "3504846e01e33b56fa34ef914b3dc59d93ef4ac936e34051837ca61a3e153167",
-        "optionsHash": "e658960656042b184943f10859b227fd3a365e056b4a3ca37a46ac3bbe5f9b86",
+        "sourceTextHash": "302fba81f5f1b572c3f9787bdee6f1568e6ad035877e9cb312611a6073762e32",
+        "optionsHash": "23e0e274375ea04536c27dbf9198c275ff5b0f809d2a15d0bc6cf98159d74498",
         "sourcePages": [
           2
         ],
-        "printedPage": 2
+        "printedPage": 2,
+        "sharedContextHash": "d89aa46fc3477de2b4fe2a005d3efa433386baad0d5376e314b6943590fa8e7b"
       },
       "classification": {
         "primary": "English/Usage and Sentence Skills/Error correction/Spotting errors",
@@ -344,6 +387,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "D"
         ],
@@ -365,12 +409,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "f161897aa2bf4a903523755ec48a2eebaef30080a1e48ad7de9f7bd1d3255f18",
-        "optionsHash": "7e72329d87104c1a6fd520de9cece9152ddc44fd79ff449332c38feda3fbd380",
+        "sourceTextHash": "8eb8483f1a2144e52d37ebc115b5fad3aca9c0c4c85b991d18220b5b3b2e9f96",
+        "optionsHash": "d54bdb54d1d19b94a270bb3dcb0813b8f6864a64e0638caaaf035f7927c5eeda",
         "sourcePages": [
           2
         ],
-        "printedPage": 2
+        "printedPage": 2,
+        "sharedContextHash": "d89aa46fc3477de2b4fe2a005d3efa433386baad0d5376e314b6943590fa8e7b"
       },
       "classification": {
         "primary": "English/Usage and Sentence Skills/Error correction/Spotting errors",
@@ -394,11 +439,12 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],
         "optionTexts": [
-          "owns the race"
+          "owns the race,"
         ]
       },
       "revision": {
@@ -415,12 +461,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "47df0c5e1adfbb150340bcd4f905181fd17a20f4c96819fed7841ea77c8419d8",
-        "optionsHash": "6c651da8ce0d23495d357da65b99237060893e6183c70568b2be79b60b674c17",
+        "sourceTextHash": "94da57dbf2541d28eb5d23e6875f04764682be71b513b7a14ea4e0e586ab66f4",
+        "optionsHash": "65b39ac217e290afc31d77da78ce2ec71ac5d66502f05de7a4cfd43037a0709f",
         "sourcePages": [
           2
         ],
-        "printedPage": 2
+        "printedPage": 2,
+        "sharedContextHash": "d89aa46fc3477de2b4fe2a005d3efa433386baad0d5376e314b6943590fa8e7b"
       },
       "classification": {
         "primary": "English/Usage and Sentence Skills/Error correction/Spotting errors",
@@ -444,11 +491,12 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
         "optionTexts": [
-          "or grow up enough to stick to truth or non-violence"
+          "or grow up enough to stick to truth or non-violence."
         ]
       },
       "revision": {
@@ -465,12 +513,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "653097cd61a5993614d72fd5698c46d0651f1e4bf37855233e3debfdcead9ee2",
+        "sourceTextHash": "a74ae09703d21becd3669bb7a553664b48396de4597b6b7d3d64a34a49626b9e",
         "optionsHash": "dd2334760cb03eb20f379b40136337a0c113b2dde7b2e176b691202b478a6297",
         "sourcePages": [
           3
         ],
-        "printedPage": 3
+        "printedPage": 3,
+        "sharedContextHash": "bf2cafd874c744d857aca927f68f8b76d966dbf5c59599365a11940a669cca83"
       },
       "classification": {
         "primary": "English/Vocabulary/Word meanings/Synonyms",
@@ -494,6 +543,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "A"
         ],
@@ -515,12 +565,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "db493ce31379f90e1b903a0de754e1f5a9e986df22e815a0a7b73d3b1ffec45c",
+        "sourceTextHash": "06289c90cd1a1c4648a74f927692a1a654524d9d271e2b8e7712bcfeb3a38c5c",
         "optionsHash": "6127a5de7abb5ae0b2be1740b6207824984904d2e6d070be4e1e43a4168187d1",
         "sourcePages": [
           3
         ],
-        "printedPage": 3
+        "printedPage": 3,
+        "sharedContextHash": "bf2cafd874c744d857aca927f68f8b76d966dbf5c59599365a11940a669cca83"
       },
       "classification": {
         "primary": "English/Vocabulary/Word meanings/Synonyms",
@@ -544,6 +595,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],
@@ -565,12 +617,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "cc7a5bba021b2ff4d29b4643d6ccefd0796335f20388d012257065ed4ff99c1e",
+        "sourceTextHash": "5feac18a1703574de3c404dff3b88cb38f1c06d28c8f2128edd589fbe4276d1c",
         "optionsHash": "f01d1ee128f155e34fa92799d668951d31ce9881e11a2b278d8b3d9d611eb349",
         "sourcePages": [
           3
         ],
-        "printedPage": 3
+        "printedPage": 3,
+        "sharedContextHash": "bf2cafd874c744d857aca927f68f8b76d966dbf5c59599365a11940a669cca83"
       },
       "classification": {
         "primary": "English/Vocabulary/Word meanings/Synonyms",
@@ -594,6 +647,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],
@@ -615,12 +669,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "a916c4b16fda0825a8086d16a5aa2a958c4ccbf201146050f9165bea92b1a6bb",
+        "sourceTextHash": "adf0917b969a5282ece4c75b4f5e9671a239a597680033013c78fcc46f3a6be9",
         "optionsHash": "e0665f6007abc63bca737133a36a0fbb086d50e412331483d32ea8d53cc34307",
         "sourcePages": [
           3
         ],
-        "printedPage": 3
+        "printedPage": 3,
+        "sharedContextHash": "bf2cafd874c744d857aca927f68f8b76d966dbf5c59599365a11940a669cca83"
       },
       "classification": {
         "primary": "English/Vocabulary/Word meanings/Synonyms",
@@ -644,6 +699,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -665,12 +721,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "1e0d097fad66d15f182143de60f334015bb32c42066434f69517bd4be96be5d2",
+        "sourceTextHash": "d8a1ee843e62b76ba92f9fc8feea9e05fe7087ee42f3347ab1e6bbf55c662641",
         "optionsHash": "28e8083228a2bb0ce3977629f023e6bf0b431248f777e31c042603ce38ff141c",
         "sourcePages": [
           3
         ],
-        "printedPage": 3
+        "printedPage": 3,
+        "sharedContextHash": "bf2cafd874c744d857aca927f68f8b76d966dbf5c59599365a11940a669cca83"
       },
       "classification": {
         "primary": "English/Vocabulary/Word meanings/Synonyms",
@@ -694,6 +751,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],
@@ -715,12 +773,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "3988d76707fdc377aae05b7781cb7b9e0b76b169887972bbffcddf1debcde349",
+        "sourceTextHash": "4c6d7b5527f1b38c6e87df634080b0e3d221db2503c83315a167dc07b885e9f0",
         "optionsHash": "abb647cd4639dc712ec9ac3a99bf866e35ee9f2425c0a4422a999fae9a7f892c",
         "sourcePages": [
           4
         ],
-        "printedPage": 4
+        "printedPage": 4,
+        "sharedContextHash": "2298d9f7832ca4508c3f80c4dc8474f204964856af47d9b3ee22f07043f67735"
       },
       "classification": {
         "primary": "English/Vocabulary/Word meanings/Antonyms",
@@ -744,6 +803,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -765,12 +825,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "e21b8c7eead678e28e917ecfdd5858b726d11d437005d1b7b9f21928cd2bcf76",
+        "sourceTextHash": "76d923b96747891d04017b876086f867dae3bc70f5ad2b13b0bbf09fce61138f",
         "optionsHash": "a3a6701ea9b08cbd8f7357af049b1144b2c68056403361e7e6c73f5f5946f552",
         "sourcePages": [
           4
         ],
-        "printedPage": 4
+        "printedPage": 4,
+        "sharedContextHash": "2298d9f7832ca4508c3f80c4dc8474f204964856af47d9b3ee22f07043f67735"
       },
       "classification": {
         "primary": "English/Vocabulary/Word meanings/Antonyms",
@@ -794,6 +855,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "D"
         ],
@@ -815,12 +877,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "0a44a338ccf7dc3332753dc237e77e40d148c2820663b22f226d10c934941725",
+        "sourceTextHash": "5c66b67a24ef05eadf61ed1778c3a7b40a397db437fea77a32a83e34ed0158c3",
         "optionsHash": "22b55a343941dc8e2dc4968233b5e61ac6e6ccc03a0aaec4b0ccd589862d36df",
         "sourcePages": [
           4
         ],
-        "printedPage": 4
+        "printedPage": 4,
+        "sharedContextHash": "2298d9f7832ca4508c3f80c4dc8474f204964856af47d9b3ee22f07043f67735"
       },
       "classification": {
         "primary": "English/Vocabulary/Word meanings/Antonyms",
@@ -844,6 +907,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "D"
         ],
@@ -865,12 +929,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "5a69e6c354bff4e084e5cac344f8aa22bd514e2bc279ad8510e959077b81034c",
+        "sourceTextHash": "ee8efc22697ce9a9e3aef3bcade317b2c6ced6ab499aea7c3fc55ab3d5798b92",
         "optionsHash": "2fde3b344a0f9a5a6084b9942d4ab50a69faaf4ad166c0256dcf7ecfaab5f66a",
         "sourcePages": [
           4
         ],
-        "printedPage": 4
+        "printedPage": 4,
+        "sharedContextHash": "2298d9f7832ca4508c3f80c4dc8474f204964856af47d9b3ee22f07043f67735"
       },
       "classification": {
         "primary": "English/Vocabulary/Word meanings/Antonyms",
@@ -894,6 +959,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -915,12 +981,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "a87bb913db842f63e680583a9e81326e81604c86a385b76894609afe4e5e5cf8",
+        "sourceTextHash": "9f0c7e849a0aaf678acc72cf71e3406806cb46af84de31793374518d5f1a6e1d",
         "optionsHash": "9b040814f58b2254ba0656dc287b63e7fa1b05788b17e5bb209e9590f6618125",
         "sourcePages": [
           4
         ],
-        "printedPage": 4
+        "printedPage": 4,
+        "sharedContextHash": "2298d9f7832ca4508c3f80c4dc8474f204964856af47d9b3ee22f07043f67735"
       },
       "classification": {
         "primary": "English/Vocabulary/Word meanings/Antonyms",
@@ -944,6 +1011,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],
@@ -965,12 +1033,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "3b486efb38e452336cf18ab71da55dac21242b5976e339d811c412d00c91cc5e",
-        "optionsHash": "9bcb6c3cc9df050585549cdb92f545d0695afa266729bebebb3dfed29029c780",
+        "sourceTextHash": "f83eb812af9318552333e9dfe26429357d596ccac54941f73be0609a62fa3080",
+        "optionsHash": "8cc1c3b658dcb1d4660cd7e65c70b3870c90f80d0a7df11b64d7515ff006a73e",
         "sourcePages": [
           5
         ],
-        "printedPage": 5
+        "printedPage": 5,
+        "sharedContextHash": "35e9d54ba0d2f5b2de77b52505421c27b9fca0a72b36e778f8aaad376be3165b"
       },
       "classification": {
         "primary": "English/Comprehension/Reading passages/Inference and tone",
@@ -994,17 +1063,18 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
         "optionTexts": [
-          "was very sad"
+          "was rather angry"
         ]
       },
       "revision": {
         "status": "official-final",
-        "revision": 1,
-        "contentRevision": 0,
+        "revision": 2,
+        "contentRevision": 1,
         "preparationScope": "english"
       }
     },
@@ -1015,12 +1085,14 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "0610ea7e952d3871accde34ca59c7a4da5054c720180560524b24d2ba9db3ab4",
+        "sourceTextHash": "b44e026b9701eab4043bc3d5b0e8c7679bfde1d60903598663be370945fb937a",
         "optionsHash": "138b65a187cabf308143c669ee50d5275a20ab5785dc74f834f98518de5ae60b",
         "sourcePages": [
-          5
+          5,
+          6
         ],
-        "printedPage": 5
+        "printedPage": 6,
+        "sharedContextHash": "35e9d54ba0d2f5b2de77b52505421c27b9fca0a72b36e778f8aaad376be3165b"
       },
       "classification": {
         "primary": "English/Comprehension/Reading passages/Inference and tone",
@@ -1044,6 +1116,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],
@@ -1053,8 +1126,8 @@
       },
       "revision": {
         "status": "official-final",
-        "revision": 1,
-        "contentRevision": 0,
+        "revision": 2,
+        "contentRevision": 1,
         "preparationScope": "english"
       }
     },
@@ -1065,12 +1138,14 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "fc9e77d89a5550aa755447ca92350d8015d7eab48b5b7d84286748d46907ab3a",
-        "optionsHash": "0d80f208231ddd7a07efb2ced8c3bed6695425f30f03a4ffbc62a0f14d3ac3b2",
+        "sourceTextHash": "c9eaaf90d71688882472beb0d65ddb9b28df920c97392f062bbe6e3b5e17550e",
+        "optionsHash": "b9065051509464dff9bce477b13f00caedd35fcc97d23de214b4df728dc76eda",
         "sourcePages": [
-          5
+          5,
+          6
         ],
-        "printedPage": 5
+        "printedPage": 6,
+        "sharedContextHash": "35e9d54ba0d2f5b2de77b52505421c27b9fca0a72b36e778f8aaad376be3165b"
       },
       "classification": {
         "primary": "English/Comprehension/Reading passages/Inference and tone",
@@ -1094,6 +1169,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -1103,8 +1179,8 @@
       },
       "revision": {
         "status": "official-final",
-        "revision": 1,
-        "contentRevision": 0,
+        "revision": 2,
+        "contentRevision": 1,
         "preparationScope": "english"
       }
     },
@@ -1115,12 +1191,14 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "cd1268a6347620a0036d0e98b9a122793a4625c6c5db3d60d3407680516b7e5a",
+        "sourceTextHash": "70d8c6c4129f6c4dd84bf846702a0abf141134355906031b1134ecb077e54d42",
         "optionsHash": "48aa05f54edabcef408ca8b56fc64a7bcda6591a97d1abdbf2c8d666fa75b572",
         "sourcePages": [
-          5
+          5,
+          6
         ],
-        "printedPage": 5
+        "printedPage": 6,
+        "sharedContextHash": "35e9d54ba0d2f5b2de77b52505421c27b9fca0a72b36e778f8aaad376be3165b"
       },
       "classification": {
         "primary": "English/Comprehension/Reading passages/Inference and tone",
@@ -1144,6 +1222,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "A"
         ],
@@ -1153,8 +1232,8 @@
       },
       "revision": {
         "status": "official-final",
-        "revision": 1,
-        "contentRevision": 0,
+        "revision": 2,
+        "contentRevision": 1,
         "preparationScope": "english"
       }
     },
@@ -1165,12 +1244,14 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "1c6d6e53ee66815c63970dfc311b34e9df3e9afdbc480c1c618aca5b4d79a1e6",
+        "sourceTextHash": "0fe157430e43d14f4a5cfab1cdae0077ba6b0cd9c5d926ccf5f39e910b95592b",
         "optionsHash": "ac4a222e506065d7ba2a68f6fa1139f1ff54ed4f868ba30025391ce2e2629a0c",
         "sourcePages": [
-          5
+          5,
+          6
         ],
-        "printedPage": 5
+        "printedPage": 6,
+        "sharedContextHash": "35e9d54ba0d2f5b2de77b52505421c27b9fca0a72b36e778f8aaad376be3165b"
       },
       "classification": {
         "primary": "English/Comprehension/Reading passages/Inference and tone",
@@ -1194,6 +1275,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -1203,8 +1285,8 @@
       },
       "revision": {
         "status": "official-final",
-        "revision": 1,
-        "contentRevision": 0,
+        "revision": 2,
+        "contentRevision": 1,
         "preparationScope": "english"
       }
     },
@@ -1215,12 +1297,15 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "b2ec87e0a93980fb7525151a338eb1a7655a69c7c0a6b1c6fec48d64c2a1e7d9",
+        "sourceTextHash": "8913a8d5d21266404311af1ffc6a2a03c70e5352fc3e42ad48d01522bb39af5a",
         "optionsHash": "50140b145b548e8f61a3b95381ad953fd66b57d6eae758e52c9b27c288cf8101",
         "sourcePages": [
+          5,
+          6,
           7
         ],
-        "printedPage": 7
+        "printedPage": 7,
+        "sharedContextHash": "f116a001df1984a20636021231973521afa97f5dfa0e921c29dca209599b2fd1"
       },
       "classification": {
         "primary": "English/Comprehension/Reading passages/Inference and tone",
@@ -1244,6 +1329,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -1253,8 +1339,8 @@
       },
       "revision": {
         "status": "official-final",
-        "revision": 1,
-        "contentRevision": 0,
+        "revision": 2,
+        "contentRevision": 1,
         "preparationScope": "english"
       }
     },
@@ -1265,12 +1351,15 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "a40e7622dae95973608f5330e9f550ea6a27d7a2a441b33fd2891b9cce8115f3",
+        "sourceTextHash": "37651992f0b98567d729ed8bfbf3b08d4d9c514c394ea5c286907765c0189807",
         "optionsHash": "ddef55ac87d308d45ec6a48da1550fe1428445e34764b1749ee301375bc3261f",
         "sourcePages": [
+          5,
+          6,
           7
         ],
-        "printedPage": 7
+        "printedPage": 7,
+        "sharedContextHash": "f116a001df1984a20636021231973521afa97f5dfa0e921c29dca209599b2fd1"
       },
       "classification": {
         "primary": "English/Comprehension/Reading passages/Inference and tone",
@@ -1294,6 +1383,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],
@@ -1303,8 +1393,8 @@
       },
       "revision": {
         "status": "official-final",
-        "revision": 1,
-        "contentRevision": 0,
+        "revision": 2,
+        "contentRevision": 1,
         "preparationScope": "english"
       }
     },
@@ -1315,12 +1405,15 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "4f6048be4befd7525cda90aa88b5ff8858f5d9a559e003f4b015698212b88831",
+        "sourceTextHash": "1fb9a67deb480793f8bd5193630a9ed18b35f9d16c66b71ce4c993e5b5f6b17f",
         "optionsHash": "0c71f99fe82b035c7d2bf5ce2748c064d6c3d085f06b1fd322c70d4aded78bc3",
         "sourcePages": [
+          5,
+          6,
           7
         ],
-        "printedPage": 7
+        "printedPage": 7,
+        "sharedContextHash": "f116a001df1984a20636021231973521afa97f5dfa0e921c29dca209599b2fd1"
       },
       "classification": {
         "primary": "English/Comprehension/Reading passages/Inference and tone",
@@ -1344,6 +1437,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "A"
         ],
@@ -1353,8 +1447,8 @@
       },
       "revision": {
         "status": "official-final",
-        "revision": 1,
-        "contentRevision": 0,
+        "revision": 2,
+        "contentRevision": 1,
         "preparationScope": "english"
       }
     },
@@ -1365,12 +1459,15 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "068a219e6cc30ee5b12788893b47c3b9ac14df402a56e55df6b832eab9f577dd",
+        "sourceTextHash": "969205cfac91feaf1d8abc298df930a3e233573a88b36d1b4d06a05db4207b98",
         "optionsHash": "b550e0f80afae33c9cfcfff907036638fecb7d1d6c401bbc3fdf297f5a365708",
         "sourcePages": [
+          5,
+          6,
           7
         ],
-        "printedPage": 7
+        "printedPage": 7,
+        "sharedContextHash": "f116a001df1984a20636021231973521afa97f5dfa0e921c29dca209599b2fd1"
       },
       "classification": {
         "primary": "English/Comprehension/Reading passages/Inference and tone",
@@ -1394,6 +1491,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "D"
         ],
@@ -1403,8 +1501,8 @@
       },
       "revision": {
         "status": "official-final",
-        "revision": 1,
-        "contentRevision": 0,
+        "revision": 2,
+        "contentRevision": 1,
         "preparationScope": "english"
       }
     },
@@ -1415,12 +1513,15 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "d517893fa916a1ecc583292bfecd64f5ed473e0d9417bfca5eca553d3b4829bb",
+        "sourceTextHash": "945759e46536d14dc3cf262900d677b0ffa275c56eca6d3b7014c8244afa0041",
         "optionsHash": "017ef252823227a3a8a878de8dc4c33f2e71125326d6f146514c1ffbe5deccda",
         "sourcePages": [
+          5,
+          6,
           7
         ],
-        "printedPage": 7
+        "printedPage": 7,
+        "sharedContextHash": "f116a001df1984a20636021231973521afa97f5dfa0e921c29dca209599b2fd1"
       },
       "classification": {
         "primary": "English/Comprehension/Reading passages/Inference and tone",
@@ -1444,6 +1545,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -1453,8 +1555,8 @@
       },
       "revision": {
         "status": "official-final",
-        "revision": 1,
-        "contentRevision": 0,
+        "revision": 2,
+        "contentRevision": 1,
         "preparationScope": "english"
       }
     },
@@ -1465,12 +1567,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "6fbcffbbd2108a48ffad21b117dfded9294a0a74a7fed89d75769bfdbe82b4bf",
+        "sourceTextHash": "4ced3b335add094577093a56be90241d633e9b109943d22f1b6c97a7b6b06d45",
         "optionsHash": "0f040e6a7a6d03a7a547424750ecfd6f749741623fc2cff2559bf71ee07b017c",
         "sourcePages": [
           8
         ],
-        "printedPage": 8
+        "printedPage": 8,
+        "sharedContextHash": "7c1a386380750b09ee66d8bea5d094fdad9639e261ca0fca358aea3a7309bdfc"
       },
       "classification": {
         "primary": "English/Usage and Sentence Skills/Error correction/Fill in the blanks",
@@ -1494,6 +1597,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -1515,12 +1619,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "0fd11fef08758e360f31106aa46ff10f204ebdf721c763d6ae43cb0d1b4b1a6c",
+        "sourceTextHash": "4219e8d8c4de68269b68f22476572b921cf8f7d77988145c9dc2e9c7367af3b3",
         "optionsHash": "267f28afdd71546e2b15e78c669c56b93e088455f77457396af14635e6882222",
         "sourcePages": [
           8
         ],
-        "printedPage": 8
+        "printedPage": 8,
+        "sharedContextHash": "7c1a386380750b09ee66d8bea5d094fdad9639e261ca0fca358aea3a7309bdfc"
       },
       "classification": {
         "primary": "English/Usage and Sentence Skills/Error correction/Fill in the blanks",
@@ -1544,6 +1649,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],
@@ -1565,12 +1671,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "567bfb6068100bff7ec350a1ad9822b216831425d4b3eb7a858fc6a3c5dcc75a",
+        "sourceTextHash": "9f0dc5d3bdcd5c1f8aed566c120bbbc1106d7926f9fb12449c20060089b22624",
         "optionsHash": "eca35a2f158fd53186dc13551b78686f23352ef1ef6aabb6f8c6cb29c252f724",
         "sourcePages": [
           8
         ],
-        "printedPage": 8
+        "printedPage": 8,
+        "sharedContextHash": "7c1a386380750b09ee66d8bea5d094fdad9639e261ca0fca358aea3a7309bdfc"
       },
       "classification": {
         "primary": "English/Usage and Sentence Skills/Error correction/Fill in the blanks",
@@ -1594,6 +1701,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "A"
         ],
@@ -1615,12 +1723,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "9c31327837029e72b13d99821f27de8c9fe39b511710785edd6c63b8b1232820",
+        "sourceTextHash": "1c30f04d24b8bf3b6aedf8969cbf6dada8f0140c1db9f22a9788d807ddbed9f7",
         "optionsHash": "209575826711beb0c4d6a73ab9fcbdd2a557e00780b80ee08ee453cbeee09290",
         "sourcePages": [
           8
         ],
-        "printedPage": 8
+        "printedPage": 8,
+        "sharedContextHash": "7c1a386380750b09ee66d8bea5d094fdad9639e261ca0fca358aea3a7309bdfc"
       },
       "classification": {
         "primary": "English/Usage and Sentence Skills/Error correction/Fill in the blanks",
@@ -1644,6 +1753,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "A"
         ],
@@ -1665,12 +1775,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "029bebb69c43dcb92e310634bdb6edb838919e66579a53fb7f49f56bc5197a40",
+        "sourceTextHash": "8dc2f6c08c0d7d6b3ecadb1dd9f1ecd7de0f898c0d8bd5f3c8d6b3fb243f6716",
         "optionsHash": "2bb17d1140698ae59da44fffdd1003cf386ea569eb073cc8c580a5263af5e445",
         "sourcePages": [
           8
         ],
-        "printedPage": 8
+        "printedPage": 8,
+        "sharedContextHash": "7c1a386380750b09ee66d8bea5d094fdad9639e261ca0fca358aea3a7309bdfc"
       },
       "classification": {
         "primary": "English/Usage and Sentence Skills/Error correction/Fill in the blanks",
@@ -1694,6 +1805,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -1715,12 +1827,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "c80d99d844d82da6e8514463472c06f67e455e3adbe7099702ec14799169f6b4",
+        "sourceTextHash": "44dd43c3a81b3e4bae127a0a4bf2f2cd8bc85fadcf81277f0449f130752ac5b2",
         "optionsHash": "f26f1fdf823e27d23587dde5b47f1067e3bc1a88ccd301d1554e3ab2d411dee7",
         "sourcePages": [
-          9
+          8
         ],
-        "printedPage": 9
+        "printedPage": 8,
+        "sharedContextHash": "7c1a386380750b09ee66d8bea5d094fdad9639e261ca0fca358aea3a7309bdfc"
       },
       "classification": {
         "primary": "English/Usage and Sentence Skills/Error correction/Fill in the blanks",
@@ -1744,6 +1857,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "A"
         ],
@@ -1765,12 +1879,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "2e2a2c5bfe334f51e24cf557cc8b7cd3bc49c2427f53a79de6f4b2c33a637631",
+        "sourceTextHash": "42efa505069c1509262359a47b460a582a76e828a72b4fcd261e00e102de863b",
         "optionsHash": "8565391de08c7d90429ce983dc0cbf74f074a5251fe68ae3bb86dfa7fb6fadd2",
         "sourcePages": [
-          9
+          8
         ],
-        "printedPage": 9
+        "printedPage": 8,
+        "sharedContextHash": "7c1a386380750b09ee66d8bea5d094fdad9639e261ca0fca358aea3a7309bdfc"
       },
       "classification": {
         "primary": "English/Usage and Sentence Skills/Error correction/Fill in the blanks",
@@ -1794,6 +1909,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -1815,12 +1931,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "c8a4851b671e3b5ec66a5476f83ec9b6d4681a26b84f683fc5c040f44a5468a4",
+        "sourceTextHash": "faad3ae829c156cb5c8976b0445413b5825f25c773acadfdb12a8d181b5bcaa3",
         "optionsHash": "e77068df8c019f748d104e0c074f6294cb3890dd134aa9b9475727974ee4b13b",
         "sourcePages": [
-          9
+          8
         ],
-        "printedPage": 9
+        "printedPage": 8,
+        "sharedContextHash": "7c1a386380750b09ee66d8bea5d094fdad9639e261ca0fca358aea3a7309bdfc"
       },
       "classification": {
         "primary": "English/Usage and Sentence Skills/Error correction/Fill in the blanks",
@@ -1844,6 +1961,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],
@@ -1865,12 +1983,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "c858fef3f16df26dd2929677f68ab8edd3f7bd2d5565e580f82e955d14c2e7b1",
+        "sourceTextHash": "52b4d02ee7deea1babb80dfc37809e4b738619aee3589bee985def8d9780b704",
         "optionsHash": "3e2310c6858503a3b9586a665f3416ea4c312f2b2bbb24dabfd7022574f3078e",
         "sourcePages": [
-          9
+          8
         ],
-        "printedPage": 9
+        "printedPage": 8,
+        "sharedContextHash": "7c1a386380750b09ee66d8bea5d094fdad9639e261ca0fca358aea3a7309bdfc"
       },
       "classification": {
         "primary": "English/Usage and Sentence Skills/Error correction/Fill in the blanks",
@@ -1894,6 +2013,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],
@@ -1915,12 +2035,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "fae417e18420e279ff2703f1d1711785e45a114ce8624b0098941d0054d02c77",
+        "sourceTextHash": "3914483ee4a34cd3fb0db11ba08d2ab2b6b191ec91596aa1b4b68bb1c1534856",
         "optionsHash": "21bf6ff85fa44ef3d90c8c49f4c0001b3535919e2da71c35ef971f082f523bc6",
         "sourcePages": [
-          9
+          8
         ],
-        "printedPage": 9
+        "printedPage": 8,
+        "sharedContextHash": "7c1a386380750b09ee66d8bea5d094fdad9639e261ca0fca358aea3a7309bdfc"
       },
       "classification": {
         "primary": "English/Usage and Sentence Skills/Error correction/Fill in the blanks",
@@ -1944,6 +2065,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "A"
         ],
@@ -1965,12 +2087,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "02acefc94c1ef3df323612798031c96cef3fe7872347436d715483cfc4252dad",
+        "sourceTextHash": "e81d84a81a1bf642ed24ea976cdcf3d0a392d11158fa7cf73c093b27e91b334d",
         "optionsHash": "7e98d07626b8d9ac577cd602f7abf0c27d32871225b570a6e2e63b42022b3fdd",
         "sourcePages": [
           9
         ],
-        "printedPage": 9
+        "printedPage": 9,
+        "sharedContextHash": "17c87769cb929bcdbb63b479c896f7e040ee15dddf83b89addfc3c66c2ab253c"
       },
       "classification": {
         "primary": "English/Vocabulary/Expressions/Idioms and phrases",
@@ -1994,6 +2117,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],
@@ -2015,12 +2139,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "b5285e381f19034f5ef00fb40dd788dba3b6d8480c76fa9d8bf826b6566148c9",
+        "sourceTextHash": "e4f1ce3ae02c065369559a9bff2a3b3e40e32605eca89b51a5c54367abe4b086",
         "optionsHash": "1234bf151cabb1717d972803d0025130adba20b77371e332d21a1524b7060d12",
         "sourcePages": [
           9
         ],
-        "printedPage": 9
+        "printedPage": 9,
+        "sharedContextHash": "17c87769cb929bcdbb63b479c896f7e040ee15dddf83b89addfc3c66c2ab253c"
       },
       "classification": {
         "primary": "English/Vocabulary/Expressions/Idioms and phrases",
@@ -2044,6 +2169,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "A"
         ],
@@ -2065,12 +2191,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "eb89e8e083136d3204443ac7559ced251ed5bf70ab0a416899f7f09a771a4d0f",
+        "sourceTextHash": "312fa02a7c18c457613812988bd61b5af58f1d962efb56fce7a130c5045e1743",
         "optionsHash": "d3b033a39a86e25498596a3e375d5a2a5951be68cafab72ae39b7e1e348eb666",
         "sourcePages": [
           9
         ],
-        "printedPage": 9
+        "printedPage": 9,
+        "sharedContextHash": "17c87769cb929bcdbb63b479c896f7e040ee15dddf83b89addfc3c66c2ab253c"
       },
       "classification": {
         "primary": "English/Vocabulary/Expressions/Idioms and phrases",
@@ -2094,6 +2221,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -2115,12 +2243,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "a73444435206148b7338c1c871fa676071c7fdda33df8f42e46afd4392e4c3c9",
+        "sourceTextHash": "4b23892ffed31faf3531fcd10cda06ffedf8ce637f218b48357539dc2353dafd",
         "optionsHash": "1023f926013f8139b169100bc32444e9f3fdea1831a81f10b14e7446303a99dd",
         "sourcePages": [
           9
         ],
-        "printedPage": 9
+        "printedPage": 9,
+        "sharedContextHash": "17c87769cb929bcdbb63b479c896f7e040ee15dddf83b89addfc3c66c2ab253c"
       },
       "classification": {
         "primary": "English/Vocabulary/Expressions/Idioms and phrases",
@@ -2144,6 +2273,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "D"
         ],
@@ -2165,12 +2295,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "4020ec3edfa17513675a35c4bb951b90111668197b56681284d5b826f5374c53",
-        "optionsHash": "867b7421e5cd6b782a0137c750f6eca1016dc3212bc5c5091c3aa854768b7a21",
+        "sourceTextHash": "838ddda4f891d490c96c11f26f064094d827837b05ab4906fd3c4a9b12815393",
+        "optionsHash": "df7c9aa4b8bf590c6580cf93a0015e440ad2b65813b7061a1f1cc075ce72bea0",
         "sourcePages": [
           9
         ],
-        "printedPage": 9
+        "printedPage": 9,
+        "sharedContextHash": "17c87769cb929bcdbb63b479c896f7e040ee15dddf83b89addfc3c66c2ab253c"
       },
       "classification": {
         "primary": "English/Vocabulary/Expressions/Idioms and phrases",
@@ -2194,6 +2325,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -2203,8 +2335,8 @@
       },
       "revision": {
         "status": "official-final",
-        "revision": 1,
-        "contentRevision": 0,
+        "revision": 2,
+        "contentRevision": 1,
         "preparationScope": "english"
       }
     },
@@ -2215,12 +2347,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "ae8e24e157af4ade761ecd6e53715ea0682c6e7bcd5c0b4534beb40451815d7a",
+        "sourceTextHash": "41634fefb11ce6ad86b3a0d480babafcb1ac7d0a9a38b428a859e3032b1e55ff",
         "optionsHash": "a8363778ee744dde95884ef8001681502966e497d0779dcea3ebf64bb140411d",
         "sourcePages": [
           10
         ],
-        "printedPage": 10
+        "printedPage": 10,
+        "sharedContextHash": "c49ae2e6840162b34962d123332a95ead9b164e761ed120f9c1dffa211653b95"
       },
       "classification": {
         "primary": "English/Usage and Sentence Skills/Sentence organisation/Ordering words",
@@ -2244,6 +2377,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "D"
         ],
@@ -2265,12 +2399,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "71827f8c63d4e90015dc8fb5e4734b07077ae922c97f1291fa2364e452194098",
+        "sourceTextHash": "41b7fcd189725ee12cea753c52862c9df51f84fb69b66d2d935f5260d96bdc6d",
         "optionsHash": "8d4896ef9a9fd1101582e2de6d922797b5ff175f02b40da51d635ee25dc0cdbf",
         "sourcePages": [
           10
         ],
-        "printedPage": 10
+        "printedPage": 10,
+        "sharedContextHash": "c49ae2e6840162b34962d123332a95ead9b164e761ed120f9c1dffa211653b95"
       },
       "classification": {
         "primary": "English/Usage and Sentence Skills/Sentence organisation/Ordering words",
@@ -2294,6 +2429,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -2303,8 +2439,8 @@
       },
       "revision": {
         "status": "official-final",
-        "revision": 1,
-        "contentRevision": 0,
+        "revision": 2,
+        "contentRevision": 1,
         "preparationScope": "english"
       }
     },
@@ -2315,12 +2451,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "9327516c94c6ec1fd5bbe99e9bd62ce5b3bb7549cd3d91ace5b44f8ed49d4ae3",
+        "sourceTextHash": "6227dbbef495d6b661c83acd7b829e3a306a024a5c9da7d3ad661c7d6b0fec89",
         "optionsHash": "62a2c1eac92e198519db77ccbfba6bbf4a9c2a2e47bc72dc7ccbfbd859cfd218",
         "sourcePages": [
           10
         ],
-        "printedPage": 10
+        "printedPage": 10,
+        "sharedContextHash": "c49ae2e6840162b34962d123332a95ead9b164e761ed120f9c1dffa211653b95"
       },
       "classification": {
         "primary": "English/Usage and Sentence Skills/Sentence organisation/Ordering words",
@@ -2344,6 +2481,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],
@@ -2365,12 +2503,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "3f9180854078a4be11ce23ee1d3547273f5f710f40713f47383076bac8b0fc64",
+        "sourceTextHash": "407b315dd74d9e0cae81505b4bb961a97e5ca620f91ff87dfb8c0fc362e7f855",
         "optionsHash": "baf2a8e1f056aa5c44a5c5ed89fbf8ec494ed16ac1512234972d2032309b302e",
         "sourcePages": [
           10
         ],
-        "printedPage": 10
+        "printedPage": 10,
+        "sharedContextHash": "c49ae2e6840162b34962d123332a95ead9b164e761ed120f9c1dffa211653b95"
       },
       "classification": {
         "primary": "English/Usage and Sentence Skills/Sentence organisation/Ordering words",
@@ -2394,6 +2533,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "A"
         ],
@@ -2415,12 +2555,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "8a52f666cc140b32967d24aa6dab2747dc070c796684fe7939fe88c02089f4d7",
+        "sourceTextHash": "fc4f466d662436ee6a4003ff3e69be9e176d838e68dc43e2fe3042f4491fe82a",
         "optionsHash": "e22a2e3abc15dad4ff91e8020d1d529880bfee8d05bdcd1fd911fdecaadacaa1",
         "sourcePages": [
           10
         ],
-        "printedPage": 10
+        "printedPage": 10,
+        "sharedContextHash": "c49ae2e6840162b34962d123332a95ead9b164e761ed120f9c1dffa211653b95"
       },
       "classification": {
         "primary": "English/Usage and Sentence Skills/Sentence organisation/Ordering words",
@@ -2444,6 +2585,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],
@@ -2465,12 +2607,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "302072dc47527c8299202ef16a41f8d89cbddcfb90191e5f7ff9fc6bd2df072c",
+        "sourceTextHash": "b436c9d7e802b2b1496fab3b5641c3fe7c400f20b309b6157ac4b793ef91685b",
         "optionsHash": "06556d8f4b237f8a60646b545a6b01aa46c942643a0a57afb9b1778763f2d37b",
         "sourcePages": [
           11
         ],
-        "printedPage": 11
+        "printedPage": 11,
+        "sharedContextHash": "a96d680c7a33c0782d08021580e05f5888f6dbbb920d8991ac07aa5acfdba6d7"
       },
       "classification": {
         "primary": "English/Usage and Sentence Skills/Error correction/Fill in the blanks",
@@ -2494,6 +2637,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "A"
         ],
@@ -2503,8 +2647,8 @@
       },
       "revision": {
         "status": "official-final",
-        "revision": 1,
-        "contentRevision": 0,
+        "revision": 2,
+        "contentRevision": 1,
         "preparationScope": "english"
       }
     },
@@ -2515,12 +2659,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "768a8bea7a202c390acbfb3da056e44ceb03122b3ce10aa5ce3636f9585946bb",
+        "sourceTextHash": "67234e2abdb34f8cf133ee28d7956ffe05483ca484587217dbfd2e1445703113",
         "optionsHash": "f60c7e183ec2442b170612c787780f5dc51e8adfe3a64f12a7a3cb75e1133820",
         "sourcePages": [
           11
         ],
-        "printedPage": 11
+        "printedPage": 11,
+        "sharedContextHash": "a96d680c7a33c0782d08021580e05f5888f6dbbb920d8991ac07aa5acfdba6d7"
       },
       "classification": {
         "primary": "English/Usage and Sentence Skills/Error correction/Fill in the blanks",
@@ -2544,6 +2689,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -2553,8 +2699,8 @@
       },
       "revision": {
         "status": "official-final",
-        "revision": 1,
-        "contentRevision": 0,
+        "revision": 2,
+        "contentRevision": 1,
         "preparationScope": "english"
       }
     },
@@ -2565,12 +2711,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "a5c1043e438f27b13f43e39e109aa77a5bdc3876211fbed6aad1803605293666",
-        "optionsHash": "54c8234af24bb32d2fa8a473a349225b841806edaa366fa6265860d825d665da",
+        "sourceTextHash": "ba8f46173e56e450a74aac860051ee4dd9b56718222a02cb6ce4fb84da6bbf24",
+        "optionsHash": "470ccdce7f840a577ffd1ffbb915f82d436b86325f76a11690d47600411feaa3",
         "sourcePages": [
           11
         ],
-        "printedPage": 11
+        "printedPage": 11,
+        "sharedContextHash": "a96d680c7a33c0782d08021580e05f5888f6dbbb920d8991ac07aa5acfdba6d7"
       },
       "classification": {
         "primary": "English/Usage and Sentence Skills/Error correction/Fill in the blanks",
@@ -2594,17 +2741,18 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "D"
         ],
         "optionTexts": [
-          "colony"
+          "colony."
         ]
       },
       "revision": {
         "status": "official-final",
-        "revision": 1,
-        "contentRevision": 0,
+        "revision": 2,
+        "contentRevision": 1,
         "preparationScope": "english"
       }
     },
@@ -2615,12 +2763,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "4fec70ecb9ff07949168ca891162e62b280b9f4a7256cd7610dc001c7846716c",
+        "sourceTextHash": "bdd34d626a840bbb1b4647ee7344af1fcddedcc95b3d94040c7db5cd03084afc",
         "optionsHash": "2b9ffa3cf87a4fdfb2863c51345719b75090eda3775543f20d2b10d9a37ce189",
         "sourcePages": [
           11
         ],
-        "printedPage": 11
+        "printedPage": 11,
+        "sharedContextHash": "a96d680c7a33c0782d08021580e05f5888f6dbbb920d8991ac07aa5acfdba6d7"
       },
       "classification": {
         "primary": "English/Usage and Sentence Skills/Error correction/Fill in the blanks",
@@ -2644,6 +2793,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "D"
         ],
@@ -2653,8 +2803,8 @@
       },
       "revision": {
         "status": "official-final",
-        "revision": 1,
-        "contentRevision": 0,
+        "revision": 2,
+        "contentRevision": 1,
         "preparationScope": "english"
       }
     },
@@ -2665,12 +2815,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "40f4f17e716f044e9eedc20b527aec1695881adbc7bd0ec778bce562dc4ead2f",
-        "optionsHash": "e483e9439764ef7bcb9ff462ea8393b8d6a29920a7a9c4870d8abdc68126549b",
+        "sourceTextHash": "f5e1e23c6ad1841f170cd48d7f60fcb474bd365ae1f305e5610d711b78757c1b",
+        "optionsHash": "3edb5b962f932b28f1b68cf303c567c02f2a678935e75ddefbcf60262f271e72",
         "sourcePages": [
           11
         ],
-        "printedPage": 11
+        "printedPage": 11,
+        "sharedContextHash": "a96d680c7a33c0782d08021580e05f5888f6dbbb920d8991ac07aa5acfdba6d7"
       },
       "classification": {
         "primary": "English/Usage and Sentence Skills/Error correction/Fill in the blanks",
@@ -2694,17 +2845,18 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "A"
         ],
         "optionTexts": [
-          "lay eggs"
+          "lay"
         ]
       },
       "revision": {
         "status": "official-final",
-        "revision": 1,
-        "contentRevision": 0,
+        "revision": 2,
+        "contentRevision": 1,
         "preparationScope": "english"
       }
     },
@@ -2715,12 +2867,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "f63e4fcea8bc7e25c56d52cc8173ce269feaecce5729e6e4d88e407985efa773",
-        "optionsHash": "6a913118d52c3939acf3e2adbeb7ece2b845e4ddea08ad3ba64421dacd4bdd70",
+        "sourceTextHash": "137f2ae1be832b5db3906604b8009d559cd372231c4c8eaf622bd775072e9479",
+        "optionsHash": "824bc1e8c7c6670ec09444b22fe4bc2041c9ab071f2f00eafef68b8c4833a892",
         "sourcePages": [
           13
         ],
-        "printedPage": 13
+        "printedPage": 13,
+        "sharedContextHash": "28a741656dd71287710f750997757f211babd847caf1bf1db89bf34b2cf0b9f8"
       },
       "classification": {
         "primary": "Science & Technology/Physics/Heat and Waves/Sound",
@@ -2744,11 +2897,12 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],
         "optionTexts": [
-          "Both Statement I and Statement II are individually true but Statement II is not the correct explanation of Statement I"
+          "Both the statements are individually true but Statement II is not the correct explanation of Statement I"
         ]
       },
       "revision": {
@@ -2765,12 +2919,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "ded54ab528a106513078d207aab01a6ad51db21c620bf916e9b7f39bb26865d4",
-        "optionsHash": "6a913118d52c3939acf3e2adbeb7ece2b845e4ddea08ad3ba64421dacd4bdd70",
+        "sourceTextHash": "94ef0afa0436692b14958c4aec5f812ea5500c9c33f074f859cb325b00599c03",
+        "optionsHash": "824bc1e8c7c6670ec09444b22fe4bc2041c9ab071f2f00eafef68b8c4833a892",
         "sourcePages": [
           13
         ],
-        "printedPage": 13
+        "printedPage": 13,
+        "sharedContextHash": "28a741656dd71287710f750997757f211babd847caf1bf1db89bf34b2cf0b9f8"
       },
       "classification": {
         "primary": "Science & Technology/Physics/Heat and Waves/Sound",
@@ -2794,11 +2949,12 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "A"
         ],
         "optionTexts": [
-          "Both Statement I and Statement II are individually true and Statement II is the correct explanation of Statement I"
+          "Both the statements are individually true and Statement II is the correct explanation of Statement I"
         ]
       },
       "revision": {
@@ -2815,12 +2971,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "595d7ce013889c9aff7db147ebd0302bd2a549067146f4cfdb56328d66241b10",
-        "optionsHash": "6a913118d52c3939acf3e2adbeb7ece2b845e4ddea08ad3ba64421dacd4bdd70",
+        "sourceTextHash": "3ed915d3818b4ecbc304f4ad2d38065b9f0ca639ea058b0b5e3f6fc229606135",
+        "optionsHash": "824bc1e8c7c6670ec09444b22fe4bc2041c9ab071f2f00eafef68b8c4833a892",
         "sourcePages": [
           13
         ],
-        "printedPage": 13
+        "printedPage": 13,
+        "sharedContextHash": "28a741656dd71287710f750997757f211babd847caf1bf1db89bf34b2cf0b9f8"
       },
       "classification": {
         "primary": "History/Modern India & National Movement/Early Nationalism/Congress foundation",
@@ -2844,11 +3001,12 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],
         "optionTexts": [
-          "Both Statement I and Statement II are individually true but Statement II is not the correct explanation of Statement I"
+          "Both the statements are individually true but Statement II is not the correct explanation of Statement I"
         ]
       },
       "revision": {
@@ -2865,12 +3023,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "53f27bbc3b593b686a863d28b6f35436920b85c2baac1db7a2d8a426dc03046b",
-        "optionsHash": "6a913118d52c3939acf3e2adbeb7ece2b845e4ddea08ad3ba64421dacd4bdd70",
+        "sourceTextHash": "25d442491e822d43ded3a34a55852107b6b792051da9e256b3872a21a4e049c5",
+        "optionsHash": "824bc1e8c7c6670ec09444b22fe4bc2041c9ab071f2f00eafef68b8c4833a892",
         "sourcePages": [
           13
         ],
-        "printedPage": 13
+        "printedPage": 13,
+        "sharedContextHash": "28a741656dd71287710f750997757f211babd847caf1bf1db89bf34b2cf0b9f8"
       },
       "classification": {
         "primary": "History/Modern India & National Movement/Early Nationalism/Congress foundation",
@@ -2894,6 +3053,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -2915,12 +3075,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "801d89cc4ffb311f1e38042c91b33b30768bab4bb72c69cac724b00cea508936",
-        "optionsHash": "6a913118d52c3939acf3e2adbeb7ece2b845e4ddea08ad3ba64421dacd4bdd70",
+        "sourceTextHash": "0d4794b01731a8bbad9678c28a6578ba48150b4e92a26eef4fc4811f9a0b489a",
+        "optionsHash": "824bc1e8c7c6670ec09444b22fe4bc2041c9ab071f2f00eafef68b8c4833a892",
         "sourcePages": [
           13
         ],
-        "printedPage": 13
+        "printedPage": 13,
+        "sharedContextHash": "28a741656dd71287710f750997757f211babd847caf1bf1db89bf34b2cf0b9f8"
       },
       "classification": {
         "primary": "Geography/Physical Geography/Geomorphic Processes and Landforms/Major Landform Types",
@@ -2944,11 +3105,12 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],
         "optionTexts": [
-          "Both Statement I and Statement II are individually true but Statement II is not the correct explanation of Statement I"
+          "Both the statements are individually true but Statement II is not the correct explanation of Statement I"
         ]
       },
       "revision": {
@@ -2965,12 +3127,13 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "5edc60437c52023ec7f33fa058b961afaebcb807aa3ba528a21a7b558fc3fa92",
-        "optionsHash": "6a913118d52c3939acf3e2adbeb7ece2b845e4ddea08ad3ba64421dacd4bdd70",
+        "sourceTextHash": "3c9344f2e3724762f891f89f8207f3e3c42738bc879c1272b32341f98add356f",
+        "optionsHash": "824bc1e8c7c6670ec09444b22fe4bc2041c9ab071f2f00eafef68b8c4833a892",
         "sourcePages": [
           13
         ],
-        "printedPage": 13
+        "printedPage": 13,
+        "sharedContextHash": "28a741656dd71287710f750997757f211babd847caf1bf1db89bf34b2cf0b9f8"
       },
       "classification": {
         "primary": "Geography/Physical Geography/Geomorphic Processes and Landforms/Major Landform Types",
@@ -2994,11 +3157,12 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "A"
         ],
         "optionTexts": [
-          "Both Statement I and Statement II are individually true and Statement II is the correct explanation of Statement I"
+          "Both the statements are individually true and Statement II is the correct explanation of Statement I"
         ]
       },
       "revision": {
@@ -3044,6 +3208,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "A"
         ],
@@ -3094,6 +3259,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],
@@ -3144,6 +3310,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "A"
         ],
@@ -3194,6 +3361,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -3244,6 +3412,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "A"
         ],
@@ -3265,7 +3434,7 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "380cb86ce2bb46a1d12bddfc5656dabe305b5f09d7aba414028f718103a8fc6a",
+        "sourceTextHash": "cd1183bd1aa191a0896737dc6e63fbc4eccd0eff5c47b3f2eaa8fdc6146ce006",
         "optionsHash": "31b76b5aaefc4c271772ae6cba7d0e7aa1f7e2ee5b8afca75c0516c248ff46f8",
         "sourcePages": [
           15
@@ -3294,6 +3463,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],
@@ -3303,8 +3473,8 @@
       },
       "revision": {
         "status": "official-final",
-        "revision": 1,
-        "contentRevision": 0,
+        "revision": 2,
+        "contentRevision": 1,
         "preparationScope": "science"
       }
     },
@@ -3316,7 +3486,7 @@
       "reproduction": {
         "approved": true,
         "sourceTextHash": "176be6284dfee9db7d594f0890ce11a9e6b20d259bb9b912e8559520f25be44e",
-        "optionsHash": "5638d6e8794de802a251db9f38a415521c0811fa0e72c1a169e6ac667a1fc778",
+        "optionsHash": "78cf4320ffd3da3d5f430bd0437b5ae79f152357dca587f7d4b6dabce4d22e9f",
         "sourcePages": [
           15
         ],
@@ -3344,6 +3514,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "D"
         ],
@@ -3366,7 +3537,7 @@
       "reproduction": {
         "approved": true,
         "sourceTextHash": "076dfa893dd8011b1f2fb9deefc5e3e1261e2167dfe534ea5cd9eeec5a7cb188",
-        "optionsHash": "526701fe8b45e62c46554fc5b30378f7a161ab56d781965d8637300f15c14d38",
+        "optionsHash": "905f97b912aafbece9331ebaacd8f94a520dc57e3094bf4104f7b8822b4e33bc",
         "sourcePages": [
           15
         ],
@@ -3394,6 +3565,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -3403,8 +3575,8 @@
       },
       "revision": {
         "status": "official-final",
-        "revision": 1,
-        "contentRevision": 0,
+        "revision": 2,
+        "contentRevision": 1,
         "preparationScope": "science"
       }
     },
@@ -3416,7 +3588,7 @@
       "reproduction": {
         "approved": true,
         "sourceTextHash": "1579679430213fa7817079b41214ccb705b3b200cd4311ed92ab3a664ecd9a9b",
-        "optionsHash": "44ce26932704dc80bc61ca5b89763618628fd305bb5a42a7056975fd902f236c",
+        "optionsHash": "37582636a3e212f967eec562fa8192f2126e8947bbf5d6f43219d7c90babac8f",
         "sourcePages": [
           15
         ],
@@ -3444,6 +3616,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],
@@ -3453,8 +3626,8 @@
       },
       "revision": {
         "status": "official-final",
-        "revision": 1,
-        "contentRevision": 0,
+        "revision": 2,
+        "contentRevision": 1,
         "preparationScope": "science"
       }
     },
@@ -3466,7 +3639,7 @@
       "reproduction": {
         "approved": true,
         "sourceTextHash": "a0d628364ba07a3172cce4da6efe7197e15a812b421e58eedc634f14e0f9588a",
-        "optionsHash": "c1d8c83f5c2606bad4d3fb45e2a02babce6452e6822b88b8876d02fa8b70c198",
+        "optionsHash": "d67806a6e6c32b64d804c97c1ea26caaf6c412d9a9ccf48bced86d277e770fd3",
         "sourcePages": [
           17
         ],
@@ -3494,6 +3667,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -3503,8 +3677,8 @@
       },
       "revision": {
         "status": "official-final",
-        "revision": 1,
-        "contentRevision": 0,
+        "revision": 2,
+        "contentRevision": 1,
         "preparationScope": "science"
       }
     },
@@ -3544,6 +3718,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "D"
         ],
@@ -3594,6 +3769,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "A"
         ],
@@ -3615,7 +3791,7 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "9975bf83d8cdcec8ff2e1d722399fff3816118821d2f573d5427d3a8c259e89a",
+        "sourceTextHash": "7704d3c31e0022c319b47734bd908ac3a54678926dcef6a21435c45c529507b9",
         "optionsHash": "f23a8bfcd12d448477d82f75a765bd7b3235dd48dbebdbc2304882eaca098cc2",
         "sourcePages": [
           17
@@ -3644,6 +3820,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -3666,7 +3843,7 @@
       "reproduction": {
         "approved": true,
         "sourceTextHash": "717c97f6e7c3263bdcfee8bf8a6b6c6b107de29be01b4a819028a9e62d731491",
-        "optionsHash": "9c3be1846c3e95ce1100244632641a21c673af4f74a464da8e7940abecf608cb",
+        "optionsHash": "a61365abce883f24514f0b7c0245a44d3d0026315bed028d7c26725dc545c44c",
         "sourcePages": [
           17
         ],
@@ -3694,6 +3871,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],
@@ -3703,8 +3881,8 @@
       },
       "revision": {
         "status": "official-final",
-        "revision": 1,
-        "contentRevision": 0,
+        "revision": 2,
+        "contentRevision": 1,
         "preparationScope": "science"
       }
     },
@@ -3715,7 +3893,7 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "fee4d8a848967d830a37e843bb4941f1bb63d6cb29f3226efaa5eb437342d38c",
+        "sourceTextHash": "ac38e3204f4a686de00dfa742bc63eca55a43155ecccba10c03709f65fac48b0",
         "optionsHash": "77217285efae8b4ad162bacb8e2acde56475800a66fc07ab1518a4ec5fba80d9",
         "sourcePages": [
           17
@@ -3744,6 +3922,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "A"
         ],
@@ -3766,7 +3945,7 @@
       "reproduction": {
         "approved": true,
         "sourceTextHash": "d9140fd6044863be722585ce538083b8dcc8eacd63757dfb7e059dea5a5a54e8",
-        "optionsHash": "9e61c33d56d1b79a62387c4972eb9cfc73270422cb4ff2d16155da1a99c7bdfa",
+        "optionsHash": "0ba89b4c536a80aad38f4926755315f124f4a19253a8980289223d90d3ca9f15",
         "sourcePages": [
           17
         ],
@@ -3794,17 +3973,18 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],
         "optionTexts": [
-          "1.6 × 10⁻¹⁹ J"
+          "1.6 × 10⁻¹⁶ J"
         ]
       },
       "revision": {
         "status": "official-final",
-        "revision": 1,
-        "contentRevision": 0,
+        "revision": 2,
+        "contentRevision": 1,
         "preparationScope": "science"
       }
     },
@@ -3815,7 +3995,7 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "e5ba533e2c44725f5909053f867d435670d43881b16d39316000c819f78387c2",
+        "sourceTextHash": "4772fe4f9c83982b86d47d5bf85411f323083cd69c51adce7486f8100a84f53a",
         "optionsHash": "243d6fbd07e6754d091b43a983c0b25d483960abe660e86593c5bfbb94c0f6e4",
         "sourcePages": [
           17
@@ -3844,6 +4024,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],
@@ -3853,8 +4034,8 @@
       },
       "revision": {
         "status": "official-final",
-        "revision": 1,
-        "contentRevision": 0,
+        "revision": 2,
+        "contentRevision": 1,
         "preparationScope": "gs"
       }
     },
@@ -3894,6 +4075,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "D"
         ],
@@ -3915,7 +4097,7 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "426ba7963eeec92747d5c8f89ceddeea6a3d09ae73b2007fe7232bf499efbc05",
+        "sourceTextHash": "eecb791ba3a8493183157dae1117af34e7eea777240733455c05026175dfcf2b",
         "optionsHash": "ffe359eb989d80c2ebc0022d2a188eeefff9d9946cbd68a713c449a2755dc4c8",
         "sourcePages": [
           19
@@ -3944,6 +4126,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -3994,6 +4177,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "D"
         ],
@@ -4015,7 +4199,7 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "d0e830e9eb9c1ccf64d2790a4d994012e8550146461a8bd9b6b47495f9f4f3a9",
+        "sourceTextHash": "1af8a42e0f8c37f20b171bc0e0cb0a4c8982876471617b24fa1ba441704a5e82",
         "optionsHash": "28e7a26a0160c02ebc3c3377ee635edcb53e698a748e8795780a5a17a8bf8533",
         "sourcePages": [
           19
@@ -4044,6 +4228,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],
@@ -4094,6 +4279,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -4144,6 +4330,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "A"
         ],
@@ -4194,6 +4381,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "D"
         ],
@@ -4244,6 +4432,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "D"
         ],
@@ -4294,6 +4483,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "A"
         ],
@@ -4315,7 +4505,7 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "074cafbe781e54744d96202d2db399d94ec2215eb4dee4c0827db8db30160518",
+        "sourceTextHash": "9af6402fc3260ba276a78e5baabaf53206e5b41507d1c1b1a61806fa4b5d5875",
         "optionsHash": "bfb6bcddf054ee27801e58b80fc553a2571f039cf69138d01de980b291b0e444",
         "sourcePages": [
           21
@@ -4344,6 +4534,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "D"
         ],
@@ -4394,6 +4585,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "A"
         ],
@@ -4444,6 +4636,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "A"
         ],
@@ -4494,6 +4687,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],
@@ -4544,6 +4738,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "D"
         ],
@@ -4565,12 +4760,14 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "75dda0cc093ef4653f7f7ea071c7ec92fa0d48461e2efb160c8dc35a4acfe5d8",
-        "optionsHash": "68b292830c8e8070059d26d947feae771f25deeafaf8e39a6c6dbb75c9262e30",
+        "sourceTextHash": "fc562259438c106174de3d0784d32f21152280b16acea19b4b4bb93b1591a5c0",
+        "optionsHash": "442842117296a546899e8f643847c352b758dc986f82c9ed53afb075e0383357",
         "sourcePages": [
           21
         ],
-        "printedPage": 21
+        "printedPage": 21,
+        "figureAsset": "/figures/nda-2018-ii-q88-restored.png",
+        "figureSha256": "8fcf8a79c3612846bed38942fa2c81603ca1e3e496c8cb3cf5d697e4e75e4326"
       },
       "classification": {
         "primary": "Science & Technology/Physics/Light and Electricity/Current electricity",
@@ -4594,17 +4791,18 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],
         "optionTexts": [
-          "R"
+          "(3/5)R"
         ]
       },
       "revision": {
         "status": "official-final",
-        "revision": 1,
-        "contentRevision": 0,
+        "revision": 2,
+        "contentRevision": 1,
         "preparationScope": "science"
       }
     },
@@ -4644,6 +4842,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -4665,7 +4864,7 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "a3ca6bf61e3a07d33266f137cc66bdebb03bad471d8f029de1a0533c067ba395",
+        "sourceTextHash": "0edddbb3ed47242a8413fb86bdfcae2501aa9e13108920d686fe66399a1abbab",
         "optionsHash": "2dcaa1dcf1c288eed5cb3d21c2d5fae0c39d04790f580a3322b9247b787d18b3",
         "sourcePages": [
           23
@@ -4694,6 +4893,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],
@@ -4744,6 +4944,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],
@@ -4794,6 +4995,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -4815,12 +5017,14 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "58d3f4f7a45606d5beedbbe0cd9afe63194bdb488a8fa07e89a0c84d3d5d4282",
-        "optionsHash": "df5f05c1ea5aa29113662eeac090b7d04bbcb7dc8d4fda371dfae6085803858c",
+        "sourceTextHash": "77c1e360ae491147cc9eea888365b41efee73958e38fb0d2da626cae2a446f82",
+        "optionsHash": "af8e6b85256d314827e0a704255255e204aced8221347635003a10aef88a7859",
         "sourcePages": [
           23
         ],
-        "printedPage": 23
+        "printedPage": 23,
+        "figureAsset": "/figures/nda-2018-ii-q93-restored.png",
+        "figureSha256": "ac15f39adc71929e178c29cd39c198f45c5cc11a8245f55ca83e99f424aaa57f"
       },
       "classification": {
         "primary": "Science & Technology/Biology/Cell and Genetics/Cell structure",
@@ -4844,17 +5048,18 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],
         "optionTexts": [
-          "R₁ &lt; R3 &lt; R2"
+          "R₁ < R₃ < R₂"
         ]
       },
       "revision": {
         "status": "official-final",
-        "revision": 1,
-        "contentRevision": 0,
+        "revision": 2,
+        "contentRevision": 1,
         "preparationScope": "science"
       }
     },
@@ -4866,7 +5071,7 @@
       "reproduction": {
         "approved": true,
         "sourceTextHash": "7203db72a8146672d4edaf017d5b2e04e88e911c31db551e67bbebe5899a81f5",
-        "optionsHash": "f3618b29bd163487b1f04a186520ab1853406b709deb8ca13418c63c864e6c1c",
+        "optionsHash": "4e6465ad6ea4961f26ccab5d762a85f9e223f58f3d15ae0abc905cc3dd57ea45",
         "sourcePages": [
           25
         ],
@@ -4894,6 +5099,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "D"
         ],
@@ -4903,8 +5109,8 @@
       },
       "revision": {
         "status": "official-final",
-        "revision": 1,
-        "contentRevision": 0,
+        "revision": 2,
+        "contentRevision": 1,
         "preparationScope": "science"
       }
     },
@@ -4944,6 +5150,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -4965,7 +5172,7 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "f85a853d0cc4b6445bd2fe2c57b85689c0f765cd6c5018a99f26e12c661df6fd",
+        "sourceTextHash": "59ea6ab9a305ae732b79ea877ac81ea030b195cc918c3629544bcf89e5d0a608",
         "optionsHash": "41a012f7208a241bf9cf9ba0e186761f52435fd5185e032d2745a29fe0606d44",
         "sourcePages": [
           25
@@ -4994,6 +5201,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],
@@ -5015,7 +5223,7 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "6aaad6930db808046466c86a8701c06cec635d63be280705b03293539aa22d24",
+        "sourceTextHash": "fc3ea8faffc8b1a80a944b5f1dcee371a98ab2fb237994c588ceb79a78ca3b81",
         "optionsHash": "ce602099350f807cc291c6baace156497c3c0c14c1420e7985310ed3ef2ad6d1",
         "sourcePages": [
           25
@@ -5044,6 +5252,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -5094,6 +5303,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "D"
         ],
@@ -5144,6 +5354,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "D"
         ],
@@ -5194,6 +5405,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -5215,7 +5427,7 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "4b5d79fd150045f441e369c3b4410d27b5754d4819ad98887276d9b3a49cc7f3",
+        "sourceTextHash": "3730d3a2001ed402c9e37a0a8a4c27348cf2b42875c5b8431faa1f9723b36618",
         "optionsHash": "41a012f7208a241bf9cf9ba0e186761f52435fd5185e032d2745a29fe0606d44",
         "sourcePages": [
           27
@@ -5244,6 +5456,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],
@@ -5294,6 +5507,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -5344,6 +5558,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -5394,6 +5609,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -5444,6 +5660,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],
@@ -5494,6 +5711,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "A"
         ],
@@ -5544,6 +5762,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -5566,7 +5785,7 @@
       "reproduction": {
         "approved": true,
         "sourceTextHash": "18c43db1c583cfd91827f09f19605a6ba0903e21dd0cb6e7d7870eec3c134db0",
-        "optionsHash": "14542281df0c7ba206b0cfbc416e7f3981b675e16041cdcb105347d57f3fce62",
+        "optionsHash": "652a816921193c7c260a563485d78327d6e3069cda18c0bd54962e6d9b1950e8",
         "sourcePages": [
           29
         ],
@@ -5594,6 +5813,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "A"
         ],
@@ -5603,8 +5823,8 @@
       },
       "revision": {
         "status": "official-final",
-        "revision": 1,
-        "contentRevision": 0,
+        "revision": 2,
+        "contentRevision": 1,
         "preparationScope": "science"
       }
     },
@@ -5615,12 +5835,14 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "f5786e7e1a5a2eee70c7e04621d1415b7ba286994cdf95520dfc5038c6ceb45a",
+        "sourceTextHash": "24d1ad177b2720d21d33019340446d62205a14fecdacba246ec419ce67646102",
         "optionsHash": "f0c3b012e57d5ac38347bd2c859a8cfde04dac182fd3ef42f508f1ce810c7e07",
         "sourcePages": [
           31
         ],
-        "printedPage": 31
+        "printedPage": 31,
+        "figureAsset": "/figures/nda-2018-ii-q109.png",
+        "figureSha256": "368926bbe9d9560073d535a933dd41d69f2d2cbf8b2d48c87bd24c94e7209dfb"
       },
       "classification": {
         "primary": "Science & Technology/Physics/Light and Electricity/Optics",
@@ -5644,6 +5866,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "D"
         ],
@@ -5653,8 +5876,8 @@
       },
       "revision": {
         "status": "official-final",
-        "revision": 1,
-        "contentRevision": 0,
+        "revision": 2,
+        "contentRevision": 1,
         "preparationScope": "science"
       }
     },
@@ -5694,6 +5917,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "A"
         ],
@@ -5715,12 +5939,14 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "5aaaf32b56ad5c0ef299da839173fffd5face4cc5eb27cb69cb2317793aaa79d",
+        "sourceTextHash": "3004761f03ff113e9525deb68b71ad19196653d085214f4da83a43182f8ae44a",
         "optionsHash": "550521d330735657a5f68ed73fbb757b773d9252e593bb0b2235b14325e23ed9",
         "sourcePages": [
           31
         ],
-        "printedPage": 31
+        "printedPage": 31,
+        "figureAsset": "/figures/nda-2018-ii-q111.png",
+        "figureSha256": "7f080f669542cb1d53c598a362b9ec21ec1a210b6dd41ee9c029172cc7a846db"
       },
       "classification": {
         "primary": "Polity & Governance/Constitutional Foundations/Constitutional Structure/Salient features",
@@ -5744,6 +5970,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -5753,8 +5980,8 @@
       },
       "revision": {
         "status": "official-final",
-        "revision": 1,
-        "contentRevision": 0,
+        "revision": 2,
+        "contentRevision": 1,
         "preparationScope": "gs"
       }
     },
@@ -5766,7 +5993,7 @@
       "reproduction": {
         "approved": true,
         "sourceTextHash": "d9007309a065e3018ef7c8d40a0102abc4187c07f58a3b6d38cb46f0cb62be65",
-        "optionsHash": "04cb6b8077c59b58c50d3b2a77de8876e8ca9ad0e89b63cf511b4c2231296c19",
+        "optionsHash": "78281e3a129cc8c758ccc02d825d580a4443273db4fb9bbe23a84d64ccc73e6d",
         "sourcePages": [
           31
         ],
@@ -5794,6 +6021,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],
@@ -5803,8 +6031,8 @@
       },
       "revision": {
         "status": "official-final",
-        "revision": 1,
-        "contentRevision": 0,
+        "revision": 2,
+        "contentRevision": 1,
         "preparationScope": "gs"
       }
     },
@@ -5815,8 +6043,8 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "f17bc37fcb7007ffde1d5b62ffa2a3cb5a7bb49c5e9b30015c92fd36ecfc7934",
-        "optionsHash": "70d427dc997a7cbc39556354b6051f3a4737dad24eac4e60c9d1490247dfe8ba",
+        "sourceTextHash": "de56e06ea1c60d793ff0cd03a54298caf3ccdf168abee8db2a206cff7b5c3391",
+        "optionsHash": "735a5679ab201aad49c52cfbf5de7ee46aa49a9819250984270cd052967adf68",
         "sourcePages": [
           33
         ],
@@ -5844,17 +6072,18 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "A"
         ],
         "optionTexts": [
-          "v₁ is 1.5 times v₂"
+          "v₁ is 1.5 times v₂."
         ]
       },
       "revision": {
         "status": "official-final",
-        "revision": 1,
-        "contentRevision": 0,
+        "revision": 2,
+        "contentRevision": 1,
         "preparationScope": "gs"
       }
     },
@@ -5894,6 +6123,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -5915,7 +6145,7 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "e775402c4d41f0535faca1bb8cda6f9bae141d8828fd83b5bc02036d3b61134c",
+        "sourceTextHash": "fac5d3de874f8dd45fcb9d9fca83be84e1305ca53b5ba59e38cf6298042ec3fd",
         "optionsHash": "b29c9a32fca00f4a92d6b154b8d45067f4d80210d2a766e63d9af4df7b3cdb3a",
         "sourcePages": [
           33
@@ -5944,6 +6174,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "A"
         ],
@@ -5965,7 +6196,7 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "281f0f1df4a5adea639e7c127fcfc55d3ffc067e88e6e572133a5161f7d81415",
+        "sourceTextHash": "15d344e9c7ed2964b5dcc3d1430d703b406dfcc9bbf9f1b073615150af70d31b",
         "optionsHash": "114f114128fe7d510e5fe4490a68a4d094c5d624d47770fd4ecd5666eae4ee12",
         "sourcePages": [
           33
@@ -5994,6 +6225,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "D"
         ],
@@ -6015,8 +6247,8 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "64d81a711c62d1fbb2f6e9c6a4aea2e6bf2c01879900523c88b38decc2f6330d",
-        "optionsHash": "ce558e90292e6b1d16b7e682d3424e4d2be14d1c5e07c64db90028443fab2011",
+        "sourceTextHash": "9889399916546927ec5fa14c0d594de20513486034b83729fc7727ddbbdd7e6b",
+        "optionsHash": "ca4931a8f2951afad623ad828536f96b2c2801c05e252fcb69c39abb32dd5054",
         "sourcePages": [
           33
         ],
@@ -6044,6 +6276,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -6053,8 +6286,8 @@
       },
       "revision": {
         "status": "official-final",
-        "revision": 1,
-        "contentRevision": 0,
+        "revision": 2,
+        "contentRevision": 1,
         "preparationScope": "gs"
       }
     },
@@ -6094,6 +6327,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -6144,6 +6378,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "D"
         ],
@@ -6194,6 +6429,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -6244,6 +6480,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "A"
         ],
@@ -6294,6 +6531,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -6344,6 +6582,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -6394,6 +6633,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "D"
         ],
@@ -6415,7 +6655,7 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "6aaa3bbf8ae7b70046bd0414a3b891744e00f5506e82c590e663dbd851f859f6",
+        "sourceTextHash": "9ff9fe10b9db31c4122d8f004a2438e8202d1882e50ceb1f3a7c4db4004f583e",
         "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
         "sourcePages": [
           37
@@ -6444,6 +6684,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "A"
         ],
@@ -6453,8 +6694,8 @@
       },
       "revision": {
         "status": "official-final",
-        "revision": 1,
-        "contentRevision": 0,
+        "revision": 2,
+        "contentRevision": 1,
         "preparationScope": "gs"
       }
     },
@@ -6465,7 +6706,7 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "2630f8ff3155fdc51a258932fc80b2b357c667aaad3651dc4b567d6e385f252a",
+        "sourceTextHash": "3bef7fcffa38dff07e67a01937375545a7d3b2a2f1b802b0705265804515bc85",
         "optionsHash": "b64c3559db90a40291c3fee774ad547241f5e6b03c352d4c07c3aae164942f61",
         "sourcePages": [
           37
@@ -6494,6 +6735,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -6544,6 +6786,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -6594,6 +6837,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "D"
         ],
@@ -6644,6 +6888,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],
@@ -6694,6 +6939,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "A"
         ],
@@ -6715,12 +6961,12 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "b1ae9ccf0dbcd5dc3c8203bfc67e97b910e417a91d916301955e75dd6d7dc62f",
+        "sourceTextHash": "934d247893de244d67ef5dc7cd652cf2ba42b2bb4a55182ec067a57d64a7dc6e",
         "optionsHash": "67fbf74ee6328923424bb9dd44f61182b397cba1c24d66e4da0a7d5f286de214",
         "sourcePages": [
-          37
+          39
         ],
-        "printedPage": 37
+        "printedPage": 39
       },
       "classification": {
         "primary": "History/Modern India & National Movement/Early Nationalism/Congress foundation",
@@ -6744,6 +6990,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -6794,6 +7041,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "D"
         ],
@@ -6844,6 +7092,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],
@@ -6894,6 +7143,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "A"
         ],
@@ -6944,6 +7194,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],
@@ -6994,6 +7245,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -7044,6 +7296,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -7094,6 +7347,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -7144,6 +7398,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],
@@ -7194,6 +7449,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -7244,6 +7500,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],
@@ -7294,6 +7551,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],
@@ -7344,6 +7602,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -7394,6 +7653,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -7418,9 +7678,9 @@
         "sourceTextHash": "61c75380395d2b27802add5201c6993c680a7998e41c080fb8229f84effe3fd6",
         "optionsHash": "fe69e63ba59a4ee6a256c6a70e22eabe444d3b50cfe22f10ab62b5c2448c67b4",
         "sourcePages": [
-          41
+          43
         ],
-        "printedPage": 41
+        "printedPage": 43
       },
       "classification": {
         "primary": "Science & Technology/Biology/Human Physiology/Nutrition and digestion",
@@ -7444,6 +7704,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],
@@ -7494,6 +7755,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "A"
         ],
@@ -7515,7 +7777,7 @@
       "disposition": "official-final",
       "reproduction": {
         "approved": true,
-        "sourceTextHash": "6a89ad33d15dd164604378c57b7d8825e7e65d7713a2e73dac8a2dd781119b22",
+        "sourceTextHash": "690a5af6cab9627946b73df170d4d4279eb152f810d8e4fd3e031f80324475cb",
         "optionsHash": "4b956c7df87b28427d33b72d027307f954ec8fd867cfaf6dc2bb9e705a863790",
         "sourcePages": [
           43
@@ -7544,6 +7806,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -7553,8 +7816,8 @@
       },
       "revision": {
         "status": "official-final",
-        "revision": 1,
-        "contentRevision": 0,
+        "revision": 2,
+        "contentRevision": 1,
         "preparationScope": "gs"
       }
     },
@@ -7594,6 +7857,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "D"
         ],
@@ -7644,6 +7908,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "C"
         ],
@@ -7694,6 +7959,7 @@
         "dropped": 0,
         "scored": 150,
         "authentication": "UPSC NDA/NA II 2018 GAT Series A final answer-key table, preserved through the National Digital Library record; the rendered header identifies NDA-II-2018, Series A, GAT, 150 items and NIL dropped.",
+        "issuerArchiveUrl": "https://web.archive.org/web/20190921174109id_/https://www.upsc.gov.in/sites/default/files/AnsKey-NDA-II-18-GAT.pdf",
         "officialAcceptedOptions": [
           "B"
         ],

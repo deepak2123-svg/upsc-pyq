@@ -69,7 +69,8 @@ test('the audited 95 preserve original paper content, answers, figures and eligi
     assert.ok(question && source, row.questionId);
     assert.ok(matchesReviewedSourceText(question,row.expectedSourceTextHash),row.questionId);
     if (question.sourceTextHash !== row.expectedSourceTextHash) {
-      assert.equal(source.source.restoredFromSourceTextHash,row.expectedSourceTextHash,row.questionId);
+      assert.equal(source.source.restoredFromSourceTextHash ?? source.source.previousSourceEvidence?.sourceTextHash,
+        row.expectedSourceTextHash, row.questionId);
       assert.ok(!matchesReviewedSourceText({...question,sourceTextHash:'0'.repeat(64)},row.expectedSourceTextHash),row.questionId);
     }
     for (const field of [

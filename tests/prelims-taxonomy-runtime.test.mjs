@@ -176,7 +176,7 @@ test('review ledger checks hashes and separates preserved decisions, fresh passe
   official.push(...JSON.parse(fs.readFileSync('content/nda-2014-ii-official-paper.json')).questions);
   const oldIds=new Set([...bank,...imports].map(q=>q.id));
   const byId=new Map([...bank,...imports,...official.filter(q=>!oldIds.has(q.id))].map(q=>[q.id,q]));
-  const restoredRecordHashes = Object.assign({}, ...['nda-2015-ii','nda-2018-i'].map(paperId =>
+  const restoredRecordHashes = Object.assign({}, ...['nda-2015-ii','nda-2018-i','nda-2018-ii'].map(paperId =>
     JSON.parse(fs.readFileSync(`content/audits/${paperId}-source-restoration.json`)).previousRecordHashes));
   assert.equal(new Set(ledger.records.map(r=>r.questionId)).size,ledger.records.length);
   assert.equal(ledger.pilotSubjects.length,9);

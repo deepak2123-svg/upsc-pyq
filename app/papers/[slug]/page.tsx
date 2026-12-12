@@ -34,11 +34,11 @@ import nda2023IIMathematics from '../../../content/nda-2023-ii-mathematics-offic
 import {getPreparationInventory} from '../../../lib/preparation-catalog';
 import {questionEligible} from '../../../lib/question-review';
 import type {PracticeRecipeV4,PracticeRecipeV5} from '../../../lib/practice-types';
-import {NDA_2018_I_GAT_PAPER_KEY,reviewedCapfPaperBySlug,reviewedCsePaperBySlug,reviewedCsePaperSlugs,reviewedNdaMathematicsPaperBySlug,reviewedNdaMathematicsPaperSlugs,resolvePaperKeys} from '../../../lib/paper-practice-catalog';
+import {reviewedCapfPaperBySlug,reviewedCsePaperBySlug,reviewedCsePaperSlugs,reviewedNdaMathematicsPaperBySlug,reviewedNdaMathematicsPaperSlugs,resolvePaperKeys,sectionedNdaGatPaperKey} from '../../../lib/paper-practice-catalog';
 import {csePaperName,paperScoringExclusionNotice} from '../../../lib/cse-paper';
 
-type PaperQuestion={id:string;questionNumber:number;preparationScope:string};
-type PaperData={paperId:string;questions:PaperQuestion[];evidence?:{status:string;series?:string;url?:string;asset?:string|null;sha256?:string|null}};
+type PaperQuestion={id:string;questionNumber:number;preparationScope:string;source?:{ originalPdfUrl?:string }};
+type PaperData={paperId:string;questions:PaperQuestion[];evidence?:{status:string;series?:string;url?:string;asset?:string|null;sha256?:string|null;issuerArchiveUrl?:string}};
 const papers:Record<string,{data:PaperData;title:string;summary:string;notice:string}>={
  'cds-2025-i-gk': {data: cds2025IGkDraft, title: 'CDS I 2025 · General Knowledge', summary: '120 available / 120 source questions · Series A', notice: 'All 120 questions are scored against the official final Series A key.'},
  'nda-2023-ii-mathematics':{data:nda2023IIMathematics,title:'NDA II 2023 · Mathematics',summary:'120 available / 120 source questions · Paper I · Series A',notice:'All 120 questions are scored against the official final Series A Mathematics key.'},
@@ -102,9 +102,10 @@ export default async function PastPaperPage({params}:{params:Promise<{slug:strin
  const mathematics=paper.data.paperId.endsWith('-mathematics');
  const gatSections = [['Full GAT', null], ['English', 'english'], ['Science', 'science'], ['GS', 'gs']] as const;
  let choices: { label: string; count: number; recipe: PracticeRecipeV4 | PracticeRecipeV5 }[];
- if (slug === 'nda-2018-i-gat') {
+ const sectionedGatKey = sectionedNdaGatPaperKey(slug);
+ if (sectionedGatKey) {
   choices = gatSections.flatMap(([label, section]) => {
-   const paperKeys = [NDA_2018_I_GAT_PAPER_KEY];
+   const paperKeys = [sectionedGatKey];
    const count = resolvePaperKeys(paperKeys, section ?? undefined).length;
    const recipe: PracticeRecipeV5 = {
     version: 5, paperKeys, order: 'newest', count: 'all', durationMinutes: 150,
@@ -130,12 +131,24 @@ export default async function PastPaperPage({params}:{params:Promise<{slug:strin
   });
  }
  const evidence=paper.data.evidence;
+ const bookletUrl=sectionedGatKey ? paper.data.questions[0]?.source?.originalPdfUrl : undefined;
+ const answerEvidenceUrl=evidence?.issuerArchiveUrl ?? evidence?.url;
  const official=evidence?.status==='official-final', provisional=evidence?.status==='official-provisional', archived=evidence?.status==='archived-final-key';
  return <><SiteHeader/><main className="original-paper-page"><Link href="/papers">← Practice official papers</Link>
   <header><div className="eyebrow">{official?'Official UPSC final key':provisional?'Official UPSC provisional key':archived?'Archived final key':'Independently verified'}{evidence?.series?` · Series ${evidence.series}`:''}</div><h1>{paper.title}</h1><p>{paper.summary}</p></header>
   <p className="original-paper-notice">{paper.notice} Original wording, question numbers and option order are preserved.</p>
   <OfficialPaperLauncher choices={choices} paperTitle={paper.title} timeLimitLabel={cds?'General Knowledge':mathematics?'Mathematics':'GAT'}/>
-  <details className="original-paper-provenance"><summary>Source and answer evidence</summary><p>{official?'The available questions use the preserved official UPSC final answer key.':provisional?'The available questions use the preserved official UPSC provisional answer key.':archived?'The complete post-examination key scan covers all four booklet series, records 149 scored questions and marks one withdrawal. Its original issuer URL was not recovered, so it is labelled as an archived final key.':'Available questions were retained after individual review.'}</p>{evidence?.url||evidence?.asset?<p>{evidence.url?<a href={evidence.url} target="_blank" rel="noreferrer">Answer evidence</a>:null}{evidence.url&&evidence.asset?' · ':null}{evidence.asset?<a href={evidence.asset} target="_blank" rel="noreferrer">Preserved copy</a>:null}</p>:null}{evidence?.sha256?<p>Key SHA-256: <code>{evidence.sha256}</code></p>:null}</details>
+  <details className="original-paper-provenance">
+   <summary>Source and answer evidence</summary>
+   <p>{official?'The available questions use the preserved official UPSC final answer key.':provisional?'The available questions use the preserved official UPSC provisional answer key.':archived?'The complete post-examination key scan covers all four booklet series, records 149 scored questions and marks one withdrawal. Its original issuer URL was not recovered, so it is labelled as an archived final key.':'Available questions were retained after individual review.'}</p>
+   {bookletUrl && <p><a href={bookletUrl} target="_blank" rel="noreferrer">Original bilingual booklet</a></p>}
+   {(answerEvidenceUrl || evidence?.asset) && <p>
+    {answerEvidenceUrl && <a href={answerEvidenceUrl} target="_blank" rel="noreferrer">{evidence?.issuerArchiveUrl ? 'Archived UPSC answer key' : 'Answer evidence'}</a>}
+    {answerEvidenceUrl && evidence?.asset && ' · '}
+    {evidence?.asset && <a href={evidence.asset} target="_blank" rel="noreferrer">Preserved copy</a>}
+   </p>}
+   {evidence?.sha256 && <p>Key SHA-256: <code>{evidence.sha256}</code></p>}
+  </details>
  </main></>;
 }
 

@@ -11,12 +11,10 @@ import { isCseCsat } from '../../../lib/cse-paper';
 import { allocateCustomPractice, CUSTOM_PRACTICE_MAX_QUESTIONS, customPracticeMix, customPracticePool, customPracticeViews } from "../../../lib/custom-practice";
 import { buildSelectionIndex } from "../../../lib/practice-selection";
 import { PYQ_EXAMS, getExamQuestions, getLegacyQuestionPath, getSubjectPracticeInventory, isPyqExam, pyqQuestions, type PracticeInventoryNode, type PyqExam, type PyqQuestion } from "../../../lib/pyq-catalog";
-import { NDA_2018_I_GAT_PAPER_KEY, isPaperPracticeKey, nda2018IGatSection, paperExclusionStatus, resolvePaperKeys } from '../../../lib/paper-practice-catalog';
+import { isPaperPracticeKey, isSectionedNdaGatPaper, ndaGatSourceSection, paperExclusionStatus, resolvePaperKeys } from '../../../lib/paper-practice-catalog';
 import { practiceQuestionMedia } from '../../../lib/practice-question-media';
 import { reviewedThematicClassification, reviewedThematicLeaves, thematicClassificationRevision } from '../../../lib/thematic-placement-releases';
 import { NDA_GAT_PAPER_SECTIONS, type CustomPracticeAllocation, type CustomPracticeQuota, type NdaGatPaperSection, type PracticeFrozenScope, type PracticePathSelection, type PracticeQuestion, type PracticeRecipe, type PracticeRecipeV2, type PracticeRecipeV5, type PracticeRecipeV6, type PracticeSnapshot } from "../../../lib/practice-types";
-
-const reviewedNdaGatPaperKeys = new Set(['NDA:II:GAT:2015', NDA_2018_I_GAT_PAPER_KEY]);
 
 function seededShuffle<T>(items: T[], seed: string) {
   let state = [...seed].reduce((value, character) => Math.imul(value ^ character.charCodeAt(0), 2654435761), 2166136261) >>> 0;
@@ -189,9 +187,9 @@ export async function POST(request: Request) {
     const paperKeys = [...new Set(input.paperKeys as string[])];
     let paperSection: NdaGatPaperSection | undefined;
     if (input.paperSection !== undefined) {
-      if (paperKeys.length !== 1 || paperKeys[0] !== NDA_2018_I_GAT_PAPER_KEY ||
+      if (paperKeys.length !== 1 || !isSectionedNdaGatPaper(paperKeys[0]) ||
           typeof input.paperSection !== 'string' || !Object.hasOwn(NDA_GAT_PAPER_SECTIONS, input.paperSection)) {
-        return NextResponse.json({ error: 'Choose a section of the NDA I 2018 GAT paper.' }, { status: 400 });
+        return NextResponse.json({ error: 'Choose a section of a supported NDA GAT paper.' }, { status: 400 });
       }
       paperSection = input.paperSection as NdaGatPaperSection;
     }
@@ -402,7 +400,7 @@ export async function POST(request: Request) {
   const selectedPreparation = 'version' in recipe && (recipe.version === 6 || recipe.version === 4) ? recipe.preparationExam : undefined;
   const selectedInventory = selectedPreparation ? getPreparationInventory(selectedPreparation) : undefined;
   const paperKeys = 'version' in recipe && recipe.version === 5 ? recipe.paperKeys : undefined;
-  const ndaGatKeys = paperKeys?.filter(key => reviewedNdaGatPaperKeys.has(key));
+  const ndaGatKeys = paperKeys?.filter(key => isSectionedNdaGatPaper(key) || key === 'NDA:II:GAT:2015');
   const ndaGatQuestionIds = ndaGatKeys?.length
     ? new Set(resolvePaperKeys(ndaGatKeys).map(question => question.id)) : undefined;
   const ndaGatInventory = ndaGatQuestionIds?.size ? getPreparationInventory('NDA') : undefined;
@@ -429,7 +427,7 @@ export async function POST(request: Request) {
         ? { scopeIds: recipe.paths.filter(item => item.exams.includes(question.exam)).map(item => item.subtopicId) }
         : undefined;
     const isReviewedNdaGatQuestion = ndaGatQuestionIds?.has(question.id);
-    const sourceSection = isReviewedNdaGatQuestion ? nda2018IGatSection(question.id) : undefined;
+    const sourceSection = isReviewedNdaGatQuestion ? ndaGatSourceSection(question.id) : undefined;
     const ndaGatPrimary = ndaGatInventory && isReviewedNdaGatQuestion
       ? reviewedThematicLeaves(ndaGatInventory, question.id).filter(row => row.role === 'primary' && row.viewId !== 'nda-maths') : [];
     // A native GAT badge follows the closest GAT view when the reviewed concept fits two of them.

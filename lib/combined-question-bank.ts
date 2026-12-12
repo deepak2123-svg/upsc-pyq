@@ -147,13 +147,22 @@ for (const [id, baseline] of capfBaselines) {
   }
 }
 const officialById=new Map(officialQuestions.map(q=>[q.id,q]));
-const nda2018RestoredSourceById = new Map(officialNda2018IPaper.questions.filter(question=>question.source.restoredFromSourceTextHash)
-  .map(question=>[question.id,question]));
+type RestoredSourceRecord = {
+  id: string;
+  sourceTextHash: string;
+  source: { restoredFromSourceTextHash?: string; previousSourceEvidence?: { sourceTextHash: string } };
+};
+const nda2018RestoredSourceById = new Map(
+  ([...officialNda2018IPaper.questions, ...officialNda2018IIPaper.questions] as RestoredSourceRecord[])
+    .filter(question => question.source.restoredFromSourceTextHash || question.source.previousSourceEvidence)
+    .map(question => [question.id, question]),
+);
 export function matchesReviewedSourceText(question: {id:string;sourceTextHash?:string}|undefined, expectedHash: string) {
   if (!question) return false;
   if (question.sourceTextHash === expectedHash) return true;
   const restored = nda2018RestoredSourceById.get(question.id);
-  return restored?.sourceTextHash === question.sourceTextHash && restored?.source.restoredFromSourceTextHash === expectedHash;
+  return restored?.sourceTextHash === question.sourceTextHash &&
+    (restored?.source.restoredFromSourceTextHash ?? restored?.source.previousSourceEvidence?.sourceTextHash) === expectedHash;
 }
 const priorIds=new Set(reviewedBaseQuestions.map(q=>q.id));
 export const combinedQuestions=[...reviewedBaseQuestions.map(question=>{

@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import released from '../content/thematic-placement-releases.json' with { type: 'json' };
+import restoredNda2018IIPaper from '../content/nda-2018-ii-official-paper.json' with { type: 'json' };
 import { acceptedAnswerOptions } from './answer-options';
 import type { PreparationInventory } from './preparation-catalog';
 import { isPreparationExam, type PreparationExam } from './preparation-exams';
@@ -95,6 +96,32 @@ export function matchesThematicQuestionEvidence(question: PyqQuestion, evidence:
   return question.sourceTextHash === evidence.expectedSourceTextHash &&
     createHash('sha256').update(JSON.stringify(question.options)).digest('hex') === evidence.expectedOptionsHash &&
     createHash('sha256').update(JSON.stringify(acceptedAnswerOptions(question).sort())).digest('hex') === evidence.expectedAnswerHash;
+}
+
+type RestoredOccurrence = Pick<PyqQuestion, 'id' | 'sourceTextHash' | 'options'> & {
+  source: { officialAcceptedOptions: string[]; previousSourceEvidence?: { sourceTextHash: string; optionsHash: string; answerHash: string } };
+};
+const nda2018IIHistory = new Map((restoredNda2018IIPaper.questions as RestoredOccurrence[])
+  .filter(question => question.source.previousSourceEvidence)
+  .map(question => [question.id, question]));
+const historicalNda2018IIRevisions = new Set([
+  'reviewed-science-library-corrections-v1',
+  'reviewed-all-exam-topic-corrections-v1',
+  'reviewed-all-exam-science-corrections-v1',
+]);
+
+/** Replay the verified before-state while a fresh release validates the restored source. */
+function matchesHistoricalNda2018IIEvidence(question: PyqQuestion, row: ReleasedPlacement, revision: string) {
+  if (!historicalNda2018IIRevisions.has(revision)) return false;
+  const restored = nda2018IIHistory.get(question.id);
+  const previous = restored?.source.previousSourceEvidence;
+  return restored && previous && previous.sourceTextHash === row.expectedSourceTextHash &&
+    previous.optionsHash === row.expectedOptionsHash && previous.answerHash === row.expectedAnswerHash &&
+    matchesThematicQuestionEvidence(question, {
+      expectedSourceTextHash: restored.sourceTextHash,
+      expectedOptionsHash: createHash('sha256').update(JSON.stringify(restored.options)).digest('hex'),
+      expectedAnswerHash: createHash('sha256').update(JSON.stringify([...restored.source.officialAcceptedOptions].sort())).digest('hex'),
+    });
 }
 
 const capfReviewsByQuestion = new Map<string, Map<string, ReleasedPlacement>>();
@@ -228,10 +255,10 @@ export function applyThematicPlacementReleases(
     }
   }
 
-  for (const { placements } of batches) for (const row of placements) {
+  for (const { revision, placements } of batches) for (const row of placements) {
     const question = questions.get(row.questionId);
     if (!question || !questionReview(question.id) || !questionEligible(question.id) ||
-        !matchesThematicQuestionEvidence(question, row) ||
+        !(matchesThematicQuestionEvidence(question, row) || matchesHistoricalNda2018IIEvidence(question, row, revision)) ||
         inventory.questionYearsById[question.id] !== question.year) {
       throw new Error('Question evidence changed or is ineligible for thematic release: ' + row.questionId);
     }

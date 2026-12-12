@@ -1,0 +1,787 @@
+{
+  "paperId": "nda-2018-ii-gat",
+  "reviewerId": "nda2018ii_adjudicator_3",
+  "checkedRelease": "nda-2018-ii-gat-thematic-v1",
+  "reviewedNeighborCount": 42,
+  "counts": {
+    "future-peer": 5,
+    "current-anchor": 3,
+    "exclude": 35,
+    "add-to-own-paper": 1
+  },
+  "certifiedPeerMovesRequired": [],
+  "boundaries": {
+    "fertilisation": {
+      "label": "Angiosperm fertilisation",
+      "leafIds": {
+        "pdf": "pdf-gs:science/topics/03/reviewed/angiosperm-fertilisation",
+        "legacy": "subtopic:science:biology:plants-and-microorganisms:angiosperm-fertilisation"
+      },
+      "views": [
+        "cds-gk",
+        "cse-gs"
+      ],
+      "ndaScienceCorrespondingLeaf": "subtopic:science:biology:plant-reproduction:pollination-and-fertilisation",
+      "includeWhen": "The answer requires knowing the products or mechanism of gamete fusion in flowering plants, including double fertilisation.",
+      "candidates": [
+        {
+          "questionId": "nda-2023-ii-69",
+          "source": {
+            "exam": "NDA",
+            "year": 2023,
+            "paper": "II",
+            "questionNumber": 69
+          },
+          "disposition": "future-peer",
+          "rationale": "Identifies the distinct fusions of the two male gametes in flowering plants, a direct test of double fertilisation."
+        },
+        {
+          "questionId": "nda-2018-ii-87",
+          "source": {
+            "exam": "NDA",
+            "year": 2018,
+            "paper": "II",
+            "questionNumber": 87
+          },
+          "disposition": "current-anchor",
+          "rationale": "Chromosome counts of the zygote and endosperm follow from the two angiosperm fertilisation events.",
+          "fullPaperReleases": [
+            {
+              "revision": "nda-2018-ii-gat-thematic-v1",
+              "primaryLeaves": [
+                {
+                  "viewId": "cds-gk",
+                  "pdf": "pdf-gs:science/topics/03/reviewed/angiosperm-fertilisation",
+                  "legacy": "subtopic:science:biology:plants-and-microorganisms:angiosperm-fertilisation"
+                },
+                {
+                  "viewId": "cse-gs",
+                  "pdf": "pdf-gs:science/topics/03/reviewed/angiosperm-fertilisation",
+                  "legacy": "subtopic:science:biology:plants-and-microorganisms:angiosperm-fertilisation"
+                },
+                {
+                  "viewId": "nda-science",
+                  "pdf": "subtopic:science:biology:plant-reproduction:pollination-and-fertilisation",
+                  "legacy": "subtopic:science:biology:plant-reproduction:pollination-and-fertilisation"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "rights": {
+      "label": "Categories of Fundamental Rights",
+      "leafIds": {
+        "pdf": "pdf-gs:polity/topics/03/reviewed/categories-of-fundamental-rights",
+        "legacy": "subtopic:polity:rights-principles:fundamental-rights:categories-of-fundamental-rights"
+      },
+      "views": [
+        "nda-gs",
+        "cds-gk",
+        "cse-gs"
+      ],
+      "includeWhen": "The answer primarily requires recognising what belongs to Part III across distinct Fundamental Rights categories.",
+      "candidates": [
+        {
+          "questionId": "cds-2015-2015-1-53",
+          "source": {
+            "exam": "CDS",
+            "year": 2015,
+            "paper": "1",
+            "questionNumber": 53
+          },
+          "disposition": "exclude",
+          "rationale": "Identifies the case treating constitutional amendments as law under Article 13, a question on amendment power."
+        },
+        {
+          "questionId": "cds-2021-2021-1-140",
+          "source": {
+            "exam": "NDA",
+            "year": 2021,
+            "paper": "I",
+            "questionNumber": 140
+          },
+          "disposition": "exclude",
+          "rationale": "Recognises Article 51A as the list of Fundamental Duties. Rights suspension is a distractor."
+        },
+        {
+          "questionId": "cds-2025-2025-55",
+          "source": {
+            "exam": "CSE",
+            "year": 2025,
+            "paper": "GS-I",
+            "questionNumber": 55
+          },
+          "disposition": "exclude",
+          "rationale": "Matches provisions across Fundamental Rights, Directive Principles and Fundamental Duties. Just one pairing concerns a Fundamental Right.",
+          "fullPaperReleases": [
+            {
+              "revision": "cse-2025-gs-i-thematic-v1",
+              "primaryLeaves": [
+                {
+                  "viewId": "cds-gk",
+                  "pdf": "pdf-gs:polity/topics/04/subtopic:polity:rights-principles:directive-principles-and-duties:rights-and-directives",
+                  "legacy": "subtopic:polity:rights-principles:directive-principles-and-duties:rights-and-directives"
+                },
+                {
+                  "viewId": "cse-gs",
+                  "pdf": "pdf-gs:polity/topics/04/subtopic:polity:rights-principles:directive-principles-and-duties:rights-and-directives",
+                  "legacy": "subtopic:polity:rights-principles:directive-principles-and-duties:rights-and-directives"
+                },
+                {
+                  "viewId": "nda-gs",
+                  "pdf": "pdf-gs:polity/topics/04/subtopic:polity:rights-principles:directive-principles-and-duties:rights-and-directives",
+                  "legacy": "subtopic:polity:rights-principles:directive-principles-and-duties:rights-and-directives"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "questionId": "cds-2014-2014-1-148",
+          "source": {
+            "exam": "NDA",
+            "year": 2014,
+            "paper": "I",
+            "questionNumber": 148
+          },
+          "disposition": "exclude",
+          "rationale": "Tests how the SC/ST (Prevention of Atrocities) Act supports equality, non-discrimination and abolition of untouchability."
+        },
+        {
+          "questionId": "cds-2015-2015-1-75",
+          "source": {
+            "exam": "CDS",
+            "year": 2015,
+            "paper": "1",
+            "questionNumber": 75
+          },
+          "disposition": "exclude",
+          "rationale": "Tests judicial enforcement and writ jurisdiction under Article 32."
+        },
+        {
+          "questionId": "cds-2013-2013-28",
+          "source": {
+            "exam": "CSE",
+            "year": 2013,
+            "paper": "GS-I",
+            "questionNumber": 28
+          },
+          "disposition": "exclude",
+          "rationale": "Locates economic justice as a constitutional objective. Fundamental Rights appears only in combinations of constitutional parts."
+        },
+        {
+          "questionId": "cds-2013-2013-38",
+          "source": {
+            "exam": "CSE",
+            "year": 2013,
+            "paper": "GS-I",
+            "questionNumber": 38
+          },
+          "disposition": "exclude",
+          "rationale": "Identifies Directive Principles through their status under Article 37 as fundamental in governance."
+        },
+        {
+          "questionId": "cds-2015-2015-89",
+          "source": {
+            "exam": "CSE",
+            "year": 2015,
+            "paper": "GS-I",
+            "questionNumber": 89
+          },
+          "disposition": "exclude",
+          "rationale": "Identifies Directive Principles as the location of the welfare-state ideal."
+        },
+        {
+          "questionId": "cds-2017-2017-48",
+          "source": {
+            "exam": "CSE",
+            "year": 2017,
+            "paper": "GS-I",
+            "questionNumber": 48
+          },
+          "disposition": "exclude",
+          "rationale": "Locates the framers' purposes in the Preamble."
+        },
+        {
+          "questionId": "cds-2023-2023-14",
+          "source": {
+            "exam": "CSE",
+            "year": 2023,
+            "paper": "GS-I",
+            "questionNumber": 34
+          },
+          "disposition": "exclude",
+          "rationale": "Identifies an amendment by its response to judicial interpretations of rights. Amendment history determines the answer."
+        },
+        {
+          "questionId": "cds-2021-2021-2-60",
+          "source": {
+            "exam": "NDA",
+            "year": 2021,
+            "paper": "II",
+            "questionNumber": 60
+          },
+          "disposition": "future-peer",
+          "rationale": "Sorts possible rights across education, minority institutions and equality as included or excluded from Part III. Entitlement to be conferred a title is the excluded option. The canonical source is NDA II 2021."
+        },
+        {
+          "questionId": "cse-2015-gs-i-83",
+          "source": {
+            "exam": "CSE",
+            "year": 2015,
+            "paper": "GS-I",
+            "questionNumber": 83
+          },
+          "disposition": "exclude",
+          "rationale": "Locates the duty to protect sovereignty, unity and integrity in Fundamental Duties."
+        },
+        {
+          "questionId": "nda-2024-i-31",
+          "source": {
+            "exam": "NDA",
+            "year": 2024,
+            "paper": "I",
+            "questionNumber": 31
+          },
+          "disposition": "exclude",
+          "rationale": "Sequences four parts into a grammatical sentence. Rights are the sentence subject."
+        },
+        {
+          "questionId": "nda-2021-ii-89",
+          "source": {
+            "exam": "NDA",
+            "year": 2021,
+            "paper": "II",
+            "questionNumber": 89
+          },
+          "disposition": "exclude",
+          "rationale": "Tests the 1931 Karachi Congress resolution and its reception. Civil liberties belong to the historical resolution being evaluated."
+        },
+        {
+          "questionId": "nda-2018-ii-148",
+          "source": {
+            "exam": "NDA",
+            "year": 2018,
+            "paper": "II",
+            "questionNumber": 148
+          },
+          "disposition": "exclude",
+          "rationale": "Article 352 concerns a national emergency. Suspension of enforcement of rights is an alternative option.",
+          "fullPaperReleases": [
+            {
+              "revision": "nda-2018-ii-gat-thematic-v1",
+              "primaryLeaves": [
+                {
+                  "viewId": "cds-gk",
+                  "pdf": "pdf-gs:polity/topics/09/reviewed/national-emergency",
+                  "legacy": "subtopic:polity:federalism-local-government:union-state-relations:emergency-provisions"
+                },
+                {
+                  "viewId": "cse-gs",
+                  "pdf": "pdf-gs:polity/topics/09/reviewed/national-emergency",
+                  "legacy": "subtopic:polity:federalism-local-government:union-state-relations:emergency-provisions"
+                },
+                {
+                  "viewId": "nda-gs",
+                  "pdf": "pdf-gs:polity/topics/09/reviewed/national-emergency",
+                  "legacy": "subtopic:polity:federalism-local-government:union-state-relations:emergency-provisions"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "questionId": "nda-2016-i-135",
+          "source": {
+            "exam": "NDA",
+            "year": 2016,
+            "paper": "I",
+            "questionNumber": 135
+          },
+          "disposition": "exclude",
+          "rationale": "The distinctive option is the former Article 19 property freedom, while the other three options are surviving Article 19 freedoms. This tests the property-right exception within a single set of freedoms."
+        },
+        {
+          "questionId": "nda-2015-i-148",
+          "source": {
+            "exam": "NDA",
+            "year": 2015,
+            "paper": "I",
+            "questionNumber": 148
+          },
+          "disposition": "exclude",
+          "rationale": "Tests the basic structure doctrine and limits on Parliament's amending power."
+        },
+        {
+          "questionId": "cds-2025-i-gk-090",
+          "source": {
+            "exam": "CDS",
+            "year": 2025,
+            "paper": "I",
+            "questionNumber": 90
+          },
+          "disposition": "exclude",
+          "rationale": "Tests the Eighty-sixth Amendment and the distinct constitutional roles of work and education across rights and directives."
+        },
+        {
+          "questionId": "cse-2026-gs-i-54",
+          "source": {
+            "exam": "CSE",
+            "year": 2026,
+            "paper": "GS-I",
+            "questionNumber": 54
+          },
+          "disposition": "exclude",
+          "rationale": "Asks if custom and usage fall within Article 13's definition of law."
+        },
+        {
+          "questionId": "cse-2025-csat-1",
+          "source": {
+            "exam": "CSE",
+            "year": 2025,
+            "paper": "GS-II",
+            "questionNumber": 1
+          },
+          "disposition": "exclude",
+          "rationale": "Asks for the central idea of an ecosystems passage. A Fundamental Rights claim appears in a distractor.",
+          "fullPaperReleases": [
+            {
+              "revision": "cse-2025-csat-thematic-v1",
+              "primaryLeaves": [
+                {
+                  "viewId": "cds-english",
+                  "pdf": "subtopic:english:comprehension:reading-passages:main-idea-and-purpose",
+                  "legacy": "subtopic:english:comprehension:reading-passages:main-idea-and-purpose"
+                },
+                {
+                  "viewId": "cse-csat",
+                  "pdf": "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea",
+                  "legacy": "subtopic:csat:comprehension-and-communication:reading-comprehension:central-idea"
+                },
+                {
+                  "viewId": "nda-english",
+                  "pdf": "subtopic:english:comprehension:reading-passages:main-idea-and-purpose",
+                  "legacy": "subtopic:english:comprehension:reading-passages:main-idea-and-purpose"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "questionId": "cse-2015-csat-47",
+          "source": {
+            "exam": "CSE",
+            "year": 2015,
+            "paper": "GS-II",
+            "questionNumber": 47
+          },
+          "disposition": "exclude",
+          "rationale": "Infers the assumption about administrative safeguards using the provided passage."
+        },
+        {
+          "questionId": "cse-2020-csat-66",
+          "source": {
+            "exam": "CSE",
+            "year": 2020,
+            "paper": "GS-II",
+            "questionNumber": 66
+          },
+          "disposition": "exclude",
+          "rationale": "Infers the possibility of regulation of religious freedom from the provided Article 25 discussion."
+        },
+        {
+          "questionId": "cse-2020-gs-i-4",
+          "source": {
+            "exam": "CSE",
+            "year": 2020,
+            "paper": "GS-I",
+            "questionNumber": 4
+          },
+          "disposition": "exclude",
+          "rationale": "Matches a specific Article 17 protection against untouchability to Right to Equality. Rights categories are the answer choices for a single provision."
+        },
+        {
+          "questionId": "cse-2020-gs-i-8",
+          "source": {
+            "exam": "CSE",
+            "year": 2020,
+            "paper": "GS-I",
+            "questionNumber": 8
+          },
+          "disposition": "exclude",
+          "rationale": "Compares constitutional components beyond Fundamental Rights against the Universal Declaration of Human Rights. Part III is expressly outside the requested comparison."
+        },
+        {
+          "questionId": "cse-2020-gs-i-12",
+          "source": {
+            "exam": "CSE",
+            "year": 2020,
+            "paper": "GS-I",
+            "questionNumber": 12
+          },
+          "disposition": "exclude",
+          "rationale": "Locates the welfare-state ideal in Directive Principles."
+        },
+        {
+          "questionId": "cse-2020-gs-i-13",
+          "source": {
+            "exam": "CSE",
+            "year": 2020,
+            "paper": "GS-I",
+            "questionNumber": 13
+          },
+          "disposition": "exclude",
+          "rationale": "Evaluates assertions on basic structure and judicial review."
+        },
+        {
+          "questionId": "cse-2021-gs-i-86",
+          "source": {
+            "exam": "CSE",
+            "year": 2021,
+            "paper": "GS-I",
+            "questionNumber": 86
+          },
+          "disposition": "exclude",
+          "rationale": "Identifies the institutional feature showing federalism. Rights enforceability is a distractor."
+        },
+        {
+          "questionId": "capf-2026-i-48",
+          "source": {
+            "exam": "CAPF",
+            "year": 2026,
+            "paper": "I",
+            "questionNumber": 48
+          },
+          "disposition": "exclude",
+          "rationale": "Matches landmark judgments to their issues, with detention and travel treated as subjects of cases."
+        },
+        {
+          "questionId": "capf-2021-i-72",
+          "source": {
+            "exam": "CAPF",
+            "year": 2021,
+            "paper": "I",
+            "questionNumber": 72
+          },
+          "disposition": "exclude",
+          "rationale": "Evaluates the effect and legal character of Directive Principles, including their relation to rights.",
+          "fullPaperReleases": [
+            {
+              "revision": "capf-2021-i-thematic-v1",
+              "primaryLeaves": [
+                {
+                  "viewId": "cds-gk",
+                  "pdf": "pdf-gs:polity/topics/04/subtopic:polity:rights-principles:directive-principles-and-duties:rights-and-directives",
+                  "legacy": "subtopic:polity:rights-principles:directive-principles-and-duties:rights-and-directives"
+                },
+                {
+                  "viewId": "cse-gs",
+                  "pdf": "pdf-gs:polity/topics/04/subtopic:polity:rights-principles:directive-principles-and-duties:rights-and-directives",
+                  "legacy": "subtopic:polity:rights-principles:directive-principles-and-duties:rights-and-directives"
+                },
+                {
+                  "viewId": "nda-gs",
+                  "pdf": "pdf-gs:polity/topics/04/subtopic:polity:rights-principles:directive-principles-and-duties:rights-and-directives",
+                  "legacy": "subtopic:polity:rights-principles:directive-principles-and-duties:rights-and-directives"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "questionId": "capf-2021-i-90",
+          "source": {
+            "exam": "CAPF",
+            "year": 2021,
+            "paper": "I",
+            "questionNumber": 90
+          },
+          "disposition": "exclude",
+          "rationale": "Compares Article 20 criminal process protections against double jeopardy, self-incrimination and retrospective liability.",
+          "fullPaperReleases": [
+            {
+              "revision": "capf-2021-i-thematic-v1",
+              "primaryLeaves": [
+                {
+                  "viewId": "cds-gk",
+                  "pdf": "pdf-gs:polity/topics/03/fundamental-rights/reviewed/criminal-conviction-protections",
+                  "legacy": "subtopic:polity:rights-principles:fundamental-rights:criminal-conviction-protections"
+                },
+                {
+                  "viewId": "cse-gs",
+                  "pdf": "pdf-gs:polity/topics/03/fundamental-rights/reviewed/criminal-conviction-protections",
+                  "legacy": "subtopic:polity:rights-principles:fundamental-rights:criminal-conviction-protections"
+                },
+                {
+                  "viewId": "nda-gs",
+                  "pdf": "pdf-gs:polity/topics/03/fundamental-rights/reviewed/criminal-conviction-protections",
+                  "legacy": "subtopic:polity:rights-principles:fundamental-rights:criminal-conviction-protections"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "questionId": "capf-2019-i-48",
+          "source": {
+            "exam": "CAPF",
+            "year": 2019,
+            "paper": "I",
+            "questionNumber": 48
+          },
+          "disposition": "exclude",
+          "rationale": "Tests the nature, enforceability and claimed precedence of Directive Principles.",
+          "fullPaperReleases": [
+            {
+              "revision": "capf-2019-i-thematic-v1",
+              "primaryLeaves": [
+                {
+                  "viewId": "cds-gk",
+                  "pdf": "pdf-gs:polity/topics/04/subtopic:polity:rights-principles:directive-principles-and-duties:nature-and-enforceability",
+                  "legacy": "subtopic:polity:rights-principles:directive-principles-and-duties:nature-and-enforceability"
+                },
+                {
+                  "viewId": "cse-gs",
+                  "pdf": "pdf-gs:polity/topics/04/subtopic:polity:rights-principles:directive-principles-and-duties:nature-and-enforceability",
+                  "legacy": "subtopic:polity:rights-principles:directive-principles-and-duties:nature-and-enforceability"
+                },
+                {
+                  "viewId": "nda-gs",
+                  "pdf": "pdf-gs:polity/topics/04/subtopic:polity:rights-principles:directive-principles-and-duties:nature-and-enforceability",
+                  "legacy": "subtopic:polity:rights-principles:directive-principles-and-duties:nature-and-enforceability"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "questionId": "capf-2019-i-86",
+          "source": {
+            "exam": "CAPF",
+            "year": 2019,
+            "paper": "I",
+            "questionNumber": 86
+          },
+          "disposition": "exclude",
+          "rationale": "Identifies cherishing ideals of the national struggle as a Fundamental Duty.",
+          "fullPaperReleases": [
+            {
+              "revision": "capf-2019-i-thematic-v1",
+              "primaryLeaves": [
+                {
+                  "viewId": "cds-gk",
+                  "pdf": "pdf-gs:polity/topics/03/subtopic:polity:rights-principles:directive-principles-and-duties:fundamental-duties",
+                  "legacy": "subtopic:polity:rights-principles:directive-principles-and-duties:fundamental-duties"
+                },
+                {
+                  "viewId": "cse-gs",
+                  "pdf": "pdf-gs:polity/topics/03/subtopic:polity:rights-principles:directive-principles-and-duties:fundamental-duties",
+                  "legacy": "subtopic:polity:rights-principles:directive-principles-and-duties:fundamental-duties"
+                },
+                {
+                  "viewId": "nda-gs",
+                  "pdf": "pdf-gs:polity/topics/03/subtopic:polity:rights-principles:directive-principles-and-duties:fundamental-duties",
+                  "legacy": "subtopic:polity:rights-principles:directive-principles-and-duties:fundamental-duties"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "questionId": "capf-2017-i-20",
+          "source": {
+            "exam": "CAPF",
+            "year": 2017,
+            "paper": "I",
+            "questionNumber": 20
+          },
+          "disposition": "exclude",
+          "rationale": "Identifies the case defining Parliament's power to amend Part III.",
+          "fullPaperReleases": [
+            {
+              "revision": "capf-2017-i-thematic-v1",
+              "primaryLeaves": [
+                {
+                  "viewId": "cds-gk",
+                  "pdf": "pdf-gs:polity/topics/02/subtopic:polity:constitutional-foundations:constitutional-structure:amendment-and-basic-structure",
+                  "legacy": "subtopic:polity:constitutional-foundations:constitutional-structure:amendment-and-basic-structure"
+                },
+                {
+                  "viewId": "cse-gs",
+                  "pdf": "pdf-gs:polity/topics/02/subtopic:polity:constitutional-foundations:constitutional-structure:amendment-and-basic-structure",
+                  "legacy": "subtopic:polity:constitutional-foundations:constitutional-structure:amendment-and-basic-structure"
+                },
+                {
+                  "viewId": "nda-gs",
+                  "pdf": "pdf-gs:polity/topics/02/subtopic:polity:constitutional-foundations:constitutional-structure:amendment-and-basic-structure",
+                  "legacy": "subtopic:polity:constitutional-foundations:constitutional-structure:amendment-and-basic-structure"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "questionId": "capf-2014-i-9",
+          "source": {
+            "exam": "CAPF",
+            "year": 2014,
+            "paper": "I",
+            "questionNumber": 9
+          },
+          "disposition": "exclude",
+          "rationale": "Distinguishes two Part III protections from two specific Part IV policy directives. The cross-Part rights and directives comparison carries both halves."
+        },
+        {
+          "questionId": "capf-2014-i-15",
+          "source": {
+            "exam": "CAPF",
+            "year": 2014,
+            "paper": "I",
+            "questionNumber": 15
+          },
+          "disposition": "exclude",
+          "rationale": "Evaluates the Preamble's sources, amendments and contents. Incorporation of rights is one proposition about the Preamble."
+        },
+        {
+          "questionId": "nda-2018-ii-123",
+          "source": {
+            "exam": "NDA",
+            "year": 2018,
+            "paper": "II",
+            "questionNumber": 123
+          },
+          "disposition": "current-anchor",
+          "rationale": "Compares several Part III rights categories and excludes citizenship, which is provided for in Part II.",
+          "fullPaperReleases": [
+            {
+              "revision": "nda-2018-ii-gat-thematic-v1",
+              "primaryLeaves": [
+                {
+                  "viewId": "cds-gk",
+                  "pdf": "pdf-gs:polity/topics/03/reviewed/categories-of-fundamental-rights",
+                  "legacy": "subtopic:polity:rights-principles:fundamental-rights:categories-of-fundamental-rights"
+                },
+                {
+                  "viewId": "cse-gs",
+                  "pdf": "pdf-gs:polity/topics/03/reviewed/categories-of-fundamental-rights",
+                  "legacy": "subtopic:polity:rights-principles:fundamental-rights:categories-of-fundamental-rights"
+                },
+                {
+                  "viewId": "nda-gs",
+                  "pdf": "pdf-gs:polity/topics/03/reviewed/categories-of-fundamental-rights",
+                  "legacy": "subtopic:polity:rights-principles:fundamental-rights:categories-of-fundamental-rights"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "congress": {
+      "label": "Colonial resistance and early congresses",
+      "leafIds": {
+        "pdf": "pdf-gs:exam-specific/world-history/subtopic:history:world-history:american-revolution:colonial-resistance-and-early-congresses",
+        "legacy": "subtopic:history:world-history:american-revolution:colonial-resistance-and-early-congresses"
+      },
+      "views": [
+        "nda-gs",
+        "cds-gk"
+      ],
+      "includeWhen": "The answer depends on colonial resistance to British rule or on an early congress in that resistance, including when and where it met, who attended, or what it did.",
+      "candidates": [
+        {
+          "questionId": "nda-2014-ii-144",
+          "source": {
+            "exam": "NDA",
+            "year": 2014,
+            "paper": "II",
+            "questionNumber": 144
+          },
+          "disposition": "future-peer",
+          "rationale": "Locates the 1765 Stamp Act Congress in New York City, the location counterpart to the current paper's date question."
+        },
+        {
+          "questionId": "nda-2014-ii-145",
+          "source": {
+            "exam": "NDA",
+            "year": 2014,
+            "paper": "II",
+            "questionNumber": 145
+          },
+          "disposition": "future-peer",
+          "rationale": "Identifies which colony did not attend the First Continental Congress. The required knowledge is a pre-independence congress's participation."
+        },
+        {
+          "questionId": "nda-2021-i-129",
+          "source": {
+            "exam": "NDA",
+            "year": 2021,
+            "paper": "I",
+            "questionNumber": 129
+          },
+          "disposition": "exclude",
+          "rationale": "Identifies the Second Continental Congress as the body that adopted the 1776 Declaration of Independence. The adoption itself fits Declaration and independence."
+        },
+        {
+          "questionId": "nda-2019-ii-111",
+          "source": {
+            "exam": "NDA",
+            "year": 2019,
+            "paper": "II",
+            "questionNumber": 111
+          },
+          "disposition": "future-peer",
+          "rationale": "Tests the First Continental Congress's decisions on a union plan, grievances and trade with Britain in 1774."
+        },
+        {
+          "questionId": "nda-2018-ii-127",
+          "source": {
+            "exam": "NDA",
+            "year": 2018,
+            "paper": "II",
+            "questionNumber": 127
+          },
+          "disposition": "current-anchor",
+          "rationale": "Dates the Stamp Act Congress of nine colonies in New York, a specific early act of organised colonial resistance.",
+          "fullPaperReleases": [
+            {
+              "revision": "nda-2018-ii-gat-thematic-v1",
+              "primaryLeaves": [
+                {
+                  "viewId": "cds-gk",
+                  "pdf": "pdf-gs:exam-specific/world-history/subtopic:history:world-history:american-revolution:colonial-resistance-and-early-congresses",
+                  "legacy": "subtopic:history:world-history:american-revolution:colonial-resistance-and-early-congresses"
+                },
+                {
+                  "viewId": "nda-gs",
+                  "pdf": "pdf-gs:exam-specific/world-history/subtopic:history:world-history:american-revolution:colonial-resistance-and-early-congresses",
+                  "legacy": "subtopic:history:world-history:american-revolution:colonial-resistance-and-early-congresses"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "questionId": null,
+          "stagingCandidateId": "transcript:0659870947215e82508c5a9c39b7929e47b62e484a678207847315ee27b83da8:350",
+          "source": {
+            "exam": "CDS",
+            "year": 2017,
+            "paper": "I",
+            "subject": "General Knowledge",
+            "bookletSeries": "A",
+            "bookletCode": "BLS-E-EDF",
+            "questionNumber": 111,
+            "printedPage": 40,
+            "officialQuestionPaperUrl": "https://www.upsc.gov.in/uploads/2026/07/general-knowledge-27.pdf"
+          },
+          "disposition": "add-to-own-paper",
+          "rationale": "The Coercive Acts and Stamp Act assertion pair directly tests the legislation and tensions behind pre-independence colonial resistance.",
+          "sourceStatus": "The official Series A booklet establishes this source slot. There is no canonical question yet, and the staged transcript is held without final-key verification."
+        }
+      ]
+    }
+  }
+}

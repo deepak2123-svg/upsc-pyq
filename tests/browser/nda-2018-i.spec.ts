@@ -54,7 +54,8 @@ test('NDA I 2018 links to its official key and back to the paper bank', async ({
   await expect(header).toContainText('150 available / 150 source questions');
   await expect(header).toContainText('Official UPSC final key · Series A');
   await page.getByText('Source and answer evidence', { exact: true }).click();
-  await expect(page.getByRole('link', { name: 'Answer evidence', exact: true })).toHaveAttribute('href', paper.evidence.url);
+  await expect(page.getByRole('link', { name: 'Archived UPSC answer key', exact: true }))
+    .toHaveAttribute('href', paper.evidence.issuerArchiveUrl);
   await expect(page.getByRole('link', { name: 'Preserved copy', exact: true })).toHaveAttribute('href', paper.evidence.asset);
   const preservedKey = await page.request.get(paper.evidence.asset);
   expect(preservedKey.status()).toBe(200);

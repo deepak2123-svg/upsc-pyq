@@ -155,6 +155,17 @@ function correctionEvidence(row, published, layout) {
   assert.equal(questionReview(questionId)?.status, paper.policy[questionId]?.status, `Runtime answer policy changed for ${questionId}.`);
   for (const version of [original, question]) {
     assertReviewedCorrectionSourcePages(row, version.source);
+    const prior = paperId === 'nda-2018-ii' ? original.source.previousSourceEvidence : undefined;
+    if (prior && prior.sourceTextHash === expectedSourceTextHash) {
+      assert.deepEqual(prior, { sourceTextHash: expectedSourceTextHash, optionsHash: expectedOptionsHash,
+        answerHash: row.expectedAcceptedAnswersHash, sharedContextHash: row.expectedSharedContextHash },
+      `Archived reproduction evidence changed for ${questionId}.`);
+      assert.equal(hash(version.sourceText), original.sourceTextHash, `Restored source text changed for ${questionId}.`);
+      assert.equal(hashJson(version.options), hashJson(original.options), `Restored options changed for ${questionId}.`);
+      assert.equal(hashJson(acceptedAnswerOptions(version).sort()), prior.answerHash, `Accepted answers changed for ${questionId}.`);
+      assert.deepEqual(version.sharedContext, original.sharedContext, `Restored passage changed for ${questionId}.`);
+      continue;
+    }
     assert.equal(version.sourceTextHash, expectedSourceTextHash, `Source text hash changed for ${questionId}.`);
     assert.equal(hash(version.sourceText), expectedSourceTextHash, `Source text changed for ${questionId}.`);
     assert.equal(hashJson(version.options), expectedOptionsHash, `Options changed for ${questionId}.`);
