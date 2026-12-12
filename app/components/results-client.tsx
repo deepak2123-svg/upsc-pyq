@@ -5,7 +5,8 @@ import {feedbackAnswerLabel,feedbackAcceptsOption} from '../../lib/answer-option
 import Link from "next/link";
 import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import type { LocalAttempt, PracticeQuestion, PracticeSnapshot } from "../../lib/practice-types";
+import type { LocalAttempt, PracticeQuestion } from "../../lib/practice-types";
+import { requestPracticeSnapshot } from "../../lib/request-practice-snapshot";
 import { createLocalAttempt, getAttempt, putAttempt } from "../../lib/practice-store";
 import { attemptReturnPath, formatPracticeTime, hasCompleteFeedback, practiceDurationMinutes, requestAnswerFeedback } from "../../lib/practice-session";
 import { PYQ_EXAM_COLORS } from "../../lib/pyq-exams";
@@ -118,12 +119,14 @@ export function ResultsClient({ id }: { id: string }) {
     setActionError("");
     setMixNeedsReview(false);
     try {
-      const response = await fetch("/api/practice-snapshots", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(attempt.snapshot.recipe) });
-      const result = await response.json().catch(() => null) as (PracticeSnapshot & { error?: string }) | null;
-      if (response.status === 409 && "version" in attempt.snapshot.recipe && attempt.snapshot.recipe.version === 6) {
-        setMixNeedsReview(true);
+      const response = await requestPracticeSnapshot(attempt.snapshot.recipe);
+      if (!response.ok) {
+        if (response.status === 409 && "version" in attempt.snapshot.recipe && attempt.snapshot.recipe.version === 6) {
+          setMixNeedsReview(true);
+        }
+        throw new Error(response.error || "This selection could not be recreated. Please try again.");
       }
-      if (!response.ok || !result?.id || !Array.isArray(result.questions) || !result.questions.length) throw new Error(result?.error || "This selection could not be recreated. Please try again.");
+      const result = response.snapshot;
       try { await createLocalAttempt(result, attemptReturnPath(attempt)); }
       catch { throw new Error("This browser could not save the new attempt. Allow browser storage and try again. Your result is still here."); }
       router.push(`/practice/${result.id}`);

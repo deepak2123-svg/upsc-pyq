@@ -6,7 +6,8 @@ import { flushSync } from "react-dom";
 import { useRouter } from "next/navigation";
 import { PYQ_EXAMS, PYQ_EXAM_COLORS, type PyqExam } from "../../lib/pyq-exams";
 import type { PracticeInventoryNode, SubjectPracticeInventory } from "../../lib/pyq-catalog";
-import type { PracticeOrder, PracticeRecipeV3, PracticeRecipeV4, PracticeSnapshot } from "../../lib/practice-types";
+import type { PracticeOrder, PracticeRecipeV3, PracticeRecipeV4 } from "../../lib/practice-types";
+import { requestPracticeSnapshot } from "../../lib/request-practice-snapshot";
 import { createLocalAttempt } from "../../lib/practice-store";
 import { hasOwn } from "../../lib/has-own";
 import { addScope, ancestors, buildSelectionIndex, defaultSources, removeScope, restoreVersionedPaths, selectedScopeIds, selectionCounts, selectionCountsByYears, type SelectionPaths } from "../../lib/practice-selection";
@@ -540,9 +541,9 @@ export function ArchiveWorkspace({ initialInventory: encodedInventory, initialEx
     if (count === null || practiceCount === null) return;
     const enabledPaths=Object.fromEntries(Object.entries(filteredPaths).filter(([,exams])=>exams.length));
     const recipe: PracticeRecipeV3 | PracticeRecipeV4 = { version: initialInventory.version, ...(initialInventory.version===4?{taxonomyVersion:initialInventory.taxonomyVersion,frozenScopes:freezeSelectionMembership(enabledPaths,index),yearsByExam:selectedYearsByExam, ...(preparationExam ? {preparationExam} : {}), ...(initialExam === 'CAPF' ? {sourceExam: 'CAPF' as const} : {})}:{}), subjectIds: totals.subjectIds, paths: Object.entries(enabledPaths).map(([subtopicId, exams]) => ({ subtopicId, exams: [...exams] })), count, order, durationMinutes };
-    const response = await fetch("/api/practice-snapshots", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(recipe) });
-    const snapshot = await response.json() as PracticeSnapshot & { error?: string };
-    if (!response.ok) throw new Error(snapshot.error || "The paper could not be prepared. Please try again.");
+    const response = await requestPracticeSnapshot(recipe);
+    if (!response.ok) throw new Error(response.error || "The paper could not be prepared. Please try again.");
+    const { snapshot } = response;
     if (snapshot.matchingCount !== totals.matchingCount || snapshot.questions.length !== practiceCount) throw new Error("The question inventory has changed. Refresh this page to review the updated selection.");
     return snapshot;
   }

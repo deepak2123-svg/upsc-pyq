@@ -3,10 +3,10 @@
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { requestPracticeSnapshot } from '../../lib/request-practice-snapshot';
 import { createLocalAttempt } from '../../lib/practice-store';
 import { paperScoringExclusionNotice } from '../../lib/cse-paper';
 import type { PaperPracticeRow } from '../../lib/paper-practice-catalog';
-import type { PracticeSnapshot } from '../../lib/practice-types';
 import { useHydrated } from '../../lib/use-hydrated';
 
 type DisplayRow = PaperPracticeRow & { attempt: string; paper: string };
@@ -44,9 +44,9 @@ export function PaperPracticeWorkspace({ rows, years }: { rows: PaperPracticeRow
   async function start() {
     setLoading(true); setError('');
     try {
-      const response = await fetch('/api/practice-snapshots', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ version: 5, paperKeys: selected, count: 'all', order: 'newest', durationMinutes: null }) });
-      const snapshot = await response.json() as PracticeSnapshot & { error?: string };
-      if (!response.ok) throw new Error(snapshot.error || 'The papers could not be prepared.');
+      const response = await requestPracticeSnapshot({ version: 5, paperKeys: selected, count: 'all', order: 'newest', durationMinutes: null });
+      if (!response.ok) throw new Error(response.error || 'The papers could not be prepared.');
+      const { snapshot } = response;
       await createLocalAttempt(snapshot, '/papers');
       router.push(`/practice/${snapshot.id}`);
     } catch (reason) { setError(reason instanceof Error ? reason.message : 'The papers could not be prepared.'); setLoading(false); }

@@ -9,7 +9,8 @@ import { PREPARATION_EXAMS } from "../../lib/preparation-exams";
 import { preparationExplorerHref, unpackExplorerInventory, type CompactExplorerInventory } from "../../lib/preparation-explorer-inventory";
 import { ancestors, buildSelectionIndex, type SelectionIndex } from "../../lib/practice-selection";
 import { createLocalAttempt } from "../../lib/practice-store";
-import type { PracticeRecipeV6, PracticeSnapshot } from "../../lib/practice-types";
+import { requestPracticeSnapshot } from "../../lib/request-practice-snapshot";
+import type { PracticeRecipeV6 } from "../../lib/practice-types";
 import { PYQ_EXAMS } from "../../lib/pyq-exams";
 import "./design-test.css";
 
@@ -520,12 +521,12 @@ export function DesignTest({ initialExam, initialView, initialStep, catalogueRev
     setSending(kind);
     setError("");
     try {
-      const response = await fetch("/api/practice-snapshots", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(recipe) });
-      const snapshot = await response.json() as PracticeSnapshot & { error?: string; code?: string };
+      const response = await requestPracticeSnapshot(recipe);
       if (!response.ok) {
-        setRevisionChanged(snapshot.code === "catalogue_changed");
-        throw new Error(snapshot.error || "Could not prepare this test. Try again.");
+        setRevisionChanged(response.code === "catalogue_changed");
+        throw new Error(response.error || "Could not prepare this test. Try again.");
       }
+      const { snapshot } = response;
       if (snapshot.questions.length !== total || snapshot.topicAllocations?.length !== topicQuotas.length) throw new Error("The question mix changed. Review your topic counts and try again.");
       if (popup) {
         if (popup.closed) throw new Error("The print window was closed. Try printing again.");

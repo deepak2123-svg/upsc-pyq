@@ -1,8 +1,9 @@
 'use client';
 import {useState} from 'react';
 import {useRouter} from 'next/navigation';
+import {requestPracticeSnapshot} from '../../lib/request-practice-snapshot';
 import {createLocalAttempt} from '../../lib/practice-store';
-import type {PracticeRecipeV4,PracticeRecipeV5,PracticeSnapshot} from '../../lib/practice-types';
+import type {PracticeRecipeV4,PracticeRecipeV5} from '../../lib/practice-types';
 import {useHydrated} from '../../lib/use-hydrated';
 
 export function OfficialPaperLauncher({choices,paperTitle='NDA I 2026 · GAT',timeLimitLabel='GAT'}:{choices:{label:string;count:number;recipe:PracticeRecipeV4|PracticeRecipeV5}[];paperTitle?:string;timeLimitLabel?:string}){
@@ -20,9 +21,9 @@ export function OfficialPaperLauncher({choices,paperTitle='NDA I 2026 · GAT',ti
   if(pdf&&!printWindow){setError('Allow pop-ups to prepare the PDF paper.');return;}
   setBusy(true);setError('');
   try{
-   const response=await fetch('/api/practice-snapshots',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...choice.recipe,durationMinutes:timed?duration:null})});
-   const snapshot=await response.json() as PracticeSnapshot&{error?:string};
-   if(!response.ok)throw new Error(snapshot.error??'The paper could not be prepared.');
+   const response=await requestPracticeSnapshot({...choice.recipe,durationMinutes:timed?duration:null});
+   if(!response.ok)throw new Error(response.error??'The paper could not be prepared.');
+   const {snapshot}=response;
    if(snapshot.questions.length!==choice.count||snapshot.matchingCount!==choice.count)throw new Error('Paper membership changed. Refresh before starting.');
    if(pdf){printWindow!.sessionStorage.setItem(`upsc-pyq-print:${snapshot.id}`,JSON.stringify({snapshot,includeAnswerKey:true,paperTitle:`${paperTitle}${selected===0?'':` · ${choice.label}`}`}));printWindow!.location.href=`/practice/${snapshot.id}/print`;setBusy(false);}
    else{await createLocalAttempt(snapshot,choice.recipe.version===5?'/papers':`/prepare/${choice.recipe.preparationExam??'NDA'}`);router.push(`/practice/${snapshot.id}`);}

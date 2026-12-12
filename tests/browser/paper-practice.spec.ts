@@ -28,9 +28,9 @@ test('whole-paper practice keeps term and subject selections exact',async({page}
  await expect(startButton).toHaveCSS('background-color','rgb(36, 87, 214)');
  await expect(page.getByRole('button',{name:'NDA II · Mathematics 2026, 120 questions, not selected'})).toBeVisible();
  expect(errors).toEqual([]);
- await page.getByRole('button',{name:'CAPF · Paper I 2019, 22 questions, not selected'}).click();
+ await page.getByRole('button',{name:'CAPF · Paper I 2019, 125 questions, not selected'}).click();
  const selectedPaperBody=page.locator('.paper-cart-items li > div > span');
- await expect(selectedPaperBody).toHaveText(['Paper I · 22 MCQs']);
+ await expect(selectedPaperBody).toHaveText(['Paper I · 125 MCQs','UPSC dropped Q14.']);
  await page.getByRole('button',{name:'NDA II · Mathematics 2026, 120 questions, not selected'}).click();
  await expect(page.getByRole('button',{name:'NDA II · Mathematics 2026, 120 questions, selected'})).toBeVisible();
  await expect(page.locator('.paper-cart-items')).toContainText('NDA 2026 · Attempt II');
@@ -77,10 +77,10 @@ test('paper grid lists all CDS subjects for both terms',async({page})=>{
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
 
-test('short official papers use a compact ten-column navigator and centred paper heading',async({page})=>{
+test('CAPF paper practice uses a compact ten-column navigator and centred paper heading',async({page})=>{
  await page.setViewportSize({width:1600,height:900});
  await page.goto('/papers');
- await page.getByRole('button',{name:'CAPF · Paper I 2019, 22 questions, not selected'}).click();
+ await page.getByRole('button',{name:'CAPF · Paper I 2019, 125 questions, not selected'}).click();
  await page.getByRole('button',{name:'Start selected paper →'}).click();
  await expect(page.locator('.practice-paper-title')).toContainText('CAPF · Paper I · 2019');
  await expect(page.locator('.practice-session-title')).toHaveCount(0);
