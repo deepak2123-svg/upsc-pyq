@@ -49,6 +49,33 @@ for (const [number,annotation] of keyAnnotations) {
   assert.equal(annotation.rawCell,key.options[number-1]+annotation.mark);
 }
 
+const displayRestorationPath = audit+'-display-restoration.json';
+const displayRestorations = new Map();
+if (fs.existsSync(displayRestorationPath)) {
+  const restoration = read(displayRestorationPath);
+  assert.deepEqual([restoration.paperId,restoration.originalPdfSha256,restoration.keyPdfSha256],
+    [paperId,source.originalPdfSha256,evidence.sha256]);
+  assert.equal(restoration.reviewers.length,2);
+  assert.equal(new Set(restoration.reviewers.map(reviewer=>reviewer.id)).size,2);
+  for (const reviewer of restoration.reviewers) {
+    assert.ok(reviewer.id?.trim() && reviewer.method?.trim() && reviewer.reviewedAt?.trim());
+    assert.match(reviewer.evidenceSha256,/^[a-f0-9]{64}$/);
+    assert.deepEqual(reviewer.reviewedNumbers,expected);
+  }
+  const [columnReview,rowReview] = restoration.reviewers;
+  assert.deepEqual(columnReview.keyColumns.flatMap(column=>[...column]),key.options);
+  const rowCells = rowReview.keyRows.flatMap(row=>row.split(' ')).map(reference=>{
+    const match = reference.match(/^(\d+)([A-DX])$/);
+    assert.ok(match,'Malformed reviewed key cell: '+reference);
+    return [Number(match[1]),match[2]];
+  }).sort(([a],[b])=>a-b);
+  assert.deepEqual(rowCells,expected.map(number=>[number,key.options[number-1]]));
+  for (const correction of restoration.records) {
+    assert.ok(expected.includes(correction.number) && !displayRestorations.has(correction.number));
+    displayRestorations.set(correction.number,correction);
+  }
+}
+
 const registry = read('content/taxonomy/upsc-prelims-v2-draft.json');
 const taxonomy = new Map(registry.nodes.map(node=>[node.id,node]));
 function placement(id) {
@@ -95,14 +122,15 @@ for(const alias of register.duplicateAliases) {
 }
 const questions = draft.records.map((record,index)=>{
   const {number,candidateId:id,sourcePages} = record;
-  const {promptLines,options}=record.reproduction;
+  const {promptLines:signedPromptLines,options}=record.reproduction;
+  const displayRestoration=displayRestorations.get(number);
   const {primaryId,additionalIds,rationale,tags,secondPass}=record.classification;
   const slot=register.printedQuestionSlots[index];
   assert.equal(slot.canonicalId,id);
   assert.equal(slot.accountingAction,record.reconciliation.candidateAction);
   assert.ok(sourcePages.includes(slot.pdfStartingPage));
   assert.deepEqual(Object.keys(options),['A','B','C','D']);
-  assert.ok(promptLines.length&&promptLines.every(Boolean)&&Object.values(options).every(Boolean),id);
+  assert.ok(signedPromptLines.length&&signedPromptLines.every(Boolean)&&Object.values(options).every(Boolean),id);
   assert.equal(secondPass.status,'approved',id);
   const primary=placement(primaryId);
   const mirrors=[primaryId,...additionalIds].map(economicMirror).filter(Boolean);
@@ -142,13 +170,29 @@ const questions = draft.records.map((record,index)=>{
     assert.equal(answer,acceptedOptionUnchanged,id);
   }
   const reviewedSource=materialSourceRepairs[id]??reproductionOverrides[id]??previous;
-  const sourceText=reviewedSource?.sourceText??promptLines.join('\n');
+  const sourceText=reviewedSource?.sourceText??signedPromptLines.join('\n');
+  const sourceTextHash=reviewedSource?.sourceTextHash??hash(sourceText);
+  let promptLines=signedPromptLines;
+  if (displayRestoration) {
+    assert.deepEqual([displayRestoration.questionId,displayRestoration.originalPage,displayRestoration.expectedSourceTextHash,
+      displayRestoration.expectedPromptHash,displayRestoration.expectedOptionsHash],
+      [id,sourcePages[0],sourceTextHash,recordHash(signedPromptLines),recordHash(options)],'Stale display reproduction at '+id);
+    const {edits}=displayRestoration;
+    assert.ok(edits.length && new Set(edits.map(edit=>edit.lineIndex)).size===edits.length,id);
+    promptLines=[...signedPromptLines];
+    for (const {lineIndex,before,after} of edits) {
+      assert.ok(Number.isInteger(lineIndex) && lineIndex>=0 && lineIndex<signedPromptLines.length,id);
+      assert.equal(signedPromptLines[lineIndex],before,id);
+      assert.ok(typeof after==='string' && after.trim() && after!==before,id);
+      promptLines[lineIndex]=after;
+    }
+  }
   policy[id]={status,revision:(oldPolicy[id]?.revision??0)+1,
     contentRevision:(oldPolicy[id]?.contentRevision??0)+Number(Boolean(reproductionRepair)),preparationScope:'gs',
     ...(oldPolicy[id]?.sourceCorrection&&{sourceCorrection:oldPolicy[id].sourceCorrection}),
     ...(sourceNumberCorrection&&{sourceCorrection:{exam:'CSE',year,paper:'GS-I',questionNumber:number}})};
   return {
-    id,origin:'pyq',sourceTextLocked:true,sourceText,sourceTextHash:reviewedSource?.sourceTextHash??hash(sourceText),
+    id,origin:'pyq',sourceTextLocked:true,sourceText,sourceTextHash,
     exam:'CSE',year,paper:'GS-I',questionNumber:number,preparationScope:'gs',
     subject:primary.subject,topic:primary.chapter,subtopic:primary.subtopic,taxonomyHead:primary.head,
     taxonomyChapter:primary.chapter,taxonomySubtopic:primary.subtopic,taxonomyId:primaryId,
@@ -181,6 +225,8 @@ const review={
     accountingAction:register.printedQuestionSlots[index].accountingAction,disposition:policy[question.id].status,
     reproduction:{sourceTextHash:question.sourceTextHash,optionsHash:recordHash(question.options),
       ...draft.records[index].reconciliation.reproductionRepair,
+      ...(displayRestorations.has(question.questionNumber)&&{displayRestoration:displayRestorationPath,
+        promptLinesHash:recordHash(question.promptLines)}),
     ...(question.source.sourceNumberCorrection&&{sourceNumberCorrection:question.source.sourceNumberCorrection})},
     classification:draft.records[index].classification,
     answerEvidence:{keyPage:key.keyPage,keyCell:key.options[index],acceptedOptions:question.acceptedAnswers,

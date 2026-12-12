@@ -10,9 +10,12 @@ const decisions = read('content/taxonomy/prelims-pdf-decisions.json').records;
 const reviewed = new Map(decisions.map(row=>[row.questionId,row]));
 const gsCorrections = read('content/taxonomy/cse-gs-placement-corrections.json').records;
 const csatCorrections = read('content/taxonomy/cse-csat-placement-corrections.json').records;
-const reviewed2025Csat = new Map(read('content/thematic-placement-releases.json').releases
-  .find(row=>row.revision==='cse-2025-csat-thematic-v1').placements
-  .filter(row=>row.viewId==='cse-csat').map(row=>[row.questionId,row]));
+const thematicReleases = read('content/thematic-placement-releases.json').releases;
+const reviewed2025 = new Map([
+  ['cse-2025-csat-thematic-v1','cse-csat'],
+  ['cse-2025-gs-i-thematic-v1','cse-gs'],
+].flatMap(([revision,viewId])=>thematicReleases.find(row=>row.revision===revision).placements
+  .filter(row=>row.viewId===viewId).map(row=>[row.questionId,row])));
 const slug = label => label.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const years = [2026,2025,2024,2023,2022,2021,2020,2019,2018,2017];
 
@@ -39,15 +42,18 @@ test('reviewed CSE corrections use the same placement in topic practice and new 
       assert.deepEqual(snapshot.questions.map(question=>question.id),source.questions.map(question=>question.id));
       for (const question of source.questions) {
         const correction = bank[question.id];
-        if (!correction) continue;
-        assert.equal(question.sourceTextHash,correction.expectedSourceTextHash);
-        assert.equal(createHash('sha256').update(JSON.stringify(question.options)).digest('hex'),correction.expectedOptionsHash);
-        const leafId = suffix==='csat'
-          ? reviewed2025Csat.get(question.id)?.primaryLeafId ?? 'subtopic:csat:'+correction.destination.map(slug).join(':')
-          : correction.leafId ?? 'pdf-gs:'+correction.topicId+'/reviewed/'+slug(correction.fineLabel);
+        const fresh = reviewed2025.get(question.id);
+        const evidence = fresh ?? correction;
+        if (!evidence) continue;
+        assert.equal(question.sourceTextHash,evidence.expectedSourceTextHash);
+        assert.equal(createHash('sha256').update(JSON.stringify(question.options)).digest('hex'),evidence.expectedOptionsHash);
+        const leafId = fresh?.primaryLeafId ?? (suffix==='csat'
+          ? 'subtopic:csat:'+correction.destination.map(slug).join(':')
+          : correction.leafId ?? 'pdf-gs:'+correction.topicId+'/reviewed/'+slug(correction.fineLabel));
         const leaf = nodes.get(inventory.scopeRedirects?.[leafId] ?? leafId);
         assert.ok(leaf?.questionIdsByExam.CSE.includes(question.id),question.id+' misses '+leafId);
-        if (correction.previousLeafId && !correction.retainPrevious) {
+        if (correction?.previousLeafId && !correction.retainPrevious &&
+            !fresh?.additionalLeafIds.includes(correction.previousLeafId) && leafId!==correction.previousLeafId) {
           assert.ok(!nodes.get(correction.previousLeafId)?.questionIdsByExam.CSE.includes(question.id),question.id+' still in prior placement');
         }
         const practice = snapshot.questions[question.questionNumber-1];
@@ -100,10 +106,11 @@ test('production CSE syllabus exposes every scored slot in the correct paper gro
           continue;
         }
         assert.ok(placements?.length,id+' is missing from the published syllabus');
-        if (view===csat) {
-          const reviewed = reviewed2025Csat.get(id);
-          const exact = reviewed ? [reviewed.primaryLeafId,...reviewed.additionalLeafIds] : [slot.classification.primaryId];
-          assert.deepEqual([...placements].sort(),exact.sort(),id);
+        const fresh=reviewed2025.get(id);
+        if (fresh || view===csat) {
+          const exact = fresh ? [fresh.primaryLeafId,...fresh.additionalLeafIds] : [slot.classification.primaryId];
+          assert.deepEqual([...placements].sort(),exact.map(leafId=>inventory.scopeRedirects?.[leafId]??leafId).sort(),id);
+          continue;
         }
         const primary = reviewed.get(id)?.placements.filter(placement=>placement.primary) ?? [];
         if (primary.length && !gsCorrections[id]) {
@@ -115,7 +122,7 @@ test('production CSE syllabus exposes every scored slot in the correct paper gro
       }
     }
   }
-  for (const id of ['cse-2024-gs-i-5','cse-2024-gs-i-24','cse-2024-gs-i-92','cse-2025-gs-i-40']) {
+  for (const id of ['cse-2024-gs-i-5','cse-2024-gs-i-24','cse-2024-gs-i-92']) {
     assert.ok(gs.get(id).length>=2,id+' lost a reviewed related placement');
   }
 });

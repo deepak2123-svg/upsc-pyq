@@ -7,9 +7,12 @@ const read = path => JSON.parse(readFileSync(path, 'utf8'));
 const paper = read('content/cse-2025-gs-i-official-paper.json');
 const ledger = read('content/audits/cse-2025-gs-i-review.json');
 const {options:key} = read('content/audits/cse-2025-gs-i-key-transcriptions.json');
+const thematicRelease=read('content/thematic-placement-releases.json').releases
+  .find(release=>release.revision==='cse-2025-gs-i-thematic-v1');
 const worker = import('../dist/server/index.js');
 const repaired = 'cse-2025-gs-i-62';
 const preserved = ['cds-2025-2025-54','cds-2025-2025-55','cds-2025-2025-56','cds-2025-2025-66'];
+const displayRestored = [23,55,70].map(number=>paper.questions[number-1]);
 const recipe = {version:5,paperKeys:['CSE:paper:2025'],count:'all',order:'newest',durationMinutes:120};
 
 async function send(path, body) {
@@ -44,6 +47,24 @@ test('2025 GS Paper I preserves all 100 Series A numbers, tables and 52 historic
   assert.equal(paper.questions[61].options.B,'India to Central Asia via China');
 });
 
+test('the rechecked display preserves printed names and wording without changing scoring revisions', () => {
+  const [lake,constitution,scheme]=displayRestored;
+  assert.equal(lake.promptLines[2],'II. Lake Tonlé Sap');
+  const pairs=formatPracticePrompt(constitution.promptLines).find(block=>block.kind==='data-table');
+  assert.match(pairs.rows[0][2],/The Directive Principles of the State Policy/);
+  assert.match(pairs.rows[1][1],/Valuing and preserving of the rich heritage/);
+  assert.match(scheme.promptLines[3],/three lakhs skilled manpower/);
+
+  const signedDraft=read('content/staging/cse-2025-gs-i-review-draft.json');
+  const policy=read('content/cse-2025-gs-i-official-review-policy.json');
+  for (const question of displayRestored) {
+    assert.deepEqual(question.options,signedDraft.records[question.questionNumber-1].reproduction.options);
+    assert.deepEqual(question.acceptedAnswers,[key[question.questionNumber-1]]);
+  }
+  // Q55 already had a historical content revision before this wording-only restoration.
+  assert.deepEqual(displayRestored.map(question=>policy[question.id].contentRevision),[0,1,0]);
+});
+
 test('the released paper has answer-free practice, syllabus placements, final grading and historical safeguards', async () => {
   const response=await send('/api/practice-snapshots',recipe);
   assert.equal(response.status,201);
@@ -51,10 +72,20 @@ test('the released paper has answer-free practice, syllabus placements, final gr
   const ids=paper.questions.map(q=>q.id);
   assert.deepEqual(snapshot.questions.map(q=>q.id),ids);
   assert.ok(snapshot.questions.every(q=>q.paper==='GS-I'&&q.exam==='CSE'&&!('answer' in q)&&!('explanation' in q)));
+  for (const question of displayRestored) {
+    assert.deepEqual(snapshot.questions.find(item=>item.id===question.id).promptLines,question.promptLines);
+  }
   assert.equal(snapshot.matchingCount,100);
   assert.equal(new Set(snapshot.questions.map(q=>q.questionNumber)).size,100);
   assert.deepEqual(snapshot.sourceExclusions??[],[]);
   const inventory=await (await send('/api/pyqs/inventory?preparationExam=CSE')).json();
+  assert.equal(snapshot.taxonomyVersion,inventory.taxonomyVersion);
+  assert.ok(snapshot.classificationRevision);
+  const sourceClassifications=new Map(thematicRelease.sourceClassifications.map(({questionId,...classification})=>[questionId,classification]));
+  for (const question of snapshot.questions) {
+    assert.ok(sourceClassifications.has(question.id),question.id);
+    assert.deepEqual(question.classification,{revision:thematicRelease.revision,...sourceClassifications.get(question.id)});
+  }
   const leaves=inventory.nodes.filter(n=>n.kind==='subtopic'&&n.subjectId!=='subject:csat');
   const projected=new Set(leaves.flatMap(n=>n.questionIdsByExam.CSE));
   assert.deepEqual(ids.filter(id=>!projected.has(id)),[]);

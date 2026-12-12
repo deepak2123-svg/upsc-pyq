@@ -1,0 +1,1197 @@
+{
+  "reviewerId": "cse2025_boundary_reviewer",
+  "scope": "Fresh review of selected-paper boundary anchors and their closest identified historical comparators. This review classifies the tested concept and checks preceding memberships. It does not certify any other paper.",
+  "taxonomyVersion": "preparation-v1.15-thematic-boundaries",
+  "baselineCommit": "66581ea715a00e5f7f489420338a96d783d96950",
+  "beforeCaptureHashes": {
+    "pdf": "6506958cc21c2d984845e6edb1ea7ae746a488559635ad96fda7ddc9716873ef",
+    "legacy": "b1b2e0e1888fde5d22f57f6b6281ec0943832f96fe80a22e4210e400cce8b1d4"
+  },
+  "boundaries": [
+    {
+      "leaf": "Drones and their applications",
+      "includes": "General civilian or dual-purpose UAV capabilities, platform types and applications.",
+      "cases": [
+        {
+          "id": "cse-2025-gs-i-42",
+          "exam": "CSE",
+          "year": 2025,
+          "questionNumber": 42,
+          "eligible": true,
+          "sourceTextHash": "5d1cd824b618a22d47ce70e6af64ce6877e8721799214b231501fce37495a6c3",
+          "optionsHash": "8e58db77369bb4e67c2c6121c6925afb9db6f5020a170e9f6e73901fd1510eb0",
+          "decision": "selected-paper fit",
+          "rationale": "All three propositions test what interoperably counts as an unmanned aircraft capability or a power constraint. They compare UAV categories.",
+          "before": {
+            "pdf": [
+              {
+                "view": "nda-gs",
+                "leaf": "pdf-gs:science/topics/08/subtopic:current-affairs:defence-security:equipment-and-platforms:aircraft"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "pdf-gs:science/topics/08/subtopic:current-affairs:defence-security:equipment-and-platforms:aircraft"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "pdf-gs:science/topics/08/subtopic:current-affairs:defence-security:equipment-and-platforms:aircraft"
+              }
+            ],
+            "legacy": [
+              {
+                "view": "nda-gs",
+                "leaf": "subtopic:current-affairs:defence-security:equipment-and-platforms:aircraft"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "subtopic:current-affairs:defence-security:equipment-and-platforms:aircraft"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "subtopic:current-affairs:defence-security:equipment-and-platforms:aircraft"
+              }
+            ]
+          }
+        },
+        {
+          "id": "cse-2020-gs-i-42",
+          "exam": "CSE",
+          "year": 2020,
+          "questionNumber": 42,
+          "eligible": true,
+          "sourceTextHash": "f1d269672354402a51f091019e96cb0b42a97f29f47bfd90c7ba82aa8e7db73b",
+          "optionsHash": "19fa372ca3edc0e07b71067249f2a94cea2ecdb45e70e44a8f2b6983c0fb872d",
+          "decision": "exact historical fit",
+          "rationale": "The item compares applications of drones across three domains and really tests whether the platform can perform each activity. PDF CSE already uses the exact leaf. Legacy CSE remains Robotics and the earlier capture contains no defence-view membership.",
+          "before": {
+            "pdf": [
+              {
+                "view": "cse-gs",
+                "leaf": "pdf-gs:science/topics/04/reviewed/drones-and-their-applications"
+              }
+            ],
+            "legacy": [
+              {
+                "view": "cse-gs",
+                "leaf": "subtopic:science:computing-emerging-technologies:emerging-technologies:robotics"
+              }
+            ]
+          }
+        },
+        {
+          "id": "cse-2026-gs-i-47",
+          "exam": "CSE",
+          "year": 2026,
+          "questionNumber": 47,
+          "eligible": true,
+          "sourceTextHash": "df08014166a0028f12e69b643670213157dd39759bf68ae58e072c6639321c61",
+          "optionsHash": "4656814680bbbe45bc52500fa44316fe880668a40907751e5a783d3265c5a306",
+          "decision": "near miss",
+          "rationale": "The item tests swarm communication and operational countermeasures. Its narrower defence technology boundary has a different solving concept.",
+          "before": {
+            "pdf": [
+              {
+                "view": "nda-gs",
+                "leaf": "pdf-gs:science/topics/08/subtopic:current-affairs:defence-security:equipment-and-platforms:defence-technology"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "pdf-gs:science/topics/08/subtopic:current-affairs:defence-security:equipment-and-platforms:defence-technology"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "pdf-gs:science/topics/08/subtopic:current-affairs:defence-security:equipment-and-platforms:defence-technology"
+              }
+            ],
+            "legacy": [
+              {
+                "view": "nda-gs",
+                "leaf": "subtopic:current-affairs:defence-security:equipment-and-platforms:defence-technology"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "subtopic:current-affairs:defence-security:equipment-and-platforms:defence-technology"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "subtopic:current-affairs:defence-security:equipment-and-platforms:defence-technology"
+              }
+            ]
+          }
+        },
+        {
+          "id": "capf-2021-i-115",
+          "exam": "CAPF",
+          "year": 2021,
+          "questionNumber": 115,
+          "eligible": true,
+          "sourceTextHash": "73982b52b88501398c6b6190d650bc676a9b6f9c3a8931fed8f2719215a44736",
+          "optionsHash": "f9e9860e2b4b36586dc321067a0da8833f44c49cbe798c7afc309fe6333cdb19",
+          "decision": "near miss",
+          "rationale": "It asks the acquisition origin of a named military model. The purpose named in the stem supplies context. Its existing defence-only aircraft branch covers the platform.",
+          "before": {
+            "pdf": [
+              {
+                "view": "nda-gs",
+                "leaf": "pdf-gs:exam-specific/defence-awareness/reviewed/military-aircraft-recognition"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "pdf-gs:exam-specific/defence-awareness/reviewed/military-aircraft-recognition"
+              }
+            ],
+            "legacy": [
+              {
+                "view": "nda-gs",
+                "leaf": "subtopic:polity:defence-and-security:technology-and-platforms:military-aircraft-recognition"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "subtopic:polity:defence-and-security:technology-and-platforms:military-aircraft-recognition"
+              }
+            ]
+          }
+        },
+        {
+          "id": "cse-2026-csat-41",
+          "exam": "CSE",
+          "year": 2026,
+          "questionNumber": 41,
+          "eligible": true,
+          "sourceTextHash": "c02cef8ce93c4a56bea394d0a91d949c43bd3a72dec470ac6797c0180e9ca7d2",
+          "optionsHash": "06463d2bf6e974912bcaf4480d0fa084b26eac9252d8d3cbe9d109a21c7d61bc",
+          "decision": "near miss",
+          "rationale": "It tests an arithmetic time-and-distance model. Aircraft design and applications are incidental to the story.",
+          "before": {
+            "pdf": [
+              {
+                "view": "cse-csat",
+                "leaf": "subtopic:csat:basic-numeracy:applied-arithmetic:speed-time-and-distance"
+              }
+            ],
+            "legacy": [
+              {
+                "view": "cse-csat",
+                "leaf": "subtopic:csat:basic-numeracy:applied-arithmetic:speed-time-and-distance"
+              }
+            ]
+          }
+        },
+        {
+          "id": "cse-2023-gs-i-69",
+          "exam": "CSE",
+          "year": 2023,
+          "questionNumber": 69,
+          "eligible": true,
+          "sourceTextHash": "ca11930f24a0be7ea4c05a303af65b728c8374d8178e6b3006339f43cdd47699",
+          "optionsHash": "60e8c8bc2925cca665c6dec3eef62708c7cd6088d640103740a132e39d4cb871",
+          "decision": "near miss",
+          "rationale": "The task identifies aerial metagenomics. Drones occur in a distractor and do not determine the placement.",
+          "before": {
+            "pdf": [
+              {
+                "view": "cse-gs",
+                "leaf": "pdf-gs:science/topics/03/subtopic:science:health-biotechnology:biotechnology:genome-technologies"
+              }
+            ],
+            "legacy": [
+              {
+                "view": "cse-gs",
+                "leaf": "subtopic:science:health-biotechnology:biotechnology:genome-technologies"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "leaf": "Military explosives",
+      "includes": "Stable high-level recognition that a class of materials belongs to military applications.",
+      "cases": [
+        {
+          "id": "cse-2025-gs-i-46",
+          "exam": "CSE",
+          "year": 2025,
+          "questionNumber": 46,
+          "eligible": true,
+          "sourceTextHash": "3ad01c629bfdff17d871e92c2031758d42d9649c3d275d114a84c6681c4c8cc1",
+          "optionsHash": "b38c2bb7f469e7ed57f70e745c8fb9a322492c68746f3462c893f7f22b132f18",
+          "decision": "selected-paper fit",
+          "rationale": "The solving concept is the defence-related category shared by the listed materials. The phrase about media supplies no dated fact.",
+          "before": {
+            "pdf": [
+              {
+                "view": "cse-gs",
+                "leaf": "pdf-gs:science/topics/08/subtopic:current-affairs:defence-security:equipment-and-platforms:defence-technology"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "pdf-gs:science/topics/02/subtopic:science:chemistry:materials-and-applications:industrial-chemistry"
+              }
+            ],
+            "legacy": [
+              {
+                "view": "cse-gs",
+                "leaf": "subtopic:current-affairs:defence-security:equipment-and-platforms:defence-technology"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "subtopic:science:chemistry:materials-and-applications:industrial-chemistry"
+              }
+            ]
+          }
+        },
+        {
+          "id": "capf-2024-i-40",
+          "exam": "CAPF",
+          "year": 2024,
+          "questionNumber": 40,
+          "eligible": true,
+          "sourceTextHash": "147a8cf04db2dc0a5ccf468b180de155430b37e5ace37bcf25d9c6078b8874e7",
+          "optionsHash": "7e10b4f44b856bbec19fcf58db8cf97c89fcef6242c83d84efcc3c67c993cf99",
+          "decision": "near miss",
+          "rationale": "The choice concerns the activities of a coal company. Civilian mining and blasting is incidental to company diversification.",
+          "before": {
+            "pdf": [
+              {
+                "view": "nda-gs",
+                "leaf": "pdf-gs:development/topics/11/subtopic:economy:industry-services-infrastructure:industry-and-enterprise:public-enterprises"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "pdf-gs:development/topics/11/subtopic:economy:industry-services-infrastructure:industry-and-enterprise:public-enterprises"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "pdf-gs:development/topics/11/subtopic:economy:industry-services-infrastructure:industry-and-enterprise:public-enterprises"
+              }
+            ],
+            "legacy": [
+              {
+                "view": "nda-gs",
+                "leaf": "subtopic:economy:industry-services-infrastructure:industry-and-enterprise:public-enterprises"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "subtopic:economy:industry-services-infrastructure:industry-and-enterprise:public-enterprises"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "subtopic:economy:industry-services-infrastructure:industry-and-enterprise:public-enterprises"
+              }
+            ]
+          }
+        },
+        {
+          "id": "cse-2015-gs-i-41",
+          "exam": "CSE",
+          "year": 2015,
+          "questionNumber": 41,
+          "eligible": true,
+          "sourceTextHash": "1a32a11240e68be3793bf1e4e46ef3cfbe9fe9c5831cce7bbf53186f69112bdc",
+          "optionsHash": "8f6c8608b472c508bea0b763431600207ee399d0842ef4e533a9bafda65a88ef",
+          "decision": "near miss",
+          "rationale": "The item tests historical chronology and consequences of a ruler’s arrival. The material is a historical reference.",
+          "before": {
+            "pdf": [
+              {
+                "view": "nda-gs",
+                "leaf": "pdf-gs:history/medieval-india/06/subtopic:history:medieval-india:mughal-empire:babur-and-humayun"
+              },
+              {
+                "view": "nda-gs",
+                "leaf": "pdf-gs:history/medieval-india/14/subtopic:history:medieval-india:medieval-society-and-economy:technology"
+              },
+              {
+                "view": "nda-gs",
+                "leaf": "pdf-gs:history/medieval-india/10/subtopic:history:art-culture:architecture:indo-islamic-architecture"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "pdf-gs:history/medieval-india/06/subtopic:history:medieval-india:mughal-empire:babur-and-humayun"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "pdf-gs:history/medieval-india/14/subtopic:history:medieval-india:medieval-society-and-economy:technology"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "pdf-gs:history/medieval-india/10/subtopic:history:art-culture:architecture:indo-islamic-architecture"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "pdf-gs:history/medieval-india/06/subtopic:history:medieval-india:mughal-empire:babur-and-humayun"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "pdf-gs:history/medieval-india/14/subtopic:history:medieval-india:medieval-society-and-economy:technology"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "pdf-gs:history/medieval-india/10/subtopic:history:art-culture:architecture:indo-islamic-architecture"
+              }
+            ],
+            "legacy": [
+              {
+                "view": "nda-gs",
+                "leaf": "subtopic:history:medieval-india:mughal-empire:babur-and-humayun"
+              },
+              {
+                "view": "nda-gs",
+                "leaf": "subtopic:history:medieval-india:medieval-society-and-economy:technology"
+              },
+              {
+                "view": "nda-gs",
+                "leaf": "subtopic:history:art-culture:architecture:indo-islamic-architecture"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "subtopic:history:medieval-india:mughal-empire:babur-and-humayun"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "subtopic:history:medieval-india:medieval-society-and-economy:technology"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "subtopic:history:art-culture:architecture:indo-islamic-architecture"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "subtopic:history:medieval-india:mughal-empire:babur-and-humayun"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "subtopic:history:medieval-india:medieval-society-and-economy:technology"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "subtopic:history:art-culture:architecture:indo-islamic-architecture"
+              }
+            ]
+          }
+        },
+        {
+          "id": "capf-2015-i-37",
+          "exam": "CAPF",
+          "year": 2015,
+          "questionNumber": 37,
+          "eligible": true,
+          "sourceTextHash": "12059b5e860e41c4e904871587127e09ce9f5b0b5f8e04e30f1b8d3dd9cce5da",
+          "optionsHash": "0bd4a99648794ffe4d5e7e6a15f42b94a288f6add8862d13591795c55e1ba00f",
+          "decision": "near miss",
+          "rationale": "It asks what named public sector undertakings are. The distinct material categories occur only as distractors.",
+          "before": {
+            "pdf": [],
+            "legacy": []
+          }
+        }
+      ]
+    },
+    {
+      "leaf": "Ministerial affiliation of public bodies",
+      "includes": "Standing administrative oversight or the parent Union ministry of a named public body.",
+      "cases": [
+        {
+          "id": "cse-2025-gs-i-57",
+          "exam": "CSE",
+          "year": 2025,
+          "questionNumber": 57,
+          "eligible": true,
+          "sourceTextHash": "1a9884fa2e35f8f19ad66540b779c556820d8711a264503b4d076eb42fb56b7c",
+          "optionsHash": "8e58db77369bb4e67c2c6121c6925afb9db6f5020a170e9f6e73901fd1510eb0",
+          "decision": "selected-paper fit",
+          "rationale": "Every pair asks which Union ministry a public board or centre comes under. Sector identity and industrial policy alone cannot resolve the choices.",
+          "before": {
+            "pdf": [
+              {
+                "view": "nda-gs",
+                "leaf": "pdf-gs:development/topics/11/subtopic:economy:industry-services-infrastructure:industry-and-enterprise:industrial-policy"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "pdf-gs:development/topics/11/subtopic:economy:industry-services-infrastructure:industry-and-enterprise:industrial-policy"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "pdf-gs:development/topics/11/subtopic:economy:industry-services-infrastructure:industry-and-enterprise:industrial-policy"
+              }
+            ],
+            "legacy": [
+              {
+                "view": "nda-gs",
+                "leaf": "subtopic:economy:industry-services-infrastructure:industry-and-enterprise:industrial-policy"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "subtopic:economy:industry-services-infrastructure:industry-and-enterprise:industrial-policy"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "subtopic:economy:industry-services-infrastructure:industry-and-enterprise:industrial-policy"
+              }
+            ]
+          }
+        },
+        {
+          "id": "capf-2015-i-43",
+          "exam": "CAPF",
+          "year": 2015,
+          "questionNumber": 43,
+          "eligible": true,
+          "sourceTextHash": "fddc78fe35e1ff6fb5c4e0916d7f7dd6aaeab7e36fee1c4b536c13cd32a767c6",
+          "optionsHash": "7beb3cc4286823665ea3e799deace91b59e65fba5c3b29772fa5062db036f15a",
+          "decision": "exact historical fit",
+          "rationale": "It directly asks which ministry has administrative control over the Border Roads Organisation. There is no preceding membership in either captured layout.",
+          "before": {
+            "pdf": [],
+            "legacy": []
+          }
+        },
+        {
+          "id": "cse-2021-gs-i-84",
+          "exam": "CSE",
+          "year": 2021,
+          "questionNumber": 84,
+          "eligible": true,
+          "sourceTextHash": "aaa70b5773706e683a534f4dd36c0243f31befc774da438decbcfd92c97a78fe",
+          "optionsHash": "6004e87c3d6d0adf4d3b847c6b5dc3ba814764212a6efdf45f33a6b144c9e720",
+          "decision": "near miss",
+          "rationale": "The question asks which nodal agency implements a particular law in the forest rights domain. The entity to identify is the implementing ministry, and the scope is implementation rather than the reporting relationship of an existing public body.",
+          "before": {
+            "pdf": [
+              {
+                "view": "nda-gs",
+                "leaf": "pdf-gs:environment/topics/08/subtopic:environment:environmental-governance:indian-framework:forest-governance"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "pdf-gs:environment/topics/08/subtopic:environment:environmental-governance:indian-framework:forest-governance"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "pdf-gs:environment/topics/08/subtopic:environment:environmental-governance:indian-framework:forest-governance"
+              }
+            ],
+            "legacy": [
+              {
+                "view": "nda-gs",
+                "leaf": "subtopic:environment:environmental-governance:indian-framework:forest-governance"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "subtopic:environment:environmental-governance:indian-framework:forest-governance"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "subtopic:environment:environmental-governance:indian-framework:forest-governance"
+              }
+            ]
+          }
+        },
+        {
+          "id": "capf-2022-i-117",
+          "exam": "CAPF",
+          "year": 2022,
+          "questionNumber": 117,
+          "eligible": true,
+          "sourceTextHash": "68eade2f628e35a8ba0f4feba8da345bc42421270cfd368446fd3404d96767fc",
+          "optionsHash": "19639b1e272dc4d1438bd8be9979b0c0a3f1384caf9497f829ea28bac2219727",
+          "decision": "near miss",
+          "rationale": "The decisive distinction is governance of major versus minor ports by a Union ministry versus State bodies. It remains port-sector administration.",
+          "before": {
+            "pdf": [
+              {
+                "view": "nda-gs",
+                "leaf": "pdf-gs:geography/indian-geography/12/reviewed/indian-ports"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "pdf-gs:geography/indian-geography/12/reviewed/indian-ports"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "pdf-gs:geography/indian-geography/12/reviewed/indian-ports"
+              }
+            ],
+            "legacy": [
+              {
+                "view": "nda-gs",
+                "leaf": "subtopic:geography:indian-geography:industry-and-transport:indian-ports"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "subtopic:geography:indian-geography:industry-and-transport:indian-ports"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "subtopic:geography:indian-geography:industry-and-transport:indian-ports"
+              }
+            ]
+          }
+        },
+        {
+          "id": "capf-2026-i-85",
+          "exam": "CAPF",
+          "year": 2026,
+          "questionNumber": 85,
+          "eligible": true,
+          "sourceTextHash": "81b68e3611d6bfd80914d16610077d221c1af91b0a8229726c11db0826afc51e",
+          "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+          "decision": "near miss",
+          "rationale": "It combines port count and the Union/State port jurisdiction divide. The previously reviewed ports and federal administrative relations cover both concepts.",
+          "before": {
+            "pdf": [
+              {
+                "view": "nda-gs",
+                "leaf": "pdf-gs:geography/indian-geography/12/subtopic:geography:indian-geography:industry-and-transport:ports-and-waterways"
+              },
+              {
+                "view": "nda-gs",
+                "leaf": "pdf-gs:polity/topics/08/subtopic:polity:federalism-local-government:union-state-relations:administrative-relations"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "pdf-gs:geography/indian-geography/12/subtopic:geography:indian-geography:industry-and-transport:ports-and-waterways"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "pdf-gs:polity/topics/08/subtopic:polity:federalism-local-government:union-state-relations:administrative-relations"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "pdf-gs:geography/indian-geography/12/subtopic:geography:indian-geography:industry-and-transport:ports-and-waterways"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "pdf-gs:polity/topics/08/subtopic:polity:federalism-local-government:union-state-relations:administrative-relations"
+              }
+            ],
+            "legacy": [
+              {
+                "view": "nda-gs",
+                "leaf": "subtopic:geography:indian-geography:industry-and-transport:ports-and-waterways"
+              },
+              {
+                "view": "nda-gs",
+                "leaf": "subtopic:polity:federalism-local-government:union-state-relations:administrative-relations"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "subtopic:geography:indian-geography:industry-and-transport:ports-and-waterways"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "subtopic:polity:federalism-local-government:union-state-relations:administrative-relations"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "subtopic:geography:indian-geography:industry-and-transport:ports-and-waterways"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "subtopic:polity:federalism-local-government:union-state-relations:administrative-relations"
+              }
+            ]
+          }
+        },
+        {
+          "id": "nda-2025-i-118",
+          "exam": "NDA",
+          "year": 2025,
+          "questionNumber": 118,
+          "eligible": true,
+          "sourceTextHash": "457ad6d301585de0695e3d51f4d0a1da8d0d8edce907a1198ac681d1ec4f7132",
+          "optionsHash": "b1c1d75dd4a8127016b7f7582faaba573f44487ab39f17b8dbd46df8589c6502",
+          "decision": "near miss",
+          "rationale": "The item identifies which ministry launched a named initiative. Programme responsibility is a different action from standing oversight of a board.",
+          "before": {
+            "pdf": [
+              {
+                "view": "nda-gs",
+                "leaf": "pdf-gs:current-events/topics/01/subtopic:current-affairs:national-affairs:government-initiatives:implementing-institutions"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "pdf-gs:current-events/topics/01/subtopic:current-affairs:national-affairs:government-initiatives:implementing-institutions"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "pdf-gs:current-events/topics/01/subtopic:current-affairs:national-affairs:government-initiatives:implementing-institutions"
+              }
+            ],
+            "legacy": [
+              {
+                "view": "nda-gs",
+                "leaf": "subtopic:current-affairs:national-affairs:government-initiatives:implementing-institutions"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "subtopic:current-affairs:national-affairs:government-initiatives:implementing-institutions"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "subtopic:current-affairs:national-affairs:government-initiatives:implementing-institutions"
+              }
+            ]
+          }
+        },
+        {
+          "id": "nda-2018-ii-146",
+          "exam": "NDA",
+          "year": 2018,
+          "questionNumber": 146,
+          "eligible": true,
+          "sourceTextHash": "c028c2232690f57f5747858dfb2f053ce1917be1c0478fcabc073837f1f3feb7",
+          "optionsHash": "7bacadc8151ce59a34521632f946a3afd9672a8781d8fbcfcaa06ad920a2aa6d",
+          "decision": "near miss",
+          "rationale": "A dated scheme launch identifies an originating ministry. Award, institution or programme language alone does not show a continuing parent-body relationship.",
+          "before": {
+            "pdf": [
+              {
+                "view": "nda-gs",
+                "leaf": "pdf-gs:current-events/topics/09/subtopic:current-affairs:national-affairs:public-institutions-and-appointments:administrative-appointments"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "pdf-gs:current-events/topics/09/subtopic:current-affairs:national-affairs:public-institutions-and-appointments:administrative-appointments"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "pdf-gs:current-events/topics/09/subtopic:current-affairs:national-affairs:public-institutions-and-appointments:administrative-appointments"
+              }
+            ],
+            "legacy": [
+              {
+                "view": "nda-gs",
+                "leaf": "subtopic:current-affairs:national-affairs:public-institutions-and-appointments:administrative-appointments"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "subtopic:current-affairs:national-affairs:public-institutions-and-appointments:administrative-appointments"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "subtopic:current-affairs:national-affairs:public-institutions-and-appointments:administrative-appointments"
+              }
+            ]
+          }
+        }
+      ],
+      "evidence": [
+        "https://heavyindustries.gov.in/en/national-automotive-board",
+        "https://www.bro.gov.in/faq"
+      ]
+    },
+    {
+      "leaf": "Military aircraft recognition",
+      "includes": "Distinguishing military aircraft by role, type, generation or stable identification characteristics. Model acquisition history keeps its existing target-specific scope.",
+      "cases": [
+        {
+          "id": "cse-2025-gs-i-84",
+          "exam": "CSE",
+          "year": 2025,
+          "questionNumber": 84,
+          "eligible": true,
+          "sourceTextHash": "b0a0be49349454d3312548f91d06761a943e1d305f5b0f0ec1c4256d4ede83ab",
+          "optionsHash": "8e58db77369bb4e67c2c6121c6925afb9db6f5020a170e9f6e73901fd1510eb0",
+          "decision": "selected-paper fit",
+          "rationale": "The question matches named military aircraft to operational categories. The subject is platform recognition across patrol, transport and fighter roles.",
+          "before": {
+            "pdf": [
+              {
+                "view": "nda-gs",
+                "leaf": "pdf-gs:science/topics/08/subtopic:current-affairs:defence-security:equipment-and-platforms:aircraft"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "pdf-gs:science/topics/08/subtopic:current-affairs:defence-security:equipment-and-platforms:aircraft"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "pdf-gs:science/topics/08/subtopic:current-affairs:defence-security:equipment-and-platforms:aircraft"
+              }
+            ],
+            "legacy": [
+              {
+                "view": "nda-gs",
+                "leaf": "subtopic:current-affairs:defence-security:equipment-and-platforms:aircraft"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "subtopic:current-affairs:defence-security:equipment-and-platforms:aircraft"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "subtopic:current-affairs:defence-security:equipment-and-platforms:aircraft"
+              }
+            ]
+          }
+        },
+        {
+          "id": "cse-2024-gs-i-35",
+          "exam": "CSE",
+          "year": 2024,
+          "questionNumber": 35,
+          "eligible": true,
+          "sourceTextHash": "30feac2b4263984011e80a04723d221466f4913adcca5215549d09d57d0cb7af",
+          "optionsHash": "6a47b6a309b4cd63889f0ae338bb7cba082820d8fd852b10262aa010a9382f17",
+          "decision": "exact historical fit",
+          "rationale": "It asks whether named military fighters belong to a stated aircraft generation. All three views have the old Aircraft bucket.",
+          "before": {
+            "pdf": [
+              {
+                "view": "nda-gs",
+                "leaf": "pdf-gs:science/topics/08/subtopic:current-affairs:defence-security:equipment-and-platforms:aircraft"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "pdf-gs:science/topics/08/subtopic:current-affairs:defence-security:equipment-and-platforms:aircraft"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "pdf-gs:science/topics/08/subtopic:current-affairs:defence-security:equipment-and-platforms:aircraft"
+              }
+            ],
+            "legacy": [
+              {
+                "view": "nda-gs",
+                "leaf": "subtopic:current-affairs:defence-security:equipment-and-platforms:aircraft"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "subtopic:current-affairs:defence-security:equipment-and-platforms:aircraft"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "subtopic:current-affairs:defence-security:equipment-and-platforms:aircraft"
+              }
+            ]
+          }
+        },
+        {
+          "id": "capf-2022-i-71",
+          "exam": "CAPF",
+          "year": 2022,
+          "questionNumber": 71,
+          "eligible": true,
+          "sourceTextHash": "85b737f445e25d459e2fb9c5a20c9ebf52fd8b8aa6197139ecb264767fd432a6",
+          "optionsHash": "eefb59d8d9f8f484b0fe801382958a631ca1a59addd99ffd0f0879b9e786564e",
+          "decision": "existing defence-only fit",
+          "rationale": "It tests detailed fighter-class and airframe recognition and already carries a reviewed defence-only placement under this exact leaf. Label availability does not confer CSE membership on that item.",
+          "before": {
+            "pdf": [
+              {
+                "view": "nda-gs",
+                "leaf": "pdf-gs:exam-specific/defence-awareness/reviewed/military-aircraft-recognition"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "pdf-gs:exam-specific/defence-awareness/reviewed/military-aircraft-recognition"
+              }
+            ],
+            "legacy": [
+              {
+                "view": "nda-gs",
+                "leaf": "subtopic:polity:defence-and-security:technology-and-platforms:military-aircraft-recognition"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "subtopic:polity:defence-and-security:technology-and-platforms:military-aircraft-recognition"
+              }
+            ]
+          }
+        },
+        {
+          "id": "capf-2022-i-49",
+          "exam": "CAPF",
+          "year": 2022,
+          "questionNumber": 49,
+          "eligible": true,
+          "sourceTextHash": "84014e4b8e4bf427a913bdfd522f215f51c4ed49e7ac6341c7f3cbb10b45112e",
+          "optionsHash": "eefb59d8d9f8f484b0fe801382958a631ca1a59addd99ffd0f0879b9e786564e",
+          "decision": "existing defence-only fit",
+          "rationale": "It distinguishes military helicopter configurations. Its engineering-detail scope remains within the reviewed defence views.",
+          "before": {
+            "pdf": [
+              {
+                "view": "nda-gs",
+                "leaf": "pdf-gs:exam-specific/defence-awareness/reviewed/military-aircraft-recognition"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "pdf-gs:exam-specific/defence-awareness/reviewed/military-aircraft-recognition"
+              }
+            ],
+            "legacy": [
+              {
+                "view": "nda-gs",
+                "leaf": "subtopic:polity:defence-and-security:technology-and-platforms:military-aircraft-recognition"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "subtopic:polity:defence-and-security:technology-and-platforms:military-aircraft-recognition"
+              }
+            ]
+          }
+        },
+        {
+          "id": "cse-2026-gs-i-44",
+          "exam": "CSE",
+          "year": 2026,
+          "questionNumber": 44,
+          "eligible": true,
+          "sourceTextHash": "3e51e03a48d666cb8a518f1633dba548eed49b1fa0d92cc5691e27af9e6b76a6",
+          "optionsHash": "4656814680bbbe45bc52500fa44316fe880668a40907751e5a783d3265c5a306",
+          "decision": "near miss",
+          "rationale": "Flight recorder construction, function and recovery devices are equipment concepts. The question does not compare military aircraft identities or roles.",
+          "before": {
+            "pdf": [
+              {
+                "view": "nda-gs",
+                "leaf": "pdf-gs:science/topics/08/subtopic:current-affairs:defence-security:equipment-and-platforms:aircraft"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "pdf-gs:science/topics/08/subtopic:current-affairs:defence-security:equipment-and-platforms:aircraft"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "pdf-gs:science/topics/08/subtopic:current-affairs:defence-security:equipment-and-platforms:aircraft"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "pdf-gs:science/topics/12/reviewed/flight-recorders"
+              }
+            ],
+            "legacy": [
+              {
+                "view": "nda-gs",
+                "leaf": "subtopic:current-affairs:defence-security:equipment-and-platforms:aircraft"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "subtopic:current-affairs:defence-security:equipment-and-platforms:aircraft"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "subtopic:current-affairs:defence-security:equipment-and-platforms:aircraft"
+              }
+            ]
+          }
+        },
+        {
+          "id": "nda-2022-ii-119",
+          "exam": "NDA",
+          "year": 2022,
+          "questionNumber": 119,
+          "eligible": true,
+          "sourceTextHash": "97ab6be892bc1d2fe85fe9f7ec596e9e551392f0deae68a2ab19ee54acafafaf",
+          "optionsHash": "f902093035a1504089fcd202e75db58328311f9b1039cf0c68b9c6b1a64fe9d1",
+          "decision": "near miss",
+          "rationale": "Aircraft are distractors when distinguishing naval ships. The ships-and-submarines placement follows the actual concept.",
+          "before": {
+            "pdf": [
+              {
+                "view": "nda-gs",
+                "leaf": "pdf-gs:science/topics/08/subtopic:current-affairs:defence-security:equipment-and-platforms:ships-and-submarines"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "pdf-gs:science/topics/08/subtopic:current-affairs:defence-security:equipment-and-platforms:ships-and-submarines"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "pdf-gs:science/topics/08/subtopic:current-affairs:defence-security:equipment-and-platforms:ships-and-submarines"
+              }
+            ],
+            "legacy": [
+              {
+                "view": "nda-gs",
+                "leaf": "subtopic:current-affairs:defence-security:equipment-and-platforms:ships-and-submarines"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "subtopic:current-affairs:defence-security:equipment-and-platforms:ships-and-submarines"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "subtopic:current-affairs:defence-security:equipment-and-platforms:ships-and-submarines"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "leaf": "National award selection bodies",
+      "includes": "Standing composition, authority or selection responsibilities of official national award juries and committees.",
+      "cases": [
+        {
+          "id": "cse-2025-gs-i-93",
+          "exam": "CSE",
+          "year": 2025,
+          "questionNumber": 93,
+          "eligible": true,
+          "sourceTextHash": "46232d264436a2a45ac18e2291f0aacfb3f49d02989950f026731bc8fe4c84b0",
+          "optionsHash": "08a360411917c592012aaa866256f71d06ebbd4007827b3236b5b314c634245e",
+          "decision": "selected-paper fit",
+          "rationale": "The question asks which offices sit on the standing jury for a national award. The named prize identifies the relevant institution.",
+          "before": {
+            "pdf": [
+              {
+                "view": "nda-gs",
+                "leaf": "pdf-gs:current-events/topics/10/subtopic:current-affairs:sports-culture-recognition:awards-and-honours:recipients-and-institutions"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "pdf-gs:current-events/topics/10/subtopic:current-affairs:sports-culture-recognition:awards-and-honours:recipients-and-institutions"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "pdf-gs:current-events/topics/10/subtopic:current-affairs:sports-culture-recognition:awards-and-honours:recipients-and-institutions"
+              }
+            ],
+            "legacy": [
+              {
+                "view": "nda-gs",
+                "leaf": "subtopic:current-affairs:sports-culture-recognition:awards-and-honours:recipients-and-institutions"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "subtopic:current-affairs:sports-culture-recognition:awards-and-honours:recipients-and-institutions"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "subtopic:current-affairs:sports-culture-recognition:awards-and-honours:recipients-and-institutions"
+              }
+            ]
+          }
+        },
+        {
+          "id": "cse-2021-gs-i-96",
+          "exam": "CSE",
+          "year": 2021,
+          "questionNumber": 96,
+          "eligible": true,
+          "sourceTextHash": "b2a51de91ff078dbd56af8ee512ecf7a5b18ea37d0edb8e36a49e673fea2da17",
+          "optionsHash": "19fa372ca3edc0e07b71067249f2a94cea2ecdb45e70e44a8f2b6983c0fb872d",
+          "decision": "near miss",
+          "rationale": "This item tests constitutional treatment, historic suspension and number of honours conferred. It does not test a selection body.",
+          "before": {
+            "pdf": [
+              {
+                "view": "nda-gs",
+                "leaf": "pdf-gs:current-events/topics/10/subtopic:current-affairs:sports-culture-recognition:awards-and-honours:civilian-honours"
+              },
+              {
+                "view": "nda-gs",
+                "leaf": "pdf-gs:polity/topics/03/subtopic:polity:rights-principles:fundamental-rights:equality"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "pdf-gs:current-events/topics/10/subtopic:current-affairs:sports-culture-recognition:awards-and-honours:civilian-honours"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "pdf-gs:polity/topics/03/subtopic:polity:rights-principles:fundamental-rights:equality"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "pdf-gs:current-events/topics/10/subtopic:current-affairs:sports-culture-recognition:awards-and-honours:civilian-honours"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "pdf-gs:polity/topics/03/subtopic:polity:rights-principles:fundamental-rights:equality"
+              }
+            ],
+            "legacy": [
+              {
+                "view": "nda-gs",
+                "leaf": "subtopic:current-affairs:sports-culture-recognition:awards-and-honours:civilian-honours"
+              },
+              {
+                "view": "nda-gs",
+                "leaf": "subtopic:polity:rights-principles:fundamental-rights:equality"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "subtopic:current-affairs:sports-culture-recognition:awards-and-honours:civilian-honours"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "subtopic:polity:rights-principles:fundamental-rights:equality"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "subtopic:current-affairs:sports-culture-recognition:awards-and-honours:civilian-honours"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "subtopic:polity:rights-principles:fundamental-rights:equality"
+              }
+            ]
+          }
+        },
+        {
+          "id": "cse-2023-gs-i-95",
+          "exam": "CSE",
+          "year": 2023,
+          "questionNumber": 95,
+          "eligible": true,
+          "sourceTextHash": "363c31039d54217edaeebd6d0ec8d70d5d438a3142df395e120539aeb87becfe",
+          "optionsHash": "a1d69020eb6122c88fb0df00f2b5f461203934a86f98213cab2aeed43e8fee4e",
+          "decision": "near miss",
+          "rationale": "It matches awards to the accomplishments or groups they recognise. These are criteria or award purposes rather than jury composition.",
+          "before": {
+            "pdf": [
+              {
+                "view": "nda-gs",
+                "leaf": "pdf-gs:current-events/topics/10/subtopic:current-affairs:sports-culture-recognition:awards-and-honours:recipients-and-institutions"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "pdf-gs:current-events/topics/10/subtopic:current-affairs:sports-culture-recognition:awards-and-honours:recipients-and-institutions"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "pdf-gs:current-events/topics/10/subtopic:current-affairs:sports-culture-recognition:awards-and-honours:recipients-and-institutions"
+              }
+            ],
+            "legacy": [
+              {
+                "view": "nda-gs",
+                "leaf": "subtopic:current-affairs:sports-culture-recognition:awards-and-honours:recipients-and-institutions"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "subtopic:current-affairs:sports-culture-recognition:awards-and-honours:recipients-and-institutions"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "subtopic:current-affairs:sports-culture-recognition:awards-and-honours:recipients-and-institutions"
+              }
+            ]
+          }
+        },
+        {
+          "id": "nda-2019-ii-148",
+          "exam": "NDA",
+          "year": 2019,
+          "questionNumber": 148,
+          "eligible": true,
+          "sourceTextHash": "17c0c7d216b847cbb7c5e5a8f3bc1f3d4b2e472cc52035d95b6aa373b5bf772c",
+          "optionsHash": "31b76b5aaefc4c271772ae6cba7d0e7aa1f7e2ee5b8afca75c0516c248ff46f8",
+          "decision": "near miss",
+          "rationale": "This item asks about named recipients and the tally for one specified year. It remains a recipient question tied to that edition.",
+          "before": {
+            "pdf": [
+              {
+                "view": "nda-gs",
+                "leaf": "pdf-gs:current-events/topics/10/subtopic:current-affairs:sports-culture-recognition:awards-and-honours:civilian-honours"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "pdf-gs:current-events/topics/10/subtopic:current-affairs:sports-culture-recognition:awards-and-honours:civilian-honours"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "pdf-gs:current-events/topics/10/subtopic:current-affairs:sports-culture-recognition:awards-and-honours:civilian-honours"
+              }
+            ],
+            "legacy": [
+              {
+                "view": "nda-gs",
+                "leaf": "subtopic:current-affairs:sports-culture-recognition:awards-and-honours:civilian-honours"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "subtopic:current-affairs:sports-culture-recognition:awards-and-honours:civilian-honours"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "subtopic:current-affairs:sports-culture-recognition:awards-and-honours:civilian-honours"
+              }
+            ]
+          }
+        },
+        {
+          "id": "cds-2025-ii-gk-015",
+          "exam": "CDS",
+          "year": 2025,
+          "questionNumber": 15,
+          "eligible": true,
+          "sourceTextHash": "98ee4da424ac4268d0807eaaa3e39c55bcf83de1ae8d96cbf0d530bf57f0e2bd",
+          "optionsHash": "223b62d9384fef4f346f99555dfc8af0fe3252cf608627061fdf5a288416b2d0",
+          "decision": "near miss",
+          "rationale": "The founding award recipient and a political idea require historical and political knowledge. Neither statement asks how a winner is selected.",
+          "before": {
+            "pdf": [
+              {
+                "view": "nda-gs",
+                "leaf": "pdf-gs:history/modern-india/16/subtopic:history:modern-india-national-movement:post-independence-india:history-of-civilian-honours"
+              },
+              {
+                "view": "nda-gs",
+                "leaf": "pdf-gs:polity/topics/02/reviewed/political-ideas-and-constitutions"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "pdf-gs:history/modern-india/16/subtopic:history:modern-india-national-movement:post-independence-india:history-of-civilian-honours"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "pdf-gs:polity/topics/02/reviewed/political-ideas-and-constitutions"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "pdf-gs:history/modern-india/16/subtopic:history:modern-india-national-movement:post-independence-india:history-of-civilian-honours"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "pdf-gs:polity/topics/02/reviewed/political-ideas-and-constitutions"
+              }
+            ],
+            "legacy": [
+              {
+                "view": "nda-gs",
+                "leaf": "subtopic:history:modern-india-national-movement:post-independence-india:history-of-civilian-honours"
+              },
+              {
+                "view": "nda-gs",
+                "leaf": "subtopic:polity:constitutional-foundations:political-concepts:political-theory"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "subtopic:history:modern-india-national-movement:post-independence-india:history-of-civilian-honours"
+              },
+              {
+                "view": "cds-gk",
+                "leaf": "subtopic:polity:constitutional-foundations:political-concepts:political-theory"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "subtopic:history:modern-india-national-movement:post-independence-india:history-of-civilian-honours"
+              },
+              {
+                "view": "cse-gs",
+                "leaf": "subtopic:polity:constitutional-foundations:political-concepts:political-theory"
+              }
+            ]
+          }
+        }
+      ],
+      "otherPositiveExample": "Composition of the Padma Awards Committee under the published selection criteria.",
+      "evidence": [
+        "https://padmaawards.gov.in/About",
+        "https://www.padmaawards.gov.in/Document/pdf/PDFS/SelectionCriteria.pdf#page=1"
+      ]
+    }
+  ],
+  "explicitLaterCandidates": [
+    "cse-2020-gs-i-42",
+    "capf-2015-i-43",
+    "cse-2024-gs-i-35"
+  ],
+  "conclusion": "The scope of this release is CSE 2025 GS Paper I. The three exact older candidates should be checked against the preparation-view gates during their own paper work. Existing defence-only approvals and sampled near misses need no automatic migration."
+}

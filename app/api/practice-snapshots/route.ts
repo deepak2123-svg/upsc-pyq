@@ -399,7 +399,6 @@ export async function POST(request: Request) {
     if (requestedCount !== "all") eligible = eligible.slice(0, requestedCount);
   }
 
-  const version = 'version' in recipe ? recipe.version : undefined;
   const selectedPreparation = 'version' in recipe && (recipe.version === 6 || recipe.version === 4) ? recipe.preparationExam : undefined;
   const selectedInventory = selectedPreparation ? getPreparationInventory(selectedPreparation) : undefined;
   const paperKeys = 'version' in recipe && recipe.version === 5 ? recipe.paperKeys : undefined;
@@ -407,14 +406,19 @@ export async function POST(request: Request) {
   const ndaGatQuestionIds = ndaGatKeys?.length
     ? new Set(resolvePaperKeys(ndaGatKeys).map(question => question.id)) : undefined;
   const ndaGatInventory = ndaGatQuestionIds?.size ? getPreparationInventory('NDA') : undefined;
-  const classificationInventory = selectedInventory ?? (paperKeys?.length === 1 ? ndaGatInventory : undefined);
+  const csePaperInventory = paperKeys?.length && eligible.some(question => question.exam === 'CSE')
+    ? getPreparationInventory('CSE') : undefined;
+  const reviewedCsePaper = csePaperInventory && eligible.some(question =>
+    question.exam === 'CSE' && reviewedThematicClassification(question));
+  const singlePaperInventory = paperKeys?.length === 1
+    ? ndaGatInventory ?? (reviewedCsePaper ? csePaperInventory : undefined) : undefined;
+  const classificationInventory = selectedInventory ?? singlePaperInventory;
   const taxonomyVersion = selectedInventory && 'version' in recipe && (recipe.version === 6 || recipe.version === 4)
     ? recipe.taxonomyVersion : classificationInventory?.taxonomyVersion;
   const classificationRevision = classificationInventory && taxonomyVersion === classificationInventory.taxonomyVersion && !restoredMembership
     ? thematicClassificationRevision(classificationInventory) : undefined;
   const resolvePath = preparationPathResolver(selectedInventory);
-  const resolveCsePaperPath = version === 5 && eligible.some(question => question.exam === 'CSE')
-    ? preparationPathResolver(getPreparationInventory('CSE')) : undefined;
+  const resolveCsePaperPath = csePaperInventory && preparationPathResolver(csePaperInventory);
   const resolveNdaGatPath = ndaGatInventory && preparationPathResolver(ndaGatInventory);
   const scopeByQuestion = new Map(topicAllocations?.flatMap(allocation => allocation.questionIds.map(questionId => [questionId, allocation.scopeId] as const)));
   const questions: PracticeQuestion[] = eligible.map((question) => {
@@ -439,7 +443,8 @@ export async function POST(request: Request) {
     const reviewStatus = questionReview(question.id)?.status;
     const answerKeyStatus = paperExclusionStatus(question.id)
       ?? (reviewStatus === 'official-provisional' || reviewStatus === 'reasoned-verified' ? reviewStatus : undefined);
-    const classification = classificationRevision || isReviewedNdaGatQuestion ? reviewedThematicClassification(question) : undefined;
+    const classification = classificationRevision || isReviewedNdaGatQuestion || (csePaperInventory && question.exam === 'CSE')
+      ? reviewedThematicClassification(question) : undefined;
     return {
       id: question.id,
       exam: question.exam,
